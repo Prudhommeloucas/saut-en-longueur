@@ -513,3 +513,53 @@ Colors: at most four colors: #F2C230, #FFE58A, #FFFFFF, and a touch of #1E90FF o
 
 Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Keep every part clearly separated and readable (pillars, grooves, capitals, garlands, beam, plaque, star, stem, platform, cups) so it can be rebuilt in 3D with few polygons.
 ```
+
+## Podium, classements et drapeau du record (T-503)
+
+Prompts remplis le 2026-11-29, d'après la toile « Plan du podium et des classements » (https://claude.ai/artifact/8yLMx4hee5iqwJSTWzCESr), validée par Loucas. Les blocs sont posés (`assets/plans/construction_t503.luau`). Joindre la planche de l'arche de palier (`palier_arche`) pour garder le style. Aucun texte ni chiffre dessiné : les numéros des marches, les noms et les classements sont écrits dans Studio.
+
+### Podium (`podium_marches`)
+
+Trois marches (20 de large, 7 de profondeur, 4,5 / 3 / 2 de haut) devant une arche à médailles (26 de large, 16 de haut).
+
+~~~text
+Create a prop turnaround sheet of an original winners' podium for a Roblox long jump game, standing at the edge of the central plaza next to the stadium of world 1. After each server contest, the three best jumpers are teleported onto it. Same cartoon style as the attached milestone arch.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful, festive and sporty. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow, no flags, no medal rings.
+
+Design: three chunky rounded blocks side by side, about 20 units wide and 7 deep in total: the middle one the tallest (4.5 high) in gold (#F2C230), the left one medium (3 high) in silver (#C9CFD8), the right one the lowest (2 high) in bronze (#D99058). Each block has a white rim on top and a big blank round badge on its front face (numbers are added later).
+Behind the blocks: a festive arch about 26 wide and 16 high, two rounded blue pillars (#1E90FF) with golden caps and a thick golden beam on top, a small golden star in the middle of the beam. Hanging under the beam, three big round medals on short ribbons: gold in the middle (bigger and higher), silver on the left, bronze on the right, each with a simple star in relief. Two small confetti cannons on the ground at the foot of the pillars.
+Colors: at most five colors: #F2C230, #C9CFD8, #D99058, #1E90FF, #FFFFFF.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Keep every part clearly separated and readable (three blocks, rims, badges, pillars, caps, beam, star, ribbons, medals, cannons) so it can be rebuilt in 3D with few polygons.
+~~~
+
+### Panneau de classement (`classement_panneau`)
+
+Un tableau sur deux pieds, 7 de large et 13 de haut, écran 7 × 8 ; trois côte à côte dans le jeu.
+
+~~~text
+Create a prop turnaround sheet of an original leaderboard board for a Roblox long jump game, standing on the central plaza of world 1 (three of them side by side show the top ten players). Same cartoon style as the attached milestone arch.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow.
+
+Design: a tall board about 7 units wide and 13 high, on two short chunky golden legs (#F2C230) with round feet. The main part is a big flat dark navy screen (#16213E), about 7 wide and 8 high, left completely blank (the list is added later), inside a rounded golden frame. On top, a rounded golden header strip with a blank white round badge in the middle (an icon is added later), and two small light bulbs (#FFE58A) at its corners. A thin blue stripe (#1E90FF) along the bottom of the frame.
+Colors: at most four colors: #F2C230, #16213E, #1E90FF, #FFFFFF.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Keep every part clearly separated and readable (legs, feet, screen, frame, header, badge, bulbs, stripe) so it can be rebuilt in 3D with few polygons.
+~~~
+
+### Drapeau du record (`drapeau_record`)
+
+Mât de 12, drapeau doré 4,5 × 3, planté dans le sable à la distance du record du serveur ; plaque du nom écrite dans Studio.
+
+~~~text
+Create a prop turnaround sheet of an original record flag for a Roblox long jump game: a flag planted in the sand landing strip at the distance of the server's best jump, so everyone can see how far the record is. Same cartoon style as the attached milestone arch.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from very far away and on a phone. Joyful and proud. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow.
+
+Design: a white pole about 12 units tall (#FFFFFF) with a golden ball on top (#F2C230), stuck in a small round sand mound (#EED48A). A waving golden flag about 4.5 wide and 3 high with a big white star and a thin blue border (#1E90FF). Halfway up the pole, a small blank navy plaque (#16213E) with a golden rim (the player's name is added later). A ring of small golden sparkles around the base.
+Colors: at most five colors: #FFFFFF, #F2C230, #1E90FF, #16213E, #EED48A.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Keep every part clearly separated and readable (pole, top ball, flag, star, border, plaque, mound, sparkles) so it can be rebuilt in 3D with few polygons.
+~~~
