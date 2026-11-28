@@ -77,3 +77,19 @@ Ils remplacent la gerbe et les confettis que le service `Saut` fabriquait lui-m�
 | `Trainee` | Sur la piste et en vol (avec les traînées des chaussures) | Traînée blanche à orange, de la tête aux hanches, pour tous les joueurs |
 
 Testé dans la copie : saut réel (sable et confettis reçus), appel Parfait (éclat reçu), aura et traînée vues en course. Restent pour T-118 : piste dorée et ovation au saut rare, canons à confettis au saut parfait.
+
+## Ville et collines (T-216, 2026-11-29)
+
+Décor animé posé par `assets/plans/modeles_t216.luau` (tag `DecorAnime`) :
+
+| Objet | Type | Réglages |
+| --- | --- | --- |
+| 4 voitures dans la tranchée de la route (X 1510 et 1530) | Navette (nouveau type) | 195 studs de part et d'autre du pont, 0,07 à 0,08 trajet par seconde (environ 30 studs/s) ; elles sortent d'un tunnel et entrent dans l'autre |
+| 6 enseignes des immeubles du rang 1 | Balancement | 0,4 fois par seconde, ± 6°, autour de la potence |
+| 4 cordes à linge (blocs) | Balancement | 0,35 fois par seconde, ± 10° |
+| Rotors des 5 éoliennes | Rotation | 25° par seconde, autour du moyeu |
+| 20 bannières (rouges au nord, bleues au sud) | Balancement | 0,3 fois par seconde, ± 10°, autour du mât |
+| Lueur au pied des 6 statues | Pulsation | 0,5 fois par seconde, ± 6 % |
+| Étoile du monument des 500 m | Rotation | 20° par seconde, face au joueur |
+
+Points d'accroche pour T-118 : public des balcons (`Public`, `Rang` 67 à 83), lanceurs de l'arche des 400 m et du monument, statues (`StatueChampion`).

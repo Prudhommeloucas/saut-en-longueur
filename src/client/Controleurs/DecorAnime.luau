@@ -1,5 +1,5 @@
 -- Décor animé : chaque Part ou Model tagué « DecorAnime » bouge seul, côté joueur seulement.
--- Attributs : Type (Rotation, Flottement, Balancement, Pulsation), Vitesse, Amplitude, AxeRotation (voir Config/Decor).
+-- Attributs : Type (Rotation, Flottement, Balancement, Pulsation, Navette), Vitesse, Amplitude, AxeRotation (voir Config/Decor).
 -- L'objet bouge autour de son pivot. Mouvements en sinus (accélération et ralenti), objets voisins décalés dans le temps,
 -- rien ne bouge au-delà de Config/Decor.DISTANCE de la caméra. Les changements ne sont pas envoyés au serveur.
 local CollectionService = game:GetService("CollectionService")
@@ -81,6 +81,10 @@ local function animer(a: Anime, t: number)
 		placer(a, a.base + Vector3.yAxis * (a.amplitude * onde))
 	elseif a.type == "Balancement" then
 		placer(a, a.base * CFrame.fromAxisAngle(a.axe, math.rad(a.amplitude * onde)))
+	elseif a.type == "Navette" then
+		-- Trajet en dents de scie, à vitesse constante : une voiture ne ralentit pas au milieu de la route
+		local avance = (t * a.vitesse + a.phase / (math.pi * 2)) % 1
+		placer(a, a.base * CFrame.new(a.axe * (a.amplitude * (avance * 2 - 1))))
 	elseif a.type == "Pulsation" then
 		local facteur = 1 + a.amplitude * onde
 		local objet = a.objet
