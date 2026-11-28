@@ -99,7 +99,7 @@ Pour cocher : `- [x] T-101 Appel — Code (2026-11-15, P3)`. On ne modifie que l
 
 - [ ] T-501 Classements — Code
 - [ ] T-502 Concours, vent favorable, amis — Code
-- [ ] T-503 Podium, panneaux, drapeau du record — 3D
+- [x] T-503 Podium, panneaux, drapeau du record — 3D (2026-11-29, P2)
 - [ ] T-504 `EcranClassements`, `EcranConcours`, bandeau, affichage des joueurs — Interface
 - [ ] T-505 Musiques et sons de concours — Son
 - [ ] T-506 Branchement — Code

@@ -100,3 +100,15 @@ Rangés dans `ServerStorage.Modeles.BlocsT216` : 96 Parts d'arbres de `ArbresPis
 Vrais modèles posés le 2026-11-29 par `assets/plans/modeles_t216.luau` ([[Modèles 3D]]) : 12 immeubles du rang 1 (étroit, moyen, large, à l'échelle des blocs, public en blocs sur le balcon, 6 enseignes), 8 du rang 2 (× 1,13 à 1,875, éclaircis, sans ombre), 4 voitures, 5 éoliennes (même pied que les blocs), 6 statues (tournées de 45° vers le joueur qui arrive), 20 bannières, monument des 500 m (pivot à Y −0,6). Blocs remplacés rangés dans `BlocsT216` (`Rang1Blocs`, `Rang2Blocs`, `Voiture1Blocs`…, `Monument500Blocs`). Le linge a été sorti dans `Ville.Linge`. Captures `monde1_ville_modeles.jpg`, `monde1_ville_facade.jpg`, `monde1_collines_modeles.jpg`, `monde1_monument500.jpg`.
 
 Ce qui reste imparfait : depuis 60 studs au-dessus du bac, un mince filet d'horizon passe encore entre les collines du lac et celles de la ville, côté nord ; restent en blocs (pas de planche) la corde à linge, l'entrée des tunnels, les silhouettes lointaines ; statues en formes simples ; fluidité sur téléphone non vérifiée (environ 330 MeshParts de plus).
+
+## Podium et classements (T-503, 2026-11-29)
+
+Relevé de la toile « Plan du podium et des classements » (https://claude.ai/artifact/8yLMx4hee5iqwJSTWzCESr), validée par Loucas après une retouche : podium et panneaux tournés vers le centre de la place. Blocs par `assets/plans/construction_t503.luau`, vrais modèles par `assets/plans/modeles_t503.luau` (blocs rangés dans `ServerStorage.Modeles.BlocsT503`, avec les anciens blocs de T-114).
+
+| Élément | Dossier | Repère | Taille | Notes |
+| --- | --- | --- | --- | --- |
+| Podium | `Decor.Podium` | (-9,5, 42), tourné de 27° (avant vers la place) | 32 × 8,4 × 21 | `Place2` (argent) au nord, `Place1` (or) au milieu, `Place3` (bronze) au sud ; arche à médailles, deux canons |
+| Panneaux | `Decor.PanneauxClassement` | (-8, -36), tourné de 24° | trois de 7,7 × 13, tous les 7,5 | `P1` Record, `P2` Distance, `P3` Concours |
+| Drapeau du record | `ReplicatedStorage.Assets.Decor.drapeau_record` | planté par le code | mât de 12 | pivot au pied du mât |
+
+Ce qui reste imparfait : un mât de projecteur du stade passe derrière l'arche du podium ; le tapis rouge des blocs n'a pas été refait en modèle.

@@ -69,5 +69,8 @@ Rien pour l'instant : la liste de la phase 1 arrive avec la tâche T-101.
 | `collines_eolienne`, `collines_banniere` | `Assets.Decor`, 5 éoliennes et 20 bannières dans `Paliers.Collines` | `collines_eolienne.blend`, `collines_banniere.blend`, script `t216_modeles.py` | 760 / 196 | Fait par nous (P2), planches Gemini | importé |
 | `collines_statue_appel`, `_vol`, `_reception`, `_sprint`, `_victoire`, `_salut` | `Assets.Decor`, une de chaque dans `Paliers.Collines.Statues` | `collines_statue_*.blend`, script `t216_modeles.py` | 1 428 à 1 652 | Fait par nous (P2), planches Gemini (quatre poses) | importé |
 | `collines_monument` | `Assets.Decor`, posé à `Paliers.Arches.Monument500` | `collines_monument.blend`, script `t216_modeles.py` | 5 052 | Fait par nous (P2), planche Gemini `collines_monument.webp` | importé |
+| `podium_marches` | `Assets.Decor`, posé à `Decor.Podium` | `podium_marches.blend`, script `t503_modeles.py` | 3 180 | Fait par nous (P2), planche Gemini `podium_marches.webp` | importé |
+| `classement_panneau` | `Assets.Decor`, posé 3 fois dans `Decor.PanneauxClassement` | `classement_panneau.blend`, script `t503_modeles.py` | 664 | Fait par nous (P2), planche Gemini `classement_panneau.webp` | importé |
+| `drapeau_record` | `Assets.Decor` (planté par le code) | `drapeau_record.blend`, script `t503_modeles.py` | 664 | Fait par nous (P2), planche Gemini `drapeau_record.webp` | importé |
 
 États : `en cours`, `importé`, `validé`.
