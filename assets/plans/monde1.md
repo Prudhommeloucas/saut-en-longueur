@@ -111,4 +111,4 @@ Relevé de la toile « Plan du podium et des classements » (https://claude.ai/a
 | Panneaux | `Decor.PanneauxClassement` | (-8, -36), tourné de 24° | trois de 7,7 × 13, tous les 7,5 | `P1` Record, `P2` Distance, `P3` Concours |
 | Drapeau du record | `ReplicatedStorage.Assets.Decor.drapeau_record` | planté par le code | mât de 12 | pivot au pied du mât |
 
-Ce qui reste imparfait : un mât de projecteur du stade passe derrière l'arche du podium ; le tapis rouge des blocs n'a pas été refait en modèle.
+Ce qui reste imparfait : le tapis rouge des blocs n'a pas été refait en modèle. Correctif du 2026-11-29 : les projecteurs `Projecteur1` et `Projecteur2` décalés de 20 studs vers la piste (mâts à X 30), leurs mâts ne passent plus derrière le podium ni les panneaux vus de la place.
