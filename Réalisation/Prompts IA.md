@@ -415,3 +415,101 @@ Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded sha
 
 Sheet layout: the four props side by side, each shown three times: front, side and 3/4 view (12 images in total, 4 rows). Keep every part clearly separated and readable (hull, stripe, mast, sail; duck body, head, beak; buoy body, bands, light; reed leaves, cattails) so they can be rebuilt in 3D with few polygons.
 ```
+
+## Ville et collines (T-216)
+
+Prompts remplis le 2026-11-28, d'après la toile « Plan de la ville et des collines » (https://claude.ai/artifact/9ywHewZEuAuHioeqBMQZTB), validée par Loucas. Les blocs sont posés (`assets/plans/construction_t216.luau`). Joindre la planche de l'arche de palier (`palier_arche`) pour garder le style. Aucun texte dessiné : « 500 m » est écrit dans Studio. Les couleurs des façades se changent dans Studio : un seul jeu d'immeubles sert aux deux rangs et aux deux côtés. L'arche des 400 m reprend `palier_arche`, sans planche.
+
+### Immeubles (`ville_immeuble_etroit`, `ville_immeuble_moyen`, `ville_immeuble_large`)
+
+Trois immeubles de 40, 50 et 62 de large, 50 de profondeur, 45 à 60 de haut ; la façade côté bac porte un balcon où se pose le public (`stade_spectateur`).
+
+```text
+Create a prop sheet of three original cartoon city buildings for a Roblox long jump game, lining both sides of the sand landing strip of world 1 between 300 and 400 meters, in a sunny cheerful town. Same cartoon style as the attached milestone arch. Jumpers fly past the front facade.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sunny. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow.
+
+All three share the same design language, at the same scale:
+- Body: a simple box with softly rounded vertical edges, painted in ONE flat pastel color so it can be recolored (show them in #F4A259, #5DA9E9 and #F28482).
+- Roof: a thick rounded cornice in a darker shade of the body color, with a small white rooftop water tank or chimney.
+- Windows: rows of big rounded windows in dark blue (#2E4A7A) with white frames, three to five floors.
+- Front balcony: one long white balcony with a white railing across the front facade at the second floor, empty (spectators are added later).
+- Ground floor: a striped shop awning (white and the body color) over a big shop window and a door.
+1. "Narrow Building": about 40 units wide and 48 high, four floors.
+2. "Medium Building": about 50 units wide and 55 high, five floors.
+3. "Wide Building": about 62 units wide and 45 high, four floors, with a rounded corner tower.
+
+Sheet layout: the three buildings side by side, each shown three times: front, side and 3/4 view (9 images in total, 3 rows). Keep every part clearly separated and readable (body, cornice, rooftop tank, windows, frames, balcony, railing, awning, shop window, door) so they can be rebuilt in 3D with few polygons.
+```
+
+### Rue (`ville_voiture`, `ville_enseigne`, `ville_linge`, `ville_tunnel`)
+
+Une planche pour les quatre objets, à la même échelle : voiture (10 de long, 5 de large), enseigne suspendue (5 de large), corde à linge (6 de long), entrée de tunnel routier (56 de large, 30 de haut, ouverture de 32 × 11).
+
+```text
+Create a prop sheet of four original street props for a Roblox long jump game, placed in a sunny cartoon town around the sand landing strip of world 1, at the same scale, side by side. Same cartoon style as the attached milestone arch.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sunny. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow.
+
+1. "Toy Car": a small rounded cartoon car about 10 units long and 5 wide, like a bubbly toy: a bright red body (#E63946), a light blue glass cabin (#CDEBFF), four chunky black wheels (#16213E) with white hubcaps, round headlights. Not a real car model or brand.
+2. "Hanging Shop Sign": a round-cornered sign board about 5 units wide hanging from a short black metal bracket (#16213E) by two small chains, the board painted turquoise (#4ECDC4) with a white border and a simple golden star icon (#F2C230). The board is a separate part.
+3. "Clothesline": a thin white rope about 6 units long between two small hooks, with three cartoon clothes pegged on it: a red T-shirt (#E63946), blue shorts (#1E90FF) and a yellow sock (#FFD93D).
+4. "Road Tunnel Entrance": a chunky tunnel mouth about 56 units wide and 30 high, light blue-grey stone (#9AA3C2) with big rounded blocks around a dark arched opening (#16213E) about 32 wide and 11 high, a white edge on top and two small round lamps beside the opening.
+
+Sheet layout: the four props side by side, each shown three times: front, side and 3/4 view (12 images in total, 4 rows). Keep every part clearly separated and readable (car body, cabin, wheels, lights; bracket, chains, board, star; rope, hooks, clothes; tunnel blocks, opening, edge, lamps) so they can be rebuilt in 3D with few polygons.
+```
+
+### Éolienne et bannière (`collines_eolienne`, `collines_banniere`)
+
+Une planche, à la même échelle : éolienne (mât de 60, pales de 18, rotor séparé qui tourne), bannière sur mât (18 de haut, toile séparée qui se balance).
+
+```text
+Create a prop sheet of two original props for a Roblox long jump game, placed on the green "Champions Hills" along the sand landing strip of world 1, between 400 and 500 meters, at the same scale, side by side. Same cartoon style as the attached milestone arch.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from very far away and on a phone. Joyful and sunny. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow.
+
+1. "Cartoon Wind Turbine": a friendly wind turbine about 80 units tall: a tapered round white tower (#FFFFFF) with a soft golden band near the top (#F2C230), a rounded white nacelle, and a rotor with three wide rounded white blades with golden tips (#F2C230) around a golden hub. The rotor (hub and blades) is a separate part.
+2. "Champion Banner": a white pole about 18 units tall with a golden ball on top (#F2C230), carrying a tall vertical pennant banner about 8 high and 3.5 wide with a swallow-tail bottom and a simple white star in the middle. Show it twice: once red (#E63946), once blue (#1E90FF). The banner cloth is a separate part.
+
+Sheet layout: the two props side by side, each shown three times: front, side and 3/4 view (6 images in total, 2 rows). Keep every part clearly separated and readable (tower, band, nacelle, hub, blades, tips; pole, top ball, banner, star) so they can be rebuilt in 3D with few polygons.
+```
+
+### Statues des champions (`collines_statue`)
+
+Un athlète doré original sur son socle, six poses (appel, vol, réception, sprint, victoire, salut) ; socle 12 × 6 × 12, statue de 14 de haut.
+
+```text
+Create a character pose sheet of an original golden champion statue for a Roblox long jump game: six statues stand along the sand landing strip on the "Champions Hills", between 400 and 500 meters, celebrating the sport. Same cartoon style as the attached milestone arch.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded shapes, smooth shiny gold (#F2C230 with lighter highlights #FFE58A), soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and heroic, not realistic. No text, no letters, no numbers, no logos, no brand, no medal rings, no flags, no ground, no shadow.
+
+The statue: a stylized sporty athlete with a big round head, a headband and sneakers, about 14 units tall, all in gold, standing on a white rounded square pedestal (#FFFFFF) about 12 wide and 6 high with a golden band at the top edge.
+Show the SAME statue in six poses, each on its own pedestal:
+1. "Take-off": one foot pushing on the pedestal, the other knee up, arms swinging up.
+2. "Flight": body stretched in the air, held above the pedestal by a short golden swoosh.
+3. "Landing": both legs forward, arms reaching forward, crouched.
+4. "Sprint": running pose, one arm forward, one back.
+5. "Victory": both arms raised in a V, chest out.
+6. "Salute": one hand waving high, the other on the hip.
+
+Sheet layout: the six poses side by side in 2 rows, each in 3/4 view, plus one front and one side view of pose 5 (8 images in total). Keep every part clearly separated and readable (head, headband, body, arms, legs, sneakers, pedestal, band) so it can be rebuilt in 3D with few polygons.
+```
+
+### Monument des 500 m (`collines_monument`)
+
+Il enjambe la fin du bac : 94 de large, 96 de haut avec l'étoile, piliers de 14, ouverture de 66 × 73 ; étoile séparée qui tourne, plaque vierge.
+
+```text
+Create a prop turnaround sheet of an original finish monument for a Roblox long jump game: "500 m Monument", a huge golden gate standing over the end of the long sand landing strip of world 1, at 500 meters. Reaching it is the greatest achievement of the world; the distance is written on a plaque. Same cartoon style as the attached milestone arch, but grander and more precious.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple shapes with bevelled edges, flat cartoon colors, smooth shiny look, soft studio lighting, pure white background. Low detail, readable from very far away and on a phone. Joyful, triumphant and sporty. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow, no flags, no medal rings.
+
+Design: a monumental gate about 94 units wide, 85 high and 14 deep, with an opening about 66 wide and 73 high.
+Pillars: two tall square golden pillars (#F2C230) with rounded edges and vertical grooves, white capitals on top (#FFFFFF), and a laurel leaf garland in lighter gold (#FFE58A) climbing each pillar.
+Top beam: a thick golden beam with a white edge, slightly arched, with a big blank white plaque in the middle on both faces, left blank.
+Star: a big chunky five-pointed glowing star (#FFE58A) on top of the beam, facing the jumper, on a short golden stem. The star is a separate part.
+Base: a wide white stepped platform under the gate, with two small golden trophy cups at the front corners.
+Colors: at most four colors: #F2C230, #FFE58A, #FFFFFF, and a touch of #1E90FF on the plaque border.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Keep every part clearly separated and readable (pillars, grooves, capitals, garlands, beam, plaque, star, stem, platform, cups) so it can be rebuilt in 3D with few polygons.
+```

@@ -85,3 +85,16 @@ Relevé de la toile « Plan du parc et du lac » (https://claude.ai/artifact/UCm
 - `Lac` : eau de Z ±22 à ±140 de X 920 à 1320 (dessus à Y −0,1), pilotis tous les 20 studs à Z ±21,8, roseaux, 3 voiliers, 7 canards, 4 jets d'eau.
 
 Les 22 arbres de `Decor.ArbresPiste` entre X 520 et 1340 sont rangés dans `ServerStorage.Modeles.BlocsT215`. Rendu vérifié par captures dans Studio (parc et lac).
+
+## Ville et collines (T-216, 2026-11-28)
+
+Relevé de la toile « Plan de la ville et des collines » (https://claude.ai/artifact/9ywHewZEuAuHioeqBMQZTB), validée par Loucas le 2026-11-28 avec ses trois choix : route sous le bac, monument qui sert d'arche des 500 m, public des balcons en silhouettes de blocs. Posé en blocs dans la place partagée par `assets/plans/construction_t216.luau` (environ 650 Parts) :
+
+- `Arches.Arche400` (X 1720) : copie du vrai modèle `Arche300`, `Distance` 400, lanceurs `Palier` 3.
+- `Arches.Monument500` (X 2143) : piliers 14 × 80 × 14 à Z ±40, poutre sans collision de Y 73 à 85, plaque « 500 m », étoile Neon qui tourne à Y 96, socle 54 × 104, tag `ArchePalier` (`Distance` 500), 4 `LanceurFeuArtifice` (`Palier` 4).
+- `Ville` : trottoirs Z ±20,5 à ±34 (dessus Y 0,4), dalles jusqu'à Z ±232 ; route en tranchée X 1500 à 1540, fond Y −14, murs dans la tranchée, pont (tablier sous le sable, trottoirs de pont à Z ±20,5 à ±26,5 qui portent le poteau des 350 m et le drapeau du vent de X 1518, rambardes à Z ±27), tunnels à Z ±195 à 215 ; 4 voitures en `Navette`. Rang 1 : 12 immeubles (I1 à I6 de chaque côté, Z ±40 à ±90, 40 à 60 de haut), bandes de fenêtres, un balcon avec un Model `Public` tagué, enseignes et linge en `Balancement`. Rang 2 : 8 immeubles à Z ±110 à ±170, 70 à 90 de haut, sans collision. Silhouettes à Z ±213.
+- `Collines` : herbe prolongée (Z ±150 à ±270 de X 1320 à 2400, et X 2200 à 2400), 6 buttes, 5 éoliennes (rotor en `Rotation`), 6 statues `StatueChampion` (`Pose`) à X 1780 / 1880 / 1980, Z ±44, lueur en `Pulsation`, 20 bannières à Z ±32 (les drapeaux du vent sont à Z 25), collines de bord sur les côtés, derrière le monument et en second rang aux coins.
+
+Rangés dans `ServerStorage.Modeles.BlocsT216` : 96 Parts d'arbres de `ArbresPiste` (X > 1320), `Herbe4` et les deux `Bordure` (remplacées dans `Decor.Sol` par leurs morceaux `…_T216`, coupés sur la largeur de la route). Captures : `monde1_ville_blocs_vol.jpg`, `monde1_collines_blocs_vol.jpg`, `monde1_ville_collines_dessus.jpg`, `monde1_ville_route.jpg`.
+
+Ce qui reste imparfait : depuis 60 studs au-dessus du bac, un mince filet d'horizon passe encore entre les collines du lac et celles de la ville, côté nord ; tout est en blocs sauf l'arche des 400 m.
