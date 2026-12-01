@@ -25,6 +25,23 @@ Atterrir loin ne suffit donc pas : il faut aussi les bonnes chaussures. C'est le
 
 Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (poussière, étincelles, traînée) qui grandit avec le rang ([[Effets visuels]]).
 
+## Les trente paires
+
+Fixées à T-103 (2026-12-01, P2, validées par Loucas). Numérotées de 1 à 30 dans l'ordre du tableau : la paire 3 × (zone − 1) + n est faite pour la sous-zone n de la zone.
+
+| Zone | Sous-zone 1 | Sous-zone 2 | Sous-zone 3 |
+| --- | --- | --- | --- |
+| 1 Plaine | Chaussons (gratuits) | Baskets | Crampons |
+| 2 Désert | Sandales | Bottes de cowboy | Babouches dorées |
+| 3 Banquise | Après-ski | Raquettes | Patins à glace |
+| 4 Volcan | Semelles de basalte | Bottes de pompier | Bottes magma |
+| 5 Nuages | Sabots nuage | Chaussons plume | Sandales ailées |
+| 6 Bonbons | Tennis guimauve | Bottes réglisse | Baskets arc-en-ciel |
+| 7 Orage | Bottes de pluie | Baskets éclair | Bottes tonnerre |
+| 8 Cristaux | Sabots quartz | Baskets prisme | Bottes diamant |
+| 9 Lune | Bottes lunaires | Bottes antigravité | Bottes-fusées |
+| 10 Galaxie | Baskets comète | Bottes nébuleuse | Chaussures supernova |
+
 ## À fixer
 
-Noms des quinze paires, prix, bonus de chance au-delà de la sous-zone. Tout va dans `Config`.
+Prix et bonus de chance au-delà de la sous-zone (T-104). Tout va dans `Config`.

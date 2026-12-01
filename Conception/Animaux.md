@@ -7,16 +7,33 @@ Ce qu'on attrape en atterrissant. Les animaux vont dans le sac à dos, puis dans
 - **Huit animaux par zone** : trois dans la sous-zone 1, deux dans la sous-zone 2, trois dans la sous-zone 3, rangés du moins rare au plus rare.
 - **Un animal secret** de plus dans chaque sous-zone 3, très rare.
 - Chaque espèce a un **revenu de base par seconde**. Il augmente avec le rang dans la zone, puis d'une zone à l'autre.
-- Les espèces de chaque zone vont avec son biome. La liste est à écrire par l'utilisateur ; l'exemple ci-dessous sert seulement à fixer la forme.
+- Les espèces de chaque zone vont avec son biome ([[Map]]) : animaux réels au sol, puis de plus en plus fantastiques dans le ciel et l'espace.
 
-| Sous-zone | Rang | Rareté | Exemple (plaine) |
-| --- | --- | --- | --- |
-| 1 | 1, 2, 3 | Commun, Commun, Peu commun | Poussin, lapin, mouton |
-| 2 | 4, 5 | Peu commun, Rare | Cochon, vache |
-| 3 | 6, 7, 8 | Rare, Épique, Légendaire | Âne, cheval, cerf |
-| 3 (secret) | — | Secret | À inventer |
+| Sous-zone | Rang | Rareté |
+| --- | --- | --- |
+| 1 | 1, 2, 3 | Commun, Commun, Peu commun |
+| 2 | 4, 5 | Peu commun, Rare |
+| 3 | 6, 7, 8 | Rare, Épique, Légendaire (Mythique à partir de la zone 3) |
+| 3 (secret) | — | Secret |
 
-À partir de la zone 3, le rang 8 devient Mythique. Raretés dans l'ordre : Commun, Peu commun, Rare, Épique, Légendaire, Mythique, Secret.
+Raretés dans l'ordre : Commun, Peu commun, Rare, Épique, Légendaire, Mythique, Secret.
+
+## Liste des espèces
+
+Fixée à T-102 (2026-12-01, P2, validée par Loucas). 80 animaux et 10 secrets. Les identifiants de `Config` (sans accents ni espaces) se donnent à la phase de code ; les noms anglais à la traduction (T-802).
+
+| Zone | Sous-zone 1 (rangs 1, 2, 3) | Sous-zone 2 (rangs 4, 5) | Sous-zone 3 (rangs 6, 7, 8) | Secret |
+| --- | --- | --- | --- | --- |
+| 1 Plaine | Poussin, Lapin, Mouton | Cochon, Vache | Âne, Cheval, Cerf | Lapin cornu |
+| 2 Désert | Gerboise, Scorpion, Lézard | Fennec, Tatou | Serpent à sonnette, Dromadaire, Caracal | Sphinx |
+| 3 Banquise | Manchot, Phoque, Lièvre arctique | Renard polaire, Morse | Loup blanc, Ours polaire, Orque | Yéti |
+| 4 Volcan | Salamandre, Crabe des braises, Chauve-souris | Bélier de cendre, Tortue volcanique | Lion de magma, Golem de lave, Phénix | Dragon de lave |
+| 5 Nuages | Colombe, Agneau nuage, Papillon céleste | Hibou du ciel, Raie volante | Aigle tempête, Pégase, Griffon | Baleine des nuages |
+| 6 Bonbons | Ourson gélifié, Chaton guimauve, Escargot sucre d'orge | Grenouille réglisse, Poney sucette | Écureuil caramel, Licorne barbe à papa, Dragon chocolat | Hippo glace |
+| 7 Orage | Corbeau, Méduse volante, Furet éclair | Chèvre tonnerre, Loup d'orage | Tigre foudre, Raie électrique, Oiseau-tonnerre | Hydre de l'orage |
+| 8 Cristaux | Luciole, Escargot quartz, Tatou améthyste | Renard cristal, Chouette opale | Panthère saphir, Serpent émeraude, Dragon diamant | Kirin de cristal |
+| 9 Lune | Souris des cratères, Tortue cosmique, Poulpe astronaute | Chien astronaute, Méduse spatiale | Axolotl astral, Loup lunaire, Lion céleste | Lapin de jade |
+| 10 Galaxie | Étoile de mer stellaire, Poisson comète, Chat nébuleuse | Hibou galactique, Renard nova | Tortue planète, Serpent comète, Dragon galaxie | Ourson trou noir |
 
 ## Tirage
 

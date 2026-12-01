@@ -18,8 +18,8 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 ## Phase 1 — Conception chiffrée
 
 - [x] T-101 Biomes et ordre des zones (2026-12-01, P1 ; 10 zones, D-21)
-- [ ] T-102 Liste des animaux
-- [ ] T-103 Noms des chaussures et des charges
+- [x] T-102 Liste des animaux (2026-12-01, P2)
+- [x] T-103 Noms des chaussures et des charges (2026-12-01, P2)
 - [ ] T-104 Valeurs de départ (tableur)
 - [x] T-105 Questions ouvertes (2026-12-01, P2)
 

@@ -22,15 +22,28 @@ Elles remplacent les barres des références. Chaque charge **double** l'expéri
 - Elles s'achètent **sur place** : un panneau flotte au-dessus du poste, avec le prix de la charge suivante et l'expérience par répétition qu'elle donne. Le toucher l'achète.
 - Les disques de la barre grossissent et changent de couleur avec la charge : c'est visible depuis tout le spawn.
 
+Seize charges, fixées à T-103 (2026-12-01, P2, validées par Loucas) : de vrais poids, puis des objets de plus en plus absurdes, pour qu'on voie de loin qui est avancé.
+
 | Rang | Charge | Expérience par répétition |
 | --- | --- | --- |
 | 1 | Barre à vide | 1 |
 | 2 | 5 kg | 2 |
 | 3 | 10 kg | 4 |
 | 4 | 20 kg | 8 |
-| … | chaque charge double la précédente | × 2 |
+| 5 | 50 kg | 16 |
+| 6 | 100 kg | 32 |
+| 7 | 200 kg | 64 |
+| 8 | Pneu de tracteur | 128 |
+| 9 | Enclume | 256 |
+| 10 | Voiture | 512 |
+| 11 | Éléphant | 1 024 |
+| 12 | Camion | 2 048 |
+| 13 | Baleine | 4 096 |
+| 14 | Météorite | 8 192 |
+| 15 | Lune | 16 384 |
+| 16 | Planète | 32 768 |
 
-Noms et prix à fixer avec l'équilibrage.
+Prix à fixer avec l'équilibrage (T-104), qui peut aussi changer le nombre de charges.
 
 ## Achats en Robux
 
