@@ -563,3 +563,119 @@ Colors: at most five colors: #FFFFFF, #F2C230, #1E90FF, #16213E, #EED48A.
 
 Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Keep every part clearly separated and readable (pole, top ball, flag, star, border, plaque, mound, sparkles) so it can be rebuilt in 3D with few polygons.
 ~~~
+
+## Équipement du monde 1, suite (T-207)
+
+Prompts remplis le 2026-12-01, d'après [[Équipement]] et le [[Registre des modèles]] (identifiants attendus). Six planches : trois tenues, deux pour le matériel (quatre objets par planche) et une pour les stands. Joindre la planche d'un propulseur (`assets/modeles/planches/`) aide à garder le style. La progression doit se lire : simple, puis sérieux, puis doré.
+
+Choix pour les tenues : un objet 3D porté sur le torse (`Attache` = `Torse`), assez ample pour aller sur tous les avatars, plutôt qu'un vêtement Roblox en 2D. Un maillot sans manches et un accessoire qui se voit de loin.
+
+### Maillot du club (`tenue_club`)
+
+~~~text
+Create a prop turnaround sheet of an original piece of equipment for a Roblox long jump game: "Club Jersey", a sports outfit worn by the player. It is the cheap starter outfit of world 1 ("Beginner Stadium"), a simple local club kit.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no character, no mannequin, no ground, no shadow.
+
+Design: a loose sleeveless athletics jersey shown as a stiff hollow shell, as if worn by an invisible blocky character, with a matching sweatband.
+Main body: a wide boxy tank top, bright blue (#1E90FF), with a broad white diagonal stripe across the chest (#FFFFFF) and white trims around the neck and arm holes.
+How it is worn: the jersey shell fits over a blocky square torso about 2 units wide, 2 high and 1 deep; open at the neck, arms and bottom; slightly loose so it never touches the body.
+Special feature: a blank white race bib pinned on the front with four small grey safety pins (#9AA4B2), nothing written on it.
+Small details: a separate blue terry headband (#1E90FF) with a white stripe, shown floating above the jersey where the head would be.
+Colors: at most four colors: #1E90FF, #FFFFFF, #9AA4B2, #16213E.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Object upright, exactly as worn. Keep every part clearly separated and readable (jersey shell, chest stripe, trims, race bib, safety pins, headband) so it can be rebuilt in 3D with few polygons.
+~~~
+
+### Tenue régionale (`tenue_regionale`)
+
+~~~text
+Create a prop turnaround sheet of an original piece of equipment for a Roblox long jump game: "Regional Team Kit", a sports outfit worn by the player. It is the mid-range outfit of world 1 ("Beginner Stadium"), the kit of a regional team, more serious than a club jersey.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no character, no mannequin, no ground, no shadow.
+
+Design: a fitted sleeveless athletics top shown as a stiff hollow shell, as if worn by an invisible blocky character, with a short scarf and two wristbands.
+Main body: a tank top, bright orange (#FF7A1A), with a navy blue chevron across the chest (#16213E) and navy side panels.
+How it is worn: the top fits over a blocky square torso about 2 units wide, 2 high and 1 deep; open at the neck, arms and bottom; slightly loose so it never touches the body.
+Special feature: a big round white star badge on the chest (#FFFFFF) with a thin golden rim (#FFC83D).
+Small details: a short orange scarf tied at the neck with two small tails flying back; two chunky navy wristbands shown floating at hand height on each side.
+Colors: at most four colors: #FF7A1A, #16213E, #FFFFFF, #FFC83D.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Object upright, exactly as worn. Keep every part clearly separated and readable (top shell, chevron, side panels, star badge, scarf, scarf tails, wristbands) so it can be rebuilt in 3D with few polygons.
+~~~
+
+### Tenue de champion (`tenue_champion`)
+
+~~~text
+Create a prop turnaround sheet of an original piece of equipment for a Roblox long jump game: "Champion Outfit", a sports outfit worn by the player. It is the best outfit of world 1 ("Beginner Stadium"), shiny and golden, the kit of a champion.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no character, no mannequin, no ground, no shadow.
+
+Design: a shiny golden sleeveless athletics top shown as a stiff hollow shell, as if worn by an invisible blocky character, with a short champion cape and a laurel crown.
+Main body: a tank top in glossy gold (#FFC83D) with white shoulder trims (#FFFFFF) and a deep red belt line at the bottom (#E5484D).
+How it is worn: the top fits over a blocky square torso about 2 units wide, 2 high and 1 deep; open at the neck, arms and bottom; slightly loose so it never touches the body.
+Special feature: a short red cape (#E5484D) attached at both shoulders by two round golden clasps, falling straight down the back to waist height.
+Small details: a golden laurel crown (#F2B227) shown floating above the top where the head would be; a big white star on the chest (#FFFFFF).
+Colors: at most four colors: #FFC83D, #F2B227, #E5484D, #FFFFFF.
+
+Sheet layout: 6 views of the SAME object, same size, evenly spaced on one image in 2 rows: front, back, left side, right side, 3/4 front, top. Object upright, exactly as worn. Keep every part clearly separated and readable (top shell, shoulder trims, belt line, chest star, cape, clasps, laurel crown) so it can be rebuilt in 3D with few polygons.
+~~~
+
+### Matériel d'entraînement, paliers 1 à 4 (`Halteres`, `Elastiques`, `Kettlebell`, `GiletLeste`)
+
+Le matériel est un objet de décor : il se pose sur le stand de matériel et à côté du joueur pendant l'entraînement. Quatre objets par planche, chacun montré sous trois angles.
+
+~~~text
+Create a prop collection sheet of four original training items for a Roblox long jump game, sold at the training gear stand of world 1 ("Beginner Stadium"). They go from cheap to better, top to bottom.
+
+Style: cartoon 3D game assets, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no character, no ground, no shadow.
+
+Items, each about 1 to 2 units big next to a blocky character 5 units tall:
+1. "Dumbbells": a pair of small round dumbbells crossed in an X, red heads (#E5484D) and grey handles (#9AA4B2).
+2. "Resistance Bands": three thick looped rubber bands stacked loosely, one green (#3DCB6C), one blue (#1E90FF), one orange (#FF7A1A), with chunky grey handles (#9AA4B2) on the blue one.
+3. "Kettlebell": one fat black kettlebell (#2B2F38) with a thick round handle and a broad orange band around its belly (#FF7A1A).
+4. "Weighted Vest": a puffy sleeveless vest with four bulging pockets on the front, navy (#16213E) with orange zips and straps (#FF7A1A), shown standing as a hollow shell.
+Colors for the whole sheet: #E5484D, #9AA4B2, #3DCB6C, #1E90FF, #FF7A1A, #2B2F38, #16213E.
+
+Sheet layout: one row per item (4 rows), each row showing the SAME item 3 times: front, side, 3/4 front, same size, evenly spaced. Keep every part clearly separated and readable so each item can be rebuilt in 3D with few polygons.
+~~~
+
+### Matériel d'entraînement, paliers 5 à 8 (`ChevillesLestees`, `MedecineBall`, `Traineau`, `BarreOr`)
+
+~~~text
+Create a prop collection sheet of four original training items for a Roblox long jump game, sold at the training gear stand of world 1 ("Beginner Stadium"). They are the best items, from very good to legendary, top to bottom; the last one is golden.
+
+Style: cartoon 3D game assets, chunky exaggerated proportions, simple rounded shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no character, no ground, no shadow.
+
+Items, each about 1 to 3 units big next to a blocky character 5 units tall:
+1. "Ankle Weights": a pair of thick padded ankle cuffs, purple (#9B5CFF) with wide orange velcro straps (#FF7A1A), lying side by side.
+2. "Medicine Ball": one big round heavy ball, red (#E5484D) with two thick black grip bands crossing on top (#2B2F38).
+3. "Push Sled": a low sled with two long parallel runners and two tall upright push handles, blue frame (#1E90FF), stacked with two black weight plates (#2B2F38).
+4. "Golden Bar": a short shiny barbell entirely in gold (#FFC83D) with two big golden plates on each end and small white sparkles around it (#FFFFFF).
+Colors for the whole sheet: #9B5CFF, #FF7A1A, #E5484D, #2B2F38, #1E90FF, #FFC83D, #FFFFFF.
+
+Sheet layout: one row per item (4 rows), each row showing the SAME item 3 times: front, side, 3/4 front, same size, evenly spaced. Keep every part clearly separated and readable so each item can be rebuilt in 3D with few polygons.
+~~~
+
+### Stands de boutique (`stand_chaussures`, `stand_propulseur`, `stand_tenue`, `stand_materiel`)
+
+Un seul kiosque, quatre enseignes : le kiosque garde la même forme, l'auvent et l'enseigne changent selon la famille. Joindre la planche du magasin (`place_magasin`) pour le style.
+
+~~~text
+Create a prop turnaround sheet of an original shop kiosk for a Roblox long jump game: "Gear Stand", a small market stall on the spawn plaza of world 1 ("Beginner Stadium"), where players buy one family of equipment. Same cartoon style as the attached shop.
+
+Style: cartoon 3D game asset, chunky exaggerated proportions, simple shapes with bevelled edges, flat cartoon colors, smooth plastic look, soft studio lighting, pure white background. Low detail, readable from far away and on a phone. Joyful and sporty. No text, no letters, no numbers, no logos, no brand, no people, no ground, no shadow.
+
+Design: a small open kiosk about 10 units wide, 6 deep and 11 high: a wooden counter at the front, four thin posts, and a striped awning on top.
+Main body: a chunky counter in warm light wood (#C98B4E) with a white top board (#FFFFFF); four round white posts; a small back wall with three empty display shelves.
+Awning: a curved fabric awning with broad vertical stripes, alternating white (#FFFFFF) and one family color, ending in a scalloped edge at the front.
+Sign: a big flat cut-out sign standing on the awning, shaped like the item sold, with a thick dark outline (#1B1B2F).
+Show FOUR versions in the bottom row, same kiosk, only the stripe color and the sign change:
+1. Shoes: blue stripes (#1E90FF), sign shaped like a sneaker.
+2. Thrusters: orange stripes (#FF7A1A), sign shaped like a small jetpack.
+3. Outfits: red stripes (#E5484D), sign shaped like a sleeveless jersey.
+4. Training gear: green stripes (#3DCB6C), sign shaped like a dumbbell.
+Colors: #C98B4E, #FFFFFF, #1B1B2F, plus the four family colors.
+
+Sheet layout: top row: the blue version seen from front, left side, back and 3/4 front, same size. Bottom row: the four versions seen 3/4 front, same size, evenly spaced. Keep every part clearly separated and readable (counter, top board, posts, back wall, shelves, awning, scalloped edge, sign) so it can be rebuilt in 3D with few polygons.
+~~~
