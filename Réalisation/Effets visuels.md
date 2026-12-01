@@ -4,15 +4,21 @@ La priorité de finition du jeu, avec les sons ([[Sons et musique]]). Les formes
 
 ## Rareté (sur l'animal, en permanence)
 
-| Rareté | Effet proposé |
+Construits à T-402 (2026-12-01, P2) dans `ReplicatedStorage.Assets.Effets.Raretes`, par `assets/plans/effets_raretes.luau`. Chaque rareté ajoute quelque chose à la précédente, pour qu'on la reconnaisse sans lire :
+
+| Rareté | Effet |
 | --- | --- |
 | Commun | Aucun |
-| Peu commun | Légère lueur verte au sol |
-| Rare | Particules bleues qui montent lentement |
-| Épique | Étincelles violettes et halo |
-| Légendaire | Rayons dorés qui tournent, petites étoiles |
-| Mythique | Aura rose qui pulse, traînée quand il bouge |
-| Secret | Effet unique par animal, couleurs qui changent |
+| Peu commun | Anneau clair au sol, quelques cubes menthe |
+| Rare | Anneau et cubes bleus qui montent, lumière bleue |
+| Épique | Cubes et étoiles violets, halo violet |
+| Légendaire | Rayons dorés qui tournent, halo doré, cubes et étoiles d'or |
+| Mythique | Aura rose qui pulse, cubes roses, traînée quand il bouge |
+| Secret | Couleurs qui changent (cyan, violet, rose), rayons qui tournent à l'envers, étoiles blanches. Un effet propre à chaque secret reste possible plus tard |
+
+Les paillettes sont des carrés (`SquareParticle`), dans l'esprit cubes du jeu. Réglées en plein jour sur l'herbe : un effet trop additif devient blanc et disparaît. Comment les poser sur un animal : [[Contrats]]. À faire par le code (T-404, T-408) : les poser sur les animaux de l'enclos et de la révélation, les réduire au loin et avec « effets réduits ».
+
+Piège de vérification : Studio n'anime les particules que dans le champ de sa **vraie** caméra, fenêtre au premier plan ; `screen_capture` du MCP déplace la caméra un instant et montre souvent des effets vides.
 
 ## Mutations (sur l'animal, en permanence)
 

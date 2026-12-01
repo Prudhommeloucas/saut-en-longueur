@@ -37,6 +37,10 @@ Construits à T-401 (zone 1). Un Model par espèce, nommé par son identifiant (
 - Toutes les Parts sont ancrées et sans collision ; le code qui les fait bouger les désancre ou les soude ([[Animaux]], T-408).
 - Taille de base : environ 4 à 6 studs de haut. Les tailles (Grand à Titan) se font par `Model:ScaleTo`.
 
+## Effets de rareté (`Assets.Effets.Raretes`)
+
+Construits à T-402. Un dossier par rareté, nommé comme l'attribut `Rarete` (`PeuCommun`, `Rare`, `Epique`, `Legendaire`, `Mythique`, `Secret` ; rien pour `Commun`). Pour habiller un animal : cloner **chaque enfant** du dossier dans sa Part `Corps`, puis placer l'Attachment `SolLueur` au sol : `SolLueur.Position = corps.PivotOffset.Position`. Le reste garde sa place (`Aura` au centre du corps, `Paillettes` et `Etoiles` sur sa surface, `TraineeHaut` et `TraineeBas` pour la traînée du Mythique). `Model:ScaleTo` agrandit aussi les effets.
+
 ## Tags de la map
 
 | Tag | Sur quoi | Attributs | État |
