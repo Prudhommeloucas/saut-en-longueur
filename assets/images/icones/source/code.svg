@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><filter id="ombre" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#000" flood-opacity="0.28"/></filter></defs>
+<g filter="url(#ombre)" stroke="#1B1B2F" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-10 128 128)">
+<path d="M34,72 H222 V110 A18,18 0 0 0 222,146 V184 H34 V146 A18,18 0 0 0 34,110 Z" fill="#FF7A1A"/>
+<path d="M172,86 V170" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="10 12"/>
+<path d="M98,100 L106,120 L127,121 L111,134 L116,155 L98,143 L80,155 L85,134 L69,121 L90,120 Z" fill="#FFC83D" stroke-width="6"/>
+<path d="M48,90 H130" fill="none" stroke="#FFFFFF" stroke-width="7" opacity="0.5"/>
+</g>
+</g></svg>

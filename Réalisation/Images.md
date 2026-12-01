@@ -27,6 +27,8 @@ Les sources vont dans `assets/images/`, rangées par dossier (`icones`, `interfa
 | Raretés | Cinq cadres de couleur pour les cases de compagnons |
 | Passes | Une icône par passe ([[Monétisation]]), 512 × 512, imposée par Roblox pour la boutique |
 
+Faites en T-211 (2026-12-01) : 26 icônes (monnaies, stats, menus, actions, boosts), en PNG dans `assets/images/icones/`. Elles sont dessinées en SVG par `assets/images/icones/source/icones.sh`, qui écrit les SVG puis les convertit en PNG avec Edge sans fenêtre (`msedge --headless --screenshot`, fond transparent). Pour changer une icône, modifier le script et le relancer, sans retoucher les PNG à la main. Le trait sombre `#1B1B2F` se lit sur le bleu nuit des écrans grâce à l'ombre portée. Le menu Robux montre des billets, pas le symbole de Roblox.
+
 ## Icônes rendues depuis les modèles
 
 - Un rendu par objet d'[[Équipement]] et par compagnon ([[Compagnons]]), vue de trois quarts.

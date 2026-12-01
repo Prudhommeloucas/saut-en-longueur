@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><filter id="ombre" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#000" flood-opacity="0.28"/></filter></defs>
+<g filter="url(#ombre)" stroke="#1B1B2F" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width="5">
+<path d="M128,138 L224,138 A96,96 0 0 1 195.9,205.9 Z" fill="#FF7A1A"/>
+<path d="M128,138 L195.9,205.9 A96,96 0 0 1 128,234 Z" fill="#FFC83D"/>
+<path d="M128,138 L128,234 A96,96 0 0 1 60.1,205.9 Z" fill="#1E90FF"/>
+<path d="M128,138 L60.1,205.9 A96,96 0 0 1 32,138 Z" fill="#3DCB6C"/>
+<path d="M128,138 L32,138 A96,96 0 0 1 60.1,70.1 Z" fill="#9B5CFF"/>
+<path d="M128,138 L60.1,70.1 A96,96 0 0 1 128,42 Z" fill="#E5484D"/>
+<path d="M128,138 L128,42 A96,96 0 0 1 195.9,70.1 Z" fill="#FFC83D"/>
+<path d="M128,138 L195.9,70.1 A96,96 0 0 1 224,138 Z" fill="#1E90FF"/>
+</g>
+<circle cx="128" cy="138" r="96" fill="none"/>
+<circle cx="128" cy="138" r="18" fill="#FFFFFF" stroke-width="8"/>
+<polygon points="128,62 108,16 148,16" fill="#FFFFFF" stroke-width="10"/>
+</g></svg>

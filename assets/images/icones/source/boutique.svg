@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><filter id="ombre" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#000" flood-opacity="0.28"/></filter></defs>
+<g filter="url(#ombre)" stroke="#1B1B2F" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<path d="M92,96 V74 A36,36 0 0 1 164,74 V96" fill="none" stroke-width="14"/>
+<polygon points="52,94 204,94 218,228 38,228" fill="#FF7A1A"/>
+<polygon points="52,94 204,94 206,116 50,116" fill="#FFA45C" stroke-width="8"/>
+<polygon points="52,94 204,94 218,228 38,228" fill="none"/>
+<circle cx="92" cy="140" r="8" fill="#1B1B2F" stroke="none"/>
+<circle cx="164" cy="140" r="8" fill="#1B1B2F" stroke="none"/>
+<path d="M92,140 C96,176 160,176 164,140" fill="none" stroke-width="9"/>
+</g></svg>

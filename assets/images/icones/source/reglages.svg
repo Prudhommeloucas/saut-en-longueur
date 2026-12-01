@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><filter id="ombre" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#000" flood-opacity="0.28"/></filter></defs>
+<g filter="url(#ombre)" stroke="#1B1B2F" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#9AA4B2">
+<rect x="108" y="18" width="40" height="64" rx="9"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(45 128 128)"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(90 128 128)"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(135 128 128)"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(180 128 128)"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(225 128 128)"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(270 128 128)"/>
+<rect x="108" y="18" width="40" height="64" rx="9" transform="rotate(315 128 128)"/>
+</g>
+<circle cx="128" cy="128" r="80" fill="#9AA4B2"/>
+<circle cx="128" cy="128" r="32" fill="#4A5568"/>
+<path d="M72,110 A58,58 0 0 1 104,74" fill="none" stroke="#FFFFFF" stroke-width="9" opacity="0.55"/>
+</g></svg>

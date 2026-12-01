@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><filter id="ombre" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#000" flood-opacity="0.28"/></filter></defs>
+<g filter="url(#ombre)" stroke="#1B1B2F" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="80,52 176,52 224,100 128,214 32,100" fill="#9B5CFF"/>
+<polygon points="80,52 176,52 152,100 104,100" fill="#C9A6FF" stroke-width="6"/>
+<polygon points="104,100 152,100 128,214" fill="#B48AFF" stroke-width="6"/>
+<polygon points="32,100 104,100 128,214" fill="#7E3FE0" stroke-width="6"/>
+<polygon points="80,52 176,52 224,100 128,214 32,100" fill="none"/>
+<path d="M92,66 L112,66" stroke="#FFFFFF" stroke-width="8" opacity="0.8"/>
+</g></svg>
