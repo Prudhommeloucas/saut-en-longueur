@@ -1,6 +1,6 @@
 # Scripts
 
-> **Code hérité de l'ancien jeu (saut en longueur avec stade et compagnons).** Cette note décrit ce que fait le code resté dans `src/`, pour le trier à la tâche T-300. Le sort proposé pour chaque module est dans [[Architecture du code]]. Les liens vers les notes de l'ancien jeu ne mènent plus nulle part : ces notes sont gardées sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]).
+> **Code hérité de l'ancien jeu (saut en longueur avec stade et compagnons).** Cette note décrit ce que fait le code resté dans `src/`. Trié à T-300 (2026-12-01) : `Anneaux`, `Paliers`, `Recompenses`, `Cadeau`, `TableauQuetes`, `BoutiqueProvisoire` et l'événement `AnneauTraverse` ont été retirés ; ce qui en est dit plus bas ne vaut plus. Le sort proposé pour chaque module est dans [[Architecture du code]]. Les liens vers les notes de l'ancien jeu ne mènent plus nulle part : ces notes sont gardées sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]).
 
 Où se trouve le code aujourd'hui, et ce qu'il fait. Voir [[Projet]] et, pour les règles, [[Architecture du code]].
 

@@ -17,7 +17,6 @@ local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Donnees = require(script.Parent.Donnees)
 local Personnage = require(script.Parent.Personnage)
-local PaliersConfig = require(Config:WaitForChild("Paliers"))
 
 local Boutique = {}
 
@@ -43,10 +42,6 @@ local function appliquer(player: Player)
 end
 
 local function payer(player: Player, prix: number, nom: string): boolean
-	if not PaliersConfig.estOuvert(player, "Boutique") then
-		notif(player, Textes.FERME_BOUTIQUE)
-		return false
-	end
 	local pieces = player.leaderstats["Pièces"]
 	if pieces.Value < prix then
 		notif(player, string.format(Textes.OBJET_MANQUE, Nombres.abreger(prix - pieces.Value), nom))
@@ -219,31 +214,8 @@ local function brancherStand(stand: Instance)
 	end
 end
 
--- Magasin de la place centrale (T-217) : l'invite du comptoir ouvre la boutique du joueur
-local function brancherMagasin(magasin: Instance)
-	-- L'invite se pose sur la pièce « Comptoir » du magasin s'il en a une
-	local prompt = invite(magasin:FindFirstChild("Comptoir", true) or magasin, "PromptBoutique", nil)
-	if not prompt then
-		warn("Magasin sans pièce pour poser une invite :", magasin:GetFullName())
-		return
-	end
-	prompt.ActionText = Textes.MAGASIN_OUVRIR
-	prompt.ObjectText = Textes.MAGASIN_NOM
-	prompt.KeyboardKeyCode = Enum.KeyCode.E
-	prompt.HoldDuration = 0
-	prompt.MaxActivationDistance = 14
-	prompt.Triggered:Connect(function(player)
-		if not PaliersConfig.estOuvert(player, "Boutique") then
-			notif(player, Textes.FERME_BOUTIQUE)
-			return
-		end
-		Remotes.OuvrirBoutique:FireClient(player)
-	end)
-end
-
 function Boutique.demarrer()
 	Map.surChaque("Stand", brancherStand)
-	Map.surChaque("Magasin", brancherMagasin)
 	Remotes.AcheterObjet.OnServerEvent:Connect(function(player, id)
 		if id == "Materiel" then
 			acheterMateriel(player)

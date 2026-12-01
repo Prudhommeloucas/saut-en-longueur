@@ -400,12 +400,6 @@ function Hud.demarrer()
 		end
 	end)
 
-	-- Anneau traversé : « +5 » au-dessus de la tête
-	Remotes.AnneauTraverse.OnClientEvent:Connect(function(pieces)
-		popup(string.format(Textes.ANNEAU_GAIN, Nombres.abreger(pieces)), Color3.fromRGB(255, 220, 80))
-		Audio.pieces()
-	end)
-
 	Remotes.Notif.OnClientEvent:Connect(function(message)
 		finNotif = os.clock() + 3
 		lblNotif.Text = message

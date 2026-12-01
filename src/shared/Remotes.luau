@@ -12,8 +12,6 @@ local EVENEMENTS = {
 	"Reception",
 	-- joueur → serveur : (x: number) le joueur vient de décoller, à cette position X ; le serveur la vérifie et juge l'appel
 	"Appel",
-	-- serveur → joueur : (pieces: number, serie: number) un anneau vient d'être traversé
-	"AnneauTraverse",
 	-- serveur → joueur : (message: string)
 	"Notif",
 	-- joueur → serveur : (actif: boolean), vrai quand la poussée du jetpack démarre
@@ -44,23 +42,6 @@ local EVENEMENTS = {
 	"PorterObjet",
 	-- serveur → joueur : (etat: { possede = { [id] = niveau }, porte = { [famille] = id } })
 	"EquipementEtat",
-	-- serveur → joueur : () ouvrir la boutique (comptoir du magasin de la place centrale, T-217)
-	"OuvrirBoutique",
-	-- serveur → joueur : (id: string, nom: string) une fonction du jeu vient de s'ouvrir (T-204)
-	"Deblocage",
-	-- serveur → joueur : (monde: number, record: number, gemmes: number, pieces: number, recu: boolean) palier franchi
-	"PalierFranchi",
-	-- joueur → serveur : (monde: number, record: number) réclamer la récompense d'un palier franchi
-	"ReclamerPalier",
-	-- serveur → joueur : (etat) quêtes, défis, connexion, cadeaux, roue, coffre, boosts (T-205)
-	"RecompensesEtat",
-	-- joueur → serveur : (action: string, a?, b?) Quete(periode, index), Remplacer(index), Coffre, Defi(compteur, palier),
-	-- Connexion, Cadeau(index), Roue, Groupe, Code(texte)
-	"ActionRecompense",
-	-- serveur → joueur : (index: number, nom: string) case de la roue tirée
-	"ResultatRoue",
-	-- serveur → joueur : (index: number) le cadeau de la place centrale vient de s'ouvrir (T-219), pour l'animer
-	"CadeauOuvert",
 	-- serveur → joueurs : (nom: string, position: Vector3, echelle: number?) effet ponctuel d'Assets.Effets à jouer
 	-- chez chaque joueur (T-111 : ParticleEmitter:Emit sur le serveur ne se voit pas chez les joueurs)
 	"Effet",

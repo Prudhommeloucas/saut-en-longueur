@@ -18,9 +18,6 @@ local EffetsConfig = require(Config:WaitForChild("Effets"))
 local Donnees = require(script.Parent.Donnees)
 local Personnage = require(script.Parent.Personnage)
 local Compagnons = require(script.Parent.Compagnons)
-local Anneaux = require(script.Parent.Anneaux)
-local Recompenses = require(script.Parent.Recompenses)
-local RecompensesConfig = require(Config:WaitForChild("Recompenses"))
 local Textes = require(Config:WaitForChild("Textes"))
 
 local Saut = {}
@@ -200,7 +197,6 @@ local function porteeMax(player: Player): number
 		),
 		gravite = workspace.Gravity,
 		jetpack = Equipement.propulseurDe(player),
-		pousseeAnneaux = Anneaux.pousseeDuSaut(player),
 	})
 end
 
@@ -292,7 +288,6 @@ local function atterrir(player: Player, char: Model, hrp: BasePart, monde: numbe
 		player:SetAttribute("Appel", "")
 		jetpack[player] = nil
 		essaiReception[player] = nil
-		Anneaux.finDuSaut(player)
 		Personnage.activerJetpack(char, false)
 		Remotes.Notif:FireClient(player, Textes.SAUT_REFUSE)
 		task.delay(SautConfig.DELAI_RETOUR, function()
@@ -327,7 +322,6 @@ local function atterrir(player: Player, char: Model, hrp: BasePart, monde: numbe
 			* Compagnons.multiplicateur(player, "Tresorier")
 			* Equipement.piecesDe(player)
 			* Mondes.get(Map.mondeDe(player)).pieces
-			* RecompensesConfig.boost(player, "Pieces")
 			* (infoR and infoR.multiplicateur or 1)
 			* (1 + bonus)
 			* (if parfait then SautConfig.PARFAIT_MULTIPLICATEUR else 1)
@@ -338,7 +332,6 @@ local function atterrir(player: Player, char: Model, hrp: BasePart, monde: numbe
 	appel[player] = nil
 	jetpack[player] = nil
 	player:SetAttribute("Appel", "")
-	Anneaux.finDuSaut(player)
 	if infoR and infoR.annonce then
 		Remotes.Notif:FireAllClients(string.format(Textes.ANNONCE_LEGENDAIRE, player.DisplayName))
 	end
@@ -350,16 +343,6 @@ local function atterrir(player: Player, char: Model, hrp: BasePart, monde: numbe
 		player:SetAttribute("Record", metres)
 		ls["Record (m)"].Value = math.floor(metres)
 	end
-	-- Quêtes et défis (T-205)
-	Recompenses.compter(player, "Sauts")
-	Recompenses.compter(player, "Distance", metres)
-	if idAppel == "Parfait" then
-		Recompenses.compter(player, "Parfaits")
-	end
-	if estRecord then
-		Recompenses.compter(player, "Records")
-	end
-	Recompenses.compter(player, "Serie", Saut.serieDe(player))
 	Remotes.SautResultat:FireClient(player, metres, gain, estRecord, idRare, idAppel, maitrise)
 	effetAtterrissage(hrp.Position, estRecord, hrp.AssemblyLinearVelocity.Magnitude)
 	Personnage.activerJetpack(char, false)

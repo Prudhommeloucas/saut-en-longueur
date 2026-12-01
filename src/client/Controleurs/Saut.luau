@@ -3,7 +3,6 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
-local CollectionService = game:GetService("CollectionService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
@@ -26,10 +25,6 @@ local dernierSaut = 0
 local jetActif = false
 local reculNormal = player.CameraMinZoomDistance -- distance minimale réglée dans StarterPlayer
 local recul = reculNormal
--- Élan vers l'avant gagné aux anneaux pendant le saut en cours (studs/s). Le Humanoid ramène la vitesse
--- horizontale à WalkSpeed en l'air : on la maintient donc à WalkSpeed + élan à chaque image, jusqu'au sol.
-local elanAnneaux = 0
-
 -- Réception : un seul essai par saut, le premier nouvel appui pendant la descente au-dessus du sable
 local essaiFait = false
 local enDescente = false
@@ -80,16 +75,6 @@ local function chaqueImage(dt: number)
 		end
 		Hud.majCarburant(math.min(carburant / infoJetpack.carburant, 1))
 
-		if not enLAir then
-			elanAnneaux = 0
-		elseif elanAnneaux > 0 then
-			local v = hrp.AssemblyLinearVelocity
-			local vx = hum.WalkSpeed + elanAnneaux
-			if v.X < vx then
-				hrp.AssemblyLinearVelocity = Vector3.new(vx, v.Y, v.Z)
-			end
-		end
-
 		-- Champ de vision plus large quand on va vite
 		local cam = workspace.CurrentCamera
 		if cam then
@@ -132,35 +117,6 @@ local function chaqueImage(dt: number)
 	if pousse ~= jetActif then
 		jetActif = pousse
 		Remotes.JetpackEtat:FireServer(pousse)
-	end
-end
-
--- Anneaux : poussée vers le haut et l'avant, une fois par anneau et par saut (le serveur donne les pièces)
-local anneauxPris = {} -- [anneau] = true pendant le saut en cours
-
-local function surAnneau(anneau: BasePart, hit: BasePart)
-	local char = player.Character
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
-	if not (hrp and hum and hit:IsDescendantOf(char)) or hum.FloorMaterial ~= Enum.Material.Air then
-		return
-	end
-	if anneauxPris[anneau] then
-		return
-	end
-	anneauxPris[anneau] = true
-	local poussee = anneau:GetAttribute("Poussee") or SautConfig.ANNEAU_POUSSEE
-	elanAnneaux += poussee / 2
-	local v = hrp.AssemblyLinearVelocity
-	hrp.AssemblyLinearVelocity =
-		Vector3.new(math.max(v.X, hum.WalkSpeed) + poussee / 2, math.max(v.Y, 0) + poussee, v.Z)
-end
-
-local function brancherAnneau(anneau: Instance)
-	if anneau:IsA("BasePart") and anneau:IsDescendantOf(workspace) then
-		anneau.Touched:Connect(function(hit)
-			surAnneau(anneau, hit)
-		end)
 	end
 end
 
@@ -212,18 +168,6 @@ function Saut.demarrer()
 		task.spawn(surPersonnage, player.Character)
 	end
 	RunService.Heartbeat:Connect(chaqueImage)
-
-	CollectionService:GetInstanceAddedSignal("Anneau"):Connect(brancherAnneau)
-	for _, a in CollectionService:GetTagged("Anneau") do
-		brancherAnneau(a)
-	end
-	-- De retour au sol : les anneaux redeviennent disponibles
-	RunService.Heartbeat:Connect(function()
-		local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-		if hum and hum.FloorMaterial ~= Enum.Material.Air and next(anneauxPris) then
-			table.clear(anneauxPris)
-		end
-	end)
 end
 
 return Saut

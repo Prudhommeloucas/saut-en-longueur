@@ -63,12 +63,6 @@ Saut.SAUTS_RARES = {
 	{ id = "Dore", chance = 1 / 100, multiplicateur = 10, annonce = false },
 }
 
--- Anneaux (tag « Anneau ») : valeurs par défaut si l'anneau n'a pas d'attribut Pieces ou Poussee
-Saut.ANNEAU_PIECES = 5
-Saut.ANNEAU_POUSSEE = 20 -- vitesse ajoutée : vers le haut, et la moitié vers l'avant (tenue jusqu'au sol)
-Saut.ANNEAUX_SERIE = 3 -- anneaux traversés dans un même saut pour le bonus
-Saut.ANNEAUX_BONUS_SERIE = 25 -- pièces en plus à la série
-
 -- Réception et maîtrise (T-103) ---------------------------------------------
 -- Réception : appuyer sur Saut (un nouvel appui, pendant la descente) dans les 0,3 s avant le contact.
 -- Un seul essai par saut : le premier appui de la descente.
@@ -96,13 +90,12 @@ Saut.BORNE_MARGE = 1.2
 Saut.BORNE_PLUS = 3 -- m
 
 -- Portée d'un saut, en mètres, sans marge : élan vitesse, vitesse verticale saut × appel, jetpack poussé
--- du début à la fin s'il est donné, poussée des anneaux comptée d'un coup (même règle que le contrôleur Saut).
--- p = { vitesse, saut, gravite, appel?, jetpack = { carburant, poussee, vitesseMontee }?, pousseeAnneaux?,
+-- du début à la fin s'il est donné (même règle que le contrôleur Saut).
+-- p = { vitesse, saut, gravite, appel?, jetpack = { carburant, poussee, vitesseMontee }?,
 --       studsParMetre? }
 function Saut.portee(p): number
 	local dt = 1 / 120
-	local anneaux = p.pousseeAnneaux or 0
-	local vy = p.saut * (p.appel or Saut.APPEL_QUALITES[1].multiplicateur) + anneaux
+	local vy = p.saut * (p.appel or Saut.APPEL_QUALITES[1].multiplicateur)
 	local y, t = 0, 0
 	local carburant = p.jetpack and p.jetpack.carburant or 0
 	repeat
@@ -114,11 +107,11 @@ function Saut.portee(p): number
 		y += vy * dt
 		t += dt
 	until y < 0 or t > 60
-	return (p.vitesse + anneaux / 2) * t / (p.studsParMetre or Saut.STUDS_PAR_METRE)
+	return p.vitesse * t / (p.studsParMetre or Saut.STUDS_PAR_METRE)
 end
 
--- Portée maximale d'un saut, en mètres, pour les stats et l'équipement donnés : le meilleur appel,
--- toute la poussée des anneaux traversés, et le jetpack poussé du début à la fin, puis la marge.
+-- Portée maximale d'un saut, en mètres, pour les stats et l'équipement donnés : le meilleur appel
+-- et le jetpack poussé du début à la fin, puis la marge.
 function Saut.porteeMax(p): number
 	return Saut.portee(p) * Saut.BORNE_MARGE + Saut.BORNE_PLUS
 end

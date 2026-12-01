@@ -10,14 +10,10 @@ local Config = Shared:WaitForChild("Config")
 local OeufsConfig = require(Config:WaitForChild("Oeufs"))
 local CompagnonsConfig = require(Config:WaitForChild("Compagnons"))
 local Textes = require(Config:WaitForChild("Textes"))
-local PaliersConfig = require(Config:WaitForChild("Paliers"))
-local Nombres = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Nombres"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Donnees = require(script.Parent.Donnees)
 local Compagnons = require(script.Parent.Compagnons)
 local Index = require(script.Parent.Index)
-local Recompenses = require(script.Parent.Recompenses)
-local RecompensesConfig = require(Config:WaitForChild("Recompenses"))
 
 local Oeufs = {}
 
@@ -79,13 +75,6 @@ function Oeufs.ouvrir(player: Player, oeufId: string): string?
 	if not (d and oeuf) then
 		return nil
 	end
-	if not PaliersConfig.estOuvert(player, "Compagnons") then
-		notifier(
-			player,
-			string.format(Textes.FERME_COMPAGNONS, Nombres.distance(PaliersConfig.deblocage("Compagnons").record))
-		)
-		return nil
-	end
 	if oeuf.payant and tiragesInterdits[player] ~= false then
 		notifier(player, Textes.OEUF_INTERDIT) -- interdit, ou pas encore vérifié
 		return nil
@@ -116,13 +105,11 @@ function Oeufs.ouvrir(player: Player, oeufId: string): string?
 	end
 
 	-- Éclosion
-	-- Le boost de chance (T-205) double le poids des raretés chanceuses, en plus du bonus de l'index
-	local chance = (1 + Index.chance(player)) * RecompensesConfig.boost(player, "Chance") - 1
+	local chance = Index.chance(player)
 	local espece = Oeufs.tirer(oeufId, chance) :: string
 	local uid = Compagnons.ajouter(player, espece, "Normal")
 	local nouveau = Index.enregistrer(player, espece, "Normal")
 	d.oeufsOuverts += 1
-	Recompenses.compter(player, "Oeufs")
 	Remotes.ResultatOeuf:FireClient(player, {
 		oeuf = oeufId,
 		espece = espece,

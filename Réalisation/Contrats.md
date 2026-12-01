@@ -40,6 +40,8 @@ SoundService
 | `StandVente` | Model du stand de vente | — | prévu |
 | `RetourSpawn` | Part où le joueur réapparaît après un saut | — | prévu |
 
+Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Stand` (stands de l'ancienne boutique), `Incubateur` (œufs), `DecorAnime` (gardé). Les tags `Anneau` et `Magasin` ne sont plus lus depuis T-300.
+
 ## Écrans
 
 `HudPrincipal` (boutons, valeurs en bas à gauche), `BarreSacADos`, `HudSaut` (jauge, compteur, offre de saut chanceux), `PanneauPuissance`, `HudSquat`, `EcranRevelation`, `EcranAnimaux`, `EcranVente`, `EcranChaussures`, `EcranIndex`, `EcranBoutique` (Robux), `EcranHorsLigne` ([[HUD]]). Tous prévus.
@@ -56,3 +58,5 @@ SoundService
 | `PlacesEnclos`, `AnimauxEnclos` | nombres | prévu |
 | `Chaussures` | identifiant de la paire portée | prévu |
 | `TiragesPayantsInterdits` | booléen, d'après `PolicyService` | prévu |
+
+Attributs posés aujourd'hui par le code hérité (à remplacer en phase 3) : `Puissance`, `Vitesse`, `Record`, `Gemmes`, `Materiel`, `Entraine`, `Appel`, `SautRare`, `Serie`, `Equipe`, `TiragesPayantsInterdits` ; événements réseau en place : ceux de `src/shared/Remotes.luau` ([[Scripts]]).

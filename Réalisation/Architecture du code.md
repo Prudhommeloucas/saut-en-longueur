@@ -42,9 +42,9 @@ Côté client : Hud, Saut (jauge, vol, caméra), Squat, Revelation, Enclos, Bout
 
 ## Code hérité de l'ancien jeu
 
-Gardé dans `src/` pour être trié module par module au début de la phase de code. Proposition, à vérifier en lisant chaque module :
+Trié à T-300 (2026-12-01, P2). Les modules retirés sont partis du dépôt (on les retrouve dans l'historique git et sous l'étiquette `ancien-jeu`). Les autres restent en place pour être adaptés ou réécrits par les tâches de la phase 3. Le jeu se lance sans erreur de script dans la copie.
 
-| Module | Sort proposé |
+| Module | Sort |
 | --- | --- |
 | `Util/Map`, `Util/Nombres`, `Util/Effets`, `Util/Apparence`, `Remotes` | Garder |
 | Contrôleurs `Audio`, `Effets`, `DecorAnime` | Garder, adapter |
@@ -53,8 +53,11 @@ Gardé dans `src/` pour être trié module par module au début de la phase de c
 | Services `Compagnons`, `Oeufs`, `Index` ; contrôleurs `Compagnons`, `EcranCompagnons`, `EcranEclosion`, `EcranOeuf` | Adapter : animaux, tirage, révélation, index |
 | Services `Entrainement`, `Stats`, `Personnage` ; contrôleur `Rythme` | Adapter : squats, niveaux, pastille de bonus |
 | Service et contrôleur `Saut` | Réécrire : jauge et vol calculé |
-| `Anneaux`, `Paliers`, `Recompenses`, `Cadeau`, `TableauQuetes`, `BoutiqueProvisoire`, `Hud` | Retirer |
+| Services `Anneaux`, `Paliers`, `Recompenses` ; contrôleurs `Paliers`, `Recompenses`, `Cadeau`, `TableauQuetes`, `BoutiqueProvisoire` ; `Config/Paliers`, `Config/Recompenses` | **Retirés à T-300**, avec leurs appels (garde de la boutique et des œufs, boosts, quêtes comptées), l'invite du magasin, 9 événements réseau et leurs textes |
+| Contrôleur `Hud` | À retirer avec l'ancien contrôleur `Saut` à T-303 : ce dernier l'appelle à chaque image (carburant, distance, appel) |
 | `Config/*` | Réécrire avec les valeurs du nouveau jeu |
+
+Laissé tel quel : les champs de l'ancien profil (`gemmes`, quêtes, paliers…) dans `Config/Donnees`, pour ne rien casser chez les profils existants ; la forme des données se refait à T-301.
 
 ## Règles
 
