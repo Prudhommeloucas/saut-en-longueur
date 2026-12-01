@@ -1,6 +1,6 @@
 # Monétisation
 
-Comment le jeu gagne des Robux, et les règles à respecter. Voir [[Économie]] et [[Vision]]. Les identifiants des passes et produits sont dans [[Registre des produits]].
+Comment le jeu gagne des Robux, et les règles à respecter. Voir [[Économie]] et [[Vision]]. Les identifiants des passes et produits sont dans [[Registre des produits]]. Ce qu'il faut saisir sur le Creator Hub (noms, descriptions, icônes) est dans [[Fiches Creator Hub]].
 
 ## Principes
 
