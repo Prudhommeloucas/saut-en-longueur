@@ -79,6 +79,30 @@ Règles : l'axe de la piste est X, le dessus des sols est à Y = 0, la planche d
 - **Versions Argent et Or** (`Assets.Versions`) : aucun modèle en plus, le code transforme le compagnon cloné. Deux `Configuration` `Argent` et `Or` portent la recette : `Couleur` (Color3), `Melange` (0,6 : part de la couleur mêlée à celle de chaque mesh), `Matiere` (`Metal`), `Medaille` (nom du modèle de médaille), `Garder` (noms des meshes à laisser tels quels : yeux, pupilles, iris, verres, étoiles, bouche ; les meshes en `Neon` ou `Glass` sont aussi gardés). Médailles `medaille_argent` (ruban bleu) et `medaille_or` (ruban rouge, particules `Eclat`) : `PrimaryPart` = `Ruban`, attachment `Accroche` en haut du ruban, à poser sur l'attachment `Cou` du compagnon puis souder à sa `PrimaryPart`.
 - Les identifiants sont ceux des modules de configuration. La tâche de contrats de la phase en publie la liste dans [[Registre des modèles]] avant les tâches de modélisation.
 
+## Monnaies et attributs du joueur liés au saut (posés par le code, phase 1)
+
+Relevé dans le code le 2026-12-01 (T-100). Les écrans lisent ces valeurs, ils ne les écrivent jamais.
+
+| Nom | Type | Posé par | Sens |
+| --- | --- | --- | --- |
+| `leaderstats.Pièces` | IntValue | service `Donnees` | pièces du joueur, modifiées par les services (saut, anneaux, boutique, récompenses) |
+| `Record` | nombre | `Donnees` au chargement, `Saut` à chaque record | meilleure distance en mètres du monde en cours |
+| `Puissance`, `Vitesse` | nombre | `Donnees`, `Entrainement` | stats du joueur ; `Aero` s'y ajoutera au monde 2 (T-404) |
+| `Appel` | texte | service `Saut` | qualité du dernier appel (`Parfait`, `Bon`, `Correct`, `Mordu`), vide hors saut |
+| `SautRare` | texte | `Saut` | `Dore`, `Legendaire` ou vide pendant le saut en cours |
+| `Serie` | nombre | `Saut` | série de réceptions parfaites |
+| `BonusZoneParfait` | nombre | prévu (talents, T-402) | mètres ajoutés à la zone Parfait de la jauge d'appel ; lu par `Saut` et `Hud` |
+| `Monde` | nombre | prévu (T-403) | monde où se trouve le joueur ; absent = monde 1 (`Shared/Util/Map`) |
+
+## Attributs du joueur liés à la progression (posés par le code, phase 2)
+
+| Nom | Type | Posé par | Sens |
+| --- | --- | --- | --- |
+| `Gemmes` | nombre | `Donnees`, `Paliers`, `Recompenses`, `Oeufs`, `Index` | gemmes du joueur |
+| `BoostPieces`, `BoostEntrainement`, `BoostChance` | nombre | `Recompenses` | secondes de boost restantes (0 ou absent : inactif) ; effet dans `Config/Recompenses.BOOSTS` |
+| `Equipe` | texte | `Compagnons` | identifiants des compagnons équipés, séparés par des virgules (phase 3) |
+| `TiragesPayantsInterdits` | booléen | `Oeufs` | les œufs payants sont masqués (règles par pays, phase 3) |
+
 ## Attributs du joueur liés à l'entraînement et à l'équipement (posés par le code, T-202, T-203)
 
 | Attribut | Type | Posé par | Sens |
@@ -99,9 +123,29 @@ Un stand `Stand` avec `Objet` = « Materiel » vend le palier de matériel suiva
 - Une ligne de liste (un objet de boutique, un compagnon) est construite une fois, nommée `ModeleLigne`, et laissée invisible : le code la clone.
 - Aucun `LocalScript` dans `StarterGui`.
 
+Écrans des phases 1 et 2 (noms des éléments dans [[HUD]]) :
+
+| Écran | Phase | Tâche | État au 2026-12-01 |
+| --- | --- | --- | --- |
+| `HudPrincipal` | 1 | T-109 | à construire ; monnaies et stats affichées par le panneau provisoire de `Hud.luau` |
+| `HudSaut` | 1 | T-108 | à construire ; `JaugeAppel`, `TexteQualite`, `IndiceReception`, `TexteSerie` créés provisoirement par `Hud.luau` (dans `HUDSaut`) |
+| `PanneauResultat` | 1 | T-108 | à construire |
+| `HudEntrainement` | 2 | T-209 | à construire ; cercle du rythme provisoire du contrôleur `Rythme` |
+| `EcranBoutique` | 2 | T-209 | à construire ; remplace `BoutiqueProvisoire` sur l'événement `OuvrirBoutique` |
+| `EcranPaliers` | 2 | T-209 | à construire |
+| `EcranJour`, `EcranRoue`, `EcranReglages`, `Notifications` | 2 | T-210 | à construire ; les quêtes sont sur le `TableauQuetes` de la place (`EcranQuetes` abandonné) |
+
+## Événements réseau (créés par le code)
+
+La liste unique est `src/shared/Remotes.luau` : chaque événement y est écrit avec son sens (serveur → joueur ou joueur → serveur) et ses arguments. Le serveur les crée dans `ReplicatedStorage.Remotes`. Un nouvel événement s'ajoute là, pas dans Studio. Au 2026-12-01 :
+
+- Phase 1, le saut : `Appel`, `Reception`, `SautResultat`, `AnneauTraverse`, `JetpackEtat`, `Effet`, `Notif`.
+- Phase 2, la progression : `Rythme`, `RythmeResultat`, `AcheterObjet`, `AmeliorerObjet`, `PorterObjet`, `EquipementEtat`, `OuvrirBoutique`, `Deblocage`, `PalierFranchi`, `ReclamerPalier`, `RecompensesEtat`, `ActionRecompense`, `ResultatRoue`, `CadeauOuvert`.
+- Phase 3, les compagnons : `CompagnonsEtat`, `EquiperCompagnon`, `EquiperMeilleurs`, `OuvrirOeuf`, `ResultatOeuf`, `Fusionner`, `IndexEtat`.
+
 ## Sons (choisis et publiés, lus par le code)
 
-Chaque son a un identifiant texte (`saut_appel_parfait`) listé dans [[Sons et musique]]. Celui qui publie le son inscrit l'identifiant d'asset dans [[Registre des sons]] et le reporte dans `Config/Sons` (ou laisse le report à la tâche de branchement).
+Chaque son a un identifiant texte (`saut_appel_parfait`) listé dans [[Sons et musique]]. Celui qui publie le son inscrit l'identifiant d'asset dans [[Registre des sons]] et le reporte dans `Config/Sons` (ou laisse le report à la tâche de branchement). Les identifiants des phases 1 et 2 sont préremplis dans le registre (T-100, T-200), à l'état `à trouver`. Attention : les quatre sons déjà en place ont dans `Config/Sons` une clé différente de leur identifiant (`reception_sable` → `Atterrissage`, `propulseur_soda` → `Jetpack`, `pieces` → `Pieces`, `record` → `Record`).
 
 ## Comment avancer sans s'attendre
 

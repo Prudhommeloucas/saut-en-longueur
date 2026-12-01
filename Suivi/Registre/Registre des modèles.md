@@ -6,7 +6,17 @@ Un modèle par ligne, dès qu'il est dans la place. Celui qui range le modèle l
 
 La tâche de contrats de chaque phase (T-100, T-200…) publie ici la liste des identifiants dont le code a besoin (équipement, compagnons, œufs). Le nom du modèle dans Studio doit être exactement cet identifiant.
 
-Rien pour l'instant : la liste de la phase 1 arrive avec la tâche T-101.
+Phases 1 et 2 (T-100, T-200, relevé dans `Config/Equipement` le 2026-12-01) :
+
+| Identifiant | Rangement | Famille, attache | État |
+| --- | --- | --- | --- |
+| `chaussures_ressorts`, `chaussures_turbo`, `chaussures_reaction` | `Assets.Equipement` | Chaussures, `Pieds` | livrés (provisoires) |
+| `propulseur_soda`, `propulseur_extincteur`, `propulseur_reacteur` | `Assets.Equipement` | Propulseur, `Dos` | livrés (provisoires) |
+| `tenue_club`, `tenue_regionale`, `tenue_champion` | `Assets.Equipement` | Tenue, `Torse` | à faire (T-207) |
+| Matériel : `Halteres`, `Elastiques`, `Kettlebell`, `GiletLeste`, `ChevillesLestees`, `MedecineBall`, `Traineau`, `BarreOr` | `Assets.Equipement` | aucune attache : objet de décor posé sur le stand ou dans la salle | à faire (T-207) ; noms = `id` de `Config/Equipement.MATERIEL`, pas encore lus par le code |
+| Stands `Chaussures`, `Propulseur`, `Tenue`, `Materiel` | posés dans `Monde1.Boutique`, tag `Stand` ([[Contrats]]) | — | Parts provisoires, à remplacer par des Models (T-207) |
+
+Phase 3 : compagnons (`Config/Compagnons.ESPECES`) et œufs (`Config/Oeufs`), tous livrés ci-dessous.
 
 ## Modèles livrés
 
