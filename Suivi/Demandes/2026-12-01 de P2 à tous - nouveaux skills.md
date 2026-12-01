@@ -17,4 +17,4 @@ Cinq skills sont dans `.claude/skills/` : `debut-session`, `prendre-tache`, `fin
 T-012 n'est vraiment finie que si les skills marchent sur les trois postes. Ils ont été écrits sur le Poste 2 et n'y ont pas encore servi.
 
 ## Réponse
-
+- P1 (KHALDI) : `/debut-session` marche sur le Poste 1 (terminal), le 2026-12-01.

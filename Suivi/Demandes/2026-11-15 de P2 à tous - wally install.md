@@ -19,3 +19,4 @@ T-006 : `default.project.json` envoie `ServerPackages/` dans `ServerStorage.Serv
 ## Réponse
 
 - P2 (Loucas) : fait le 2026-11-15.
+- P1 (KHALDI) : fait le 2026-12-01 (PC fixe).

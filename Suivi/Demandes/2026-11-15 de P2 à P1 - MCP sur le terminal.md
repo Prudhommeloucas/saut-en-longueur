@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-11-15
 tache: T-001
 ---
@@ -17,4 +17,4 @@ T-001 est cochée pour la partie outils (`rokit.toml`). Reste le branchement des
 Sans ces MCP, Claude ne peut piloter ni Studio ni Blender depuis ton terminal (constructions, imports, tests de jeu).
 
 ## Réponse
-
+- P1 (KHALDI) : fait. MCP Roblox Studio et Blender connectés au terminal (`claude mcp list`), `rokit install` fait ; vérifié de nouveau sur le PC fixe le 2026-12-01.

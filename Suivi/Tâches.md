@@ -8,7 +8,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 - [x] T-001 Réorganisation du projet (2026-12-01, P1)
 - [x] T-002 Dépôt git partagé (2026-12-01, P1 ; dépôt de l'équipe `Prudhommeloucas/saut-en-longueur`)
-- [ ] T-003 Installation du Poste 1 — sur l'ordinateur principal
+- [x] T-003 Installation du Poste 1 (2026-12-01, P1 ; PC fixe : outils, MCP Studio et Blender, place du groupe ouverte)
 - [x] T-003 Installation du Poste 2 (2026-11-17, P2 ; Rojo, Selene, StyLua, Wally, MCP Roblox Studio et Blender)
 - [x] T-004 Expérience Roblox — Humain (2026-11-15, P2 ; groupe OGC Studio, numéros dans [[Lancement]])
 - [x] T-005 Captures des références — Humain (2026-12-01, P1, dossier `inspiration/`)

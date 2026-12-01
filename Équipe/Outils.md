@@ -12,7 +12,7 @@ Logiciels, connecteurs et skills utiles au projet, classés par type de tâche. 
 | Roblox Studio, extension Rojo de Studio | Installés |
 | Blender 5.2 | Installé |
 | Obsidian | Installé, coffre ouvert |
-| PC fixe (vérifié le 2026-12-01) | Tous les outils ci-dessus répondent, `wally install` fait, copie personnelle dans `copies/Lance-toi.rbxl`, déclencheur `SessionStart` (`git pull`) dans `.claude/settings.json` |
+| PC fixe (vérifié le 2026-12-01) | Tous les outils ci-dessus répondent, `wally install` fait, place du groupe (n° 72697603408670) ouverte et vue par le MCP, extension Blender en version 2.1, déclencheur `SessionStart` (`git pull`) dans `.claude/settings.json` |
 | MCP Roblox Studio | Branché sur Claude Code en terminal le 2026-11-26 (`%LOCALAPPDATA%\Roblox\mcp.bat`), connecté |
 | MCP Blender | Branché le 2026-11-26 avec `uvx blender-mcp`. Sur ce poste, uv refuse le certificat de PyPI (antivirus qui inspecte le trafic) : il faut l'option `--system-certs` (`uvx --system-certs blender-mcp`). Extension « MCP for Blender » mise à jour avec `PYTHONIOENCODING=utf-8 uvx --system-certs mcp-for-blender install-addon` (sans la variable, la commande plante en affichant son message) ; elle s'installe dans `blender_mcp.py`, l'ancien `blender_mcp_addon.py` est à désactiver |
 

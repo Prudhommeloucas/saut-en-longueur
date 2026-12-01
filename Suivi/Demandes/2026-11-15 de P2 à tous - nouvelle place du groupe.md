@@ -25,3 +25,4 @@ Condition de fin de T-002 (« les trois membres ouvrent la place en même temps 
 ## Réponse
 
 - P2 (Loucas) : ouverte le 2026-11-15.
+- P1 (KHALDI) : ouverte le 2026-12-01.
