@@ -14,6 +14,9 @@ local Z_COULOIR = 160 -- bord -Z du sol du couloir
 local LARGEUR = 80 -- largeur du couloir
 local H_MUR_SPAWN = 80
 local H_MUR_COULOIR = 60
+-- Décalage de toute la map. Place partagée : Z + 1000 tant que l'ancien jeu (Workspace.Mondes) occupe l'origine ;
+-- à remettre à zéro après T-007.
+local DECALAGE = Vector3.new(0, 0, 1000)
 
 local function rgb(hex)
 	return Color3.fromHex(hex)
@@ -50,7 +53,7 @@ local function bloc(parent, nom, x, z, sx, sz, y0, h, couleur)
 	p.Name = nom
 	p.Anchored = true
 	p.Size = Vector3.new(sx, h, sz)
-	p.CFrame = CFrame.new(x + sx / 2, y0 + h / 2, z + sz / 2)
+	p.CFrame = CFrame.new(Vector3.new(x + sx / 2, y0 + h / 2, z + sz / 2) + DECALAGE)
 	p.Color = couleur
 	p.Material = Enum.Material.Plastic
 	p.TopSurface = Enum.SurfaceType.Studs
@@ -119,7 +122,7 @@ do
 	sl.Name = "Spawn"
 	sl.Anchored = true
 	sl.Size = Vector3.new(30, 1, 30)
-	sl.CFrame = CFrame.new(106 + 15, 0.5, 184 + 15)
+	sl.CFrame = CFrame.new(Vector3.new(106 + 15, 0.5, 184 + 15) + DECALAGE)
 	sl.Color = BLANC
 	sl.TopSurface = Enum.SurfaceType.Studs
 	sl.Neutral = true

@@ -7,6 +7,7 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 - 1 unité = 1 stud. **X** le long du couloir (vers +X), **Z** en travers, **Y** vers le haut.
 - Origine (0, 0, 0) : coin intérieur du spawn, côté -X -Z, au niveau du sol (le dessus du sol est à Y = 0).
 - Positions : coin de la forme côté -X -Z, vue de dessus. Taille : X × Z.
+- Dans la place partagée, toute la map est **décalée de Z + 1000** (constante `DECALAGE` du script) tant que l'ancien jeu occupe l'origine ; à remettre à zéro après T-007.
 
 ## Spawn (biome plaine)
 
