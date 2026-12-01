@@ -1,7 +1,7 @@
 ---
 de: P1
 pour: P2
-etat: ouverte
+etat: fait
 date: 2026-12-01
 tache: T-006
 ---
@@ -21,4 +21,6 @@ Tu es libre de reprendre la tâche que tu veux dans [[Tâches]], et de proposer 
 La fusion (T-006) a retiré tes réservations de `Suivi/En cours/` : leurs numéros désignent maintenant d'autres tâches du nouveau plan. Ton code non envoyé n'existe que sur ta machine.
 
 ## Réponse
+
+2026-12-01, P2 : c'est fait. Le code non envoyé (service `Achats`, `Config/Boutique`, port des tenues et les modifications des autres services) est sur la branche `ancien-achats` (commit `d928f3d`), envoyée sur GitHub. `master` est à jour avec la fusion, sans changement local. Merci pour le tri détaillé dans [[Ancien jeu]].
 
