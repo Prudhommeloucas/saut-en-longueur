@@ -99,17 +99,17 @@ Les Postes 2 et 3 installent Rokit et l'extension Rojo à la tâche T-003, puisq
 | Connecteur Google Drive | Stockage des fichiers trop lourds pour git (vidéos, sources audio longues) |
 | Connecteur Todoist ou Google Agenda (facultatif) | Rappels personnels ; le suivi officiel reste dans Obsidian |
 
-## Skills du projet à créer (tâche T-012)
+## Skills du projet (tâche T-012)
 
-Rangés dans `.claude/skills/` et partagés par git, ils donnent les mêmes gestes aux trois postes, quel que soit le genre de la tâche.
+Rangés dans `.claude/skills/<nom>/SKILL.md` et partagés par git, ils donnent les mêmes gestes aux trois postes, quel que soit le genre de la tâche. Claude les charge au début d'une session : après un `git pull` qui en apporte un nouveau, ouvrir une nouvelle session. On les appelle en tapant `/prendre-tache`, ou en le disant avec ses mots (« je prends T-105 »). Ils renvoient aux notes au lieu de recopier les règles : une règle se corrige dans la note, pas dans le skill.
 
-| Skill | Ce qu'il fait |
-| --- | --- |
-| `debut-session` | Met le dépôt à jour, lit le poste, les réservations en cours et les demandes, propose des tâches libres |
-| `prendre-tache` | Vérifie qu'une tâche est libre et ses dépendances faites, crée la réservation et l'envoie aussitôt |
-| `fin-tache` | Coche [[Tâches]], met à jour journal, notes et registres, supprime la réservation, envoie sur GitHub, synchronise la place si du code a changé |
-| `sync-place` | Vérifie que le dépôt est à jour et propre, puis guide la synchronisation Rojo de la place partagée |
-| `demande` | Crée une demande à un autre poste ou à tous, au bon format |
+| Skill | Ce qu'il fait | État |
+| --- | --- | --- |
+| `debut-session` | Met le dépôt à jour, lit le poste, les réservations en cours et les demandes, propose des tâches libres | fait (2026-12-01) |
+| `prendre-tache` | Vérifie qu'une tâche est libre et ses dépendances faites, crée la réservation et l'envoie aussitôt | fait (2026-12-01) |
+| `fin-tache` | Coche [[Tâches]], met à jour journal, notes et registres, supprime la réservation, envoie sur GitHub, synchronise la place si du code a changé | fait (2026-12-01) |
+| `sync-place` | Vérifie que le dépôt est à jour et propre, puis guide la synchronisation Rojo de la place partagée | fait (2026-12-01) |
+| `demande` | Crée une demande à un autre poste ou à tous, au bon format, ou y répond | fait (2026-12-01) |
 | `modele-3d` | Déroule la chaîne Blender → export → import → registre, avec ses vérifications |
 | `ecran-hud` | Construit un écran selon [[HUD]] et [[Contrats]], avec captures sur trois tailles |
 | `son` | Cherche trois candidats, teste, inscrit le son retenu |
