@@ -45,7 +45,7 @@ Un sol d'une autre couleur à l'entrée du couloir. Le joueur qui y entre voit a
 
 ## Zones
 
-Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Les cinq premières restent au sol, les cinq suivantes montent dans le ciel puis dans l'espace : le joueur sent qu'il saute de plus en plus loin.
+Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Tous les biomes restent **simples et naturels**, sans fantaisie (D-23). Le couloir descend en escalier, 3 studs par sous-zone : le joueur voit loin devant lui.
 
 Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleur de murs, une couleur d'accent) et **beaucoup de petits modèles** qui lui sont propres, pour qu'on le reconnaisse au premier coup d'œil, même en plein vol. Les modèles restent en cubes à studs, comme dans les captures.
 
@@ -55,13 +55,12 @@ Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleu
 | 2 | Désert | sable / sable clair | grès orange | turquoise | cactus, palmiers, dunes, crânes, petites pyramides, oasis |
 | 3 | Banquise | blanc / bleu glace | glace bleue, neige au sommet | bleu nuit | sapins enneigés, igloos, blocs de glace, stalactites, bonhommes de neige |
 | 4 | Volcan | basalte gris foncé / rouge brique | roche noire, veines de lave | orange lave | rivières de lave, geysers, rochers fumants, os, obsidienne |
-| 5 | Nuages | blanc / bleu ciel pâle | nuages en cubes | or | colonnes, montgolfières, arcs-en-ciel, îlots flottants |
-| 6 | Bonbons | rose / violet pastel | gaufrette et chocolat | menthe | sucettes, sucres d'orge, gâteaux, guimauves |
-| 7 | Orage | violet sombre / gris ardoise | nuages noirs | jaune éclair | éclairs, paratonnerres, tourbillons, pluie |
-| 8 | Cristaux | turquoise / mauve | roche cristalline | rose néon | cristaux géants, aurore, champignons lumineux |
-| 9 | Lune | gris lunaire / gris clair | roche grise criblée de cratères | blanc | cratères, fusée, drapeau, satellites, rochers flottants |
-| 10 | Galaxie | bleu nuit / violet étoilé | vide étoilé | cyan | planètes, anneaux, étoiles, comètes, nébuleuses |
-| Plus tard | Forêt, jungle, marais, canyon… | | | | |
+| 5 | Forêt | vert sapin / vert moyen | terre sombre, herbe foncée | brun | grands arbres en cubes, souches, champignons, fougères, rochers moussus |
+| 6 | Savane | ocre jaune / paille | terre ocre, herbe sèche | orange | acacias, hautes herbes, termitières, rochers plats |
+| 7 | Jungle | vert vif / vert émeraude | terre brune, herbe dense | rouge fleur | palmiers, lianes, grandes feuilles, fleurs, cascades |
+| 8 | Marais | vert olive / kaki | boue, herbe olive | vert d'eau | roseaux, nénuphars, troncs morts, flaques |
+| 9 | Canyon | terre cuite / orange clair | roche rouge en strates | sable | piliers rocheux, arches, buissons secs, cactus bas |
+| 10 | Montagne | gris roche / gris clair | roche grise, neige au sommet | bleu glace | sapins, rochers, plaques de neige, petits cairns || Plus tard | Plage, prairie fleurie, toundra, grottes… | | | | |
 
 Beaucoup de détails, mais le jeu doit tourner sur téléphone : modèles réutilisés d'une sous-zone à l'autre, peu de pièces par modèle, et chargement par distance (`StreamingEnabled`) ; à vérifier dès la construction de la zone 1 (T-202).
 
@@ -69,4 +68,6 @@ Beaucoup de détails, mais le jeu doit tourner sur téléphone : modèles réuti
 
 - Chaque sous-zone est une Part marquée par un tag et des attributs ([[Contrats]]) : on ajoute une zone sans toucher au code.
 - Le décor du couloir est riche mais économe (voir plus haut) : le joueur le traverse très vite et le jeu doit tourner sur téléphone.
-- Style de tous les sols : **damier à deux tons avec texture de studs**, comme dans les captures de `inspiration/`. Murs en damier aussi, avec un sommet en gradins de la couleur du biome.
+- Style : **damier à deux tons de 4 studs** sur les sols et les murs, surface à studs, comme dans les captures de `inspiration/` (texture `damier`, [[Registre des images]]).
+- **Spawn surélevé** de 22 studs au-dessus du début du couloir. **Murs en deux étages** : au-dessus des 3/4 de la hauteur, le mur recule de 8 studs. L'herbe (ou le sable, la neige) des sommets déborde d'1 stud sur le mur, avec des coulures.
+- **Couloir en escalier** : chaque sous-zone est 3 studs plus bas que la précédente, et commence par une **bande blanc sablé** de 2 studs. Valeurs exactes dans `assets/plans/Plan de la map.md`.
