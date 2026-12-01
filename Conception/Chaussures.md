@@ -6,7 +6,7 @@ Les chaussures remplacent la nourriture et les arcs des références : elles dé
 
 - Achetées en pièces au **stand de chaussures** du spawn ([[Map]]). Le joueur en porte une paire ; une paire achetée est portée tout de suite, et on peut remettre une autre paire possédée.
 - Fenêtre du stand : une rangée de cartes qui défile, une par paire, avec son nom, sa rareté, son modèle, la sous-zone visée et un gros bouton « Acheter » (avec le prix) ou « Porter » ([[HUD]]).
-- **Une paire par sous-zone** : trois paires par zone, quinze pour cinq zones. La paire n° 4 est « faite pour » la sous-zone 1 de la zone 2, et ainsi de suite.
+- **Une paire par sous-zone** : trois paires par zone, trente pour dix zones (D-21). La paire n° 4 est « faite pour » la sous-zone 1 de la zone 2, et ainsi de suite.
 - La première paire est gratuite.
 
 ## Effet sur le tirage

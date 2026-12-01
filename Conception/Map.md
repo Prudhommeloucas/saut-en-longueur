@@ -44,18 +44,28 @@ Un sol d'une autre couleur à l'entrée du couloir. Le joueur qui y entre voit a
 
 ## Zones
 
-Biomes proposés, à choisir et à ordonner librement. Le lancement vise 5 zones, soit 15 sous-zones et 40 animaux, plus 5 secrets.
+Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Les cinq premières restent au sol, les cinq suivantes montent dans le ciel puis dans l'espace : le joueur sent qu'il saute de plus en plus loin.
 
-| Zone | Biome |
-| --- | --- |
-| 1 | Plaine (comme le spawn) |
-| 2 | Forêt |
-| 3 | Désert |
-| 4 | Banquise |
-| 5 | Volcan |
-| Plus tard | Marais, canyon, jungle, nuages, espace… |
+Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleur de murs, une couleur d'accent) et **beaucoup de petits modèles** qui lui sont propres, pour qu'on le reconnaisse au premier coup d'œil, même en plein vol. Les modèles restent en cubes à studs, comme dans les captures.
+
+| Zone | Biome | Damier du sol | Murs | Accent | Détails (modèles) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Plaine (comme le spawn) | vert vif / vert clair | terre brune en damier, herbe en gradins | jaune | arbres en cubes, buissons, fleurs, souches, rochers, clôtures |
+| 2 | Désert | sable / sable clair | grès orange | turquoise | cactus, palmiers, dunes, crânes, petites pyramides, oasis |
+| 3 | Banquise | blanc / bleu glace | glace bleue, neige au sommet | bleu nuit | sapins enneigés, igloos, blocs de glace, stalactites, bonhommes de neige |
+| 4 | Volcan | basalte gris foncé / rouge brique | roche noire, veines de lave | orange lave | rivières de lave, geysers, rochers fumants, os, obsidienne |
+| 5 | Nuages | blanc / bleu ciel pâle | nuages en cubes | or | colonnes, montgolfières, arcs-en-ciel, îlots flottants |
+| 6 | Bonbons | rose / violet pastel | gaufrette et chocolat | menthe | sucettes, sucres d'orge, gâteaux, guimauves |
+| 7 | Orage | violet sombre / gris ardoise | nuages noirs | jaune éclair | éclairs, paratonnerres, tourbillons, pluie |
+| 8 | Cristaux | turquoise / mauve | roche cristalline | rose néon | cristaux géants, aurore, champignons lumineux |
+| 9 | Lune | gris lunaire / gris clair | roche grise criblée de cratères | blanc | cratères, fusée, drapeau, satellites, rochers flottants |
+| 10 | Galaxie | bleu nuit / violet étoilé | vide étoilé | cyan | planètes, anneaux, étoiles, comètes, nébuleuses |
+| Plus tard | Forêt, jungle, marais, canyon… | | | | |
+
+Beaucoup de détails, mais le jeu doit tourner sur téléphone : modèles réutilisés d'une sous-zone à l'autre, peu de pièces par modèle, et chargement par distance (`StreamingEnabled`) ; à vérifier dès la construction de la zone 1 (T-202).
 
 ## Règles
 
 - Chaque sous-zone est une Part marquée par un tag et des attributs ([[Contrats]]) : on ajoute une zone sans toucher au code.
-- Le décor du couloir reste léger : le joueur le traverse très vite et le jeu doit tourner sur téléphone.
+- Le décor du couloir est riche mais économe (voir plus haut) : le joueur le traverse très vite et le jeu doit tourner sur téléphone.
+- Style de tous les sols : **damier à deux tons avec texture de studs**, comme dans les captures de `inspiration/`. Murs en damier aussi, avec un sommet en gradins de la couleur du biome.

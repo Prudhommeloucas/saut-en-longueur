@@ -26,10 +26,10 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-18 | 2026-12-01 | Les noms des raretés, mutations et tailles de [[Animaux]] sont fixés tels quels. Leurs chances et valeurs restent à régler (T-104, T-308). |
 | D-19 | 2026-12-01 | Enclos : **10 places au départ, + 2 par agrandissement** ([[Enclos]]). Le prix des agrandissements se fixe à T-104. |
 | D-20 | 2026-12-01 | Joueurs par serveur : 5, déjà fixé par D-09 (un enclos par joueur). |
+| D-21 | 2026-12-01 | **10 zones au lancement** : plaine, désert, banquise, volcan, nuages, bonbons, orage, cristaux, lune, galaxie. Chacune a sa colorimétrie et beaucoup de modèles de détail ; sols et murs en damier à texture de studs ([[Map]]). Conséquences : 80 animaux et 10 secrets (T-102), 30 paires de chaussures (T-103), rythme à prévoir jusqu'à la zone 10 (T-104), zones 2 à 10 en phase 6. Choix de KHALDI (P1). |
 
 ## Questions ouvertes
 
 | Question | Proposition |
 | --- | --- |
-| Biomes et ordre des zones | Plaine, forêt, désert, banquise, volcan ([[Map]]) ; à trancher à T-101 |
 | Sauvegarde : celle du jeu terminé de l'utilisateur, ou ProfileStore déjà en place ? | À trancher à T-301 ([[Architecture du code]]) |

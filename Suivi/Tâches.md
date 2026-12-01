@@ -17,7 +17,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 ## Phase 1 — Conception chiffrée
 
-- [ ] T-101 Biomes et ordre des zones
+- [x] T-101 Biomes et ordre des zones (2026-12-01, P1 ; 10 zones, D-21)
 - [ ] T-102 Liste des animaux
 - [ ] T-103 Noms des chaussures et des charges
 - [ ] T-104 Valeurs de départ (tableur)
@@ -64,7 +64,12 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-602 Zone 3
 - [ ] T-603 Zone 4
 - [ ] T-604 Zone 5
-- [ ] T-605 Rééquilibrage
+- [ ] T-605 Zone 6
+- [ ] T-606 Zone 7
+- [ ] T-607 Zone 8
+- [ ] T-608 Zone 9
+- [ ] T-609 Zone 10
+- [ ] T-610 Rééquilibrage
 
 ## Phase 7 — Monétisation
 

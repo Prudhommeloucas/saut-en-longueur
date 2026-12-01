@@ -43,8 +43,8 @@ Aucun code dans cette phase.
 
 | N° | Tâche | Taille | Dépend de | Terminé quand |
 | --- | --- | --- | --- | --- |
-| T-101 | Choisir les cinq biomes et leur ordre ([[Map]]) | P | — | Tableau des zones rempli |
-| T-102 | Liste des animaux : huit par zone (3, 2, 3) et un secret par zone, avec rang et rareté ([[Animaux]]) | M | T-101 | 45 animaux listés |
+| T-101 | Choisir les dix biomes et leur ordre ([[Map]]) | P | — | Tableau des zones rempli |
+| T-102 | Liste des animaux : huit par zone (3, 2, 3) et un secret par zone, avec rang et rareté ([[Animaux]]) | G | T-101 | 90 animaux listés (10 zones) |
 | T-103 | Noms des quinze paires de chaussures et des charges de squat ([[Chaussures]], [[Entraînement]]) | P | T-101 | Listes écrites |
 | T-104 | Valeurs de départ dans un tableur : revenus des espèces, prix, expérience par niveau, longueur des zones ([[Économie]]) | M | T-102, T-103 | Le tableur donne le rythme visé de la première heure |
 | T-105 | Trancher les questions ouvertes de [[Décisions]] (nom du jeu, joueurs par serveur, retour au spawn) | P | — | Décisions écrites |
@@ -98,8 +98,8 @@ La priorité de finition du jeu ([[Effets visuels]], [[Sons et musique]]).
 
 | N° | Tâche | Taille | Dépend de | Terminé quand |
 | --- | --- | --- | --- | --- |
-| T-601 à T-604 | Une tâche par zone (2 à 5) : décor du biome, animaux, chaussures, sons d'ambiance | M chacune | Phase 4 | La zone se joue, ses animaux ont leurs effets et leurs sons |
-| T-605 | Rééquilibrage sur les cinq zones | M | T-601 à T-604 | Rythme visé tenu jusqu'à la zone 5 |
+| T-601 à T-609 | Une tâche par zone (2 à 10) : décor du biome, animaux, chaussures, sons d'ambiance | M chacune | Phase 4 | La zone se joue, ses animaux ont leurs effets et leurs sons |
+| T-610 | Rééquilibrage sur les dix zones | M | T-601 à T-609 | Rythme visé tenu jusqu'à la zone 10 |
 
 ## Phase 7 — Monétisation
 
