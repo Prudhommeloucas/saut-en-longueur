@@ -28,6 +28,15 @@ SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
 ```
 
+## Modèles d'animaux (`Assets.Animaux`)
+
+Construits à T-401 (zone 1). Un Model par espèce, nommé par son identifiant (sans accent ni espace : `Poussin`, `Ane`, `LapinCornu`…).
+
+- `PrimaryPart` = la Part `Corps`. Le **pivot du modèle est au sol**, sous le centre du corps : `modele:PivotTo(cf)` pose l'animal sur ses pattes. L'animal **regarde vers -Z** (le `LookVector` du pivot).
+- Attributs du Model : `Espece` (identifiant), `Zone` (nombre), `Rang` (1 à 8, 0 pour le secret), `Rarete` (`Commun`, `PeuCommun`, `Rare`, `Epique`, `Legendaire`, `Mythique`, `Secret`).
+- Toutes les Parts sont ancrées et sans collision ; le code qui les fait bouger les désancre ou les soude ([[Animaux]], T-408).
+- Taille de base : environ 4 à 6 studs de haut. Les tailles (Grand à Titan) se font par `Model:ScaleTo`.
+
 ## Tags de la map
 
 | Tag | Sur quoi | Attributs | État |

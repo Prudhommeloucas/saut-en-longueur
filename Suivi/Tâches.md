@@ -43,7 +43,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 ## Phase 4 — Animaux, effets, sons
 
-- [ ] T-401 Modèles des animaux de la zone 1
+- [x] T-401 Modèles des animaux de la zone 1 (2026-12-01, P2)
 - [ ] T-402 Effets des raretés
 - [ ] T-403 Effets des mutations et des tailles
 - [ ] T-404 Révélation

@@ -20,7 +20,7 @@ Raretés dans l'ordre : Commun, Peu commun, Rare, Épique, Légendaire, Mythique
 
 ## Liste des espèces
 
-Fixée à T-102 (2026-12-01, P2, validée par Loucas). 80 animaux et 10 secrets. Les identifiants de `Config` (sans accents ni espaces) se donnent à la phase de code ; les noms anglais à la traduction (T-802).
+Fixée à T-102 (2026-12-01, P2, validée par Loucas). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
 
 | Zone | Sous-zone 1 (rangs 1, 2, 3) | Sous-zone 2 (rangs 4, 5) | Sous-zone 3 (rangs 6, 7, 8) | Secret |
 | --- | --- | --- | --- | --- |

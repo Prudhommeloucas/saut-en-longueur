@@ -4,6 +4,17 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 
 | Identifiant | Emplacement dans la place | Nombre de Parts | Planche ([[Claude Design]]) | État |
 | --- | --- | --- | --- | --- |
+| `Poussin` | `ReplicatedStorage.Assets.Animaux.Poussin` | 17 | Animaux de la zone 1 | en cours |
+| `Lapin` | `ReplicatedStorage.Assets.Animaux.Lapin` | 19 | Animaux de la zone 1 | en cours |
+| `Mouton` | `ReplicatedStorage.Assets.Animaux.Mouton` | 20 | Animaux de la zone 1 | en cours |
+| `Cochon` | `ReplicatedStorage.Assets.Animaux.Cochon` | 20 | Animaux de la zone 1 | en cours |
+| `Vache` | `ReplicatedStorage.Assets.Animaux.Vache` | 19 | Animaux de la zone 1 | en cours |
+| `Ane` | `ReplicatedStorage.Assets.Animaux.Ane` | 19 | Animaux de la zone 1 | en cours |
+| `Cheval` | `ReplicatedStorage.Assets.Animaux.Cheval` | 20 | Animaux de la zone 1 | en cours |
+| `Cerf` | `ReplicatedStorage.Assets.Animaux.Cerf` | 20 | Animaux de la zone 1 | en cours |
+| `LapinCornu` | `ReplicatedStorage.Assets.Animaux.LapinCornu` | 19 | Animaux de la zone 1 | en cours |
+
+Animaux de la zone 1 construits le 2026-12-01 (T-401, P2) par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
 
 États : `en cours`, `en jeu`, `à refaire`.
 
