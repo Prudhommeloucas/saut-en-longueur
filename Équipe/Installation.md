@@ -39,8 +39,7 @@ La première fois, Claude fait ces vérifications de lui-même en suivant [[Prem
         "hooks": [
           {
             "type": "command",
-            "command": "git",
-            "args": ["pull", "--rebase", "--autostash"],
+            "command": "git pull --rebase --autostash",
             "timeout": 60,
             "statusMessage": "Synchronisation avec GitHub..."
           }
@@ -51,7 +50,7 @@ La première fois, Claude fait ces vérifications de lui-même en suivant [[Prem
 }
 ```
 
-Une fois ce fichier créé et envoyé sur GitHub par le Poste 1, il s'applique aux trois postes (Claude Code demande une confirmation à la première ouverture).
+Créé et envoyé par le Poste 1 le 2026-12-01 : il s'applique aux trois postes (Claude Code demande une confirmation à la première ouverture).
 
 ## Outils de code, pour tout le monde
 
