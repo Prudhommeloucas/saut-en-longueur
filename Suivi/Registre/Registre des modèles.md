@@ -12,9 +12,10 @@ Phases 1 et 2 (T-100, T-200, relevé dans `Config/Equipement` le 2026-12-01) :
 | --- | --- | --- | --- |
 | `chaussures_ressorts`, `chaussures_turbo`, `chaussures_reaction` | `Assets.Equipement` | Chaussures, `Pieds` | livrés (provisoires) |
 | `propulseur_soda`, `propulseur_extincteur`, `propulseur_reacteur` | `Assets.Equipement` | Propulseur, `Dos` | livrés (provisoires) |
-| `tenue_club`, `tenue_regionale`, `tenue_champion` | `Assets.Equipement` | Tenue, `Torse` | à faire (T-207) |
-| Matériel : `Halteres`, `Elastiques`, `Kettlebell`, `GiletLeste`, `ChevillesLestees`, `MedecineBall`, `Traineau`, `BarreOr` | `Assets.Equipement` | aucune attache : objet de décor posé sur le stand ou dans la salle | à faire (T-207) ; noms = `id` de `Config/Equipement.MATERIEL`, pas encore lus par le code |
-| Stands `Chaussures`, `Propulseur`, `Tenue`, `Materiel` | posés dans `Monde1.Boutique`, tag `Stand` ([[Contrats]]) | — | Parts provisoires, à remplacer par des Models (T-207) |
+| `tenue_club` | `Assets.Equipement` | Tenue, `Torse` | à faire (T-207, planche attendue) |
+| `tenue_regionale`, `tenue_champion` | `Assets.Equipement` | Tenue, `Torse` | modélisés le 2026-12-01, à importer |
+| Matériel : `Halteres`, `Elastiques`, `Kettlebell`, `GiletLeste`, `ChevillesLestees`, `MedecineBall`, `Traineau`, `BarreOr` | `Assets.Equipement` | aucune attache : objet de décor posé sur le stand ou dans la salle | mis de côté (décision de Loucas, 2026-12-01) ; noms = `id` de `Config/Equipement.MATERIEL` |
+| `stand_chaussures`, `stand_propulseur`, `stand_tenue`, `stand_materiel` | `Assets.Decor`, puis posés dans `Monde1.Boutique` à la place des Parts provisoires, tag `Stand` ([[Contrats]]) | — | modélisés le 2026-12-01, à importer |
 
 Phase 3 : compagnons (`Config/Compagnons.ESPECES`) et œufs (`Config/Oeufs`), tous livrés ci-dessous.
 
