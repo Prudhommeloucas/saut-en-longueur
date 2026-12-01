@@ -40,7 +40,7 @@ Un passe ou un produit par ligne. Celui qui le crée sur le Creator Hub inscrit 
 
 États : `à créer`, `créé`, `branché`, `testé`, `en vente`.
 
-Créés le 2026-12-01 par Claude (P2) dans le navigateur intégré, sur l'expérience du groupe (univers 10776959601). Tous sont **hors vente et sans icône**. Le Creator Hub n'enregistre pas de prix pour un objet hors vente : le prix de la colonne se saisit au moment de la mise en vente (T-602), en coupant la **tarification gérée**, qui changerait les prix toute seule. Icônes à ajouter à la main depuis `assets/images/vitrine/` (la page refuse les images venant d'un autre site).
+Créés le 2026-12-01 par Claude (P2) dans le navigateur intégré, sur l'expérience du groupe (univers 10776959601). Tous sont **hors vente**. Icônes ajoutées le même jour avec Claude dans Chrome. Le Creator Hub n'enregistre pas de prix pour un objet hors vente : le prix de la colonne se saisit au moment de la mise en vente (T-602), en coupant la **tarification gérée**, qui changerait les prix toute seule.
 
 ## Historique des prix
 

@@ -106,7 +106,7 @@ Pour cocher : `- [x] T-101 Appel — Code (2026-11-15, P3)`. On ne modifie que l
 
 ## Phase 6 — Monétisation
 
-- [ ] T-601 Passes et produits sur le Creator Hub — Humain
+- [x] T-601 Passes et produits sur le Creator Hub — Humain (2026-12-01, P2)
 - [ ] T-602 Passes, produits, reçus — Code
 - [ ] T-603 Offres et automatismes — Code
 - [ ] T-604 `EcranRobux`, `EcranOffre` — Interface
