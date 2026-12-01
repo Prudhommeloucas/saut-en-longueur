@@ -21,14 +21,15 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-13 | 2026-12-01 | **Fusion avec l'ancien jeu.** La conception du nouveau jeu (squats, saut, capture d'animaux, enclos) remplace celle du jeu du stade. On garde de l'ancien tout ce qui sert : code, animations, effets, sons, icônes, passes et produits, groupe et place, organisation de l'équipe. Ses systèmes hors du nouveau jeu deviennent des idées pour après la sortie. Tout le reste est conservé sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]). Décision du Poste 1, chef de projet. |
 | D-14 | 2026-12-01 | Les passes et produits déjà créés sur le Creator Hub sont renommés pour le nouveau jeu plutôt que recréés ([[Registre des produits]]). |
 | D-15 | 2026-11-15 | Revenus du groupe répartis en parts égales entre les trois (décision de l'ancien projet, reprise telle quelle). |
+| D-16 | 2026-12-01 | Nom public du jeu : **Go For It!** en anglais, **Lance-toi !** en français (choix de Loucas, P2). « Saut en longueur » reste le nom de travail et celui du dépôt. |
+| D-17 | 2026-12-01 | Retour au spawn : **fondu automatique** après la révélation de l'animal (fondu au noir d'environ 0,5 s, téléportation à l'aire de saut, sans bouton) ([[Saut]]). Durée du fondu dans `Config`. |
+| D-18 | 2026-12-01 | Les noms des raretés, mutations et tailles de [[Animaux]] sont fixés tels quels. Leurs chances et valeurs restent à régler (T-104, T-308). |
+| D-19 | 2026-12-01 | Enclos : **10 places au départ, + 2 par agrandissement** ([[Enclos]]). Le prix des agrandissements se fixe à T-104. |
+| D-20 | 2026-12-01 | Joueurs par serveur : 5, déjà fixé par D-09 (un enclos par joueur). |
 
 ## Questions ouvertes
 
 | Question | Proposition |
 | --- | --- |
-| Nom public du jeu | À choisir |
-| Retour au spawn après un saut : téléportation automatique, fondu, bouton ? | Téléportation automatique après la révélation |
-| Biomes et ordre des zones | Plaine, forêt, désert, banquise, volcan ([[Map]]) |
-| Noms des raretés, mutations et tailles | Ceux proposés dans [[Animaux]] |
-| Places de l'enclos au départ | 10, puis + 2 par agrandissement ([[Enclos]]) |
+| Biomes et ordre des zones | Plaine, forêt, désert, banquise, volcan ([[Map]]) ; à trancher à T-101 |
 | Sauvegarde : celle du jeu terminé de l'utilisateur, ou ProfileStore déjà en place ? | À trancher à T-301 ([[Architecture du code]]) |

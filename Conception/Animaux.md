@@ -26,7 +26,7 @@ Fait par le serveur à l'atterrissage, en trois tirages indépendants.
 2. **La mutation** (une au plus).
 3. **La taille**.
 
-Valeurs de départ, à régler par simulation ([[Économie]]). Les noms sont les nôtres : chaque mutation est d'abord un **effet visuel** ([[Effets visuels]]).
+Les noms sont fixés ([[Décisions]], D-18) ; les chances et valeurs sont des valeurs de départ, à régler par simulation ([[Économie]]). Les noms sont les nôtres : chaque mutation est d'abord un **effet visuel** ([[Effets visuels]]).
 
 | Mutation | Chance | Valeur |
 | --- | --- | --- |

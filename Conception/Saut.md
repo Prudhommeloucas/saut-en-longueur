@@ -9,7 +9,7 @@ Le cœur du jeu : la même jauge que le lancer des références, mais c'est le j
 3. **Élan** : quelques foulées automatiques, puis l'appel.
 4. **Vol** : le personnage part en arc au-dessus du couloir, la caméra le suit et un compteur de distance défile.
 5. **Atterrissage** dans une sous-zone : un animal tiré au sort apparaît et est attrapé (révélation, effets, son). Il va dans le sac à dos ([[Enclos]]).
-6. **Retour** : le joueur est ramené au spawn.
+6. **Retour** : fondu au noir, et le joueur est ramené au spawn.
 
 ## Distance
 
@@ -24,7 +24,7 @@ Le cœur du jeu : la même jauge que le lancer des références, mais c'est le j
 - **Le serveur décide.** Au toucher, le client envoie seulement la hauteur du curseur ; le serveur vérifie qu'elle est plausible, calcule le point d'atterrissage, la sous-zone et l'animal. Le client joue ensuite le vol.
 - Le vol est une **trajectoire calculée**, pas une simulation physique : il arrive toujours au point choisi par le serveur, à grande vitesse comme à petite.
 - La durée du vol reste courte même pour un très long saut (quelques secondes) : la vitesse augmente avec la distance.
-- Le retour au spawn est automatique, après la révélation de l'animal (téléportation, forme exacte à décider).
+- Le retour au spawn est automatique, après la révélation de l'animal : fondu au noir d'environ 0,5 s, téléportation à l'aire de saut, sans bouton ([[Décisions]], D-17).
 
 ## Saut automatique et saut chanceux
 

@@ -21,7 +21,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-102 Liste des animaux
 - [ ] T-103 Noms des chaussures et des charges
 - [ ] T-104 Valeurs de départ (tableur)
-- [ ] T-105 Questions ouvertes
+- [x] T-105 Questions ouvertes (2026-12-01, P2)
 
 ## Phase 2 — Map en blocs
 

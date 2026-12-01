@@ -1,6 +1,6 @@
 # Projet
 
-Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » ; le nom public reste à choisir ([[Décisions]]).
+Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » ; nom public **Go For It!**, en français **Lance-toi !** ([[Décisions]]).
 
 ## Le jeu en quatre phrases
 

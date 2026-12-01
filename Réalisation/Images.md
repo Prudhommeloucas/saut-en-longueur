@@ -34,7 +34,7 @@ Déjà dessinées pour l'ancien jeu, en SVG : 26 icônes (`assets/images/icones/
 | --- | --- | --- |
 | Icône du jeu | 512 × 512 | Le personnage en plein saut au-dessus d'un animal rare plein d'effets. Lisible en très petit |
 | Miniatures (3 à 5) | 1920 × 1080 | Le saut au-dessus du couloir ; une révélation rare ; un enclos plein |
-| Logo | Vectoriel | Nom du jeu, à définir |
+| Logo | Vectoriel | Nom du jeu : Go For It! (en français Lance-toi !) |
 
 ## Règles
 

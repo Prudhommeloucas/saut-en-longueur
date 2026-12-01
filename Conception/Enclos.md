@@ -21,7 +21,7 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 
 ## Places
 
-- 10 places au départ (valeur à régler). Le HUD affiche les places occupées (« 6 / 10 »).
+- 10 places au départ, + 2 par agrandissement ([[Décisions]], D-19). Le HUD affiche les places occupées (« 6 / 10 »).
 - **Agrandissement sur place** : un panneau sur la clôture montre « 10 > 12 » et le prix. Le toucher ajoute 2 places. Le prix augmente à chaque achat.
 
 ## Vente
