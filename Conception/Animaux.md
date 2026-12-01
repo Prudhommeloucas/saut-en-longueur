@@ -80,3 +80,13 @@ Les noms sont fixés ([[Décisions]], D-18) ; les chances et valeurs sont des va
 ## Apparence
 
 Chaque animal est un assemblage de quelques cubes : corps, tête, pattes, oreilles ou cornes, deux yeux. Il se reconnaît à sa silhouette et à ses couleurs. Ses mouvements (petits bonds, rotation sur place, joie à la capture) sont faits par le code ([[Animations]], [[Direction artistique]]).
+
+**Règles de style (planche de la zone 1, validée par Loucas le 2026-12-01)** : on doit avoir envie de les attraper.
+
+- Proportions mignonnes : tête presque aussi grosse que le corps.
+- Grands yeux noirs avec un reflet blanc, joues roses.
+- Un accessoire ou un détail qui donne un caractère, et une petite phrase (coquille du poussin, carotte du lapin, bandana du cochon, cloche de la vache, chapeau de l'âne, crinière d'or du cheval, bois d'or fleuris du cerf).
+- Plus l'animal est rare, plus il brille : paillettes bleues (Rare), violettes (Épique), dorées avec halo (Légendaire), corps étoilé et halo cyan (Secret). Paillettes et halos sont des effets ([[Effets visuels]], T-402), pas des Parts.
+- 20 Parts au plus par animal.
+
+Planches [[Claude Design]] : zone 1 « Animaux de la zone 1 » (https://claude.ai/artifact/APsHTjeqa4nyfAFbHyraFJ, privée : à partager depuis la page pour P1 et P3). Une planche par zone, dans le même style.

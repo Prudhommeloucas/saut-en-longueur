@@ -27,7 +27,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 - [ ] T-201 Plan de la map
 - [ ] T-202 Map en blocs dans la place Test
-- [ ] T-203 Planche des animaux de la zone 1
+- [x] T-203 Planche des animaux de la zone 1 (2026-12-01, P2)
 
 ## Phase 3 — Cœur du jeu
 
