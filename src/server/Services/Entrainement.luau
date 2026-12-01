@@ -18,6 +18,7 @@ local Donnees = require(script.Parent.Donnees)
 local Compagnons = require(script.Parent.Compagnons)
 local Recompenses = require(script.Parent.Recompenses)
 local RecompensesConfig = require(Config:WaitForChild("Recompenses"))
+local BoutiqueConfig = require(Config:WaitForChild("Boutique"))
 
 local Entrainement = {}
 
@@ -67,6 +68,7 @@ local function gainPassif(player: Player, multiplicateurZone: number): number
 		* Compagnons.multiplicateur(player, "Coach")
 		* StatsConfig.bonusDebutant(player:GetAttribute("Record"))
 		* RecompensesConfig.boost(player, "Entrainement")
+		* BoutiqueConfig.bonus(player, "Entrainement")
 end
 
 -- Zone et stat où le joueur s'entraîne en ce moment (nil s'il ne s'entraîne pas)

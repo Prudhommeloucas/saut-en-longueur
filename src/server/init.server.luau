@@ -14,6 +14,7 @@ local ORDRE = {
 	"Boutique", -- stands d'achat
 	"Paliers", -- paliers de record et fonctions qui s'ouvrent
 	"Recompenses", -- quêtes, défis, connexion, cadeaux, roue, codes, boosts
+	"Achats", -- passes et produits en Robux, reçus (T-602)
 }
 
 for _, nom in ORDRE do

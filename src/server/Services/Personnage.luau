@@ -189,7 +189,54 @@ function Personnage.majSautRare(player: Player)
 	end
 end
 
--- Porte les objets du joueur (attributs « Chaussures », « Propulseur » ; la tenue n'a pas encore de modèle, T-207)
+-- Tenue (T-207) : coque posée sur le torse (Poignee au centre de l'UpperTorso), mise à l'échelle de sa largeur
+-- (les modèles sont faits pour un torse en blocs de 2 studs de large). Les meshes « *_PoignetG » et « *_PoignetD »
+-- sont des bracelets : ils sont soudés aux avant-bras, au-dessus du poignet, pour suivre les bras.
+local BRAS = { PoignetG = { "LeftLowerArm", "Left Arm" }, PoignetD = { "RightLowerArm", "Right Arm" } }
+local LARGEUR_TORSE_MODELE = 2
+
+local function porterTenue(char: Model, id: string, torse: BasePart, parent: Instance)
+	if not dossierModeles:FindFirstChild(id) then
+		return -- tenue sans modèle (tenue_club attend sa planche) : rien à porter
+	end
+	local m = copieModele(id)
+	if not m then
+		return
+	end
+	local poignets = {}
+	for _, d in m:GetChildren() do
+		local cote = d:IsA("BasePart") and d.Name:match("(Poignet[GD])$")
+		if cote then
+			local w = d:FindFirstChildOfClass("WeldConstraint")
+			if w then
+				w:Destroy()
+			end
+			poignets[d] = cote
+		end
+	end
+	local echelle = torse.Size.X / LARGEUR_TORSE_MODELE
+	if math.abs(echelle - 1) > 0.02 then
+		m:ScaleTo(echelle)
+	end
+	poser(m, torse, torse.CFrame, parent)
+	for bracelet: BasePart, cote in poignets do
+		local bras
+		for _, nom in BRAS[cote] do
+			bras = bras or char:FindFirstChild(nom)
+		end
+		if bras and bras:IsA("BasePart") then
+			bracelet.CFrame = bras.CFrame * CFrame.new(0, -bras.Size.Y / 2 + bracelet.Size.Y / 2 + 0.1, 0)
+			local w = Instance.new("WeldConstraint")
+			w.Part0 = bras
+			w.Part1 = bracelet
+			w.Parent = bracelet
+		else
+			bracelet:Destroy()
+		end
+	end
+end
+
+-- Porte les objets du joueur (attributs « Chaussures », « Propulseur », « Tenue »)
 function Personnage.equiperVisuels(player: Player)
 	local char = player.Character
 	if not char then
@@ -219,6 +266,11 @@ function Personnage.equiperVisuels(player: Player)
 			poser(m, torse, torse.CFrame * CFrame.new(0, 0, torse.Size.Z / 2), dossier)
 			ajouterTuyere(m, dossier)
 		end
+	end
+
+	local tenue = player:GetAttribute("Tenue")
+	if type(tenue) == "string" and tenue ~= "" and torse and torse:IsA("BasePart") then
+		porterTenue(char, tenue, torse, dossier)
 	end
 
 	local chaussures = player:GetAttribute("Chaussures")

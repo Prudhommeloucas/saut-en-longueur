@@ -68,6 +68,25 @@ local function donner(player: Player, r, titre: string)
 	end
 	notif(player, string.format(Textes.RECOMPENSE, titre, decrire(r)))
 end
+Recompenses.donner = donner -- aussi utilisé par le service Achats (gemmes et boosts achetés)
+
+-- Tour de roue disponible : celui du jour, le tour en plus du passe VIP, puis les tours achetés
+local function tourDisponible(player: Player, r): string?
+	if r.roueJour ~= RC.jour() then
+		return "jour"
+	elseif player:GetAttribute("PasseVIP") == true and r.roueVip ~= RC.jour() then
+		return "vip"
+	elseif (r.toursRoue or 0) > 0 then
+		return "achete"
+	end
+	return nil
+end
+
+-- Ajoute des tours de roue achetés (service Achats)
+function Recompenses.ajouterToursRoue(player: Player, n: number)
+	local r = rec(player)
+	r.toursRoue = (r.toursRoue or 0) + n
+end
 
 -- Quêtes du jour et de la semaine : nouvelles quand le jour ou la semaine change
 local function majQuetes(player: Player)
@@ -167,7 +186,7 @@ local function etat(player: Player)
 			recompense = decrire(RC.CONNEXION[math.max(c.serie, 1)]),
 		},
 		cadeaux = cadeaux,
-		roue = r.roueJour ~= RC.jour(),
+		roue = tourDisponible(player, r) ~= nil,
 		groupe = math.max(0, r.groupe + RC.COFFRE_GROUPE_DELAI - os.time()),
 		boosts = table.clone(r.boosts),
 	}
@@ -335,10 +354,16 @@ end
 
 function ACTIONS.Roue(player: Player)
 	local r = rec(player)
-	if r.roueJour == RC.jour() then
+	local tour = tourDisponible(player, r)
+	if tour == "jour" then
+		r.roueJour = RC.jour()
+	elseif tour == "vip" then
+		r.roueVip = RC.jour()
+	elseif tour == "achete" then
+		r.toursRoue -= 1
+	else
 		return notif(player, Textes.ROUE_DEJA)
 	end
-	r.roueJour = RC.jour()
 	local total = 0
 	for _, s in RC.ROUE do
 		total += s.poids

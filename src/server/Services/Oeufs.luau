@@ -18,6 +18,7 @@ local Compagnons = require(script.Parent.Compagnons)
 local Index = require(script.Parent.Index)
 local Recompenses = require(script.Parent.Recompenses)
 local RecompensesConfig = require(Config:WaitForChild("Recompenses"))
+local BoutiqueConfig = require(Config:WaitForChild("Boutique"))
 
 local Oeufs = {}
 
@@ -116,8 +117,11 @@ function Oeufs.ouvrir(player: Player, oeufId: string): string?
 	end
 
 	-- Éclosion
-	-- Le boost de chance (T-205) double le poids des raretés chanceuses, en plus du bonus de l'index
-	local chance = (1 + Index.chance(player)) * RecompensesConfig.boost(player, "Chance") - 1
+	-- Le boost de chance (T-205) et le passe Chance (T-602) doublent chacun le poids des raretés chanceuses, en plus du bonus de l'index
+	local chance = (1 + Index.chance(player))
+			* RecompensesConfig.boost(player, "Chance")
+			* BoutiqueConfig.bonus(player, "Chance")
+		- 1
 	local espece = Oeufs.tirer(oeufId, chance) :: string
 	local uid = Compagnons.ajouter(player, espece, "Normal")
 	local nouveau = Index.enregistrer(player, espece, "Normal")

@@ -40,10 +40,15 @@ Donnees.MODELE = {
 		defis = {}, -- ["compteur:palier"] = true quand réclamé
 		connexion = { dernierJour = -1, serie = 0, reclameJour = -1 },
 		roueJour = -1,
+		roueVip = -1, -- T-602 : jour du tour en plus du passe VIP
+		toursRoue = 0, -- T-602 : tours de roue achetés, pas encore joués
 		groupe = 0, -- os.time() du dernier coffre
 		codes = {}, -- [code] = true
 		boosts = { Pieces = 0, Entrainement = 0, Chance = 0 },
 	},
+	-- T-602 : achats en Robux. recus : derniers identifiants de reçus livrés (jamais deux fois) ;
+	-- passes : [clé de Config/Boutique.PASSES] = true, copie de secours si Roblox ne répond pas
+	achats = { recus = {}, passes = {} },
 }
 
 return Donnees

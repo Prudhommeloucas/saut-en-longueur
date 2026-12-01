@@ -46,6 +46,11 @@ function Donnees.donnees(player: Player)
 	return profil and profil.Data
 end
 
+-- Profil ProfileStore actif du joueur (pour forcer une sauvegarde : service Achats), ou nil
+function Donnees.profil(player: Player)
+	return profils[player]
+end
+
 -- Appelle fn(player) pour chaque joueur chargé, déjà présent ou à venir
 function Donnees.auChargement(fn: (Player) -> ())
 	table.insert(auChargement, fn)

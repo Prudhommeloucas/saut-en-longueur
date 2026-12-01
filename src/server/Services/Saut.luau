@@ -21,6 +21,7 @@ local Compagnons = require(script.Parent.Compagnons)
 local Anneaux = require(script.Parent.Anneaux)
 local Recompenses = require(script.Parent.Recompenses)
 local RecompensesConfig = require(Config:WaitForChild("Recompenses"))
+local BoutiqueConfig = require(Config:WaitForChild("Boutique"))
 local Textes = require(Config:WaitForChild("Textes"))
 
 local Saut = {}
@@ -328,6 +329,7 @@ local function atterrir(player: Player, char: Model, hrp: BasePart, monde: numbe
 			* Equipement.piecesDe(player)
 			* Mondes.get(Map.mondeDe(player)).pieces
 			* RecompensesConfig.boost(player, "Pieces")
+			* BoutiqueConfig.bonus(player, "Pieces")
 			* (infoR and infoR.multiplicateur or 1)
 			* (1 + bonus)
 			* (if parfait then SautConfig.PARFAIT_MULTIPLICATEUR else 1)

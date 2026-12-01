@@ -52,6 +52,11 @@ return {
 	CADEAU_DANS = "Cadeau dans %s",
 	QUETES_FERMEES = "Les quêtes s'ouvrent à %s de record",
 	ROUE_DEJA = "Tu as déjà tourné la roue aujourd'hui",
+	-- Achats en Robux (T-602)
+	ACHAT_PASSE = "Merci ! Passe « %s » activé",
+	ACHAT_PRODUIT = "Achat",
+	ACHAT_TOURS_ROUE = "Merci ! +%d tours de roue",
+	VENT_FAVORABLE = "%s offre un vent favorable : pièces × 2 pour tout le serveur pendant 5 minutes !",
 	GROUPE_PAS_MEMBRE = "Rejoins le groupe OGC Studio pour ouvrir ce coffre",
 	GROUPE_ATTENDRE = "Le coffre du groupe se rouvre dans %s",
 	CODE_INCONNU = "Code inconnu",
