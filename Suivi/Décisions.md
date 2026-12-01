@@ -27,6 +27,7 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-19 | 2026-12-01 | Enclos : **10 places au départ, + 2 par agrandissement** ([[Enclos]]). Le prix des agrandissements se fixe à T-104. |
 | D-20 | 2026-12-01 | Joueurs par serveur : 5, déjà fixé par D-09 (un enclos par joueur). |
 | D-21 | 2026-12-01 | **10 zones au lancement** : plaine, désert, banquise, volcan, nuages, bonbons, orage, cristaux, lune, galaxie. Chacune a sa colorimétrie et beaucoup de modèles de détail ; sols et murs en damier à texture de studs ([[Map]]). Conséquences : 80 animaux et 10 secrets (T-102), 30 paires de chaussures (T-103), rythme à prévoir jusqu'à la zone 10 (T-104), zones 2 à 10 en phase 6. Choix de KHALDI (P1). |
+| D-22 | 2026-12-01 | **Un stand de chaussures par enclos**, visible et utilisable par le seul propriétaire de l'enclos ; le stand de vente reste commun. **Sous-zones de même taille** : 60 studs chacune, 180 par zone ([[Map]]). Choix de KHALDI (P1). |
 
 ## Questions ouvertes
 

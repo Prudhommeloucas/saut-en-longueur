@@ -27,7 +27,8 @@ Le schéma ne donne que les positions relatives ; les distances viennent du plan
 - **Cinq enclos côte à côte**, clôturés, alignés perpendiculairement au couloir. Chaque joueur du serveur (5 joueurs) reçoit un enclos à son arrivée ([[Enclos]]).
 - Au-dessus de chaque enclos, un panneau flottant : avatar, nom du joueur, revenu par seconde.
 - **Un poste de squat à l'avant de chaque enclos**, avec un panneau flottant pour la charge suivante ([[Entraînement]]). Un panneau sur la clôture permet d'agrandir l'enclos.
-- **Deux stands** entre les enclos et l'aire de saut : le **stand de chaussures** ([[Chaussures]]) et le **stand de vente**, signalé par un grand mot « VENDRE » ([[Enclos]]).
+- **Un stand de chaussures par enclos**, à côté de son poste de squat ([[Chaussures]]). Seul le propriétaire de l'enclos le voit et peut s'en servir : les autres joueurs ne voient rien à cet endroit (affiché côté client). Décision de KHALDI, 2026-12-01 (D-22).
+- **Le stand de vente**, commun à tous, entre les enclos et l'aire de saut, signalé par un grand mot « VENDRE » ([[Enclos]]).
 - Plus tard : stand d'événement, calendrier de cadeaux.
 
 ## L'aire de saut
@@ -38,7 +39,7 @@ Un sol d'une autre couleur à l'entrée du couloir. Le joueur qui y entre voit a
 
 - Une longue ligne droite entre deux grands murs, qui part de l'aire de saut. On le voit depuis le spawn, de plus en plus loin. Le joueur ne le parcourt jamais à pied : il y vole puis revient au spawn.
 - Il est découpé en **zones**, une par biome, de même longueur, à fixer avec le plan (de l'ordre de 150 à 200 studs).
-- Chaque zone est découpée en **trois sous-zones** : 3, 2 et 3 animaux. La sous-zone 1 donne les animaux les moins rares de la zone, la sous-zone 3 les plus rares ([[Animaux]]).
+- Chaque zone est découpée en **trois sous-zones de même taille** (60 studs chacune, D-22) : 3, 2 et 3 animaux. La sous-zone 1 donne les animaux les moins rares de la zone, la sous-zone 3 les plus rares ([[Animaux]]).
 - Le sol change de teinte d'une sous-zone à l'autre, et un panneau au début de chacune indique son numéro.
 - Les animaux de chaque sous-zone se promènent sur place, en décor, pour donner envie d'y aller.
 

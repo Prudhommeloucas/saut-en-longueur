@@ -11,7 +11,7 @@ Workspace
   Map
     Spawn            sol, murs, décor de la plaine
     Enclos           Enclos1 à Enclos5, chacun avec son PosteSquat
-    Stands           StandChaussures, StandVente
+    Stands           StandVente (les StandChaussures sont dans chaque enclos)
     Couloir
       Zone1          SousZone1, SousZone2, SousZone3, décor du biome
       Zone2 …
@@ -36,7 +36,7 @@ SoundService
 | `SousZone` | Part au sol de la sous-zone, toute sa surface | `Zone` (nombre), `SousZone` (1 à 3) | prévu |
 | `Enclos` | Model d'un enclos | `Numero` (1 à 5) ; une Part `Sol` où les animaux se promènent, une Part `Panneau` (avatar, nom, revenu), une Part `PanneauAgrandir` sur la clôture | prévu |
 | `PosteSquat` | Model du poste de squat d'un enclos | `Enclos` (1 à 5) ; une Part `PanneauCharge` au-dessus | prévu |
-| `StandChaussures` | Model du stand de chaussures | — | prévu |
+| `StandChaussures` | Model du stand de chaussures d'un enclos (un par enclos, rangé dans le Model de l'enclos) ; rendu visible côté client pour le seul propriétaire | `Enclos` (1 à 5) | prévu |
 | `StandVente` | Model du stand de vente | — | prévu |
 | `RetourSpawn` | Part où le joueur réapparaît après un saut | — | prévu |
 
