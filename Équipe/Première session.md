@@ -49,7 +49,7 @@ Comme tout le monde peut coder, construire et modéliser, la liste est la même 
 | git | oui |
 | Obsidian | oui |
 | Roblox Studio | oui |
-| Blender | oui |
+| Blender | facultatif (jeu en cubes) |
 | Rokit, puis `rokit install` dans le projet (installe Rojo, Selene, StyLua, Wally) | oui, dès que T-001 est cochée |
 | Extension Rojo de Studio (`rojo plugin install`) | oui |
 | Audacity | facultatif, pour retoucher des sons |
@@ -65,9 +65,7 @@ Pour ce qui manque : donner la liste, proposer la commande d'installation, atten
 
 ### 5. Roblox
 
-- Lire dans [[Tâches]] si la tâche T-002 (groupe, Team Create) est cochée.
-- Si oui : demander à l'utilisateur s'il a rejoint le groupe et s'il ouvre bien la place partagée.
-- Si non : dire que cette partie attend la tâche T-002, sans bloquer le reste.
+- Demander à l'utilisateur s'il a rejoint le groupe OGC Studio et s'il ouvre bien la place partagée ([[Lancement]]).
 
 ### 6. Fichier du poste
 

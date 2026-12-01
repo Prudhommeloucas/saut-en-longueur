@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-11-23
 tache: T-009
 ---
@@ -21,3 +21,4 @@ T-009 demande des maquettes validées par les trois. Loucas (P2) les a validées
 ## Réponse
 
 Rempli par les destinataires : avis, retouches voulues, date.
+- P1 (KHALDI), 2026-12-01 : Sans objet depuis la fusion : le HUD du nouveau jeu suit la disposition des captures de `inspiration/` (D-10), maquettes à T-501.

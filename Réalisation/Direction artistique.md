@@ -1,57 +1,36 @@
 # Direction artistique
 
-Le style commun aux modèles, aux écrans et aux images. Voir [[Modèles 3D]], [[HUD]] et [[Images]]. Cette note est une proposition de départ : la planche de style (tâche T-010) la valide ou la corrige.
+Le style commun à la map, aux animaux et aux objets. Le style des écrans sera défini plus tard ([[HUD]]). Voir [[Effets visuels]] et [[Sons et musique]].
 
-## Style général
+## Style
 
-- **Dessin animé, formes simples, couleurs franches.** Peu de polygones, bords arrondis, proportions exagérées (grosses chaussures, gros réacteurs).
-- Pas de textures réalistes. Des couleurs unies ou des dégradés simples, des matériaux Roblox lisses (`SmoothPlastic`), un peu de `Neon` pour ce qui brille.
-- Lisible de loin et sur petit écran : chaque objet se reconnaît à sa silhouette.
-- Tout est joyeux et sportif. Aucune violence, rien d'inquiétant.
-- Niveau visé (2026-11-12) : dessin animé soigné. Vrais modèles aux bords arrondis, dégradés peints, lumière travaillée, et du mouvement partout ([[Construction du monde 1]]).
+- **Des cubes très simples** pour la map, les animaux, les chaussures et les charges. Pas de mesh complexe : des Parts de Studio, assemblées et regroupées en modèles.
+- **Texture de studs** sur les surfaces, à la manière des briques Roblox classiques.
+- Couleurs unies et franches. Un biome se reconnaît à ses couleurs dominantes.
+- Lisible de loin et sur petit écran : chaque animal se reconnaît à sa silhouette et à ses couleurs.
+- Joyeux et sans violence : on attrape les animaux, on ne les chasse pas.
 
-## Palette
+## Ce qui fait la qualité du jeu
 
-| Usage | Couleur |
-| --- | --- |
-| Couleur du jeu (logo, boutons principaux) | Orange vif `#FF7A1A` |
-| Secondaire | Bleu piste `#1E90FF` |
-| Réussite, pièces | Jaune or `#FFC83D` |
-| Gemmes | Violet `#9B5CFF` |
-| Médailles | Rouge ruban `#E5484D` |
-| Fond des écrans | Bleu nuit `#16213E`, à 90 % d'opacité |
-| Texte | Blanc, contour sombre épais |
+La simplicité des formes laisse toute la place à deux choses, qui reçoivent l'essentiel du temps de finition :
 
-Couleurs des raretés : Commun gris, Rare bleu, Épique violet, Légendaire or, Mythique rouge-rose avec lueur.
+1. **Les effets visuels des animaux** : rareté, mutation, taille, capture ([[Effets visuels]]).
+2. **Les sons**, surtout ceux de la capture et de la révélation ([[Sons et musique]]).
 
-Couleurs des stats, à garder partout (zones, icônes, textes) : Puissance rouge, Vitesse bleu, Aéro vert.
+## Fabrication
 
-## Interface
+- Map et animaux construits dans Studio par le MCP Roblox Studio, d'après un plan ou une planche [[Claude Design]].
+- Un animal = un Model de quelques Parts, avec une `PrimaryPart` au centre du corps, rangé dans `ReplicatedStorage.Assets.Animaux` ([[Contrats]]).
+- Les versions mutées et les tailles ne sont pas des modèles à part : le code applique la matière, les effets et l'échelle sur le modèle de base.
+- Blender n'est pas nécessaire pour ce style. Il reste disponible pour les rendus d'icônes si besoin ([[Images]]).
 
-- Coins très arrondis, contour épais, légère ombre portée. Boutons qui grossissent au survol et s'enfoncent au clic.
-- Police ronde et épaisse pour les titres et les nombres (par exemple Fredoka One), police simple pour les textes courants. Deux polices au maximum.
-- Icônes dessinées dans le même trait, 256 × 256, fond transparent ([[Images]]).
-- Chaque gain est fêté : le nombre grossit, des pièces volent vers le compteur, un son joue.
+## À définir
 
-## Ambiance par monde
-
-| Monde | Heure et lumière | Couleurs dominantes |
-| --- | --- | --- |
-| Stade des Débuts | Fin d'après-midi dorée (déjà en place, voir [[Décor et effets]]) | Vert pelouse, orange piste, blanc |
-| Plage des Alizés | Plein midi, ciel éclatant | Turquoise, sable, corail |
-| Canyon du Vertige | Coucher de soleil | Ocre, rouge roche, violet d'ombre |
-| Pic Givré | Matin froid, brume | Blanc, bleu glacier, sapin |
-| Métropole Néon | Nuit | Bleu nuit, rose et cyan néon |
-| Base Lunaire | Espace, Terre à l'horizon | Gris lune, noir, accents orange |
-
-## Effets visuels
-
-- Traînées de vitesse, gerbe de sable à l'atterrissage, confettis au record, éclat doré sur un appel parfait.
-- Un effet doit durer moins d'une seconde et ne jamais cacher le personnage.
-- Sur téléphone, le réglage « graphismes réduits » divise le nombre de particules.
+- Palette par biome, une fois les biomes choisis ([[Map]]).
+- Couleurs des raretés : proposition Commun gris, Peu commun vert, Rare bleu, Épique violet, Légendaire or, Mythique rose, Secret noir et blanc animé.
+- Style des écrans, plus tard.
 
 ## Limites techniques à tenir
 
-- Modèles : voir les budgets dans [[Modèles 3D]].
-- Textures : 512 × 512 en général, 1024 × 1024 au maximum.
+- Peu de Parts par animal (une vingtaine au plus) : il peut y en avoir une quarantaine par enclos, et cinq enclos.
 - Pas plus de quelques sources de lumière dynamiques visibles à la fois.

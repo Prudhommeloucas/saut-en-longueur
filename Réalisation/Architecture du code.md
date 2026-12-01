@@ -1,96 +1,85 @@
 # Architecture du code
 
-Organisation cible du code. Tout le monde peut écrire du code ([[Équipe]]) ; les règles pour coder à trois sont plus bas et dans [[Travailler à plusieurs]]. Depuis T-005 (2026-11-15), le code suit cette arborescence ; l'état présent, module par module, est dans [[Scripts]]. Chaque service ou contrôleur est un ModuleScript qui expose `demarrer()`, appelé par `init` dans l'ordre de sa liste.
+Organisation du code. **Aucun code n'est écrit pour l'instant** : cette note prépare la phase de code. Voir [[Scripts]] pour ce que fait le code hérité de l'ancien jeu.
 
 ## Principe : le code vit dans le dépôt
 
-- Les scripts sont des fichiers `.luau` dans `src/`, versionnés par git.
-- **Rojo** les envoie dans Studio. Chacun lance Rojo dans sa **copie personnelle** de la place pour coder et tester ; la place partagée n'est synchronisée que depuis un dépôt à jour et propre, juste après un envoi sur GitHub ([[Travailler à plusieurs]]). Elle contient ainsi toujours le code de `master`.
-- Rojo ne gère que les dossiers de code. La map, les interfaces et les sons restent construits dans Studio et ne sont jamais écrasés (projet Rojo partiel).
-- Outils de qualité : **Selene** (détection d'erreurs), **StyLua** (mise en forme), **Wally** (bibliothèques). Versions fixées par **Rokit** dans `rokit.toml` ([[Outils]]).
+- Les scripts sont des fichiers `.luau` dans `src/`. **Rojo** les envoie dans Studio (`default.project.json`, projet partiel : la map, les écrans et les sons construits dans Studio ne sont jamais écrasés).
+- On code et on teste dans une copie de la place enregistrée dans `copies/` (exclu de git), branchée sur Rojo.
+- Outils : **Selene** (erreurs), **StyLua** (mise en forme), **Wally** (bibliothèques), versions fixées par **Rokit** dans `rokit.toml` ([[Outils]]).
 
 ## Arborescence
 
 ```
 src/
   shared/            -> ReplicatedStorage.Shared
-    Config/          une table par sujet : Stats, Mondes, Equipement, Compagnons,
-                     Oeufs, Talents, Quetes, Paliers, Boutique, Sons, Textes
-    Util/            Map (objets de la map par leurs tags), Apparence ; prévus : Format, Signal, Table
-    Remotes.luau     liste unique de tous les événements réseau
+    Config/          une table par sujet : Zones, Animaux, Mutations, Tailles,
+                     Chaussures, Squat, Enclos, Boutique, Sons, Textes
+    Util/            Map (objets de la map par leurs tags), Nombres (grands nombres), Effets
+    Remotes.luau     liste unique des événements réseau
   server/            -> ServerScriptService.Server
     Services/        un module par système
-    init.server.luau démarre les services dans l'ordre
   client/            -> StarterPlayer.StarterPlayerScripts.Client
     Controleurs/     un module par système côté joueur
-    init.client.luau
 ```
 
-## Services (serveur)
+Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ordre de sa liste.
+
+## Services visés
 
 | Service | Rôle |
 | --- | --- |
-| Donnees | Chargement, sauvegarde, verrou de session, migrations de schéma |
-| Personnage | Réglage du personnage à l'apparition, objets portés et leurs effets (ajouté à T-005) |
-| Stats | Calcul des capacités à partir des stats, de l'équipement et des bonus |
-| Entrainement | Zones, rythme, matériel, gains hors ligne |
-| Saut | Appel, vol, réception, distance, sauts rares, borne de plausibilité |
-| Boutique | Achat et niveaux de l'équipement |
-| Compagnons | Inventaire, équipement, éclosion, fusion, expérience, index |
-| Categorie | Rebirth, médailles, talents |
-| Mondes | Portails, téléportation, physique propre à chaque monde |
-| Quetes | Quêtes, défis, paliers, connexion, cadeaux, roue, codes |
-| Classements | Classements mondiaux et de serveur |
-| Evenements | Concours, vent favorable, annonces |
-| Monetisation | Passes, produits, reçus, boosts, règles par pays |
-| Mesures | Entonnoirs et événements d'économie |
+| Donnees | Chargement, sauvegarde, migrations. **Repris du jeu déjà terminé de l'utilisateur** |
+| Squat | Postes, répétitions, bonus, niveaux, charges ([[Entraînement]]) |
+| Saut | Puissance choisie, bonus de jauge, distance, sous-zone d'atterrissage, retour au spawn ([[Saut]]) |
+| Capture | Tirage de l'espèce, de la mutation et de la taille ([[Animaux]]) |
+| Enclos | Attribution des cinq enclos, sac à dos, pose dans l'enclos, places, revenus, hors ligne, vente ([[Enclos]]) |
+| Boutique | Chaussures, charges, agrandissements |
+| Index | Pages et bonus |
+| Monetisation | Passes, produits, reçus, chance du serveur, règles par pays. Base : le service `Achats` écrit par Loucas pour l'ancien jeu (reçus notés, confirmés après sauvegarde), pas encore envoyé ([[Ancien jeu]]) |
 
-Côté client, les contrôleurs correspondants : Hud, Saut, Entrainement, Boutique, Compagnons, Categorie, Mondes, Quetes, Classements, Evenements, Audio, Effets, Tutoriel, Reglages.
+Côté client : Hud, Saut (jauge, vol, caméra), Squat, Revelation, Enclos, Boutique, Index, Audio, Effets.
+
+## Code hérité de l'ancien jeu
+
+Gardé dans `src/` pour être trié module par module au début de la phase de code. Proposition, à vérifier en lisant chaque module :
+
+| Module | Sort proposé |
+| --- | --- |
+| `Util/Map`, `Util/Nombres`, `Util/Effets`, `Util/Apparence`, `Remotes` | Garder |
+| Contrôleurs `Audio`, `Effets`, `DecorAnime` | Garder, adapter |
+| Service `Donnees` | Garder (ProfileStore, testé le 2026-11-15) ou remplacer par le code du jeu terminé : choix à T-301 |
+| Service `Boutique` | Réécrire : chaussures, charges, agrandissements |
+| Services `Compagnons`, `Oeufs`, `Index` ; contrôleurs `Compagnons`, `EcranCompagnons`, `EcranEclosion`, `EcranOeuf` | Adapter : animaux, tirage, révélation, index |
+| Services `Entrainement`, `Stats`, `Personnage` ; contrôleur `Rythme` | Adapter : squats, niveaux, pastille de bonus |
+| Service et contrôleur `Saut` | Réécrire : jauge et vol calculé |
+| `Anneaux`, `Paliers`, `Recompenses`, `Cadeau`, `TableauQuetes`, `BoutiqueProvisoire`, `Hud` | Retirer |
+| `Config/*` | Réécrire avec les valeurs du nouveau jeu |
 
 ## Règles
 
-1. **Le serveur décide.** Distances, gains, achats, tirages : tout est calculé côté serveur. Le client envoie des intentions et affiche des résultats.
-2. **Tout nombre d'équilibrage est dans `Config/`.** Un système ne contient aucune valeur en dur.
-3. **La map se décrit par des tags et des attributs** ([[Contrats]]). Le code ne connaît pas le nom ni la position des zones : il lit les objets marqués. On peut donc ajouter une zone, un anneau ou un portail sans toucher au code. Depuis T-008, tout passe par `Shared/Util/Map` : `Map.tous(tag, monde)`, `Map.surChaque(tag, fn)` (objets présents et ajoutés plus tard), `Map.ligneX`, `Map.debutPisteX`, `Map.retourPiste`. Les positions sont relues à chaque appel ; côté joueur, la dernière valeur connue sert quand le streaming a déchargé la Part.
-4. **L'interface est construite dans Studio** et le code s'y branche par les noms fixés dans [[Contrats]]. Le code ne crée pas d'écran.
+1. **Le serveur décide.** Distance, sous-zone, tirage, achats, revenus : tout est calculé côté serveur. Le client envoie des intentions et affiche des résultats.
+2. **Tout nombre d'équilibrage est dans `Config/`.**
+3. **La map se décrit par des tags et des attributs** ([[Contrats]]) : on ajoute une zone sans toucher au code.
+4. **L'interface est construite dans Studio**, le code s'y branche par les noms fixés dans [[Contrats]].
 5. **Un seul point d'entrée réseau** : `Remotes.luau`. Chaque événement venant du client est vérifié (types, bornes) et limité en fréquence.
-6. **Identifiants stables.** Objets, compagnons, talents et quêtes ont un identifiant texte qui ne change jamais, même si le nom affiché change. Les sauvegardes ne stockent que ces identifiants.
-7. **Textes centralisés** dans `Config/Textes`, en français, pour permettre la traduction ([[Lancement]]).
+6. **Identifiants stables.** Espèces, chaussures, charges : un identifiant texte qui ne change jamais. Les sauvegardes ne stockent que ces identifiants.
+7. **Textes centralisés** dans `Config/Textes`, pour la traduction ([[Lancement]]).
 
-## Coder à trois
-
-- **Un système, un module.** La réservation d'une tâche de code liste les modules qu'elle touche ; deux personnes ne modifient pas le même module en même temps.
-- **Fichiers communs** (`Remotes.luau`, `init.server.luau`, `init.client.luau`, `Config/Textes`) : on ne les réserve pas, on y fait des ajouts courts et on les envoie vite.
-- **Avant chaque envoi** : Selene et StyLua sans erreur, le jeu se lance sans erreur dans sa copie personnelle.
-- **Changer l'interface publique d'un module** (fonctions appelées par d'autres systèmes) : chercher tous les appels et les adapter dans la même tâche.
-- **Comprendre avant de modifier** le code d'un autre : lire le module et sa note, et garder ses choix sauf raison de faire autrement.
-- **Relecture** : à chaque fin de phase, relecture de tout le code de la phase (skills `code-review` et `simplify`), par quelqu'un qui ne l'a pas écrit si possible.
-
-## Données d'un joueur
-
-Sauvegarde par la bibliothèque **ProfileStore** (verrou de session, sauvegarde automatique, reprise après erreur), dans un magasin versionné. En place depuis T-006 (2026-11-15) avec une partie de cette forme (pièces, record, stats, équipement possédé) ; le reste s'ajoute dans `Config/Donnees` au fil des tâches. Détail dans [[Scripts]].
+## Données d'un joueur (forme visée)
 
 ```
-version, stats {Puissance, Vitesse, Aero}, pieces, gemmes, medailles,
-categorie, talents {id = niveau}, equipement {possede = {id = niveau}, porte = {famille = id}},
-compagnons {liste, equipes}, index, mondes {ouverts, records}, quetes, paliers,
-connexion {serie, dernierJour}, cadeaux, boosts, passes, recusTraites,
-reglages, tutoriel, statistiques (totaux pour les défis), derniereConnexion
+version, pieces, squat {niveau, xp, charge}, puissanceChoisie, chaussures {possedees, portee},
+animaux = [{id, espece, mutation, taille, verrou, dansEnclos}], placesEnclos, traineesIndex,
+index {zone = {espece = true}}, passes, recusTraites, reglages,
+statistiques, derniereConnexion
 ```
 
-- Chaque changement de forme ajoute une migration numérotée. Les données de la version actuelle (`SautEnLongueur_v1`) seront migrées, pas perdues.
-- Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie ([[Monétisation]]).
+Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie ([[Monétisation]]).
 
 ## Tests
 
-- Vérification statique à chaque tâche : Selene et StyLua.
-- Test en jeu par le MCP Roblox Studio : lancer une partie, lire la sortie, vérifier la liste de contrôle de la tâche.
+- Selene et StyLua à chaque tâche de code.
+- Test en jeu par le MCP Roblox Studio : lancer une partie, lire la sortie.
 - Simulation d'équilibrage ([[Économie]]).
-- Avant chaque publication : une partie complète avec un compte neuf, sur téléphone ([[Lancement]]).
-
-## Sécurité
-
-- Borne de plausibilité sur chaque saut ([[Saut]]).
-- Aucune confiance dans les valeurs envoyées par le client.
-- Limite de fréquence par joueur sur tous les événements.
-- Journal des anomalies envoyé aux mesures, sans exclusion automatique au début.
+- Avant publication : une partie complète avec un compte neuf, sur téléphone ([[Lancement]]).

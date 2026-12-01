@@ -15,9 +15,9 @@ Tout ce qui se trouve dans la tâche qu'on a réservée, quel que soit son genre
 | Genre | Exemples |
 | --- | --- |
 | Code | Organisation interne du code, façon de coder un système, outils de test, petit système en plus pour essayer une idée |
-| Monde et 3D | Forme et plan d'un monde, décor, aspect des modèles et des compagnons, espèces de compagnons, style d'une animation, lumière |
+| Map et animaux | Plan d'une zone, décor, aspect et espèces des animaux, forme des chaussures, style d'une animation, lumière |
 | Interface, son, image | Disposition et style d'un écran, choix d'un son ou d'une musique, dessin des icônes, images de la page du jeu |
-| Partout | Noms affichés (objets, compagnons, lieux), textes du jeu, petits détails amusants cachés dans la map |
+| Partout | Noms affichés (animaux, chaussures, lieux), textes du jeu, petits détails amusants cachés dans la map |
 
 Seules limites : tenir à jour les noms techniques, tags et attributs de [[Contrats]] (en ajouter est libre, en renommer oblige à tout mettre à jour), et rester dans les budgets techniques (triangles, tailles d'image, durée des sons).
 
@@ -53,8 +53,8 @@ Une idée peut être un simple paragraphe. On peut y joindre une maquette, un pl
 
 ## Ce qui est grand ouvert
 
-- **Les mondes 3 à 6** : les thèmes proposés dans [[Mondes]] sont des pistes. Chacun peut proposer son monde, avec sa propre façon de sauter.
-- **Les compagnons et l'équipement** à partir du monde 2 : espèces, objets, noms.
+- **Les zones après la zone 5** : les biomes proposés dans [[Map]] sont des pistes. Chacun peut proposer sa zone et ses animaux.
+- **Les animaux et les chaussures** : espèces, noms, formes (T-102, T-103).
 - **Les événements** après la sortie.
 - **Le nom du jeu** ([[Décisions]]).
 

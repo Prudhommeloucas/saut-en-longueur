@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-11-18
 tache: T-105
 ---
@@ -24,4 +24,4 @@ Rien n'est supprimé : l'ancien est rangé dans `ServerStorage.Modeles.BlocsT105
 T-105, qui débloque T-106, T-116, T-206, T-215 et T-503. Détails dans [[Map]] et `assets/plans/monde1.md`.
 
 ## Réponse
-
+- P1 (KHALDI), 2026-12-01 : Lu. Sans objet depuis la fusion : le stade fait partie de l'ancien jeu ([[Ancien jeu]]).

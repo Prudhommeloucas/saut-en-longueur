@@ -48,13 +48,21 @@ Les Postes 2 et 3 installent Rokit et l'extension Rojo à la tâche T-003, puisq
 | Outil | Rôle |
 | --- | --- |
 | Claude Design | Plan de chaque monde vu de dessus et planches de modèles (face, profil, trois quarts) avant construction. Ne produit pas de 3D : Claude relit la planche et la reconstruit dans Studio ou Blender ([[Claude Design]]) |
-| Gemini (image) et les [[Prompts IA]] | Planches de concept d'un monde ou d'un compagnon, puis prompts de construction pour Claude et Blender. Prompts prêts à copier |
-| Blender et MCP Blender | Modélisation par script, vérification du nombre de triangles, export |
+| Blender et MCP Blender | Facultatif : le jeu est en cubes construits dans Studio ([[Direction artistique]]). Sert aux rendus d'icônes si besoin |
 | Import 3D de Studio | Import des `.fbx` (geste manuel) |
 | MCP Roblox Studio | Construction du décor en Parts, rangement, tags et attributs, lumière |
 | Éditeur d'animation de Studio | Animations des personnages ([[Animations]]) |
-| Bibliothèques de modèles accessibles depuis le MCP Blender | Décor secondaire, selon la version installée et la licence |
 | Skill `computer-use` (Claude Desktop) | Gestes manuels dans Studio ou Blender quand aucun MCP ne les couvre |
+
+### Équilibrage
+
+| Outil | Rôle |
+| --- | --- |
+| `outils/equilibrage/simulation.luau` | Joueur automatique, lancé dans Studio ([[Économie]]) |
+| `outils/equilibrage/tableur.py` | Classeur `.xlsx` et courbe de progression à partir de la simulation |
+| `outils/blender/lanceur_blender.py` | Lance un script Python avec le Python de Blender, sans fenêtre, et écrit les erreurs dans un journal |
+
+Ces outils viennent de l'ancien jeu : ils lisent encore l'ancienne configuration et seront adaptés à T-104 et T-308.
 
 ### Interface
 
@@ -78,7 +86,7 @@ Les Postes 2 et 3 installent Rokit et l'extension Rojo à la tâche T-003, puisq
 
 | Outil | Rôle |
 | --- | --- |
-| MCP Blender | Rendu des icônes d'objets et de compagnons à partir des modèles |
+| MCP Blender (facultatif) | Rendus d'icônes ou de cadres par script (`assets/images/interface/cadres_rarete/t306_cadres.py`) |
 | Dessin SVG écrit par Claude, converti en PNG | Icônes d'interface, logo, cadres |
 | Captures de Studio | Miniatures et icône du jeu |
 | Générateurs de textures et de matières de Studio | Matières du décor |

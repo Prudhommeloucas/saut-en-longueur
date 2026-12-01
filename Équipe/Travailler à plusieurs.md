@@ -90,7 +90,7 @@ Un fichier par demande : deux personnes n'écrivent donc jamais dans le même fi
 
 ## Avancer sans s'attendre
 
-- Au début de chaque phase, la tâche de contrats (T-100, T-200…) écrit dans [[Contrats]] les noms, tags et identifiants de la phase.
+- Une tâche qui crée un nom, un tag ou un identifiant l'écrit dans [[Contrats]] tout de suite, pour que les autres puissent s'en servir.
 - Les tâches de construction (map, écrans, modèles) suivent ces noms ; les tâches de code utilisent des objets provisoires de même nom, puis une tâche de branchement réunit le tout.
 - L'ordre des tâches et leurs dépendances sont dans [[Déroulé du développement]]. Une tâche bloquée se signale dans sa réservation (`bloquée par T-…`) et on passe à une autre.
 

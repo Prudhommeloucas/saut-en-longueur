@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-11-14
 tache: T-010
 ---
@@ -19,3 +19,4 @@ La tâche T-010 demande un style validé à trois. Loucas (P2) l'a validé ; il 
 ## Réponse
 
 Rempli par les destinataires : avis, retouches voulues, date.
+- P1 (KHALDI), 2026-12-01 : Sans objet depuis la fusion : le nouveau jeu est en cubes à texture de studs (D-05, D-13). Les modèles restent sous l'étiquette `ancien-jeu`.

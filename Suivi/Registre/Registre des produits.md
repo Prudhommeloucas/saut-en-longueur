@@ -1,46 +1,48 @@
 # Registre des produits
 
-Un passe ou un produit par ligne. Celui qui le crée sur le Creator Hub inscrit son identifiant et passe l'état à `créé`. Liste, effets et prix de départ dans [[Monétisation]] ; nom, description et icône à saisir dans [[Fiches Creator Hub]]. Les identifiants se reportent dans `Config/Boutique` sous la clé entre parenthèses.
+Passes et produits créés sur le Creator Hub, dans l'expérience du groupe OGC Studio (univers 10776959601). Voir [[Monétisation]].
+
+Les 11 passes et 15 produits ci-dessous ont été créés le 2026-12-01 pour l'ancien jeu (Loucas, avec Claude), **tous hors vente**. Roblox ne supprime pas un passe : on les **renomme** pour le nouveau jeu (nom, description, icône) au lieu d'en créer d'autres (T-703, [[Décisions]] D-14). Le prix se saisit à la mise en vente, en coupant la **tarification gérée**, qui changerait les prix toute seule.
 
 ## Passes
 
-| Nom | Identifiant Roblox | Prix (Robux) | Icône | État |
+| N° Roblox | Ancien nom | Nouveau passe proposé | Prix (Robux) | État |
 | --- | --- | --- | --- | --- |
-| VIP (`PasseVIP`) | 2104156556 | 399 | `passe_vip.png` | créé |
-| Pièces × 2 (`PassePiecesX2`) | 2105614556 | 299 | `passe_pieces_x2.png` | créé |
-| Entraînement × 2 (`PasseEntrainementX2`) | 2107150527 | 299 | `passe_entrainement_x2.png` | créé |
-| Entraînement automatique (`PasseEntrainementAuto`) | 2104306558 | 149 | `passe_entrainement_auto.png` | créé |
-| Saut automatique (`PasseSautAuto`) | 2105722542 | 199 | `passe_saut_auto.png` | créé |
-| Deux places de compagnons (`PasseEmplacements`) | 2105710555 | 399 | `passe_emplacements.png` | créé |
-| Éclosion triple (`PasseEclosionTriple`) | 2104798556 | 249 | `passe_eclosion_triple.png` | créé |
-| Éclosion automatique (`PasseEclosionAuto`) | 2104162568 | 149 | `passe_eclosion_auto.png` | créé |
-| Chance aux œufs × 2 (`PasseChance`) | 2105794579 | 499 | `passe_chance.png` | créé |
-| Grand inventaire (`PasseInventaire`) | 2104948567 | 99 | `passe_inventaire.png` | créé |
-| Repos prolongé (`PasseRepos`) | 2104414545 | 199 | `passe_repos.png` | créé |
+| 2105614556 | Pièces × 2 | Pièces × 2 | 99 | créé, à renommer |
+| 2107150527 | Entraînement × 2 | Squats × 2 | 149 | créé, à renommer |
+| 2105722542 | Saut automatique | Saut automatique | 199 | créé, à renommer |
+| 2105794579 | Chance aux œufs × 2 | Chance × 2 | 299 | créé, à renommer |
+| 2105710555 | Deux places de compagnons | Grand enclos | 149 | créé, à renommer |
+| 2104414545 | Repos prolongé | Repos prolongé | 99 | créé, à renommer |
+| 2104156556 | VIP | libre | | créé, hors vente |
+| 2104306558 | Entraînement automatique | libre | | créé, hors vente |
+| 2104798556 | Éclosion triple | libre (œufs payants, plus tard) | | créé, hors vente |
+| 2104162568 | Éclosion automatique | libre | | créé, hors vente |
+| 2104948567 | Grand inventaire | libre (grand sac à dos ?) | | créé, hors vente |
 
 ## Produits
 
-| Nom | Identifiant Roblox | Prix (Robux) | Icône | État |
+Les 15 produits de l'ancien jeu (gemmes, boosts, vent favorable, tours de roue, catégorie immédiate, pack de départ) sont libres. Ils seront renommés en produits du nouveau jeu ([[Monétisation]] en prévoit 21) ; les 6 qui manquent se créent à T-703.
+
+| N° Roblox | Ancien nom | Nouveau produit | Prix (Robux) | État |
 | --- | --- | --- | --- | --- |
-| 100 gemmes (`Gemmes100`) | 3738084186 | 49 | `produit_gemmes_1.png` | créé |
-| 550 gemmes (`Gemmes550`) | 3738084341 | 199 | `produit_gemmes_2.png` | créé |
-| 1 500 gemmes (`Gemmes1500`) | 3738084556 | 499 | `produit_gemmes_3.png` | créé |
-| 5 000 gemmes (`Gemmes5000`) | 3738084623 | 1 499 | `produit_gemmes_4.png` | créé |
-| 15 000 gemmes (`Gemmes15000`) | 3738084743 | 3 999 | `produit_gemmes_5.png` | créé |
-| Boost pièces × 2 (15 min) (`BoostPieces15`) | 3738084811 | 29 | `produit_boost_pieces_15.png` | créé |
-| Boost entraînement × 2 (15 min) (`BoostEntrainement15`) | 3738084931 | 29 | `produit_boost_entrainement_15.png` | créé |
-| Boost chance × 2 (15 min) (`BoostChance15`) | 3738085005 | 29 | `produit_boost_chance_15.png` | créé |
-| Boost pièces × 2 (1 h) (`BoostPieces60`) | 3738085116 | 79 | `produit_boost_pieces_60.png` | créé |
-| Boost entraînement × 2 (1 h) (`BoostEntrainement60`) | 3738085156 | 79 | `produit_boost_entrainement_60.png` | créé |
-| Boost chance × 2 (1 h) (`BoostChance60`) | 3738105075 | 79 | `produit_boost_chance_60.png` | créé |
-| Vent favorable (`VentFavorable`) | 3738104929 | 99 | `produit_vent_favorable.png` | créé |
-| 3 tours de roue (`ToursRoue3`) | 3738105184 | 49 | `produit_tours_roue.png` | créé |
-| Catégorie immédiate (`CategorieImmediate`) | 3738105245 | 149 | `produit_categorie.png` | créé |
-| Pack de départ (`PackDepart`) | 3738105363 | 99 | `produit_pack_depart.png` | créé |
+| 3738084186 | 100 gemmes | | | créé, libre |
+| 3738084341 | 550 gemmes | | | créé, libre |
+| 3738084556 | 1 500 gemmes | | | créé, libre |
+| 3738084623 | 5 000 gemmes | | | créé, libre |
+| 3738084743 | 15 000 gemmes | | | créé, libre |
+| 3738084811 | Boost pièces × 2 (15 min) | | | créé, libre |
+| 3738084931 | Boost entraînement × 2 (15 min) | | | créé, libre |
+| 3738085005 | Boost chance × 2 (15 min) | | | créé, libre |
+| 3738085116 | Boost pièces × 2 (1 h) | | | créé, libre |
+| 3738085156 | Boost entraînement × 2 (1 h) | | | créé, libre |
+| 3738105075 | Boost chance × 2 (1 h) | | | créé, libre |
+| 3738104929 | Vent favorable | | | créé, libre |
+| 3738105184 | 3 tours de roue | | | créé, libre |
+| 3738105245 | Catégorie immédiate | | | créé, libre |
+| 3738105363 | Pack de départ | | | créé, libre |
 
-États : `à créer`, `créé`, `branché`, `testé`, `en vente`.
-
-Créés le 2026-12-01 par Claude (P2) dans le navigateur intégré, sur l'expérience du groupe (univers 10776959601). Tous sont **hors vente**. Icônes ajoutées le même jour avec Claude dans Chrome. Le Creator Hub n'enregistre pas de prix pour un objet hors vente : le prix de la colonne se saisit au moment de la mise en vente (T-602), en coupant la **tarification gérée**, qui changerait les prix toute seule.
+États : `libre`, `créé, à renommer`, `renommé`, `branché`, `testé`, `en vente`.
 
 ## Historique des prix
 

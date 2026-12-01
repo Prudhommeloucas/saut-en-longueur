@@ -2,7 +2,7 @@
 # à partir des modules de configuration (src/shared/Config) et du résultat de la simulation
 # (assets/equilibrage/simulation_monde1.json, produit par outils/equilibrage/simulation.luau dans Studio).
 # Bibliothèque standard seulement : se lance avec le Python de Blender, sans fenêtre :
-#   blender-launcher.exe -b --factory-startup --python assets/modeles/source/lanceur_blender.py -- <journal> outils/equilibrage/tableur.py
+#   blender-launcher.exe -b --factory-startup --python outils/blender/lanceur_blender.py -- <journal> outils/equilibrage/tableur.py
 import json, math, os, re, zipfile
 from xml.sax.saxutils import escape
 

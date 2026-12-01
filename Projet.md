@@ -1,63 +1,60 @@
-# Projet : Saut en longueur
+# Projet
 
-Jeu Roblox où le but est de sauter de plus en plus loin. Nom de travail « Saut en longueur » ; le nom public reste à choisir ([[Décisions]]).
+Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » ; le nom public reste à choisir ([[Décisions]]).
+
+## Le jeu en quatre phrases
+
+1. Le joueur fait des squats près de son enclos pour gagner de la puissance ([[Entraînement]]).
+2. Il charge une jauge et saute le plus loin possible dans un long couloir découpé en zones ([[Saut]], [[Map]]).
+3. À l'atterrissage, il attrape un animal tiré au sort parmi ceux de la sous-zone où il est tombé. Ses chaussures augmentent ses chances d'animaux rares ([[Animaux]], [[Chaussures]]).
+4. L'animal va dans le sac à dos ; posé dans l'enclos, il rapporte des pièces à la seconde. Ces pièces paient les chaussures, les charges de squat et les places d'enclos ([[Enclos]], [[Économie]]).
 
 ## État
 
-- Première version jouable construite dans Roblox Studio le 2026-11-11 (place « Place1 », pas encore enregistrée ni publiée). Entraînement, saut, pièces, boutique et jetpack fonctionnent. L'existant est décrit dans [[Map]], [[Scripts]] et [[Décor et effets]].
-- Le 2026-11-11, la conception a été approfondie et le plan découpé en tâches. Personne n'a de domaine réservé : chacun prend la tâche qu'il veut, code compris, après l'avoir réservée. Rien de cette conception n'est encore codé. Le plan est dans [[Déroulé du développement]], l'avancement dans [[Tableau de bord]].
+- 2026-12-01 : le projet est réorganisé à partir de l'ancien jeu de l'équipe (stade, compagnons), puis fusionné dans son dépôt git. La conception du nouveau jeu remplace l'ancienne ; le code, les animations, les effets, les icônes, les passes et produits et l'organisation d'équipe sont repris. Le reste est gardé sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]).
+- Les captures de la référence sont dans `inspiration/` : elles servent de repère pour la disposition de la map et du HUD, jamais d'image à importer ([[Référence]]).
+- Le jeu vit dans l'expérience du groupe OGC Studio, en Team Create ([[Lancement]]).
+- **Pas de code pour l'instant.** On fixe d'abord la conception, puis le plan de la map. Le code de l'ancien jeu reste dans `src/` pour être trié à la phase de code ([[Architecture du code]]).
+- L'avancement est dans [[Tableau de bord]], le plan dans [[Déroulé du développement]].
 
-## Le jeu en trois phrases
+## Conception (ce qu'on veut faire)
 
-1. Le joueur s'entraîne pour faire monter ses stats ([[Entraînement]]).
-2. Il prend son élan et saute ; le saut est un petit jeu d'adresse en trois temps : appel, vol, réception ([[Saut]]).
-3. La distance rapporte des pièces, qui paient l'équipement, les compagnons et l'accès aux mondes suivants ([[Boucles de gameplay]]).
-
-## Notes de conception (ce qu'on veut faire)
-
-- [[Vision]] : piliers, public, ce qui nous distingue
+- [[Vision]] : le jeu en une phrase, public, piliers
+- [[Référence]] : les deux jeux qui servent de modèle, et ce qu'on en reprend
 - [[Boucles de gameplay]] : boucles courte, de session et longue
-- [[Saut]] : appel, vol, réception, sauts rares
-- [[Entraînement]] : stats, zones, entraînement actif
-- [[Équipement]] : chaussures, propulseurs, ailes, niveaux
-- [[Compagnons]] : œufs, raretés, fusion, index
-- [[Rebirth et talents]] : catégories, médailles, arbre de talents
-- [[Mondes]] : six mondes avec chacun sa physique
-- [[Quêtes et récompenses]] : quêtes, paliers, connexion, temps de jeu
-- [[Social et compétition]] : classements, concours de serveur, amis
-- [[Économie]] : monnaies, formules, rythme visé
+- [[Map]] : spawn, murs, enclos, couloir, zones et sous-zones
+- [[Saut]] : jauge, vol, atterrissage
+- [[Entraînement]] : squats, niveaux, charges
+- [[Chaussures]] : chances d'animaux rares
+- [[Animaux]] : raretés, tirage, mutations, tailles, index
+- [[Enclos]] : places, revenus, vente
+- [[Économie]] : pièces, formules, rythme visé
 - [[Monétisation]] : passes, produits, règles Roblox
-- [[Premières minutes]] : tutoriel
-- [[Référence]] : le jeu qui sert d'inspiration
 
-## Notes de réalisation (comment on le fait)
+## Réalisation (comment on le fait)
 
-- [[Map]], [[Décor et effets]], [[Scripts]] : ce qui est déjà construit
-- [[Construction du monde 1]] : la consigne complète pour construire la map du stade, étape par étape
-- [[Architecture du code]] : organisation cible du code
-- [[Contrats]] : noms, tags et attributs qui relient la map, les écrans et le code
-- [[HUD]] : tous les écrans
-- [[Direction artistique]], [[Modèles 3D]], [[Animations]]
-- [[Sons et musique]], [[Images]]
-- [[Claude Design]] : plans de mondes, planches de modèles et maquettes avant construction
+- [[Direction artistique]] : studs et cubes simples
+- [[Effets visuels]] et [[Sons et musique]] : la priorité de finition
+- [[HUD]] : les écrans, style à définir plus tard
+- [[Animations]], [[Images]]
+- [[Architecture du code]], [[Contrats]], [[Scripts]] (code hérité de l'ancien jeu)
+- [[Claude Design]] : plan de la map et maquettes avant construction
 - [[Lancement]] : publication, mesures, suite après la sortie
 
-## Équipe et suivi
+## Équipe
 
-- [[Équipe]] : les trois postes, sans domaine réservé
-- [[Liberté de création]] : ce que chacun décide seul, et la boîte à idées (`Idées/`)
-- [[Outils]] : logiciels, connecteurs et skills, par type de tâche
-- `README.md` : les quatre gestes pour rejoindre le projet
-- [[Première session]] : la mise en place que Claude fait seul la première fois
-- [[Installation]] : détail de la mise en place d'un poste
+- [[Équipe]] : les postes, sans domaine réservé
 - [[Travailler à plusieurs]] : réservation des tâches, git, Rojo, Team Create, demandes
+- [[Liberté de création]] : ce que chacun décide seul, la boîte à idées
+- [[Outils]], [[Installation]], [[Première session]]
+
+## Suivi
+
 - [[Déroulé du développement]] : toutes les tâches, dans l'ordre
 - [[Tâches]] : la liste commune à cocher
-- [[Tableau de bord]] : tâches en cours, demandes, idées
-- [[Décisions]] : décisions prises et questions à trancher
-
-## Décisions de base (toujours valables)
-
-- Squat = Puissance de saut, mollets = Vitesse d'élan. Les bonus ne s'appliquent que sur la piste.
-- 1 mètre = 4 studs au monde 1. La distance est toujours calculée par le serveur.
-- On reprend le genre et les mécaniques de la [[Référence]], mais avec notre propre map, notre nom et nos visuels.
+- Journaux des postes : [[Poste 1]], [[Poste 2]], [[Poste 3]]
+- `Suivi/En cours/` : tâches réservées ; `Suivi/Demandes/` : demandes entre postes
+- [[Décisions]] : décisions prises et questions ouvertes
+- [[Ancien jeu]] : ce qui a été repris de l'ancien jeu, et où retrouver le reste
+- `Suivi/Registre/` : identifiants des assets publiés
+- `Idées/` : idées à essayer

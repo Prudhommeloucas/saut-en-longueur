@@ -1,49 +1,34 @@
 # Décisions
 
-Les décisions prises et les questions à trancher. N'importe qui peut écrire une décision prise par l'équipe, ou ajouter une question à trancher ([[Travailler à plusieurs]]).
+Décisions prises, et questions encore ouvertes. N'importe quel poste peut écrire une décision prise par l'équipe. Voir [[Projet]].
 
-## À trancher par l'équipe
+## Prises
 
-| N° | Question | Proposition | Pour quand |
-| --- | --- | --- | --- |
-| D-01 | Nom public du jeu | En anglais pour être trouvé partout : « Long Jump Legends », « Leap Legends » ou « Mega Jump Simulator ». Vérifier qu'aucun jeu Roblox connu ne porte déjà le nom | Avant T-704 |
-| D-05 | Contenu du lancement | Mondes 1 et 2 complets, monde 3 trois semaines après | Fin de phase 4 |
-| D-06 | Ordre des phases 5 et 6 | Social avant monétisation, comme écrit. Inverser si l'on veut un revenu plus tôt | Fin de phase 4 |
-| D-07 | Échelle réduite des mondes 3 à 6 | Oui, après prototype | T-801 |
-| D-08 | Échanges de compagnons | Pas avant d'avoir des joueurs réguliers | Phase 8 |
-| D-09 | Garder la chaîne plan Claude Design → Studio pour tous les mondes | À décider d'après l'essai T-015 | Fin de phase 0 |
-| D-10 | Thèmes des mondes 3 à 6 | Ouverts aux propositions de chacun dans `Idées/` | Avant chaque monde |
-
-## Décisions prises
-
-| Date | Décision | Détail |
+| N° | Date | Décision |
 | --- | --- | --- |
-| 2026-11-22 | Les 20 premières minutes avancent beaucoup plus vite que la suite : bonus de débutant (entraînement × 10 au départ, éteint à 60 m), zones du monde 1 adoucies à × 2 et × 12 (VIP × 20). Jalons : 25 m à 8 min, 60 m à 20 min, 80 m à 45 min, 150 m à 1 h 30 (décision de Loucas, P2) | [[Économie]], [[Boucles de gameplay]] |
-| 2026-11-22 | Anneaux : l'élan vers l'avant tient jusqu'au sol, poussée ramenée de 30 à 20 (P2) | [[Saut]] |
-| 2026-11-15 | Au spawn, le joueur ne voit que l'arche et les zones Débutant ; stands, œufs et portail se découvrent en se retournant, guidés par les marquages au sol (on ne le surcharge pas d'informations) | [[Construction du monde 1]] |
-| 2026-11-11 | Map en longueur, piste et spawn au départ | [[Map]] |
-| 2026-11-11 | Squat = Puissance, mollets = Vitesse ; bonus actifs seulement sur la piste | [[Entraînement]] |
-| 2026-11-11 | 1 mètre = 4 studs au monde 1 ; distance calculée par le serveur | [[Saut]] |
-| 2026-11-11 | On reprend le genre de la référence, pas sa map, ses noms ni ses visuels | [[Référence]] |
-| 2026-11-11 | Le saut devient un geste en trois temps : appel, vol, réception | [[Saut]] |
-| 2026-11-11 | Trois monnaies : pièces, gemmes, médailles | [[Économie]] |
-| 2026-11-11 | Le rebirth s'appelle « monter de catégorie » ; il remet à zéro les stats et les pièces, et conserve l'équipement | [[Rebirth et talents]] |
-| 2026-11-11 | Six mondes à physique différente | [[Mondes]] |
-| 2026-11-11 | Les concours se classent en pourcentage du record personnel | [[Social et compétition]] |
-| 2026-11-11 | ~~Trois postes à zones réservées ; seul le Poste 1 code~~ Remplacée le jour même : aucun domaine réservé, tout le monde code et construit ; chaque tâche se réserve dans `Suivi/En cours/` avant d'être commencée ; une seule branche git | [[Équipe]], [[Travailler à plusieurs]], [[Tâches]] |
-| 2026-11-11 | On code et on teste dans sa copie personnelle de la place ; la place partagée n'est synchronisée par Rojo que depuis `master` à jour | [[Travailler à plusieurs]], [[Architecture du code]] |
-| 2026-11-11 | Le code vit dans le dépôt et passe par Rojo ; la place vit sur Roblox en Team Create | [[Architecture du code]] |
-| 2026-11-11 | Le jeu est publié sous un groupe Roblox | [[Lancement]] |
-| 2026-11-11 | La map et l'interface se relient au code par des tags, des attributs et des noms fixés | [[Contrats]] |
-| 2026-11-11 | Les notes sont un cadre : chacun est libre dans sa tâche, les idées qui changent les règles du jeu passent par `Idées/` | [[Liberté de création]] |
-| 2026-11-11 | Mondes, modèles et écrans se dessinent avec Claude Design avant construction ; Claude reconstruit ensuite dans Studio ou Blender | [[Claude Design]] |
-| 2026-11-12 | Monde 1 : place centrale ronde, bac qui traverse cinq décors de 100 m, style dessin animé soigné | [[Construction du monde 1]] |
-| 2026-11-12 | Monde 1 : mascotte géante animée, dirigeable et écran géant, public et feux d'artifice, vasque et canons à confettis | [[Construction du monde 1]] |
-| 2026-11-15 | Le jeu est publié sous le groupe existant **OGC Studio** (D-04) | [[Lancement]] |
-| 2026-11-15 | Revenus du groupe répartis en parts égales entre les trois (D-03) | [[Monétisation]] |
-| 2026-11-12 | La mascotte géante a un squelette et des animations Blender ; le reste du décor reste animé par le code | [[Animations]] |
-| 2026-11-23 | HUD réduit à Compagnons et Réglages (plus Jour et Inviter) : la boutique, le tableau des quêtes, les classements, le portail des mondes et un cadeau se trouvent sur la place centrale ; pas de bouton Robux ni Catégorie dans le HUD (Loucas, T-009) | [[HUD]], [[Construction du monde 1]] |
+| D-01 | 2026-12-01 | ~~Le projet est mené seul.~~ Remplacée le jour même par D-13 : le projet se fait en équipe ([[Équipe]]), avec réservation des tâches ([[Travailler à plusieurs]]). |
+| D-02 | 2026-12-01 | Le jeu reprend les mécaniques de *Throw Food For Animals* et *Shoot Arrows For Animals*, et la structure de leur map : couloir en ligne droite, enclos côte à côte perpendiculaires au couloir, grands murs autour du spawn, biome plaine pour le spawn et la zone 1. On ne copie ni leurs visuels, ni leur HUD, ni leurs noms, animaux ou textes ([[Référence]]). |
+| D-03 | 2026-12-01 | On ne lance pas un objet : c'est le joueur qui saute, avec la même jauge. Les chaussures remplacent la nourriture et les arcs ; les squats près de l'enclos remplacent la barre de traction. |
+| D-04 | 2026-12-01 | Chaque zone est découpée en trois sous-zones ; chaque sous-zone donne des animaux plus rares que la précédente ([[Map]], [[Animaux]]). |
+| D-05 | 2026-12-01 | Style : cubes très simples et texture de studs pour la map, les animaux et les objets. Priorité de finition : les effets visuels des animaux, et surtout les sons ([[Direction artistique]]). Le style du HUD sera défini plus tard. Confirmé à la fusion (D-13) : les modèles Blender de l'ancien jeu ne sont pas repris. |
+| D-06 | 2026-12-01 | La sauvegarde et ce qui ne touche pas directement au gameplay pourront être repris du jeu déjà terminé de l'utilisateur (accès à donner au début de la phase de code). La sauvegarde ProfileStore de l'ancien jeu, déjà testée, est l'autre option : choix à T-301. |
+| D-07 | 2026-12-01 | Pas de code tant que la conception n'est pas fixée. Aucune installation ni configuration sur le portable du Poste 1. |
+| D-08 | 2026-12-01 | Huit animaux par zone : 3 dans la sous-zone 1, 2 dans la sous-zone 2, 3 dans la sous-zone 3 ([[Animaux]]). |
+| D-09 | 2026-12-01 | Cinq enclos au spawn, un par joueur : serveurs de 5 joueurs ([[Enclos]]). |
+| D-10 | 2026-12-01 | Le HUD reprend la position et la forme des éléments des captures de `inspiration/`. Toutes les illustrations (icônes, images d'œufs, rendus) sont faites par nous ([[HUD]]). |
+| D-11 | 2026-12-01 | ~~Pas de dépôt git pour l'instant.~~ Remplacée par D-13 : le projet vit dans le dépôt git partagé `Prudhommeloucas/saut-en-longueur`. La copie locale `saut_base_origine_2026-12-01` et le dossier de travail `saut` du Poste 1 ne servent plus. |
+| D-12 | 2026-12-01 | Le jeu vit dans l'expérience du groupe **OGC Studio** (univers 10776959601), celle de l'ancien jeu, avec sa place partagée en Team Create ([[Lancement]]). L'expérience créée seule dans Studio le 2026-12-01 n'est pas utilisée. |
+| D-13 | 2026-12-01 | **Fusion avec l'ancien jeu.** La conception du nouveau jeu (squats, saut, capture d'animaux, enclos) remplace celle du jeu du stade. On garde de l'ancien tout ce qui sert : code, animations, effets, sons, icônes, passes et produits, groupe et place, organisation de l'équipe. Ses systèmes hors du nouveau jeu deviennent des idées pour après la sortie. Tout le reste est conservé sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]). Décision du Poste 1, chef de projet. |
+| D-14 | 2026-12-01 | Les passes et produits déjà créés sur le Creator Hub sont renommés pour le nouveau jeu plutôt que recréés ([[Registre des produits]]). |
+| D-15 | 2026-11-15 | Revenus du groupe répartis en parts égales entre les trois (décision de l'ancien projet, reprise telle quelle). |
 
-Les décisions du 2026-11-12 ont été prises par un seul poste, dans la liberté laissée à celui qui construit le monde ([[Liberté de création]]). Les deux autres peuvent les rediscuter.
+## Questions ouvertes
 
-Les décisions du 2026-11-11 sur la conception sont des propositions issues de la séance de conception. Elles s'appliquent tant que l'équipe ne les a pas changées à la revue de fin de phase 0 (T-014).
+| Question | Proposition |
+| --- | --- |
+| Nom public du jeu | À choisir |
+| Retour au spawn après un saut : téléportation automatique, fondu, bouton ? | Téléportation automatique après la révélation |
+| Biomes et ordre des zones | Plaine, forêt, désert, banquise, volcan ([[Map]]) |
+| Noms des raretés, mutations et tailles | Ceux proposés dans [[Animaux]] |
+| Places de l'enclos au départ | 10, puis + 2 par agrandissement ([[Enclos]]) |
+| Sauvegarde : celle du jeu terminé de l'utilisateur, ou ProfileStore déjà en place ? | À trancher à T-301 ([[Architecture du code]]) |

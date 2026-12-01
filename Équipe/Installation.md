@@ -6,7 +6,7 @@ La première fois, Claude fait ces vérifications de lui-même en suivant [[Prem
 
 ## Pour tout le monde
 
-1. **Installer** : git, Obsidian, Roblox Studio, Blender, Claude Desktop (ou Claude Code en terminal).
+1. **Installer** : git, Obsidian, Roblox Studio, Claude Desktop (ou Claude Code en terminal). Blender est facultatif (jeu en cubes).
 2. **Récupérer le dépôt** : demander à Claude « clone le dépôt `Prudhommeloucas/saut-en-longueur` dans mon dossier Documents ». Chaque équipier doit avoir le droit d'écriture sur le dépôt GitHub.
 3. **Ouvrir le coffre** : dans Obsidian, « Ouvrir un dossier comme coffre », choisir le dossier cloné.
 4. **Ouvrir le dossier dans Claude Code** (onglet Code de Claude Desktop, ou `claude` dans un terminal placé dans le dossier).
@@ -22,8 +22,8 @@ La première fois, Claude fait ces vérifications de lui-même en suivant [[Prem
    - Pas de domaine réservé : ce poste prend n'importe quelle tâche de [[Tâches]], après l'avoir réservée.
    ```
 
-6. **Rejoindre le groupe Roblox** du studio et accepter l'invitation Team Create (après la tâche T-002).
-7. **Vérifier les MCP** : demander à Claude « liste les objets de Workspace dans Studio » et « décris la scène Blender ». Les deux doivent répondre.
+6. **Rejoindre le groupe Roblox** OGC Studio avec un rôle qui peut modifier les expériences, et ouvrir la place partagée ([[Lancement]]).
+7. **Vérifier les MCP** : demander à Claude « liste les objets de Workspace dans Studio » (et, si Blender est installé, « décris la scène Blender »). Le MCP doit répondre.
 8. Inscrire son prénom sur la ligne « Titulaire » de son journal, et ses envies sur la ligne « Envies ».
 9. **Outils de code** (tout le monde code) : voir la partie suivante.
 
@@ -81,7 +81,9 @@ Une fois ce fichier créé et envoyé sur GitHub par le Poste 1, il s'applique a
 
    Puis `claude mcp list` : les deux doivent apparaître comme connectés.
 
-## Monde, 3D, son et image, pour tout le monde
+## Blender, son et image
+
+Blender est facultatif : la map et les animaux sont en cubes construits dans Studio. Pour qui veut l'utiliser (rendus d'icônes) :
 
 - Dans Blender, activer l'extension du MCP Blender et démarrer le serveur depuis son panneau avant chaque séance.
   - L'extension s'appelle « MCP » (Blender Lab). Elle ne vient pas du dépôt d'extensions par défaut : dans Préférences > Get Extensions > Repositories, ajouter le dépôt distant `https://lab.blender.org/`, puis chercher « MCP » et l'installer.

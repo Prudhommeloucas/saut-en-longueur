@@ -1,5 +1,7 @@
 # Scripts
 
+> **Code hérité de l'ancien jeu (saut en longueur avec stade et compagnons).** Cette note décrit ce que fait le code resté dans `src/`, pour le trier à la tâche T-300. Le sort proposé pour chaque module est dans [[Architecture du code]]. Les liens vers les notes de l'ancien jeu ne mènent plus nulle part : ces notes sont gardées sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]).
+
 Où se trouve le code aujourd'hui, et ce qu'il fait. Voir [[Projet]] et, pour les règles, [[Architecture du code]].
 
 Tout le code vit dans `src/` et Rojo l'envoie dans Studio (`default.project.json`, projet partiel : la map, `Assets` et `Remotes` ne sont jamais touchés). Ne jamais modifier un script dans Studio. Migration dans le dépôt : T-004 ; découpage en modules : T-005 (2026-11-15), sans changement de comportement.

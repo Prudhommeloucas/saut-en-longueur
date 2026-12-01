@@ -1,6 +1,6 @@
 # Équipe
 
-Trois personnes, trois postes, aucun domaine réservé. Chacun peut prendre n'importe quelle tâche : code, map, modèles, écrans, sons, images. On travaille en même temps sans se gêner grâce à la réservation des tâches ([[Travailler à plusieurs]]). Le plan est dans [[Déroulé du développement]], la liste à cocher dans [[Tâches]].
+Une personne par poste (trois postes prévus : P1 et P2 sont occupés, P3 est libre), aucun domaine réservé. Chacun peut prendre n'importe quelle tâche : code, map, modèles, écrans, sons, images. On travaille en même temps sans se gêner grâce à la réservation des tâches ([[Travailler à plusieurs]]). Le plan est dans [[Déroulé du développement]], la liste à cocher dans [[Tâches]].
 
 ## Les postes
 
@@ -19,7 +19,7 @@ Le prénom de chacun s'inscrit dans son journal à la [[Première session]], pas
 Tout. En particulier :
 
 - **Code** : écrire et modifier les scripts dans `src/`, les tester par Rojo et le MCP Roblox Studio ([[Architecture du code]]).
-- **Monde et 3D** : construire les mondes, modéliser dans Blender, poser les tags, animer ([[Map]], [[Modèles 3D]], [[Animations]]).
+- **Map et animaux** : construire la map et les animaux en cubes dans Studio, poser les tags, animer ([[Map]], [[Direction artistique]], [[Animations]]).
 - **Interface, son et image** : construire les écrans, choisir et régler les sons, produire icônes et effets ([[HUD]], [[Sons et musique]], [[Images]]).
 - **Conception** : modifier les notes de `Conception/`, les [[Contrats]], les [[Décisions]] prises en équipe et le [[Déroulé du développement]].
 

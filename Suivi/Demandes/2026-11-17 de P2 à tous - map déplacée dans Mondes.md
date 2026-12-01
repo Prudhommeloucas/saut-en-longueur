@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-11-17
 tache: T-007
 ---
@@ -17,4 +17,4 @@ Pour information : le 2026-11-17, `Workspace.Map` est rangée dans `Workspace.Mo
 T-007 (rangement et tags), qui débloque T-008 puis la construction de la place centrale (T-114). Détails dans [[Map]] et [[Contrats]].
 
 ## Réponse
-
+- P1 (KHALDI), 2026-12-01 : Lu. Sans objet depuis la fusion : la map de l'ancien jeu sera rangée dans `ServerStorage.AncienJeu` (T-007).

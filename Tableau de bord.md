@@ -1,10 +1,10 @@
 # Tableau de bord
 
-Vue d'ensemble de l'avancement. Cette note ne contient rien à modifier : elle affiche les tâches réservées, la liste des tâches et les demandes ouvertes. Le plan est dans [[Déroulé du développement]].
+Vue d'ensemble de l'avancement : tâches réservées, demandes ouvertes, idées, liste des tâches. Le plan est dans [[Déroulé du développement]], les choix dans [[Décisions]].
 
 ## Phase en cours
 
-Phase 0 — Fondations (depuis le 2026-11-11). Celui qui coche la revue de fin de phase met cette ligne à jour.
+Phase 0 — Réorganisation (depuis le 2026-12-01), puis phase 1 — Conception chiffrée. Pas de code avant la fin de la phase 1.
 
 ## Tâches en cours (réservées)
 
@@ -24,13 +24,11 @@ path:"Suivi/Demandes" "etat: ouverte"
 path:"Idées" "etat: proposee"
 ```
 
-## Tâches en attente
+## Idées pour plus tard
 
 ```query
-path:"Suivi/Tâches" task-todo:"T-0"
+path:"Idées" "etat: plus tard"
 ```
-
-Changer `T-0` en `T-1`, `T-2`, etc. pour voir une autre phase.
 
 ## Toutes les tâches
 
