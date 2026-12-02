@@ -28,7 +28,7 @@ Le schéma ne donne que les positions relatives ; les distances viennent du plan
 - Au-dessus de chaque enclos, un panneau flottant : avatar, nom du joueur, revenu par seconde.
 - **Un poste de squat à l'avant de chaque enclos**, avec un panneau flottant pour la charge suivante ([[Entraînement]]). Un panneau sur la clôture permet d'agrandir l'enclos.
 - **Un stand de chaussures par enclos**, à côté de son poste de squat ([[Chaussures]]). Seul le propriétaire de l'enclos le voit et peut s'en servir : les autres joueurs ne voient rien à cet endroit (affiché côté client). Décision de KHALDI, 2026-12-01 (D-22).
-- **Le stand de vente**, commun à tous, entre les enclos et l'aire de saut, signalé par un grand mot « VENDRE » ([[Enclos]]).
+- **Le stand de vente**, commun à tous, entre les enclos et l'aire de saut, reconnaissable à son store rouge, à son vendeur et à l'anneau rouge au sol devant le comptoir (cabane d'après la capture de référence, sans enseigne ; un mot « VENDRE » flottant pourra s'ajouter avec l'écran de vente) ([[Enclos]], [[Direction artistique]]).
 - Plus tard : stand d'événement, calendrier de cadeaux.
 
 ## L'aire de saut

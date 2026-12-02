@@ -30,6 +30,9 @@
 -- T-305 (2026-12-02) : le repère jaune « PanneauAgrandir » devient un petit panneau en bois devant chaque enclos.
 -- Les blocs « Cloture » des enclos ne sont qu'un repère : le service Enclos les remplace en jeu par la clôture
 -- du niveau du propriétaire, et raccourcit le « Sol » (enclos de 60 au plus, entrée côté +X fixe).
+--
+-- Cabanes (2026-12-02, demande de KHALDI) : les stands ne sont plus ici qu'une « Emprise » invisible au sol,
+-- tournée vers l'avant du stand. Lancer ensuite cabanes.luau, qui construit les cabanes dedans.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -99,13 +102,8 @@ local PAL = {
 	solEnclosA = rgb("#74dc12"),
 	solEnclosB = rgb("#c6ff3e"),
 	boisCloture = rgb("#c59c59"),
-	boisStand = rgb("#d2a75e"),
-	boisPoteau = rgb("#a27543"),
 	boisPanneau = rgb("#c59c59"), -- panneau d'amélioration : couleurs de la clôture Bois (clotures.luau)
 	boisPanneauPoteau = rgb("#b88a4a"),
-	storeBleu = rgb("#65d0f2"),
-	storeRouge = rgb("#f6596f"),
-	blancStore = rgb("#fafcfd"),
 	portique = rgb("#da3fe5"),
 	portiqueSol = rgb("#e79ae4"),
 	jaune = rgb("#fbe627"),
@@ -213,6 +211,18 @@ local function taguer(objet, tag, attributs)
 	for k, v in attributs or {} do
 		objet:SetAttribute(k, v)
 	end
+end
+
+-- Emprise d'un stand : carré invisible au sol du spawn, coin -X -Z en (x, z), LookVector vers `avant`.
+-- La cabane est construite dedans par cabanes.luau.
+local function emprise(parent, x, z, cote, avant)
+	local p = bloc(parent, "Emprise", x, z, cote, cote, Y_SPAWN, 0.2, BLANC)
+	p.CFrame = CFrame.lookAt(p.Position, p.Position + avant)
+	p.Transparency = 1
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	return p
 end
 
 -- Un étage de mur avec son herbe et ses coulures.
@@ -375,19 +385,11 @@ do
 		taguer(ps, "PosteSquat", { Enclos = n })
 		ps.Parent = e
 
-		-- Stand de chaussures : devant l'enclos, haut de l'enclos + 28 (visible du seul propriétaire, côté client)
+		-- Stand de chaussures : devant l'enclos, haut de l'enclos + 28, tourné vers +X
+		-- (visible du seul propriétaire, côté client). Cabane : cabanes.luau.
 		local sc = Instance.new("Model")
 		sc.Name = "StandChaussures"
-		local cx, cz = X_POSTES, z + 28
-		local comptoir = bloc(sc, "Comptoir", cx, cz, 22, 6, Y, 4, PAL.boisStand)
-		sc.PrimaryPart = comptoir
-		bloc(sc, "Poteau", cx, cz + 21, 1, 1, Y, 9, PAL.boisPoteau)
-		bloc(sc, "Poteau", cx + 21, cz + 21, 1, 1, Y, 9, PAL.boisPoteau)
-		bloc(sc, "Poteau", cx, cz, 1, 1, Y + 4, 5, PAL.boisPoteau)
-		bloc(sc, "Poteau", cx + 21, cz, 1, 1, Y + 4, 5, PAL.boisPoteau)
-		for k = 0, 3 do
-			bloc(sc, "Toit", cx + k * 5.5, cz, 5.5, 22, Y + 9, 1, (k % 2 == 0) and PAL.storeBleu or PAL.blancStore)
-		end
+		sc.PrimaryPart = emprise(sc, X_POSTES, z + 28, 22, Vector3.xAxis)
 		taguer(sc, "StandChaussures", { Enclos = n })
 		sc.Parent = e
 
@@ -403,33 +405,9 @@ do
 	stands.Name = "Stands"
 	local sv = Instance.new("Model")
 	sv.Name = "StandVente"
-	-- Entre les postes et l'aire de saut, du côté +Z de l'ouverture du couloir
-	local x, z, Y = L_SPAWN - 42, Z_COULOIR + LARGEUR + 22, Y_SPAWN
-	local comptoir = bloc(sv, "Comptoir", x, z, 28, 8, Y, 4, PAL.boisStand)
-	sv.PrimaryPart = comptoir
-	bloc(sv, "Poteau", x, z + 27, 1, 1, Y, 12, PAL.boisPoteau)
-	bloc(sv, "Poteau", x + 27, z + 27, 1, 1, Y, 12, PAL.boisPoteau)
-	bloc(sv, "Poteau", x, z, 1, 1, Y + 4, 8, PAL.boisPoteau)
-	bloc(sv, "Poteau", x + 27, z, 1, 1, Y + 4, 8, PAL.boisPoteau)
-	for k = 0, 6 do
-		bloc(sv, "Toit", x + k * 4, z, 4, 28, Y + 12, 1, (k % 2 == 0) and PAL.storeRouge or PAL.blancStore)
-	end
-	local enseigne = bloc(sv, "Enseigne", x, z + 12, 28, 4, Y + 13, 6, PAL.storeRouge)
-	for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
-		local gui = Instance.new("SurfaceGui")
-		gui.Face = face
-		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-		gui.PixelsPerStud = 20
-		local t = Instance.new("TextLabel")
-		t.Size = UDim2.fromScale(1, 1)
-		t.BackgroundTransparency = 1
-		t.Text = "VENDRE"
-		t.Font = Enum.Font.FredokaOne
-		t.TextScaled = true
-		t.TextColor3 = BLANC
-		t.Parent = gui
-		gui.Parent = enseigne
-	end
+	-- Entre les postes et l'aire de saut, du côté +Z de l'ouverture du couloir, tourné vers le centre
+	-- du spawn (-Z). Cabane : cabanes.luau.
+	sv.PrimaryPart = emprise(sv, L_SPAWN - 42, Z_COULOIR + LARGEUR + 22, 28, -Vector3.zAxis)
 	taguer(sv, "StandVente")
 	sv.Parent = stands
 	stands.Parent = map
