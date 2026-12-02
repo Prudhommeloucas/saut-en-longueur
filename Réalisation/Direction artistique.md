@@ -62,8 +62,8 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Version 2 (demande de KHALDI) : traits affinés et cabanes réduites d'un quart (`ECHELLE` = 0,75 sur toutes les cotes). Mesures réelles : poteaux de 1,1 (chaussures) et 1,35 (vente), toit de 1,05 d'épaisseur, comptoirs de 2,7 de haut et 0,6 d'épaisseur.
 - Version 3 (demande de KHALDI) : largeur réduite d'un tiers, comptoirs bas sur les quatre côtés au lieu des murs pleins, « VENDRE » flottant au-dessus du stand de vente.
 - **Chaussures** (9 de large × 9,75 de profondeur, dessous du toit de 7,5 à 9) : store bleu ; le comptoir du fond sert d'étagère, avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan `#33D6FF`.
-- **Vente** (11 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, vendeur en cubes (casquette et torse rouges) sur une estrade au milieu ; anneau rouge `#FF2B2B`. Au-dessus du toit, « VENDRE » en FredokaOne blanc cerné de rouge foncé `#7A0A14` : BillboardGui de 9 × 2,25 studs sur une Part invisible `Enseigne`, visible jusqu'à 250 studs.
-- Dimensions (avant échelle), couleurs et options (étagère, vendeur, enseigne) en tête du script. 70 Parts par stand de chaussures, 62 pour la vente.
+- **Vente** (11 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, vendeur sur une estrade au milieu : un vrai personnage Roblox R6 en skin de noob classique (tête et bras `Bright yellow`, torse `Bright blue`, jambes `Br. yellowish green`, visage souriant par défaut), à la taille d'un joueur, figé, sans nom ni barre de vie ; anneau rouge `#FF2B2B`. Au-dessus du toit, « VENDRE » en FredokaOne blanc cerné de rouge foncé `#7A0A14` : BillboardGui de 9 × 2,25 studs sur une Part invisible `Enseigne`, visible jusqu'à 250 studs.
+- Dimensions (avant échelle), couleurs et options (étagère, vendeur, enseigne) en tête du script. 70 Parts par stand de chaussures, 61 pour la vente.
 
 ## Clôtures des enclos
 

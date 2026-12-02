@@ -7,13 +7,14 @@
 -- au fond, et un anneau de tirets lumineux au sol devant le comptoir (là où le joueur se place).
 --   - StandChaussures (un par enclos) : store bleu et blanc ; comptoirs bas sur les quatre côtés, celui du
 --     fond sert d'étagère avec trois paires de chaussures en cubes ; anneau bleu.
---   - StandVente : store rouge et blanc ; comptoirs bas sur les quatre côtés, un vendeur en cubes sur une
---     estrade au milieu ; mot « VENDRE » flottant au-dessus du toit ; anneau rouge.
+--   - StandVente : store rouge et blanc ; comptoirs bas sur les quatre côtés, un vendeur sur une estrade
+--     au milieu (vrai personnage Roblox R6 aux couleurs du noob classique) ; mot « VENDRE » flottant au-dessus du toit ; anneau rouge.
 -- Gauche et droite s'entendent vus de face, par le joueur. Studs sur toutes les faces (Direction artistique).
 -- Version 2 (2026-12-02, demande de KHALDI) : traits plus fins (poteaux, toit, comptoirs, murs) et cabanes
 -- réduites d'un quart : toutes les cotes ci-dessous sont multipliées par ECHELLE.
 -- Version 3 (2026-12-02, demande de KHALDI) : largeur réduite d'un tiers, comptoirs bas sur les quatre côtés
 -- (plus de murs pleins), « VENDRE » flottant au-dessus du stand de vente.
+-- Version 4 (2026-12-02, demande de KHALDI) : le vendeur est un vrai personnage R6 en skin de noob.
 --
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit), après map.luau. Relancer remplace les cabanes.
 -- Chaque Model tagué StandChaussures ou StandVente contient une Part « Emprise » posée par map.luau : carré
@@ -21,6 +22,7 @@
 -- construit la cabane au fond de l'emprise, l'avant vers ce LookVector. Le tag et les attributs du Model restent.
 
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 
 local function rgb(hex)
 	return Color3.fromRGB(tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16))
@@ -34,8 +36,12 @@ local BOIS = {
 }
 local CONTOUR_ENSEIGNE = rgb("#7a0a14") -- contour des lettres de l'enseigne
 local CHAUSSURES = { rgb("#ff4d4d"), rgb("#45d158"), rgb("#ffd23f") } -- paires de l'étagère
-local PEAU = rgb("#f5cd30")
-local PANTALON = rgb("#3c4a6e")
+local NOOB = { -- couleurs du noob classique
+	tete = BrickColor.new("Bright yellow").Color,
+	bras = BrickColor.new("Bright yellow").Color,
+	torse = BrickColor.new("Bright blue").Color,
+	jambes = BrickColor.new("Br. yellowish green").Color,
+}
 local SOL_ANNEAU = rgb("#fff3a8")
 
 local ECHELLE = 0.75 -- taille des cabanes : toutes les cotes sont multipliées par ce nombre
@@ -138,28 +144,47 @@ local function chaussure(parent, R, u, y, z, couleur)
 	piece(parent, R, "Tige", u - 0.45, u + 0.45, y + 0.3, y + 1.3, z - 0.1, z + 1, couleur)
 end
 
--- Vendeur en cubes, tourné vers l'avant, debout à la hauteur y, centré en z
-local function vendeur(parent, R, y, z, couleur)
-	local v = Instance.new("Model")
+-- Vendeur : vrai personnage Roblox R6 en skin de noob (tête et bras jaunes, torse bleu, jambes vertes,
+-- visage souriant par défaut), figé, sans nom ni barre de vie. Taille réelle d'un joueur (pas d'ECHELLE),
+-- pieds à la hauteur y, centré en z (cotes avant ECHELLE), tourné vers l'avant.
+local function vendeur(parent, R, y, z)
+	local d = Instance.new("HumanoidDescription")
+	d.HeadColor = NOOB.tete
+	d.LeftArmColor, d.RightArmColor = NOOB.bras, NOOB.bras
+	d.TorsoColor = NOOB.torse
+	d.LeftLegColor, d.RightLegColor = NOOB.jambes, NOOB.jambes
+	local v = Players:CreateHumanoidModelFromDescription(d, Enum.HumanoidRigType.R6)
 	v.Name = "Vendeur"
-	piece(v, R, "Jambe", -1, 0, y, y + 2, z - 0.5, z + 0.5, PANTALON)
-	piece(v, R, "Jambe", 0, 1, y, y + 2, z - 0.5, z + 0.5, PANTALON)
-	piece(v, R, "Torse", -1, 1, y + 2, y + 4, z - 0.5, z + 0.5, couleur)
-	piece(v, R, "Bras", -2, -1, y + 2, y + 4, z - 0.5, z + 0.5, PEAU)
-	piece(v, R, "Bras", 1, 2, y + 2, y + 4, z - 0.5, z + 0.5, PEAU)
-	local tete = piece(v, R, "Tete", -0.8, 0.8, y + 4, y + 5.6, z - 0.8, z + 0.8, PEAU)
-	tete.FrontSurface = Enum.SurfaceType.Smooth
-	local visage = Instance.new("Decal")
-	visage.Name = "Visage"
-	visage.Face = Enum.NormalId.Front
-	visage.Texture = "rbxasset://textures/face.png"
-	visage.Parent = tete
-	piece(v, R, "Casquette", -0.85, 0.85, y + 5.6, y + 6.1, z - 0.85, z + 0.85, couleur)
-	piece(v, R, "Visiere", -0.8, 0.8, y + 5.6, y + 5.8, z - 1.6, z - 0.85, BLANC)
-	for _, p in v:GetChildren() do
-		p.CanCollide = false
+	local animate = v:FindFirstChild("Animate")
+	if animate then
+		animate:Destroy()
 	end
-	v.PrimaryPart = tete
+	local h = v:FindFirstChildOfClass("Humanoid")
+	h.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	h.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+	for _, p in v:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.Anchored = true
+			p.CanCollide = false
+		end
+	end
+	-- Le HumanoidRootPart est au milieu du torse, 3 studs au-dessus des pieds. Hors simulation, les Motor6D
+	-- ne placent pas les membres (le rig sort en pièces détachées) : on les pose un à un d'après leur joint.
+	local root = v:FindFirstChild("HumanoidRootPart")
+	root.CFrame = R * CFrame.new(0, y * ECHELLE + 3, z * ECHELLE)
+	local poses = { [root] = true }
+	local encore = true
+	while encore do
+		encore = false
+		for _, j in v:GetDescendants() do
+			if j:IsA("Motor6D") and poses[j.Part0] and not poses[j.Part1] then
+				j.Part1.CFrame = j.Part0.CFrame * j.C0 * j.C1:Inverse()
+				poses[j.Part1] = true
+				encore = true
+			end
+		end
+	end
+	v.PrimaryPart = root -- le rig sort avec la tête comme PrimaryPart
 	v.Parent = parent
 end
 
@@ -280,7 +305,7 @@ local function construire(stand, emprise, s)
 	if s.vendeur then
 		local zV = P + 0.9
 		piece(m, R, "Estrade", -2.5, 2.5, 0, 1.2, zV - 1.2, zV + 1.2, BOIS.dessus)
-		vendeur(m, R, 1.2, zV, s.store)
+		vendeur(m, R, 1.2, zV)
 	end
 
 	-- Toit en appentis : dessous à hToit(z), rayures de l'avant au fond
