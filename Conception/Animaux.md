@@ -87,6 +87,7 @@ Chaque animal est un assemblage de quelques cubes : corps, tête, pattes, oreill
 - Grands yeux noirs avec un reflet blanc, joues roses.
 - Un accessoire ou un détail qui donne un caractère, et une petite phrase (coquille du poussin, carotte du lapin, bandana du cochon, cloche de la vache, chapeau de l'âne, crinière d'or du cheval, bois d'or fleuris du cerf).
 - Plus l'animal est rare, plus il brille : paillettes bleues (Rare), violettes (Épique), dorées avec halo (Légendaire), corps étoilé et halo cyan (Secret). Paillettes et halos sont des effets ([[Effets visuels]], T-402), pas des Parts.
-- 20 Parts au plus par animal.
+- Détails en petits blocs (2026-12-02, demande de Loucas) : sabots ou pieds d'une autre couleur, museau ou groin bordé, narines, ventre plus clair, taches, mèche, oreilles avec un intérieur rose. Sourcils seulement dans une couleur proche du pelage : foncés, ils donnent un air fâché.
+- 50 Parts au plus par animal.
 
 Planches [[Claude Design]] : zone 1 « Animaux de la zone 1 » (https://claude.ai/artifact/APsHTjeqa4nyfAFbHyraFJ, privée : à partager depuis la page pour P1 et P3). Une planche par zone, dans le même style.
