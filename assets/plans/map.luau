@@ -19,6 +19,10 @@
 -- aire de saut raccourcie à 10 (le couloir suit), couleurs plus vives que le pastel, studs en texture
 -- aussi sur l'herbe en relief des murs (bord et coulures), marche de 2 studs entre deux zones.
 -- Puis couleurs plus claquantes (plus proches des captures).
+--
+-- Version 5 (2026-12-02, d'après les retouches de KHALDI dans Studio) :
+-- étage du haut des murs reculé de 24 (au lieu de 8) sur toute la map, pour une large corniche
+-- d'herbe entre les deux étages ; point d'apparition centré sur le spawn (Z 200), posé sur le retour.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -41,7 +45,7 @@ local Y_SPAWN = 22 -- dessus du sol du spawn
 local H_ETAGE = 45 -- hauteur de chaque étage de mur, comptée depuis le sol de la zone (y = 0 pour la zone 1)
 -- Murs du spawn : mêmes hauteurs absolues que ceux de la zone 1 (étage à 45, sommet à 90), pour se raccorder
 local MUR = 20 -- épaisseur d'un étage de mur
-local RECUL = 8 -- recul de l'étage du haut
+local RECUL = 24 -- recul de l'étage du haut (corniche entre les deux étages)
 local HERBE = 2 -- épaisseur de l'herbe des sommets
 local DEBORD = 0.5 -- l'herbe déborde du mur d'un demi-stud
 local COULURES = { 2, 0, 3, 1, 0, 2, 4, 0, 1, 3, 0, 2 } -- longueur des coulures d'herbe, tous les 4 studs
@@ -275,14 +279,15 @@ do
 	sl.Name = "Spawn"
 	sl.Anchored = true
 	sl.Size = Vector3.new(30, 1, 30)
-	sl.CFrame = CFrame.new(Vector3.new(106 + 15, Y_SPAWN + 0.5, 184 + 15) + DECALAGE)
+	-- Centré sur le retour (140, 200), posé dessus
+	sl.CFrame = CFrame.new(Vector3.new(140, Y_SPAWN + 0.4 + 0.5, 200) + DECALAGE)
 	sl.Color = BLANC
 	sl.TopSurface = Enum.SurfaceType.Studs
 	sl.Neutral = true
 	sl.Duration = 0
 	sl.Parent = spawn
 
-	local retour = bloc(spawn, "RetourSpawn", 146, 192, 16, 16, Y_SPAWN, 0.4, rgb("#ffe0b0"))
+	local retour = bloc(spawn, "RetourSpawn", 132, 192, 16, 16, Y_SPAWN, 0.4, rgb("#ffe0b0"))
 	taguer(retour, "RetourSpawn")
 
 	-- Aire de saut au niveau du spawn, dans l'ouverture du mur, sur un socle

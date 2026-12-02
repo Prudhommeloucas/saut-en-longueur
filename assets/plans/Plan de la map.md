@@ -1,6 +1,6 @@
-# Plan de la map (relevé de T-201, version 4)
+# Plan de la map (relevé de T-201, version 5)
 
-Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https://claude.ai/artifact/Ck9hHttmSruM9ayq97m36c), validée par KHALDI le 2026-12-01, puis corrigée le même jour dans Studio (D-23 : spawn surélevé, murs en deux étages, couloir en escalier, bandes blanc sablé), puis le 2026-12-02 (version 3 : studs en texture, étages de même hauteur, une marche par zone, murs du spawn raccordés au couloir ; version 4 : aire de saut raccourcie à 10, couleurs vives, marches de 2). C'est la trace durable du plan ; le script `map.luau` construit exactement ces valeurs ([[Map]], [[Contrats]]).
+Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https://claude.ai/artifact/Ck9hHttmSruM9ayq97m36c), validée par KHALDI le 2026-12-01, puis corrigée le même jour dans Studio (D-23 : spawn surélevé, murs en deux étages, couloir en escalier, bandes blanc sablé), puis le 2026-12-02 (version 3 : studs en texture, étages de même hauteur, une marche par zone, murs du spawn raccordés au couloir ; version 4 : aire de saut raccourcie à 10, couleurs vives, marches de 2 ; version 5 : étage du haut des murs reculé de 24, point d'apparition centré, d'après les retouches de KHALDI dans Studio). C'est la trace durable du plan ; le script `map.luau` construit exactement ces valeurs ([[Map]], [[Contrats]]).
 
 ## Repère
 
@@ -19,8 +19,8 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 | `PosteSquat` | `PosteSquat` | 78, haut de l'enclos + 12 | 16 × 16 | 12 | `Enclos` = n |
 | `StandChaussures` | `StandChaussures` | 78, haut de l'enclos + 38 | 22 × 22 | 10 | `Enclos` = n ; visible du seul propriétaire |
 | `StandVente` | `StandVente` | 140, 280 | 28 × 28 | 14 | — |
-| `Spawn` (SpawnLocation) | — | 106, 184 | 30 × 30 | 1 | — |
-| `RetourSpawn` | `RetourSpawn` | 146, 192 | 16 × 16 | 0,4 | — |
+| `Spawn` (SpawnLocation) | — | 125, 185 (centré en 140, 200) | 30 × 30 | 1, posé sur `RetourSpawn` (de 22,4 à 23,4) | — |
+| `RetourSpawn` | `RetourSpawn` | 132, 192 (centré en 140, 200) | 16 × 16 | 0,4 | sous le point d'apparition |
 | `AireSaut` | `AireSaut` | 180, 160 | 10 × 80 | de 22 à 23 | dans l'ouverture du mur, sur un socle (raccourcie par KHALDI le 2026-12-02) |
 
 ## Couloir en escalier
@@ -32,16 +32,16 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 | `Dalle1` à `Dalle3` | — | après la bande | 58 × 80 | comme la marche | damier du biome |
 | `ZoneN.SousZoneK` | `SousZone` | 190 + 180 × (N − 1) + 60 × (K − 1), 160 | 60 × 80 | du dessus de la marche à + 2 | `Zone` = N, `SousZone` = K ; invisible, sans collision |
 | `MurGauche`, `MurDroit` (un par zone) | — | Z 160 vers −Z et Z 240 vers +Z, le long de la zone ; zone 1 dès X 180 | voir Murs | étage à 45, sommet à 90 au-dessus de la marche | couleurs du biome |
-| `MurFond` | — | X 1990 → 2018 | 28 × 136 | en deux étages, 90 au-dessus de la dernière marche (Y = −18) | ferme le couloir |
+| `MurFond` | — | X 1990 → 2034 | 44 × 168 | en deux étages, 90 au-dessus de la dernière marche (Y = −18) | ferme le couloir |
 
 Dix zones de 180 studs (1 800 au total), trois sous-zones égales de 60 ; une marche de 2 par zone, la dernière à Y = −18. Le couloir commence en X 190, juste après l'aire de saut (constante `AIRE`). Biomes et couleurs dans [[Map]].
 
 ## Murs
 
-- **Deux étages de même hauteur** (45 chacun au-dessus du sol de la zone) : l'étage du bas fait 28 d'épaisseur ; l'étage du haut, 20 d'épaisseur, est **reculé de 8** vers l'extérieur.
+- **Deux étages de même hauteur** (45 chacun au-dessus du sol de la zone) : l'étage du bas fait 44 d'épaisseur ; l'étage du haut, 20 d'épaisseur, est **reculé de 24** vers l'extérieur : entre les deux, une large corniche d'herbe (version 5).
 - Les murs du spawn ont les mêmes hauteurs absolues que ceux de la zone 1 (étage à Y = 45, sommet à Y = 90) : au spawn, dont le sol est à 22, l'étage du bas ne dépasse que de 23.
 - Chaque étage porte au sommet 2 studs d'herbe (ou de sable, neige, cendre selon le biome) qui **déborde d'un demi-stud** côté jeu, avec des coulures de 1 à 4 studs tous les 4 studs.
-- **Raccord spawn → couloir** : les murs de la zone 1 partent de X 180 (étage du haut de X 188), là où s'arrêtent `MurEst1` et `MurEst2` ; les faces se suivent sans marche.
+- **Raccord spawn → couloir** : les murs de la zone 1 partent de X 180 (étage du haut de X 204), là où s'arrêtent `MurEst1` et `MurEst2` ; les faces se suivent sans marche.
 
 ## Style des blocs
 
