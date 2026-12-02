@@ -17,8 +17,8 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 | `MurNord`, `MurSud`, `MurOuest`, `MurEst1`, `MurEst2` | — | autour du spawn | voir Murs | étage à Y = 45, sommet à Y = 90 (comme la zone 1) | ouverture Z 110 → 190 en X 150 ; `MurEst1` s'arrête en Z 66, `MurEst2` part de Z 234 |
 | `Enclos1` … `Enclos5` | `Enclos` | 8, 6 + 59 × (n − 1) | 60 × 52 | clôture 4, entrée de 12 au milieu du côté +X | `Numero` = n |
 | `PosteSquat` | `PosteSquat` | 74, haut de l'enclos + 6 | 16 × 16 | 12 | `Enclos` = n |
-| `StandChaussures` | `StandChaussures` | 74, haut de l'enclos + 28 (emprise) | 22 × 22 ; cabane 9,75 × 13,5 au fond, anneau devant | dessous du toit de 7,5 à 9 | `Enclos` = n ; tourné vers +X ; visible du seul propriétaire |
-| `StandVente` | `StandVente` | 108, 212 (emprise) | 28 × 28 ; cabane 16,5 × 11,25 au fond, anneau devant | dessous du toit de 8,25 à 10,1 | tourné vers −Z (le centre du spawn) |
+| `StandChaussures` | `StandChaussures` | 74, haut de l'enclos + 28 (emprise) | 22 × 22 ; cabane 9,75 × 9 au fond, anneau devant | dessous du toit de 7,5 à 9 | `Enclos` = n ; tourné vers +X ; visible du seul propriétaire |
+| `StandVente` | `StandVente` | 108, 212 (emprise) | 28 × 28 ; cabane 11 × 11,25 au fond, anneau devant | dessous du toit de 8,25 à 10,1 ; « VENDRE » flottant vers 13,8 | tourné vers −Z (le centre du spawn) |
 | `Spawn` (SpawnLocation) | — | 105, 135 (centré en 120, 150) | 30 × 30 | 1, posé sur `RetourSpawn` (de 22,4 à 23,4) | — |
 | `RetourSpawn` | `RetourSpawn` | 112, 142 (centré en 120, 150) | 16 × 16 | 0,4 | sous le point d'apparition |
 | `AireSaut` | `AireSaut` | 150, 110 | 10 × 80 | de 22 à 23 | dans l'ouverture du mur, sur un socle (raccourcie par KHALDI le 2026-12-02) |

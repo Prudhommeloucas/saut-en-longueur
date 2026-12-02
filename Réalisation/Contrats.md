@@ -89,7 +89,7 @@ Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effet
 | `Enclos` | Model d'un enclos | `Numero` (1 à 5) ; une Part `Sol` où les animaux se promènent, une Part `Panneau` (avatar, nom, revenu), un Model `PanneauAgrandir` devant l'enclos ; posés par le code : `Proprietaire`, `Niveau` | lu par le code (T-305) |
 | `PosteSquat` | Model du poste de squat d'un enclos | `Enclos` (1 à 5) ; une Part `PanneauCharge` au-dessus | prévu |
 | `StandChaussures` | Model du stand de chaussures d'un enclos (un par enclos, rangé dans le Model de l'enclos) ; rendu visible côté client pour le seul propriétaire | `Enclos` (1 à 5) ; une Part `Emprise` (PrimaryPart, carré invisible au sol, LookVector = avant du stand) et un Model `Cabane` (dont `Comptoir`, et `Anneau.ZoneInteraction` : disque au sol devant le comptoir, là où le joueur se place) | prévu |
-| `StandVente` | Model du stand de vente | mêmes `Emprise` et `Cabane` (avec `Anneau.ZoneInteraction`) que `StandChaussures` | prévu |
+| `StandVente` | Model du stand de vente | mêmes `Emprise` et `Cabane` (avec `Anneau.ZoneInteraction`) que `StandChaussures`, plus `Cabane.Enseigne` (Part invisible portant le BillboardGui « VENDRE ») | prévu |
 | `RetourSpawn` | Part où le joueur réapparaît après un saut | — | prévu |
 
 Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Stand` (stands de l'ancienne boutique), `Incubateur` (œufs), `DecorAnime` (gardé). Les tags `Anneau` et `Magasin` ne sont plus lus depuis T-300.

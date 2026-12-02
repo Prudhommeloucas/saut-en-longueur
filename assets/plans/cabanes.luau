@@ -5,13 +5,15 @@
 -- Même charpente pour les deux : quatre gros poteaux de bois carrés, comptoirs en planches claires avec un
 -- dessus brun qui déborde, toit en appentis (plus haut au fond) fait de rayures épaisses qui vont de l'avant
 -- au fond, et un anneau de tirets lumineux au sol devant le comptoir (là où le joueur se place).
---   - StandChaussures (un par enclos) : store bleu et blanc, ouvert ; comptoir devant et à gauche,
---     étagère au fond avec trois paires de chaussures en cubes ; anneau bleu.
---   - StandVente : store rouge et blanc, murs de planches au fond et à gauche, comptoir devant et à droite,
---     un vendeur en cubes derrière le comptoir, sur une estrade ; anneau rouge.
+--   - StandChaussures (un par enclos) : store bleu et blanc ; comptoirs bas sur les quatre côtés, celui du
+--     fond sert d'étagère avec trois paires de chaussures en cubes ; anneau bleu.
+--   - StandVente : store rouge et blanc ; comptoirs bas sur les quatre côtés, un vendeur en cubes sur une
+--     estrade au milieu ; mot « VENDRE » flottant au-dessus du toit ; anneau rouge.
 -- Gauche et droite s'entendent vus de face, par le joueur. Studs sur toutes les faces (Direction artistique).
 -- Version 2 (2026-12-02, demande de KHALDI) : traits plus fins (poteaux, toit, comptoirs, murs) et cabanes
 -- réduites d'un quart : toutes les cotes ci-dessous sont multipliées par ECHELLE.
+-- Version 3 (2026-12-02, demande de KHALDI) : largeur réduite d'un tiers, comptoirs bas sur les quatre côtés
+-- (plus de murs pleins), « VENDRE » flottant au-dessus du stand de vente.
 --
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit), après map.luau. Relancer remplace les cabanes.
 -- Chaque Model tagué StandChaussures ou StandVente contient une Part « Emprise » posée par map.luau : carré
@@ -29,8 +31,8 @@ local BOIS = {
 	poteau = rgb("#a27543"),
 	dessus = rgb("#b5804a"), -- dessus et montants des comptoirs
 	planche = { rgb("#e3bd64"), rgb("#d2a75e") }, -- rangs alternés du bas des comptoirs
-	mur = { rgb("#b07c47"), rgb("#a27243") }, -- planches verticales alternées des murs
 }
+local CONTOUR_ENSEIGNE = rgb("#7a0a14") -- contour des lettres de l'enseigne
 local CHAUSSURES = { rgb("#ff4d4d"), rgb("#45d158"), rgb("#ffd23f") } -- paires de l'étagère
 local PEAU = rgb("#f5cd30")
 local PANTALON = rgb("#3c4a6e")
@@ -41,11 +43,10 @@ local H_COMPTOIR = 3.6 -- dessus des comptoirs
 local EP_DESSUS = 0.45 -- épaisseur du dessus brun
 local EP_COMPTOIR = 0.8 -- épaisseur des planches des comptoirs
 local MONTANT = 0.5 -- largeur des montants aux bouts des comptoirs
-local EP_MUR = 0.6 -- épaisseur des murs de planches
 local RANGS = 4 -- rangs de planches sous le dessus
 local EP_TOIT = 1.4
 local DEBORD_TOIT = 1 -- le toit dépasse des poteaux de chaque côté
-local RAYURES = 7 -- nombre impair : les deux bords sont de la couleur du store
+local RAYURES = 5 -- nombre impair : les deux bords sont de la couleur du store
 local RECUL_FOND = 1 -- du bord arrière de l'emprise au dos de la cabane
 local TIRETS = 14
 
@@ -53,34 +54,27 @@ local STYLES = {
 	StandChaussures = {
 		store = rgb("#3aa9ee"),
 		anneau = rgb("#33d6ff"),
-		largeur = 18,
+		largeur = 12, -- 18 réduit d'un tiers
 		profondeur = 13,
 		poteau = 1.5,
 		hAvant = 10, -- dessous du toit, à l'avant
 		hArriere = 12, -- dessous du toit, au fond
 		rayonAnneau = 4.5,
-		murFond = false,
-		murGauche = false,
-		comptoirGauche = true,
-		comptoirDroit = false,
-		etagere = true,
+		etagere = true, -- le comptoir du fond porte des chaussures
 		vendeur = false,
 	},
 	StandVente = {
 		store = rgb("#f0233a"),
 		anneau = rgb("#ff2b2b"),
-		largeur = 22,
+		largeur = 14.7, -- 22 réduit d'un tiers
 		profondeur = 15,
 		poteau = 1.8,
 		hAvant = 11,
 		hArriere = 13.5,
 		rayonAnneau = 5,
-		murFond = true,
-		murGauche = true,
-		comptoirGauche = false,
-		comptoirDroit = true,
 		etagere = false,
 		vendeur = true,
+		enseigne = "VENDRE", -- mot flottant au-dessus du toit
 	},
 }
 
@@ -135,23 +129,6 @@ local function comptoir(parent, R, nom, axe, a0, a1, b0, b1, dehors)
 		d0 = b0 - 0.4
 	end
 	return boite(nom, a0, a1, hP, H_COMPTOIR, d0, d1, BOIS.dessus)
-end
-
--- Mur de planches verticales alternées (environ 2 studs de large), le long de « u » ou « z ».
--- hautPour(a) donne la hauteur du haut d'une planche qui finit en a (elle rentre dans l'épaisseur du toit).
-local function murPlanches(parent, R, axe, a0, a1, b0, b1, hautPour)
-	local n = math.max(1, math.round((a1 - a0) / 2))
-	local pas = (a1 - a0) / n
-	for k = 0, n - 1 do
-		local p0, p1 = a0 + pas * k, a0 + pas * (k + 1)
-		local h = hautPour(math.max(p0, p1))
-		local c = BOIS.mur[k % 2 + 1]
-		if axe == "u" then
-			piece(parent, R, "Mur", p0, p1, 0, h, b0, b1, c)
-		else
-			piece(parent, R, "Mur", b0, b1, 0, h, p0, p1, c)
-		end
-	end
 end
 
 -- Chaussure en cubes, la pointe vers l'avant (-z) : semelle blanche, bout et tige de couleur
@@ -224,6 +201,38 @@ local function anneau(parent, R, zc, rayon, couleur)
 	a.Parent = parent
 end
 
+-- Mot flottant au-dessus du toit : BillboardGui sur une Part invisible « Enseigne », taille en studs
+local function enseigne(parent, R, y, z, texte)
+	local p = Instance.new("Part")
+	p.Name = "Enseigne"
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.Transparency = 1
+	p.Size = Vector3.new(1, 1, 1)
+	p.CFrame = R * CFrame.new(0, y * ECHELLE, z * ECHELLE)
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Enseigne"
+	gui.Size = UDim2.fromScale(12 * ECHELLE, 3 * ECHELLE)
+	gui.LightInfluence = 0
+	gui.MaxDistance = 250
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Text = texte
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = true
+	t.TextColor3 = BLANC
+	local contour = Instance.new("UIStroke")
+	contour.Color = CONTOUR_ENSEIGNE
+	contour.Thickness = 3
+	contour.Parent = t
+	t.Parent = gui
+	gui.Parent = p
+	p.Parent = parent
+end
+
 local function construire(stand, emprise, s)
 	for _, c in stand:GetChildren() do
 		if c ~= emprise then
@@ -248,33 +257,20 @@ local function construire(stand, emprise, s)
 		piece(m, R, "Poteau", u, u + P, 0, hToit(D), D - P, D, BOIS.poteau)
 	end
 
-	-- Comptoirs
-	local mi = P / 2 -- axe des comptoirs et des murs, au milieu des poteaux
-	local ec, em = EP_COMPTOIR / 2, EP_MUR / 2
+	local mi = P / 2 -- axe des comptoirs, au milieu des poteaux
+	-- Comptoirs bas sur les quatre côtés, entre les poteaux ; celui du fond est l'étagère des chaussures
+	local ec = EP_COMPTOIR / 2
+	local zE = D - mi
 	comptoir(m, R, "Comptoir", "u", d + P, g - P, mi - ec, mi + ec, -1)
-	if s.comptoirGauche then
-		comptoir(m, R, "ComptoirCote", "z", P, D - P, g - mi - ec, g - mi + ec, 1)
-	end
-	if s.comptoirDroit then
-		comptoir(m, R, "ComptoirCote", "z", P, D - P, d + mi - ec, d + mi + ec, -1)
-	end
+	comptoir(m, R, "ComptoirCote", "z", P, D - P, g - mi - ec, g - mi + ec, 1)
+	comptoir(m, R, "ComptoirCote", "z", P, D - P, d + mi - ec, d + mi + ec, -1)
+	comptoir(m, R, s.etagere and "Etagere" or "ComptoirFond", "u", d + P, g - P, zE - ec, zE + ec, -1)
 
-	-- Murs
-	if s.murFond then
-		murPlanches(m, R, "u", d + P, g - P, D - mi - em, D - mi + em, function()
-			return hToit(D)
-		end)
-	end
-	if s.murGauche then
-		murPlanches(m, R, "z", P, D - P, g - mi - em, g - mi + em, hToit)
-	end
-
-	-- Étagère du fond et chaussures
+	-- Chaussures sur l'étagère du fond
 	if s.etagere then
-		local zE = D - mi
-		comptoir(m, R, "Etagere", "u", d + P, g - P, zE - ec, zE + ec, -1)
+		local pas = (W - 2 * P) / 3
 		for i, couleur in CHAUSSURES do
-			local u = (i - 2) * 4.5
+			local u = (i - 2) * pas
 			chaussure(m, R, u - 0.55, H_COMPTOIR, zE - 0.15, couleur)
 			chaussure(m, R, u + 0.55, H_COMPTOIR, zE - 0.15, couleur)
 		end
@@ -311,6 +307,9 @@ local function construire(stand, emprise, s)
 	toit.Parent = m
 
 	anneau(m, R, -(s.rayonAnneau + 1.5), s.rayonAnneau, s.anneau)
+	if s.enseigne then
+		enseigne(m, R, hB + EP_TOIT + 3.5, D / 2, s.enseigne)
+	end
 
 	m.Parent = stand
 	local n = 0

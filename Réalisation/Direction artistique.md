@@ -58,11 +58,12 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 ## Cabanes des stands
 
 - D'après les captures `inspiration/Capture d'écran 2026-12-02 182037.png` (chaussures) et `182107.png` (vente). Construites par `assets/plans/cabanes.luau` dans l'`Emprise` que `map.luau` pose pour chaque stand ; relancer le script remplace les cabanes sans toucher au reste de la map.
-- Même charpente : quatre poteaux carrés, comptoirs à quatre rangs de planches claires avec montants et dessus bruns qui débordent, toit en appentis (plus haut au fond) fait de 7 rayures qui vont de l'avant au fond, studs sur toutes les faces. Devant le comptoir, un anneau de 14 tirets en Neon autour d'un disque jaune pâle à moitié transparent (`ZoneInteraction`).
-- Version 2 (demande de KHALDI) : traits affinés et cabanes réduites d'un quart (`ECHELLE` = 0,75 sur toutes les cotes). Mesures réelles : poteaux de 1,1 (chaussures) et 1,35 (vente), toit de 1,05 d'épaisseur, comptoirs de 2,7 de haut et 0,6 d'épaisseur, murs de 0,45.
-- **Chaussures** (13,5 de large × 9,75 de profondeur, dessous du toit de 7,5 à 9) : store bleu, ouverte ; comptoir devant et à gauche (vu de face), étagère au fond avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan `#33D6FF`.
-- **Vente** (16,5 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, murs de planches verticales au fond et à gauche, comptoir devant et à droite, vendeur en cubes (casquette et torse rouges) sur une estrade derrière le comptoir ; anneau rouge `#FF2B2B`. Pas d'enseigne, comme sur la capture.
-- Dimensions (avant échelle), couleurs et options (murs, comptoirs de côté, étagère, vendeur) en tête du script. 65 Parts par stand de chaussures, 64 pour la vente.
+- Même charpente : quatre poteaux carrés, un comptoir bas sur chacun des quatre côtés (quatre rangs de planches claires, montants et dessus bruns qui débordent), toit en appentis (plus haut au fond) fait de 5 rayures qui vont de l'avant au fond, studs sur toutes les faces. Devant le comptoir, un anneau de 14 tirets en Neon autour d'un disque jaune pâle à moitié transparent (`ZoneInteraction`).
+- Version 2 (demande de KHALDI) : traits affinés et cabanes réduites d'un quart (`ECHELLE` = 0,75 sur toutes les cotes). Mesures réelles : poteaux de 1,1 (chaussures) et 1,35 (vente), toit de 1,05 d'épaisseur, comptoirs de 2,7 de haut et 0,6 d'épaisseur.
+- Version 3 (demande de KHALDI) : largeur réduite d'un tiers, comptoirs bas sur les quatre côtés au lieu des murs pleins, « VENDRE » flottant au-dessus du stand de vente.
+- **Chaussures** (9 de large × 9,75 de profondeur, dessous du toit de 7,5 à 9) : store bleu ; le comptoir du fond sert d'étagère, avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan `#33D6FF`.
+- **Vente** (11 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, vendeur en cubes (casquette et torse rouges) sur une estrade au milieu ; anneau rouge `#FF2B2B`. Au-dessus du toit, « VENDRE » en FredokaOne blanc cerné de rouge foncé `#7A0A14` : BillboardGui de 9 × 2,25 studs sur une Part invisible `Enseigne`, visible jusqu'à 250 studs.
+- Dimensions (avant échelle), couleurs et options (étagère, vendeur, enseigne) en tête du script. 70 Parts par stand de chaussures, 62 pour la vente.
 
 ## Clôtures des enclos
 
