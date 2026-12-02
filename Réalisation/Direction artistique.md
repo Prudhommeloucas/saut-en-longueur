@@ -67,11 +67,12 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 
 ## Chaussures
 
-- Paires 1 à 5 (2026-12-02, P1) : `assets/plans/chaussures.luau`, 6 à 19 Parts par chaussure, studs sur toutes les faces. Couleurs et cotes en tête de chaque paire dans le script.
+- Paires 1 à 5 (2026-12-02, P1) : `assets/plans/chaussures.luau`, studs sur toutes les faces. Couleurs et cotes en tête de chaque paire dans le script.
+- Version 2 (même jour, demande de KHALDI : plus représentatives et détaillées), 24 à 36 Parts par chaussure. Bouts arrondis ou pointus par paliers de blocs, semelles en couches, coutures en fines lamelles de couleur claire. **Chaussons** lapin (yeux, nez, joues, oreilles dressées, col de fourrure, queue pompon) ; **Baskets** montantes blanches (dessous gris, liseré rouge, œillets et lacets, languette et col rouges, tirant, éclair sur chaque flanc) ; **Crampons** vert fluo (sept crampons sous la semelle, col chaussette noir à liseré orange, flash noir, ballon) ; **Sandales** (liège, brides cousues, bride de cheville à boucles dorées, fleur jaune) ; **Bottes de cowboy** (bout pointu à pointe d'argent, talon, tige festonnée à revers, tirants, étoile, éperon à molette). Rien ne dépasse 1,24 au-dessus du dessous du pied.
 - **Portées par le personnage** : un modèle = une chaussure, clonée sur chaque pied (`LeftFoot` et `RightFoot` en R15, `Left Leg` et `Right Leg` en R6). PrimaryPart `Poignee` (invisible) au centre du dessous du pied, pointe vers −Z : le code fait `PivotTo(pied.CFrame * CFrame.new(0, -pied.Size.Y / 2, 0))` et soude, comme le code hérité (`Personnage.luau`).
 - Le pied (1 × 1 au sol en R6, plus petit en R15 : 0,6 × 0,86 sur l'avatar testé) est enfermé dans des blocs pleins de 1,3 de large, de la pointe (z = −1) au talon (z = 0,62) : un peu grosses pour se lire de loin. Les semelles descendent de 0,05 à 0,2 sous le pied (dans le sol à l'arrêt, visibles en saut).
 - Décorations symétriques (les deux pieds portent le même modèle). Sandales : semelle à la longueur du pied, pied visible. Bottes de cowboy : tige jusqu'à 1,2 au-dessus du dessous du pied, pas plus : sur un R15, le genou est vers 1 et la chaussure, soudée au pied, ne plie pas avec la jambe (essai en jeu du 2026-12-02 : une tige à 1,8 montait à la taille et la cuisse l'aurait traversée).
-- Pour les revoir : le script construit `Workspace.VitrineChaussures` (chaque paire × 4 sur un socle, portée par un mannequin R15 et un R6) ; la supprimer après usage.
+- Pour les revoir : le script construit `Workspace.VitrineChaussures` (chaque paire × 4 de trois quarts sur un socle, portée par un mannequin R15 et un R6) ; la supprimer après usage.
 
 ## Clôtures des enclos
 

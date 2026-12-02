@@ -27,7 +27,7 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 
 ### Modèles
 
-- Faits pour les paires 1 à 5 (2026-12-02, P1) : **Chaussons** roses à pompon, **Baskets** blanches à éclair rouge, **Crampons** vert fluo à crampons, **Sandales** à brides et fleur, **Bottes de cowboy** à tige haute, étoile et éperon. Construits par `assets/plans/chaussures.luau`, rangés dans `ReplicatedStorage.Assets.Chaussures` ([[Contrats]], [[Registre des modèles]]).
+- Faits pour les paires 1 à 5 (2026-12-02, P1, version 2 détaillée) : **Chaussons** lapin roses, **Baskets** montantes blanches à éclair rouge, **Crampons** vert fluo à col chaussette, **Sandales** en cuir à boucles et fleur, **Bottes de cowboy** à bout pointu, étoile et éperon. Construits par `assets/plans/chaussures.luau`, rangés dans `ReplicatedStorage.Assets.Chaussures` ([[Contrats]], [[Registre des modèles]]).
 - Une seule chaussure par modèle, symétrique, clonée sur chaque pied (R15 et R6) ; la pose est décrite dans [[Direction artistique]].
 - Reste à faire : les paires 6 à 30, et l'effet à la course.
 

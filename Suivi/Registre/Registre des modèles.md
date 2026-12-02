@@ -13,15 +13,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Cheval` | `ReplicatedStorage.Assets.Animaux.Cheval` | 39 | Animaux de la zone 1 | en cours |
 | `Cerf` | `ReplicatedStorage.Assets.Animaux.Cerf` | 44 | Animaux de la zone 1 | en cours |
 | `LapinCornu` | `ReplicatedStorage.Assets.Animaux.LapinCornu` | 36 | Animaux de la zone 1 | en cours |
-| `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 6 | — | en jeu |
-| `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 13 | — | en jeu |
-| `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 19 | — | en jeu |
-| `Sandales` | `ReplicatedStorage.Assets.Chaussures.Sandales` | 11 | — | en jeu |
-| `BottesCowboy` | `ReplicatedStorage.Assets.Chaussures.BottesCowboy` | 14 | — | en jeu |
+| `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
+| `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
+| `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
+| `Sandales` | `ReplicatedStorage.Assets.Chaussures.Sandales` | 24 | — | en jeu |
+| `BottesCowboy` | `ReplicatedStorage.Assets.Chaussures.BottesCowboy` | 33 | — | en jeu |
 
 Animaux de la zone 1 construits le 2026-12-01 (T-401, P2), détaillés le 2026-12-02 (P2), par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
 
-Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau` ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage).
+Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage).
 
 États : `en cours`, `en jeu`, `à refaire`.
 

@@ -1,19 +1,23 @@
 --!nocheck
--- Modèles des chaussures (2026-12-02, P1, demande de KHALDI) : les cinq premières paires de la note Chaussures,
--- en cubes simples à studs (Direction artistique).
+-- Modèles des chaussures : les cinq premières paires de la note Chaussures, en cubes simples à studs
+-- (Direction artistique).
 --   1 Chaussons (gratuits)   2 Baskets   3 Crampons   4 Sandales   5 Bottes de cowboy
+-- Version 1 (2026-12-02, P1) : formes de base. Version 2 (2026-12-02, P1, demande de KHALDI) : modèles plus
+-- représentatifs et plus détaillés : bouts arrondis par paliers, semelles en couches, laçage et œillets,
+-- coutures, chaussons lapin, éclair des baskets, crampons sous la semelle, brides et fleur des sandales, bottes
+-- à bout pointu, talon, tige festonnée, tirants, étoile et éperon.
 --
 -- Un Model par paire dans ReplicatedStorage.Assets.Chaussures, nommé par son identifiant. Il contient UNE
 -- chaussure : le code la clone sur chaque pied (LeftFoot et RightFoot en R15, Left Leg et Right Leg en R6).
 -- Les décorations sont symétriques, la même chaussure va donc aux deux pieds.
--- Convention de pose (celle du code hérité, Personnage.luau) :
+-- Convention de pose (service Personnage) :
 --   - PrimaryPart « Poignee » : petite Part invisible, au centre du dessous du pied ; le code fait
 --     modele:PivotTo(pied.CFrame * CFrame.new(0, -pied.Size.Y / 2, 0)) puis la soude au pied ;
 --   - la pointe est vers −Z (l'avant du personnage), le dessus vers +Y ;
---   - rien ne monte au-dessus de 1,2 : le genou du R15 est vers 1 au-dessus du dessous du pied, et la chaussure,
---     soudée au pied, ne suit pas la jambe quand elle plie ;
---   - le pied (1 × 1 au sol en R6, plus petit en R15, 0,6 × 0,86 sur l'avatar testé) est enfermé dans des blocs pleins un peu plus larges :
---     la chaussure l'habille sans laisser voir le membre au travers.
+--   - rien ne monte au-dessus de 1,25 : le genou du R15 est vers 1 au-dessus du dessous du pied, et la
+--     chaussure, soudée au pied, ne suit pas la jambe quand elle plie ;
+--   - le pied (1 × 1 au sol en R6, plus petit en R15, 0,6 × 0,86 sur l'avatar testé) est enfermé dans des blocs
+--     pleins un peu plus larges : la chaussure l'habille sans laisser voir le membre au travers.
 -- Dans le stockage, les Parts sont ancrées et sans soudure : au clonage, le code les désancre, les rend
 -- sans collision ni masse et les soude à la Poignee.
 --
@@ -27,18 +31,20 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local VITRINE = true
 local ORIGINE_VITRINE = Vector3.new(0, 300, 3000)
 
+local V = Vector3.new
+
 local function rgb(hex)
 	return Color3.fromRGB(tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16))
 end
 
 -- Part à studs sur toutes les faces (dessous en Inlet), comme les briques classiques.
 -- pos : centre dans le repère de la chaussure ; rot : rotation en degrés (x, y, z), facultative.
-local function bloc(parent, nom, couleur, taille, pos, rot, matiere)
+local function bloc(parent, nom, couleur, taille, pos, rot)
 	local p = Instance.new("Part")
 	p.Name = nom
 	p.Color = couleur
 	p.Size = taille
-	p.Material = matiere or Enum.Material.Plastic
+	p.Material = Enum.Material.Plastic
 	local cf = CFrame.new(pos)
 	if rot then
 		cf *= CFrame.Angles(math.rad(rot.X), math.rad(rot.Y), math.rad(rot.Z))
@@ -55,123 +61,224 @@ local function bloc(parent, nom, couleur, taille, pos, rot, matiere)
 	p.CanTouch = false
 	p.CanQuery = false
 	p.Massless = true
-	p.CastShadow = true
 	p.Parent = parent
 	return p
 end
 
-local V = Vector3.new
-
--- Même bloc à gauche et à droite (x et −x)
-local function paire(parent, nom, couleur, taille, pos, rot)
-	bloc(parent, nom, couleur, taille, V(pos.X, pos.Y, pos.Z), rot)
-	bloc(parent, nom, couleur, taille, V(-pos.X, pos.Y, pos.Z), rot and V(rot.X, -rot.Y, -rot.Z))
+-- Bloc donné par ses bornes : x de x0 à x1, y de y0 à y1, z de z0 à z1
+local function boite(m, nom, couleur, x0, x1, y0, y1, z0, z1, rot)
+	return bloc(m, nom, couleur, V(x1 - x0, y1 - y0, z1 - z0), V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), rot)
 end
 
--- Repère commun : le pied occupe x ∈ [−0,5 ; 0,5], z ∈ [−0,5 ; 0,5], à partir de y = 0.
--- Les chaussures font 1,3 de large et vont de z = −1 (pointe) à z = 0,62 (talon) : un peu grosses, pour
--- se lire de loin sur le personnage.
+-- Même boîte à droite (x0 à x1, x0 ≥ 0) et en miroir à gauche
+local function deux(m, nom, couleur, x0, x1, y0, y1, z0, z1)
+	boite(m, nom, couleur, x0, x1, y0, y1, z0, z1)
+	boite(m, nom, couleur, -x1, -x0, y0, y1, z0, z1)
+end
+
+-- Barre sur le flanc (x = ±x, des deux côtés), du point (z0, y0) au point (z1, y1), d'épaisseur e
+local function trait(m, nom, couleur, x, z0, y0, z1, y1, e, saillie)
+	local dz, dy = z1 - z0, y1 - y0
+	local longueur = math.sqrt(dz * dz + dy * dy)
+	local angle = math.deg(math.atan2(-dy, dz))
+	for _, s in { 1, -1 } do
+		bloc(m, nom, couleur, V(saillie or 0.04, e, longueur), V(s * x, (y0 + y1) / 2, (z0 + z1) / 2), V(angle, 0, 0))
+	end
+end
+
+-- Repère commun : le pied occupe x ∈ [−0,5 ; 0,5], z ∈ [−0,5 ; 0,5], à partir de y = 0. Les chaussures font
+-- environ 1,3 de large et vont de z ≈ −1 (pointe) à z ≈ 0,65 (talon) : un peu grosses, pour se lire de loin.
 
 local PAIRES = {
 	{
 		id = "Chaussons",
 		numero = 1,
 		nom = "Chaussons",
+		-- Chaussons lapin : corps rose tout rond, col en fourrure, oreilles, yeux, nez, joues, queue en pompon
 		construire = function(m)
-			local ROSE, ROSE_CLAIR = rgb("#ff8fc4"), rgb("#ffb8dc")
-			local CREME, BLANC = rgb("#ffe9c7"), rgb("#ffffff")
-			bloc(m, "Semelle", CREME, V(1.3, 0.2, 1.62), V(0, 0.05, -0.19))
-			bloc(m, "Corps", ROSE, V(1.26, 0.42, 1.58), V(0, 0.36, -0.19))
-			bloc(m, "Bout", ROSE_CLAIR, V(1.06, 0.2, 0.62), V(0, 0.66, -0.62))
-			bloc(m, "Fourrure", BLANC, V(1.4, 0.22, 1.02), V(0, 0.64, 0.13))
-			bloc(m, "Pompon", BLANC, V(0.4, 0.36, 0.4), V(0, 0.9, -0.74))
+			local ROSE, ROSE_FONCE, ROSE_PALE = rgb("#ff9fcf"), rgb("#f772b4"), rgb("#ffd3ea")
+			local CREME, BLANC, NOIR, NEZ = rgb("#fff1d6"), rgb("#ffffff"), rgb("#2a2230"), rgb("#ff5d9e")
+			-- Semelle épaisse, bout arrondi
+			boite(m, "Semelle", CREME, -0.62, 0.62, -0.05, 0.12, -0.88, 0.6)
+			boite(m, "Semelle bout", CREME, -0.48, 0.48, -0.05, 0.12, -1, -0.88)
+			boite(m, "Semelle talon", CREME, -0.48, 0.48, -0.05, 0.12, 0.6, 0.68)
+			-- Corps bombé
+			boite(m, "Corps", ROSE, -0.6, 0.6, 0.12, 0.48, -0.85, 0.58)
+			boite(m, "Corps bout", ROSE, -0.46, 0.46, 0.12, 0.44, -0.97, -0.85)
+			boite(m, "Corps talon", ROSE, -0.46, 0.46, 0.12, 0.44, 0.58, 0.66)
+			boite(m, "Tete", ROSE, -0.5, 0.5, 0.48, 0.62, -0.82, -0.18)
+			boite(m, "Tete dessus", ROSE, -0.36, 0.36, 0.62, 0.68, -0.72, -0.3)
+			-- Col en fourrure blanche, avec des touffes
+			boite(m, "Fourrure", BLANC, -0.66, 0.66, 0.48, 0.7, -0.18, 0.64)
+			deux(m, "Touffe", BLANC, 0.42, 0.62, 0.7, 0.78, -0.12, 0.08)
+			deux(m, "Touffe", BLANC, 0.42, 0.62, 0.7, 0.78, 0.3, 0.5)
+			boite(m, "Touffe", BLANC, -0.16, 0.16, 0.7, 0.78, 0.44, 0.64)
+			-- Visage sur le devant de la tête
+			deux(m, "Oeil", NOIR, 0.14, 0.28, 0.5, 0.62, -0.85, -0.82)
+			deux(m, "Reflet", BLANC, 0.2, 0.25, 0.57, 0.61, -0.86, -0.85)
+			boite(m, "Nez", NEZ, -0.08, 0.08, 0.36, 0.45, -1, -0.97)
+			deux(m, "Joue", ROSE_FONCE, 0.26, 0.4, 0.28, 0.36, -0.98, -0.96)
+			-- Oreilles dressées, intérieur pâle
+			deux(m, "Oreille", ROSE, 0.12, 0.3, 0.68, 1.12, -0.52, -0.38)
+			deux(m, "Oreille bout", ROSE, 0.15, 0.27, 1.12, 1.17, -0.52, -0.38)
+			deux(m, "Oreille dedans", ROSE_PALE, 0.16, 0.26, 0.74, 1.08, -0.54, -0.52)
+			-- Queue en pompon au talon
+			boite(m, "Queue", BLANC, -0.14, 0.14, 0.26, 0.54, 0.66, 0.82)
 		end,
 	},
 	{
 		id = "Baskets",
 		numero = 2,
 		nom = "Baskets",
+		-- Baskets montantes blanches : semelle en couches, bout et contrefort gris, laçage noir, languette et col
+		-- rouges, éclair rouge sur chaque flanc
 		construire = function(m)
-			local BLANC, GRIS = rgb("#f7f7f7"), rgb("#c8ccd2")
-			local ROUGE, NOIR = rgb("#f0233a"), rgb("#2b2b30")
-			bloc(m, "Semelle", BLANC, V(1.32, 0.22, 1.66), V(0, 0.06, -0.19))
-			bloc(m, "Liseré", ROUGE, V(1.34, 0.08, 1.68), V(0, 0.15, -0.19))
-			bloc(m, "Empeigne", BLANC, V(1.24, 0.44, 1.58), V(0, 0.41, -0.19))
-			bloc(m, "Bout", GRIS, V(1.2, 0.3, 0.36), V(0, 0.36, -0.84))
-			bloc(m, "Col", BLANC, V(1.28, 0.36, 0.82), V(0, 0.79, 0.21))
-			bloc(m, "Talon", ROUGE, V(0.5, 0.5, 0.08), V(0, 0.62, 0.63))
-			bloc(m, "Languette", ROUGE, V(0.62, 0.42, 0.24), V(0, 0.86, -0.27))
-			for i, z in { -0.4, -0.58, -0.76 } do
-				bloc(m, "Lacet" .. i, NOIR, V(0.66, 0.06, 0.08), V(0, 0.65, z))
+			local BLANC, GRIS, GRIS_FONCE = rgb("#f7f8fa"), rgb("#cfd4db"), rgb("#7d8590")
+			local ROUGE, NOIR = rgb("#f0233a"), rgb("#26262c")
+			-- Semelle : dessous gris foncé, semelle blanche, liseré rouge
+			boite(m, "Dessous", GRIS_FONCE, -0.62, 0.62, -0.06, 0.02, -0.98, 0.64)
+			boite(m, "Dessous bout", GRIS_FONCE, -0.5, 0.5, -0.06, 0.02, -1.06, -0.98)
+			boite(m, "Semelle", BLANC, -0.64, 0.64, 0.02, 0.22, -0.98, 0.66)
+			boite(m, "Semelle bout", BLANC, -0.52, 0.52, 0.02, 0.22, -1.07, -0.98)
+			boite(m, "Lisere", ROUGE, -0.65, 0.65, 0.1, 0.14, -0.98, 0.67)
+			boite(m, "Lisere bout", ROUGE, -0.53, 0.53, 0.1, 0.14, -1.08, -0.98)
+			-- Dessus : avant, laçage, arrière montant
+			boite(m, "Avant", BLANC, -0.6, 0.6, 0.22, 0.46, -0.98, -0.5)
+			boite(m, "Avant dessus", BLANC, -0.5, 0.5, 0.46, 0.53, -0.94, -0.5)
+			boite(m, "Nez", GRIS, -0.48, 0.48, 0.22, 0.42, -1.05, -0.98)
+			boite(m, "Bout renforce", GRIS, -0.61, 0.61, 0.22, 0.34, -0.99, -0.72)
+			boite(m, "Lacage", BLANC, -0.62, 0.62, 0.22, 0.64, -0.5, 0.06)
+			boite(m, "Arriere", BLANC, -0.63, 0.63, 0.22, 0.9, 0.06, 0.66)
+			boite(m, "Contrefort", GRIS, -0.64, 0.64, 0.22, 0.6, 0.42, 0.67)
+			boite(m, "Col", ROUGE, -0.65, 0.65, 0.86, 0.98, 0.02, 0.68)
+			boite(m, "Tirant", ROUGE, -0.18, 0.18, 0.72, 1.1, 0.66, 0.72)
+			-- Languette rouge à étiquette blanche
+			boite(m, "Languette", ROUGE, -0.3, 0.3, 0.6, 1.04, -0.36, -0.04)
+			boite(m, "Etiquette", BLANC, -0.18, 0.18, 0.9, 0.98, -0.37, -0.36)
+			-- Laçage : œillets gris, lacets noirs
+			for i, z in { -0.46, -0.34, -0.22, -0.1 } do
+				deux(m, "Oeillet" .. i, GRIS_FONCE, 0.32, 0.42, 0.64, 0.67, z - 0.035, z + 0.035)
+				boite(m, "Lacet" .. i, NOIR, -0.34, 0.34, 0.64, 0.69, z - 0.025, z + 0.025)
 			end
 			-- Éclair rouge sur chaque flanc
-			paire(m, "Flanc", ROUGE, V(0.06, 0.12, 0.95), V(0.63, 0.42, -0.25), V(18, 0, 0))
+			trait(m, "Eclair", ROUGE, 0.635, -0.9, 0.52, -0.44, 0.3, 0.09)
+			trait(m, "Eclair", ROUGE, 0.64, -0.46, 0.3, -0.38, 0.5, 0.09)
+			trait(m, "Eclair", ROUGE, 0.645, -0.4, 0.5, 0.2, 0.28, 0.09)
 		end,
 	},
 	{
 		id = "Crampons",
 		numero = 3,
 		nom = "Crampons",
+		-- Chaussures de foot vert fluo : semelle noire et sept crampons, bout plus foncé, flash noir et ballon
+		-- sur chaque flanc, col chaussette noir à liseré orange, lacets blancs
 		construire = function(m)
-			local VERT, NOIR = rgb("#7cff2e"), rgb("#1e1e24")
-			local BLANC, GRIS = rgb("#ffffff"), rgb("#d9dde2")
-			bloc(m, "Semelle", NOIR, V(1.3, 0.16, 1.64), V(0, 0.07, -0.19))
-			for i, z in { -0.72, -0.28, 0.36 } do
-				paire(m, "Crampon" .. i, GRIS, V(0.24, 0.2, 0.24), V(0.36, -0.1, z))
+			local VERT, VERT_FONCE = rgb("#7cff2e"), rgb("#3fbf12")
+			local NOIR, BLANC, GRIS, ORANGE = rgb("#1e1e24"), rgb("#ffffff"), rgb("#d9dde2"), rgb("#ff8a1f")
+			-- Semelle et crampons
+			boite(m, "Semelle", NOIR, -0.6, 0.6, -0.04, 0.08, -0.98, 0.62)
+			boite(m, "Semelle bout", NOIR, -0.46, 0.46, -0.04, 0.08, -1.06, -0.98)
+			for i, z in { -0.85, -0.45 } do
+				deux(m, "Crampon" .. i, GRIS, 0.26, 0.46, -0.22, -0.04, z - 0.1, z + 0.1)
 			end
-			bloc(m, "Empeigne", VERT, V(1.26, 0.46, 1.6), V(0, 0.38, -0.19))
-			bloc(m, "Col", NOIR, V(1.28, 0.3, 0.78), V(0, 0.76, 0.22))
-			for i, z in { -0.2, -0.45, -0.7 } do
-				paire(m, "Bande" .. i, NOIR, V(0.06, 0.38, 0.1), V(0.63, 0.38, z), V(-25, 0, 0))
+			deux(m, "Crampon talon", GRIS, 0.24, 0.44, -0.22, -0.04, 0.3, 0.5)
+			boite(m, "Crampon milieu", GRIS, -0.1, 0.1, -0.22, -0.04, -0.75, -0.55)
+			-- Dessus vert, bout plus foncé
+			boite(m, "Avant", VERT, -0.6, 0.6, 0.08, 0.44, -0.98, -0.5)
+			boite(m, "Avant dessus", VERT, -0.48, 0.48, 0.44, 0.5, -0.92, -0.5)
+			boite(m, "Nez", VERT_FONCE, -0.46, 0.46, 0.08, 0.4, -1.06, -0.98)
+			boite(m, "Bout", VERT_FONCE, -0.61, 0.61, 0.08, 0.3, -0.99, -0.74)
+			boite(m, "Lacage", VERT, -0.61, 0.61, 0.08, 0.6, -0.5, 0.62)
+			boite(m, "Contrefort", NOIR, -0.62, 0.62, 0.08, 0.55, 0.4, 0.64)
+			-- Col chaussette
+			boite(m, "Chaussette", NOIR, -0.62, 0.62, 0.6, 0.94, -0.3, 0.6)
+			boite(m, "Lisere col", ORANGE, -0.64, 0.64, 0.92, 0.98, -0.32, 0.62)
+			boite(m, "Languette", NOIR, -0.28, 0.28, 0.6, 0.86, -0.5, -0.3)
+			for i, z in { -0.44, -0.32, -0.2, -0.08 } do
+				boite(m, "Lacet" .. i, BLANC, -0.3, 0.3, 0.6, 0.64, z - 0.025, z + 0.025)
 			end
-			for i, z in { -0.32, -0.52, -0.72 } do
-				bloc(m, "Lacet" .. i, BLANC, V(0.62, 0.06, 0.08), V(0, 0.62, z))
-			end
+			-- Flash noir le long du flanc, ballon près du talon
+			trait(m, "Flash", NOIR, 0.625, -0.92, 0.14, 0.12, 0.5, 0.11)
+			trait(m, "Flash fin", ORANGE, 0.63, -0.84, 0.1, 0.02, 0.4, 0.04)
+			deux(m, "Ballon", BLANC, 0.62, 0.65, 0.18, 0.34, 0.16, 0.32)
+			deux(m, "Ballon tache", NOIR, 0.65, 0.66, 0.23, 0.29, 0.21, 0.27)
 		end,
 	},
 	{
 		id = "Sandales",
 		numero = 4,
 		nom = "Sandales",
+		-- Sandales en cuir : semelle en liège à la longueur du pied, brides avant et milieu, bride de cheville à
+		-- boucles dorées, contrefort, fleur jaune sur la bride avant. Le pied reste visible.
 		construire = function(m)
-			local SEMELLE, CUIR = rgb("#c8955a"), rgb("#7a4a25")
-			local JAUNE, OR = rgb("#ffd23f"), rgb("#ffc83a")
-			-- Pied apparent : la sandale suit sa longueur (pas de bout qui dépasse)
-			bloc(m, "Semelle", SEMELLE, V(1.3, 0.24, 1.32), V(0, 0.06, -0.04))
-			bloc(m, "Liseré", CUIR, V(1.32, 0.06, 1.34), V(0, 0.2, -0.04))
-			bloc(m, "Bride avant", CUIR, V(1.14, 0.22, 0.24), V(0, 0.32, -0.36))
-			bloc(m, "Bride milieu", CUIR, V(1.14, 0.22, 0.24), V(0, 0.36, 0.02))
-			bloc(m, "Bride cheville", CUIR, V(1.14, 0.18, 1.12), V(0, 0.66, 0.06))
-			bloc(m, "Contrefort", CUIR, V(1.14, 0.5, 0.14), V(0, 0.42, 0.6))
-			bloc(m, "Fleur", JAUNE, V(0.3, 0.1, 0.3), V(0, 0.47, -0.36), V(0, 45, 0))
-			bloc(m, "Coeur de fleur", rgb("#ff7a2e"), V(0.12, 0.06, 0.12), V(0, 0.54, -0.36))
-			paire(m, "Boucle", OR, V(0.06, 0.16, 0.16), V(0.58, 0.66, 0.06))
+			local DESSOUS, LIEGE = rgb("#5a3a20"), rgb("#d8a66a")
+			local CUIR, CUIR_CLAIR = rgb("#8a4f22"), rgb("#b06d33")
+			local OR, JAUNE, COEUR = rgb("#ffcf3a"), rgb("#ffd23f"), rgb("#ff7a2e")
+			-- Semelle : dessous foncé, liège, bord en cuir
+			boite(m, "Dessous", DESSOUS, -0.6, 0.6, -0.06, 0.04, -0.66, 0.58)
+			boite(m, "Dessous bout", DESSOUS, -0.46, 0.46, -0.06, 0.04, -0.76, -0.66)
+			boite(m, "Liege", LIEGE, -0.58, 0.58, 0.04, 0.2, -0.64, 0.56)
+			boite(m, "Liege bout", LIEGE, -0.44, 0.44, 0.04, 0.2, -0.74, -0.64)
+			boite(m, "Bord", CUIR_CLAIR, -0.6, 0.6, 0.2, 0.24, -0.66, 0.58)
+			boite(m, "Bord bout", CUIR_CLAIR, -0.46, 0.46, 0.2, 0.24, -0.76, -0.66)
+			-- Brides
+			boite(m, "Bride avant", CUIR, -0.57, 0.57, 0.24, 0.44, -0.48, -0.26)
+			boite(m, "Bride milieu", CUIR, -0.57, 0.57, 0.24, 0.46, -0.1, 0.1)
+			boite(m, "Couture avant", CUIR_CLAIR, -0.58, 0.58, 0.4, 0.42, -0.49, -0.25)
+			boite(m, "Couture milieu", CUIR_CLAIR, -0.58, 0.58, 0.42, 0.44, -0.11, 0.11)
+			deux(m, "Montant", CUIR, 0.53, 0.58, 0.24, 0.66, 0.14, 0.26)
+			boite(m, "Bride cheville", CUIR, -0.58, 0.58, 0.58, 0.72, -0.1, 0.6)
+			boite(m, "Contrefort", CUIR, -0.57, 0.57, 0.24, 0.58, 0.44, 0.6)
+			-- Boucles dorées de chaque côté de la bride de cheville
+			deux(m, "Boucle", OR, 0.58, 0.62, 0.56, 0.74, 0.12, 0.32)
+			deux(m, "Ardillon", CUIR, 0.62, 0.63, 0.62, 0.68, 0.16, 0.28)
+			-- Fleur sur le devant de la bride avant
+			boite(m, "Coeur de fleur", COEUR, -0.06, 0.06, 0.3, 0.42, -0.51, -0.48)
+			boite(m, "Petale haut", JAUNE, -0.06, 0.06, 0.42, 0.52, -0.5, -0.48)
+			boite(m, "Petale bas", JAUNE, -0.06, 0.06, 0.2, 0.3, -0.5, -0.48)
+			deux(m, "Petale", JAUNE, 0.06, 0.16, 0.3, 0.42, -0.5, -0.48)
 		end,
 	},
 	{
 		id = "BottesCowboy",
 		numero = 5,
 		nom = "Bottes de cowboy",
+		-- Bottes de cowboy : bout pointu en paliers à pointe d'argent, talon haut, coutures claires, tige festonnée
+		-- (plus haute sur les côtés), tirants, étoile dorée devant, éperon d'argent à molette dorée
 		construire = function(m)
-			local CUIR, FONCE = rgb("#8b4e24"), rgb("#4a2812")
-			local CLAIR, OR = rgb("#c98a4b"), rgb("#ffc83a")
-			-- Semelle et bout pointu en trois marches
-			bloc(m, "Semelle", FONCE, V(1.3, 0.16, 1.3), V(0, 0.06, -0.05))
-			bloc(m, "Semelle bout", FONCE, V(0.92, 0.16, 0.36), V(0, 0.06, -0.86))
-			bloc(m, "Semelle pointe", FONCE, V(0.52, 0.16, 0.22), V(0, 0.06, -1.13))
-			bloc(m, "Pied", CUIR, V(1.24, 0.46, 1.26), V(0, 0.37, -0.05))
-			bloc(m, "Bout", CUIR, V(0.88, 0.36, 0.38), V(0, 0.32, -0.86))
-			bloc(m, "Pointe", CUIR, V(0.48, 0.26, 0.24), V(0, 0.27, -1.13))
-			bloc(m, "Talon", FONCE, V(1.0, 0.32, 0.42), V(0, 0.02, 0.48))
-			-- Tige autour de la jambe, revers clair en haut : elle s'arrête sous le genou du R15 (≈ 1 au-dessus
-			-- du dessous du pied), sinon la cuisse la traverse quand le personnage marche
-			bloc(m, "Tige", CUIR, V(1.3, 0.56, 1.26), V(0, 0.82, 0.05))
-			bloc(m, "Revers", CLAIR, V(1.38, 0.18, 1.34), V(0, 1.12, 0.05))
-			bloc(m, "Couture", CLAIR, V(0.8, 0.08, 0.06), V(0, 0.56, -0.66))
-			-- Étoile dorée (losange) devant la tige, éperon au talon
-			bloc(m, "Etoile", OR, V(0.28, 0.28, 0.06), V(0, 0.84, -0.6), V(0, 0, 45))
-			bloc(m, "Tige d'eperon", OR, V(0.08, 0.08, 0.3), V(0, 0.36, 0.83))
-			bloc(m, "Molette", OR, V(0.08, 0.26, 0.26), V(0, 0.36, 1.0), V(45, 0, 0))
+			local CUIR, CUIR_FONCE, FONCE = rgb("#8b4e24"), rgb("#6e3a18"), rgb("#3f220e")
+			local CLAIR, OR, ARGENT = rgb("#d39a5b"), rgb("#ffc83a"), rgb("#d9dde2")
+			-- Semelle et talon
+			boite(m, "Semelle", FONCE, -0.62, 0.62, -0.02, 0.1, -0.7, 0.4)
+			boite(m, "Semelle bout", FONCE, -0.46, 0.46, -0.02, 0.1, -0.95, -0.7)
+			boite(m, "Semelle pointe", FONCE, -0.28, 0.28, -0.02, 0.1, -1.15, -0.95)
+			boite(m, "Talon", FONCE, -0.5, 0.5, -0.22, 0.1, 0.28, 0.66)
+			boite(m, "Talon filet", CUIR_FONCE, -0.51, 0.51, -0.1, -0.06, 0.27, 0.67)
+			-- Pied et bout pointu
+			boite(m, "Pied", CUIR, -0.6, 0.6, 0.1, 0.5, -0.7, 0.62)
+			boite(m, "Bout", CUIR, -0.44, 0.44, 0.1, 0.42, -0.95, -0.7)
+			boite(m, "Bout fin", CUIR, -0.26, 0.26, 0.1, 0.34, -1.15, -0.95)
+			boite(m, "Pointe", ARGENT, -0.11, 0.11, 0.1, 0.26, -1.25, -1.15)
+			boite(m, "Couture bout", CLAIR, -0.04, 0.04, 0.42, 0.44, -0.95, -0.72)
+			boite(m, "Couture pied", CLAIR, -0.5, 0.5, 0.5, 0.52, -0.62, -0.56)
+			-- Tige festonnée : plus basse devant et derrière, ailes sur les côtés
+			boite(m, "Tige", CUIR_FONCE, -0.62, 0.62, 0.5, 1.06, -0.5, 0.62)
+			deux(m, "Aile", CUIR_FONCE, 0.36, 0.62, 1.06, 1.18, -0.44, 0.56)
+			deux(m, "Revers aile", CLAIR, 0.36, 0.63, 1.18, 1.22, -0.45, 0.57)
+			boite(m, "Revers avant", CLAIR, -0.36, 0.36, 1.04, 1.08, -0.51, -0.47)
+			boite(m, "Revers arriere", CLAIR, -0.36, 0.36, 1.04, 1.08, 0.61, 0.65)
+			deux(m, "Tirant", FONCE, 0.62, 0.68, 0.96, 1.24, -0.06, 0.06)
+			-- Décor de la tige : coutures en ailes et étoile dorée
+			deux(m, "Couture tige", CLAIR, 0.16, 0.42, 0.74, 0.77, -0.52, -0.5)
+			deux(m, "Couture tige", CLAIR, 0.2, 0.36, 0.86, 0.89, -0.52, -0.5)
+			deux(m, "Couture flanc", CLAIR, 0.62, 0.64, 0.6, 0.98, 0.02, 0.06)
+			bloc(m, "Etoile", OR, V(0.18, 0.18, 0.04), V(0, 0.8, -0.52), V(0, 0, 45))
+			bloc(m, "Etoile", OR, V(0.18, 0.18, 0.04), V(0, 0.8, -0.525))
+			-- Éperon : bride sur le cou-de-pied, branche d'argent, molette dorée en étoile
+			boite(m, "Bride eperon", FONCE, -0.63, 0.63, 0.34, 0.42, 0.04, 0.16)
+			boite(m, "Branche", ARGENT, -0.04, 0.04, 0.3, 0.36, 0.62, 0.86)
+			bloc(m, "Molette", OR, V(0.05, 0.22, 0.22), V(0, 0.33, 0.94))
+			bloc(m, "Molette", OR, V(0.05, 0.22, 0.22), V(0, 0.33, 0.94), V(45, 0, 0))
 		end,
 	},
 }
@@ -319,7 +426,7 @@ end
 if VITRINE then
 	local vitrine = Instance.new("Model")
 	vitrine.Name = "VitrineChaussures"
-	local PAS = 16
+	local PAS = 24
 	local sol = bloc(
 		vitrine,
 		"Sol",
@@ -331,23 +438,31 @@ if VITRINE then
 	for i, def in PAIRES do
 		local x = ORIGINE_VITRINE.X + (i - 1) * PAS
 		local base = V(x, ORIGINE_VITRINE.Y, ORIGINE_VITRINE.Z)
-		-- Socle et chaussure en grand (× 4), de profil, nom sur le devant du socle
+		-- Socle et chaussure en grand (× 4), de trois quarts, nom sur le devant du socle
 		local socle = bloc(vitrine, "Socle", rgb("#e3bd64"), V(6, 2, 6), base + V(0, 1, -5))
 		etiquette(socle, def.numero .. ". " .. def.nom)
 		local grand = modeles[def.numero]:Clone()
 		grand:ScaleTo(4)
-		grand:PivotTo(CFrame.new(base + V(0, 2, -5)) * CFrame.Angles(0, math.rad(110), 0)) -- de profil, pointe vers la gauche
+		grand:PivotTo(CFrame.new(base + V(0, 2, -5)) * CFrame.Angles(0, math.rad(145), 0)) -- pointe vers la caméra, à gauche
 		local cfBoite, tailleBoite = grand:GetBoundingBox()
-		grand:PivotTo(grand:GetPivot() + V(0, base.Y + 2 - (cfBoite.Position.Y - tailleBoite.Y / 2), 0)) -- posée sur le socle
+		-- Centrée sur le socle et posée dessus
+		grand:PivotTo(
+			grand:GetPivot()
+				+ V(
+					base.X - cfBoite.Position.X,
+					base.Y + 2 - (cfBoite.Position.Y - tailleBoite.Y / 2),
+					base.Z - 5 - cfBoite.Position.Z
+				)
+		)
 		grand.Parent = vitrine
 		-- Mannequins qui les portent, de part et d'autre du socle, tournés vers +Z (le côté de la caméra)
 		local face = CFrame.Angles(0, math.pi, 0)
 		chausser(
-			mannequin(Enum.HumanoidRigType.R15, CFrame.new(base + V(-5.2, 0, -4)) * face, vitrine),
+			mannequin(Enum.HumanoidRigType.R15, CFrame.new(base + V(-7, 0, -4)) * face, vitrine),
 			modeles[def.numero]
 		)
 		chausser(
-			mannequin(Enum.HumanoidRigType.R6, CFrame.new(base + V(5.2, 0, -4)) * face, vitrine),
+			mannequin(Enum.HumanoidRigType.R6, CFrame.new(base + V(7, 0, -4)) * face, vitrine),
 			modeles[def.numero]
 		)
 	end
