@@ -9,11 +9,11 @@ Ajouter un nom est libre : l'écrire ici pendant la tâche qui en a besoin. Reno
 ```
 Workspace
   Map
-    Spawn            sol, murs, décor de la plaine
+    Spawn            sol, murs, Decor (décor de la plaine)
     Enclos           Enclos1 à Enclos5, chacun avec son PosteSquat
     Stands           StandVente (les StandChaussures sont dans chaque enclos)
     Couloir
-      Zone1          SousZone1, SousZone2, SousZone3, décor du biome
+      Zone1          SousZone1, SousZone2, SousZone3, Sol, Murs, Decor (décor du biome)
       Zone2 …
 ReplicatedStorage
   Shared             code (Rojo)
@@ -23,10 +23,22 @@ ReplicatedStorage
     Charges          un Model par charge de squat
     Effets           particules et effets prêts à cloner
     Animations       objets Animation
+ServerStorage
+  Decor              modèles de référence du décor, un dossier par biome
 StarterGui           un ScreenGui par écran
 SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
 ```
+
+## Décor des biomes (`Decor`)
+
+Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel : aucun code ne le lit pour l'instant.
+
+- Un dossier `Decor` dans `Map.Spawn` et dans chaque `Map.Couloir.ZoneN`, remplacé à chaque lancement de `99_placement.luau`. Il contient des Models nommés par leur type (`Cactus`, `Igloo`, `Cascade`…).
+- Attribut `Emplacement` sur chaque Model : `Corniche`, `Sommet`, `Mur` (accroché à la face côté couloir) ou `Pied` (au pied du mur, sur le sol du couloir).
+- Le biome d'une zone se lit sur l'attribut `Biome` du dossier `ZoneN` (`Plaine`, `Desert`, `Banquise`, `Volcan`, `Foret`, `Savane`, `Jungle`, `Marais`, `Canyon`, `Montagne`) ; le spawn est en `Plaine`.
+- `ServerStorage.Decor.<Biome>` : une variante de chaque modèle, avec l'attribut `Type` (`Arbre`, `Decor`, `Petit`, `Mur`).
+- Toutes les Parts sont ancrées, sans collision ni requête (`CanCollide`, `CanTouch`, `CanQuery` à faux). Le pivot de chaque modèle est au sol, au centre du pied.
 
 ## Modèles d'animaux (`Assets.Animaux`)
 

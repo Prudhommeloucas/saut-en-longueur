@@ -46,9 +46,16 @@ Les murs sont un peu plus chauds que le calcul : Studio rend les bruns plus somb
 
 Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bleue d'un enclos `#10C2FB` / `#A4EFFE`, sable du couloir `#D5AE61` (la bande reste blanc sablé, D-23).
 
+## Décor des biomes
+
+- Chaque biome a 3 arbres et 5 éléments de décor, construits par `assets/plans/decor/` (outils communs dans `00_outils.luau`, un fichier par biome). Chaque modèle se tire au sort à partir d'une graine : tailles, couleurs, nombre de branches, fleurs ou fruits changent d'un exemplaire à l'autre.
+- **Studs sur toutes les faces** : surfaces `Studs` en haut et sur les côtés, `Inlet` en dessous, comme les briques classiques. C'est la surface de la Part, pas une texture : rien de plus à charger, et le rendu est le même que la texture `studs` des sols.
+- Détails en cubes : bosses et dessus plus clair sur les feuillages, racines et marques d'écorce sur les troncs, touffes d'herbe et cailloux au pied, neige qui coule, fissures de lave en Neon (qui brille sans lumière dynamique), un peu de fumée sur le volcan.
+- Pour les revoir tous côte à côte : `98_vitrine.luau` construit `Workspace.VitrineDecor` loin de la map ; la supprimer après usage.
+
 ## À définir
 
-- Palette des biomes 2 à 10 ([[Map]]).
+- Palette des biomes 2 à 10 ([[Map]]) : les couleurs du décor en donnent une première version, dans les fichiers de `assets/plans/decor/`.
 - Couleurs des raretés : proposition Commun gris, Peu commun vert, Rare bleu, Épique violet, Légendaire or, Mythique rose, Secret noir et blanc animé.
 - Style des écrans, plus tard.
 
