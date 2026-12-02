@@ -24,9 +24,31 @@ La simplicité des formes laisse toute la place à deux choses, qui reçoivent l
 - Les versions mutées et les tailles ne sont pas des modèles à part : le code applique la matière, les effets et l'échelle sur le modèle de base.
 - Blender n'est pas nécessaire pour ce style. Il reste disponible pour les rendus d'icônes si besoin ([[Images]]).
 
+## Palette du spawn et de la plaine
+
+**Vive et claquante** (choix de KHALDI, 2026-12-02) : proche du relevé des captures du spawn de `inspiration/`, à peine adoucie (un quart vers un essai pastel jugé trop terne). Appliquée à la map (`assets/plans/map.luau`, `BIOMES[1]` et `PAL`). Les studs sont visibles sur les deux tons du damier et sur l'herbe en relief (texture `studs`).
+
+| Élément | Ton A | Ton B (damier) | Relevé sur les captures |
+| --- | --- | --- | --- |
+| Sol en herbe (damier accentué) | `#1FD40C` | `#86FF3C` | `#2EF109` / `#5FFE0B` |
+| Sol des enclos (damier accentué) | `#74DC12` | `#C6FF3E` | `#7EEF0A` / `#ADFF0B` |
+| Murs en terre | `#A16848` | `#7E5543` | `#865439` / `#644234` |
+| Herbe des sommets (comme le sol) | `#1FD40C` | `#86FF3C` | `#7CFA17` / `#A1FF18` |
+| Clôtures en bois | `#C59C59` | — | `#BE9249` |
+| Comptoirs / poteaux des stands | `#D2A75E` / `#A27543` | — | `#CD9D4C` / `#956A3A` |
+| Store bleu (chaussures) | `#65D0F2` | blanc `#FAFCFD` | `#56CDF3` |
+| Store rouge (vente) | `#F6596F` | blanc `#FAFCFD` | `#F8425C` |
+| Portique de squat / socle | `#DA3FE5` / `#E79AE4` | — | `#D620E3` / `#E38BDF` |
+| Pastille jaune (agrandir) | `#FBE627` | — | `#FBE306` |
+| Aire de saut | `#F59F36` | `#FECF39` | `#F49420` / `#FEC91E` |
+
+Les murs sont un peu plus chauds que le calcul : Studio rend les bruns plus sombres et plus rouges.
+
+Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bleue d'un enclos `#10C2FB` / `#A4EFFE`, sable du couloir `#D5AE61` (la bande reste blanc sablé, D-23).
+
 ## À définir
 
-- Palette par biome, une fois les biomes choisis ([[Map]]).
+- Palette des biomes 2 à 10 ([[Map]]).
 - Couleurs des raretés : proposition Commun gris, Peu commun vert, Rare bleu, Épique violet, Légendaire or, Mythique rose, Secret noir et blanc animé.
 - Style des écrans, plus tard.
 

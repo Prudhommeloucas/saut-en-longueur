@@ -51,7 +51,7 @@ Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleu
 
 | Zone | Biome | Damier du sol | Murs | Accent | Détails (modèles) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Plaine (comme le spawn) | vert vif / vert clair | terre brune en damier, herbe en gradins | jaune | arbres en cubes, buissons, fleurs, souches, rochers, clôtures |
+| 1 | Plaine (comme le spawn) | vert vif / vert clair (palette dans [[Direction artistique]]) | terre brune en damier, herbe en gradins | jaune | arbres en cubes, buissons, fleurs, souches, rochers, clôtures |
 | 2 | Désert | sable / sable clair | grès orange | turquoise | cactus, palmiers, dunes, crânes, petites pyramides, oasis |
 | 3 | Banquise | blanc / bleu glace | glace bleue, neige au sommet | bleu nuit | sapins enneigés, igloos, blocs de glace, stalactites, bonhommes de neige |
 | 4 | Volcan | basalte gris foncé / rouge brique | roche noire, veines de lave | orange lave | rivières de lave, geysers, rochers fumants, os, obsidienne |
@@ -68,6 +68,6 @@ Beaucoup de détails, mais le jeu doit tourner sur téléphone : modèles réuti
 
 - Chaque sous-zone est une Part marquée par un tag et des attributs ([[Contrats]]) : on ajoute une zone sans toucher au code.
 - Le décor du couloir est riche mais économe (voir plus haut) : le joueur le traverse très vite et le jeu doit tourner sur téléphone.
-- Style : **damier à deux tons de 4 studs** sur les sols et les murs, surface à studs, comme dans les captures de `inspiration/` (texture `damier`, [[Registre des images]]).
-- **Spawn surélevé** de 22 studs au-dessus du début du couloir. **Murs en deux étages** : au-dessus des 3/4 de la hauteur, le mur recule de 8 studs. L'herbe (ou le sable, la neige) des sommets déborde d'1 stud sur le mur, avec des coulures.
-- **Couloir en escalier** : chaque sous-zone est 3 studs plus bas que la précédente, et commence par une **bande blanc sablé** de 2 studs. Valeurs exactes dans `assets/plans/Plan de la map.md`.
+- Style : **damier à deux tons de 4 studs** sur les sols et les murs, avec des studs sur les deux tons, comme dans les captures de `inspiration/` (textures `damier` et `studs`, [[Registre des images]]).
+- **Spawn surélevé** de 22 studs au-dessus du début du couloir. **Murs en deux étages de même hauteur** : l'étage du haut recule de 8 studs. Les murs du spawn sont à la hauteur de ceux de la zone 1 et s'y raccordent sans marche. L'herbe (ou le sable, la neige) des sommets déborde d'un demi-stud sur le mur, avec des coulures.
+- **Couloir en escalier** : chaque **zone** est 2 studs plus bas que la précédente ; chaque sous-zone commence par une **bande blanc sablé** de 2 studs. Valeurs exactes dans `assets/plans/Plan de la map.md`.

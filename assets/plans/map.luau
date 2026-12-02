@@ -9,30 +9,41 @@
 -- (l'étage du haut, au-dessus des 3/4, est reculé), spawn surélevé, bande blanc sablé au début
 -- de chaque sous-zone, couloir en escalier qui descend de 3 studs par sous-zone, herbe des sommets
 -- qui déborde d'1 stud sur le mur avec des coulures.
+--
+-- Version 3 (2026-12-02, demandes de KHALDI) :
+-- palette du spawn en pastel, studs en texture sur tout le damier (les deux tons), murs en deux étages
+-- de même hauteur, herbe des murs qui ne déborde plus que d'un demi-stud, escalier qui descend à chaque
+-- zone (et non plus à chaque sous-zone), murs du spawn baissés et raccordés à ceux du couloir.
+--
+-- Version 4 (2026-12-02, demandes de KHALDI) :
+-- aire de saut raccourcie à 10 (le couloir suit), couleurs plus vives que le pastel, studs en texture
+-- aussi sur l'herbe en relief des murs (bord et coulures), marche de 2 studs entre deux zones.
+-- Puis couleurs plus claquantes (plus proches des captures).
 
 local CollectionService = game:GetService("CollectionService")
 
 local DAMIER = "rbxassetid://105654849423777" -- cases blanches sur fond transparent (assets/images/textures/damier.png)
+local STUDS = "rbxassetid://100845503400947" -- un plot en relief par stud (assets/images/textures/studs.png)
 local CASE = 4 -- côté d'une case du damier, en studs
 
 local ZONE = 180 -- longueur d'une zone
 local SOUS_ZONE = 60 -- longueur d'une sous-zone (trois par zone)
 local NB_ZONES = 10
-local X_COULOIR = 200 -- début du couloir
+local AIRE = 10 -- longueur de l'aire de saut, entre le bord du spawn (X 180) et le couloir
+local X_COULOIR = 180 + AIRE -- début du couloir
 local Z_COULOIR = 160 -- bord -Z du sol du couloir
 local LARGEUR = 80 -- largeur du couloir
 local BANDE = 2 -- bande blanc sablé au début de chaque sous-zone
-local MARCHE = 3 -- chaque sous-zone est 3 studs plus bas que la précédente
-local EPAISSEUR_SOL = 4
+local MARCHE = 2 -- chaque zone est 2 studs plus bas que la précédente
+local EPAISSEUR_SOL = 4 -- sous le sol, la dalle descend encore d'une marche pour cacher le vide
 
-local Y_SPAWN = 22 -- dessus du sol du spawn : un peu plus du quart de la hauteur des murs (80)
-local H_MUR_SPAWN = 80 -- au-dessus du sol du spawn
-local H_MUR_COULOIR = 60 -- au-dessus du sol de chaque marche
+local Y_SPAWN = 22 -- dessus du sol du spawn
+local H_ETAGE = 45 -- hauteur de chaque étage de mur, comptée depuis le sol de la zone (y = 0 pour la zone 1)
+-- Murs du spawn : mêmes hauteurs absolues que ceux de la zone 1 (étage à 45, sommet à 90), pour se raccorder
 local MUR = 20 -- épaisseur d'un étage de mur
 local RECUL = 8 -- recul de l'étage du haut
-local ETAGE = 0.75 -- l'étage du bas monte jusqu'aux 3/4 de la hauteur
 local HERBE = 2 -- épaisseur de l'herbe des sommets
-local DEBORD = 1 -- l'herbe déborde du mur de 1 stud
+local DEBORD = 0.5 -- l'herbe déborde du mur d'un demi-stud
 local COULURES = { 2, 0, 3, 1, 0, 2, 4, 0, 1, 3, 0, 2 } -- longueur des coulures d'herbe, tous les 4 studs
 
 -- Décalage de toute la map. Place partagée : Z + 1000 tant que l'ancien jeu (Workspace.Mondes) occupe
@@ -43,9 +54,11 @@ local function rgb(hex)
 	return Color3.fromHex(hex)
 end
 
--- { nom, sol A, sol B, mur, sommet (herbe, sable, neige...) }
+-- { nom, sol A, sol B, mur, sommet (herbe, sable, neige...), [mur B], [sommet B] }
+-- Mur B et sommet B (second ton du damier) sont facultatifs : sinon, une nuance du premier ton.
+-- Plaine : palette du spawn (version 4, proche du relevé des captures, Direction artistique).
 local BIOMES = {
-	{ "Plaine", "#5bd13a", "#7fe35a", "#8b5a2b", "#55c935" },
+	{ "Plaine", "#1fd40c", "#86ff3c", "#a16848", "#1fd40c", "#7e5543", "#86ff3c" },
 	{ "Desert", "#e8c26a", "#f2d68e", "#c98f4d", "#ecca7a" },
 	{ "Banquise", "#eef6fc", "#d3e9f8", "#8cc4e8", "#ffffff" },
 	{ "Volcan", "#55494a", "#6b4a40", "#2e2a2c", "#4a4244" },
@@ -60,6 +73,23 @@ local BIOMES = {
 local BLANC = rgb("#ffffff")
 local NOIR = rgb("#000000")
 local SABLE_BLANC = rgb("#f3ead6")
+
+-- Palette du spawn (version 4, 2026-12-02) : vive, juste un peu moins fluo que les captures
+local PAL = {
+	solEnclosA = rgb("#74dc12"),
+	solEnclosB = rgb("#c6ff3e"),
+	boisCloture = rgb("#c59c59"),
+	boisStand = rgb("#d2a75e"),
+	boisPoteau = rgb("#a27543"),
+	storeBleu = rgb("#65d0f2"),
+	storeRouge = rgb("#f6596f"),
+	blancStore = rgb("#fafcfd"),
+	portique = rgb("#da3fe5"),
+	portiqueSol = rgb("#e79ae4"),
+	jaune = rgb("#fbe627"),
+	aireA = rgb("#f59f36"),
+	aireB = rgb("#fecf39"),
+}
 
 local function nuance(c, t)
 	if t > 0 then
@@ -103,9 +133,34 @@ local function bloc(parent, nom, x, z, sx, sz, y0, h, couleur)
 	return boite(parent, nom, x, x + sx, y0, y0 + h, z, z + sz, couleur)
 end
 
--- Second ton du damier, posé par une texture teintée sur les faces demandées
+local SURFACE = {
+	[Enum.NormalId.Top] = "TopSurface",
+	[Enum.NormalId.Bottom] = "BottomSurface",
+	[Enum.NormalId.Front] = "FrontSurface",
+	[Enum.NormalId.Back] = "BackSurface",
+	[Enum.NormalId.Left] = "LeftSurface",
+	[Enum.NormalId.Right] = "RightSurface",
+}
+
+-- Studs en texture seuls (faces sans damier), la face devient lisse
+local function studsTexture(p, faces)
+	for _, face in faces do
+		p[SURFACE[face]] = Enum.SurfaceType.Smooth
+		local st = Instance.new("Texture")
+		st.Name = "Studs"
+		st.Texture = STUDS
+		st.Face = face
+		st.StudsPerTileU = 1
+		st.StudsPerTileV = 1
+		st.Parent = p
+	end
+end
+
+-- Second ton du damier, posé par une texture teintée sur les faces demandées, puis les studs en texture
+-- par-dessus : la texture du damier cache les studs de la surface, alors la face devient lisse.
 local function damier(p, couleurB, faces)
 	for _, face in faces do
+		p[SURFACE[face]] = Enum.SurfaceType.Smooth
 		local t = Instance.new("Texture")
 		t.Name = "Damier"
 		t.Texture = DAMIER
@@ -114,6 +169,13 @@ local function damier(p, couleurB, faces)
 		t.StudsPerTileU = CASE * 2
 		t.StudsPerTileV = CASE * 2
 		t.Parent = p
+		local st = Instance.new("Texture")
+		st.Name = "Studs"
+		st.Texture = STUDS
+		st.Face = face
+		st.StudsPerTileU = 1
+		st.StudsPerTileV = 1
+		st.Parent = p
 	end
 end
 
@@ -134,7 +196,7 @@ end
 -- Un étage de mur avec son herbe et ses coulures.
 -- axe "X" : le mur longe X de a0 à a1 ; axe "Z" : il longe Z.
 -- p = position de la face côté jeu (sur l'autre axe), s = sens vers l'extérieur (+1 ou -1).
-local function etage(parent, nom, axe, a0, a1, p, s, epaisseur, yBas, yHaut, cMur, cSommet)
+local function etage(parent, nom, axe, a0, a1, p, s, epaisseur, yBas, yHaut, cMur, cSommet, cMurB, cSommetB)
 	local function cadre(q0, q1, ya, yb, couleur, n)
 		if axe == "X" then
 			return boite(parent, n, a0, a1, ya, yb, q0, q1, couleur)
@@ -143,33 +205,42 @@ local function etage(parent, nom, axe, a0, a1, p, s, epaisseur, yBas, yHaut, cMu
 	end
 	local corps = cadre(p, p + s * epaisseur, yBas, yHaut - HERBE, cMur, nom)
 	studs(corps, true)
-	damier(corps, nuance(cMur, -0.12), FACES_COTES)
+	damier(corps, cMurB or nuance(cMur, -0.12), FACES_COTES)
 
 	local herbe = cadre(p - s * DEBORD, p + s * epaisseur, yHaut - HERBE, yHaut, cSommet, nom .. "Herbe")
 	studs(herbe, true)
-	damier(herbe, nuance(cSommet, 0.1), { Enum.NormalId.Top })
+	damier(herbe, cSommetB or nuance(cSommet, 0.1), { Enum.NormalId.Top })
+	studsTexture(herbe, FACES_COTES)
 
-	-- Coulures : l'herbe descend un peu sur la face côté jeu, en relief d'1 stud
+	-- Coulures : l'herbe descend un peu sur la face côté jeu, en relief de DEBORD
 	local k = 0
 	for a = a0, a1 - 4, 4 do
 		k += 1
 		local l = COULURES[(k - 1) % #COULURES + 1]
 		if l > 0 then
 			local yb = yHaut - HERBE
+			local coulure
 			if axe == "X" then
-				boite(parent, nom .. "Coulure", a, a + 4, yb - l, yb, p - s * DEBORD, p, cSommet)
+				coulure = boite(parent, nom .. "Coulure", a, a + 4, yb - l, yb, p - s * DEBORD, p, cSommet)
 			else
-				boite(parent, nom .. "Coulure", p - s * DEBORD, p, yb - l, yb, a, a + 4, cSommet)
+				coulure = boite(parent, nom .. "Coulure", p - s * DEBORD, p, yb - l, yb, a, a + 4, cSommet)
 			end
+			studsTexture(coulure, FACES_COTES)
 		end
 	end
 end
 
--- Mur en deux étages : jusqu'aux 3/4, pleine épaisseur ; au-dessus, reculé de RECUL vers l'extérieur
-local function mur(parent, nom, axe, a0, a1, p, s, yBas, yVisible, hauteur, cMur, cSommet)
-	local yEtage = yVisible + math.floor(hauteur * ETAGE)
-	etage(parent, nom .. "Bas", axe, a0, a1, p, s, MUR + RECUL, yBas, yEtage, cMur, cSommet)
-	etage(parent, nom .. "Haut", axe, a0, a1, p + s * RECUL, s, MUR, yEtage, yVisible + hauteur, cMur, cSommet)
+-- Mur en deux étages : en bas, pleine épaisseur de yBas à yEtage (étendue a0 → a1) ; en haut, reculé de RECUL
+-- vers l'extérieur, de yEtage à yHaut (étendue b0 → b1, pour fermer les angles avec les murs voisins).
+-- c = { mur, sommet, mur B, sommet B }
+local function mur(parent, nom, axe, a0, a1, b0, b1, p, s, yBas, yEtage, yHaut, c)
+	etage(parent, nom .. "Bas", axe, a0, a1, p, s, MUR + RECUL, yBas, yEtage, c[1], c[2], c[3], c[4])
+	etage(parent, nom .. "Haut", axe, b0, b1, p + s * RECUL, s, MUR, yEtage, yHaut, c[1], c[2], c[3], c[4])
+end
+
+-- Couleurs d'un biome : sol A, sol B, mur, sommet, mur B (ou nil), sommet B (ou nil)
+local function couleurs(b)
+	return rgb(b[2]), rgb(b[3]), rgb(b[4]), rgb(b[5]), b[6] and rgb(b[6]), b[7] and rgb(b[7])
 end
 
 local ancienne = workspace:FindFirstChild("Map")
@@ -183,18 +254,22 @@ do
 	local spawn = Instance.new("Folder")
 	spawn.Name = "Spawn"
 	local plaine = BIOMES[1]
-	local cA, cB, cM, cS = rgb(plaine[2]), rgb(plaine[3]), rgb(plaine[4]), rgb(plaine[5])
+	local cA, cB, cM, cS, cMB, cSB = couleurs(plaine)
 
 	local sol = boite(spawn, "Sol", 0, 180, 0, Y_SPAWN, 0, 400, cA)
 	damier(sol, cB, { Enum.NormalId.Top })
 
+	-- Mêmes hauteurs que les murs de la zone 1 (sol à y = 0) : ils se raccordent au couloir
 	local murs = dossier(spawn, "Murs")
 	local e = MUR + RECUL
-	mur(murs, "MurNord", "X", -e, 180 + e, 0, -1, 0, Y_SPAWN, H_MUR_SPAWN, cM, cS)
-	mur(murs, "MurSud", "X", -e, 180 + e, 400, 1, 0, Y_SPAWN, H_MUR_SPAWN, cM, cS)
-	mur(murs, "MurOuest", "Z", 0, 400, 0, -1, 0, Y_SPAWN, H_MUR_SPAWN, cM, cS)
-	mur(murs, "MurEst1", "Z", 0, Z_COULOIR, 180, 1, 0, Y_SPAWN, H_MUR_SPAWN, cM, cS)
-	mur(murs, "MurEst2", "Z", Z_COULOIR + LARGEUR, 400, 180, 1, 0, Y_SPAWN, H_MUR_SPAWN, cM, cS)
+	local c = { cM, cS, cMB, cSB }
+	local yE, yH = H_ETAGE, 2 * H_ETAGE
+	mur(murs, "MurNord", "X", -e, 180 + e, -e, 180 + e, 0, -1, 0, yE, yH, c)
+	mur(murs, "MurSud", "X", -e, 180 + e, -e, 180 + e, 400, 1, 0, yE, yH, c)
+	mur(murs, "MurOuest", "Z", 0, 400, -RECUL, 400 + RECUL, 0, -1, 0, yE, yH, c)
+	-- Les murs est s'arrêtent là où commencent ceux du couloir, qui partent du bord du spawn (x = 180)
+	mur(murs, "MurEst1", "Z", 0, Z_COULOIR - e, -RECUL, Z_COULOIR - e, 180, 1, 0, yE, yH, c)
+	mur(murs, "MurEst2", "Z", Z_COULOIR + LARGEUR + e, 400, Z_COULOIR + LARGEUR + e, 400 + RECUL, 180, 1, 0, yE, yH, c)
 
 	local sl = Instance.new("SpawnLocation")
 	sl.Name = "Spawn"
@@ -211,9 +286,9 @@ do
 	taguer(retour, "RetourSpawn")
 
 	-- Aire de saut au niveau du spawn, dans l'ouverture du mur, sur un socle
-	bloc(spawn, "SocleAireSaut", 180, Z_COULOIR, 20, LARGEUR, 0, Y_SPAWN, cM)
-	local aire = bloc(spawn, "AireSaut", 180, Z_COULOIR, 20, LARGEUR, Y_SPAWN, 1, rgb("#f5a623"))
-	damier(aire, rgb("#ffc94d"), { Enum.NormalId.Top })
+	bloc(spawn, "SocleAireSaut", 180, Z_COULOIR, AIRE, LARGEUR, 0, Y_SPAWN, cM)
+	local aire = bloc(spawn, "AireSaut", 180, Z_COULOIR, AIRE, LARGEUR, Y_SPAWN, 1, PAL.aireA)
+	damier(aire, PAL.aireB, { Enum.NormalId.Top })
 	taguer(aire, "AireSaut")
 
 	spawn.Parent = map
@@ -224,15 +299,15 @@ task.wait()
 do
 	local enclosDossier = Instance.new("Folder")
 	enclosDossier.Name = "Enclos"
-	local cBois = rgb("#7a4a1f")
+	local cBois = PAL.boisCloture
 	local Y = Y_SPAWN
 	for n = 1, 5 do
 		local x, z = 10, 8 + 78 * (n - 1)
 		local e = Instance.new("Model")
 		e.Name = "Enclos" .. n
 
-		local sol = bloc(e, "Sol", x, z, 60, 64, Y, 0.2, rgb("#9ce07a"))
-		damier(sol, rgb("#b5ec98"), { Enum.NormalId.Top })
+		local sol = bloc(e, "Sol", x, z, 60, 64, Y, 0.2, PAL.solEnclosA)
+		damier(sol, PAL.solEnclosB, { Enum.NormalId.Top })
 		e.PrimaryPart = sol
 		-- Clôture de 4 de haut, avec une entrée de 12 au milieu du côté +X
 		bloc(e, "Cloture", x, z, 60, 1, Y, 4, cBois)
@@ -243,17 +318,17 @@ do
 		local panneau = bloc(e, "Panneau", x + 24, z + 31, 12, 2, Y + 14, 6, BLANC)
 		panneau.Transparency = 1
 		panneau.CanCollide = false
-		bloc(e, "PanneauAgrandir", x + 59.5, z + 4, 0.5, 8, Y + 1, 3, rgb("#ffd23f"))
+		bloc(e, "PanneauAgrandir", x + 59.5, z + 4, 0.5, 8, Y + 1, 3, PAL.jaune)
 		taguer(e, "Enclos", { Numero = n })
 
 		-- Poste de squat : x 78, haut de l'enclos + 12
 		local ps = Instance.new("Model")
 		ps.Name = "PosteSquat"
 		local sx, sz = 78, z + 12
-		local base = bloc(ps, "Base", sx, sz, 16, 16, Y, 0.4, rgb("#f7b3d9"))
+		local base = bloc(ps, "Base", sx, sz, 16, 16, Y, 0.4, PAL.portiqueSol)
 		ps.PrimaryPart = base
-		bloc(ps, "Poteau", sx + 1, sz + 7, 1, 2, Y + 0.4, 10, rgb("#e040a0"))
-		bloc(ps, "Poteau", sx + 14, sz + 7, 1, 2, Y + 0.4, 10, rgb("#e040a0"))
+		bloc(ps, "Poteau", sx + 1, sz + 7, 1, 2, Y + 0.4, 10, PAL.portique)
+		bloc(ps, "Poteau", sx + 14, sz + 7, 1, 2, Y + 0.4, 10, PAL.portique)
 		bloc(ps, "Barre", sx + 1, sz + 7.5, 14, 1, Y + 10.4, 1, BLANC)
 		local pc = bloc(ps, "PanneauCharge", sx + 4, sz + 7, 8, 2, Y + 13, 4, BLANC)
 		pc.Transparency = 1
@@ -265,14 +340,14 @@ do
 		local sc = Instance.new("Model")
 		sc.Name = "StandChaussures"
 		local cx, cz = 78, z + 38
-		local comptoir = bloc(sc, "Comptoir", cx, cz, 22, 6, Y, 4, rgb("#2f80ed"))
+		local comptoir = bloc(sc, "Comptoir", cx, cz, 22, 6, Y, 4, PAL.boisStand)
 		sc.PrimaryPart = comptoir
-		bloc(sc, "Poteau", cx, cz + 21, 1, 1, Y, 9, BLANC)
-		bloc(sc, "Poteau", cx + 21, cz + 21, 1, 1, Y, 9, BLANC)
-		bloc(sc, "Poteau", cx, cz, 1, 1, Y + 4, 5, BLANC)
-		bloc(sc, "Poteau", cx + 21, cz, 1, 1, Y + 4, 5, BLANC)
+		bloc(sc, "Poteau", cx, cz + 21, 1, 1, Y, 9, PAL.boisPoteau)
+		bloc(sc, "Poteau", cx + 21, cz + 21, 1, 1, Y, 9, PAL.boisPoteau)
+		bloc(sc, "Poteau", cx, cz, 1, 1, Y + 4, 5, PAL.boisPoteau)
+		bloc(sc, "Poteau", cx + 21, cz, 1, 1, Y + 4, 5, PAL.boisPoteau)
 		for k = 0, 3 do
-			bloc(sc, "Toit", cx + k * 5.5, cz, 5.5, 22, Y + 9, 1, (k % 2 == 0) and rgb("#2f80ed") or BLANC)
+			bloc(sc, "Toit", cx + k * 5.5, cz, 5.5, 22, Y + 9, 1, (k % 2 == 0) and PAL.storeBleu or PAL.blancStore)
 		end
 		taguer(sc, "StandChaussures", { Enclos = n })
 		sc.Parent = e
@@ -290,16 +365,16 @@ do
 	local sv = Instance.new("Model")
 	sv.Name = "StandVente"
 	local x, z, Y = 140, 280, Y_SPAWN
-	local comptoir = bloc(sv, "Comptoir", x, z, 28, 8, Y, 4, rgb("#c98a4a"))
+	local comptoir = bloc(sv, "Comptoir", x, z, 28, 8, Y, 4, PAL.boisStand)
 	sv.PrimaryPart = comptoir
-	bloc(sv, "Poteau", x, z + 27, 1, 1, Y, 12, BLANC)
-	bloc(sv, "Poteau", x + 27, z + 27, 1, 1, Y, 12, BLANC)
-	bloc(sv, "Poteau", x, z, 1, 1, Y + 4, 8, BLANC)
-	bloc(sv, "Poteau", x + 27, z, 1, 1, Y + 4, 8, BLANC)
+	bloc(sv, "Poteau", x, z + 27, 1, 1, Y, 12, PAL.boisPoteau)
+	bloc(sv, "Poteau", x + 27, z + 27, 1, 1, Y, 12, PAL.boisPoteau)
+	bloc(sv, "Poteau", x, z, 1, 1, Y + 4, 8, PAL.boisPoteau)
+	bloc(sv, "Poteau", x + 27, z, 1, 1, Y + 4, 8, PAL.boisPoteau)
 	for k = 0, 6 do
-		bloc(sv, "Toit", x + k * 4, z, 4, 28, Y + 12, 1, (k % 2 == 0) and rgb("#e53935") or BLANC)
+		bloc(sv, "Toit", x + k * 4, z, 4, 28, Y + 12, 1, (k % 2 == 0) and PAL.storeRouge or PAL.blancStore)
 	end
-	local enseigne = bloc(sv, "Enseigne", x, z + 12, 28, 4, Y + 13, 6, rgb("#e53935"))
+	local enseigne = bloc(sv, "Enseigne", x, z + 12, 28, 4, Y + 13, 6, PAL.storeRouge)
 	for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
 		local gui = Instance.new("SurfaceGui")
 		gui.Face = face
@@ -321,28 +396,26 @@ do
 end
 task.wait()
 
------------------------------------------------------------------ Couloir en escalier
+----------------------------------------------------------------- Couloir en escalier (une marche par zone)
 local couloir = dossier(map, "Couloir")
-local yFin = 0
 for n = 1, NB_ZONES do
 	local b = BIOMES[n]
 	local zone = Instance.new("Folder")
 	zone.Name = "Zone" .. n
 	zone:SetAttribute("Biome", b[1])
 	local x0 = X_COULOIR + ZONE * (n - 1)
-	local cA, cB, cM, cS = rgb(b[2]), rgb(b[3]), rgb(b[4]), rgb(b[5])
+	local cA, cB, cM, cS, cMB, cSB = couleurs(b)
 	local sol = dossier(zone, "Sol")
 	local murs = dossier(zone, "Murs")
+	local y = -MARCHE * (n - 1) -- dessus du sol de toute la zone
+	local yBas = y - EPAISSEUR_SOL - MARCHE
 
 	for k = 1, 3 do
-		local i = (n - 1) * 3 + (k - 1) -- rang de la marche, de 0 à 29
-		local y = -MARCHE * i -- dessus du sol de cette marche
-		yFin = y
 		local xs = x0 + SOUS_ZONE * (k - 1)
 		local t = (k == 1) and 0.08 or ((k == 3) and -0.08 or 0)
 
-		bloc(sol, "Bande", xs, Z_COULOIR, BANDE, LARGEUR, y - EPAISSEUR_SOL, EPAISSEUR_SOL, SABLE_BLANC)
-		local dalle = bloc(sol, "Dalle" .. k, xs + BANDE, Z_COULOIR, SOUS_ZONE - BANDE, LARGEUR, y - EPAISSEUR_SOL, EPAISSEUR_SOL, nuance(cA, t))
+		bloc(sol, "Bande", xs, Z_COULOIR, BANDE, LARGEUR, yBas, y - yBas, SABLE_BLANC)
+		local dalle = bloc(sol, "Dalle" .. k, xs + BANDE, Z_COULOIR, SOUS_ZONE - BANDE, LARGEUR, yBas, y - yBas, nuance(cA, t))
 		damier(dalle, nuance(cB, t), { Enum.NormalId.Top })
 
 		local sz = bloc(zone, "SousZone" .. k, xs, Z_COULOIR, SOUS_ZONE, LARGEUR, y, 2, BLANC)
@@ -350,22 +423,23 @@ for n = 1, NB_ZONES do
 		sz.CanCollide = false
 		sz.CastShadow = false
 		taguer(sz, "SousZone", { Zone = n, SousZone = k })
-
-		local yBas = y - EPAISSEUR_SOL
-		-- La première marche commence après le mur du spawn, qui déborde de MUR + RECUL - 20 sur le couloir
-		local xm = (i == 0) and (180 + MUR + RECUL) or xs
-		mur(murs, "MurGauche" .. k, "X", xm, xs + SOUS_ZONE, Z_COULOIR, -1, yBas, y, H_MUR_COULOIR, cM, cS)
-		mur(murs, "MurDroit" .. k, "X", xm, xs + SOUS_ZONE, Z_COULOIR + LARGEUR, 1, yBas, y, H_MUR_COULOIR, cM, cS)
 	end
 
+	-- Un mur de chaque côté par zone. Zone 1 : il part du bord du spawn (x = 180) pour s'y raccorder.
+	-- Dernière zone : l'étage du haut se prolonge jusqu'à celui du mur du fond.
+	local e = MUR + RECUL
+	local c = { cM, cS, cMB, cSB }
+	local a0 = (n == 1) and 180 or x0
+	local b0 = (n == 1) and (180 + RECUL) or x0
+	local a1 = x0 + ZONE
+	local b1 = (n == NB_ZONES) and (x0 + ZONE + RECUL) or a1
+	mur(murs, "MurGauche", "X", a0, a1, b0, b1, Z_COULOIR, -1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
+	mur(murs, "MurDroit", "X", a0, a1, b0, b1, Z_COULOIR + LARGEUR, 1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
+
 	if n == NB_ZONES then
-		local e = MUR + RECUL
 		local xf = x0 + ZONE
-		local fond = boite(murs, "MurFond", xf, xf + MUR, yFin - EPAISSEUR_SOL, yFin + H_MUR_COULOIR - HERBE, Z_COULOIR - e, Z_COULOIR + LARGEUR + e, cM)
-		studs(fond, true)
-		damier(fond, nuance(cM, -0.12), FACES_COTES)
-		local herbe = boite(murs, "MurFondHerbe", xf - DEBORD, xf + MUR, yFin + H_MUR_COULOIR - HERBE, yFin + H_MUR_COULOIR, Z_COULOIR - e, Z_COULOIR + LARGEUR + e, cS)
-		damier(herbe, nuance(cS, 0.1), { Enum.NormalId.Top })
+		local z0, z1 = Z_COULOIR - e, Z_COULOIR + LARGEUR + e
+		mur(murs, "MurFond", "Z", z0, z1, z0, z1, xf, 1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
 	end
 
 	zone.Parent = couloir

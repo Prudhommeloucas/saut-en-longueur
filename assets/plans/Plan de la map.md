@@ -1,11 +1,11 @@
-# Plan de la map (relevé de T-201, version 2)
+# Plan de la map (relevé de T-201, version 4)
 
-Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https://claude.ai/artifact/Ck9hHttmSruM9ayq97m36c), validée par KHALDI le 2026-12-01, puis corrigée le même jour dans Studio (D-23 : spawn surélevé, murs en deux étages, couloir en escalier, bandes blanc sablé). C'est la trace durable du plan ; le script `map.luau` construit exactement ces valeurs ([[Map]], [[Contrats]]).
+Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https://claude.ai/artifact/Ck9hHttmSruM9ayq97m36c), validée par KHALDI le 2026-12-01, puis corrigée le même jour dans Studio (D-23 : spawn surélevé, murs en deux étages, couloir en escalier, bandes blanc sablé), puis le 2026-12-02 (version 3 : studs en texture, étages de même hauteur, une marche par zone, murs du spawn raccordés au couloir ; version 4 : aire de saut raccourcie à 10, couleurs vives, marches de 2). C'est la trace durable du plan ; le script `map.luau` construit exactement ces valeurs ([[Map]], [[Contrats]]).
 
 ## Repère
 
 - 1 unité = 1 stud. **X** le long du couloir (vers +X), **Z** en travers, **Y** vers le haut.
-- Origine (0, 0, 0) : coin intérieur du spawn, côté -X -Z. Y = 0 est le dessus du sol de la **première marche** du couloir.
+- Origine (0, 0, 0) : coin intérieur du spawn, côté -X -Z. Y = 0 est le dessus du sol de la **zone 1** du couloir.
 - Positions : coin de la forme côté -X -Z, vue de dessus. Taille : X × Z.
 - Dans la place partagée, toute la map est **décalée de Z + 1000** (constante `DECALAGE` du script) tant que l'ancien jeu occupe l'origine ; à remettre à zéro après T-007.
 
@@ -13,36 +13,37 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 
 | Nom | Tag | Position X, Z | Taille X × Z | Hauteur | Attributs |
 | --- | --- | --- | --- | --- | --- |
-| `Sol` | — | 0, 0 | 180 × 400 | de 0 à 22 | damier vert vif / vert clair |
-| `MurNord`, `MurSud`, `MurOuest`, `MurEst1`, `MurEst2` | — | autour du spawn | voir Murs | jusqu'à 22 + 80 | ouverture Z 160 → 240 en X 180 |
+| `Sol` | — | 0, 0 | 180 × 400 | de 0 à 22 | damier vert vif |
+| `MurNord`, `MurSud`, `MurOuest`, `MurEst1`, `MurEst2` | — | autour du spawn | voir Murs | étage à Y = 45, sommet à Y = 90 (comme la zone 1) | ouverture Z 160 → 240 en X 180 ; `MurEst1` s'arrête en Z 132, `MurEst2` part de Z 268 |
 | `Enclos1` … `Enclos5` | `Enclos` | 10, 8 + 78 × (n − 1) | 60 × 64 | clôture 4 | `Numero` = n |
 | `PosteSquat` | `PosteSquat` | 78, haut de l'enclos + 12 | 16 × 16 | 12 | `Enclos` = n |
 | `StandChaussures` | `StandChaussures` | 78, haut de l'enclos + 38 | 22 × 22 | 10 | `Enclos` = n ; visible du seul propriétaire |
 | `StandVente` | `StandVente` | 140, 280 | 28 × 28 | 14 | — |
 | `Spawn` (SpawnLocation) | — | 106, 184 | 30 × 30 | 1 | — |
 | `RetourSpawn` | `RetourSpawn` | 146, 192 | 16 × 16 | 0,4 | — |
-| `AireSaut` | `AireSaut` | 180, 160 | 20 × 80 | de 22 à 23 | dans l'ouverture du mur, sur un socle |
+| `AireSaut` | `AireSaut` | 180, 160 | 10 × 80 | de 22 à 23 | dans l'ouverture du mur, sur un socle (raccourcie par KHALDI le 2026-12-02) |
 
 ## Couloir en escalier
 
 | Nom | Tag | Position X, Z | Taille X × Z | Hauteur | Attributs |
 | --- | --- | --- | --- | --- | --- |
-| Marche i (i = 0 à 29) | — | 200 + 60 × i, 160 | 60 × 80 | dessus à Y = −3 × i, épaisseur 4 | une marche par sous-zone |
+| Marche de la zone N (N = 1 à 10) | — | 190 + 180 × (N − 1), 160 | 180 × 80 | dessus à Y = −2 × (N − 1), épaisseur 6 (4 + une marche) | une marche par zone, trois dalles |
 | `Bande` | — | début de chaque marche | 2 × 80 | comme la marche | blanc sablé `#f3ead6` |
 | `Dalle1` à `Dalle3` | — | après la bande | 58 × 80 | comme la marche | damier du biome |
-| `ZoneN.SousZoneK` | `SousZone` | 200 + 180 × (N − 1) + 60 × (K − 1), 160 | 60 × 80 | du dessus de la marche à + 2 | `Zone` = N, `SousZone` = K ; invisible, sans collision |
-| `MurGaucheK`, `MurDroitK` | — | Z 160 vers −Z et Z 240 vers +Z, le long de chaque marche | voir Murs | 60 au-dessus de la marche | couleurs du biome |
-| `MurFond` | — | X 2000 → 2020 | 20 × 136 | 60 au-dessus de la dernière marche (Y = −87) | ferme le couloir |
+| `ZoneN.SousZoneK` | `SousZone` | 190 + 180 × (N − 1) + 60 × (K − 1), 160 | 60 × 80 | du dessus de la marche à + 2 | `Zone` = N, `SousZone` = K ; invisible, sans collision |
+| `MurGauche`, `MurDroit` (un par zone) | — | Z 160 vers −Z et Z 240 vers +Z, le long de la zone ; zone 1 dès X 180 | voir Murs | étage à 45, sommet à 90 au-dessus de la marche | couleurs du biome |
+| `MurFond` | — | X 1990 → 2018 | 28 × 136 | en deux étages, 90 au-dessus de la dernière marche (Y = −18) | ferme le couloir |
 
-Dix zones de 180 studs (1 800 au total), trois sous-zones égales de 60 ; la dernière marche est à Y = −87. Biomes et couleurs dans [[Map]].
+Dix zones de 180 studs (1 800 au total), trois sous-zones égales de 60 ; une marche de 2 par zone, la dernière à Y = −18. Le couloir commence en X 190, juste après l'aire de saut (constante `AIRE`). Biomes et couleurs dans [[Map]].
 
 ## Murs
 
-- **Deux étages** : l'étage du bas monte jusqu'aux 3/4 de la hauteur (60 sur 80 au spawn, 45 sur 60 au couloir) et fait 28 d'épaisseur ; l'étage du haut, 20 d'épaisseur, est **reculé de 8** vers l'extérieur.
-- Chaque étage porte au sommet 2 studs d'herbe (ou de sable, neige, cendre selon le biome) qui **déborde d'1 stud** côté jeu, avec des coulures de 1 à 4 studs tous les 4 studs.
-- Les murs du couloir commencent en X 208, là où finit le mur du spawn.
+- **Deux étages de même hauteur** (45 chacun au-dessus du sol de la zone) : l'étage du bas fait 28 d'épaisseur ; l'étage du haut, 20 d'épaisseur, est **reculé de 8** vers l'extérieur.
+- Les murs du spawn ont les mêmes hauteurs absolues que ceux de la zone 1 (étage à Y = 45, sommet à Y = 90) : au spawn, dont le sol est à 22, l'étage du bas ne dépasse que de 23.
+- Chaque étage porte au sommet 2 studs d'herbe (ou de sable, neige, cendre selon le biome) qui **déborde d'un demi-stud** côté jeu, avec des coulures de 1 à 4 studs tous les 4 studs.
+- **Raccord spawn → couloir** : les murs de la zone 1 partent de X 180 (étage du haut de X 188), là où s'arrêtent `MurEst1` et `MurEst2` ; les faces se suivent sans marche.
 
 ## Style des blocs
 
 - **Damier de 4 studs** sur les sols et sur toutes les faces des murs : la Part a la couleur A, la texture `damier` (`rbxassetid://105654849423777`, [[Registre des images]]) teintée en couleur B pose l'autre ton.
-- Surfaces à studs (`Studs` en haut et sur les côtés des murs).
+- **Studs en texture** sur toutes les faces en damier, et sur les côtés de l'herbe en relief des murs (bord et coulures) : la texture `studs` (`rbxassetid://100845503400947`) se pose par-dessus le damier, et ces faces sont lisses (la texture du damier cachait les studs de la surface sur un ton sur deux). Les autres Parts gardent la surface `Studs`.
