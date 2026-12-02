@@ -33,8 +33,8 @@ Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ord
 | Squat | Postes, répétitions, bonus, niveaux, charges ([[Entraînement]]) |
 | Saut | Puissance choisie, bonus de jauge, distance, sous-zone d'atterrissage, retour au spawn ([[Saut]]) |
 | Capture | Tirage de l'espèce, de la mutation et de la taille ([[Animaux]]) |
-| Enclos | Attribution des cinq enclos, sac à dos, pose dans l'enclos, places, revenus, hors ligne, vente ([[Enclos]]) |
-| Boutique | Chaussures, charges, agrandissements |
+| Enclos | Attribution des cinq enclos, niveaux et améliorations, clôture (module serveur `Clotures`) : **fait** (T-305, 2026-12-02). À venir : sac à dos, pose dans l'enclos, revenus, hors ligne, vente ([[Enclos]]). Pour les autres services : `Enclos.numero`, `niveau`, `places`, `sol` |
+| Boutique | Chaussures, charges (les améliorations d'enclos se font au panneau, service Enclos) |
 | Index | Pages et bonus |
 | Monetisation | Passes, produits, reçus, chance du serveur, règles par pays. Base : le service `Achats` écrit par Loucas pour l'ancien jeu (reçus notés, confirmés après sauvegarde), pas encore envoyé ([[Ancien jeu]]) |
 

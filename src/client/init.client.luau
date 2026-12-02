@@ -13,6 +13,7 @@ local ORDRE = {
 	"EcranOeuf", -- chances et achat d'un œuf
 	"EcranEclosion", -- animation d'éclosion
 	"DecorAnime", -- décor qui tourne, flotte, se balance ou pulse
+	"Enclos", -- panneau d'amélioration : invite du seul propriétaire, son de l'amélioration
 }
 
 for _, nom in ORDRE do

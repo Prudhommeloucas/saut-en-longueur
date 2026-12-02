@@ -11,6 +11,7 @@ local ORDRE = {
 	"Entrainement", -- gains dans les zones d'entraînement
 	"Saut", -- mesure du saut, sauts rares, effets, jetpack
 	"Boutique", -- stands d'achat
+	"Enclos", -- attribution des enclos, niveaux, clôtures, panneau d'amélioration
 }
 
 for _, nom in ORDRE do

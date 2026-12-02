@@ -31,6 +31,7 @@ Donnees.MODELE = {
 		chance = 0, -- bonus permanent de chance aux œufs (0,05 = +5 %)
 	},
 	oeufsOuverts = 0,
+	enclos = { niveau = 1 }, -- T-305 : niveau de l'enclos (Config/Enclos), de 1 à 7
 	paliers = { reclames = {} }, -- T-204 : [« monde:record »] = true quand la récompense du palier est prise
 	-- T-205 : quêtes, défis, connexion, roue, coffre du groupe, codes, boosts (secondes de jeu restantes)
 	recompenses = {

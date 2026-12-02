@@ -4,8 +4,10 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 
 ## Principe
 
-- Cinq enclos côte à côte au spawn, un par joueur : les serveurs sont de 5 joueurs. Chacun reçoit le sien à son arrivée.
-- Au-dessus de l'enclos, un panneau flottant : avatar, nom du joueur, revenu total par seconde.
+- Cinq enclos côte à côte au spawn, un par joueur : les serveurs sont de 5 joueurs. Chacun reçoit à son arrivée l'enclos libre de plus petit numéro, et le rend en partant.
+- Au-dessus de l'enclos, un panneau flottant : avatar, nom du joueur, revenu total par seconde, niveau et places occupées (« Or · 6 / 18 »).
+
+Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Reste, après la capture (T-304) : sac à dos, pose des animaux, revenus, hors ligne, vente.
 
 ## Sac à dos
 
@@ -19,10 +21,24 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 - Chaque animal de l'enclos rapporte son revenu par seconde ([[Animaux]]). Les pièces s'ajoutent automatiquement, sans bouton à toucher.
 - **Hors ligne** : au retour, le joueur reçoit les revenus de son absence, dans la limite de 2 heures (plafond à régler ; un passe peut l'allonger, [[Monétisation]]).
 
-## Places
+## Places et niveaux
 
-- 10 places au départ, + 2 par agrandissement ([[Décisions]], D-19). Le HUD affiche les places occupées (« 6 / 10 »).
-- **Agrandissement sur place** : un panneau sur la clôture montre « 10 > 12 » et le prix. Le toucher ajoute 2 places. Le prix augmente à chaque achat.
+- Un enclos a un nombre maximal d'animaux, fixé par son **niveau** ([[Décisions]], D-19 et D-24). Le HUD affiche les places occupées (« 6 / 10 »).
+- Sept niveaux, + 2 places à chaque amélioration. Seul le fond de l'enclos recule : l'entrée ne bouge pas.
+
+| Niveau | Places | Profondeur (studs) | Clôture | Prix (pièces) |
+| --- | --- | --- | --- | --- |
+| Bois I | 10 | 36 | Bois | départ |
+| Bois II | 12 | 40 | Bois | 250 |
+| Bois III | 14 | 44 | Bois | 1 500 |
+| Fer | 16 | 50 | Fer | 8 000 |
+| Or | 18 | 60 (maximum) | Or | 40 000 |
+| Diamant | 20 | 60 | Diamant | 250 000 |
+| Rubis | 22 | 60 | Rubis | 1 500 000 |
+
+- Largeur fixe de 52. Les prix sont des valeurs de départ, à régler avec T-104 et T-308 ; tout est dans `src/shared/Config/Enclos.luau`.
+- **Amélioration sur place** : un petit panneau en bois à studs, devant l'enclos à gauche de l'entrée, montre le niveau suivant, « 10 > 12 places » et le prix. Son invite « Améliorer » (seul le propriétaire la voit) achète le niveau suivant : confettis, son, nouvelle clôture. Au maximum, il affiche « NIVEAU MAX ».
+- Un enclos libre montre le niveau Bois I et « Enclos libre ». Le niveau est sauvegardé avec le joueur et le suit quel que soit l'enclos qu'il reçoit.
 
 ## Vente
 

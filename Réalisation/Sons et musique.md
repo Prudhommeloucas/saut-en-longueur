@@ -57,6 +57,7 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | `achat` | Caisse enregistreuse |
 | `vente` | Pièces versées |
 | `enclos_arrivee` | Petit impact et cri de l'animal |
+| `enclos_amelioration` | Coups de marteau puis petite fanfare, quand l'enclos monte de niveau. Provisoire : le son du record (`Sons.Amelioration`, T-305) |
 | `chance_serveur` | Carillon, au début et à la fin |
 
 ## Interface

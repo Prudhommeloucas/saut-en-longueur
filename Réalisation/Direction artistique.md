@@ -53,6 +53,15 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Détails en cubes : bosses et dessus plus clair sur les feuillages, racines et marques d'écorce sur les troncs, touffes d'herbe et cailloux au pied, neige qui coule, fissures de lave en Neon (qui brille sans lumière dynamique), un peu de fumée sur le volcan.
 - Pour les revoir tous côte à côte : `98_vitrine.luau` construit `Workspace.VitrineDecor` loin de la map ; la supprimer après usage.
 
+## Clôtures des enclos
+
+- Un seul modèle, simple comme la clôture de bois des captures : poteaux carrés de 1 × 4,4 tous les 8 studs au plus, deux lisses de 0,8 × 0,4, sans barreaux. Construit par `assets/plans/clotures.luau`.
+- Cinq styles, de plus en plus rares : **Bois** (rien de plus), **Fer** (gris, chapeau sombre), **Or** (doré, chapeau clair, paillettes), **Diamant** (poteaux blanc nacré, lisses en cristal bleu, diamant lumineux sur chaque poteau), **Rubis** (poteaux grenat, lisses en cristal rouge, chapeau d'or et rubis lumineux). Couleurs en tête du script.
+- Le cristal (lisses et gemmes) est en Plastic un peu transparent, pas en Glass : le Glass n'affiche pas les studs. Les gemmes brillent par un cœur en Neon, sans PointLight. Un enclos de 60 × 52 fait environ 100 Parts en bois, 200 en diamant ou rubis.
+- Pour les revoir côte à côte : le script construit `Workspace.VitrineClotures` loin de la map ; la supprimer après usage.
+- En jeu, le style suit le niveau de l'enclos (Bois I à III, puis Fer, Or, Diamant, Rubis, [[Enclos]]).
+- **Panneau d'amélioration** : petit panneau en bois aux couleurs de la clôture Bois (poteaux `#B88A4A`, planche `#C59C59`), studs sur toutes les faces, deux poteaux, une planche de 6,4 × 3,4 et un rebord. Texte en FredokaOne blanc cerné de brun, nom du niveau à sa couleur, prix en jaune. La police n'a pas les flèches comme « ▸ » : écrire « > ».
+
 ## À définir
 
 - Palette des biomes 2 à 10 ([[Map]]) : les couleurs du décor en donnent une première version, dans les fichiers de `assets/plans/decor/`.

@@ -29,6 +29,7 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-21 | 2026-12-01 | **10 zones au lancement** : plaine, désert, banquise, volcan, nuages, bonbons, orage, cristaux, lune, galaxie. Chacune a sa colorimétrie et beaucoup de modèles de détail ; sols et murs en damier à texture de studs ([[Map]]). Conséquences : 80 animaux et 10 secrets (T-102), 30 paires de chaussures (T-103), rythme à prévoir jusqu'à la zone 10 (T-104), zones 2 à 10 en phase 6. Choix de KHALDI (P1). |
 | D-22 | 2026-12-01 | **Un stand de chaussures par enclos**, visible et utilisable par le seul propriétaire de l'enclos ; le stand de vente reste commun. **Sous-zones de même taille** : 60 studs chacune, 180 par zone ([[Map]]). Choix de KHALDI (P1). |
 | D-23 | 2026-12-01 | **Biomes naturels, sans fantaisie** : plaine, désert, banquise, volcan, forêt, savane, jungle, marais, canyon, montagne (remplace la liste de D-21 à partir de la zone 5). Map : damier de 4 studs sur sols et murs, spawn surélevé de 22, murs en deux étages, couloir en escalier (−3 studs par sous-zone), bande blanc sablé au début de chaque sous-zone, herbe des sommets en relief ([[Map]]). Choix de KHALDI (P1). |
+| D-24 | 2026-12-02 | **Sept niveaux d'enclos** : Bois I, II et III (10, 12, 14 places, enclos plus court qui s'allonge peu à peu), Fer (16, un peu plus grand), Or (18, taille maximale), Diamant (20), Rubis (22). + 2 places par amélioration, achetée au panneau en bois devant l'enclos ([[Enclos]]). Prix de départ dans `Config/Enclos`. Choix de KHALDI (P1). |
 
 ## Questions ouvertes
 

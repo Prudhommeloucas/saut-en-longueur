@@ -17,7 +17,7 @@ Des lots de pièces s'achètent en Robux, avec des montants calculés selon la p
 - **Distance** : `portée (niveau de squat) × qualité de la jauge` ([[Saut]]).
 - **Revenu d'un animal** : `revenu de l'espèce × mutation × taille` ([[Animaux]]).
 - **Vente** : environ 20 × revenu par seconde.
-- **Prix** : chaque paire de chaussures coûte de 5 à 10 fois la précédente ; chaque charge environ 6 fois la précédente ; chaque agrandissement d'enclos un peu plus que le précédent.
+- **Prix** : chaque paire de chaussures coûte de 5 à 10 fois la précédente ; chaque charge environ 6 fois la précédente ; chaque amélioration d'enclos environ 5 fois la précédente (250 pour Bois II jusqu'à 1,5 M pour Rubis, [[Enclos]]).
 
 ## Rythme visé
 

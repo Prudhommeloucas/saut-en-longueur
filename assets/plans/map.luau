@@ -26,6 +26,10 @@
 --
 -- Version 6 (2026-12-02, demande de KHALDI) : spawn plus petit, 150 × 300 au lieu de 180 × 400
 -- (la largeur, en Z, réduite plus que la longueur, en X) ; enclos de 60 × 52 resserrés, couloir recentré.
+--
+-- T-305 (2026-12-02) : le repère jaune « PanneauAgrandir » devient un petit panneau en bois devant chaque enclos.
+-- Les blocs « Cloture » des enclos ne sont qu'un repère : le service Enclos les remplace en jeu par la clôture
+-- du niveau du propriétaire, et raccourcit le « Sol » (enclos de 60 au plus, entrée côté +X fixe).
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -97,6 +101,8 @@ local PAL = {
 	boisCloture = rgb("#c59c59"),
 	boisStand = rgb("#d2a75e"),
 	boisPoteau = rgb("#a27543"),
+	boisPanneau = rgb("#c59c59"), -- panneau d'amélioration : couleurs de la clôture Bois (clotures.luau)
+	boisPanneauPoteau = rgb("#b88a4a"),
 	storeBleu = rgb("#65d0f2"),
 	storeRouge = rgb("#f6596f"),
 	blancStore = rgb("#fafcfd"),
@@ -339,7 +345,19 @@ do
 		local panneau = bloc(e, "Panneau", x + EX / 2 - 6, z + EZ / 2 - 1, 12, 2, Y + 14, 6, BLANC)
 		panneau.Transparency = 1
 		panneau.CanCollide = false
-		bloc(e, "PanneauAgrandir", x + EX - 0.5, z + 4, 0.5, 8, Y + 1, 3, PAL.jaune)
+		-- Panneau d'amélioration (T-305) : petit panneau en bois, comme la clôture Bois, devant l'enclos,
+		-- à gauche de l'entrée, tourné vers +X. Le code écrit sur la face +X de la « Planche ».
+		local pa = Instance.new("Model")
+		pa.Name = "PanneauAgrandir"
+		local px, pz = x + EX + 2.5, z + EZ / 2 - 6 - 4.5 -- centre des poteaux
+		for _, dz in { -2.6, 2.6 } do
+			studs(bloc(pa, "Poteau", px - 0.4, pz + dz - 0.4, 0.8, 0.8, Y, 4.6, PAL.boisPanneauPoteau), true)
+		end
+		local planche = bloc(pa, "Planche", px + 0.4, pz - 3.2, 0.6, 6.4, Y + 1.6, 3.4, PAL.boisPanneau)
+		studs(planche, true)
+		studs(bloc(pa, "Rebord", px + 0.3, pz - 3.4, 0.8, 6.8, Y + 5, 0.3, PAL.boisPanneauPoteau), true)
+		pa.PrimaryPart = planche
+		pa.Parent = e
 		taguer(e, "Enclos", { Numero = n })
 
 		-- Poste de squat : devant l'enclos, haut de l'enclos + 6

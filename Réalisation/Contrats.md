@@ -25,6 +25,7 @@ ReplicatedStorage
     Animations       objets Animation
 ServerStorage
   Decor              modèles de référence du décor, un dossier par biome
+  Clotures           styles de clôture d'enclos, un dossier par style
 StarterGui           un ScreenGui par écran
 SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
@@ -39,6 +40,20 @@ Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel
 - Le biome d'une zone se lit sur l'attribut `Biome` du dossier `ZoneN` (`Plaine`, `Desert`, `Banquise`, `Volcan`, `Foret`, `Savane`, `Jungle`, `Marais`, `Canyon`, `Montagne`) ; le spawn n'a pas de décor.
 - `ServerStorage.Decor.<Biome>` : une variante de chaque modèle, avec l'attribut `Type` (`Arbre`, `Decor`, `Petit`, `Mur`).
 - Toutes les Parts sont ancrées, sans collision ni requête (`CanCollide`, `CanTouch`, `CanQuery` à faux). Le pivot de chaque modèle est au sol, au centre du pied.
+
+## Clôtures des enclos (`Clotures`)
+
+Construites par `assets/plans/clotures.luau` (2026-12-02). Lues en jeu par le module serveur `Clotures` (T-305), qui pose la clôture de chaque enclos selon son niveau.
+
+- `ServerStorage.Clotures.<Style>` : `Bois`, `Fer`, `Or`, `Diamant`, `Rubis`, avec l'attribut `Niveau` (1 à 5). Chaque dossier contient un Model `Poteau` (pivot au sol, au centre) et un Model `Travee` (8 studs, pivot au sol au centre du poteau de départ, le long de +X, sans poteaux).
+- Une clôture posée en jeu est un Model `Cloture`, enfant du Model de l'enclos, avec les attributs `Style` et `Niveau` (niveau du style, 1 à 5). Poteaux et lisses bloquent le joueur ; chapeaux et gemmes non. Une travée plus courte que 8 est resserrée : ses Parts `Lisse` raccourcissent, les autres glissent le long de X.
+
+## Enclos en jeu (T-305)
+
+- Le service `Enclos` retrouve chaque enclos par le tag `Enclos`. **L'entrée est du côté +X local de la Part `Sol`**, et le `Sol` de la map donne la taille maximale (60 × 52).
+- Au démarrage, il supprime les Parts `Cloture` de la map (simple repère dans Studio), raccourcit le `Sol` selon le niveau (le fond recule, l'entrée reste) et pose le Model `Cloture`. La Part `Panneau` suit le centre de l'enclos.
+- `PanneauAgrandir` est un Model (poteaux, `Planche`, `Rebord`) posé par `assets/plans/map.luau`. Le code met sur la `Planche` un SurfaceGui `Amelioration` (face tournée vers l'entrée) et un ProximityPrompt `Ameliorer`.
+- Attributs posés par le code sur le Model de l'enclos : `Proprietaire` (UserId, absent si libre) et `Niveau` (1 à 7, [[Enclos]]).
 
 ## Modèles d'animaux (`Assets.Animaux`)
 
@@ -70,7 +85,7 @@ Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effet
 | --- | --- | --- | --- |
 | `AireSaut` | Part au sol de l'aire de saut, à l'entrée du couloir | — | prévu |
 | `SousZone` | Part au sol de la sous-zone, toute sa surface | `Zone` (nombre), `SousZone` (1 à 3) | prévu |
-| `Enclos` | Model d'un enclos | `Numero` (1 à 5) ; une Part `Sol` où les animaux se promènent, une Part `Panneau` (avatar, nom, revenu), une Part `PanneauAgrandir` sur la clôture | prévu |
+| `Enclos` | Model d'un enclos | `Numero` (1 à 5) ; une Part `Sol` où les animaux se promènent, une Part `Panneau` (avatar, nom, revenu), un Model `PanneauAgrandir` devant l'enclos ; posés par le code : `Proprietaire`, `Niveau` | lu par le code (T-305) |
 | `PosteSquat` | Model du poste de squat d'un enclos | `Enclos` (1 à 5) ; une Part `PanneauCharge` au-dessus | prévu |
 | `StandChaussures` | Model du stand de chaussures d'un enclos (un par enclos, rangé dans le Model de l'enclos) ; rendu visible côté client pour le seul propriétaire | `Enclos` (1 à 5) | prévu |
 | `StandVente` | Model du stand de vente | — | prévu |
@@ -91,7 +106,9 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | `NiveauSquat` | nombre | prévu |
 | `PuissanceMax` | nombre (studs) | prévu |
 | `PuissanceChoisie` | nombre (studs) | prévu |
-| `PlacesEnclos`, `AnimauxEnclos` | nombres | prévu |
+| `Enclos` | numéro de l'enclos du joueur | en place (T-305) |
+| `NiveauEnclos`, `PlacesEnclos` | nombres (niveau 1 à 7, places maximales) | en place (T-305) |
+| `AnimauxEnclos` | nombre (0 tant que la pose n'existe pas) | posé à 0 (T-305) |
 | `Chaussures` | identifiant de la paire portée | prévu |
 | `TiragesPayantsInterdits` | booléen, d'après `PolicyService` | prévu |
 

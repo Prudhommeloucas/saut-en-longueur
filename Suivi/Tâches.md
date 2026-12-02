@@ -36,7 +36,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-302 Squats
 - [ ] T-303 Saut
 - [ ] T-304 Capture
-- [ ] T-305 Enclos
+- [ ] T-305 Enclos (niveaux, clôtures, panneau d'amélioration et attribution faits, P1, 2026-12-02 ; reste après T-304 : pose, revenus, hors ligne, vente)
 - [ ] T-306 Boutique
 - [ ] T-307 Écrans provisoires
 - [ ] T-308 Simulation et réglage
