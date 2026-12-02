@@ -45,7 +45,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 - [x] T-401 Modèles des animaux de la zone 1 (2026-12-01, P2)
 - [x] T-402 Effets des raretés (2026-12-01, P2)
-- [ ] T-403 Effets des mutations et des tailles
+- [x] T-403 Effets des mutations et des tailles (2026-12-02, P2 ; + Émeraude et Diamant proposées)
 - [ ] T-404 Révélation
 - [ ] T-405 Sons de capture et de révélation
 - [ ] T-406 Sons du saut, du squat, de l'interface, musique

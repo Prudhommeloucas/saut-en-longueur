@@ -22,17 +22,25 @@ Piège de vérification : Studio n'anime les particules que dans le champ de sa 
 
 ## Mutations (sur l'animal, en permanence)
 
-| Mutation | Effet proposé |
+Construits à T-403 (2026-12-02, P2) dans `ReplicatedStorage.Assets.Effets.Mutations`, par `assets/plans/effets_mutations.luau`. Chaque mutation change la matière de tout l'animal (sauf les yeux) et ajoute ses particules. Elle se cumule avec la rareté.
+
+| Mutation | Effet |
 | --- | --- |
-| Doré | Matière or brillante, reflets qui passent |
-| Cristal | Matière verre ou glace, éclats lumineux |
-| Flamme | Feu sur le dos, braises qui tombent |
-| Foudre | Arcs électriques entre les cubes, clignotement bleu |
-| Galaxie | Texture étoilée qui défile, nébuleuse autour |
+| Doré | Corps or (`Foil`), traits clairs qui glissent comme un reflet, étoiles dorées qui scintillent |
+| Cristal | Corps de verre bleu glace un peu transparent, éclats qui scintillent, poudre de cristal qui tombe, lueur froide |
+| Émeraude | Corps de pierre verte translucide, éclats verts, petits cubes d'émeraude qui montent en tournant, lueur verte |
+| Flamme | Corps rouge orangé, flammes et cubes de feu qui sortent du dos, braises qui tombent, lumière orange |
+| Foudre | Corps bleu électrique, éclats bleus très brefs partout sur le corps, petits carrés qui sautent, flash bleu qui fait clignoter l'animal |
+| Diamant | Corps blanc brillant, reflets aux couleurs de l'arc-en-ciel, grandes étoiles d'éclat, poudre colorée dans tous les sens |
+| Galaxie | Corps bleu nuit piqué de minuscules étoiles qui s'allument, poussière d'étoiles qui part dans tous les sens, nébuleuse violette et rose autour |
+
+Émeraude et Diamant sont proposées par Loucas (`Idées/Loucas - Mutations Émeraude et Diamant.md`) : effets prêts, chances et valeurs à décider en équipe. Foudre n'a plus de traits blancs (jugés laids par Loucas).
+
+Réglé en plein jour : la texture de feu de Roblox est pâle au soleil, d'où les cubes de feu peu lumineux qui la doublent.
 
 ## Tailles
 
-L'échelle du modèle grandit avec la taille ([[Animaux]]). Au-delà de Géant : ombre plus marquée, sol qui tremble légèrement quand l'animal bondit.
+L'échelle du modèle grandit avec la taille ([[Animaux]]), par `Model:ScaleTo`. À partir de Géant (`Assets.Effets.Tailles`, T-403) : une ombre ronde au sol, de plus en plus marquée jusqu'au Titan, et une poussière avec une onde que le code émet quand l'animal retombe d'un bond (T-408). La poussière n'a pas pu être vue dans Studio en mode édition : à vérifier en jeu.
 
 ## Moments clés
 

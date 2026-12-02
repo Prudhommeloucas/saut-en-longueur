@@ -53,6 +53,17 @@ Construits à T-401 (zone 1). Un Model par espèce, nommé par son identifiant (
 
 Construits à T-402. Un dossier par rareté, nommé comme l'attribut `Rarete` (`PeuCommun`, `Rare`, `Epique`, `Legendaire`, `Mythique`, `Secret` ; rien pour `Commun`). Pour habiller un animal : cloner **chaque enfant** du dossier dans sa Part `Corps`, puis placer l'Attachment `SolLueur` au sol : `SolLueur.Position = corps.PivotOffset.Position`. Le reste garde sa place (`Aura` au centre du corps, `Paillettes` et `Etoiles` sur sa surface, `TraineeHaut` et `TraineeBas` pour la traînée du Mythique). `Model:ScaleTo` agrandit aussi les effets.
 
+## Effets des mutations et des tailles (`Assets.Effets.Mutations`, `Assets.Effets.Tailles`)
+
+Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effets commencent par `Mut` ou `Taille` pour ne pas se mélanger à ceux de la rareté : un animal peut porter les trois.
+
+- **Mutation** : un dossier par mutation, nommé comme l'attribut `Mutation` (`Dore`, `Cristal`, `Flamme`, `Foudre`, `Galaxie` ; `Emeraude` et `Diamant` construits en plus, en attente de décision).
+  1. Matière : pour chaque Part de l'animal **sauf les yeux et les reflets** (noms qui commencent par `Oeil` ou `Reflet`) : `Color = Color:Lerp(Couleur, Melange)`, `Material = Enum.Material[Materiau]` (les Parts en `Neon` le restent), `Reflectance` et `Transparency` = attributs `Reflectance` et `Transparence` du dossier.
+  2. Cloner chaque enfant direct du dossier (sauf `Parties`) dans la Part `Corps`, sans rien déplacer (`MutCentre` au centre du corps).
+  3. S'il y a un sous-dossier `Parties` : cloner ses enfants dans **chaque** Part d'au moins 1 stud³ (yeux et reflets exclus), pour que la tête brille comme le corps.
+- **Taille** : l'échelle suit le tableau de [[Animaux]] (`Model:ScaleTo`). Les dossiers `Geant`, `Colossal`, `Titan` (rien pour `Normale`, `Grand`, `Enorme`) : cloner chaque enfant dans `Corps`, placer `TailleSol` avant `ScaleTo` : `TailleSol.Position = corps.PivotOffset.Position + Vector3.new(0, 0.2, 0)`. `TailleSol.Ombre` tourne en permanence ; `Poussiere` et `Onde` ont `Rate = 0` et un attribut `Nombre` : le code fait `:Emit(Nombre)` quand l'animal retombe d'un bond (T-408).
+- Ordre : rareté, mutation, taille, puis `ScaleTo` en dernier.
+
 ## Tags de la map
 
 | Tag | Sur quoi | Attributs | État |
