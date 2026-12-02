@@ -172,12 +172,15 @@ local function studsTexture(p, faces)
 		st.Face = face
 		st.StudsPerTileU = 1
 		st.StudsPerTileV = 1
+		st.ZIndex = 2
 		st.Parent = p
 	end
 end
 
 -- Second ton du damier, posé par une texture teintée sur les faces demandées, puis les studs en texture
 -- par-dessus : la texture du damier cache les studs de la surface, alors la face devient lisse.
+-- Le damier doit rester un peu transparent (0,02, invisible) : une texture tout à fait opaque est dessinée
+-- à part, par-dessus les studs quel que soit leur ZIndex, et les cases claires perdaient leurs plots.
 local function damier(p, couleurB, faces)
 	for _, face in faces do
 		p[SURFACE[face]] = Enum.SurfaceType.Smooth
@@ -186,6 +189,7 @@ local function damier(p, couleurB, faces)
 		t.Texture = DAMIER
 		t.Face = face
 		t.Color3 = couleurB
+		t.Transparency = 0.02
 		t.StudsPerTileU = CASE * 2
 		t.StudsPerTileV = CASE * 2
 		t.Parent = p
@@ -195,6 +199,7 @@ local function damier(p, couleurB, faces)
 		st.Face = face
 		st.StudsPerTileU = 1
 		st.StudsPerTileV = 1
+		st.ZIndex = 2
 		st.Parent = p
 	end
 end

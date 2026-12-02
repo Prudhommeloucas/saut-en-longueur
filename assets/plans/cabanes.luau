@@ -10,6 +10,8 @@
 --   - StandVente : store rouge et blanc, murs de planches au fond et à gauche, comptoir devant et à droite,
 --     un vendeur en cubes derrière le comptoir, sur une estrade ; anneau rouge.
 -- Gauche et droite s'entendent vus de face, par le joueur. Studs sur toutes les faces (Direction artistique).
+-- Version 2 (2026-12-02, demande de KHALDI) : traits plus fins (poteaux, toit, comptoirs, murs) et cabanes
+-- réduites d'un quart : toutes les cotes ci-dessous sont multipliées par ECHELLE.
 --
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit), après map.luau. Relancer remplace les cabanes.
 -- Chaque Model tagué StandChaussures ou StandVente contient une Part « Emprise » posée par map.luau : carré
@@ -34,11 +36,15 @@ local PEAU = rgb("#f5cd30")
 local PANTALON = rgb("#3c4a6e")
 local SOL_ANNEAU = rgb("#fff3a8")
 
+local ECHELLE = 0.75 -- taille des cabanes : toutes les cotes sont multipliées par ce nombre
 local H_COMPTOIR = 3.6 -- dessus des comptoirs
-local EP_DESSUS = 0.7 -- épaisseur du dessus brun
+local EP_DESSUS = 0.45 -- épaisseur du dessus brun
+local EP_COMPTOIR = 0.8 -- épaisseur des planches des comptoirs
+local MONTANT = 0.5 -- largeur des montants aux bouts des comptoirs
+local EP_MUR = 0.6 -- épaisseur des murs de planches
 local RANGS = 4 -- rangs de planches sous le dessus
-local EP_TOIT = 2.2 -- toit épais, comme sur les captures
-local DEBORD_TOIT = 1.2 -- le toit dépasse des poteaux de chaque côté
+local EP_TOIT = 1.4
+local DEBORD_TOIT = 1 -- le toit dépasse des poteaux de chaque côté
 local RAYURES = 7 -- nombre impair : les deux bords sont de la couleur du store
 local RECUL_FOND = 1 -- du bord arrière de l'emprise au dos de la cabane
 local TIRETS = 14
@@ -49,7 +55,7 @@ local STYLES = {
 		anneau = rgb("#33d6ff"),
 		largeur = 18,
 		profondeur = 13,
-		poteau = 2.2,
+		poteau = 1.5,
 		hAvant = 10, -- dessous du toit, à l'avant
 		hArriere = 12, -- dessous du toit, au fond
 		rayonAnneau = 4.5,
@@ -65,7 +71,7 @@ local STYLES = {
 		anneau = rgb("#ff2b2b"),
 		largeur = 22,
 		profondeur = 15,
-		poteau = 2.6,
+		poteau = 1.8,
 		hAvant = 11,
 		hArriere = 13.5,
 		rayonAnneau = 5,
@@ -88,7 +94,8 @@ local function studs(p)
 end
 
 -- Repère de la cabane : origine au sol, au milieu du bord avant ; u vers la gauche (vue de face),
--- y vers le haut, z vers le fond. Une pièce est donnée par ses bornes, dans n'importe quel ordre.
+-- y vers le haut, z vers le fond. Une pièce est donnée par ses bornes, dans n'importe quel ordre,
+-- en cotes avant ECHELLE.
 local function piece(parent, R, nom, ua, ub, ya, yb, za, zb, couleur)
 	local u0, u1 = math.min(ua, ub), math.max(ua, ub)
 	local y0, y1 = math.min(ya, yb), math.max(ya, yb)
@@ -96,8 +103,8 @@ local function piece(parent, R, nom, ua, ub, ya, yb, za, zb, couleur)
 	local p = Instance.new("Part")
 	p.Name = nom
 	p.Anchored = true
-	p.Size = Vector3.new(u1 - u0, y1 - y0, z1 - z0)
-	p.CFrame = R * CFrame.new((u0 + u1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+	p.Size = Vector3.new(u1 - u0, y1 - y0, z1 - z0) * ECHELLE
+	p.CFrame = R * CFrame.new(Vector3.new((u0 + u1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * ECHELLE)
 	p.Color = couleur
 	p.Material = Enum.Material.Plastic
 	studs(p)
@@ -119,13 +126,13 @@ local function comptoir(parent, R, nom, axe, a0, a1, b0, b1, dehors)
 	for k = 0, RANGS - 1 do
 		boite("Planche", a0, a1, hP * k / RANGS, hP * (k + 1) / RANGS, b0, b1, BOIS.planche[k % 2 + 1])
 	end
-	boite("Montant", a0, a0 + 0.8, 0, hP, b0 - 0.1, b1 + 0.1, BOIS.dessus)
-	boite("Montant", a1 - 0.8, a1, 0, hP, b0 - 0.1, b1 + 0.1, BOIS.dessus)
-	local d0, d1 = b0 - 0.3, b1 + 0.3
+	boite("Montant", a0, a0 + MONTANT, 0, hP, b0 - 0.1, b1 + 0.1, BOIS.dessus)
+	boite("Montant", a1 - MONTANT, a1, 0, hP, b0 - 0.1, b1 + 0.1, BOIS.dessus)
+	local d0, d1 = b0 - 0.2, b1 + 0.2
 	if dehors > 0 then
-		d1 = b1 + 0.6
+		d1 = b1 + 0.4
 	else
-		d0 = b0 - 0.6
+		d0 = b0 - 0.4
 	end
 	return boite(nom, a0, a1, hP, H_COMPTOIR, d0, d1, BOIS.dessus)
 end
@@ -183,6 +190,7 @@ end
 local function anneau(parent, R, zc, rayon, couleur)
 	local a = Instance.new("Model")
 	a.Name = "Anneau"
+	rayon, zc = rayon * ECHELLE, zc * ECHELLE
 	local long = 2 * math.pi * rayon / TIRETS * 0.55
 	for k = 0, TIRETS - 1 do
 		local ang = (k + 0.5) * 2 * math.pi / TIRETS
@@ -195,7 +203,7 @@ local function anneau(parent, R, zc, rayon, couleur)
 		p.CastShadow = false
 		p.Material = Enum.Material.Neon
 		p.Color = couleur
-		p.Size = Vector3.new(long, 0.15, 0.6)
+		p.Size = Vector3.new(long, 0.15, 0.6 * ECHELLE)
 		p.CFrame = R * CFrame.new(rayon * math.sin(ang), 0.08, zc + rayon * math.cos(ang)) * CFrame.Angles(0, ang, 0)
 		p.Parent = a
 	end
@@ -225,7 +233,7 @@ local function construire(stand, emprise, s)
 	local W, D, P = s.largeur, s.profondeur, s.poteau
 	local hF, hB = s.hAvant, s.hArriere
 	local cote = emprise.Size.Z
-	local R = emprise.CFrame * CFrame.new(0, -emprise.Size.Y / 2, cote / 2 - RECUL_FOND - D)
+	local R = emprise.CFrame * CFrame.new(0, -emprise.Size.Y / 2, cote / 2 - RECUL_FOND - D * ECHELLE)
 	local function hToit(z)
 		return hF + (hB - hF) * z / D
 	end
@@ -242,28 +250,29 @@ local function construire(stand, emprise, s)
 
 	-- Comptoirs
 	local mi = P / 2 -- axe des comptoirs et des murs, au milieu des poteaux
-	comptoir(m, R, "Comptoir", "u", d + P, g - P, mi - 0.6, mi + 0.6, -1)
+	local ec, em = EP_COMPTOIR / 2, EP_MUR / 2
+	comptoir(m, R, "Comptoir", "u", d + P, g - P, mi - ec, mi + ec, -1)
 	if s.comptoirGauche then
-		comptoir(m, R, "ComptoirCote", "z", P, D - P, g - mi - 0.6, g - mi + 0.6, 1)
+		comptoir(m, R, "ComptoirCote", "z", P, D - P, g - mi - ec, g - mi + ec, 1)
 	end
 	if s.comptoirDroit then
-		comptoir(m, R, "ComptoirCote", "z", P, D - P, d + mi - 0.6, d + mi + 0.6, -1)
+		comptoir(m, R, "ComptoirCote", "z", P, D - P, d + mi - ec, d + mi + ec, -1)
 	end
 
 	-- Murs
 	if s.murFond then
-		murPlanches(m, R, "u", d + P, g - P, D - mi - 0.5, D - mi + 0.5, function()
+		murPlanches(m, R, "u", d + P, g - P, D - mi - em, D - mi + em, function()
 			return hToit(D)
 		end)
 	end
 	if s.murGauche then
-		murPlanches(m, R, "z", P, D - P, g - mi - 0.5, g - mi + 0.5, hToit)
+		murPlanches(m, R, "z", P, D - P, g - mi - em, g - mi + em, hToit)
 	end
 
 	-- Étagère du fond et chaussures
 	if s.etagere then
 		local zE = D - mi
-		comptoir(m, R, "Etagere", "u", d + P, g - P, zE - 0.6, zE + 0.6, -1)
+		comptoir(m, R, "Etagere", "u", d + P, g - P, zE - ec, zE + ec, -1)
 		for i, couleur in CHAUSSURES do
 			local u = (i - 2) * 4.5
 			chaussure(m, R, u - 0.55, H_COMPTOIR, zE - 0.15, couleur)
@@ -282,15 +291,18 @@ local function construire(stand, emprise, s)
 	local ang = math.atan2(hB - hF, D)
 	local long = (D + 2 * DEBORD_TOIT) / math.cos(ang)
 	local larg = W + 2 * DEBORD_TOIT
-	local centre = R * CFrame.new(0, hToit(D / 2), D / 2) * CFrame.Angles(-ang, 0, 0) * CFrame.new(0, EP_TOIT / 2, 0)
+	local centre = R
+		* CFrame.new(0, hToit(D / 2) * ECHELLE, D / 2 * ECHELLE)
+		* CFrame.Angles(-ang, 0, 0)
+		* CFrame.new(0, EP_TOIT / 2 * ECHELLE, 0)
 	local toit = Instance.new("Model")
 	toit.Name = "Toit"
 	for k = 0, RAYURES - 1 do
 		local p = Instance.new("Part")
 		p.Name = "Rayure"
 		p.Anchored = true
-		p.Size = Vector3.new(larg / RAYURES, EP_TOIT, long)
-		p.CFrame = centre * CFrame.new(-larg / 2 + larg / RAYURES * (k + 0.5), 0, 0)
+		p.Size = Vector3.new(larg / RAYURES, EP_TOIT, long) * ECHELLE
+		p.CFrame = centre * CFrame.new((-larg / 2 + larg / RAYURES * (k + 0.5)) * ECHELLE, 0, 0)
 		p.Color = (k % 2 == 0) and s.store or BLANC
 		p.Material = Enum.Material.Plastic
 		studs(p)

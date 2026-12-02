@@ -44,6 +44,8 @@ La simplicité des formes laisse toute la place à deux choses, qui reçoivent l
 
 Les murs sont un peu plus chauds que le calcul : Studio rend les bruns plus sombres et plus rouges.
 
+Damier et studs en texture : la texture `Damier` (second ton) garde une transparence de 0,02, invisible, et les `Studs` sont au `ZIndex` 2. Une texture tout à fait opaque est dessinée à part, par-dessus les studs quel que soit leur `ZIndex` : les cases claires perdaient leurs plots (constaté et corrigé le 2026-12-02).
+
 Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bleue d'un enclos `#10C2FB` / `#A4EFFE`, sable du couloir `#D5AE61` (la bande reste blanc sablé, D-23).
 
 ## Décor des biomes
@@ -56,10 +58,11 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 ## Cabanes des stands
 
 - D'après les captures `inspiration/Capture d'écran 2026-12-02 182037.png` (chaussures) et `182107.png` (vente). Construites par `assets/plans/cabanes.luau` dans l'`Emprise` que `map.luau` pose pour chaque stand ; relancer le script remplace les cabanes sans toucher au reste de la map.
-- Même charpente : quatre gros poteaux carrés, comptoirs à quatre rangs de planches claires avec montants et dessus bruns qui débordent, toit en appentis (plus haut au fond) de 2,2 d'épaisseur, fait de 7 rayures qui vont de l'avant au fond, studs sur toutes les faces. Devant le comptoir, un anneau de 14 tirets en Neon autour d'un disque jaune pâle à moitié transparent (`ZoneInteraction`).
-- **Chaussures** (18 × 13, toit de 10 à 12) : store bleu, ouverte ; comptoir devant et à gauche (vu de face), étagère au fond avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan `#33D6FF`.
-- **Vente** (22 × 15, toit de 11 à 13,5) : store rouge, murs de planches verticales au fond et à gauche, comptoir devant et à droite, vendeur en cubes (casquette et torse rouges) sur une estrade derrière le comptoir ; anneau rouge `#FF2B2B`. Pas d'enseigne, comme sur la capture.
-- Dimensions, couleurs et options (murs, comptoirs de côté, étagère, vendeur) en tête du script. 65 Parts par stand de chaussures, 62 pour la vente.
+- Même charpente : quatre poteaux carrés, comptoirs à quatre rangs de planches claires avec montants et dessus bruns qui débordent, toit en appentis (plus haut au fond) fait de 7 rayures qui vont de l'avant au fond, studs sur toutes les faces. Devant le comptoir, un anneau de 14 tirets en Neon autour d'un disque jaune pâle à moitié transparent (`ZoneInteraction`).
+- Version 2 (demande de KHALDI) : traits affinés et cabanes réduites d'un quart (`ECHELLE` = 0,75 sur toutes les cotes). Mesures réelles : poteaux de 1,1 (chaussures) et 1,35 (vente), toit de 1,05 d'épaisseur, comptoirs de 2,7 de haut et 0,6 d'épaisseur, murs de 0,45.
+- **Chaussures** (13,5 de large × 9,75 de profondeur, dessous du toit de 7,5 à 9) : store bleu, ouverte ; comptoir devant et à gauche (vu de face), étagère au fond avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan `#33D6FF`.
+- **Vente** (16,5 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, murs de planches verticales au fond et à gauche, comptoir devant et à droite, vendeur en cubes (casquette et torse rouges) sur une estrade derrière le comptoir ; anneau rouge `#FF2B2B`. Pas d'enseigne, comme sur la capture.
+- Dimensions (avant échelle), couleurs et options (murs, comptoirs de côté, étagère, vendeur) en tête du script. 65 Parts par stand de chaussures, 64 pour la vente.
 
 ## Clôtures des enclos
 
