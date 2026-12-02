@@ -43,7 +43,7 @@ Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspir
 | --- | --- | --- |
 | Jauge de saut | L'aire de saut | Jauge verticale au centre, curseur qui monte et descend, bonus à côté (« +14 »), « Toucher pour sauter ! » en dessous ; compteur de distance pendant le vol |
 | Réglage de la puissance | Bouton à côté de la puissance | Petit panneau en bas à gauche : « Puissance de saut 854 / 1 173 », curseur de MIN à MAXIMUM, « Atterrissage dans : Forêt 2 », bouton « Maximum », croix |
-| Squat | Le poste de squat | En bas au centre : bouton « Arrêter », barre « Niveau 12 — 1,3 K / 2 K » ; « +X d'EXP » qui flotte au-dessus du joueur |
+| Squat | Le poste de squat | En bas au centre : bouton « Arrêter », barre « Niveau 12 — 1,3 K / 2 K » ; « +X 💧 » (sueur) qui flotte au-dessus du joueur ; la pastille de bonus apparaît au-dessus de la barre ([[Entraînement]]) |
 | Révélation | L'atterrissage | Rareté, nom, mutation, taille, revenu par seconde ; « Nouveau ! » si l'animal manquait à l'index |
 | Animaux | Bouton Animaux | Sac à dos et enclos : poser, retirer, verrouiller, vendre ; tri par revenu |
 | Vente | Stand de vente | Valeur du sac à dos et « Vendre tout (13) » en haut ; liste : image, mutation (en couleur), nom, taille, revenu par seconde, prix, bouton « Vendre » |

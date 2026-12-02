@@ -39,7 +39,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas). 80 animaux et 10 secrets.
 
 Fait par le serveur à l'atterrissage, en trois tirages indépendants.
 
-1. **L'espèce**, parmi celles de la sous-zone que permettent les [[Chaussures]]. Chances de base : 75 %, 20 %, 5 % dans les sous-zones à trois animaux ; 80 %, 20 % dans la sous-zone 2 ; 0,1 % pour le secret de la sous-zone 3.
+1. **L'espèce**, parmi celles de la sous-zone que permettent les [[Chaussures]]. Chances de base : 75 %, 20 %, 5 % dans les sous-zones à trois animaux ; 80 %, 20 % dans la sous-zone 2 ; 0,1 % pour le secret de la sous-zone 3. Avec des chaussures en retard sur la sous-zone, la capture n'est pas sûre (50 % avec une paire de retard, 20 % avec deux, rien au-delà) et ne donne que le plus commun ; avec des chaussures en avance, les chances des autres animaux et du secret sont × 1,25 par paire d'avance (trois au plus).
 2. **La mutation** (une au plus).
 3. **La taille**.
 
@@ -64,6 +64,37 @@ Les noms sont fixés ([[Décisions]], D-18) ; les chances et valeurs sont des va
 
 `revenu par seconde = revenu de l'espèce × mutation × taille`
 
+Un saut « Parfait ! » (haut de la jauge, [[Saut]]) multiplie les chances de mutation par 1,5. Valeurs dans `Config/Mutations` et `Config/Tailles`.
+
+### La révélation
+
+Un saut sur trois environ donne une mutation ou une taille : la révélation doit donc garder ses grands moments pour les vraies raretés. Trois ampleurs (champ `revelation` des configs, [[Effets visuels]], [[Sons et musique]]) :
+
+| Ampleur | Quand | Ce qu'on voit |
+| --- | --- | --- |
+| Petite | Doré, Grand | un éclat de la couleur de la mutation, un petit son |
+| Moyenne | Cristal, Flamme, Énorme, Géant | l'animal tourne, caméra rapprochée, nom de la mutation en gros |
+| Grande | Foudre, Galaxie, Colossal, Titan, secret | ralenti, écran qui s'assombrit, fanfare ; annoncée à tout le serveur |
+
+## Revenus
+
+Fixés à T-104 ([[Progression]]). Le plus commun de la sous-zone s (s = 1 à 30) rapporte `2,45^(s − 1)` pièces par seconde ; dans sa sous-zone, chaque animal vaut × 1, × 2, × 5 (sous-zones à trois animaux) ou × 1, × 3 (sous-zone 2), et le secret × 100. Un animal rare d'une sous-zone vaut donc deux fois le commun de la suivante : il reste utile dans l'enclos après qu'on a avancé. Pièces par seconde, rangs dans l'ordre de la liste des espèces :
+
+| Zone | Rang 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Secret |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 2 | 5 | 2,5 | 7,4 | 6 | 12 | 30 | 600 |
+| 2 | 15 | 29 | 74 | 36 | 108 | 88 | 177 | 441 | 8,8 K |
+| 3 | 216 | 433 | 1,1 K | 530 | 1,6 K | 1,3 K | 2,6 K | 6,5 K | 130 K |
+| 4 | 3,2 K | 6,4 K | 15,9 K | 7,8 K | 23,4 K | 19,1 K | 38,2 K | 95,5 K | 1,9 M |
+| 5 | 46,8 K | 93,5 K | 234 K | 115 K | 344 K | 281 K | 562 K | 1,4 M | 28,1 M |
+| 6 | 688 K | 1,4 M | 3,4 M | 1,7 M | 5,1 M | 4,1 M | 8,3 M | 20,6 M | 413 M |
+| 7 | 10,1 M | 20,2 M | 50,6 M | 24,8 M | 74,3 M | 60,7 M | 121 M | 304 M | 6,1 Md |
+| 8 | 149 M | 298 M | 744 M | 364 M | 1,1 Md | 893 M | 1,8 Md | 4,5 Md | 89,3 Md |
+| 9 | 2,2 Md | 4,4 Md | 10,9 Md | 5,4 Md | 16,1 Md | 13,1 Md | 26,3 Md | 65,7 Md | 1,3 T |
+| 10 | 32,2 Md | 64,3 Md | 161 Md | 78,8 Md | 236 Md | 193 Md | 386 Md | 966 Md | 19,3 T |
+
+Prix de vente : 20 fois le revenu par seconde. Formule et chances dans `src/shared/Config/Animaux.luau`.
+
 **Saut chanceux** (Robux) : mutation garantie (au moins Doré) et chances des tailles × 10 pour ce saut ([[Monétisation]]). Comme c'est un tirage payant, ses chances sont affichées avant l'achat.
 
 ## Index
@@ -71,7 +102,7 @@ Les noms sont fixés ([[Décisions]], D-18) ; les chances et valeurs sont des va
 - Deux onglets : **Zones** et **Limités** (animaux d'événement et d'œufs payants).
 - Une page par zone : l'image du biome et le pourcentage complété à gauche, la grille des huit animaux (et du secret) au centre, une barre « 4 / 8 », la récompense à droite. En bas : le total débloqué sur tout le jeu.
 - Chaque case porte la couleur de sa rareté. Un animal pas encore attrapé apparaît en silhouette noire avec « ??? ».
-- **Récompense d'une zone complète** : une traînée pour les chaussures, aux couleurs du biome, avec un petit bonus permanent (par exemple + 0,5 % d'expérience de squat). Elle reste « verrouillée » tant que la page n'est pas complète.
+- **Récompense d'une zone complète** : une traînée pour les chaussures, aux couleurs du biome, un coffre de pièces (30 min de revenus de l'enclos) et un bonus permanent de + 2 % de pièces et + 2 % de sueur (+ 20 % chacun pour les dix zones, T-104). Elle reste « verrouillée » tant que la page n'est pas complète.
 
 ## Œufs payants (plus tard)
 

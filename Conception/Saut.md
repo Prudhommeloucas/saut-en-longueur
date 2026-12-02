@@ -15,9 +15,11 @@ Le cœur du jeu : la même jauge que le lancer des références, mais c'est le j
 
 `distance = puissance choisie + bonus de jauge`
 
-- La **puissance maximale** vient du niveau de squat ([[Entraînement]]). 1 point de puissance = 1 stud de distance (à confirmer à l'équilibrage).
+- La **puissance maximale** vient du niveau de squat ([[Entraînement]]). 1 point de puissance = 1 stud de distance (T-104) : 20 au départ, + 1 par niveau. Une sous-zone fait 60 studs, donc 60 niveaux ([[Progression]]).
 - La **puissance choisie** se règle dans un petit panneau, ouvert par un bouton à côté de la puissance dans le [[HUD]] : un curseur de MIN à MAXIMUM, la sous-zone d'atterrissage affichée en direct (« Atterrissage dans : Forêt 2 »), et un bouton « Maximum ». On peut ainsi viser une sous-zone précise, par exemple celle de ses meilleures [[Chaussures]]. Par défaut : le maximum.
-- Le **bonus de jauge** va de 0 à +20 selon la hauteur du curseur au moment du toucher. Le haut de la jauge donne +20 et un petit effet.
+- Le **bonus de jauge** va de 0 à + 20 selon la hauteur du curseur au moment du toucher (en ligne droite). Il compte surtout au début, quand 20 studs font un tiers de sous-zone.
+- **« Parfait ! »** : dans les 8 % du haut de la jauge, bonus maximal, petit effet, et **chances de mutation × 1,5** pour ce saut ([[Animaux]]). La jauge garde ainsi de l'intérêt jusqu'à la fin du jeu. Valeurs dans `Config/Saut` (`JAUGE_BONUS_MAX`, `JAUGE_PARFAIT`) et `Config/Mutations`.
+- Bonus fixe plutôt qu'en pourcentage : la sous-zone visée avec le panneau reste précise même à 1 700 de puissance.
 
 ## Règles techniques
 

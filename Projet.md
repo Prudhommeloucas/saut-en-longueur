@@ -7,7 +7,7 @@ Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » 
 1. Le joueur fait des squats près de son enclos pour gagner de la puissance ([[Entraînement]]).
 2. Il charge une jauge et saute le plus loin possible dans un long couloir découpé en zones ([[Saut]], [[Map]]).
 3. À l'atterrissage, il attrape un animal tiré au sort parmi ceux de la sous-zone où il est tombé. Ses chaussures augmentent ses chances d'animaux rares ([[Animaux]], [[Chaussures]]).
-4. L'animal va dans le sac à dos ; posé dans l'enclos, il rapporte des pièces à la seconde. Ces pièces paient les chaussures, les charges de squat et les places d'enclos ([[Enclos]], [[Économie]]).
+4. L'animal va dans le sac à dos ; posé dans l'enclos, il rapporte des pièces à la seconde. Ces pièces paient les chaussures, les niveaux de la cage à squat et les places d'enclos ([[Enclos]], [[Économie]]).
 
 ## État
 
@@ -24,11 +24,12 @@ Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » 
 - [[Boucles de gameplay]] : boucles courte, de session et longue
 - [[Map]] : spawn, murs, enclos, couloir, zones et sous-zones
 - [[Saut]] : jauge, vol, atterrissage
-- [[Entraînement]] : squats, niveaux, charges
+- [[Entraînement]] : squats, sueur, niveaux, cage à squat
 - [[Chaussures]] : chances d'animaux rares
 - [[Animaux]] : raretés, tirage, mutations, tailles, index
 - [[Enclos]] : places, revenus, vente
 - [[Économie]] : pièces, formules, rythme visé
+- [[Progression]] : équilibrage complet, table des 30 sous-zones, rythme des joueurs types
 - [[Monétisation]] : passes, produits, règles Roblox
 
 ## Réalisation (comment on le fait)

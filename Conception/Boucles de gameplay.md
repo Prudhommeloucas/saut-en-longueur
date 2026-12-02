@@ -11,7 +11,7 @@ Entrer sur l'aire de saut → toucher au bon moment de la jauge → sauter → a
 - Poser les meilleurs animaux du sac à dos dans l'enclos ; vendre les autres au stand de vente ([[Enclos]]).
 - Les animaux de l'enclos rapportent des pièces à la seconde.
 - Régler sa puissance pour viser la sous-zone de ses meilleures chaussures ([[Saut]]).
-- Avec ces pièces : une meilleure paire de [[Chaussures]] (animaux plus rares), une charge de squat plus lourde ([[Entraînement]]), des places d'enclos.
+- Avec ces pièces : une meilleure paire de [[Chaussures]] (animaux plus rares), un niveau de cage à squat (une charge plus lourde, deux fois plus de sueur, [[Entraînement]]), des places d'enclos. Chaque sous-zone a sa paire et son niveau de cage, et un niveau d'enclos toutes les deux sous-zones ([[Progression]]).
 - Les squats font monter le niveau, donc la distance : on atteint la sous-zone suivante.
 - On vend les animaux les plus faibles pour faire de la place.
 

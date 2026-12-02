@@ -73,7 +73,7 @@ Profil repris à zéro à T-301 (nouveau magasin, version 1) : les champs des se
 ## Données d'un joueur (forme visée)
 
 ```
-version, pieces, squat {niveau, xp, charge}, puissanceChoisie, chaussures {possede, porte},
+version, pieces, squat {niveau, sueur, cage}, puissanceChoisie, chaussures {possede, porte},
 animaux = [{id, espece, mutation, taille, verrou, dansEnclos}], placesEnclos, traineesIndex,
 index {zone = {espece = true}}, passes, recusTraites, reglages,
 statistiques, derniereConnexion

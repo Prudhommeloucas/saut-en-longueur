@@ -15,7 +15,7 @@ Prix de départ, à ajuster après le lancement.
 | Passe | Effet | Robux |
 | --- | --- | --- |
 | Pièces × 2 | Double les revenus de l'enclos | 99 |
-| Squats × 2 | Double l'expérience des squats | 149 |
+| Squats × 2 | Double la sueur des squats | 149 |
 | Saut automatique | Enchaîne les sauts, jauge à 90 % | 199 |
 | Chance × 2 | Double les chances de mutation et de taille | 299 |
 | Grand enclos | 10 places en plus | 149 |
@@ -29,13 +29,17 @@ Prix relevés dans les captures des références (`inspiration/`), comme points 
 | --- | --- | --- |
 | Saut chanceux à l'unité | Offre en haut à droite pendant la jauge : « × 100 chance » pour le prochain saut ([[Saut]]) | 9 |
 | Lots de sauts chanceux | 3, 10, 35 ou 60 sauts chanceux | 27, 69, 299, 499 |
-| Lots de pièces | Quatre lots, montants calculés selon la progression du joueur | 24, 59, 79, 199 |
-| Lots de puissance | Trois lots de niveaux de squat | 39, 99, 179 |
+| Lots de pièces | Quatre lots : 15 min, 45 min, 1 h 30 et 5 h de revenus de l'enclos du joueur au moment de l'achat (au moins le prix de sa prochaine paire de chaussures pour le plus petit) | 24, 59, 79, 199 |
+| Lots de puissance | Trois lots de sueur : 30 min, 1 h 30 et 4 h de squat avec la cage du joueur, au rythme d'un joueur qui touche les pastilles | 39, 99, 179 |
 | Œuf en vedette | Animaux exclusifs, chances affichées sur la carte, achat × 1, × 3 ou × 10 | 99, 249, 799 |
 | Œuf limité | Un animal géant à mutation garantie, pour une durée limitée | 99, 249 |
 | Chance du serveur | × 2, × 4, × 8 ou × 16 pendant 15 min pour tout le serveur, nom de l'acheteur annoncé | 19 à 159 |
 
 Le bouton « Cadeau » de la boutique permet d'offrir un achat à un autre joueur du serveur.
+
+## Poids des achats dans la progression
+
+Mesuré avec le modèle de [[Progression]] (T-104) : **Pièces × 2** fait gagner 20 à 30 % du temps de jeu, **Squats × 2** environ 30 %, les deux ensemble environ 45 %. Un joueur qui paie va nettement plus vite sans sauter de contenu : les portes (puissance et chaussures) restent les mêmes pour tous. Les lots sont calculés sur la progression du joueur, pour garder la même valeur du début à la fin.
 
 ## Règles Roblox à respecter
 

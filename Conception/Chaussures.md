@@ -15,9 +15,11 @@ Dans une sous-zone, le tirage se fait entre ses animaux (trois, deux ou trois, [
 
 | Chaussures portées | Animaux possibles dans la sous-zone |
 | --- | --- |
-| Moins bonnes que la paire de la sous-zone | Seulement le plus commun |
+| Une paire de retard | Seulement le plus commun, une fois sur deux |
+| Deux paires de retard | Seulement le plus commun, une fois sur cinq |
+| Trois paires de retard ou plus | Rien : « Tes chaussures ne tiennent pas ! » |
 | La paire de la sous-zone | Tous, chances de base |
-| Une paire plus loin | Tous, chances des plus rares augmentées (bonus de chance par paire au-delà, à régler) |
+| Une paire plus loin | Tous ; chances des plus rares et du secret × 1,25 par paire d'avance, trois paires au plus (× 1,95) |
 
 Atterrir loin ne suffit donc pas : il faut aussi les bonnes chaussures. C'est le moteur d'achat principal. Le sélecteur de puissance permet de viser la sous-zone de ses meilleures chaussures ([[Saut]]).
 
@@ -37,7 +39,7 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 - On marche sur l'anneau cyan de son stand : la fenêtre s'ouvre, elle se ferme en sortant. Les stands des autres enclos ne sont pas affichés.
 - **Dans l'ordre** : une paire ne s'achète qu'une fois la précédente possédée (`DANS_L_ORDRE`, choix de mise en œuvre, réglable). Les suivantes s'affichent « VERROUILLÉ », en silhouette.
 - Une paire achetée est portée tout de suite ; « PORTER » remet une paire possédée. Le serveur vérifie la paire, l'ordre, les pièces et que le joueur est à son stand.
-- Prix provisoires dans `src/shared/Config/Chaussures.luau` (T-104 les fixera) : Chaussons 0, Baskets 100, Crampons 600, Sandales 4 000, Bottes de cowboy 25 000 (environ × 6). Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
+- Prix fixés à T-104 dans `src/shared/Config/Chaussures.luau` : paire p = 150 × 3,3^(p − 2), arrondi à deux chiffres (Baskets 150, Crampons 500, Sandales 1 600, Bottes de cowboy 5 400… Chaussures supernova 49 Qa) ; table complète dans [[Progression]]. Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
 - Les chaussures n'agissent pas encore sur le tirage : la capture (T-304) lira `Chaussures.numero(joueur)`. Elles ne donnent plus de bonus d'appel au saut hérité.
 
 ## Les trente paires
@@ -57,6 +59,6 @@ Fixées à T-103 (2026-12-01, P2, validées par Loucas). Numérotées de 1 à 30
 | 9 Lune | Bottes lunaires | Bottes antigravité | Bottes-fusées |
 | 10 Galaxie | Baskets comète | Bottes nébuleuse | Chaussures supernova |
 
-## À fixer
+## Équilibrage
 
-Prix et bonus de chance au-delà de la sous-zone (T-104). Tout va dans `Config`.
+Fixé à T-104 ([[Progression]]) : prix ci-dessus, chances de capture et bonus d'avance dans `Config/Animaux` (`CAPTURE_RETARD`, `BONUS_CHANCE_PAIRE`). Atterrir plus loin que ses chaussures rapporte moins que viser sa propre sous-zone : les chaussures sont une vraie porte, au même titre que la puissance.

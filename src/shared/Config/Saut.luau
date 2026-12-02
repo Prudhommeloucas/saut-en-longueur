@@ -116,4 +116,11 @@ function Saut.porteeMax(p): number
 	return Saut.portee(p) * Saut.BORNE_MARGE + Saut.BORNE_PLUS
 end
 
+-- Nouveau saut (T-104, valeurs de départ ; utilisé par T-303, voir Conception/Saut.md) :
+-- distance (studs) = puissance choisie + bonus de jauge. Le bonus va de 0 (bas de la jauge) à JAUGE_BONUS_MAX
+-- (haut), en ligne droite. Au-dessus de JAUGE_PARFAIT (part de la hauteur), le saut est « Parfait ! » : bonus
+-- maximal et chances de mutation × Mutations.BONUS_PARFAIT.
+Saut.JAUGE_BONUS_MAX = 20
+Saut.JAUGE_PARFAIT = 0.92
+
 return Saut
