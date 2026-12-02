@@ -23,6 +23,9 @@
 -- Version 5 (2026-12-02, d'après les retouches de KHALDI dans Studio) :
 -- étage du haut des murs reculé de 24 (au lieu de 8) sur toute la map, pour une large corniche
 -- d'herbe entre les deux étages ; point d'apparition centré sur le spawn (Z 200), posé sur le retour.
+--
+-- Version 6 (2026-12-02, demande de KHALDI) : spawn plus petit, 150 × 300 au lieu de 180 × 400
+-- (la largeur, en Z, réduite plus que la longueur, en X) ; enclos de 60 × 52 resserrés, couloir recentré.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -33,10 +36,19 @@ local CASE = 4 -- côté d'une case du damier, en studs
 local ZONE = 180 -- longueur d'une zone
 local SOUS_ZONE = 60 -- longueur d'une sous-zone (trois par zone)
 local NB_ZONES = 10
-local AIRE = 10 -- longueur de l'aire de saut, entre le bord du spawn (X 180) et le couloir
-local X_COULOIR = 180 + AIRE -- début du couloir
-local Z_COULOIR = 160 -- bord -Z du sol du couloir
+local L_SPAWN = 150 -- longueur du spawn (en X, le long du couloir)
+local W_SPAWN = 300 -- largeur du spawn (en Z, le long des enclos)
+local AIRE = 10 -- longueur de l'aire de saut, entre le bord du spawn (X = L_SPAWN) et le couloir
+local X_COULOIR = L_SPAWN + AIRE -- début du couloir
 local LARGEUR = 80 -- largeur du couloir
+local Z_COULOIR = (W_SPAWN - LARGEUR) / 2 -- bord -Z du sol du couloir (couloir centré sur le spawn)
+
+-- Enclos : cinq côte à côte le long de Z
+local ENCLOS_X, ENCLOS_Z = 60, 52 -- taille d'un enclos
+local MARGE_X, MARGE_Z = 8, 6 -- du bord du spawn au premier enclos
+local ECART = 7 -- entre deux enclos
+local X_POSTES = MARGE_X + ENCLOS_X + 6 -- postes de squat et stands de chaussures, devant les enclos
+local CENTRE_SPAWN = Vector3.new(L_SPAWN - 30, 0, W_SPAWN / 2) -- point d'apparition et retour (X, Z)
 local BANDE = 2 -- bande blanc sablé au début de chaque sous-zone
 local MARCHE = 2 -- chaque zone est 2 studs plus bas que la précédente
 local EPAISSEUR_SOL = 4 -- sous le sol, la dalle descend encore d'une marche pour cacher le vide
@@ -260,7 +272,7 @@ do
 	local plaine = BIOMES[1]
 	local cA, cB, cM, cS, cMB, cSB = couleurs(plaine)
 
-	local sol = boite(spawn, "Sol", 0, 180, 0, Y_SPAWN, 0, 400, cA)
+	local sol = boite(spawn, "Sol", 0, L_SPAWN, 0, Y_SPAWN, 0, W_SPAWN, cA)
 	damier(sol, cB, { Enum.NormalId.Top })
 
 	-- Mêmes hauteurs que les murs de la zone 1 (sol à y = 0) : ils se raccordent au couloir
@@ -268,31 +280,33 @@ do
 	local e = MUR + RECUL
 	local c = { cM, cS, cMB, cSB }
 	local yE, yH = H_ETAGE, 2 * H_ETAGE
-	mur(murs, "MurNord", "X", -e, 180 + e, -e, 180 + e, 0, -1, 0, yE, yH, c)
-	mur(murs, "MurSud", "X", -e, 180 + e, -e, 180 + e, 400, 1, 0, yE, yH, c)
-	mur(murs, "MurOuest", "Z", 0, 400, -RECUL, 400 + RECUL, 0, -1, 0, yE, yH, c)
-	-- Les murs est s'arrêtent là où commencent ceux du couloir, qui partent du bord du spawn (x = 180)
-	mur(murs, "MurEst1", "Z", 0, Z_COULOIR - e, -RECUL, Z_COULOIR - e, 180, 1, 0, yE, yH, c)
-	mur(murs, "MurEst2", "Z", Z_COULOIR + LARGEUR + e, 400, Z_COULOIR + LARGEUR + e, 400 + RECUL, 180, 1, 0, yE, yH, c)
+	local L, W = L_SPAWN, W_SPAWN
+	mur(murs, "MurNord", "X", -e, L + e, -e, L + e, 0, -1, 0, yE, yH, c)
+	mur(murs, "MurSud", "X", -e, L + e, -e, L + e, W, 1, 0, yE, yH, c)
+	mur(murs, "MurOuest", "Z", 0, W, -RECUL, W + RECUL, 0, -1, 0, yE, yH, c)
+	-- Les murs est s'arrêtent là où commencent ceux du couloir, qui partent du bord du spawn (x = L)
+	mur(murs, "MurEst1", "Z", 0, Z_COULOIR - e, -RECUL, Z_COULOIR - e, L, 1, 0, yE, yH, c)
+	mur(murs, "MurEst2", "Z", Z_COULOIR + LARGEUR + e, W, Z_COULOIR + LARGEUR + e, W + RECUL, L, 1, 0, yE, yH, c)
 
 	local sl = Instance.new("SpawnLocation")
 	sl.Name = "Spawn"
 	sl.Anchored = true
 	sl.Size = Vector3.new(30, 1, 30)
-	-- Centré sur le retour (140, 200), posé dessus
-	sl.CFrame = CFrame.new(Vector3.new(140, Y_SPAWN + 0.4 + 0.5, 200) + DECALAGE)
+	-- Centré sur le retour, posé dessus
+	sl.CFrame = CFrame.new(CENTRE_SPAWN + Vector3.new(0, Y_SPAWN + 0.4 + 0.5, 0) + DECALAGE)
 	sl.Color = BLANC
 	sl.TopSurface = Enum.SurfaceType.Studs
 	sl.Neutral = true
 	sl.Duration = 0
 	sl.Parent = spawn
 
-	local retour = bloc(spawn, "RetourSpawn", 132, 192, 16, 16, Y_SPAWN, 0.4, rgb("#ffe0b0"))
+	local retour =
+		bloc(spawn, "RetourSpawn", CENTRE_SPAWN.X - 8, CENTRE_SPAWN.Z - 8, 16, 16, Y_SPAWN, 0.4, rgb("#ffe0b0"))
 	taguer(retour, "RetourSpawn")
 
 	-- Aire de saut au niveau du spawn, dans l'ouverture du mur, sur un socle
-	bloc(spawn, "SocleAireSaut", 180, Z_COULOIR, AIRE, LARGEUR, 0, Y_SPAWN, cM)
-	local aire = bloc(spawn, "AireSaut", 180, Z_COULOIR, AIRE, LARGEUR, Y_SPAWN, 1, PAL.aireA)
+	bloc(spawn, "SocleAireSaut", L_SPAWN, Z_COULOIR, AIRE, LARGEUR, 0, Y_SPAWN, cM)
+	local aire = bloc(spawn, "AireSaut", L_SPAWN, Z_COULOIR, AIRE, LARGEUR, Y_SPAWN, 1, PAL.aireA)
 	damier(aire, PAL.aireB, { Enum.NormalId.Top })
 	taguer(aire, "AireSaut")
 
@@ -307,29 +321,31 @@ do
 	local cBois = PAL.boisCloture
 	local Y = Y_SPAWN
 	for n = 1, 5 do
-		local x, z = 10, 8 + 78 * (n - 1)
+		local x, z = MARGE_X, MARGE_Z + (ENCLOS_Z + ECART) * (n - 1)
+		local EX, EZ = ENCLOS_X, ENCLOS_Z
 		local e = Instance.new("Model")
 		e.Name = "Enclos" .. n
 
-		local sol = bloc(e, "Sol", x, z, 60, 64, Y, 0.2, PAL.solEnclosA)
+		local sol = bloc(e, "Sol", x, z, EX, EZ, Y, 0.2, PAL.solEnclosA)
 		damier(sol, PAL.solEnclosB, { Enum.NormalId.Top })
 		e.PrimaryPart = sol
 		-- Clôture de 4 de haut, avec une entrée de 12 au milieu du côté +X
-		bloc(e, "Cloture", x, z, 60, 1, Y, 4, cBois)
-		bloc(e, "Cloture", x, z + 63, 60, 1, Y, 4, cBois)
-		bloc(e, "Cloture", x, z, 1, 64, Y, 4, cBois)
-		bloc(e, "Cloture", x + 59, z, 1, 26, Y, 4, cBois)
-		bloc(e, "Cloture", x + 59, z + 38, 1, 26, Y, 4, cBois)
-		local panneau = bloc(e, "Panneau", x + 24, z + 31, 12, 2, Y + 14, 6, BLANC)
+		local cote = (EZ - 12) / 2
+		bloc(e, "Cloture", x, z, EX, 1, Y, 4, cBois)
+		bloc(e, "Cloture", x, z + EZ - 1, EX, 1, Y, 4, cBois)
+		bloc(e, "Cloture", x, z, 1, EZ, Y, 4, cBois)
+		bloc(e, "Cloture", x + EX - 1, z, 1, cote, Y, 4, cBois)
+		bloc(e, "Cloture", x + EX - 1, z + EZ - cote, 1, cote, Y, 4, cBois)
+		local panneau = bloc(e, "Panneau", x + EX / 2 - 6, z + EZ / 2 - 1, 12, 2, Y + 14, 6, BLANC)
 		panneau.Transparency = 1
 		panneau.CanCollide = false
-		bloc(e, "PanneauAgrandir", x + 59.5, z + 4, 0.5, 8, Y + 1, 3, PAL.jaune)
+		bloc(e, "PanneauAgrandir", x + EX - 0.5, z + 4, 0.5, 8, Y + 1, 3, PAL.jaune)
 		taguer(e, "Enclos", { Numero = n })
 
-		-- Poste de squat : x 78, haut de l'enclos + 12
+		-- Poste de squat : devant l'enclos, haut de l'enclos + 6
 		local ps = Instance.new("Model")
 		ps.Name = "PosteSquat"
-		local sx, sz = 78, z + 12
+		local sx, sz = X_POSTES, z + 6
 		local base = bloc(ps, "Base", sx, sz, 16, 16, Y, 0.4, PAL.portiqueSol)
 		ps.PrimaryPart = base
 		bloc(ps, "Poteau", sx + 1, sz + 7, 1, 2, Y + 0.4, 10, PAL.portique)
@@ -341,10 +357,10 @@ do
 		taguer(ps, "PosteSquat", { Enclos = n })
 		ps.Parent = e
 
-		-- Stand de chaussures : x 78, haut de l'enclos + 38 (visible du seul propriétaire, côté client)
+		-- Stand de chaussures : devant l'enclos, haut de l'enclos + 28 (visible du seul propriétaire, côté client)
 		local sc = Instance.new("Model")
 		sc.Name = "StandChaussures"
-		local cx, cz = 78, z + 38
+		local cx, cz = X_POSTES, z + 28
 		local comptoir = bloc(sc, "Comptoir", cx, cz, 22, 6, Y, 4, PAL.boisStand)
 		sc.PrimaryPart = comptoir
 		bloc(sc, "Poteau", cx, cz + 21, 1, 1, Y, 9, PAL.boisPoteau)
@@ -369,7 +385,8 @@ do
 	stands.Name = "Stands"
 	local sv = Instance.new("Model")
 	sv.Name = "StandVente"
-	local x, z, Y = 140, 280, Y_SPAWN
+	-- Entre les postes et l'aire de saut, du côté +Z de l'ouverture du couloir
+	local x, z, Y = L_SPAWN - 42, Z_COULOIR + LARGEUR + 22, Y_SPAWN
 	local comptoir = bloc(sv, "Comptoir", x, z, 28, 8, Y, 4, PAL.boisStand)
 	sv.PrimaryPart = comptoir
 	bloc(sv, "Poteau", x, z + 27, 1, 1, Y, 12, PAL.boisPoteau)
@@ -420,7 +437,8 @@ for n = 1, NB_ZONES do
 		local t = (k == 1) and 0.08 or ((k == 3) and -0.08 or 0)
 
 		bloc(sol, "Bande", xs, Z_COULOIR, BANDE, LARGEUR, yBas, y - yBas, SABLE_BLANC)
-		local dalle = bloc(sol, "Dalle" .. k, xs + BANDE, Z_COULOIR, SOUS_ZONE - BANDE, LARGEUR, yBas, y - yBas, nuance(cA, t))
+		local dalle =
+			bloc(sol, "Dalle" .. k, xs + BANDE, Z_COULOIR, SOUS_ZONE - BANDE, LARGEUR, yBas, y - yBas, nuance(cA, t))
 		damier(dalle, nuance(cB, t), { Enum.NormalId.Top })
 
 		local sz = bloc(zone, "SousZone" .. k, xs, Z_COULOIR, SOUS_ZONE, LARGEUR, y, 2, BLANC)
@@ -430,12 +448,12 @@ for n = 1, NB_ZONES do
 		taguer(sz, "SousZone", { Zone = n, SousZone = k })
 	end
 
-	-- Un mur de chaque côté par zone. Zone 1 : il part du bord du spawn (x = 180) pour s'y raccorder.
+	-- Un mur de chaque côté par zone. Zone 1 : il part du bord du spawn (x = L_SPAWN) pour s'y raccorder.
 	-- Dernière zone : l'étage du haut se prolonge jusqu'à celui du mur du fond.
 	local e = MUR + RECUL
 	local c = { cM, cS, cMB, cSB }
-	local a0 = (n == 1) and 180 or x0
-	local b0 = (n == 1) and (180 + RECUL) or x0
+	local a0 = (n == 1) and L_SPAWN or x0
+	local b0 = (n == 1) and (L_SPAWN + RECUL) or x0
 	local a1 = x0 + ZONE
 	local b1 = (n == NB_ZONES) and (x0 + ZONE + RECUL) or a1
 	mur(murs, "MurGauche", "X", a0, a1, b0, b1, Z_COULOIR, -1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
