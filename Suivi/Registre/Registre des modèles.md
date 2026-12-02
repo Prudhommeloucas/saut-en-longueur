@@ -18,10 +18,20 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
 | `Sandales` | `ReplicatedStorage.Assets.Chaussures.Sandales` | 24 | — | en jeu |
 | `BottesCowboy` | `ReplicatedStorage.Assets.Chaussures.BottesCowboy` | 33 | — | en jeu |
+| `Babouches` | `ReplicatedStorage.Assets.Chaussures.Babouches` | 22 | — | en jeu |
+| `ApresSki` | `ReplicatedStorage.Assets.Chaussures.ApresSki` | 32 | — | en jeu |
+| `Raquettes` | `ReplicatedStorage.Assets.Chaussures.Raquettes` | 44 | — | en jeu |
+| `Patins` | `ReplicatedStorage.Assets.Chaussures.Patins` | 37 | — | en jeu |
+| `SemellesBasalte` | `ReplicatedStorage.Assets.Chaussures.SemellesBasalte` | 32 | — | en jeu |
+| `BottesPompier` | `ReplicatedStorage.Assets.Chaussures.BottesPompier` | 23 | — | en jeu |
+| `BottesMagma` | `ReplicatedStorage.Assets.Chaussures.BottesMagma` | 37 | — | en jeu |
+| `SabotsNuage` | `ReplicatedStorage.Assets.Chaussures.SabotsNuage` | 27 | — | en jeu |
+| `ChaussonsPlume` | `ReplicatedStorage.Assets.Chaussures.ChaussonsPlume` | 24 | — | en jeu |
+| `SandalesAilees` | `ReplicatedStorage.Assets.Chaussures.SandalesAilees` | 28 | — | en jeu |
 
 Animaux de la zone 1 construits le 2026-12-01 (T-401, P2), détaillés le 2026-12-02 (P2), par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
 
-Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage).
+Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
 États : `en cours`, `en jeu`, `à refaire`.
 

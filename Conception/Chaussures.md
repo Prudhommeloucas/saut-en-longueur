@@ -29,7 +29,8 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 
 - Faits pour les paires 1 à 5 (2026-12-02, P1, version 2 détaillée) : **Chaussons** lapin roses, **Baskets** montantes blanches à éclair rouge, **Crampons** vert fluo à col chaussette, **Sandales** en cuir à boucles et fleur, **Bottes de cowboy** à bout pointu, étoile et éperon. Construits par `assets/plans/chaussures.luau`, rangés dans `ReplicatedStorage.Assets.Chaussures` ([[Contrats]], [[Registre des modèles]]).
 - Une seule chaussure par modèle, symétrique, clonée sur chaque pied (R15 et R6) ; la pose est décrite dans [[Direction artistique]].
-- Reste à faire : les paires 6 à 30, et l'effet à la course.
+- Faits pour les paires 6 à 15 (2026-12-02, P1, même style) : **Babouches dorées** à bout relevé, **Après-ski** matelassés à col de fourrure, **Raquettes** (cadre et cordage sous une chaussure de rando), **Patins à glace** à lame, **Semelles de basalte** à lave, **Bottes de pompier** à bandes réfléchissantes, **Bottes magma** à flammes, **Sabots nuage**, **Chaussons plume**, **Sandales ailées**. Construits par `assets/plans/chaussures_6_15.luau`. En jeu avec des prix et des raretés provisoires dans `src/shared/Config/Chaussures.luau` (environ × 6 d'une paire à l'autre, jusqu'à 1,6 T pour les Sandales ailées), que T-104 remplacera.
+- Reste à faire : les paires 16 à 30, et l'effet à la course.
 
 ### Achat (en jeu depuis T-306, 2026-12-02)
 

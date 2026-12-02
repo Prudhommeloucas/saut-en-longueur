@@ -17,7 +17,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
-local AJOUTER = false
+local AJOUTER = true -- ajoutées au jeu le 2026-12-02, après accord de KHALDI
 local VITRINE = true
 local ORIGINE_VITRINE = Vector3.new(0, 300, 3000)
 
