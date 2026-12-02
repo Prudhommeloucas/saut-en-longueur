@@ -1,28 +1,46 @@
 --!nocheck
--- Décor des biomes, étape finale : pose les modèles sur la map. Après 00 à 10.
--- Relancer remplace le décor : les dossiers Decor du spawn et des zones, et ServerStorage.Decor.
+-- Décor des biomes, étape finale : pose les modèles dans les zones du couloir. Après 00 à 10.
+-- Relancer remplace le décor : les dossiers Decor des zones et ServerStorage.Decor.
+-- Le spawn n'a pas de décor (choix de KHALDI) : un ancien dossier Spawn.Decor est supprimé.
 --
--- Où va le décor (lu sur les murs, rien n'est codé en dur pour une zone) :
---   Corniche : bande du haut de l'étage du bas, devant l'étage du haut (24 de large).
---              Une rangée d'arbres au fond, une rangée d'éléments devant.
---   Sommet   : haut de l'étage du haut (20 de large). Arbres, quelques gros éléments.
+-- Répartition par zone (choix de KHALDI) : 2/3 des modèles sur le sol, 1/3 sur les murs.
+--   Sol      : sur le sol du couloir, dans une bande le long de chaque mur ; le milieu du couloir
+--              reste libre pour les atterrissages et les animaux. Arbres près du mur, éléments partout.
+--   Corniche : bande du haut de l'étage du bas (24 de large). Arbres au fond, éléments devant.
+--   Sommet   : haut de l'étage du haut (20 de large). Surtout des arbres.
 --   Mur      : éléments « mur » (lianes, cascade) accrochés au bord de la corniche, côté couloir.
---   Pied     : petits éléments au pied des murs du couloir, collés au mur (zones seulement).
--- Chaque modèle porte l'attribut Emplacement (Corniche, Sommet, Mur, Pied).
+-- Les murs sont lus sur la map (rien n'est codé en dur pour une zone).
+-- Chaque modèle porte l'attribut Emplacement (Sol, Corniche, Sommet, Mur).
 
 local D = _G.Decor
 local E = D.entre
 local map = workspace.Map
 local ServerStorage = game:GetService("ServerStorage")
 
--- Réglages du décor (pas de l'équilibrage du jeu : seulement la densité et la taille du décor)
+-- Réglages du décor (pas de l'équilibrage du jeu : seulement la quantité, la place et la taille du décor)
 local R = {
-	corniche = { fondArbres = 7, pasArbres = { 18, 26 }, echelleArbres = { 1.2, 1.45 } },
-	devant = { decalage = 18, pas = { 13, 21 }, echelle = { 1.3, 1.7 } },
-	sommet = { pas = { 26, 38 }, echelleArbres = { 1.5, 1.85 }, partArbres = 0.75, echelleDecor = 1.8 },
-	mur = { pas = { 28, 46 } },
-	pied = { pas = { 20, 34 }, distance = { 2.5, 4.5 }, echelle = { 0.9, 1.15 } },
-	marge = 3, -- distance mini aux bouts d'une bande
+	parZone = 66, -- modèles par zone, murs et sol compris
+	partSol = 2 / 3,
+	sol = {
+		bande = 26, -- largeur décorée le long de chaque mur (le couloir fait 80 : il reste 28 libres au milieu)
+		partArbres = 0.35,
+		distanceArbres = { 5, 16 },
+		distanceDecor = { 2.5, 26 },
+		echelleArbres = { 1, 1.25 },
+		echelleDecor = { 1, 1.35 },
+	},
+	murs = {
+		mur = 2, -- éléments accrochés à la face, par mur, si le biome en a
+		partCornicheArbres = 0.4,
+		partCornicheDecor = 0.35, -- le reste va au sommet
+		fondArbres = 7,
+		devant = 18,
+		echelleArbres = { 1.2, 1.45 },
+		echelleDecor = { 1.3, 1.7 },
+		echelleSommet = { 1.5, 1.85 },
+	},
+	marge = 4, -- distance mini aux bouts d'une bande
+	essais = 10, -- tentatives par modèle avant d'abandonner une place
 }
 
 local function aabb(p)
@@ -47,19 +65,18 @@ local function chevauche(a0, a1, b0, b1)
 	return a0.X < b1.X and b0.X < a1.X and a0.Y < b1.Y and b0.Y < a1.Y and a0.Z < b1.Z and b0.Z < a1.Z
 end
 
--- Réduit une boîte en largeur (pour tolérer que les feuillages se frôlent)
 local function reduite(a0, a1, f)
 	local c, h = (a0 + a1) / 2, (a1 - a0) / 2
 	h = Vector3.new(h.X * f, h.Y, h.Z * f)
 	return c - h, c + h
 end
 
--- Corps des étages du haut de toute la map : un tronc ne doit jamais y entrer
-local hauts = {}
+-- Corps des murs de toute la map : étages du haut (pour les troncs) et du bas (pour le décor du sol)
+local hauts, bas = {}, {}
 for _, p in map:GetDescendants() do
-	if p:IsA("BasePart") and p.Name:match("^Mur.*Haut") and not p.Name:match("Coulure") then
+	if p:IsA("BasePart") and p.Name:match("^Mur") and not p.Name:match("Coulure") then
 		local a0, a1 = aabb(p)
-		table.insert(hauts, { a0, a1 })
+		table.insert(p.Name:match("Haut") and hauts or bas, { a0, a1 })
 	end
 end
 
@@ -105,7 +122,8 @@ local function point(bande, a, l, y)
 	return Vector3.new(l, y, a)
 end
 
--- Pose un modèle ; le retire s'il heurte un autre décor ou si son tronc entre dans un mur
+-- Pose un modèle ; le retire s'il heurte un autre décor, si son tronc entre dans un étage du haut
+-- ou si (pour le sol) il entre dans un mur
 local function poser(ctx, entree, cf, echelle, emplacement, options)
 	options = options or {}
 	local ok, m = pcall(entree.f, Random.new(ctx.r:NextInteger(1, 2 ^ 30)), options.ctx)
@@ -118,28 +136,55 @@ local function poser(ctx, entree, cf, echelle, emplacement, options)
 	end
 	m:PivotTo(cf)
 	local a0, a1 = boite(m)
-	local r0, r1 = reduite(a0, a1, options.serre or 0.8)
+	local r0, r1 = reduite(a0, a1, 0.8)
+	local refus = false
 	for _, o in ctx.occupes do
 		if chevauche(r0, r1, o[1], o[2]) then
-			m:Destroy()
-			return nil
+			refus = true
+			break
 		end
 	end
-	if not options.mur then
+	if not refus and not options.mur then
 		local p = cf.Position
 		local t0, t1 = p + Vector3.new(-1.2, 0.5, -1.2), p + Vector3.new(1.2, 3, 1.2)
 		for _, hb in hauts do
 			if chevauche(t0, t1, hb[1], hb[2]) then
-				m:Destroy()
-				return nil
+				refus = true
+				break
 			end
 		end
+	end
+	if not refus and options.sol then
+		local s0, s1 = reduite(a0, a1, 0.9)
+		s0 += Vector3.new(0, 0.5, 0)
+		for _, bb in bas do
+			if chevauche(s0, s1, bb[1], bb[2]) then
+				refus = true
+				break
+			end
+		end
+	end
+	if refus then
+		m:Destroy()
+		return nil
 	end
 	table.insert(ctx.occupes, { r0, r1 })
 	m:SetAttribute("Emplacement", emplacement)
 	m.Parent = ctx.dossier
-	ctx.n += 1
+	ctx.n[emplacement] = (ctx.n[emplacement] or 0) + 1
 	return m
+end
+
+-- Pose « quota » modèles ; tirage() propose une place, renvoie les arguments de poser()
+local function remplir(ctx, quota, tirage)
+	local poses, essais = 0, 0
+	while poses < quota and essais < quota * R.essais do
+		essais += 1
+		local entree, cf, echelle, emplacement, options = tirage()
+		if entree and poser(ctx, entree, cf, echelle, emplacement, options) then
+			poses += 1
+		end
+	end
 end
 
 local function lacet(r)
@@ -165,133 +210,81 @@ end
 local function grand(e)
 	return not e.mur and not e.petit
 end
-local function petit(e)
-	return e.petit and not e.mur
+local function estMur(e)
+	return e.mur
 end
 
--- Décore les murs d'un dossier (spawn ou zone)
-local function decorer(ctx, biome, murs, sol)
+local function decorerZone(ctx, biome, murs, sol)
 	local r = ctx.r
-	for _, b in bandes(murs) do
-		local c = b.corniche
-		-- Corniche, rangée du fond : arbres
-		local l = c.l0 + E(r, R.marge, R.corniche.pasArbres[1])
-		while l < c.l1 - R.marge do
-			local a = b.fondCorniche + b.sens * (R.corniche.fondArbres + E(r, -1, 1))
-			local p = point(b, a, l, c.y)
-			poser(
-				ctx,
-				parmi(r, biome.arbres),
-				CFrame.new(p) * lacet(r),
-				E(r, table.unpack(R.corniche.echelleArbres)),
-				"Corniche"
-			)
-			l += E(r, table.unpack(R.corniche.pasArbres))
-		end
-		-- Corniche, rangée de devant : éléments
-		l = c.l0 + E(r, R.marge, R.devant.pas[1])
-		while l < c.l1 - R.marge do
-			local a = b.fondCorniche + b.sens * (R.devant.decalage + E(r, -1.5, 1.5))
-			local p = point(b, a, l, c.y)
-			poser(
-				ctx,
-				parmi(r, biome.decors, sansMur),
-				CFrame.new(p) * lacet(r),
-				E(r, table.unpack(R.devant.echelle)),
-				"Corniche"
-			)
-			l += E(r, table.unpack(R.devant.pas))
-		end
-		-- Sommet : surtout des arbres
-		local s = b.sommet
-		l = s.l0 + E(r, R.marge, R.sommet.pas[1])
-		while l < s.l1 - R.marge do
-			local p = point(b, s.a + E(r, -2, 2), l, s.y)
-			if r:NextNumber() < R.sommet.partArbres then
-				poser(
-					ctx,
-					parmi(r, biome.arbres),
-					CFrame.new(p) * lacet(r),
-					E(r, table.unpack(R.sommet.echelleArbres)),
-					"Sommet"
-				)
-			else
-				local e = parmi(r, biome.decors, grand)
-				if e then
-					poser(ctx, e, CFrame.new(p) * lacet(r), R.sommet.echelleDecor, "Sommet")
-				end
-			end
-			l += E(r, table.unpack(R.sommet.pas))
-		end
-		-- Face du mur et pied du mur : seulement le long du sol de la zone
-		if sol then
-			local l0, l1 = sol.l0 + 4, sol.l1 - 4
-			local mur = parmi(r, biome.decors, function(e)
-				return e.mur
+	local liste = bandes(murs)
+	local nb = #liste
+	local quotaMurs = math.floor(R.parZone * (1 - R.partSol) / nb + 0.5)
+	local quotaSol = math.floor(R.parZone * R.partSol / nb + 0.5)
+	local M, S = R.murs, R.sol
+	local l0, l1 = sol.l0 + R.marge, sol.l1 - R.marge
+	-- Murs d'abord (les cascades débordent sur le sol), puis le sol
+	for _, b in liste do
+		local c, s = b.corniche, b.sommet
+		local reste = quotaMurs
+		if parmi(r, biome.decors, estMur) then
+			remplir(ctx, M.mur, function()
+				local p = point(b, b.face, E(r, l0, l1), c.y)
+				local mur = { mur = true, ctx = { hauteur = c.y - sol.y } }
+				return parmi(r, biome.decors, estMur), CFrame.lookAt(p, p + b.normale), 1, "Mur", mur
 			end)
-			if mur then
-				l = l0 + E(r, 4, R.mur.pas[1])
-				while l < l1 do
-					local p = point(b, b.face, l, c.y)
-					local e = parmi(r, biome.decors, function(x)
-						return x.mur
-					end)
-					poser(
-						ctx,
-						e,
-						CFrame.lookAt(p, p + b.normale),
-						1,
-						"Mur",
-						{ mur = true, ctx = { hauteur = c.y - sol.y } }
-					)
-					l += E(r, table.unpack(R.mur.pas))
-				end
-			end
-			l = l0 + E(r, 2, R.pied.pas[1])
-			while l < l1 do
-				local e = parmi(r, biome.decors, petit)
-				if not e then
-					break
-				end
-				local p = point(b, b.face + b.sens * E(r, table.unpack(R.pied.distance)), l, sol.y)
-				poser(ctx, e, CFrame.new(p) * lacet(r), E(r, table.unpack(R.pied.echelle)), "Pied")
-				l += E(r, table.unpack(R.pied.pas))
-			end
+			reste -= M.mur
 		end
+		local nArbres = math.floor(reste * M.partCornicheArbres + 0.5)
+		local nDecor = math.floor(reste * M.partCornicheDecor + 0.5)
+		local nSommet = reste - nArbres - nDecor
+		remplir(ctx, nArbres, function()
+			local a = b.fondCorniche + b.sens * (M.fondArbres + E(r, -1, 1))
+			local p = point(b, a, E(r, c.l0 + R.marge, c.l1 - R.marge), c.y)
+			return parmi(r, biome.arbres), CFrame.new(p) * lacet(r), E(r, table.unpack(M.echelleArbres)), "Corniche"
+		end)
+		remplir(ctx, nDecor, function()
+			local a = b.fondCorniche + b.sens * (M.devant + E(r, -1.5, 1.5))
+			local p = point(b, a, E(r, c.l0 + R.marge, c.l1 - R.marge), c.y)
+			return parmi(r, biome.decors, sansMur),
+				CFrame.new(p) * lacet(r),
+				E(r, table.unpack(M.echelleDecor)),
+				"Corniche"
+		end)
+		remplir(ctx, nSommet, function()
+			local p = point(b, s.a + E(r, -2, 2), E(r, s.l0 + R.marge, s.l1 - R.marge), s.y)
+			if r:NextNumber() < 0.75 then
+				return parmi(r, biome.arbres), CFrame.new(p) * lacet(r), E(r, table.unpack(M.echelleSommet)), "Sommet"
+			end
+			return parmi(r, biome.decors, grand), CFrame.new(p) * lacet(r), M.echelleSommet[1], "Sommet"
+		end)
+	end
+	for _, b in liste do
+		remplir(ctx, quotaSol, function()
+			local l = E(r, l0, l1)
+			if r:NextNumber() < S.partArbres then
+				local p = point(b, b.face + b.sens * E(r, table.unpack(S.distanceArbres)), l, sol.y)
+				return parmi(r, biome.arbres),
+					CFrame.new(p) * lacet(r),
+					E(r, table.unpack(S.echelleArbres)),
+					"Sol",
+					{ sol = true }
+			end
+			local p = point(b, b.face + b.sens * E(r, table.unpack(S.distanceDecor)), l, sol.y)
+			return parmi(r, biome.decors, sansMur),
+				CFrame.new(p) * lacet(r),
+				E(r, table.unpack(S.echelleDecor)),
+				"Sol",
+				{ sol = true }
+		end)
 	end
 end
 
-local function nouveauDossier(parent)
-	local ancien = parent:FindFirstChild("Decor")
-	if ancien then
-		ancien:Destroy()
-	end
-	local f = Instance.new("Folder")
-	f.Name = "Decor"
-	return f
+-- Pas de décor au spawn
+local ancienSpawn = map.Spawn:FindFirstChild("Decor")
+if ancienSpawn then
+	ancienSpawn:Destroy()
 end
 
-local total, parts = 0, 0
-local function compter(dossier)
-	for _, d in dossier:GetDescendants() do
-		if d:IsA("BasePart") then
-			parts += 1
-		end
-	end
-end
-
--- Spawn (biome Plaine) : corniches et sommets seulement, le sol est occupé par les enclos
-do
-	local spawn = map.Spawn
-	local ctx = { r = Random.new(7), dossier = nouveauDossier(spawn), occupes = {}, n = 0 }
-	decorer(ctx, D.biomes[spawn:GetAttribute("Biome") or "Plaine"], spawn.Murs, nil)
-	ctx.dossier.Parent = spawn
-	compter(ctx.dossier)
-	total += ctx.n
-	task.wait()
-end
-
--- Zones du couloir
 local zones = {}
 for _, z in map.Couloir:GetChildren() do
 	local i = tonumber(z.Name:match("^Zone(%d+)$"))
@@ -299,6 +292,7 @@ for _, z in map.Couloir:GetChildren() do
 		zones[i] = z
 	end
 end
+local compte, parts, detail = { Sol = 0, Corniche = 0, Sommet = 0, Mur = 0 }, 0, {}
 for i, zone in zones do
 	local biome = D.biomes[zone:GetAttribute("Biome")]
 	if biome then
@@ -310,11 +304,26 @@ for i, zone in zones do
 				x0, x1 = math.min(x0, a0.X), math.max(x1, a1.X)
 			end
 		end
-		local ctx = { r = Random.new(1000 + i), dossier = nouveauDossier(zone), occupes = {}, n = 0 }
-		decorer(ctx, biome, zone.Murs, { y = y, l0 = x0, l1 = x1 })
-		ctx.dossier.Parent = zone
-		compter(ctx.dossier)
-		total += ctx.n
+		local ancien = zone:FindFirstChild("Decor")
+		if ancien then
+			ancien:Destroy()
+		end
+		local dossier = Instance.new("Folder")
+		dossier.Name = "Decor"
+		local ctx = { r = Random.new(1000 + i), dossier = dossier, occupes = {}, n = {} }
+		decorerZone(ctx, biome, zone.Murs, { y = y, l0 = x0, l1 = x1 })
+		dossier.Parent = zone
+		local n = 0
+		for k, v in ctx.n do
+			compte[k] += v
+			n += v
+		end
+		for _, d in dossier:GetDescendants() do
+			if d:IsA("BasePart") then
+				parts += 1
+			end
+		end
+		table.insert(detail, ("%s %d (sol %d)"):format(zone.Name, n, ctx.n.Sol or 0))
 		task.wait()
 	end
 end
@@ -345,4 +354,13 @@ do
 	racine.Parent = ServerStorage
 end
 
-return ("Décor posé : %d modèles, %d pièces"):format(total, parts)
+local total = compte.Sol + compte.Corniche + compte.Sommet + compte.Mur
+return ("Décor posé : %d modèles (sol %d, corniches %d, sommets %d, faces %d), %d pièces\n%s"):format(
+	total,
+	compte.Sol,
+	compte.Corniche,
+	compte.Sommet,
+	compte.Mur,
+	parts,
+	table.concat(detail, ", ")
+)
