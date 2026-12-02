@@ -15,6 +15,9 @@
 -- Version 3 (2026-12-02, demande de KHALDI) : largeur réduite d'un tiers, comptoirs bas sur les quatre côtés
 -- (plus de murs pleins), « VENDRE » flottant au-dessus du stand de vente.
 -- Version 4 (2026-12-02, demande de KHALDI) : le vendeur est un vrai personnage R6 en skin de noob.
+-- Version 5 (2026-12-02, d'après la retouche de KHALDI dans Studio sur l'enclos 3) : l'anneau des stands de
+-- chaussures est agrandi (échelle 1,1388) et rapproché de la cabane (centre à 1 stud devant, il passe sous
+-- le comptoir).
 --
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit), après map.luau. Relancer remplace les cabanes.
 -- Chaque Model tagué StandChaussures ou StandVente contient une Part « Emprise » posée par map.luau : carré
@@ -66,6 +69,8 @@ local STYLES = {
 		hAvant = 10, -- dessous du toit, à l'avant
 		hArriere = 12, -- dessous du toit, au fond
 		rayonAnneau = 4.5,
+		echelleAnneau = 1.1388, -- agrandi par KHALDI (enclos 3)
+		centreAnneau = 4 / 3, -- du bord avant de la cabane au centre de l'anneau (1 stud après ECHELLE)
 		etagere = true, -- le comptoir du fond porte des chaussures
 		vendeur = false,
 	},
@@ -78,6 +83,8 @@ local STYLES = {
 		hAvant = 11,
 		hArriere = 13.5,
 		rayonAnneau = 5,
+		echelleAnneau = 1,
+		centreAnneau = 6.5, -- l'anneau est tout entier devant le comptoir
 		etagere = false,
 		vendeur = true,
 		enseigne = "VENDRE", -- mot flottant au-dessus du toit
@@ -189,7 +196,7 @@ local function vendeur(parent, R, y, z)
 end
 
 -- Anneau de tirets lumineux au sol, centré en (0, zc), et un disque clair dedans : la zone d'interaction
-local function anneau(parent, R, zc, rayon, couleur)
+local function anneau(parent, R, zc, rayon, couleur, echelle)
 	local a = Instance.new("Model")
 	a.Name = "Anneau"
 	rayon, zc = rayon * ECHELLE, zc * ECHELLE
@@ -223,6 +230,7 @@ local function anneau(parent, R, zc, rayon, couleur)
 	zone.CFrame = R * CFrame.new(0, 0.03, zc) * CFrame.Angles(0, 0, math.pi / 2)
 	zone.Parent = a
 	a.PrimaryPart = zone
+	a:ScaleTo(echelle) -- autour du disque, comme l'outil d'échelle de Studio
 	a.Parent = parent
 end
 
@@ -331,7 +339,7 @@ local function construire(stand, emprise, s)
 	end
 	toit.Parent = m
 
-	anneau(m, R, -(s.rayonAnneau + 1.5), s.rayonAnneau, s.anneau)
+	anneau(m, R, -s.centreAnneau, s.rayonAnneau, s.anneau, s.echelleAnneau)
 	if s.enseigne then
 		enseigne(m, R, hB + EP_TOIT + 3.5, D / 2, s.enseigne)
 	end
