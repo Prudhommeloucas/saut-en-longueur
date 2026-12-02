@@ -36,3 +36,5 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 ## Tests (2026-12-02, T-301)
 
 En Play dans la place partagée, sur une clé de test (`joueur_-9001`, supprimée ensuite) : nouveau profil, sauvegarde immédiate, sauvegarde finale (verrou retiré), retour (1500 pièces, Baskets et enclos niveau 3 retrouvés), verrou volé en cours de partie (rien d'écrit, joueur renvoyé), verrou récent d'un autre serveur au chargement (5 tentatives puis renvoi), verrou expiré repris, profil v99 en lecture seule (rien d'écrit, verrou rendu). Le changement de serveur et l'arrêt du serveur ont été testés en ligne dans le jeu terminé, avec le même code.
+
+Puis dans la place partagée synchronisée, avec le vrai profil de KHALDI : pièces, record et puissance posés, Stop, Play : tout retrouvé (« quitter puis revenir conserve tout »).
