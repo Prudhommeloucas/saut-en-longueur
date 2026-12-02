@@ -14,7 +14,7 @@ Hors plan (demande de KHALDI) : dix nouveaux modèles dans le style de la versio
 
 ## Ce que la tâche touche
 
-- Dépôt : `assets/plans/chaussures-6-15.luau` (nouveau) ; après validation : `src/shared/Config/Chaussures.luau`, notes Chaussures, Direction artistique, Registre des modèles
+- Dépôt : `assets/plans/chaussures_6_15.luau` (nouveau) ; après validation : `src/shared/Config/Chaussures.luau`, notes Chaussures, Direction artistique, Registre des modèles
 - Studio : `ServerStorage.ChaussuresApercu` et `Workspace.VitrineChaussures` (provisoires) ; après validation : `ReplicatedStorage.Assets.Chaussures`
 
 ## Notes
