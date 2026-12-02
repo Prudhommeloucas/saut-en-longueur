@@ -32,7 +32,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 ## Phase 3 — Cœur du jeu
 
 - [x] T-300 Tri du code hérité (2026-12-01, P2)
-- [ ] T-301 Sauvegarde reprise du jeu terminé
+- [x] T-301 Sauvegarde reprise du jeu terminé (2026-12-02, P1 ; [[Sauvegarde]])
 - [ ] T-302 Squats
 - [ ] T-303 Saut
 - [ ] T-304 Capture

@@ -12,11 +12,6 @@
         "$path": "src/server"
       }
     },
-    "ServerStorage": {
-      "ServerPackages": {
-        "$path": "ServerPackages"
-      }
-    },
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": {

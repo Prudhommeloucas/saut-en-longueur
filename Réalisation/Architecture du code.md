@@ -29,7 +29,7 @@ Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ord
 
 | Service | Rôle |
 | --- | --- |
-| Donnees | Chargement, sauvegarde, migrations. **Repris du jeu déjà terminé de l'utilisateur** |
+| Donnees | Chargement, sauvegarde, migrations : **fait** (T-301, 2026-12-02), repris du jeu terminé de KHALDI ([[Sauvegarde]]). Pour les autres services : `donnees`, `estCharge`, `auChargement`, `sauvegarderAsync` |
 | Squat | Postes, répétitions, bonus, niveaux, charges ([[Entraînement]]) |
 | Saut | Puissance choisie, bonus de jauge, distance, sous-zone d'atterrissage, retour au spawn ([[Saut]]) |
 | Capture | Tirage de l'espèce, de la mutation et de la taille ([[Animaux]]) |
@@ -49,7 +49,7 @@ Trié à T-300 (2026-12-01, P2). Les modules retirés sont partis du dépôt (on
 | --- | --- |
 | `Util/Map`, `Util/Nombres`, `Util/Effets`, `Util/Apparence`, `Remotes` | Garder |
 | Contrôleurs `Audio`, `Effets`, `DecorAnime` | Garder, adapter |
-| Service `Donnees` | Garder (ProfileStore, testé le 2026-11-15) ou remplacer par le code du jeu terminé : choix à T-301 |
+| Service `Donnees` | Remplacé à T-301 par le code du jeu terminé ([[Sauvegarde]]) ; ProfileStore et Wally ne servent plus |
 | Service `Boutique` | Réécrire : chaussures, charges, agrandissements |
 | Services `Compagnons`, `Oeufs`, `Index` ; contrôleurs `Compagnons`, `EcranCompagnons`, `EcranEclosion`, `EcranOeuf` | Adapter : animaux, tirage, révélation, index |
 | Services `Entrainement`, `Stats`, `Personnage` ; contrôleur `Rythme` | Adapter : squats, niveaux, pastille de bonus |
@@ -58,7 +58,7 @@ Trié à T-300 (2026-12-01, P2). Les modules retirés sont partis du dépôt (on
 | Contrôleur `Hud` | À retirer avec l'ancien contrôleur `Saut` à T-303 : ce dernier l'appelle à chaque image (carburant, distance, appel) |
 | `Config/*` | Réécrire avec les valeurs du nouveau jeu |
 
-Laissé tel quel : les champs de l'ancien profil (`gemmes`, quêtes, paliers…) dans `Config/Donnees`, pour ne rien casser chez les profils existants ; la forme des données se refait à T-301.
+Profil repris à zéro à T-301 (nouveau magasin, version 1) : les champs des services retirés (quêtes, paliers) sont partis ; ceux des services hérités encore en place (`compagnons`, `equipement`, `gemmes`, `index`) restent jusqu'à leur réécriture. Chaque tâche ajoute ses clés au modèle ([[Sauvegarde]]).
 
 ## Règles
 
@@ -81,7 +81,7 @@ statistiques, derniereConnexion
 
 `chaussures` est en place (T-306) : `possede[id] = true`, `porte = id`, paire de départ offerte par le modèle de profil.
 
-Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie ([[Monétisation]]).
+Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie (`Donnees.sauvegarderAsync`, [[Monétisation]]).
 
 ## Tests
 

@@ -30,9 +30,9 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-22 | 2026-12-01 | **Un stand de chaussures par enclos**, visible et utilisable par le seul propriétaire de l'enclos ; le stand de vente reste commun. **Sous-zones de même taille** : 60 studs chacune, 180 par zone ([[Map]]). Choix de KHALDI (P1). |
 | D-23 | 2026-12-01 | **Biomes naturels, sans fantaisie** : plaine, désert, banquise, volcan, forêt, savane, jungle, marais, canyon, montagne (remplace la liste de D-21 à partir de la zone 5). Map : damier de 4 studs sur sols et murs, spawn surélevé de 22, murs en deux étages, couloir en escalier (−3 studs par sous-zone), bande blanc sablé au début de chaque sous-zone, herbe des sommets en relief ([[Map]]). Choix de KHALDI (P1). |
 | D-24 | 2026-12-02 | **Sept niveaux d'enclos** : Bois I, II et III (10, 12, 14 places, enclos plus court qui s'allonge peu à peu), Fer (16, un peu plus grand), Or (18, taille maximale), Diamant (20), Rubis (22). + 2 places par amélioration, achetée au panneau en bois devant l'enclos ([[Enclos]]). Prix de départ dans `Config/Enclos`. Choix de KHALDI (P1). |
+| D-25 | 2026-12-02 | **Sauvegarde du jeu terminé** (tranche D-06) : le service `Donnees` reprend le `DataService` du jeu terminé de KHALDI (verrou de session dans la valeur, `UpdateAsync`, file par joueur, autosauvegarde de 3 min, arrêt du serveur), à la place de ProfileStore. Nouveau magasin `SautEnLongueur_Joueurs` : les profils de test repartent de zéro ([[Sauvegarde]]). Choix de KHALDI (P1). |
 
 ## Questions ouvertes
 
 | Question | Proposition |
 | --- | --- |
-| Sauvegarde : celle du jeu terminé de l'utilisateur, ou ProfileStore déjà en place ? | À trancher à T-301 ([[Architecture du code]]) |

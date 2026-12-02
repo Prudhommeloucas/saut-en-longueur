@@ -1,19 +1,30 @@
--- Sauvegarde des joueurs (ProfileStore). Voir Réalisation/Architecture du code.md, « Données d'un joueur ».
+-- Sauvegarde des joueurs (DataStore, verrou de session). Voir Réalisation/Sauvegarde.md.
 local Donnees = {}
 
+-- En Studio : "reel" lit et écrit le vrai magasin (il faut l'accès aux API activé), "fictif" n'appelle jamais
+-- le DataStore (profil neuf à chaque Play, rien n'est écrit). En jeu publié, toujours le vrai magasin.
+Donnees.MODE_STUDIO = "reel"
+
 -- Magasin des profils. Ne jamais renommer : ce serait repartir de zéro pour tous les joueurs.
-Donnees.MAGASIN = "SautEnLongueur_Profils"
+Donnees.MAGASIN = "SautEnLongueur_Joueurs"
+Donnees.PREFIXE_CLE = "joueur_" -- clé = PREFIXE_CLE .. UserId
 
--- Ancien magasin (avant T-006), lu une seule fois par joueur pour reprendre ses données.
-Donnees.MAGASIN_V1 = "SautEnLongueur_v1"
+Donnees.EXPIRATION_VERROU = 600 -- s ; un verrou plus vieux est repris. Doit rester au-dessus d'AUTOSAUVEGARDE
+Donnees.AUTOSAUVEGARDE = 180 -- s entre deux sauvegardes ; premier délai tiré au hasard dans [0, AUTOSAUVEGARDE]
+Donnees.TENTATIVES = 5 -- par opération DataStore
+Donnees.ATTENTE_BASE = 1 -- s ; attente avant la tentative n + 1 = ATTENTE_BASE × 2^(n - 1) + aléa
+Donnees.ALEA = 1 -- s ; aléa ajouté dans [0, ALEA]
 
--- Version de la forme des données. À chaque changement de forme : +1 et une migration dans le service Donnees.
-Donnees.VERSION = 2 -- 2 : catalogue d'équipement (T-203), objets portés par famille
+-- Version de la forme des données. À chaque changement de forme qu'une clé ajoutée ne suffit pas à décrire
+-- (renommer, déplacer, convertir) : +1 et une migration dans le service Donnees.
+Donnees.VERSION = 1
 
--- Forme d'un profil neuf. Une clé ajoutée ici est remplie toute seule chez les anciens joueurs (Reconcile).
+-- Forme d'un profil neuf. Une clé ajoutée ici est remplie toute seule chez les anciens joueurs.
+-- Ne stocker que des nombres, textes, booléens et tables à clés texte (ou listes sans trous).
 Donnees.MODELE = {
 	version = Donnees.VERSION,
-	repriseV1 = false, -- vrai une fois l'ancien magasin lu
+	creeLe = 0, -- os.time() de la création du profil
+	derniereSauvegarde = 0, -- os.time() de la dernière sauvegarde réussie (base des gains hors ligne)
 	pieces = 0,
 	record = 0, -- en mètres
 	stats = { Puissance = 0, Vitesse = 0 },
@@ -34,19 +45,6 @@ Donnees.MODELE = {
 	enclos = { niveau = 1 }, -- T-305 : niveau de l'enclos (Config/Enclos), de 1 à 7
 	-- T-306 : paires de chaussures (Config/Chaussures) : possede[id] = true, porte = id ; la première est offerte
 	chaussures = { possede = { Chaussons = true }, porte = "Chaussons" },
-	paliers = { reclames = {} }, -- T-204 : [« monde:record »] = true quand la récompense du palier est prise
-	-- T-205 : quêtes, défis, connexion, roue, coffre du groupe, codes, boosts (secondes de jeu restantes)
-	recompenses = {
-		jour = { numero = -1, quetes = {}, coffre = false, remplacee = false },
-		semaine = { numero = -1, quetes = {} },
-		compteurs = {}, -- [compteur] = total depuis toujours (défis)
-		defis = {}, -- ["compteur:palier"] = true quand réclamé
-		connexion = { dernierJour = -1, serie = 0, reclameJour = -1 },
-		roueJour = -1,
-		groupe = 0, -- os.time() du dernier coffre
-		codes = {}, -- [code] = true
-		boosts = { Pieces = 0, Entrainement = 0, Chance = 0 },
-	},
 }
 
 return Donnees

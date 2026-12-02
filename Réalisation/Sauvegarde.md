@@ -1,0 +1,38 @@
+# Sauvegarde
+
+Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Service `Donnees` (`src/server/Services/Donnees.luau`), réglages et forme des données dans `src/shared/Config/Donnees.luau`. Repris à T-301 (2026-12-02) du `DataService` du jeu terminé de KHALDI, testé en ligne le 2026-10-13 (rejoindre, quitter, quitter vite, autosauvegarde, changement de serveur, arrêt du serveur). Remplace ProfileStore ([[Décisions]], D-25). Voir [[Architecture du code]].
+
+## Fonctionnement
+
+- Magasin `SautEnLongueur_Joueurs`, clé `joueur_<UserId>`. **Ne jamais renommer le magasin** : tous les joueurs repartiraient de zéro.
+- Toute écriture passe par `UpdateAsync`, jamais `SetAsync`. Le UserId est associé à la clé (effacement RGPD).
+- **Verrou de session** dans la valeur : `_verrou = { serveur = JobId, session, heure }`, posé au chargement dans la même transformation que la lecture. Un serveur qui trouve le verrou récent d'un autre serveur réessaie (5 fois, attente 1, 2, 4, 8 s + aléa), puis renvoie le joueur. Un verrou de plus de 10 min (serveur planté) est repris.
+- **Autosauvegarde** toutes les 3 min (premier délai au hasard), qui rafraîchit le verrou. **Sauvegarde finale** au départ du joueur, qui retire le verrou. **Arrêt du serveur** : sauvegardes finales en parallèle, puis attente de toutes les opérations en cours.
+- Une sauvegarde n'écrit que si le verrou est encore celui de la session. Sinon (partie reprise sur un autre serveur) : rien n'est écrit et le joueur est renvoyé.
+- **File par joueur** : sur un serveur, chargement, sauvegardes et libération d'un même joueur passent une à une (un retour rapide sur le même serveur attend la sauvegarde finale).
+- On ne joue jamais sans ses données : profil illisible ou Roblox injoignable, le joueur est renvoyé avec `Textes.DONNEES_INDISPONIBLES`.
+- Profil plus récent que le code (après un retour en arrière d'une mise à jour) : chargé en lecture seule, jamais réécrit.
+- `derniereSauvegarde` (os.time de la dernière sauvegarde réussie) servira aux revenus hors ligne de l'enclos.
+
+## Pour les autres services
+
+- `Donnees.donnees(player)` : la table du profil, à modifier directement ; `nil` tant que le joueur n'est pas chargé.
+- `Donnees.estCharge(player)`, `Donnees.auChargement(fn)`.
+- `Donnees.sauvegarderAsync(player)` : sauvegarde tout de suite et renvoie vrai si c'est écrit. À appeler après un achat en Robux, avant de le confirmer ([[Monétisation]]).
+- Pièces, record, stats, gemmes, matériel : passer par la leaderstat ou l'attribut, le service les recopie dans le profil.
+
+## Changer la forme des données
+
+- Ajouter une clé à `Config/Donnees.MODELE` suffit : elle est remplie toute seule chez les anciens joueurs.
+- Renommer, déplacer ou convertir une donnée : monter `VERSION` et écrire la migration `MIGRATIONS[ancienne version]` dans le service.
+- Ne stocker que des nombres (finis), textes, booléens et tables à clés texte ou listes sans trous.
+
+## Studio
+
+- `MODE_STUDIO = "reel"` (par défaut) : Studio lit et écrit le vrai magasin, avec le profil de son compte. `"fictif"` : profil neuf à chaque Play, rien n'est écrit.
+- Le DataStore n'est joignable qu'en partie lancée (Play), pas en mode Édition.
+- Repartir de zéro à T-301 : les profils de test de l'ancien magasin ProfileStore (`SautEnLongueur_Profils`) ne sont pas repris.
+
+## Tests (2026-12-02, T-301)
+
+En Play dans la place partagée, sur une clé de test (`joueur_-9001`, supprimée ensuite) : nouveau profil, sauvegarde immédiate, sauvegarde finale (verrou retiré), retour (1500 pièces, Baskets et enclos niveau 3 retrouvés), verrou volé en cours de partie (rien d'écrit, joueur renvoyé), verrou récent d'un autre serveur au chargement (5 tentatives puis renvoi), verrou expiré repris, profil v99 en lecture seule (rien d'écrit, verrou rendu). Le changement de serveur et l'arrêt du serveur ont été testés en ligne dans le jeu terminé, avec le même code.
