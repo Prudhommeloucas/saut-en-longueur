@@ -68,16 +68,11 @@ return {
 	DONNEES_INDISPONIBLES = "Impossible de charger tes données pour l'instant. Reviens dans une minute.",
 	DONNEES_AILLEURS = "Ta partie a été ouverte sur un autre serveur.",
 	-- Enclos (T-305)
-	ENCLOS_LIBRE = "Enclos libre",
-	ENCLOS_AMELIORER = "AMÉLIORER",
-	ENCLOS_MAX = "NIVEAU MAX",
-	ENCLOS_PLACES = "%d > %d places",
-	ENCLOS_PLACES_MAX = "%d places",
+	ENCLOS_PLACES = "%d > %d", -- panneau en bois : animaux dans l'enclos > places après amélioration
+	ENCLOS_PLACES_MAX = "%d / %d", -- au niveau maximal : animaux / places
 	ENCLOS_PRIX = "%s pièces",
-	ENCLOS_INVITE = "Améliorer",
-	ENCLOS_INVITE_OBJET = "%s · %s pièces",
+	ENCLOS_BOUTON_MAX = "MAX",
 	ENCLOS_REVENU = "%s /s",
-	ENCLOS_OCCUPATION = "%s · %d / %d",
 	ENCLOS_AMELIORE = "Enclos amélioré : %s, %d places !",
 	ENCLOS_DEJA_MAX = "Ton enclos est déjà au niveau maximal.",
 	ENCLOS_PAS_A_TOI = "Ce n'est pas ton enclos.",

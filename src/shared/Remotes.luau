@@ -45,6 +45,8 @@ local EVENEMENTS = {
 	-- serveur → joueurs : (nom: string, position: Vector3, echelle: number?) effet ponctuel d'Assets.Effets à jouer
 	-- chez chaque joueur (T-111 : ParticleEmitter:Emit sur le serveur ne se voit pas chez les joueurs)
 	"Effet",
+	-- joueur → serveur : () bouton vert du panneau en bois devant son enclos : acheter le niveau suivant (T-305)
+	"AmeliorerEnclos",
 }
 
 local Remotes = {} :: { [string]: RemoteEvent }

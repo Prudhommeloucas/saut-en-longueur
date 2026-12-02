@@ -3,9 +3,9 @@
 --   - Chaque joueur reçoit l'enclos libre de plus petit numéro à son arrivée, et le rend en partant.
 --   - Le niveau est sauvegardé dans le profil (enclos.niveau). Il fixe les places, la profondeur de l'enclos et le
 --     style de sa clôture. L'entrée (côté +X du « Sol ») ne bouge pas : c'est le fond qui recule en grandissant.
---   - Le panneau en bois « PanneauAgrandir » devant l'enclos montre l'amélioration suivante et son prix ; son
---     invite « Améliorer » achète le niveau suivant (seul le propriétaire la voit, contrôleur Enclos).
---   - Le panneau flottant « Panneau » montre l'avatar, le nom, le revenu par seconde et les places.
+--   - Le panneau en bois « PanneauAgrandir » devant l'enclos est affiché côté joueur (contrôleur Enclos) : son bouton
+--     vert envoie l'événement « AmeliorerEnclos », qui achète le niveau suivant.
+--   - Le panneau flottant « Panneau », haut dans le ciel, montre l'avatar, le pseudo et le revenu par seconde.
 -- Reste pour T-305 après la capture (T-304) : pose des animaux, revenus, hors ligne, vente.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -24,7 +24,9 @@ local Enclos = {}
 
 local NIVEAU_MAX = #Config.NIVEAUX
 local POLICE = Enum.Font.FredokaOne
-local BRUN = Color3.fromHex("#5A3A1A")
+local NOIR = Color3.new(0, 0, 0)
+
+type Flottant = { gui: BillboardGui, avatar: ImageLabel, nom: TextLabel, revenu: TextLabel }
 
 type Fiche = {
 	numero: number,
@@ -34,10 +36,7 @@ type Fiche = {
 	solTaille: Vector3,
 	panneau: BasePart?,
 	panneauCF: CFrame?,
-	planche: BasePart?,
-	invite: ProximityPrompt?,
-	textes: { [string]: TextLabel },
-	flottant: { [string]: GuiObject },
+	flottant: Flottant?,
 	proprietaire: Player?,
 	style: string?,
 	longueur: number?,
@@ -47,37 +46,6 @@ local fiches: { Fiche } = {} -- par numéro croissant
 local parJoueur: { [Player]: Fiche } = {}
 local dernierAchat: { [Player]: number } = {}
 
----------------------------------------------------------------- Outils
-
-local function texte(parent: Instance, nom: string, pos: UDim2, taille: UDim2, couleur: Color3): TextLabel
-	local t = Instance.new("TextLabel")
-	t.Name = nom
-	t.BackgroundTransparency = 1
-	t.Position = pos
-	t.Size = taille
-	t.AnchorPoint = Vector2.new(0.5, 0)
-	t.Font = POLICE
-	t.TextScaled = true
-	t.TextColor3 = couleur
-	t.TextStrokeColor3 = BRUN
-	t.TextStrokeTransparency = 0
-	t.Text = ""
-	t.Parent = parent
-	return t
-end
-
--- Face de la Part la plus tournée vers cette direction
-local function faceVers(part: BasePart, direction: Vector3): Enum.NormalId
-	local meilleure, score = Enum.NormalId.Front, -math.huge
-	for _, face in Enum.NormalId:GetEnumItems() do
-		local s = part.CFrame:VectorToWorldSpace(Vector3.FromNormalId(face)):Dot(direction)
-		if s > score then
-			meilleure, score = face, s
-		end
-	end
-	return meilleure
-end
-
 local function niveauDe(player: Player?): number
 	local data = player and Donnees.donnees(player)
 	local n = data and data.enclos and data.enclos.niveau
@@ -86,47 +54,24 @@ end
 
 ---------------------------------------------------------------- Construction
 
--- Panneau d'amélioration : texte sur la face avant de la planche, invite pour le propriétaire
-local function preparerPlanche(f: Fiche)
-	local pa = f.modele:FindFirstChild("PanneauAgrandir")
-	local planche = if pa and pa:IsA("Model")
-		then pa:FindFirstChild("Planche")
-		elseif pa and pa:IsA("BasePart") then pa
-		else nil
-	if not (planche and planche:IsA("BasePart")) then
-		warn("[Enclos] pas de planche dans le PanneauAgrandir de l'enclos " .. f.numero)
-		return
-	end
-	f.planche = planche
-	local gui = Instance.new("SurfaceGui")
-	gui.Name = "Amelioration"
-	gui.Face = faceVers(planche, f.solCF.RightVector)
-	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = 60
-	gui.LightInfluence = 0
-	gui.MaxDistance = 120
-	gui.Parent = planche
-	f.textes.titre = texte(gui, "Titre", UDim2.fromScale(0.5, 0.06), UDim2.fromScale(0.9, 0.2), Color3.new(1, 1, 1))
-	f.textes.niveau = texte(gui, "Niveau", UDim2.fromScale(0.5, 0.27), UDim2.fromScale(0.9, 0.27), Color3.new(1, 1, 1))
-	f.textes.places = texte(gui, "Places", UDim2.fromScale(0.5, 0.55), UDim2.fromScale(0.9, 0.18), Color3.new(1, 1, 1))
-	f.textes.prix = texte(gui, "Prix", UDim2.fromScale(0.5, 0.75), UDim2.fromScale(0.9, 0.2), Color3.fromHex("#FFE14D"))
-
-	local invite = Instance.new("ProximityPrompt")
-	invite.Name = "Ameliorer"
-	invite.ActionText = Textes.ENCLOS_INVITE
-	invite.ObjectText = ""
-	invite.HoldDuration = 0
-	invite.MaxActivationDistance = Config.DISTANCE_PANNEAU
-	invite.RequiresLineOfSight = false
-	invite.Enabled = false
-	invite.Parent = planche
-	f.invite = invite
-	invite.Triggered:Connect(function(player)
-		Enclos.ameliorer(player)
-	end)
+local function ligne(parent: Instance, nom: string, y: number, h: number, couleur: Color3): TextLabel
+	local t = Instance.new("TextLabel")
+	t.Name = nom
+	t.BackgroundTransparency = 1
+	t.AnchorPoint = Vector2.new(0.5, 0)
+	t.Position = UDim2.fromScale(0.5, y)
+	t.Size = UDim2.fromScale(1, h)
+	t.Font = POLICE
+	t.TextScaled = true
+	t.TextColor3 = couleur
+	t.TextStrokeColor3 = NOIR
+	t.TextStrokeTransparency = 0
+	t.Text = ""
+	t.Parent = parent
+	return t
 end
 
--- Panneau flottant au-dessus de l'enclos : avatar, nom, revenu, places
+-- Panneau flottant au-dessus de l'enclos : avatar rond cerné de noir, pseudo, revenu par seconde
 local function preparerFlottant(f: Fiche)
 	local panneau = f.modele:FindFirstChild("Panneau")
 	if not (panneau and panneau:IsA("BasePart")) then
@@ -136,32 +81,38 @@ local function preparerFlottant(f: Fiche)
 	f.panneauCF = panneau.CFrame
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Proprietaire"
-	gui.Size = UDim2.fromScale(16, 6)
+	gui.Size = UDim2.fromScale(Config.PANNEAU_LARGEUR, Config.PANNEAU_LARGEUR * 1.15)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, Config.PANNEAU_HAUTEUR, 0)
 	gui.LightInfluence = 0
-	gui.MaxDistance = 160
+	gui.MaxDistance = 400
 	gui.Adornee = panneau
+	gui.Enabled = false
 	gui.Parent = panneau
+
 	local avatar = Instance.new("ImageLabel")
 	avatar.Name = "Avatar"
-	avatar.BackgroundColor3 = Color3.new(1, 1, 1)
-	avatar.BackgroundTransparency = 0.2
-	avatar.Size = UDim2.fromScale(0.3, 0.8)
-	avatar.Position = UDim2.fromScale(0, 0.1)
+	avatar.AnchorPoint = Vector2.new(0.5, 0)
+	avatar.Position = UDim2.fromScale(0.5, 0.04)
+	avatar.Size = UDim2.fromScale(0.62, 0.54)
+	avatar.BackgroundColor3 = Color3.fromHex("#FFE38A")
 	avatar.Parent = gui
 	local ratio = Instance.new("UIAspectRatioConstraint")
 	ratio.Parent = avatar
 	local coin = Instance.new("UICorner")
 	coin.CornerRadius = UDim.new(0.5, 0)
 	coin.Parent = avatar
-	local function ligne(nom, y, h, couleur)
-		local t = texte(gui, nom, UDim2.fromScale(0.64, y), UDim2.fromScale(0.68, h), couleur)
-		t.TextXAlignment = Enum.TextXAlignment.Left
-		return t
-	end
-	f.flottant.avatar = avatar
-	f.flottant.nom = ligne("Nom", 0.05, 0.34, Color3.new(1, 1, 1))
-	f.flottant.revenu = ligne("Revenu", 0.4, 0.3, Color3.fromHex("#FFE14D"))
-	f.flottant.places = ligne("Places", 0.7, 0.25, Color3.new(1, 1, 1))
+	local contour = Instance.new("UIStroke")
+	contour.Color = NOIR
+	contour.Thickness = 4
+	contour.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	contour.Parent = avatar
+
+	f.flottant = {
+		gui = gui,
+		avatar = avatar,
+		nom = ligne(gui, "Nom", 0.62, 0.19, Color3.new(1, 1, 1)),
+		revenu = ligne(gui, "Revenu", 0.81, 0.17, Color3.fromHex("#FFE14D")),
+	}
 end
 
 local function initialiser(modele: Model): Fiche?
@@ -183,10 +134,7 @@ local function initialiser(modele: Model): Fiche?
 		sol = sol,
 		solCF = sol.CFrame,
 		solTaille = sol.Size,
-		textes = {},
-		flottant = {},
 	}
-	preparerPlanche(f)
 	preparerFlottant(f)
 	return f
 end
@@ -221,62 +169,18 @@ local function construire(f: Fiche, niveau: number)
 	Clotures.construire(n.style, points, f.modele)
 end
 
--- Textes du panneau d'amélioration et invite
-local function afficherPlanche(f: Fiche, niveau: number)
-	local t = f.textes
-	if not t.titre then
-		return
-	end
-	local actuel = Config.NIVEAUX[niveau]
-	local suivant = Config.NIVEAUX[niveau + 1]
-	if not f.proprietaire then
-		t.titre.Text = Textes.ENCLOS_LIBRE
-		t.niveau.Text = ""
-		t.places.Text = ""
-		t.prix.Text = ""
-	elseif suivant then
-		t.titre.Text = Textes.ENCLOS_AMELIORER
-		t.niveau.Text = suivant.nom
-		t.niveau.TextColor3 = Config.COULEURS[suivant.style] or Color3.new(1, 1, 1)
-		t.places.Text = string.format(Textes.ENCLOS_PLACES, actuel.places, suivant.places)
-		t.prix.Text = string.format(Textes.ENCLOS_PRIX, Nombres.abreger(suivant.prix))
-	else
-		t.titre.Text = Textes.ENCLOS_MAX
-		t.niveau.Text = actuel.nom
-		t.niveau.TextColor3 = Config.COULEURS[actuel.style] or Color3.new(1, 1, 1)
-		t.places.Text = string.format(Textes.ENCLOS_PLACES_MAX, actuel.places)
-		t.prix.Text = ""
-	end
-	if f.invite then
-		f.invite.Enabled = f.proprietaire ~= nil and suivant ~= nil
-		f.invite.ObjectText = if suivant
-			then string.format(Textes.ENCLOS_INVITE_OBJET, suivant.nom, Nombres.abreger(suivant.prix))
-			else ""
-	end
-end
-
-local function afficherFlottant(f: Fiche, niveau: number)
+local function afficherFlottant(f: Fiche)
 	local fl = f.flottant
-	if not fl.nom then
+	if not fl then
 		return
 	end
 	local player = f.proprietaire
-	local n = Config.NIVEAUX[niveau]
-	local avatar = fl.avatar :: ImageLabel
-	local nom, revenu, places = fl.nom :: TextLabel, fl.revenu :: TextLabel, fl.places :: TextLabel
+	fl.gui.Enabled = player ~= nil
 	if player then
-		avatar.Visible = true
-		avatar.Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", player.UserId)
-		nom.Text = player.DisplayName
-		revenu.Text = string.format(Textes.ENCLOS_REVENU, Nombres.abreger(player:GetAttribute("RevenuParSeconde") or 0))
-		places.Text =
-			string.format(Textes.ENCLOS_OCCUPATION, n.nom, player:GetAttribute("AnimauxEnclos") or 0, n.places)
-		places.TextColor3 = Config.COULEURS[n.style] or Color3.new(1, 1, 1)
-	else
-		avatar.Visible = false
-		nom.Text = Textes.ENCLOS_LIBRE
-		revenu.Text = ""
-		places.Text = ""
+		fl.avatar.Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", player.UserId)
+		fl.nom.Text = player.DisplayName
+		fl.revenu.Text =
+			string.format(Textes.ENCLOS_REVENU, Nombres.abreger(player:GetAttribute("RevenuParSeconde") or 0))
 	end
 end
 
@@ -285,8 +189,7 @@ local function appliquer(f: Fiche)
 	local player = f.proprietaire
 	local niveau = niveauDe(player)
 	construire(f, niveau)
-	afficherPlanche(f, niveau)
-	afficherFlottant(f, niveau)
+	afficherFlottant(f)
 	f.modele:SetAttribute("Proprietaire", if player then player.UserId else nil)
 	f.modele:SetAttribute("Niveau", niveau)
 	if player then
@@ -310,9 +213,9 @@ local function attribuer(player: Player)
 			f.proprietaire = player
 			parJoueur[player] = f
 			appliquer(f)
-			player.AttributeChanged:Connect(function(nom)
-				if parJoueur[player] == f and (nom == "RevenuParSeconde" or nom == "AnimauxEnclos") then
-					afficherFlottant(f, niveauDe(player))
+			player:GetAttributeChangedSignal("RevenuParSeconde"):Connect(function()
+				if parJoueur[player] == f then
+					afficherFlottant(f)
 				end
 			end)
 			return
@@ -407,6 +310,10 @@ function Enclos.demarrer()
 	end
 	Donnees.auChargement(attribuer)
 	Players.PlayerRemoving:Connect(liberer)
+	-- Bouton vert du panneau en bois (sans argument ; limité par DELAI_ACHAT)
+	Remotes.AmeliorerEnclos.OnServerEvent:Connect(function(player)
+		Enclos.ameliorer(player)
+	end)
 end
 
 return Enclos

@@ -1,5 +1,6 @@
 -- Enclos (T-305) : niveaux, places et taille. Voir Conception/Enclos.md.
--- Le joueur commence au niveau 1 et améliore son enclos au panneau en bois posé devant (« PanneauAgrandir »).
+-- Le joueur commence au niveau 1 et améliore son enclos par le bouton vert du panneau en bois posé devant
+-- (« PanneauAgrandir »).
 -- Chaque amélioration ajoute 2 places. La clôture prend le style du niveau (ServerStorage.Clotures.<style>).
 -- longueur : profondeur de l'enclos (studs), comptée depuis l'entrée ; l'enclos de la map fait 60 au plus.
 -- prix : pièces pour passer à ce niveau depuis le précédent. Valeurs de départ, à régler (T-104, T-308).
@@ -15,18 +16,10 @@ Enclos.NIVEAUX = {
 	{ nom = "Rubis", style = "Rubis", places = 22, longueur = 60, prix = 1500000 },
 }
 
--- Couleur du nom du niveau sur les panneaux
-Enclos.COULEURS = {
-	Bois = Color3.fromHex("#FFD9A0"),
-	Fer = Color3.fromHex("#D9E1EA"),
-	Or = Color3.fromHex("#FFD21F"),
-	Diamant = Color3.fromHex("#8EF1FF"),
-	Rubis = Color3.fromHex("#FF4F75"),
-}
-
 Enclos.PORTE = 12 -- largeur de l'entrée, au milieu du côté avant
 Enclos.PAS = 8 -- longueur maximale d'une travée de clôture (celle des modèles de ServerStorage.Clotures)
-Enclos.DISTANCE_PANNEAU = 10 -- distance d'activation du panneau d'amélioration
+Enclos.PANNEAU_HAUTEUR = 18 -- hauteur du panneau flottant (avatar, pseudo, revenu) au-dessus de la Part « Panneau »
+Enclos.PANNEAU_LARGEUR = 12 -- largeur de ce panneau, en studs
 Enclos.DELAI_ACHAT = 0.5 -- secondes entre deux améliorations d'un même joueur
 
 return Enclos

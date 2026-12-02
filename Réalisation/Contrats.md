@@ -52,7 +52,8 @@ Construites par `assets/plans/clotures.luau` (2026-12-02). Lues en jeu par le mo
 
 - Le service `Enclos` retrouve chaque enclos par le tag `Enclos`. **L'entrée est du côté +X local de la Part `Sol`**, et le `Sol` de la map donne la taille maximale (60 × 52).
 - Au démarrage, il supprime les Parts `Cloture` de la map (simple repère dans Studio), raccourcit le `Sol` selon le niveau (le fond recule, l'entrée reste) et pose le Model `Cloture`. La Part `Panneau` suit le centre de l'enclos.
-- `PanneauAgrandir` est un Model (poteaux, `Planche`, `Rebord`) posé par `assets/plans/map.luau`. Le code met sur la `Planche` un SurfaceGui `Amelioration` (face tournée vers l'entrée) et un ProximityPrompt `Ameliorer`.
+- `PanneauAgrandir` est un Model (poteaux, `Planche`, `Rebord`) posé par `assets/plans/map.luau`. Le contrôleur client `Enclos` construit dans le PlayerGui un SurfaceGui `PanneauEnclosN` posé sur la `Planche` (face tournée vers l'entrée), pour que son bouton se clique ; le bouton envoie l'événement `AmeliorerEnclos`.
+- Le BillboardGui `Proprietaire` (avatar, pseudo, revenu) est posé par le serveur sur la Part `Panneau`, `Config.Enclos.PANNEAU_HAUTEUR` studs plus haut.
 - Attributs posés par le code sur le Model de l'enclos : `Proprietaire` (UserId, absent si libre) et `Niveau` (1 à 7, [[Enclos]]).
 
 ## Modèles d'animaux (`Assets.Animaux`)

@@ -5,7 +5,7 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 ## Principe
 
 - Cinq enclos côte à côte au spawn, un par joueur : les serveurs sont de 5 joueurs. Chacun reçoit à son arrivée l'enclos libre de plus petit numéro, et le rend en partant.
-- Au-dessus de l'enclos, un panneau flottant : avatar, nom du joueur, revenu total par seconde, niveau et places occupées (« Or · 6 / 18 »).
+- Haut dans le ciel au-dessus de l'enclos, un panneau flottant : l'avatar du joueur dans un rond cerné de noir, son pseudo dessous, puis le revenu par seconde des animaux de l'enclos. Rien au-dessus d'un enclos libre.
 
 Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Reste, après la capture (T-304) : sac à dos, pose des animaux, revenus, hors ligne, vente.
 
@@ -37,8 +37,8 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. R
 | Rubis | 22 | 60 | Rubis | 1 500 000 |
 
 - Largeur fixe de 52. Les prix sont des valeurs de départ, à régler avec T-104 et T-308 ; tout est dans `src/shared/Config/Enclos.luau`.
-- **Amélioration sur place** : un petit panneau en bois à studs, devant l'enclos à gauche de l'entrée, montre le niveau suivant, « 10 > 12 places » et le prix. Son invite « Améliorer » (seul le propriétaire la voit) achète le niveau suivant : confettis, son, nouvelle clôture. Au maximum, il affiche « NIVEAU MAX ».
-- Un enclos libre montre le niveau Bois I et « Enclos libre ». Le niveau est sauvegardé avec le joueur et le suit quel que soit l'enclos qu'il reçoit.
+- **Amélioration sur place** : un petit panneau en bois à studs, devant l'enclos à gauche de l'entrée, montre en blanc « animaux dans l'enclos > places après l'amélioration » (« 6 > 12 ») et un bouton vert cliquable avec le prix. Seul le propriétaire peut acheter ; l'achat donne des confettis, un son et la nouvelle clôture. Au maximum : « 6 / 22 » et un bouton gris « MAX ».
+- Un enclos libre montre le niveau Bois I et un panneau en bois vide. Le niveau est sauvegardé avec le joueur et le suit quel que soit l'enclos qu'il reçoit.
 
 ## Vente
 

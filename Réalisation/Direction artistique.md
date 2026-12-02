@@ -60,7 +60,8 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Le cristal (lisses et gemmes) est en Plastic un peu transparent, pas en Glass : le Glass n'affiche pas les studs. Les gemmes brillent par un cœur en Neon, sans PointLight. Un enclos de 60 × 52 fait environ 100 Parts en bois, 200 en diamant ou rubis.
 - Pour les revoir côte à côte : le script construit `Workspace.VitrineClotures` loin de la map ; la supprimer après usage.
 - En jeu, le style suit le niveau de l'enclos (Bois I à III, puis Fer, Or, Diamant, Rubis, [[Enclos]]).
-- **Panneau d'amélioration** : petit panneau en bois aux couleurs de la clôture Bois (poteaux `#B88A4A`, planche `#C59C59`), studs sur toutes les faces, deux poteaux, une planche de 6,4 × 3,4 et un rebord. Texte en FredokaOne blanc cerné de brun, nom du niveau à sa couleur, prix en jaune. La police n'a pas les flèches comme « ▸ » : écrire « > ».
+- **Panneau d'amélioration** : petit panneau en bois aux couleurs de la clôture Bois (poteaux `#B88A4A`, planche `#C59C59`), studs sur toutes les faces, deux poteaux, une planche de 6,4 × 3,4 et un rebord. Dessus : « animaux > places » en FredokaOne blanc cerné de brun ; dessous : bouton vert `#3DD63D` à coins ronds, bord vert foncé `#17721A`, prix en blanc (gris `#9AA0A6` « MAX » au niveau maximal). La police n'a pas les flèches comme « ▸ » : écrire « > ».
+- **Panneau au-dessus de l'enclos** : haut dans le ciel (18 studs au-dessus du repère `Panneau`), 12 studs de large. Avatar dans un rond jaune pâle cerné de noir, pseudo en blanc cerné de noir, revenu en jaune `#FFE14D`.
 
 ## À définir
 
