@@ -77,4 +77,16 @@ return {
 	ENCLOS_DEJA_MAX = "Ton enclos est déjà au niveau maximal.",
 	ENCLOS_PAS_A_TOI = "Ce n'est pas ton enclos.",
 	ENCLOS_AUCUN = "Plus d'enclos libre sur ce serveur.",
+	CHAUSSURES_TITRE = "CHAUSSURES", -- écran du stand de chaussures (T-306)
+	CHAUSSURES_ZONE = "Zone %d-%d",
+	CHAUSSURES_PRIX = "%s",
+	CHAUSSURES_GRATUIT = "GRATUIT",
+	CHAUSSURES_PORTER = "PORTER",
+	CHAUSSURES_PORTEE = "PORTÉE",
+	CHAUSSURES_VERROU = "VERROUILLÉ",
+	CHAUSSURES_PIECES = "%s pièces",
+	CHAUSSURES_ACHETEE = "Achetée et portée : %s !",
+	CHAUSSURES_PORTEE_NOTIF = "Tu portes : %s",
+	CHAUSSURES_AVANT = "Achète d'abord : %s",
+	CHAUSSURES_LOIN = "Va sur l'anneau de ton stand de chaussures pour acheter.",
 }

@@ -32,6 +32,8 @@ Donnees.MODELE = {
 	},
 	oeufsOuverts = 0,
 	enclos = { niveau = 1 }, -- T-305 : niveau de l'enclos (Config/Enclos), de 1 à 7
+	-- T-306 : paires de chaussures (Config/Chaussures) : possede[id] = true, porte = id ; la première est offerte
+	chaussures = { possede = { Chaussons = true }, porte = "Chaussons" },
 	paliers = { reclames = {} }, -- T-204 : [« monde:record »] = true quand la récompense du palier est prise
 	-- T-205 : quêtes, défis, connexion, roue, coffre du groupe, codes, boosts (secondes de jeu restantes)
 	recompenses = {

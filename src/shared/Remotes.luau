@@ -47,6 +47,14 @@ local EVENEMENTS = {
 	"Effet",
 	-- joueur → serveur : () bouton vert du panneau en bois devant son enclos : acheter le niveau suivant (T-305)
 	"AmeliorerEnclos",
+	-- joueur → serveur : (id: string) acheter cette paire au stand de chaussures de son enclos (T-306)
+	"AcheterChaussures",
+	-- joueur → serveur : (id: string) porter une paire possédée
+	"PorterChaussures",
+	-- joueur → serveur : () renvoie-moi l'état de mes chaussures (à l'ouverture de l'écran du stand)
+	"DemanderChaussures",
+	-- serveur → joueur : (etat: { possede = { [id] = true }, porte = id })
+	"ChaussuresEtat",
 }
 
 local Remotes = {} :: { [string]: RemoteEvent }

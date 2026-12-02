@@ -34,7 +34,8 @@ Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ord
 | Saut | Puissance choisie, bonus de jauge, distance, sous-zone d'atterrissage, retour au spawn ([[Saut]]) |
 | Capture | Tirage de l'espèce, de la mutation et de la taille ([[Animaux]]) |
 | Enclos | Attribution des cinq enclos, niveaux et améliorations, clôture (module serveur `Clotures`) : **fait** (T-305, 2026-12-02). À venir : sac à dos, pose dans l'enclos, revenus, hors ligne, vente ([[Enclos]]). Pour les autres services : `Enclos.numero`, `niveau`, `places`, `sol` |
-| Boutique | Chaussures, charges (les améliorations d'enclos se font au panneau, service Enclos) |
+| Chaussures | Achat et port des paires au stand de son enclos : **fait** (T-306, partie chaussures, 2026-12-02). Contrôleur client `Chaussures` : stands des autres enclos masqués, écran `EcranChaussures` ouvert sur l'anneau. Pour les autres services : `Chaussures.portee`, `numero` (pour le tirage, T-304) |
+| Boutique | Charges (les chaussures ont leur service, les améliorations d'enclos se font au panneau, service Enclos). Le service hérité `Boutique` ne gère plus que propulseur, tenue et matériel |
 | Index | Pages et bonus |
 | Monetisation | Passes, produits, reçus, chance du serveur, règles par pays. Base : le service `Achats` écrit par Loucas pour l'ancien jeu (reçus notés, confirmés après sauvegarde), pas encore envoyé ([[Ancien jeu]]) |
 
@@ -72,11 +73,13 @@ Laissé tel quel : les champs de l'ancien profil (`gemmes`, quêtes, paliers…)
 ## Données d'un joueur (forme visée)
 
 ```
-version, pieces, squat {niveau, xp, charge}, puissanceChoisie, chaussures {possedees, portee},
+version, pieces, squat {niveau, xp, charge}, puissanceChoisie, chaussures {possede, porte},
 animaux = [{id, espece, mutation, taille, verrou, dansEnclos}], placesEnclos, traineesIndex,
 index {zone = {espece = true}}, passes, recusTraites, reglages,
 statistiques, derniereConnexion
 ```
+
+`chaussures` est en place (T-306) : `possede[id] = true`, `porte = id`, paire de départ offerte par le modèle de profil.
 
 Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie ([[Monétisation]]).
 

@@ -1,5 +1,5 @@
 -- Personnage : réglage à l'apparition et objets portés (T-203 : vrais modèles d'Assets.Equipement, propulseur
--- dans le dos, chaussures aux deux pieds), flammes et traînées.
+-- dans le dos ; T-306 : paire portée d'Assets.Chaussures aux deux pieds), flammes et traînées.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -10,6 +10,7 @@ local Effets = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ut
 local Donnees = require(script.Parent.Donnees)
 
 local dossierModeles = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Equipement")
+local dossierChaussures = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Chaussures") -- T-306
 
 local Personnage = {}
 
@@ -109,8 +110,8 @@ function Personnage.majTrainees(player: Player, char: Model, sp: boolean)
 end
 
 -- Copie prête à porter d'un modèle d'Assets.Equipement : pièces libres, sans masse ni collision, soudées à la Poignee
-local function copieModele(id: string): Model?
-	local modele = dossierModeles:FindFirstChild(id)
+local function copieModele(id: string, dossier: Instance?): Model?
+	local modele = (dossier or dossierModeles):FindFirstChild(id)
 	if not (modele and modele:IsA("Model") and modele.PrimaryPart) then
 		warn("Modèle d'équipement introuvable :", id)
 		return nil
@@ -189,7 +190,8 @@ function Personnage.majSautRare(player: Player)
 	end
 end
 
--- Porte les objets du joueur (attributs « Chaussures », « Propulseur » ; la tenue n'a pas encore de modèle, T-207)
+-- Porte les objets du joueur (attributs « Chaussures » : paire d'Assets.Chaussures, service Chaussures ;
+-- « Propulseur » ; la tenue n'a pas encore de modèle, T-207)
 function Personnage.equiperVisuels(player: Player)
 	local char = player.Character
 	if not char then
@@ -226,7 +228,7 @@ function Personnage.equiperVisuels(player: Player)
 		for _, nom in { "LeftFoot", "RightFoot", "Left Leg", "Right Leg" } do
 			local pied = char:FindFirstChild(nom)
 			if pied and pied:IsA("BasePart") then
-				local m = copieModele(chaussures)
+				local m = copieModele(chaussures, dossierChaussures)
 				if m then
 					-- La Poignee est au centre du dessus de la semelle : sous le pied, pointe vers l'avant (-Z)
 					poser(m, pied, pied.CFrame * CFrame.new(0, -pied.Size.Y / 2, 0), dossier)

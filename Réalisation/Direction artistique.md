@@ -65,6 +65,14 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - **Vente** (11 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, vendeur sur une estrade au milieu : un vrai personnage Roblox R6 en skin de noob classique (tête et bras `Bright yellow`, torse `Bright blue`, jambes `Br. yellowish green`, visage souriant par défaut), à la taille d'un joueur, figé, sans nom ni barre de vie ; anneau rouge fluo `#FF1030`. Au-dessus du toit, « VENDRE » en FredokaOne blanc cerné de rouge foncé `#7A0A14` : BillboardGui de 9 × 2,25 studs sur une Part invisible `Enseigne`, visible jusqu'à 250 studs.
 - Dimensions (avant échelle), couleurs et options (étagère, vendeur, enseigne) en tête du script. 70 Parts par stand de chaussures, 61 pour la vente.
 
+## Chaussures
+
+- Paires 1 à 5 (2026-12-02, P1) : `assets/plans/chaussures.luau`, 6 à 19 Parts par chaussure, studs sur toutes les faces. Couleurs et cotes en tête de chaque paire dans le script.
+- **Portées par le personnage** : un modèle = une chaussure, clonée sur chaque pied (`LeftFoot` et `RightFoot` en R15, `Left Leg` et `Right Leg` en R6). PrimaryPart `Poignee` (invisible) au centre du dessous du pied, pointe vers −Z : le code fait `PivotTo(pied.CFrame * CFrame.new(0, -pied.Size.Y / 2, 0))` et soude, comme le code hérité (`Personnage.luau`).
+- Le pied (1 × 1 au sol en R6, plus petit en R15 : 0,6 × 0,86 sur l'avatar testé) est enfermé dans des blocs pleins de 1,3 de large, de la pointe (z = −1) au talon (z = 0,62) : un peu grosses pour se lire de loin. Les semelles descendent de 0,05 à 0,2 sous le pied (dans le sol à l'arrêt, visibles en saut).
+- Décorations symétriques (les deux pieds portent le même modèle). Sandales : semelle à la longueur du pied, pied visible. Bottes de cowboy : tige jusqu'à 1,2 au-dessus du dessous du pied, pas plus : sur un R15, le genou est vers 1 et la chaussure, soudée au pied, ne plie pas avec la jambe (essai en jeu du 2026-12-02 : une tige à 1,8 montait à la taille et la cuisse l'aurait traversée).
+- Pour les revoir : le script construit `Workspace.VitrineChaussures` (chaque paire × 4 sur un socle, portée par un mannequin R15 et un R6) ; la supprimer après usage.
+
 ## Clôtures des enclos
 
 - Un seul modèle, simple comme la clôture de bois des captures : poteaux carrés de 1 × 4,4 tous les 8 studs au plus, deux lisses de 0,8 × 0,4, sans barreaux. Construit par `assets/plans/clotures.luau`.

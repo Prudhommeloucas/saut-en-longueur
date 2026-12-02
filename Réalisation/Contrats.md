@@ -19,7 +19,8 @@ ReplicatedStorage
   Shared             code (Rojo)
   Assets
     Animaux          un Model par espèce, nommé par son identifiant
-    Chaussures       un Model par paire
+    Chaussures       un Model par paire, nommé par son identifiant (Chaussons, Baskets…) : UNE chaussure,
+                     clonée sur chaque pied ; PrimaryPart `Poignee`, attributs `Numero` et `Nom`
     Charges          un Model par charge de squat
     Effets           particules et effets prêts à cloner
     Animations       objets Animation
@@ -88,7 +89,7 @@ Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effet
 | `SousZone` | Part au sol de la sous-zone, toute sa surface | `Zone` (nombre), `SousZone` (1 à 3) | prévu |
 | `Enclos` | Model d'un enclos | `Numero` (1 à 5) ; une Part `Sol` où les animaux se promènent (invisible et sans collision : seul repère de taille et de position), une Part `Panneau` (avatar, nom, revenu), un Model `PanneauAgrandir` devant l'enclos ; posés par le code : `Proprietaire`, `Niveau` | lu par le code (T-305) |
 | `PosteSquat` | Model du poste de squat d'un enclos | `Enclos` (1 à 5) ; une Part `PanneauCharge` au-dessus | prévu |
-| `StandChaussures` | Model du stand de chaussures d'un enclos (un par enclos, rangé dans le Model de l'enclos) ; rendu visible côté client pour le seul propriétaire | `Enclos` (1 à 5) ; une Part `Emprise` (PrimaryPart, carré invisible au sol, LookVector = avant du stand) et un Model `Cabane` (dont `Comptoir`, et `Anneau.ZoneInteraction` : disque au sol devant le comptoir, là où le joueur se place) | prévu |
+| `StandChaussures` | Model du stand de chaussures d'un enclos (un par enclos, rangé dans le Model de l'enclos) ; rendu visible côté client pour le seul propriétaire (les autres sont rangés dans `ReplicatedStorage.StandsChaussuresCaches` chez chaque joueur) | `Enclos` (1 à 5) ; une Part `Emprise` (PrimaryPart, carré invisible au sol, LookVector = avant du stand) et un Model `Cabane` (dont `Comptoir`, et `Anneau.ZoneInteraction` : disque au sol devant le comptoir, là où le joueur se place ; y marcher ouvre `EcranChaussures`) | lu par le code (T-306) |
 | `StandVente` | Model du stand de vente | mêmes `Emprise` et `Cabane` (avec `Anneau.ZoneInteraction`) que `StandChaussures`, plus `Cabane.Enseigne` (Part invisible portant le BillboardGui « VENDRE ») et `Cabane.Vendeur` (rig R6 ancré, avec Humanoid, sans script) | prévu |
 | `RetourSpawn` | Part où le joueur réapparaît après un saut | — | prévu |
 
@@ -96,7 +97,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 
 ## Écrans
 
-`HudPrincipal` (boutons, valeurs en bas à gauche), `BarreSacADos`, `HudSaut` (jauge, compteur, offre de saut chanceux), `PanneauPuissance`, `HudSquat`, `EcranRevelation`, `EcranAnimaux`, `EcranVente`, `EcranChaussures`, `EcranIndex`, `EcranBoutique` (Robux), `EcranHorsLigne` ([[HUD]]). Tous prévus.
+`HudPrincipal` (boutons, valeurs en bas à gauche), `BarreSacADos`, `HudSaut` (jauge, compteur, offre de saut chanceux), `PanneauPuissance`, `HudSquat`, `EcranRevelation`, `EcranAnimaux`, `EcranVente`, `EcranChaussures` (en place, provisoire, construit par le contrôleur `Chaussures`), `EcranIndex`, `EcranBoutique` (Robux), `EcranHorsLigne` ([[HUD]]). Tous prévus.
 
 ## Attributs du joueur (posés par le serveur, lus par les écrans)
 
@@ -110,7 +111,9 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | `Enclos` | numéro de l'enclos du joueur | en place (T-305) |
 | `NiveauEnclos`, `PlacesEnclos` | nombres (niveau 1 à 7, places maximales) | en place (T-305) |
 | `AnimauxEnclos` | nombre (0 tant que la pose n'existe pas) | posé à 0 (T-305) |
-| `Chaussures` | identifiant de la paire portée | prévu |
+| `Chaussures` | identifiant de la paire portée (`Config/Chaussures`), posé par le service Chaussures ; lu par `Personnage` qui pose `Assets.Chaussures.<id>` aux deux pieds | en place (T-306) |
 | `TiragesPayantsInterdits` | booléen, d'après `PolicyService` | prévu |
 
 Attributs posés aujourd'hui par le code hérité (à remplacer en phase 3) : `Puissance`, `Vitesse`, `Record`, `Gemmes`, `Materiel`, `Entraine`, `Appel`, `SautRare`, `Serie`, `Equipe`, `TiragesPayantsInterdits` ; événements réseau en place : ceux de `src/shared/Remotes.luau` ([[Scripts]]).
+
+Événements des chaussures (T-306) : `AcheterChaussures` (id), `PorterChaussures` (id), `DemanderChaussures` (), `ChaussuresEtat` ({possede, porte}). L'attribut `Chaussures` n'est plus une famille de l'équipement hérité (`Equipement.FAMILLES`).

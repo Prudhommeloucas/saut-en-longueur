@@ -47,7 +47,7 @@ Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspir
 | Révélation | L'atterrissage | Rareté, nom, mutation, taille, revenu par seconde ; « Nouveau ! » si l'animal manquait à l'index |
 | Animaux | Bouton Animaux | Sac à dos et enclos : poser, retirer, verrouiller, vendre ; tri par revenu |
 | Vente | Stand de vente | Valeur du sac à dos et « Vendre tout (13) » en haut ; liste : image, mutation (en couleur), nom, taille, revenu par seconde, prix, bouton « Vendre » |
-| Chaussures | Stand de chaussures | Rangée de cartes qui défile : nom, rareté, modèle, sous-zone visée, bouton « Acheter » ou « Porter » ([[Chaussures]]) |
+| Chaussures | Stand de chaussures (marcher sur l'anneau) | Rangée de cartes qui défile : nom, rareté, modèle, sous-zone visée, bouton « Acheter » ou « Porter » ([[Chaussures]]). **Version provisoire en place** (T-306, 2026-12-02) : construite par le contrôleur `Chaussures`, bandeau bleu « CHAUSSURES » avec les pièces, croix rouge, cartes blanches cernées de la couleur de la rareté, modèle qui tourne, bouton vert (prix), bleu « PORTER », gris « PORTÉE » ou « VERROUILLÉ » (modèle en silhouette). Se ferme en quittant l'anneau |
 | Index | Bouton Index | Onglets Zones et Limités ; image du biome et pourcentage, grille de huit cases, barre « 4 / 8 », récompense à droite, total débloqué en bas ([[Animaux]]) |
 | Boutique | Bouton Boutique | Bandeau avec bouton « Cadeau » ; sections En vedette (œuf, chances, achat × 1, × 3, × 10), Limité, Lots (pièces, puissance, sauts chanceux), Passes ([[Monétisation]]) |
 | Hors ligne | Le retour en jeu | Temps d'absence et pièces gagnées |

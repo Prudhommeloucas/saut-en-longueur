@@ -12,6 +12,7 @@ local ORDRE = {
 	"Saut", -- mesure du saut, sauts rares, effets, jetpack
 	"Boutique", -- stands d'achat
 	"Enclos", -- attribution des enclos, niveaux, clôtures, panneau d'amélioration
+	"Chaussures", -- achat et port des paires au stand de chaussures de son enclos
 }
 
 for _, nom in ORDRE do

@@ -16,8 +16,11 @@ export type Objet = {
 	pieces: number?, -- Tenue : multiplie les pièces d'un saut
 }
 
--- Familles portées, dans l'ordre d'affichage (Ailes arrive avec le monde 2)
-Equipement.FAMILLES = { "Chaussures", "Propulseur", "Tenue" }
+-- Familles portées, dans l'ordre d'affichage (Ailes arrive avec le monde 2).
+-- Les chaussures n'en font plus partie depuis T-306 : elles ont leur propre système (Config/Chaussures, service
+-- Chaussures) et l'attribut « Chaussures » est la paire portée du nouveau jeu. Les objets chaussures_* restent au
+-- catalogue pour les migrations.
+Equipement.FAMILLES = { "Propulseur", "Tenue" }
 
 -- Niveaux : chaque niveau au-delà du premier ajoute BONUS_NIVEAU à l'effet ; le niveau 2 coûte la moitié du prix
 -- d'achat, puis chaque niveau coûte le double du précédent

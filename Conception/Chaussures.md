@@ -25,6 +25,20 @@ Atterrir loin ne suffit donc pas : il faut aussi les bonnes chaussures. C'est le
 
 Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (poussière, étincelles, traînée) qui grandit avec le rang ([[Effets visuels]]).
 
+### Modèles
+
+- Faits pour les paires 1 à 5 (2026-12-02, P1) : **Chaussons** roses à pompon, **Baskets** blanches à éclair rouge, **Crampons** vert fluo à crampons, **Sandales** à brides et fleur, **Bottes de cowboy** à tige haute, étoile et éperon. Construits par `assets/plans/chaussures.luau`, rangés dans `ReplicatedStorage.Assets.Chaussures` ([[Contrats]], [[Registre des modèles]]).
+- Une seule chaussure par modèle, symétrique, clonée sur chaque pied (R15 et R6) ; la pose est décrite dans [[Direction artistique]].
+- Reste à faire : les paires 6 à 30, et l'effet à la course.
+
+### Achat (en jeu depuis T-306, 2026-12-02)
+
+- On marche sur l'anneau cyan de son stand : la fenêtre s'ouvre, elle se ferme en sortant. Les stands des autres enclos ne sont pas affichés.
+- **Dans l'ordre** : une paire ne s'achète qu'une fois la précédente possédée (`DANS_L_ORDRE`, choix de mise en œuvre, réglable). Les suivantes s'affichent « VERROUILLÉ », en silhouette.
+- Une paire achetée est portée tout de suite ; « PORTER » remet une paire possédée. Le serveur vérifie la paire, l'ordre, les pièces et que le joueur est à son stand.
+- Prix provisoires dans `src/shared/Config/Chaussures.luau` (T-104 les fixera) : Chaussons 0, Baskets 100, Crampons 600, Sandales 4 000, Bottes de cowboy 25 000 (environ × 6). Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
+- Les chaussures n'agissent pas encore sur le tirage : la capture (T-304) lira `Chaussures.numero(joueur)`. Elles ne donnent plus de bonus d'appel au saut hérité.
+
 ## Les trente paires
 
 Fixées à T-103 (2026-12-01, P2, validées par Loucas). Numérotées de 1 à 30 dans l'ordre du tableau : la paire 3 × (zone − 1) + n est faite pour la sous-zone n de la zone.
