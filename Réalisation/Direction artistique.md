@@ -31,7 +31,7 @@ La simplicité des formes laisse toute la place à deux choses, qui reçoivent l
 | Élément | Ton A | Ton B (damier) | Relevé sur les captures |
 | --- | --- | --- | --- |
 | Sol en herbe (damier accentué) | `#1FD40C` | `#86FF3C` | `#2EF109` / `#5FFE0B` |
-| Sol des enclos (damier accentué) | `#74DC12` | `#C6FF3E` | `#7EEF0A` / `#ADFF0B` |
+| Sol des enclos (plus affiché depuis le 2026-12-02 : on voit le sol du spawn) | `#74DC12` | `#C6FF3E` | `#7EEF0A` / `#ADFF0B` |
 | Murs en terre | `#A16848` | `#7E5543` | `#865439` / `#644234` |
 | Herbe des sommets (comme le sol) | `#1FD40C` | `#86FF3C` | `#7CFA17` / `#A1FF18` |
 | Clôtures en bois | `#C59C59` | — | `#BE9249` |
@@ -58,11 +58,11 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 ## Cabanes des stands
 
 - D'après les captures `inspiration/Capture d'écran 2026-12-02 182037.png` (chaussures) et `182107.png` (vente). Construites par `assets/plans/cabanes.luau` dans l'`Emprise` que `map.luau` pose pour chaque stand ; relancer le script remplace les cabanes sans toucher au reste de la map.
-- Même charpente : quatre poteaux carrés, un comptoir bas sur chacun des quatre côtés (quatre rangs de planches claires, montants et dessus bruns qui débordent), toit en appentis (plus haut au fond) fait de 5 rayures qui vont de l'avant au fond, studs sur toutes les faces. Devant le comptoir, un anneau de 14 tirets en Neon autour d'un disque jaune pâle à moitié transparent (`ZoneInteraction`).
+- Même charpente : quatre poteaux carrés, un comptoir bas sur chacun des quatre côtés (quatre rangs de planches claires, montants et dessus bruns qui débordent), toit en appentis (plus haut au fond) fait de 5 rayures qui vont de l'avant au fond, studs sur toutes les faces. Devant le comptoir, un anneau de 14 tirets en Neon de couleur pure, autour d'un disque de la même couleur en Neon peu opaque (opacité 0,22, `ZoneInteraction`).
 - Version 2 (demande de KHALDI) : traits affinés et cabanes réduites d'un quart (`ECHELLE` = 0,75 sur toutes les cotes). Mesures réelles : poteaux de 1,1 (chaussures) et 1,35 (vente), toit de 1,05 d'épaisseur, comptoirs de 2,7 de haut et 0,6 d'épaisseur.
 - Version 3 (demande de KHALDI) : largeur réduite d'un tiers, comptoirs bas sur les quatre côtés au lieu des murs pleins, « VENDRE » flottant au-dessus du stand de vente.
-- **Chaussures** (9 de large × 9,75 de profondeur, dessous du toit de 7,5 à 9) : store bleu ; le comptoir du fond sert d'étagère, avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan `#33D6FF`, agrandi (échelle 1,1388, 7,7 de diamètre) et collé à la cabane (centre à 1 stud devant, il passe sous le comptoir), d'après la retouche de KHALDI sur l'enclos 3.
-- **Vente** (11 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, vendeur sur une estrade au milieu : un vrai personnage Roblox R6 en skin de noob classique (tête et bras `Bright yellow`, torse `Bright blue`, jambes `Br. yellowish green`, visage souriant par défaut), à la taille d'un joueur, figé, sans nom ni barre de vie ; anneau rouge `#FF2B2B`. Au-dessus du toit, « VENDRE » en FredokaOne blanc cerné de rouge foncé `#7A0A14` : BillboardGui de 9 × 2,25 studs sur une Part invisible `Enseigne`, visible jusqu'à 250 studs.
+- **Chaussures** (9 de large × 9,75 de profondeur, dessous du toit de 7,5 à 9) : store bleu ; le comptoir du fond sert d'étagère, avec trois paires de chaussures en cubes (rouge, verte, jaune) ; anneau cyan fluo `#00F0FF`, agrandi (échelle 1,1388, 7,7 de diamètre) et collé à la cabane (centre à 1 stud devant, il passe sous le comptoir), d'après la retouche de KHALDI sur l'enclos 3.
+- **Vente** (11 × 11,25, dessous du toit de 8,25 à 10,1) : store rouge, vendeur sur une estrade au milieu : un vrai personnage Roblox R6 en skin de noob classique (tête et bras `Bright yellow`, torse `Bright blue`, jambes `Br. yellowish green`, visage souriant par défaut), à la taille d'un joueur, figé, sans nom ni barre de vie ; anneau rouge fluo `#FF1030`. Au-dessus du toit, « VENDRE » en FredokaOne blanc cerné de rouge foncé `#7A0A14` : BillboardGui de 9 × 2,25 studs sur une Part invisible `Enseigne`, visible jusqu'à 250 studs.
 - Dimensions (avant échelle), couleurs et options (étagère, vendeur, enseigne) en tête du script. 70 Parts par stand de chaussures, 61 pour la vente.
 
 ## Clôtures des enclos

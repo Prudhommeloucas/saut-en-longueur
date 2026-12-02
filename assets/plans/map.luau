@@ -33,6 +33,9 @@
 --
 -- Cabanes (2026-12-02, demande de KHALDI) : les stands ne sont plus ici qu'une « Emprise » invisible au sol,
 -- tournée vers l'avant du stand. Lancer ensuite cabanes.luau, qui construit les cabanes dedans.
+-- Puis (d'après les retouches de KHALDI dans Studio) : stands de chaussures reculés de 9 vers l'enclos et
+-- tournés vers -Z (le poste de squat), stand de vente déplacé et tourné vers -X ; le « Sol » des enclos
+-- devient invisible et sans collision (on voit le sol du spawn), mais reste le repère du code.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -99,8 +102,6 @@ local SABLE_BLANC = rgb("#f3ead6")
 
 -- Palette du spawn (version 4, 2026-12-02) : vive, juste un peu moins fluo que les captures
 local PAL = {
-	solEnclosA = rgb("#74dc12"),
-	solEnclosB = rgb("#c6ff3e"),
 	boisCloture = rgb("#c59c59"),
 	boisPanneau = rgb("#c59c59"), -- panneau d'amélioration : couleurs de la clôture Bois (clotures.luau)
 	boisPanneauPoteau = rgb("#b88a4a"),
@@ -347,8 +348,10 @@ do
 		local e = Instance.new("Model")
 		e.Name = "Enclos" .. n
 
-		local sol = bloc(e, "Sol", x, z, EX, EZ, Y, 0.2, PAL.solEnclosA)
-		damier(sol, PAL.solEnclosB, { Enum.NormalId.Top })
+		-- Sol : repère invisible (taille de l'enclos, clôture, promenade des animaux) ; on voit le spawn dessous
+		local sol = bloc(e, "Sol", x, z, EX, EZ, Y, 0.2, BLANC)
+		sol.Transparency = 1
+		sol.CanCollide = false
 		e.PrimaryPart = sol
 		-- Clôture de 4 de haut, avec une entrée de 12 au milieu du côté +X
 		local cote = (EZ - 12) / 2
@@ -390,11 +393,11 @@ do
 		taguer(ps, "PosteSquat", { Enclos = n })
 		ps.Parent = e
 
-		-- Stand de chaussures : devant l'enclos, haut de l'enclos + 28, tourné vers +X
-		-- (visible du seul propriétaire, côté client). Cabane : cabanes.luau.
+		-- Stand de chaussures : contre l'enclos, haut de l'enclos + 28, tourné vers -Z (vers le poste de squat),
+		-- comme KHALDI l'a placé sur l'enclos 3 (visible du seul propriétaire, côté client). Cabane : cabanes.luau.
 		local sc = Instance.new("Model")
 		sc.Name = "StandChaussures"
-		sc.PrimaryPart = emprise(sc, X_POSTES, z + 28, 22, Vector3.xAxis)
+		sc.PrimaryPart = emprise(sc, X_POSTES - 9, z + 28, 22, -Vector3.zAxis)
 		taguer(sc, "StandChaussures", { Enclos = n })
 		sc.Parent = e
 
@@ -410,9 +413,9 @@ do
 	stands.Name = "Stands"
 	local sv = Instance.new("Model")
 	sv.Name = "StandVente"
-	-- Entre les postes et l'aire de saut, du côté +Z de l'ouverture du couloir, tourné vers le centre
-	-- du spawn (-Z). Cabane : cabanes.luau.
-	sv.PrimaryPart = emprise(sv, L_SPAWN - 42, Z_COULOIR + LARGEUR + 22, 28, -Vector3.zAxis)
+	-- Près de l'aire de saut, du côté +Z de l'ouverture du couloir, tourné vers -X (vers les enclos) :
+	-- position choisie par KHALDI dans Studio. Cabane : cabanes.luau.
+	sv.PrimaryPart = emprise(sv, 120.64, 196.74, 28, -Vector3.xAxis)
 	taguer(sv, "StandVente")
 	sv.Parent = stands
 	stands.Parent = map

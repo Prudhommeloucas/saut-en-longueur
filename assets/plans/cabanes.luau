@@ -18,6 +18,8 @@
 -- Version 5 (2026-12-02, d'après la retouche de KHALDI dans Studio sur l'enclos 3) : l'anneau des stands de
 -- chaussures est agrandi (échelle 1,1388) et rapproché de la cabane (centre à 1 stud devant, il passe sous
 -- le comptoir).
+-- Version 6 (2026-12-02, demande de KHALDI) : anneaux plus fluorescents (couleurs pures) et intérieur de
+-- l'anneau de la même couleur, en Neon peu opaque.
 --
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit), après map.luau. Relancer remplace les cabanes.
 -- Chaque Model tagué StandChaussures ou StandVente contient une Part « Emprise » posée par map.luau : carré
@@ -45,7 +47,7 @@ local NOOB = { -- couleurs du noob classique
 	torse = BrickColor.new("Bright blue").Color,
 	jambes = BrickColor.new("Br. yellowish green").Color,
 }
-local SOL_ANNEAU = rgb("#fff3a8")
+local OPACITE_DISQUE = 0.22 -- intérieur de l'anneau : sa couleur, en Neon, presque transparent
 
 local ECHELLE = 0.75 -- taille des cabanes : toutes les cotes sont multipliées par ce nombre
 local H_COMPTOIR = 3.6 -- dessus des comptoirs
@@ -62,7 +64,7 @@ local TIRETS = 14
 local STYLES = {
 	StandChaussures = {
 		store = rgb("#3aa9ee"),
-		anneau = rgb("#33d6ff"),
+		anneau = rgb("#00f0ff"), -- cyan fluo
 		largeur = 12, -- 18 réduit d'un tiers
 		profondeur = 13,
 		poteau = 1.5,
@@ -76,7 +78,7 @@ local STYLES = {
 	},
 	StandVente = {
 		store = rgb("#f0233a"),
-		anneau = rgb("#ff2b2b"),
+		anneau = rgb("#ff1030"), -- rouge fluo
 		largeur = 14.7, -- 22 réduit d'un tiers
 		profondeur = 15,
 		poteau = 1.8,
@@ -195,7 +197,8 @@ local function vendeur(parent, R, y, z)
 	v.Parent = parent
 end
 
--- Anneau de tirets lumineux au sol, centré en (0, zc), et un disque clair dedans : la zone d'interaction
+-- Anneau de tirets lumineux au sol, centré en (0, zc), et un disque de sa couleur, peu opaque, dedans :
+-- la zone d'interaction
 local function anneau(parent, R, zc, rayon, couleur, echelle)
 	local a = Instance.new("Model")
 	a.Name = "Anneau"
@@ -223,9 +226,9 @@ local function anneau(parent, R, zc, rayon, couleur, echelle)
 	zone.CanCollide = false
 	zone.CanQuery = false
 	zone.CastShadow = false
-	zone.Material = Enum.Material.SmoothPlastic
-	zone.Color = SOL_ANNEAU
-	zone.Transparency = 0.55
+	zone.Material = Enum.Material.Neon
+	zone.Color = couleur
+	zone.Transparency = 1 - OPACITE_DISQUE
 	zone.Size = Vector3.new(0.06, 2 * rayon, 2 * rayon)
 	zone.CFrame = R * CFrame.new(0, 0.03, zc) * CFrame.Angles(0, 0, math.pi / 2)
 	zone.Parent = a
