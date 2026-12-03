@@ -10,28 +10,21 @@ Tout le code vit dans `src/` et Rojo l'envoie dans Studio (`default.project.json
 
 | Dépôt | Dans Studio | Contenu |
 | --- | --- | --- |
-| `src/shared/Config/` | `ReplicatedStorage.Shared.Config` | Une table par sujet : `Saut` (distances, retour, pièces par mètre), `Stats` (vitesses, entraînement, formules), `Equipement` (objets de la boutique), `Sons`, `Camera`, `Textes` (tous les textes affichés) |
+| `src/shared/Config/` | `ReplicatedStorage.Shared.Config` | Une table par sujet : `Saut` (jauge, élan, vol, T-303), `Stats` (entraînement, formules de l'ancienne piste), `Equipement` (objets de la boutique), `Sons`, `Camera`, `Textes` (tous les textes affichés) |
 | `src/shared/Remotes.luau` | `ReplicatedStorage.Shared.Remotes` | Liste unique des événements réseau ; le serveur les crée dans `ReplicatedStorage.Remotes`, le client les attend |
 | `src/server/init.server.luau` | `ServerScriptService.Server` | Démarre les services dans l'ordre |
 | `src/shared/Util/Apparence.luau` | `Shared.Util.Apparence` | `appliquerVersion(modele, version)` : couleurs, matière et médaille des versions Argent et Or |
-| `src/server/Services/` | `Server.Services` | `Donnees` (chargement, leaderstats, attributs, sauvegarde), `Personnage` (réglage à l'apparition, objets portés, flammes, traînées), `Index` (album, pages, gemmes et chance), `Compagnons` (inventaire, équipe, bonus, expérience, fusion), `Oeufs` (achat, tirage, éclosion, prompt « Ouvrir » sur chaque `Incubateur` tagué du Workspace, `PolicyService`), `Stats` (vitesse et saut sur la piste), `Entrainement` (zones, × Coachs), `Anneaux` (pièces des anneaux tagués, série), `Saut` (jugement de l'appel, atterrissage détecté par un rayon sous les pieds vers les Parts `Bac`, borne de plausibilité, sauts rares tirés au passage de la planche, × Trésoriers, × saut rare, expérience, effets d'atterrissage, flammes du jetpack dans la limite du carburant compté par le serveur ; `Saut.forcerProchain(player, "Dore")` pour les tests), `Boutique` (stands) |
+| `src/server/Services/` | `Server.Services` | `Donnees` (chargement, leaderstats, attributs, sauvegarde), `Personnage` (réglage à l'apparition, chaussures portées, traînées), `Index` (album, pages, gemmes et chance), `Compagnons` (inventaire, équipe, bonus, expérience, fusion), `Oeufs` (achat, tirage, éclosion, prompt « Ouvrir » sur chaque `Incubateur` tagué du Workspace, `PolicyService`), `Entrainement` (zones, × Coachs), `Saut` (T-303 : distance et point d'atterrissage, traînées, gerbe, retour au spawn, voir [[Saut]]), `Boutique` (stands) |
 | `src/client/init.client.luau` | `StarterPlayerScripts.Client` | Démarre les contrôleurs |
-| `src/client/Controleurs/` | `Client.Controleurs` | `Audio` (son des pièces), `Hud` (écran provisoire créé par le code, à remplacer par T-108/T-109), `Saut` (appel : qualité au décollage, × vitesse verticale ; jetpack, champ de vision, distance en direct), `Compagnons` (affiche les compagnons équipés de chaque joueur, qui suivent en bondissant et sautent avec lui ; dossier local `Workspace.CompagnonsVisibles`) |
+| `src/client/Controleurs/` | `Client.Controleurs` | `Audio` (son des pièces), `Hud` (messages `Notif` et « +1 » d'entraînement, écran provisoire `HudMessages`), `JaugeSaut`, `PanneauPuissance` et `Saut` (mode saut, T-303, voir [[Saut]]), `Compagnons` (affiche les compagnons équipés de chaque joueur, qui suivent en bondissant et sautent avec lui ; dossier local `Workspace.CompagnonsVisibles`) |
 
-Chaque module expose `demarrer()` ; les autres fonctions publiques : `Donnees.estCharge(player)`, `Donnees.donnees(player)` (profil à modifier directement), `Donnees.auChargement(fn)`, `Compagnons.ajouter(player, espece, version?)`, `.retirer`, `.equiper(player, uid, oui)`, `.equiperMeilleurs`, `.multiplicateur(player, role)`, `.gagnerExperience`, `.inventairePlein`, côté joueur `Compagnons.etat()`, `Personnage.equiperVisuels(player)`, `Personnage.activerJetpack(char, actif)`, `Personnage.majTrainees(player, char, surPiste)`, `Hud.majCarburant(fraction)`, `Hud.distanceEnDirect(x)`, `Audio.pieces()`.
+Chaque module expose `demarrer()` ; les autres fonctions publiques : `Donnees.estCharge(player)`, `Donnees.donnees(player)` (profil à modifier directement), `Donnees.auChargement(fn)`, `Compagnons.ajouter(player, espece, version?)`, `.retirer`, `.equiper(player, uid, oui)`, `.equiperMeilleurs`, `.multiplicateur(player, role)`, `.gagnerExperience`, `.inventairePlein`, côté joueur `Compagnons.etat()`, `Personnage.equiperVisuels(player)`, `Personnage.majTrainees(player, char, actives)`, `Saut.distanceDe(player)`, `Map.atterrissage(distance)`, `Map.pointRetour()`, `Audio.pieces()`.
 
 Les valeurs de rebirth et de pets (cubes de couleur) de l'ancien `Config` n'étaient branchées nulle part : supprimées à T-005 (historique git). Les vraies viendront avec [[Compagnons]] et [[Rebirth et talents]].
 
 ## Événements réseau (`Remotes.luau`)
 
-- `SautResultat`, serveur vers joueur : distance, pièces gagnées, record, saut rare (`Dore`, `Legendaire` ou rien), qualité de l'appel (`Parfait`, `Bon`, `Correct`, `Mordu` ou rien).
-- `Appel`, joueur vers serveur : position X au décollage, vérifiée par le serveur (T-101). Réglages dans `Config/Saut` (`APPEL_QUALITES`, `APPEL_MORDU`, `APPEL_MORDU_MAX`, marges, `APPEL_VALIDITE`).
-- `Reception`, joueur vers serveur : premier nouvel appui sur Saut pendant la descente au-dessus du sable (un seul essai par saut, T-103). Le serveur note l'heure d'arrivée ; la réception est réussie si l'atterrissage arrive dans les 0,3 s (+ 0,08 s de tolérance). Réglages `RECEPTION_*`, `PARFAIT_MULTIPLICATEUR`, `SERIE_*` et `bonusMaitrise` dans `Config/Saut`. `SautResultat` reçoit un 6e argument `maitrise = { reception, parfait, serie, bonus }`.
-- Attribut `Serie` sur le Player : sauts parfaits consécutifs (non sauvegardé ; `Saut.serieDe(player)` côté serveur).
-- `JetpackEtat`, joueur vers serveur : début et fin de la poussée ; le serveur allume les flammes pour que tout le monde les voie. Depuis T-102, le serveur additionne le temps annoncé et coupe les flammes au-delà de `carburant` + `JETPACK_TOLERANCE` (0,3 s) ; le compte repart au sol. Vol : `ATTERRISSAGE_MARGE`, `BORNE_MARGE`, `BORNE_PLUS` et `porteeMax` dans `Config/Saut`, `Anneaux.pousseeDuSaut(player)` pour la borne.
-- `AnneauTraverse`, serveur vers joueur : pièces de l'anneau, nombre d'anneaux de la série. La poussée est appliquée par le contrôleur `Saut` du joueur.
-- Attribut `SautRare` sur le Player : le saut rare tiré pour le saut en cours (vide sinon).
-- Attribut `Appel` sur le Player : qualité de l'appel du saut en cours (vide sinon). Attribut `BonusZoneParfait` (mètres) : élargit la zone Parfait ; à poser par les talents (T-402), lu dès maintenant.
+- Saut (T-303) : `LancerSaut`, `SautDepart`, `ChoisirPuissance`, voir [[Contrats]]. L'ancien saut (appel, réception, jetpack, sauts rares, `SautResultat`) a été retiré le 2026-12-03.
 - `Notif`, serveur vers joueur : message de la boutique.
 - `CompagnonsEtat`, serveur vers joueur : inventaire complet (`liste`, `equipes`, `emplacements`, `inventaireMax`), à chaque changement.
 - `EquiperCompagnon` (uid, oui/non) et `EquiperMeilleurs`, joueur vers serveur : vérifiés et limités à une demande toutes les 0,2 s.
@@ -56,6 +49,5 @@ Les effets visuels et les sons sont décrits dans [[Décor et effets]].
 ## Points à connaître
 
 - La map est encore lue par ses noms (`Map.Sable`, `Map.Entrainement.ZoneSquat`, `Map.Boutique.Stand<objet>`) : T-008 passera aux tags.
-- La distance est calculée par le serveur à partir de la position du personnage au moment où il touche le sable. Le client n'envoie jamais de distance.
-- Le jetpack est piloté côté client (il modifie la vitesse verticale du personnage). Un tricheur pourrait en abuser, il n'y a pas de contrôle serveur pour l'instant.
+- La distance du saut est décidée par le serveur (puissance choisie) ; le client ne fait que jouer le vol jusqu'au point donné.
 - La sauvegarde utilise le DataStore `SautEnLongueur_v1`. Si le chargement échoue, le joueur n'est pas sauvegardé, pour ne pas écraser ses données.

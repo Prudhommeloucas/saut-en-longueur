@@ -7,9 +7,8 @@ local ORDRE = {
 	"Index", -- album des espèces trouvées
 	"Compagnons", -- inventaire, équipe, bonus, niveaux, fusion
 	"Oeufs", -- achat et éclosion des œufs
-	"Stats", -- vitesse et saut selon la zone
 	"Entrainement", -- gains dans les zones d'entraînement
-	"Saut", -- mesure du saut, sauts rares, effets, jetpack
+	"Saut", -- saut : distance, atterrissage, traînées, retour au spawn ; puissance max et choisie
 	"Boutique", -- stands d'achat
 	"Enclos", -- attribution des enclos, niveaux, clôtures, panneau d'amélioration
 	"Chaussures", -- achat et port des paires au stand de chaussures de son enclos

@@ -37,7 +37,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-300 Tri du code hérité (2026-12-01, P2)
 - [x] T-301 Sauvegarde reprise du jeu terminé (2026-12-02, P1 ; [[Sauvegarde]])
 - [ ] T-302 Squats
-- [ ] T-303 Saut
+- [x] T-303 Saut (2026-12-03, P1 ; jauge à effet fictif D-27, ancien saut retiré ; animation « jauge » laissée à T-407)
 - [ ] T-304 Capture
 - [ ] T-305 Enclos (niveaux, clôtures, panneau d'amélioration et attribution faits, P1, 2026-12-02 ; reste après T-304 : pose, revenus, hors ligne, vente)
 - [ ] T-306 Boutique (partie chaussures faite, P1, 2026-12-02 : achat et port au stand ; reste : charges)

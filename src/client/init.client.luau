@@ -5,7 +5,9 @@ require(script:WaitForChild("Interface")).demarrer()
 local ORDRE = {
 	"Audio", -- sons d'interface
 	"Hud", -- affichage : stats, distance, messages
-	"Saut", -- jetpack, caméra, distance en direct
+	"JaugeSaut", -- jauge du mode saut (effet fictif)
+	"PanneauPuissance", -- réglage de la puissance du saut (provisoire)
+	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
 	"Rythme", -- entraînement actif : cercle et appuis
 	"Compagnons", -- compagnons qui suivent les joueurs

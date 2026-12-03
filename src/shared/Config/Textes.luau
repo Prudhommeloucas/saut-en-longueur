@@ -1,12 +1,6 @@
 -- Tous les textes affichés aux joueurs, en français (base de la traduction).
 -- Les %s sont remplacés par string.format.
 return {
-	STAT_PUISSANCE = "Puissance : %s",
-	STAT_VITESSE = "Vitesse : %s",
-	AIDE_JETPACK = "JETPACK : maintiens Saut en l'air",
-	DISTANCE = "%.1f m",
-	NOUVEAU_RECORD = "NOUVEAU RECORD !  ",
-	GAIN_PIECES = "+%s pièces",
 	GAIN_STAT = "+%s",
 	STAND_PRIX = "%s : %s pièces",
 	BOUTIQUE_DEJA = "Tu as déjà : %s",
@@ -32,21 +26,6 @@ return {
 	OBJET_NIVEAU_MAX = "%s est déjà au niveau maximum",
 	OBJET_RIEN_A_AMELIORER = "Tu ne portes encore rien de cette famille",
 	OBJET_PORTE = "Tu portes : %s",
-	SAUT_RARE_Dore = "SAUT DORÉ !",
-	SAUT_RARE_Legendaire = "SAUT LÉGENDAIRE !",
-	RESULTAT_RARE = "%s × %s  ",
-	APPEL_Parfait = "PARFAIT !",
-	APPEL_Bon = "BON",
-	APPEL_Correct = "CORRECT",
-	APPEL_Mordu = "MORDU !",
-	RESULTAT_RECEPTION = "Réception réussie : +%s %%\n",
-	RESULTAT_RECEPTION_RATEE = "Réception ratée\n",
-	RESULTAT_PARFAIT = "SAUT PARFAIT ! × %s\n",
-	RESULTAT_SERIE = "Série de %s : +%s %%\n",
-	SERIE = "Série × %s",
-	SAUT_REFUSE = "Saut refusé : distance impossible.",
-	RESULTAT_APPEL = "Appel %s · puissance × %s\n",
-	ANNONCE_LEGENDAIRE = "%s vient de faire un SAUT LÉGENDAIRE !",
 	ECRAN_INVENTAIRE = "%s / %s",
 	ECRAN_EQUIPE = "Équipe %s / %s",
 	ECRAN_NIVEAU = "Niv. %s",
@@ -89,4 +68,12 @@ return {
 	CHAUSSURES_PORTEE_NOTIF = "Tu portes : %s",
 	CHAUSSURES_AVANT = "Achète d'abord : %s",
 	CHAUSSURES_LOIN = "Va sur l'anneau de ton stand de chaussures pour acheter.",
+	SAUT_CONSIGNE = "Clique pour sauter !", -- jauge du saut (T-303)
+	SAUT_CONSIGNE_TACTILE = "Touche l'écran pour sauter !",
+	SAUT_BONUS = "+%d",
+	SAUT_PARFAIT = "Parfait !",
+	PUISSANCE_REGLAGE = "Puissance : %s / %s", -- panneau de puissance (provisoire, T-303)
+	PUISSANCE_MAX = "MAX",
+	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
+	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
 }

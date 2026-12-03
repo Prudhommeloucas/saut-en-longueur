@@ -57,31 +57,41 @@ local function memoriser(cle: string, valeur: any?): any?
 	return connu[cle]
 end
 
--- X de la ligne d'appel : bord avant (côté sable) de la planche ; la distance se mesure à partir d'ici
-function Map.ligneX(monde: number?): number?
-	monde = monde or MONDE_PAR_DEFAUT
-	local planche = Map.premier("PlancheAppel", monde) :: BasePart?
-	return memoriser("ligne" .. monde, planche and planche.Position.X + planche.Size.X / 2)
-end
-
--- X du début de la piste d'élan : au-delà, les bonus de vitesse et de saut s'appliquent
-function Map.debutPisteX(monde: number?): number?
-	monde = monde or MONDE_PAR_DEFAUT
-	local piste = Map.premier("Piste", monde) :: BasePart?
-	return memoriser("debut" .. monde, piste and piste.Position.X - piste.Size.X / 2)
-end
-
--- Point de retour après un saut, repéré depuis le début de la piste : « avance » studs le long de la piste
--- (négatif = avant son début, sur la place), « cote » studs sur le côté de son axe (+Z), au-dessus de son sol
-function Map.retourPiste(monde: number?, avance: number, cote: number, hauteur: number): Vector3?
-	monde = monde or MONDE_PAR_DEFAUT
-	local piste = Map.premier("Piste", monde) :: BasePart?
-	if not piste then
-		return connu["retour" .. monde]
+-- Saut (T-303) -------------------------------------------------------------
+-- Point au sol où atterrit un saut de « distance » studs depuis la ligne de départ (bord +X de l'aire de saut),
+-- dans l'axe de l'aire, sur la sous-zone qu'il touche (au-delà de la dernière : au bout de celle-ci).
+-- Renvoie aussi la Part de la sous-zone (attributs Zone et SousZone). nil si l'aire n'est pas chargée.
+function Map.atterrissage(distance: number): (Vector3?, BasePart?)
+	local aire = Map.premier("AireSaut") :: BasePart?
+	if not aire then
+		return nil, nil
 	end
-	local p = piste.Position
-	local point = Vector3.new(p.X - piste.Size.X / 2 + avance, p.Y + piste.Size.Y / 2 + hauteur, p.Z + cote)
-	return memoriser("retour" .. monde, point)
+	local x = aire.Position.X + aire.Size.X / 2 + distance
+	local cible, derniere, finDerniere = nil, nil, -math.huge
+	for _, sz in Map.tous("SousZone") do
+		if sz:IsA("BasePart") then
+			local debut, fin = sz.Position.X - sz.Size.X / 2, sz.Position.X + sz.Size.X / 2
+			if x >= debut and x < fin then
+				cible = sz
+			end
+			if fin > finDerniere then
+				derniere, finDerniere = sz, fin
+			end
+		end
+	end
+	if not cible then
+		if not derniere then
+			return nil, nil
+		end
+		cible, x = derniere, math.min(x, finDerniere - 2)
+	end
+	return Vector3.new(x, cible.Position.Y + cible.Size.Y / 2, aire.Position.Z), cible
+end
+
+-- Point au sol où le joueur revient après un saut (Part RetourSpawn), nil si elle n'est pas chargée
+function Map.pointRetour(): Vector3?
+	local retour = Map.premier("RetourSpawn") :: BasePart?
+	return memoriser("pointRetour", retour and retour.Position + Vector3.new(0, retour.Size.Y / 2, 0))
 end
 
 return Map

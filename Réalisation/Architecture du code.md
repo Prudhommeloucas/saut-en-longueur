@@ -52,10 +52,10 @@ Trié à T-300 (2026-12-01, P2). Les modules retirés sont partis du dépôt (on
 | Service `Donnees` | Remplacé à T-301 par le code du jeu terminé ([[Sauvegarde]]) ; ProfileStore et Wally ne servent plus |
 | Service `Boutique` | Réécrire : chaussures, charges, agrandissements |
 | Services `Compagnons`, `Oeufs`, `Index` ; contrôleurs `Compagnons`, `EcranCompagnons`, `EcranEclosion`, `EcranOeuf` | Adapter : animaux, tirage, révélation, index |
-| Services `Entrainement`, `Stats`, `Personnage` ; contrôleur `Rythme` | Adapter : squats, niveaux, pastille de bonus |
+| Services `Entrainement`, `Personnage` ; contrôleur `Rythme` | Adapter : squats, niveaux, pastille de bonus. Service `Stats` (vitesse sur la piste) retiré à T-303 |
 | Service et contrôleur `Saut` | Réécrire : jauge et vol calculé |
 | Services `Anneaux`, `Paliers`, `Recompenses` ; contrôleurs `Paliers`, `Recompenses`, `Cadeau`, `TableauQuetes`, `BoutiqueProvisoire` ; `Config/Paliers`, `Config/Recompenses` | **Retirés à T-300**, avec leurs appels (garde de la boutique et des œufs, boosts, quêtes comptées), l'invite du magasin, 9 événements réseau et leurs textes |
-| Contrôleur `Hud` | À retirer avec l'ancien contrôleur `Saut` à T-303 : ce dernier l'appelle à chaque image (carburant, distance, appel) |
+| Contrôleur `Hud` | Réduit à T-303 aux messages `Notif` et aux « +1 » d'entraînement (écran `HudMessages`) ; à refaire avec le HUD (T-307) |
 | `Config/*` | Réécrire avec les valeurs du nouveau jeu |
 
 Profil repris à zéro à T-301 (nouveau magasin, version 1) : les champs des services retirés (quêtes, paliers) sont partis ; ceux des services hérités encore en place (`compagnons`, `equipement`, `gemmes`, `index`) restent jusqu'à leur réécriture. Chaque tâche ajoute ses clés au modèle ([[Sauvegarde]]).

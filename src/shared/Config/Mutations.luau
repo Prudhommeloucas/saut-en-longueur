@@ -11,7 +11,8 @@ Mutations.LISTE = {
 	{ id = "Galaxie", nom = "Galaxie", chance = 0.0005, valeur = 25, revelation = "grande" },
 }
 
--- Saut parfait (haut de la jauge, voir Config/Saut) : chances de mutation multipliées par
+-- Saut parfait (haut de la jauge, voir Config/Saut) : chances de mutation multipliées par…
+-- Plus utilisé depuis D-27 (jauge à effet fictif) : garder ou retirer à T-304.
 Mutations.BONUS_PARFAIT = 1.5
 
 return Mutations

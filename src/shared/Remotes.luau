@@ -4,18 +4,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local EVENEMENTS = {
-	-- serveur → joueur : (metres: number, gain: number, estRecord: boolean, rare: string?, appel: string?)
-	-- rare = "Dore", "Legendaire" ou nil ; appel = "Parfait", "Bon", "Correct", "Mordu" ou nil (pas d'appel)
-	-- 6e argument (T-103) : maitrise = { reception: boolean, parfait: boolean, serie: number, bonus: number }
-	"SautResultat",
-	-- joueur → serveur : () nouvel appui sur Saut pendant la descente, l'essai de réception
-	"Reception",
-	-- joueur → serveur : (x: number) le joueur vient de décoller, à cette position X ; le serveur la vérifie et juge l'appel
-	"Appel",
+	-- joueur → serveur : () clic sur la jauge du saut (T-303)
+	"LancerSaut",
+	-- serveur → joueur : (arrivee: Vector3?, distance: number?) point au sol où le saut atterrit ; nil : lancer refusé
+	"SautDepart",
+	-- joueur → serveur : (puissance: number) puissance choisie au panneau ; au maximum ou plus : toujours le maximum
+	"ChoisirPuissance",
 	-- serveur → joueur : (message: string)
 	"Notif",
-	-- joueur → serveur : (actif: boolean), vrai quand la poussée du jetpack démarre
-	"JetpackEtat",
 	-- serveur → joueur : (etat: { liste = { [uid] = {espece, version, niveau, xp} }, equipes = {uid}, emplacements, inventaireMax })
 	"CompagnonsEtat",
 	-- joueur → serveur : (uid: string, equipe: boolean)

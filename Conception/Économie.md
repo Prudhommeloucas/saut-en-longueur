@@ -45,7 +45,7 @@ Pendant la première heure, jamais plus de 5 min sans achat. À vérifier en jou
 ## Méthode d'équilibrage
 
 - `outils/equilibrage/progression.py` (T-104) : modèle de tout le jeu en Python (bibliothèque standard), avec joueurs automatiques. Il donne les tables de [[Progression]] ; on le relance après chaque changement d'une valeur de `Config`.
-- Les outils de l'ancien projet restent dans `outils/` : `simulation.luau` (joueur automatique dans Studio, avec les vrais modules de `Config`) et `tableur.py` (classeur `.xlsx` et courbe). Ils seront adaptés au nouveau jeu à T-308 pour vérifier le code réel contre le modèle.
+- Les outils de l'ancien projet restent dans `outils/` : `simulation.luau` (joueur automatique dans Studio, avec les vrais modules de `Config`) et `tableur.py` (classeur `.xlsx` et courbe). Ils seront adaptés au nouveau jeu à T-308 pour vérifier le code réel contre le modèle. Depuis le retrait de l'ancien saut (2026-12-03), `simulation.luau` ne tourne plus : il lisait `Saut.portee` et `APPEL_QUALITES`.
 
 ## Grands nombres
 

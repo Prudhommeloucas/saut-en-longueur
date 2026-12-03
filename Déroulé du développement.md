@@ -73,7 +73,7 @@ Aucun code dans cette phase.
 | T-306 | Boutique : chaussures, charges, places d'enclos | M | T-305 | Chaque achat marche et se sauvegarde |
 | T-307 | Écrans provisoires, sans style, pour jouer la boucle | M | T-302 à T-306 | La boucle se joue sans la barre de commande |
 | T-308 | Adapter la simulation et le tableur, régler les valeurs ([[Économie]]) | M | T-307 | Rythme visé tenu à 20 % près |
-| T-309 | Retirer ce qui reste de l'ancien jeu (D-31) : services `Compagnons`, `Oeufs`, `Index`, `Stats`, `Boutique` (propulseur, tenue), `Equipement`, `Mondes`, contrôleurs et événements réseau liés ; sauvegarde en version 2 (migration qui retire `compagnons`, `equipement`, `gemmes`, `oeufsOuverts`) ; pièces en NumberValue (D-28) ; `Util/Nombres` en K, M, B, T, Qa, Qi (D-30) | M | T-303 | Le jeu se lance sans erreur, sans aucun module hérité ; un ancien profil se charge |
+| T-309 | Retirer ce qui reste de l'ancien jeu (D-31) : services `Compagnons`, `Oeufs`, `Index`, `Boutique` (propulseur, tenue), `Equipement`, `Mondes`, contrôleurs et événements réseau liés ; sauvegarde en version 2 (migration qui retire `compagnons`, `equipement`, `gemmes`, `oeufsOuverts`) ; pièces en NumberValue (D-28) ; `Util/Nombres` en K, M, B, T, Qa, Qi (D-30) | M | T-303 | Le jeu se lance sans erreur, sans aucun module hérité ; un ancien profil se charge |
 
 ## Phase 4 — Animaux, effets, sons
 
