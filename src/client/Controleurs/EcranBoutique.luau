@@ -22,7 +22,7 @@ local TAS = {
 	{ rangees = { 1 }, taille = 72 },
 	{ rangees = { 2, 1 }, taille = 50 },
 	{ rangees = { 3, 2, 1 }, taille = 40 },
-	{ rangees = { 4, 3, 2, 1 }, taille = 33 },
+	{ rangees = { 6, 5, 4, 3, 2, 1 }, taille = 24 },
 }
 local TAS_LARGEUR, TAS_HAUTEUR, TAS_BAS = 116, 84, 90 -- zone du tas dans la carte (bas à 90 points du haut)
 

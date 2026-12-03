@@ -57,8 +57,8 @@ local FROID = Color3.new(0.8, 0.83, 0.95) -- bas des fonds sombres
 
 local INCLINAISON = 20 -- degrés du rayon de l'éclat
 local PROJECTEUR_TOUR = 9 -- secondes par tour
--- Huit faisceaux fins au centre, plus larges en s'effaçant (assets/images/interface/projecteur, registre des images)
-local IMAGE_PROJECTEUR = "rbxassetid://108532192649722"
+-- Dix faisceaux fins au centre, plus larges en s'effaçant (assets/images/interface/projecteur, registre des images)
+local IMAGE_PROJECTEUR = "rbxassetid://94315468047336"
 
 local survolsBranches = setmetatable({}, { __mode = "k" })
 local tournent = setmetatable({}, { __mode = "k" })
@@ -243,7 +243,7 @@ local function projecteur(carte: GuiObject, nomCible: string, z: number)
 	local p = carte:FindFirstChild("Projecteur")
 	if not p then
 		local a, t = cible.AnchorPoint, cible.Size
-		local cote = math.max(t.X.Offset, t.Y.Offset) * 1.7
+		local cote = math.max(t.X.Offset, t.Y.Offset) * 1.3
 		p = nouveau("Frame", {
 			Name = "Projecteur",
 			AnchorPoint = Vector2.new(0.5, 0.5),

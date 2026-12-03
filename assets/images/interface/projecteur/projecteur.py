@@ -1,5 +1,5 @@
 # Faisceaux du projecteur de la boutique (2026-12-04, P1) : écrit projecteur.png (512 × 512, blanc sur fond
-# transparent). Huit faisceaux partent du centre : fins au départ, ils s'élargissent en s'effaçant vers le bord.
+# transparent). Dix faisceaux partent du centre : fins au départ, ils s'élargissent en s'effaçant vers le bord.
 # Le jeu fait tourner l'image (Lumiere.luau) et la teinte par ImageColor3 si besoin.
 # Lancer : python projecteur.py (Pillow et numpy).
 import math
@@ -10,7 +10,7 @@ from PIL import Image, ImageFilter
 
 TAILLE = 512
 SUR = 2  # suréchantillonnage, pour des bords doux
-FAISCEAUX = 8
+FAISCEAUX = 10
 DEPART = 0.1  # rayon où naît un faisceau (part du rayon de l'image)
 DEMI_ANGLE_DEPART, DEMI_ANGLE_FIN = math.radians(1.2), math.radians(8.5)  # largeur au départ et au bout
 OPACITE = 1.0
