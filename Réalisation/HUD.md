@@ -47,11 +47,14 @@ Pour sortir du gris monochrome, `Lumiere` (client, lancé par `Interface.demarre
 
 - **Accent** : chaque écran prend la couleur de son bandeau (rouge pour le réglage de la puissance, bleu doux pour le HUD) ; les boutons Index, Boutique et Animaux prennent celle de la fenêtre qu'ils ouvrent.
 - **Fenêtre** (`Cadre` dans `Groupe`, ou `Fenetre` avec un `Bandeau`) : halo de l'accent autour qui respire (2,4 s), voile de l'accent en haut et de sa teinte voisine en bas, fond qui fraîchit vers le bas, liseré de lumière à l'intérieur du contour.
-- **Bandeau** : reflet en haut, rayon de lumière qui le traverse toutes les 4 à 5 s, titre légèrement teinté.
-- **Fonds sombres** (cartes, pastilles, cases, boutons du HUD) : voile à peine teinté de l'accent, reflet discret ; rayon lent sur Index, Boutique et Animaux.
-- **Fonds colorés** (boutons d'action, lots, étiquettes) : reflet brillant en haut, rayon au survol. Les fonds blancs ou crème ne changent pas.
-- Les calques ajoutés s'appellent `Reflet`, `Teinte`, `Balayage` (`Rayon`), `Bord`, `Lueur` (`Couche`). Ils prennent le ZIndex de leur objet et son contenu passe un cran au-dessus : un enfant dont le ZIndex est plus bas que celui de son parent est dessiné sous le fond du parent.
-- À savoir : un `UIGradient` en bande étroite, ou sur un petit cadre, s'efface presque entièrement à l'affichage ; le rayon est donc fait de trois bandes pleines semi-transparentes.
+- **Rayon de lumière** (2026-12-04) : deux bandes blanches nettes, une large et une fine, inclinées de 20°, qui traversent l'objet de gauche à droite ; rognées par un `CanvasGroup` aux coins arrondis de l'objet, cachées entre deux passages.
+- **Bandeau** : reflet en haut, rayon qui le traverse toutes les 4 à 5 s, titre légèrement teinté.
+- **Fonds sombres** (cartes, pastilles, cases, boutons du HUD) : voile à peine teinté de l'accent, reflet discret.
+- **HUD** : seul le bouton Boutique a un rayon, toutes les 5 à 6 s ; aucun rayon au survol dans le HUD (choix de KHALDI).
+- **Fonds colorés** (boutons d'action, lots, étiquettes) : reflet brillant en haut, rayon au survol (hors HUD). Les fonds blancs ou crème ne changent pas.
+- **Projecteur de la Boutique** (2026-12-04) : quatre barres de lumière blanche qui passent par le centre et s'effacent vers leurs bouts, avec un cœur lumineux, tournent (un tour en 9 s) derrière l'icône de chaque lot et le rond de chaque passe.
+- Les calques ajoutés s'appellent `Reflet`, `Teinte`, `Balayage` (`Rayon`), `Bord`, `Lueur` (`Couche`), `Projecteur` (`Faisceau`). Ils prennent le ZIndex de leur objet et son contenu passe au-dessus, **avec tous ses descendants** : un enfant dont le ZIndex est plus bas que celui de son parent est dessiné sous le fond du parent.
+- À savoir : un `UIGradient` en bande étroite, ou sur un petit cadre, s'efface presque entièrement à l'affichage (le rayon est donc fait de bandes pleines) ; `ClipsDescendants` ne suit ni les coins arrondis ni les objets tournés (d'où le `CanvasGroup`) ; un parent tourné ne fait pas tourner ses enfants (chaque bande et chaque faisceau tourne lui-même).
 
 ## Formes
 

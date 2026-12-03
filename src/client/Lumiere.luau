@@ -6,7 +6,9 @@
 --   bas, fond qui fraîchit vers le bas.
 --   Bandeau : reflet en haut, éclat de lumière qui le traverse de temps en temps, titre légèrement teinté.
 --   Fonds sombres (cartes, pastilles, cases, boutons du HUD) : voile à peine teinté, reflet discret en haut.
---   Fonds colorés (boutons, lots, étiquettes) : reflet brillant en haut, éclat au survol.
+--   Fonds colorés (boutons, lots, étiquettes) : reflet brillant en haut, éclat au survol (pas dans le HUD).
+--   HUD : seul le bouton Boutique a un éclat, qui repasse régulièrement.
+--   Boutique : projecteur qui tourne derrière l'icône de chaque lot et de chaque passe.
 local TweenService = game:GetService("TweenService")
 
 local Lumiere = {}
@@ -32,16 +34,35 @@ local ACCENTS_BOUTONS = {
 	Boutique = Color3.fromHex("FF8A1A"),
 	Animaux = Color3.fromHex("D63AD9"),
 }
+-- Écrans du HUD : pas d'éclat au survol, seulement l'éclat régulier des boutons de ECLATS_HUD
+local HUD = { HudPrincipal = true, BarreSacADos = true }
+local ECLATS_HUD = { Boutique = true }
+-- Cartes de la boutique avec un projecteur derrière l'objet nommé (modèles et clones)
+local PROJECTEURS = { ModeleLot = "Icone", Lot = "Icone", ModelePasse = "Rond", Passe = "Rond" }
 local FENETRES = { Cadre = true, Fenetre = true }
 local IGNORES = { Trait = true, TraitGauche = true, TraitDroit = true, Curseur = true, Bas = true }
-local AJOUTS = { Reflet = true, Balayage = true, Rayon = true, Teinte = true, Lueur = true, Couche = true, Bord = true }
+local AJOUTS = {
+	Reflet = true,
+	Balayage = true,
+	Rayon = true,
+	Teinte = true,
+	Lueur = true,
+	Couche = true,
+	Bord = true,
+	Projecteur = true,
+	Faisceau = true,
+}
 
 local BLANC = Color3.new(1, 1, 1)
 local FROID = Color3.new(0.8, 0.83, 0.95) -- bas des fonds sombres
 
 local LUEUR_TAILLE, LUEUR_COUCHES = 26, 8
+local INCLINAISON = 20 -- degrés du rayon de l'éclat
+local PROJECTEUR_TOUR, PROJECTEUR_FAISCEAUX = 9, 4 -- secondes par tour, barres (deux faisceaux chacune)
 
 local survolsBranches = setmetatable({}, { __mode = "k" })
+local tournent = setmetatable({}, { __mode = "k" })
+local jetons = setmetatable({}, { __mode = "k" })
 local boucles = setmetatable({}, { __mode = "k" })
 
 local function nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
@@ -74,7 +95,7 @@ end
 
 -- ZIndex des calques posés sur le fond de l'objet. Un enfant dont le ZIndex est plus bas que celui de son parent est
 -- dessiné sous le fond du parent : les calques prennent le ZIndex de l'objet, et son contenu est décalé au-dessus
--- (de la même valeur pour tous, l'ordre entre eux ne change pas).
+-- (de la même valeur pour tout le contenu et ses descendants, l'ordre entre eux ne change pas).
 local function zDessous(o: GuiObject): number
 	local z = o.ZIndex
 	local min = math.huge
@@ -84,9 +105,16 @@ local function zDessous(o: GuiObject): number
 		end
 	end
 	if min <= z then
+		-- chaque enfant monte avec tous ses descendants : un descendant resté plus bas passerait sous le fond
+		local d = z + 1 - min
 		for _, e in o:GetChildren() do
 			if e:IsA("GuiObject") and not AJOUTS[e.Name] then
-				e.ZIndex += z + 1 - min
+				e.ZIndex += d
+				for _, sous in e:GetDescendants() do
+					if sous:IsA("GuiObject") then
+						sous.ZIndex += d
+					end
+				end
 			end
 		end
 	end
@@ -118,50 +146,65 @@ local function reflet(o: GuiObject, force: number, z: number)
 	nouveau("UIGradient", { Rotation = 90, Transparency = transparence({ { 0, 1 - force }, { 1, 1 } }) }, f)
 end
 
--- Éclat : rayon de lumière qui traverse l'objet de gauche à droite, rogné par un cadre qui coupe ce qui dépasse.
--- Le rayon est fait de trois bandes blanches superposées, de plus en plus étroites (opacité au centre : force) : un
--- dégradé sur un petit cadre ou en bande étroite s'efface presque entièrement à l'affichage.
+-- Éclat : rayon de lumière incliné qui traverse l'objet de gauche à droite. Il est rogné par un CanvasGroup aux
+-- coins de l'objet (ClipsDescendants ne suit pas les coins arrondis ni les objets tournés), caché entre deux passages.
+-- Le rayon est fait de deux bandes pleines aux bords nets, une large et une fine : un dégradé sur un petit cadre ou en
+-- bande étroite s'efface presque entièrement à l'affichage.
 local function balayage(o: GuiObject, largeur: number, force: number, z: number): Frame
 	local f = o:FindFirstChild("Balayage")
 	if not f then
-		f = nouveau("Frame", {
+		f = nouveau("CanvasGroup", {
 			Name = "Balayage",
 			Size = UDim2.fromScale(1, 1),
 			BackgroundTransparency = 1,
-			ClipsDescendants = true,
+			Visible = false,
 			ZIndex = z,
 		}, o)
+		nouveau("UICorner", { CornerRadius = rayonDe(o) }, f)
 		local rayon = nouveau("Frame", {
 			Name = "Rayon",
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(-largeur, 0.5),
+			Position = UDim2.fromScale(-1, 0.5),
 			Size = UDim2.fromScale(largeur, 1),
 			BackgroundTransparency = 1,
-			ZIndex = z,
 		}, f)
-		local t = (1 - force) ^ (1 / 3)
-		for _, l in { 1, 0.6, 0.25 } do
+		for _, bande in { { 0.36, 0.62, 1 - force }, { 0.9, 0.16, 1 - force * 0.75 } } do
 			nouveau("Frame", {
 				Name = "Couche",
 				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromScale(l, 1),
+				Position = UDim2.fromScale(bande[1], 0.5),
+				Size = UDim2.fromScale(bande[2], 3),
+				Rotation = INCLINAISON, -- chaque bande tourne : un parent tourné ne fait pas tourner ses enfants
 				BackgroundColor3 = BLANC,
-				BackgroundTransparency = t,
+				BackgroundTransparency = bande[3],
 				BorderSizePixel = 0,
-				ZIndex = z,
 			}, rayon)
 		end
 	end
-	return (f :: Frame):FindFirstChild("Rayon") :: Frame
+	return (f :: CanvasGroup):FindFirstChild("Rayon") :: Frame
 end
 
 local function eclat(rayon: Frame, duree: number)
-	local l = rayon.Size.X.Scale
-	rayon.Position = UDim2.fromScale(-l, 0.5)
-	TweenService:Create(rayon, TweenInfo.new(duree, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
-		Position = UDim2.fromScale(1 + l, 0.5),
-	}):Play()
+	local groupe = rayon.Parent :: CanvasGroup
+	local taille = groupe.AbsoluteSize
+	if taille.X <= 0 then
+		return
+	end
+	-- au départ et à l'arrivée, le rayon incliné est tout entier hors de l'objet
+	local marge = rayon.Size.X.Scale + taille.Y * math.tan(math.rad(INCLINAISON)) / taille.X
+	local jeton = {}
+	jetons[rayon] = jeton
+	rayon.Position = UDim2.fromScale(-marge, 0.5)
+	groupe.Visible = true
+	local t = TweenService:Create(rayon, TweenInfo.new(duree, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), {
+		Position = UDim2.fromScale(1 + marge, 0.5),
+	})
+	t.Completed:Connect(function()
+		if jetons[rayon] == jeton then
+			groupe.Visible = false
+		end
+	end)
+	t:Play()
 end
 
 -- Éclat qui repasse régulièrement tant que l'écran est affiché
@@ -174,7 +217,7 @@ local function eclatRegulier(rayon: Frame, ecran: ScreenGui, pause: number)
 		task.wait(math.random() * pause)
 		while rayon.Parent do
 			if ecran.Enabled then
-				eclat(rayon, 1)
+				eclat(rayon, 0.9)
 			end
 			task.wait(pause + math.random())
 		end
@@ -187,8 +230,74 @@ local function eclatAuSurvol(b: GuiButton, rayon: Frame)
 	end
 	survolsBranches[b] = true
 	b.MouseEnter:Connect(function()
-		eclat(rayon, 0.5)
+		eclat(rayon, 0.45)
 	end)
+end
+
+-- Projecteur : faisceaux de lumière qui tournent derrière l'objet nommé de la carte. Chaque barre passe par le
+-- centre (deux faisceaux) et s'efface vers ses bouts ; toutes tournent autour du même centre.
+local function projecteur(carte: GuiObject, nomCible: string, z: number)
+	local cible = carte:FindFirstChild(nomCible)
+	if not (cible and cible:IsA("GuiObject")) then
+		return
+	end
+	local p = carte:FindFirstChild("Projecteur")
+	if not p then
+		local a, t = cible.AnchorPoint, cible.Size
+		local cote = math.max(t.X.Offset, t.Y.Offset) * 1.45
+		p = nouveau("Frame", {
+			Name = "Projecteur",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = cible.Position + UDim2.new(
+				t.X.Scale * (0.5 - a.X),
+				t.X.Offset * (0.5 - a.X),
+				t.Y.Scale * (0.5 - a.Y),
+				t.Y.Offset * (0.5 - a.Y)
+			),
+			Size = UDim2.fromOffset(cote, cote),
+			BackgroundTransparency = 1,
+			ZIndex = z,
+		}, carte)
+		-- cœur lumineux
+		local coeur = nouveau("Frame", {
+			Name = "Faisceau",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(0.62, 0.62),
+			BackgroundColor3 = BLANC,
+			BackgroundTransparency = 0.72,
+			ZIndex = z,
+		}, p)
+		nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, coeur)
+		for i = 1, PROJECTEUR_FAISCEAUX do
+			local f = nouveau("Frame", {
+				Name = "Faisceau",
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromScale(1, if i % 2 == 0 then 0.14 else 0.2),
+				Rotation = 180 / PROJECTEUR_FAISCEAUX * (i - 1),
+				BackgroundColor3 = BLANC,
+				BackgroundTransparency = 0.35,
+				BorderSizePixel = 0,
+				ZIndex = z,
+			}, p)
+			nouveau("UIGradient", { Transparency = transparence({ { 0, 1 }, { 0.5, 0 }, { 1, 1 } }) }, f)
+		end
+	end
+	-- les modèles cachés ne tournent pas ; les clones démarrent ici
+	if string.sub(carte.Name, 1, 6) == "Modele" then
+		return
+	end
+	for _, f in p:GetChildren() do
+		if f:IsA("Frame") and f:FindFirstChildOfClass("UIGradient") and not tournent[f] then
+			tournent[f] = true
+			TweenService
+				:Create(f, TweenInfo.new(PROJECTEUR_TOUR, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1), {
+					Rotation = f.Rotation + 360,
+				})
+				:Play()
+		end
+	end
 end
 
 -- Voile : fondu de l'accent vers sa teinte voisine, posé sur le fond (opacités en haut, au milieu, en bas)
@@ -278,7 +387,7 @@ end
 local function bandeau(o: Frame, ecran: ScreenGui, accent: Color3)
 	local z = zDessous(o)
 	reflet(o, 0.32, z)
-	eclatRegulier(balayage(o, 0.12, 0.6, z), ecran, 4)
+	eclatRegulier(balayage(o, 0.1, 0.65, z), ecran, 4)
 	local titre = o:FindFirstChild("Titre")
 	if titre and titre:IsA("TextLabel") and not titre:FindFirstChildOfClass("UIGradient") then
 		nouveau("UIGradient", { Rotation = 90, Color = ColorSequence.new(BLANC, BLANC:Lerp(accent, 0.3)) }, titre)
@@ -321,15 +430,18 @@ local function embellir(o: Instance, ecran: ScreenGui, accent: Color3)
 		end
 		voile(o, a, 0.16, 0.05, 0.1, z)
 		reflet(o, 0.12, z)
-		if ACCENTS_BOUTONS[o.Name] then
-			eclatRegulier(balayage(o, 0.4, 0.3, z), ecran, 7)
+		if HUD[ecran.Name] and ECLATS_HUD[o.Name] then
+			eclatRegulier(balayage(o, 0.3, 0.45, z), ecran, 5)
 		end
 	elseif v > 0.9 and s < 0.15 then
 		return -- fond blanc ou crème : rien à éclairer
 	else
 		reflet(o, 0.3, z)
-		if o:IsA("GuiButton") then
-			eclatAuSurvol(o, balayage(o, 0.35, 0.55, z))
+		if o:IsA("GuiButton") and not HUD[ecran.Name] then
+			eclatAuSurvol(o, balayage(o, 0.3, 0.65, z))
+		end
+		if ecran.Name == "EcranBoutique" and PROJECTEURS[o.Name] then
+			projecteur(o, PROJECTEURS[o.Name], z)
 		end
 	end
 end
