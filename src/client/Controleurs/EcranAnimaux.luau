@@ -21,6 +21,7 @@ export type Animal = {
 	mutation: string?,
 	couleurMutation: Color3?,
 	couleur: Color3?, -- fond de la vignette et nom (rareté)
+	taille: string?, -- « Grand », « Géant »… (écran de vente)
 }
 
 local EcranAnimaux = {}
