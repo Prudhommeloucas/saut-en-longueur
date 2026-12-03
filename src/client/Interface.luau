@@ -12,6 +12,7 @@ local CompagnonsConfig =
 	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Compagnons"))
 
 local Audio = require(script.Parent:WaitForChild("Controleurs"):WaitForChild("Audio"))
+local Lumiere = require(script.Parent:WaitForChild("Lumiere"))
 
 local player = Players.LocalPlayer
 
@@ -315,6 +316,8 @@ function Interface.demarrer()
 	end
 	-- Tous les boutons du joueur, y compris ceux clonés plus tard dans les listes
 	local playerGui = player:WaitForChild("PlayerGui")
+	-- Lumière et fondus de couleur des menus (Lumiere.luau)
+	Lumiere.demarrer(playerGui)
 	for _, d in playerGui:GetDescendants() do
 		if d:IsA("GuiButton") then
 			animerBouton(d)

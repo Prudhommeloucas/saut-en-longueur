@@ -41,6 +41,18 @@ Tout passe par `Interface` (client), donc vaut pour tous les écrans, y compris 
 - **Valeurs** : la puissance et l'argent font un rebond quand ils changent ; le curseur du réglage de la puissance rebondit quand on l'attrape (`Interface.rebond`).
 - **Sons** : `ui_survol`, `ui_clic`, `ui_ouvrir`, `ui_fermer` ([[Sons et musique]], [[Registre des sons]]), joués par `Audio.ui`.
 
+## Lumière et couleurs (2026-12-03, P1)
+
+Pour sortir du gris monochrome, `Lumiere` (client, lancé par `Interface.demarrer`) ajoute à l'exécution des effets de lumière et des fondus de couleur très légers. Rien n'est construit dans `StarterGui` : les plans des écrans ne changent pas. Écrans concernés : `HudPrincipal`, `BarreSacADos`, `PanneauPuissance`, `EcranAnimaux`, `EcranIndex`, `EcranBoutique`, `EcranVente`, `EcranChaussures` (liste `ECRANS` du module ; un nouvel écran s'y ajoute).
+
+- **Accent** : chaque écran prend la couleur de son bandeau (rouge pour le réglage de la puissance, bleu doux pour le HUD) ; les boutons Index, Boutique et Animaux prennent celle de la fenêtre qu'ils ouvrent.
+- **Fenêtre** (`Cadre` dans `Groupe`, ou `Fenetre` avec un `Bandeau`) : halo de l'accent autour qui respire (2,4 s), voile de l'accent en haut et de sa teinte voisine en bas, fond qui fraîchit vers le bas, liseré de lumière à l'intérieur du contour.
+- **Bandeau** : reflet en haut, rayon de lumière qui le traverse toutes les 4 à 5 s, titre légèrement teinté.
+- **Fonds sombres** (cartes, pastilles, cases, boutons du HUD) : voile à peine teinté de l'accent, reflet discret ; rayon lent sur Index, Boutique et Animaux.
+- **Fonds colorés** (boutons d'action, lots, étiquettes) : reflet brillant en haut, rayon au survol. Les fonds blancs ou crème ne changent pas.
+- Les calques ajoutés s'appellent `Reflet`, `Teinte`, `Balayage` (`Rayon`), `Bord`, `Lueur` (`Couche`). Ils prennent le ZIndex de leur objet et son contenu passe un cran au-dessus : un enfant dont le ZIndex est plus bas que celui de son parent est dessiné sous le fond du parent.
+- À savoir : un `UIGradient` en bande étroite, ou sur un petit cadre, s'efface presque entièrement à l'affichage ; le rayon est donc fait de trois bandes pleines semi-transparentes.
+
 ## Formes
 
 - **Grands boutons de menu** : carrés aux coins arrondis, fond sombre, contour épais, grande icône au centre, libellé en lettres épaisses à contour sombre qui déborde sur le bas du bouton.
