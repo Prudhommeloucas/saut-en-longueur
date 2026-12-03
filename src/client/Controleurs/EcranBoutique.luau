@@ -101,7 +101,7 @@ function EcranBoutique.demarrer()
 			fermer()
 		else
 			liste.CanvasPosition = Vector2.zero
-			Interface.ouvrir(gui)
+			Interface.ouvrir(gui, nil, bouton)
 		end
 	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()

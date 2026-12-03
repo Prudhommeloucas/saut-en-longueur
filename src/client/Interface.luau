@@ -1,12 +1,17 @@
 -- Interface : outils communs aux écrans construits dans StarterGui (HUD.md).
--- Un seul écran de menu ouvert à la fois ; mise à l'échelle selon la taille de l'écran ; manette.
+-- Un seul écran de menu ouvert à la fois ; mise à l'échelle selon la taille de l'écran ; manette ; animations
+-- (survol et appui des boutons, fenêtre qui s'ouvre en pop, HUD qui glisse au bord pendant qu'un menu est ouvert).
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local CompagnonsConfig =
 	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Compagnons"))
+
+local Audio = require(script.Parent:WaitForChild("Controleurs"):WaitForChild("Audio"))
 
 local player = Players.LocalPlayer
 
@@ -14,6 +19,15 @@ local Interface = {}
 
 local menus = {} -- ScreenGui de menu ouverts par Interface.ouvrir
 local echelles = {} -- UIScale à tenir à jour
+local echelleActuelle = 1 -- échelle actuelle des écrans
+local ouvert: ScreenGui? = nil -- menu ouvert
+local enFermeture: { [ScreenGui]: {} } = {} -- menus en train de se refermer (jeton de l'animation)
+local bords: { { objet: GuiObject, place: UDim2, cache: UDim2? } } = {} -- éléments du HUD qui glissent au bord
+local animes = setmetatable({}, { __mode = "k" }) -- boutons déjà animés
+
+local SURVOL, APPUI, ICONE_SURVOL = 1.08, 0.88, 1.22
+local OUT, IN = Enum.EasingDirection.Out, Enum.EasingDirection.In
+local BACK, QUAD = Enum.EasingStyle.Back, Enum.EasingStyle.Quad
 
 -- Taille de conception des écrans : téléphone en paysage
 local LARGEUR, HAUTEUR = 844, 390
@@ -29,9 +43,9 @@ local function majEchelles()
 		return
 	end
 	local taille = camera.ViewportSize
-	local s = math.clamp(math.min(taille.X / LARGEUR, taille.Y / HAUTEUR), 0.5, ECHELLE_MAX)
+	echelleActuelle = math.clamp(math.min(taille.X / LARGEUR, taille.Y / HAUTEUR), 0.5, ECHELLE_MAX)
 	for _, e in echelles do
-		e.Scale = s
+		e.Scale = echelleActuelle
 	end
 end
 
@@ -41,26 +55,216 @@ function Interface.suivreEchelle(echelle: UIScale)
 	majEchelles()
 end
 
--- Ouvre un écran de menu et ferme les autres ; cible : élément sélectionné à la manette
-function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?)
+local function tween(objet: Instance, duree: number, style: Enum.EasingStyle, sens: Enum.EasingDirection, props): Tween
+	local t = TweenService:Create(objet, TweenInfo.new(duree, style, sens), props)
+	t:Play()
+	return t
+end
+
+-- UIScale « Rebond » d'un objet, créé au besoin (à 1 au repos : ne gêne pas la mise en page)
+local function rebondDe(objet: GuiObject): UIScale
+	local r = objet:FindFirstChild("Rebond") :: UIScale?
+	if not r then
+		r = Instance.new("UIScale")
+		r.Name = "Rebond"
+		r.Parent = objet
+	end
+	return r :: UIScale
+end
+
+-- Petit rebond : l'objet passe à la taille « pic » puis revient à 1
+function Interface.rebond(objet: GuiObject, pic: number)
+	local r = rebondDe(objet)
+	r.Scale = pic
+	tween(r, 0.35, BACK, OUT, { Scale = 1 })
+end
+
+-- Survol : le bouton grossit, son icône grossit et se dandine ; appui : il s'écrase ; relâché : il rebondit
+local function animerBouton(b: GuiButton)
+	local autre = b:FindFirstChildOfClass("UIScale")
+	if animes[b] or (autre and autre.Name ~= "Rebond") then
+		return
+	end
+	animes[b] = true
+	-- UIScale grossit autour de l'ancre : on la met au centre, à position égale (sauf dans une liste qui place le bouton)
+	if b.Parent and not b.Parent:FindFirstChildWhichIsA("UIGridStyleLayout") then
+		local d = Vector2.new(0.5, 0.5) - b.AnchorPoint
+		b.AnchorPoint = Vector2.new(0.5, 0.5)
+		b.Position += UDim2.new(
+			b.Size.X.Scale * d.X,
+			b.Size.X.Offset * d.X,
+			b.Size.Y.Scale * d.Y,
+			b.Size.Y.Offset * d.Y
+		)
+	end
+	local r = rebondDe(b)
+	local icone = b:FindFirstChild("Icone")
+	local taille = if icone and icone:IsA("GuiObject") then icone.Size else nil
+	local survole, appuye = false, false
+	local dandine: RBXScriptConnection?
+
+	local function maj(duree: number, style: Enum.EasingStyle)
+		tween(r, duree, style, OUT, { Scale = if appuye then APPUI elseif survole then SURVOL else 1 })
+	end
+	local function majIcone()
+		if not (icone and taille) then
+			return
+		end
+		local k = if survole then ICONE_SURVOL else 1
+		tween(icone, 0.25, BACK, OUT, {
+			Size = UDim2.new(taille.X.Scale * k, taille.X.Offset * k, taille.Y.Scale * k, taille.Y.Offset * k),
+		})
+		if dandine then
+			dandine:Disconnect()
+			dandine = nil
+		end
+		if survole then
+			local debut = os.clock()
+			dandine = RunService.Heartbeat:Connect(function()
+				icone.Rotation = 10 * math.sin((os.clock() - debut) * 9)
+			end)
+		else
+			tween(icone, 0.25, BACK, OUT, { Rotation = 0 })
+		end
+	end
+	local function survoler(oui: boolean)
+		-- au doigt, il n'y a pas de survol (et la sortie ne vient pas toujours)
+		if survole == oui or (oui and UserInputService:GetLastInputType() == Enum.UserInputType.Touch) then
+			return
+		end
+		survole = oui
+		appuye = appuye and oui
+		maj(0.2, BACK)
+		majIcone()
+		if oui then
+			Audio.ui("Survol")
+		end
+	end
+
+	b.MouseEnter:Connect(function()
+		survoler(true)
+	end)
+	b.MouseLeave:Connect(function()
+		survoler(false)
+	end)
+	b.MouseButton1Down:Connect(function()
+		appuye = true
+		maj(0.08, QUAD)
+	end)
+	b.MouseButton1Up:Connect(function()
+		appuye = false
+		maj(0.35, BACK)
+	end)
+	b.Activated:Connect(function()
+		appuye = false
+		r.Scale = math.min(r.Scale, APPUI) -- manette : pas d'appui avant, on écrase ici
+		maj(0.35, BACK)
+		Audio.ui("Clic")
+	end)
+end
+
+-- Inscrit un élément du HUD qui glisse vers son bord le plus proche quand un menu s'ouvre (sauf celui qui l'a ouvert)
+function Interface.auBord(objet: GuiObject)
+	table.insert(bords, { objet = objet, place = objet.Position })
+end
+
+-- Position hors de l'écran, vers le bord le plus proche
+local function horsEcran(objet: GuiObject, place: UDim2): UDim2
+	local gui = objet:FindFirstAncestorWhichIsA("ScreenGui") :: ScreenGui
+	local ecran, p, t = gui.AbsoluteSize, objet.AbsolutePosition, objet.AbsoluteSize
+	local marge = 40 -- libellés qui débordent
+	local choix = {
+		{ p.X, Vector2.new(-(p.X + t.X + marge), 0) },
+		{ ecran.X - p.X - t.X, Vector2.new(ecran.X - p.X + marge, 0) },
+		{ ecran.Y - p.Y - t.Y, Vector2.new(0, ecran.Y - p.Y + marge) },
+		{ p.Y, Vector2.new(0, -(p.Y + t.Y + marge)) },
+	}
+	table.sort(choix, function(a, b)
+		return a[1] < b[1]
+	end)
+	-- dans un groupe mis à l'échelle, l'offset est multiplié par l'échelle du parent
+	local parent = objet.Parent :: GuiObject
+	local k = if parent:IsA("GuiObject") and parent.Size.X.Offset > 0
+		then parent.AbsoluteSize.X / parent.Size.X.Offset
+		else 1
+	local d = choix[1][2] / k
+	return place + UDim2.fromOffset(d.X, d.Y)
+end
+
+-- Fait glisser le HUD au bord si un menu est ouvert (sauf l'élément source), ou le ramène sinon
+local function glisser(source: Instance?)
+	for _, e in bords do
+		if ouvert == nil or (source and (source == e.objet or source:IsDescendantOf(e.objet))) then
+			tween(e.objet, 0.45, BACK, OUT, { Position = e.place })
+		else
+			if e.objet.Position == e.place or not e.cache then
+				e.cache = horsEcran(e.objet, e.place)
+			end
+			tween(e.objet, 0.3, BACK, IN, { Position = e.cache })
+		end
+	end
+end
+
+local function echelleDe(ecran: ScreenGui): UIScale?
+	return ecran:FindFirstChild("Echelle", true) :: UIScale?
+end
+
+-- Ouvre un écran de menu et ferme les autres ; cible : élément sélectionné à la manette ; source : bouton du HUD
+-- qui l'ouvre (il reste en place quand le reste du HUD glisse au bord)
+function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?, source: GuiObject?)
 	for _, autre in menus do
 		if autre ~= ecran then
 			autre.Enabled = false
+			enFermeture[autre] = nil
 		end
 	end
 	if not table.find(menus, ecran) then
 		table.insert(menus, ecran)
 	end
+	enFermeture[ecran] = nil
+	ouvert = ecran
 	ecran.Enabled = true
+	local e = echelleDe(ecran)
+	if e then
+		e.Scale = echelleActuelle * 0.6
+		tween(e, 0.35, BACK, OUT, { Scale = echelleActuelle })
+	end
+	Audio.ui("Ouvrir")
+	glisser(source)
 	if cible and UserInputService.GamepadEnabled then
 		GuiService.SelectedObject = cible
 	end
 end
 
 function Interface.fermer(ecran: ScreenGui)
-	ecran.Enabled = false
 	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(ecran) then
 		GuiService.SelectedObject = nil
+	end
+	if ouvert ~= ecran then
+		if not enFermeture[ecran] then
+			ecran.Enabled = false
+		end
+		return
+	end
+	ouvert = nil
+	glisser(nil)
+	Audio.ui("Fermer")
+	local jeton = {}
+	enFermeture[ecran] = jeton
+	local e = echelleDe(ecran)
+	local function fin()
+		if enFermeture[ecran] == jeton then
+			enFermeture[ecran] = nil
+			ecran.Enabled = false
+			if e then
+				e.Scale = echelleActuelle
+			end
+		end
+	end
+	if e then
+		tween(e, 0.15, BACK, IN, { Scale = echelleActuelle * 0.6 }).Completed:Connect(fin)
+	else
+		fin()
 	end
 end
 
@@ -109,6 +313,18 @@ function Interface.demarrer()
 	if camera then
 		camera:GetPropertyChangedSignal("ViewportSize"):Connect(majEchelles)
 	end
+	-- Tous les boutons du joueur, y compris ceux clonés plus tard dans les listes
+	local playerGui = player:WaitForChild("PlayerGui")
+	for _, d in playerGui:GetDescendants() do
+		if d:IsA("GuiButton") then
+			animerBouton(d)
+		end
+	end
+	playerGui.DescendantAdded:Connect(function(d)
+		if d:IsA("GuiButton") then
+			animerBouton(d)
+		end
+	end)
 end
 
 return Interface

@@ -31,6 +31,16 @@ Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspir
 
 `HudPrincipal` et `BarreSacADos` sont construits par `assets/plans/hud_principal.luau` (MCP, mode Edit) ; contrôleur `HudPrincipal` : puissance du prochain saut (`PuissanceChoisie`, sinon `PuissanceMax`), argent = leaderstat `Argent`, HUD caché pendant le mode saut. Icônes style emoji générées avec Higgsfield (GPT Image 2.6) et validées par KHALDI : livre violet à étoile (Index), boutique à auvent (Boutique), tête de renard (Animaux), bras contracté jaune (Puissance), curseurs (réglage), liasse de dollars (argent) ; [[Registre des images]]. Le bouton rouge ouvre le réglage de la puissance ; Index, Boutique et Animaux n'ouvrent encore rien et les cases du sac à dos sont vides (T-305). Retirés le même jour : écrans hérités (`EcranCompagnons`, `EcranOeuf`, `EcranEclosion`, `BoutonsProvisoires`), panneau provisoire de puissance, ligne des messages du serveur (`HudMessages`) ; les messages `Notif` du serveur ne s'affichent plus jusqu'à un nouvel écran.
 
+## Animations (2026-12-03, P1)
+
+Tout passe par `Interface` (client), donc vaut pour tous les écrans, y compris ceux clonés plus tard :
+
+- **Boutons** (tout `GuiButton` du joueur) : au survol, le bouton grossit (× 1,08) avec un petit rebond et son enfant `Icone`, s'il en a un, grossit (× 1,22) et se dandine (± 10°) tant que la souris reste dessus ; à l'appui il s'écrase (× 0,88), au relâché il rebondit. Pas de survol au doigt. Un `UIScale` « Rebond » est ajouté au bouton, et son ancre est mise au centre (même position) pour qu'il grossisse depuis son centre, sauf dans une liste ou une grille. Un bouton qui a déjà un autre `UIScale` n'est pas animé.
+- **Fenêtres** : elles s'ouvrent en pop (de 60 % à 100 %, rebond) et se referment en se rétrécissant (0,15 s) ; les fenêtres sont celles ouvertes par `Interface.ouvrir`.
+- **HUD qui laisse la place** : quand une fenêtre s'ouvre, les boutons Index, Boutique, Animaux, les valeurs et la barre du sac glissent vers leur bord le plus proche et sortent de l'écran ; le bouton qui a ouvert la fenêtre reste (pour le réglage de la puissance : les valeurs). Ils reviennent en rebondissant à la fermeture. Un élément s'inscrit par `Interface.auBord` ; la source se passe en troisième argument de `Interface.ouvrir`.
+- **Valeurs** : la puissance et l'argent font un rebond quand ils changent ; le curseur du réglage de la puissance rebondit quand on l'attrape (`Interface.rebond`).
+- **Sons** : `ui_survol`, `ui_clic`, `ui_ouvrir`, `ui_fermer` ([[Sons et musique]], [[Registre des sons]]), joués par `Audio.ui`.
+
 ## Formes
 
 - **Grands boutons de menu** : carrés aux coins arrondis, fond sombre, contour épais, grande icône au centre, libellé en lettres épaisses à contour sombre qui déborde sur le bas du bouton.

@@ -134,7 +134,7 @@ function EcranIndex.demarrer()
 			fermer()
 		else
 			montrerOnglet(true)
-			Interface.ouvrir(gui)
+			Interface.ouvrir(gui, nil, bouton)
 		end
 	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()

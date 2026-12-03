@@ -36,12 +36,26 @@ function HudPrincipal.demarrer()
 	end
 
 	local valeurs = hud:WaitForChild("Valeurs")
+	-- Glissent au bord le plus proche quand un menu s'ouvre
+	local gauche = hud:WaitForChild("Gauche")
+	for _, objet in
+		{
+			gauche:WaitForChild("Index"),
+			gauche:WaitForChild("Boutique"),
+			hud:WaitForChild("Droite"):WaitForChild("Animaux"),
+			valeurs,
+			ecrans[2]:WaitForChild("Barre"),
+		}
+	do
+		Interface.auBord(objet :: GuiObject)
+	end
 	local lblPuissance = valeurs:WaitForChild("Puissance"):WaitForChild("Valeur") :: TextLabel
 	local lblArgent = valeurs:WaitForChild("Argent"):WaitForChild("Valeur") :: TextLabel
 
 	-- Puissance du prochain saut : celle choisie au panneau, sinon le maximum
 	local function majPuissance()
 		local max = player:GetAttribute("PuissanceMax")
+		local avant = lblPuissance.Text
 		lblPuissance.Text = Nombres.abreger(
 			SautConfig.puissanceUtilisee(
 				player:GetAttribute("PuissanceChoisie"),
@@ -49,6 +63,9 @@ function HudPrincipal.demarrer()
 				Squat.PUISSANCE_DEPART
 			)
 		)
+		if lblPuissance.Text ~= avant then
+			Interface.rebond(lblPuissance, 1.3)
+		end
 	end
 	player:GetAttributeChangedSignal("PuissanceMax"):Connect(majPuissance)
 	player:GetAttributeChangedSignal("PuissanceChoisie"):Connect(majPuissance)
@@ -59,7 +76,10 @@ function HudPrincipal.demarrer()
 		local function majArgent()
 			lblArgent.Text = "$" .. Nombres.abreger(argent.Value)
 		end
-		argent.Changed:Connect(majArgent)
+		argent.Changed:Connect(function()
+			majArgent()
+			Interface.rebond(lblArgent, 1.3)
+		end)
 		majArgent()
 	end)
 end

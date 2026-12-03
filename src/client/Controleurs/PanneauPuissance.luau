@@ -84,7 +84,7 @@ function Panneau.demarrer()
 			fermer()
 		else
 			majDepuisServeur()
-			Interface.ouvrir(gui)
+			Interface.ouvrir(gui, nil, boutonRegler)
 		end
 	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
@@ -101,6 +101,7 @@ function Panneau.demarrer()
 	barre.InputBegan:Connect(function(input)
 		if estAppui(input) then
 			glisse = true
+			Interface.rebond(curseur, 1.35)
 			regler(input.Position.X)
 		end
 	end)
