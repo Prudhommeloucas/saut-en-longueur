@@ -20,7 +20,7 @@ Le plan du projet, tâche par tâche. L'avancement se coche dans [[Tâches]], pa
 | 3. Cœur du jeu | La boucle se joue de bout en bout dans la zone 1 | Squat, saut, capture, enclos et boutique marchent avec une sauvegarde |
 | 4. Animaux, effets, sons | Chaque capture est une fête | On a envie de refaire « encore un saut » pour voir ce qui sort |
 | 5. Interface | Les écrans ont leur style | Écrans validés sur trois tailles |
-| 6. Contenu | Cinq zones | Un compte neuf joue jusqu'à la zone 5 sans blocage |
+| 6. Contenu | Vingt zones (D-28) | Un compte neuf joue jusqu'à la zone 20 sans blocage |
 | 7. Monétisation | Passes et produits | Tous les achats marchent en mode test |
 | 8. Lancement | Finition, bêta, ouverture | Le jeu est public |
 | 9. Après la sortie | Mises à jour régulières | Sans fin |
@@ -48,6 +48,8 @@ Aucun code dans cette phase.
 | T-103 | Noms des quinze paires de chaussures et des charges de squat ([[Chaussures]], [[Entraînement]]) | P | T-101 | Listes écrites |
 | T-104 | Valeurs de départ dans un tableur : revenus des espèces, prix, expérience par niveau, longueur des zones ([[Économie]]) | M | T-102, T-103 | Le tableur donne le rythme visé de la première heure |
 | T-105 | Trancher les questions ouvertes de [[Décisions]] (nom du jeu, joueurs par serveur, retour au spawn) | P | — | Décisions écrites |
+| T-106 | Équilibrage à 20 zones (D-28) : 60 sous-zones, 60 paires, 60 niveaux de cage, plus de 5 000 niveaux de squat, niveaux d'enclos ; `progression.py`, `Config/`, [[Progression]] | M | T-104 | Tables et rythme écrits pour 20 zones |
+| T-107 | Choisir les biomes des zones 11 à 20 et leur ordre, fantaisie permise (D-29) | P | — | Tableau des zones rempli dans [[Map]] |
 
 ## Phase 2 — Map en blocs
 
@@ -56,6 +58,7 @@ Aucun code dans cette phase.
 | T-201 | Plan de la map avec [[Claude Design]] : spawn, murs, cinq enclos, postes de squat, stands de chaussures et de vente, aire de saut, couloir, zone 1 et ses sous-zones (captures de `inspiration/` pour la disposition) | M | T-101 | Plan validé |
 | T-202 | Relevé dans `assets/plans/` et construction en blocs dans la place Test, tags et attributs de [[Contrats]] compris | M | T-201, T-004 | On se promène dans la map ; chaque sous-zone porte son tag |
 | T-203 | Planche [[Claude Design]] des animaux de la zone 1 | P | T-102 | Planche validée |
+| T-204 | Allonger le couloir à 20 zones (`assets/plans/map.luau` et place partagée), tags des 60 sous-zones | M | T-106, T-107 | On se promène jusqu'à la zone 20 ; chaque sous-zone porte son tag |
 
 ## Phase 3 — Cœur du jeu
 
@@ -70,6 +73,7 @@ Aucun code dans cette phase.
 | T-306 | Boutique : chaussures, charges, places d'enclos | M | T-305 | Chaque achat marche et se sauvegarde |
 | T-307 | Écrans provisoires, sans style, pour jouer la boucle | M | T-302 à T-306 | La boucle se joue sans la barre de commande |
 | T-308 | Adapter la simulation et le tableur, régler les valeurs ([[Économie]]) | M | T-307 | Rythme visé tenu à 20 % près |
+| T-309 | Retirer ce qui reste de l'ancien jeu (D-31) : services `Compagnons`, `Oeufs`, `Index`, `Stats`, `Boutique` (propulseur, tenue), `Equipement`, `Mondes`, contrôleurs et événements réseau liés ; sauvegarde en version 2 (migration qui retire `compagnons`, `equipement`, `gemmes`, `oeufsOuverts`) ; pièces en NumberValue (D-28) ; `Util/Nombres` en K, M, B, T, Qa, Qi (D-30) | M | T-303 | Le jeu se lance sans erreur, sans aucun module hérité ; un ancien profil se charge |
 
 ## Phase 4 — Animaux, effets, sons
 
@@ -85,6 +89,7 @@ La priorité de finition du jeu ([[Effets visuels]], [[Sons et musique]]).
 | T-406 | Sons du saut, du squat, de l'interface, musique et ambiance de la plaine | M | T-307 | Registre rempli ; sons en jeu |
 | T-407 | Animations du joueur ([[Animations]]) : cinq déjà publiées ([[Registre des animations]]), restent `jauge` et `squat` | M | T-303 | Les six animations jouent au bon moment |
 | T-408 | Mouvements des animaux par le code (enclos, capture, arrivée) | M | T-401 | Les animaux vivent dans l'enclos |
+| T-409 | Modèles des charges et des cages à squat (60 niveaux) et clôtures des niveaux d'enclos encore sans modèle | M | T-106 | Dans `Assets`, inscrits au [[Registre des modèles]] |
 
 ## Phase 5 — Interface
 
@@ -93,13 +98,15 @@ La priorité de finition du jeu ([[Effets visuels]], [[Sons et musique]]).
 | T-501 | Définir le style des écrans et faire les maquettes avec [[Claude Design]] ([[HUD]]) | M | T-307 | Maquettes validées |
 | T-502 | Construire les écrans dans Studio et brancher le code | G | T-501 | Tous les écrans du [[HUD]] marchent sur trois tailles |
 | T-503 | Icônes ([[Images]]) | M | T-501 | Icônes en jeu, inscrites au registre |
+| T-504 | Classements (D-33) : record et revenu, panneaux au spawn, `OrderedDataStore` en logarithme pour les grands nombres | M | T-305 | Les panneaux se remplissent en jeu |
 
 ## Phase 6 — Contenu
 
 | N° | Tâche | Taille | Dépend de | Terminé quand |
 | --- | --- | --- | --- | --- |
 | T-601 à T-609 | Une tâche par zone (2 à 10) : décor du biome, animaux, chaussures, sons d'ambiance | M chacune | Phase 4 | La zone se joue, ses animaux ont leurs effets et leurs sons |
-| T-610 | Rééquilibrage sur les dix zones | M | T-601 à T-609 | Rythme visé tenu jusqu'à la zone 10 |
+| T-611 à T-620 | Une tâche par zone (11 à 20), même contenu | M chacune | Phase 4, T-107, T-204 | Idem |
+| T-610 | Rééquilibrage sur les vingt zones | M | T-601 à T-620 | Rythme visé tenu jusqu'à la zone 20 |
 
 ## Phase 7 — Monétisation
 

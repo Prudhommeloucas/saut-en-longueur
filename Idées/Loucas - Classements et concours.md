@@ -1,6 +1,6 @@
 ---
 auteur: Loucas
-etat: plus tard
+etat: retenue
 date: 2026-12-01
 ---
 
@@ -27,3 +27,5 @@ Détail complet de l'ancienne conception : `git show "ancien-jeu:Conception/Soci
 ## Décision de l'équipe
 
 `plus tard`, 2026-12-01 : gardée à la fusion avec le nouveau jeu, à reprendre après la sortie (phase 9) sans changer le cœur du jeu.
+
+`retenue` en partie, 2026-12-03 (KHALDI, D-33) : **les classements seulement** entrent au lancement (T-504). Le concours de serveur, le vent favorable et le bonus d'amis restent pour après la sortie.
