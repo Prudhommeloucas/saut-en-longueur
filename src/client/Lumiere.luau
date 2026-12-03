@@ -2,13 +2,13 @@
 -- Rien n'est construit dans StarterGui : tout est ajouté côté client aux écrans de la liste ECRANS, y compris aux
 -- cartes clonées plus tard (elles héritent des effets de leur modèle). Chaque écran a une couleur d'accent, celle
 -- de son bandeau, qui teinte légèrement le fond gris.
---   Fenêtre (Cadre ou Fenetre) : lueur colorée qui respire autour, voile de l'accent en haut, d'une teinte voisine en
+--   Fenêtre (Cadre ou Fenetre) : voile de l'accent en haut, d'une teinte voisine en
 --   bas, fond qui fraîchit vers le bas.
 --   Bandeau : reflet en haut, éclat de lumière qui le traverse de temps en temps, titre légèrement teinté.
 --   Fonds sombres (cartes, pastilles, cases, boutons du HUD) : voile à peine teinté, reflet discret en haut.
 --   Fonds colorés (boutons, lots, étiquettes) : reflet brillant en haut, éclat au survol (pas dans le HUD).
 --   HUD : seul le bouton Boutique a un éclat, qui repasse régulièrement.
---   Boutique : projecteur qui tourne derrière l'icône de chaque lot et de chaque passe.
+--   Boutique : projecteur (image de faisceaux) qui tourne derrière l'icône de chaque lot et de chaque passe.
 local TweenService = game:GetService("TweenService")
 
 local Lumiere = {}
@@ -46,7 +46,6 @@ local AJOUTS = {
 	Balayage = true,
 	Rayon = true,
 	Teinte = true,
-	Lueur = true,
 	Couche = true,
 	Bord = true,
 	Projecteur = true,
@@ -56,9 +55,10 @@ local AJOUTS = {
 local BLANC = Color3.new(1, 1, 1)
 local FROID = Color3.new(0.8, 0.83, 0.95) -- bas des fonds sombres
 
-local LUEUR_TAILLE, LUEUR_COUCHES = 26, 8
 local INCLINAISON = 20 -- degrés du rayon de l'éclat
-local PROJECTEUR_TOUR, PROJECTEUR_FAISCEAUX = 9, 4 -- secondes par tour, barres (deux faisceaux chacune)
+local PROJECTEUR_TOUR = 9 -- secondes par tour
+-- Huit faisceaux fins au centre, plus larges en s'effaçant (assets/images/interface/projecteur, registre des images)
+local IMAGE_PROJECTEUR = "rbxassetid://108532192649722"
 
 local survolsBranches = setmetatable({}, { __mode = "k" })
 local tournent = setmetatable({}, { __mode = "k" })
@@ -234,8 +234,7 @@ local function eclatAuSurvol(b: GuiButton, rayon: Frame)
 	end)
 end
 
--- Projecteur : faisceaux de lumière qui tournent derrière l'objet nommé de la carte. Chaque barre passe par le
--- centre (deux faisceaux) et s'efface vers ses bouts ; toutes tournent autour du même centre.
+-- Projecteur : image de faisceaux qui tourne derrière l'objet nommé de la carte, sur un cœur lumineux.
 local function projecteur(carte: GuiObject, nomCible: string, z: number)
 	local cible = carte:FindFirstChild(nomCible)
 	if not (cible and cible:IsA("GuiObject")) then
@@ -244,7 +243,7 @@ local function projecteur(carte: GuiObject, nomCible: string, z: number)
 	local p = carte:FindFirstChild("Projecteur")
 	if not p then
 		local a, t = cible.AnchorPoint, cible.Size
-		local cote = math.max(t.X.Offset, t.Y.Offset) * 1.45
+		local cote = math.max(t.X.Offset, t.Y.Offset) * 1.7
 		p = nouveau("Frame", {
 			Name = "Projecteur",
 			AnchorPoint = Vector2.new(0.5, 0.5),
@@ -258,46 +257,36 @@ local function projecteur(carte: GuiObject, nomCible: string, z: number)
 			BackgroundTransparency = 1,
 			ZIndex = z,
 		}, carte)
-		-- cœur lumineux
 		local coeur = nouveau("Frame", {
 			Name = "Faisceau",
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromScale(0.62, 0.62),
+			Size = UDim2.fromScale(0.42, 0.42),
 			BackgroundColor3 = BLANC,
-			BackgroundTransparency = 0.72,
+			BackgroundTransparency = 0.75,
 			ZIndex = z,
 		}, p)
 		nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, coeur)
-		for i = 1, PROJECTEUR_FAISCEAUX do
-			local f = nouveau("Frame", {
-				Name = "Faisceau",
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromScale(1, if i % 2 == 0 then 0.14 else 0.2),
-				Rotation = 180 / PROJECTEUR_FAISCEAUX * (i - 1),
-				BackgroundColor3 = BLANC,
-				BackgroundTransparency = 0.35,
-				BorderSizePixel = 0,
-				ZIndex = z,
-			}, p)
-			nouveau("UIGradient", { Transparency = transparence({ { 0, 1 }, { 0.5, 0 }, { 1, 1 } }) }, f)
-		end
+		nouveau("ImageLabel", {
+			Name = "Faisceau",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			Image = IMAGE_PROJECTEUR,
+			ImageTransparency = 0,
+			ZIndex = z,
+		}, p)
 	end
 	-- les modèles cachés ne tournent pas ; les clones démarrent ici
-	if string.sub(carte.Name, 1, 6) == "Modele" then
+	local image = p:FindFirstChildOfClass("ImageLabel")
+	if string.sub(carte.Name, 1, 6) == "Modele" or not image or tournent[image] then
 		return
 	end
-	for _, f in p:GetChildren() do
-		if f:IsA("Frame") and f:FindFirstChildOfClass("UIGradient") and not tournent[f] then
-			tournent[f] = true
-			TweenService
-				:Create(f, TweenInfo.new(PROJECTEUR_TOUR, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1), {
-					Rotation = f.Rotation + 360,
-				})
-				:Play()
-		end
-	end
+	tournent[image] = true
+	TweenService:Create(image, TweenInfo.new(PROJECTEUR_TOUR, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1), {
+		Rotation = image.Rotation + 360,
+	}):Play()
 end
 
 -- Voile : fondu de l'accent vers sa teinte voisine, posé sur le fond (opacités en haut, au milieu, en bas)
@@ -325,7 +314,7 @@ local function voile(o: GuiObject, accent: Color3, haut: number, milieu: number,
 	}, t)
 end
 
--- Fenêtre : lueur autour (sœur de la fenêtre, dessous), voile coloré dedans
+-- Fenêtre : voile coloré dedans, liseré de lumière
 local function fenetre(o: Frame, accent: Color3)
 	local sombre = select(3, o.BackgroundColor3:ToHSV()) < 0.4
 	if sombre and not o:FindFirstChildOfClass("UIGradient") then
@@ -349,38 +338,6 @@ local function fenetre(o: Frame, accent: Color3)
 			Rotation = 90,
 			Transparency = transparence({ { 0, 0.25 }, { 0.5, 0.85 }, { 1, 0.6 } }),
 		}, trait)
-	end
-	local parent = o.Parent
-	if parent and not parent:FindFirstChild("Lueur") then
-		local s = LUEUR_TAILLE
-		local a = o.AnchorPoint
-		local lueur = nouveau("CanvasGroup", {
-			Name = "Lueur",
-			AnchorPoint = a,
-			Position = o.Position + UDim2.fromOffset(s * (2 * a.X - 1), s * (2 * a.Y - 1)),
-			Size = o.Size + UDim2.fromOffset(2 * s, 2 * s),
-			BackgroundTransparency = 1,
-			ZIndex = o.ZIndex - 1,
-			GroupTransparency = 0,
-		}, parent)
-		local rayon = rayonDe(o).Offset
-		for i = 1, LUEUR_COUCHES do
-			local d = s * i / LUEUR_COUCHES
-			local c = nouveau("Frame", {
-				Name = "Couche",
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.new(1, 2 * (d - s), 1, 2 * (d - s)),
-				BackgroundColor3 = accent:Lerp(BLANC, 0.2),
-				BackgroundTransparency = 0.8,
-				BorderSizePixel = 0,
-			}, lueur)
-			nouveau("UICorner", { CornerRadius = UDim.new(0, rayon + d) }, c)
-		end
-		-- la lueur respire
-		TweenService:Create(lueur, TweenInfo.new(2.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
-			GroupTransparency = 0.45,
-		}):Play()
 	end
 end
 

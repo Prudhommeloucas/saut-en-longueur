@@ -16,6 +16,16 @@ local COULEURS_ETIQUETTE = {
 	["Meilleur prix"] = Color3.fromHex("D63AD9"),
 }
 
+-- Graduation des lots : du plus petit au plus gros, une icône, un petit tas, un tas moyen, une montagne (les sections
+-- de trois lots commencent au petit tas). Chaque tas : nombre d'icônes par rangée, du bas vers le haut, et leur taille.
+local TAS = {
+	{ rangees = { 1 }, taille = 72 },
+	{ rangees = { 2, 1 }, taille = 50 },
+	{ rangees = { 3, 2, 1 }, taille = 40 },
+	{ rangees = { 4, 3, 2, 1 }, taille = 33 },
+}
+local TAS_LARGEUR, TAS_HAUTEUR, TAS_BAS = 116, 84, 90 -- zone du tas dans la carte (bas à 90 points du haut)
+
 local EcranBoutique = {}
 
 local gui: ScreenGui
@@ -50,14 +60,54 @@ local function grille(largeur: number, hauteur: number): Frame
 	return g
 end
 
+-- Remplace l'icône d'un lot par un tas d'icônes : rangées qui se chevauchent, celles du haut posées sur celles du
+-- bas, chaque icône un peu tournée et de taille un peu différente
+local function poserTas(carte: Frame, image: string, niveau: number)
+	local icone = carte:FindFirstChild("Icone") :: ImageLabel
+	icone.Image = image
+	local tas = TAS[niveau]
+	if #tas.rangees == 1 then
+		return
+	end
+	icone.Visible = false
+	local zone = Instance.new("Frame")
+	zone.Name = "Tas"
+	zone.AnchorPoint = Vector2.new(0.5, 1)
+	zone.Position = UDim2.new(0.5, 0, 0, TAS_BAS)
+	zone.Size = UDim2.fromOffset(TAS_LARGEUR, TAS_HAUTEUR)
+	zone.BackgroundTransparency = 1
+	zone.ZIndex = icone.ZIndex
+	local pasX, pasY = tas.taille * 0.72, tas.taille * 0.5
+	local n = 0
+	for r, nombre in tas.rangees do
+		for k = 1, nombre do
+			n += 1
+			local taille = tas.taille * (1 + ((n * 7) % 5 - 2) * 0.03)
+			local x = TAS_LARGEUR / 2 + (k - (nombre + 1) / 2) * pasX
+			local y = TAS_HAUTEUR - (r - 1) * pasY - tas.taille / 2
+			local piece = Instance.new("ImageLabel")
+			piece.Name = "Piece"
+			piece.AnchorPoint = Vector2.new(0.5, 0.5)
+			piece.Position = UDim2.fromOffset(x, y)
+			piece.Size = UDim2.fromOffset(taille, taille)
+			piece.Rotation = (n * 37) % 21 - 10
+			piece.BackgroundTransparency = 1
+			piece.Image = image
+			piece.ZIndex = zone.ZIndex + r -- les rangées du haut passent devant celles du bas
+			piece.Parent = zone
+		end
+	end
+	zone.Parent = carte
+end
+
 local function construire()
 	for _, section in BoutiqueConfig.LOTS do
 		titre(section.titre)
 		local g = grille(124, 156)
-		for _, l in section.lots do
+		for i, l in section.lots do
 			local c = ajouter("ModeleLot")
 			degrade(c, section.couleurs)
-			c.Icone.Image = BoutiqueConfig.ICONES[section.icone]
+			poserTas(c, BoutiqueConfig.ICONES[section.icone], math.max(#TAS - #section.lots + i, 1))
 			c.Quantite.Texte.Text = l.texte
 			c.Acheter.Texte.Text = string.format(Textes.BOUTIQUE_PRIX, l.prix)
 			c.Etiquette.Visible = l.etiquette ~= nil
