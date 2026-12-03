@@ -13,6 +13,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Cheval` | `ReplicatedStorage.Assets.Animaux.Cheval` | 39 | Animaux de la zone 1 | en cours |
 | `Cerf` | `ReplicatedStorage.Assets.Animaux.Cerf` | 44 | Animaux de la zone 1 | en cours |
 | `LapinCornu` | `ReplicatedStorage.Assets.Animaux.LapinCornu` | 36 | Animaux de la zone 1 | en cours |
+| `Gerboise` | `ReplicatedStorage.Assets.Animaux.Gerboise` | 43 | Animaux de la zone 2 | en cours |
+| `Scorpion` | `ReplicatedStorage.Assets.Animaux.Scorpion` | 45 | Animaux de la zone 2 | en cours |
+| `Lezard` | `ReplicatedStorage.Assets.Animaux.Lezard` | 48 | Animaux de la zone 2 | en cours |
+| `Fennec` | `ReplicatedStorage.Assets.Animaux.Fennec` | 47 | Animaux de la zone 2 | en cours |
+| `Tatou` | `ReplicatedStorage.Assets.Animaux.Tatou` | 46 | Animaux de la zone 2 | en cours |
+| `SerpentASonnette` | `ReplicatedStorage.Assets.Animaux.SerpentASonnette` | 42 | Animaux de la zone 2 | en cours |
+| `Dromadaire` | `ReplicatedStorage.Assets.Animaux.Dromadaire` | 46 | Animaux de la zone 2 | en cours |
+| `Caracal` | `ReplicatedStorage.Assets.Animaux.Caracal` | 49 | Animaux de la zone 2 | en cours |
+| `Sphinx` | `ReplicatedStorage.Assets.Animaux.Sphinx` | 43 | Animaux de la zone 2 | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -30,6 +39,8 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `SandalesAilees` | `ReplicatedStorage.Assets.Chaussures.SandalesAilees` | 28 | — | en jeu |
 
 Animaux de la zone 1 construits le 2026-12-01 (T-401, P2), détaillés le 2026-12-02 (P2), par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
+
+Animaux de la zone 2 (Désert) construits le 2026-12-03 (T-601, P2) par `assets/plans/animaux_z2.luau`, d'après la planche « Animaux de la zone 2 » (https://claude.ai/artifact/P96HQS9JKFV3QQDutJ1S9T). Même contrat que la zone 1, attribut `Zone` = 2.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
