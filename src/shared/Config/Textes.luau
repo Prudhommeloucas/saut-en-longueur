@@ -74,6 +74,14 @@ return {
 	SAUT_PARFAIT = "Parfait !",
 	PUISSANCE_REGLAGE = "%s / %s", -- panneau de puissance : choisie / maximum
 	PUISSANCE_MAX = "MAX",
+	-- Écran des animaux (EcranAnimaux)
+	ANIMAUX_COMPTEUR = "%d/%d", -- animaux dans l'enclos / places
+	ANIMAUX_ENCLOS = "Dans ton enclos %d/%d",
+	ANIMAUX_SAC = "Sac à dos %d",
+	ANIMAUX_REVENU = "$%s/s",
+	ANIMAUX_RETIRER = "RETIRER",
+	ANIMAUX_POSER = "POSER",
+	ANIMAUX_VENDRE = "VENDRE",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
 }
