@@ -41,7 +41,7 @@ Les effets visuels et les sons sont décrits dans [[Décor et effets]].
 
 ## Données d'un joueur
 
-- `leaderstats` : `Pièces` et `Record (m)`.
+- `leaderstats` : `Argent` (dollars, D-34) et `Record (m)`.
 - Attributs sur le Player : `Puissance`, `Vitesse`, `Record` ; depuis T-203 (2026-11-22), `Chaussures`, `Propulseur`, `Tenue` (identifiant de l'objet porté) et `<Famille>Niveau` remplacent les anciens booléens `Chaussures` et `Jetpack` ([[Équipement]]).
 - **Sauvegarde** : service `Donnees`, repris du jeu terminé à T-301 (2026-12-02), voir [[Sauvegarde]]. Les autres services ne touchent pas au profil pour les pièces, le record et les stats : ils changent les leaderstats et les attributs, et `Donnees` les recopie dans le profil à chaque changement. ProfileStore (T-006) n'est plus utilisé.
 - Testé le 2026-11-15 sur la place du groupe (Studio, accès API activé) : pièces, record, Puissance et chaussures retrouvés après avoir quitté puis relancé. Le profil de Loucas2103 garde ces valeurs de test.

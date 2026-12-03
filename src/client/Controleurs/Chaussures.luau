@@ -300,7 +300,7 @@ end
 
 local function majPieces()
 	local ls = joueur:FindFirstChild("leaderstats")
-	local pieces = ls and ls:FindFirstChild("Pièces") :: IntValue?
+	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
 	lblPieces.Text = string.format(Textes.CHAUSSURES_PIECES, Nombres.abreger(if pieces then pieces.Value else 0))
 end
 
@@ -368,7 +368,7 @@ function Controleur.demarrer()
 	-- Pièces affichées dans le bandeau
 	task.spawn(function()
 		local ls = joueur:WaitForChild("leaderstats", 60)
-		local pieces = ls and ls:WaitForChild("Pièces", 60)
+		local pieces = ls and ls:WaitForChild("Argent", 60)
 		if pieces then
 			pieces.Changed:Connect(function()
 				if ecran.Enabled then

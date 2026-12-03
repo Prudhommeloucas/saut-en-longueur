@@ -42,7 +42,7 @@ local function appliquer(player: Player)
 end
 
 local function payer(player: Player, prix: number, nom: string): boolean
-	local pieces = player.leaderstats["Pièces"]
+	local pieces = player.leaderstats["Argent"]
 	if pieces.Value < prix then
 		notif(player, string.format(Textes.OBJET_MANQUE, Nombres.abreger(prix - pieces.Value), nom))
 		return false

@@ -15,18 +15,21 @@ Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspir
 │ │Boutiq│                                                        │
 │ └──────┘                                                        │
 │                                                                 │
-│ ▣ 6 / 10          places de l'enclos                            │
 │ ▣ 854 [⚙]         puissance + réglage de la puissance           │
-│ ▣ 1,2 M           pièces      [1][2][3][4][5][6][7][8][9][0]    │ ← sac à dos
+│ ▣ $1,2 M          argent      [1][2][3][4][5][6][7][8][9][0]    │ ← sac à dos
 └────────────────────────────────────────────────────────────────┘
 ```
 
 - **À gauche, au milieu** : deux grands boutons carrés, Index et Boutique (Robux).
 - **À droite, au milieu** : un grand bouton carré, Animaux.
-- **En bas à gauche**, empilés : places de l'enclos, puissance (avec un petit bouton carré qui ouvre le réglage de la puissance), pièces. Chaque ligne : une icône puis un gros nombre coloré.
+- **En bas à gauche**, empilés : puissance (avec un petit bouton carré rouge qui ouvre le réglage de la puissance), argent en dollars (D-34). Chaque ligne : une icône puis un gros nombre coloré. Pas de ligne des places de l'enclos (choix de KHALDI).
 - **En bas au centre** : la barre du sac à dos, dix petites cases ([[Enclos]]).
 - **En haut à droite** : l'offre de saut chanceux, seulement sur l'aire de saut ([[Saut]]).
 - Le haut à gauche est laissé libre pour les boutons de Roblox.
+
+## En place (2026-12-03, P1)
+
+`HudPrincipal` et `BarreSacADos` sont construits par `assets/plans/hud_principal.luau` (MCP, mode Edit) ; contrôleur `HudPrincipal` : puissance = attribut `PuissanceMax`, argent = leaderstat `Argent`, HUD caché pendant le mode saut. Icônes style emoji générées avec Higgsfield (GPT Image 2.6) et validées par KHALDI : livre violet à étoile (Index), boutique à auvent (Boutique), tête de renard (Animaux), bras contracté jaune (Puissance), curseurs (réglage), liasse de dollars (argent) ; [[Registre des images]]. Les boutons n'ouvrent encore rien et les cases du sac à dos sont vides (T-305). Retirés le même jour : écrans hérités (`EcranCompagnons`, `EcranOeuf`, `EcranEclosion`, `BoutonsProvisoires`), panneau provisoire de puissance, ligne des messages du serveur (`HudMessages`) ; les messages `Notif` du serveur ne s'affichent plus jusqu'à un nouvel écran.
 
 ## Formes
 

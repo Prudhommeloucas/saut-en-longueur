@@ -2,7 +2,9 @@
 
 Monnaie, formules et rythme visé. Voir [[Boucles de gameplay]]. Toutes les valeurs sont des points de départ : elles vivent dans `src/shared/Config/` et se règlent par simulation puis en jouant.
 
-## Une seule monnaie : les pièces
+## Une seule monnaie : les dollars
+
+Affichée « $1,2 K » depuis D-34 ; « pièces » dans les notes et le code désigne la même monnaie.
 
 | On les gagne | On les dépense |
 | --- | --- |

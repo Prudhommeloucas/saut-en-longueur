@@ -39,6 +39,7 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-31 | 2026-12-03 | **Code hérité retiré d'un coup** (T-309) : tout ce qui reste de l'ancien jeu (`Compagnons`, `Oeufs`, `Index`, `Stats`, `Boutique` propulseur et tenue, `Equipement`, `Mondes`, contrôleurs et événements réseau liés) ; sauvegarde en version 2, avec une migration qui retire `compagnons`, `equipement`, `gemmes`, `oeufsOuverts`. Index et HUD réécrits à neuf ([[Architecture du code]]). Choix de KHALDI (P1). |
 | D-32 | 2026-12-03 | **Achats en Robux** : T-701 et T-702 partent du service `Achats` de Loucas (reçus notés, confirmés après sauvegarde), à envoyer sur le dépôt (demande du 2026-12-03 à P2). Choix de KHALDI (P1). |
 | D-33 | 2026-12-03 | **Idées de Loucas** : seuls les **classements** sont retenus pour le lancement (T-504, record et revenu, stockés en logarithme) ; le reste de « Classements et concours » et les sept autres idées restent `plus tard`. Choix de KHALDI (P1). |
+| D-34 | 2026-12-03 | **La monnaie est le dollar** : affichée « $1,2 K » (HUD, prix, messages), leaderstat `Argent`, icône d'une liasse de billets. Les noms internes (`data.pieces`, variables) restent. Choix de KHALDI (P1). |
 
 ## Questions ouvertes
 

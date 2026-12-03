@@ -93,7 +93,7 @@ function Oeufs.ouvrir(player: Player, oeufId: string): string?
 		end
 		player:SetAttribute("Gemmes", gemmes - oeuf.prix)
 	else
-		local pieces = player.leaderstats["Pièces"]
+		local pieces = player.leaderstats["Argent"]
 		if pieces.Value < oeuf.prix then
 			notifier(
 				player,

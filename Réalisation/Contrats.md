@@ -97,7 +97,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 
 ## Écrans
 
-`HudPrincipal` (boutons, valeurs en bas à gauche), `BarreSacADos`, `HudSaut` (jauge en place, provisoire, construite par le contrôleur `JaugeSaut` ; compteur et offre de saut chanceux à venir), `PanneauPuissance` (en place, provisoire, contrôleur du même nom), `FonduSaut` (écran noir du retour, contrôleur `Saut`), `HudSquat`, `EcranRevelation`, `EcranAnimaux`, `EcranVente`, `EcranChaussures` (en place, provisoire, construit par le contrôleur `Chaussures`), `EcranIndex`, `EcranBoutique` (Robux), `EcranHorsLigne` ([[HUD]]). Tous prévus.
+`HudPrincipal` (en place, construit par `assets/plans/hud_principal.luau` : groupes `Gauche` avec les boutons `Index` et `Boutique`, `Droite` avec `Animaux`, `Valeurs` avec les lignes `Puissance` et `Argent`, chacune une `Icone` et une `Valeur`, et le bouton `Regler` ; un UIScale `Echelle` par groupe ; contrôleur `HudPrincipal`), `BarreSacADos` (en place, cases `Case1` à `Case10` vides avec leur `Touche`), `HudSaut` (jauge en place, provisoire, construite par le contrôleur `JaugeSaut` ; compteur et offre de saut chanceux à venir), `PanneauPuissance` (retiré le 2026-12-03, à refaire derrière le bouton `Regler`), `FonduSaut` (écran noir du retour, contrôleur `Saut`), `HudSquat`, `EcranRevelation`, `EcranAnimaux`, `EcranVente`, `EcranChaussures` (en place, provisoire, construit par le contrôleur `Chaussures`), `EcranIndex`, `EcranBoutique` (Robux), `EcranHorsLigne` ([[HUD]]). Tous prévus.
 
 ## Attributs du joueur (posés par le serveur, lus par les écrans)
 

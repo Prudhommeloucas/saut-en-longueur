@@ -9,7 +9,7 @@ Claude ne dessine pas d'image directement. Par ordre de préférence :
 1. **Capture dans Studio** des modèles en cubes, angle et lumière fixes, fond uni : icônes des animaux, des chaussures et des charges. Cohérent avec le jeu, et à refaire facilement quand un modèle change.
 2. **Dessin vectoriel écrit par Claude** (SVG converti en PNG) : icônes d'interface, cadres de rareté, logo.
 3. **Capture mise en scène dans Studio** : miniatures et icône du jeu, avec le titre ajouté par-dessus.
-4. **Générateurs** : textures de Studio ; générateur d'images externe pour des idées. Toute image importée passe par la modération de Roblox.
+4. **Générateurs** : textures de Studio ; Higgsfield (GPT Image 2.6, fond transparent) pour les icônes du HUD en style emoji (2026-12-03, choix de KHALDI). Toute image importée passe par la modération de Roblox.
 
 Les sources vont dans `assets/images/`.
 

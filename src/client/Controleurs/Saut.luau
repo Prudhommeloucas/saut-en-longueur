@@ -17,7 +17,7 @@ local CameraConfig = require(Config:WaitForChild("Camera"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Jauge = require(script.Parent.JaugeSaut)
-local PanneauPuissance = require(script.Parent.PanneauPuissance)
+local HudPrincipal = require(script.Parent.HudPrincipal)
 
 local player = Players.LocalPlayer
 
@@ -204,7 +204,7 @@ local function reinitialiser()
 	cam.CameraSubject = hum
 	cam.FieldOfView = CameraConfig.FOV_BASE
 	Jauge.cacher()
-	PanneauPuissance.montrer(true)
+	HudPrincipal.montrer(true)
 	reponse = nil
 	etat = nil
 end
@@ -336,7 +336,7 @@ end
 
 local function entrer(char: Model, hrp: BasePart, aire: BasePart)
 	etat = "jauge"
-	PanneauPuissance.montrer(false)
+	HudPrincipal.montrer(false)
 	local p = Vector3.new(aire.Position.X, hrp.Position.Y, aire.Position.Z)
 	hrp.AssemblyLinearVelocity = Vector3.zero
 	char:PivotTo(CFrame.lookAt(p, p + AVANT))

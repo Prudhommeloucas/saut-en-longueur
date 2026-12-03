@@ -115,7 +115,7 @@ function Chaussures.acheter(player: Player, id: unknown)
 		return
 	end
 	local ls = player:FindFirstChild("leaderstats")
-	local pieces = ls and ls:FindFirstChild("Pièces") :: IntValue?
+	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
 	if not pieces then
 		return
 	end

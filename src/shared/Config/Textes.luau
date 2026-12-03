@@ -2,9 +2,9 @@
 -- Les %s sont remplacés par string.format.
 return {
 	GAIN_STAT = "+%s",
-	STAND_PRIX = "%s : %s pièces",
+	STAND_PRIX = "%s : $%s",
 	BOUTIQUE_DEJA = "Tu as déjà : %s",
-	BOUTIQUE_MANQUE = "Il te manque %s pièces",
+	BOUTIQUE_MANQUE = "Il te manque $%s",
 	BOUTIQUE_ACHETE = "Acheté : %s !",
 	STAND_MATERIEL = "Matériel d'entraînement : le palier suivant",
 	MATERIEL_ACHETE = "Acheté : %s ! Entraînement × %s",
@@ -21,7 +21,7 @@ return {
 	OBJET_ACHETE = "Acheté et porté : %s !",
 	OBJET_ACHETE_GARDE = "Acheté : %s (tu gardes %s, meilleur)",
 	OBJET_DEJA_TOUT = "Tu as déjà tous les objets de cette famille dans ce monde",
-	OBJET_MANQUE = "Il te manque %s pièces pour %s",
+	OBJET_MANQUE = "Il te manque $%s pour %s",
 	OBJET_NIVEAU = "%s passe au niveau %s !",
 	OBJET_NIVEAU_MAX = "%s est déjà au niveau maximum",
 	OBJET_RIEN_A_AMELIORER = "Tu ne portes encore rien de cette famille",
@@ -35,7 +35,7 @@ return {
 	ECRAN_RARETE_ROLE = "%s · %s +%s %%",
 	ECRAN_PASSE = "Passe",
 	OEUF_PRIX = "%s : %s %s",
-	MONNAIE_PIECES = "pièces",
+	MONNAIE_PIECES = "dollars",
 	MONNAIE_GEMMES = "gemmes",
 	OEUF_ACTION = "Ouvrir",
 	OEUF_MANQUE = "Il te manque %s %s",
@@ -49,7 +49,7 @@ return {
 	-- Enclos (T-305)
 	ENCLOS_PLACES = "%d > %d", -- panneau en bois : animaux dans l'enclos > places après amélioration
 	ENCLOS_PLACES_MAX = "%d / %d", -- au niveau maximal : animaux / places
-	ENCLOS_PRIX = "%s pièces",
+	ENCLOS_PRIX = "$%s",
 	ENCLOS_BOUTON_MAX = "MAX",
 	ENCLOS_REVENU = "%s /s",
 	ENCLOS_AMELIORE = "Enclos amélioré : %s, %d places !",
@@ -63,7 +63,7 @@ return {
 	CHAUSSURES_PORTER = "PORTER",
 	CHAUSSURES_PORTEE = "PORTÉE",
 	CHAUSSURES_VERROU = "VERROUILLÉ",
-	CHAUSSURES_PIECES = "%s pièces",
+	CHAUSSURES_PIECES = "$%s",
 	CHAUSSURES_ACHETEE = "Achetée et portée : %s !",
 	CHAUSSURES_PORTEE_NOTIF = "Tu portes : %s",
 	CHAUSSURES_AVANT = "Achète d'abord : %s",

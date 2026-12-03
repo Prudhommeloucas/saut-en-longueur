@@ -312,7 +312,7 @@ local function ecrire(player: Player)
 	if not (data and ls) then
 		return
 	end
-	data.pieces = ls["Pièces"].Value
+	data.pieces = ls["Argent"].Value
 	data.record = player:GetAttribute("Record") or data.record
 	data.stats.Puissance = player:GetAttribute("Puissance") or data.stats.Puissance
 	data.stats.Vitesse = player:GetAttribute("Vitesse") or data.stats.Vitesse
@@ -387,7 +387,7 @@ local function afficher(player: Player, data)
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
 	local pieces = Instance.new("IntValue")
-	pieces.Name = "Pièces"
+	pieces.Name = "Argent"
 	pieces.Value = data.pieces
 	pieces.Parent = ls
 	local record = Instance.new("IntValue")
