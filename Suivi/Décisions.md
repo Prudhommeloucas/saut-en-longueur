@@ -40,11 +40,10 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-32 | 2026-12-03 | **Achats en Robux** : T-701 et T-702 partent du service `Achats` de Loucas (reçus notés, confirmés après sauvegarde), à envoyer sur le dépôt (demande du 2026-12-03 à P2). Choix de KHALDI (P1). |
 | D-33 | 2026-12-03 | **Idées de Loucas** : seuls les **classements** sont retenus pour le lancement (T-504, record et revenu, stockés en logarithme) ; le reste de « Classements et concours » et les sept autres idées restent `plus tard`. Choix de KHALDI (P1). |
 | D-34 | 2026-12-03 | **La monnaie est le dollar** : affichée « $1,2 K » (HUD, prix, messages), leaderstat `Argent`, icône d'une liasse de billets. Les noms internes (`data.pieces`, variables) restent. Choix de KHALDI (P1). |
+| D-35 | 2026-12-03 | **Équilibrage à 20 zones** (T-106, [[Progression]], remplace les tables de D-26) : 1 point de puissance = **0,5 stud** (puissance 40 au niveau 1, + 1 par niveau ; 120 niveaux par sous-zone, **7 041 niveaux** pour la 20-3) ; sueur du niveau n = 6 × 1,0065^(n − 1) ; **60 niveaux de cage** (× 2 de sueur chacun, 35 charges ajoutées, 12 matières), prix 650 × 2,9^(c − 2) ; paires 160 × 2,92^(p − 2) ; **26 niveaux d'enclos** (10 à 60 places), × 11,2 par niveau ; revenus × 2,45 par sous-zone (inchangé). Le « Parfait ! » n'a plus aucun effet (`BONUS_PARFAIT` retiré). Rythme : zone 10 en 7 h, zone 15 en 28 h, fin en 137 h (appliqué) à 180 h (AFK). Demandé par KHALDI (P1). |
 
 ## Questions ouvertes
 
 | Question | Proposition |
 | --- | --- |
 | Biomes des zones 11 à 20 (D-29, T-107) | Candidats de T-101 : nuages, bonbons, orage, cristaux, lune, galaxie ; à compléter jusqu'à dix |
-| Niveaux d'enclos et clôtures pour 20 zones | À fixer par T-106 (aujourd'hui 16 niveaux prévus, 7 en jeu) |
-| Effet du « Parfait ! » depuis D-27 (jauge fictive) | [[Animaux]], [[Économie]] et [[Progression]] donnent encore × 1,5 aux mutations et un bonus de distance : à corriger avec T-106 |

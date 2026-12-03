@@ -22,7 +22,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-103 Noms des chaussures et des charges (2026-12-01, P2)
 - [x] T-104 Valeurs de départ (2026-12-02, P1 ; [[Progression]], D-26)
 - [x] T-105 Questions ouvertes (2026-12-01, P2)
-- [ ] T-106 Équilibrage à 20 zones (réservé hors plan par P1 depuis 2026-12-02 ; D-28)
+- [x] T-106 Équilibrage à 20 zones (2026-12-03, P1 ; [[Progression]], D-35)
 - [ ] T-107 Biomes des zones 11 à 20 (fantaisie permise, D-29)
 
 ## Phase 2 — Map en blocs

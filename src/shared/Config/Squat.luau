@@ -1,27 +1,29 @@
--- Squat (T-104, valeurs de départ ; utilisé par T-302) : sueur, niveaux, puissance, cage à squat et pastilles.
--- Voir Conception/Entraînement.md et Conception/Progression.md. Valeurs tirées de outils/equilibrage/progression.py :
--- si on en change une, relancer le modèle et mettre la note à jour.
+-- Squat (T-104, refait pour 20 zones par T-106 ; utilisé par T-302) : sueur, niveaux, puissance, cage à squat et
+-- pastilles. Voir Conception/Entraînement.md et Conception/Progression.md. Valeurs tirées de
+-- outils/equilibrage/progression.py : si on en change une, relancer le modèle et mettre la note à jour.
 local Squat = {}
 
 -- Répétitions automatiques : une toutes les INTERVALLE secondes, même sans rien toucher
 Squat.INTERVALLE = 0.5
 
--- Puissance (1 point = 1 stud de saut) : PUISSANCE_DEPART au niveau 1, puis + PUISSANCE_PAR_NIVEAU à chaque niveau,
--- quel que soit le niveau
-Squat.PUISSANCE_DEPART = 20
+-- Puissance : PUISSANCE_DEPART au niveau 1, puis + PUISSANCE_PAR_NIVEAU à chaque niveau, quel que soit le niveau.
+-- 1 point de puissance = STUDS_PAR_PUISSANCE stud de saut : une sous-zone (60 studs) demande 120 niveaux, la dernière
+-- (20-3) le niveau 7 041.
+Squat.PUISSANCE_DEPART = 40
 Squat.PUISSANCE_PAR_NIVEAU = 1
+Squat.STUDS_PAR_PUISSANCE = 0.5
 
 -- Sueur à remplir pour passer du niveau n au niveau n + 1 : SUEUR_NIVEAU_1 × CROISSANCE_NIVEAU ^ (n − 1)
--- (chaque niveau demande 1,5 % de sueur de plus que le précédent)
-Squat.SUEUR_NIVEAU_1 = 10
-Squat.CROISSANCE_NIVEAU = 1.015
+-- (chaque niveau demande 0,65 % de sueur de plus que le précédent)
+Squat.SUEUR_NIVEAU_1 = 6
+Squat.CROISSANCE_NIVEAU = 1.0065
 
--- Cage à squat : 30 niveaux (un par sous-zone). Chaque niveau double la sueur par répétition.
+-- Cage à squat : 60 niveaux (un par sous-zone). Chaque niveau double la sueur par répétition.
 -- Prix du niveau c (c ≥ 2) : PRIX_CAGE_2 × CROISSANCE_PRIX_CAGE ^ (c − 2), arrondi à deux chiffres.
 -- La charge posée sur la barre change à chaque niveau, la cage elle-même tous les cinq niveaux (matiere).
 Squat.MULTIPLICATEUR_CAGE = 2
-Squat.PRIX_CAGE_2 = 200
-Squat.CROISSANCE_PRIX_CAGE = 3.3
+Squat.PRIX_CAGE_2 = 650
+Squat.CROISSANCE_PRIX_CAGE = 2.9
 
 Squat.CAGES = {
 	{ id = "BarreAVide", nom = "Barre à vide", matiere = "Bois" },
@@ -49,11 +51,41 @@ Squat.CAGES = {
 	{ id = "Iceberg", nom = "Iceberg", matiere = "Rubis" },
 	{ id = "Montagne", nom = "Montagne", matiere = "Rubis" },
 	{ id = "Meteorite", nom = "Météorite", matiere = "Rubis" },
-	{ id = "Lune", nom = "Lune", matiere = "Cosmique" },
-	{ id = "Planete", nom = "Planète", matiere = "Cosmique" },
-	{ id = "Soleil", nom = "Soleil", matiere = "Cosmique" },
+	{ id = "GolemPierre", nom = "Golem de pierre", matiere = "Émeraude" },
+	{ id = "Dragon", nom = "Dragon", matiere = "Émeraude" },
+	{ id = "ChateauFort", nom = "Château fort", matiere = "Émeraude" },
+	{ id = "Kraken", nom = "Kraken", matiere = "Émeraude" },
+	{ id = "Volcan", nom = "Volcan", matiere = "Émeraude" },
+	{ id = "IleFlottante", nom = "Île flottante", matiere = "Saphir" },
+	{ id = "GateauGeant", nom = "Gâteau géant", matiere = "Saphir" },
+	{ id = "CristalGeant", nom = "Cristal géant", matiere = "Saphir" },
+	{ id = "NuageOrage", nom = "Nuage d'orage", matiere = "Saphir" },
+	{ id = "ArbreMonde", nom = "Arbre-monde", matiere = "Saphir" },
+	{ id = "TitanFer", nom = "Titan de fer", matiere = "Obsidienne" },
+	{ id = "ColosseLave", nom = "Colosse de lave", matiere = "Obsidienne" },
+	{ id = "Ville", nom = "Ville", matiere = "Obsidienne" },
+	{ id = "Glacier", nom = "Glacier", matiere = "Obsidienne" },
+	{ id = "Continent", nom = "Continent", matiere = "Obsidienne" },
+	{ id = "Satellite", nom = "Satellite", matiere = "Lave" },
+	{ id = "StationSpatiale", nom = "Station spatiale", matiere = "Lave" },
+	{ id = "Asteroide", nom = "Astéroïde", matiere = "Lave" },
+	{ id = "Comete", nom = "Comète", matiere = "Lave" },
+	{ id = "Lune", nom = "Lune", matiere = "Lave" },
+	{ id = "PlaneteRouge", nom = "Planète rouge", matiere = "Arc-en-ciel" },
+	{ id = "PlaneteAnneaux", nom = "Planète à anneaux", matiere = "Arc-en-ciel" },
+	{ id = "GeanteGazeuse", nom = "Géante gazeuse", matiere = "Arc-en-ciel" },
+	{ id = "NaineBlanche", nom = "Naine blanche", matiere = "Arc-en-ciel" },
+	{ id = "Soleil", nom = "Soleil", matiere = "Arc-en-ciel" },
+	{ id = "GeanteRouge", nom = "Géante rouge", matiere = "Cosmique" },
+	{ id = "EtoileNeutrons", nom = "Étoile à neutrons", matiere = "Cosmique" },
+	{ id = "Pulsar", nom = "Pulsar", matiere = "Cosmique" },
+	{ id = "AmasEtoiles", nom = "Amas d'étoiles", matiere = "Cosmique" },
 	{ id = "Nebuleuse", nom = "Nébuleuse", matiere = "Cosmique" },
-	{ id = "TrouNoir", nom = "Trou noir", matiere = "Cosmique" },
+	{ id = "GalaxieSpirale", nom = "Galaxie spirale", matiere = "Galaxie" },
+	{ id = "Quasar", nom = "Quasar", matiere = "Galaxie" },
+	{ id = "TrouNoir", nom = "Trou noir", matiere = "Galaxie" },
+	{ id = "AmasGalaxies", nom = "Amas de galaxies", matiere = "Galaxie" },
+	{ id = "Univers", nom = "Univers", matiere = "Galaxie" },
 }
 
 -- Pastille (petit jeu de réflexe) : un cercle apparaît toutes les PASTILLE_MIN à PASTILLE_MAX secondes et reste
@@ -84,6 +116,11 @@ end
 -- Puissance maximale au niveau n
 function Squat.puissance(n: number): number
 	return Squat.PUISSANCE_DEPART + Squat.PUISSANCE_PAR_NIVEAU * (n - 1)
+end
+
+-- Distance du saut (studs) pour une puissance donnée
+function Squat.distance(puissance: number): number
+	return puissance * Squat.STUDS_PAR_PUISSANCE
 end
 
 -- Sueur par répétition avec la cage de niveau c

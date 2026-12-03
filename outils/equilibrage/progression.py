@@ -1,11 +1,11 @@
-# Modèle de progression (T-104) : formules d'équilibrage du jeu et joueur automatique.
+# Modèle de progression (T-104, repris pour 20 zones par T-106) : formules d'équilibrage du jeu et joueur automatique.
 # Voir Conception/Progression.md. Bibliothèque standard seulement :
 #   python outils/equilibrage/progression.py            -> jalons du joueur type (actif)
 #   python outils/equilibrage/progression.py tables     -> tables de valeurs (prix, revenus, niveaux)
 #   python outils/equilibrage/progression.py afk        -> joueur qui laisse son personnage s'entraîner
 #   python outils/equilibrage/progression.py occasionnel -> joueur moins appliqué
 #   python outils/equilibrage/progression.py achats     -> achats de la première heure
-# Les valeurs ici sont la source des tables de Conception/Progression.md et de src/shared/Config/Progression.luau :
+# Les valeurs ici sont la source des tables de Conception/Progression.md et de src/shared/Config/ (Squat, Animaux, Chaussures, Enclos) :
 # si on en change une, on relance le modèle et on met les deux à jour.
 import math
 import random
@@ -17,7 +17,7 @@ SOUS_ZONES = 3 * ZONES
 LARGEUR_SZ = 60  # studs par sous-zone (D-22)
 
 
-def debut_sz(s):  # distance (studs) du début de la sous-zone s (1..30) depuis le début du couloir
+def debut_sz(s):  # distance (studs) du début de la sous-zone s (1..60) depuis le début du couloir
     return LARGEUR_SZ * (s - 1)
 
 
@@ -25,9 +25,8 @@ def debut_sz(s):  # distance (studs) du début de la sous-zone s (1..30) depuis 
 FORCE_DEPART = 40  # puissance du niveau 1
 FORCE_PAR_NIVEAU = 1  # gain fixe par niveau
 STUDS_PAR_PUISSANCE = 0.5  # 1 point de puissance = 0,5 stud : 120 niveaux par sous-zone
-JAUGE_MAX = 20  # bonus de jauge (studs) en haut de la jauge
-JAUGE_MOYENNE = 12  # joueur moyen
-SUEUR_NIVEAU_1 = 8  # sueur pour passer du niveau 1 au 2
+JAUGE_MOYENNE = 0  # la jauge n'ajoute rien à la distance (D-27) : distance = puissance × STUDS_PAR_PUISSANCE
+SUEUR_NIVEAU_1 = 6  # sueur pour passer du niveau 1 au 2
 CROISSANCE_NIVEAU = 1.0065  # chaque niveau demande 0,65 % de sueur de plus que le précédent
 
 
@@ -279,7 +278,10 @@ def hms(t):
     return f"{h} h {m:02d}" if h else f"{m} min {int(t % 60):02d}"
 
 
-SUFFIXES = ((1e24, " Sp"), (1e21, " Sx"), (1e18, " Qi"), (1e15, " Qa"), (1e12, " T"), (1e9, " Md"), (1e6, " M"), (1e3, " K"))
+SUFFIXES = (  # abréviations anglaises dans toutes les langues (D-30)
+    (1e30, " No"), (1e27, " Oc"), (1e24, " Sp"), (1e21, " Sx"), (1e18, " Qi"), (1e15, " Qa"), (1e12, " T"), (1e9, " B"),
+    (1e6, " M"), (1e3, " K"),
+)
 
 
 def court(x):

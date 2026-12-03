@@ -13,50 +13,81 @@ Les squats remplacent la barre de traction des références. Ils donnent la puis
 
 L'unité de la barre est la **sueur** (icône : une goutte bleue ; en anglais *Sweat*). Chaque répétition en donne ; la barre pleine fait monter le **niveau de squat**.
 
-- **Chaque niveau donne + 1 de puissance**, quel que soit le niveau. Puissance = 20 + niveau − 1 ; 1 point de puissance = 1 stud de saut ([[Saut]]). C'est le nombre affiché dans le HUD à côté de l'icône de puissance.
-- **Chaque niveau demande 1,5 % de sueur de plus** que le précédent : 10 pour le niveau 1, 44 au niveau 100, 17 K au niveau 500, 29 M au niveau 1 000, près de 1 000 Md au niveau 1 700.
-- Une sous-zone fait 60 studs : il faut 60 niveaux pour passer à la suivante. Le détail et les raisons sont dans [[Progression]].
+- **Chaque niveau donne + 1 de puissance**, quel que soit le niveau. Puissance = 40 + niveau − 1 ; 1 point de puissance = 0,5 stud de saut ([[Saut]], T-106). C'est le nombre affiché dans le HUD à côté de l'icône de puissance.
+- **Chaque niveau demande 0,65 % de sueur de plus** que le précédent : 6 pour le niveau 1, 11 au niveau 100, 3,9 K au niveau 1 000, 1,6 B au niveau 3 000, 700 T au niveau 5 000, 300 Qi au niveau 7 000.
+- Une sous-zone fait 60 studs : il faut 120 niveaux pour passer à la suivante, 7 041 pour atteindre la dernière (20-3). Le détail et les raisons sont dans [[Progression]].
 
 ## La cage à squat
 
 Elle s'améliore en pièces, **sur place** : un panneau flotte au-dessus de la cage, avec le prix du niveau suivant et la sueur par répétition qu'il donne. Le toucher l'achète. **Chaque niveau double la sueur par répétition** du précédent.
 
-Trente niveaux, un par sous-zone. À chaque niveau, une nouvelle **charge** sur la barre, de plus en plus absurde, pour qu'on voie de loin qui est avancé ; tous les cinq niveaux, la **cage elle-même** change de matière (comme les clôtures de l'[[Enclos]]). Les seize charges de T-103 (P2, validées par Loucas) sont gardées dans leur ordre ; quatorze sont ajoutées à T-104 (en italique).
+Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une nouvelle **charge** sur la barre, de plus en plus absurde, pour qu'on voie de loin qui est avancé ; tous les cinq niveaux, la **cage elle-même** change de matière (comme les clôtures de l'[[Enclos]]). Les seize charges de T-103 (P2, validées par Loucas) sont gardées dans leur ordre ; T-104 en a ajouté quatorze (Coffre-fort, Piano, Bus, Locomotive à Météorite) et T-106 trente-cinq : des créatures et des lieux de fantaisie pour les zones 11 à 20, puis l'espace jusqu'à l'Univers (Lune, Soleil, Nébuleuse et Trou noir reculés à 45, 50, 55 et 58, « Planète » remplacée).
 
 | Niveau | Charge | Sueur / rép. | Prix | Cage |
 | --- | --- | --- | --- | --- |
 | 1 | Barre à vide | 1 | départ | Bois |
-| 2 | 5 kg | 2 | 200 | Bois |
-| 3 | 10 kg | 4 | 660 | Bois |
-| 4 | 20 kg | 8 | 2,2 K | Bois |
-| 5 | 50 kg | 16 | 7,2 K | Bois |
-| 6 | 100 kg | 32 | 24 K | Fer |
-| 7 | 200 kg | 64 | 78 K | Fer |
-| 8 | Pneu de tracteur | 128 | 260 K | Fer |
-| 9 | Enclume | 256 | 850 K | Fer |
-| 10 | *Coffre-fort* | 512 | 2,8 M | Fer |
-| 11 | *Piano* | 1 024 | 9,3 M | Or |
-| 12 | Voiture | 2 048 | 31 M | Or |
-| 13 | Éléphant | 4 096 | 100 M | Or |
-| 14 | Camion | 8 192 | 330 M | Or |
-| 15 | *Bus* | 16 K | 1,1 Md | Or |
-| 16 | Baleine | 33 K | 3,6 Md | Diamant |
-| 17 | *Locomotive* | 66 K | 12 Md | Diamant |
-| 18 | *Avion* | 131 K | 40 Md | Diamant |
-| 19 | *Fusée* | 262 K | 130 Md | Diamant |
-| 20 | *Paquebot* | 524 K | 430 Md | Diamant |
-| 21 | *Pyramide* | 1 M | 1,4 T | Rubis |
-| 22 | *Gratte-ciel* | 2,1 M | 4,7 T | Rubis |
-| 23 | *Iceberg* | 4,2 M | 15 T | Rubis |
-| 24 | *Montagne* | 8,4 M | 51 T | Rubis |
-| 25 | Météorite | 16,8 M | 170 T | Rubis |
-| 26 | Lune | 33,6 M | 560 T | Cosmique |
-| 27 | Planète | 67 M | 1,8 Qa | Cosmique |
-| 28 | *Soleil* | 134 M | 6,1 Qa | Cosmique |
-| 29 | *Nébuleuse* | 268 M | 20 Qa | Cosmique |
-| 30 | *Trou noir* | 537 M | 66 Qa | Cosmique |
+| 2 | 5 kg | 2 | 650 | Bois |
+| 3 | 10 kg | 4 | 1,9 K | Bois |
+| 4 | 20 kg | 8 | 5,5 K | Bois |
+| 5 | 50 kg | 16 | 16 K | Bois |
+| 6 | 100 kg | 32 | 46 K | Fer |
+| 7 | 200 kg | 64 | 130 K | Fer |
+| 8 | Pneu de tracteur | 128 | 390 K | Fer |
+| 9 | Enclume | 256 | 1,1 M | Fer |
+| 10 | Coffre-fort | 512 | 3,3 M | Fer |
+| 11 | Piano | 1,02 K | 9,4 M | Or |
+| 12 | Voiture | 2,05 K | 27 M | Or |
+| 13 | Éléphant | 4,1 K | 79 M | Or |
+| 14 | Camion | 8,19 K | 230 M | Or |
+| 15 | Bus | 16,4 K | 670 M | Or |
+| 16 | Baleine | 32,8 K | 1,9 B | Diamant |
+| 17 | Locomotive | 65,5 K | 5,6 B | Diamant |
+| 18 | Avion | 131 K | 16 B | Diamant |
+| 19 | Fusée | 262 K | 47 B | Diamant |
+| 20 | Paquebot | 524 K | 140 B | Diamant |
+| 21 | Pyramide | 1,05 M | 400 B | Rubis |
+| 22 | Gratte-ciel | 2,1 M | 1,2 T | Rubis |
+| 23 | Iceberg | 4,19 M | 3,3 T | Rubis |
+| 24 | Montagne | 8,39 M | 9,7 T | Rubis |
+| 25 | Météorite | 16,8 M | 28 T | Rubis |
+| 26 | Golem de pierre | 33,6 M | 81 T | Émeraude |
+| 27 | Dragon | 67,1 M | 240 T | Émeraude |
+| 28 | Château fort | 134 M | 680 T | Émeraude |
+| 29 | Kraken | 268 M | 2 Qa | Émeraude |
+| 30 | Volcan | 537 M | 5,8 Qa | Émeraude |
+| 31 | Île flottante | 1,07 B | 17 Qa | Saphir |
+| 32 | Gâteau géant | 2,15 B | 48 Qa | Saphir |
+| 33 | Cristal géant | 4,29 B | 140 Qa | Saphir |
+| 34 | Nuage d'orage | 8,59 B | 410 Qa | Saphir |
+| 35 | Arbre-monde | 17,2 B | 1,2 Qi | Saphir |
+| 36 | Titan de fer | 34,4 B | 3,4 Qi | Obsidienne |
+| 37 | Colosse de lave | 68,7 B | 9,9 Qi | Obsidienne |
+| 38 | Ville | 137 B | 29 Qi | Obsidienne |
+| 39 | Glacier | 275 B | 83 Qi | Obsidienne |
+| 40 | Continent | 550 B | 240 Qi | Obsidienne |
+| 41 | Satellite | 1,1 T | 700 Qi | Lave |
+| 42 | Station spatiale | 2,2 T | 2 Sx | Lave |
+| 43 | Astéroïde | 4,4 T | 5,9 Sx | Lave |
+| 44 | Comète | 8,8 T | 17 Sx | Lave |
+| 45 | Lune | 17,6 T | 50 Sx | Lave |
+| 46 | Planète rouge | 35,2 T | 140 Sx | Arc-en-ciel |
+| 47 | Planète à anneaux | 70,4 T | 420 Sx | Arc-en-ciel |
+| 48 | Géante gazeuse | 141 T | 1,2 Sp | Arc-en-ciel |
+| 49 | Naine blanche | 281 T | 3,5 Sp | Arc-en-ciel |
+| 50 | Soleil | 563 T | 10 Sp | Arc-en-ciel |
+| 51 | Géante rouge | 1,13 Qa | 30 Sp | Cosmique |
+| 52 | Étoile à neutrons | 2,25 Qa | 86 Sp | Cosmique |
+| 53 | Pulsar | 4,5 Qa | 250 Sp | Cosmique |
+| 54 | Amas d'étoiles | 9,01 Qa | 720 Sp | Cosmique |
+| 55 | Nébuleuse | 18 Qa | 2,1 Oc | Cosmique |
+| 56 | Galaxie spirale | 36 Qa | 6,1 Oc | Galaxie |
+| 57 | Quasar | 72,1 Qa | 18 Oc | Galaxie |
+| 58 | Trou noir | 144 Qa | 51 Oc | Galaxie |
+| 59 | Amas de galaxies | 288 Qa | 150 Oc | Galaxie |
+| 60 | Univers | 576 Qa | 430 Oc | Galaxie |
 
-Prix : 200 × 3,3^(niveau − 2). Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`).
+
+Prix : 650 × 2,9^(niveau − 2). Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`). Modèles des charges et des cages : T-409.
 
 ## Achats en Robux
 

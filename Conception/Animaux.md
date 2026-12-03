@@ -64,7 +64,7 @@ Les noms sont fixés ([[Décisions]], D-18) ; les chances et valeurs sont des va
 
 `revenu par seconde = revenu de l'espèce × mutation × taille`
 
-Un saut « Parfait ! » (haut de la jauge, [[Saut]]) multiplie les chances de mutation par 1,5. Valeurs dans `Config/Mutations` et `Config/Tailles`.
+Le « Parfait ! » de la jauge ne change pas les chances (D-27, retiré des configs à T-106). Valeurs dans `Config/Mutations` et `Config/Tailles`.
 
 ### La révélation
 
@@ -78,20 +78,30 @@ Un saut sur trois environ donne une mutation ou une taille : la révélation doi
 
 ## Revenus
 
-Fixés à T-104 ([[Progression]]). Le plus commun de la sous-zone s (s = 1 à 30) rapporte `2,45^(s − 1)` pièces par seconde ; dans sa sous-zone, chaque animal vaut × 1, × 2, × 5 (sous-zones à trois animaux) ou × 1, × 3 (sous-zone 2), et le secret × 100. Un animal rare d'une sous-zone vaut donc deux fois le commun de la suivante : il reste utile dans l'enclos après qu'on a avancé. Pièces par seconde, rangs dans l'ordre de la liste des espèces :
+Fixés à T-104, étendus à vingt zones à T-106 ([[Progression]]). Le plus commun de la sous-zone s (s = 1 à 60) rapporte `2,45^(s − 1)` pièces par seconde ; dans sa sous-zone, chaque animal vaut × 1, × 2, × 5 (sous-zones à trois animaux) ou × 1, × 3 (sous-zone 2), et le secret × 100. Un animal rare d'une sous-zone vaut donc deux fois le commun de la suivante : il reste utile dans l'enclos après qu'on a avancé. Pièces par seconde, rangs dans l'ordre de la liste des espèces :
 
 | Zone | Rang 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Secret |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 2 | 5 | 2,5 | 7,4 | 6 | 12 | 30 | 600 |
-| 2 | 15 | 29 | 74 | 36 | 108 | 88 | 177 | 441 | 8,8 K |
-| 3 | 216 | 433 | 1,1 K | 530 | 1,6 K | 1,3 K | 2,6 K | 6,5 K | 130 K |
-| 4 | 3,2 K | 6,4 K | 15,9 K | 7,8 K | 23,4 K | 19,1 K | 38,2 K | 95,5 K | 1,9 M |
+| 1 | 1 | 2 | 5 | 2,45 | 7,35 | 6 | 12 | 30 | 600 |
+| 2 | 14,7 | 29,4 | 73,5 | 36 | 108 | 88,3 | 177 | 441 | 8,83 K |
+| 3 | 216 | 433 | 1,08 K | 530 | 1,59 K | 1,3 K | 2,6 K | 6,49 K | 130 K |
+| 4 | 3,18 K | 6,36 K | 15,9 K | 7,79 K | 23,4 K | 19,1 K | 38,2 K | 95,5 K | 1,91 M |
 | 5 | 46,8 K | 93,5 K | 234 K | 115 K | 344 K | 281 K | 562 K | 1,4 M | 28,1 M |
-| 6 | 688 K | 1,4 M | 3,4 M | 1,7 M | 5,1 M | 4,1 M | 8,3 M | 20,6 M | 413 M |
-| 7 | 10,1 M | 20,2 M | 50,6 M | 24,8 M | 74,3 M | 60,7 M | 121 M | 304 M | 6,1 Md |
-| 8 | 149 M | 298 M | 744 M | 364 M | 1,1 Md | 893 M | 1,8 Md | 4,5 Md | 89,3 Md |
-| 9 | 2,2 Md | 4,4 Md | 10,9 Md | 5,4 Md | 16,1 Md | 13,1 Md | 26,3 Md | 65,7 Md | 1,3 T |
-| 10 | 32,2 Md | 64,3 Md | 161 Md | 78,8 Md | 236 Md | 193 Md | 386 Md | 966 Md | 19,3 T |
+| 6 | 688 K | 1,38 M | 3,44 M | 1,69 M | 5,06 M | 4,13 M | 8,26 M | 20,6 M | 413 M |
+| 7 | 10,1 M | 20,2 M | 50,6 M | 24,8 M | 74,3 M | 60,7 M | 121 M | 304 M | 6,07 B |
+| 8 | 149 M | 298 M | 744 M | 364 M | 1,09 B | 893 M | 1,79 B | 4,46 B | 89,3 B |
+| 9 | 2,19 B | 4,38 B | 10,9 B | 5,36 B | 16,1 B | 13,1 B | 26,3 B | 65,7 B | 1,31 T |
+| 10 | 32,2 B | 64,3 B | 161 B | 78,8 B | 236 B | 193 B | 386 B | 966 B | 19,3 T |
+| 11 | 473 B | 946 B | 2,37 T | 1,16 T | 3,48 T | 2,84 T | 5,68 T | 14,2 T | 284 T |
+| 12 | 6,96 T | 13,9 T | 34,8 T | 17 T | 51,1 T | 41,8 T | 83,5 T | 209 T | 4,18 Qa |
+| 13 | 102 T | 205 T | 512 T | 251 T | 752 T | 614 T | 1,23 Qa | 3,07 Qa | 61,4 Qa |
+| 14 | 1,5 Qa | 3,01 Qa | 7,52 Qa | 3,69 Qa | 11,1 Qa | 9,03 Qa | 18,1 Qa | 45,2 Qa | 903 Qa |
+| 15 | 22,1 Qa | 44,3 Qa | 111 Qa | 54,2 Qa | 163 Qa | 133 Qa | 266 Qa | 664 Qa | 13,3 Qi |
+| 16 | 325 Qa | 651 Qa | 1,63 Qi | 797 Qa | 2,39 Qi | 1,95 Qi | 3,91 Qi | 9,77 Qi | 195 Qi |
+| 17 | 4,79 Qi | 9,57 Qi | 23,9 Qi | 11,7 Qi | 35,2 Qi | 28,7 Qi | 57,5 Qi | 144 Qi | 2,87 Sx |
+| 18 | 70,4 Qi | 141 Qi | 352 Qi | 172 Qi | 517 Qi | 422 Qi | 845 Qi | 2,11 Sx | 42,2 Sx |
+| 19 | 1,04 Sx | 2,07 Sx | 5,18 Sx | 2,54 Sx | 7,61 Sx | 6,21 Sx | 12,4 Sx | 31,1 Sx | 621 Sx |
+| 20 | 15,2 Sx | 30,4 Sx | 76,1 Sx | 37,3 Sx | 112 Sx | 91,4 Sx | 183 Sx | 457 Sx | 9,14 Sp |
 
 Prix de vente : 20 fois le revenu par seconde. Formule et chances dans `src/shared/Config/Animaux.luau`.
 

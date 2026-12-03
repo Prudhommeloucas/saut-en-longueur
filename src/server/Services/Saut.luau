@@ -29,10 +29,12 @@ end
 
 -- Distance du prochain saut, en studs
 function Saut.distanceDe(player: Player): number
-	return SautConfig.puissanceUtilisee(
-		player:GetAttribute("PuissanceChoisie"),
-		puissanceMax(player),
-		Squat.PUISSANCE_DEPART
+	return Squat.distance(
+		SautConfig.puissanceUtilisee(
+			player:GetAttribute("PuissanceChoisie"),
+			puissanceMax(player),
+			Squat.PUISSANCE_DEPART
+		)
 	)
 end
 

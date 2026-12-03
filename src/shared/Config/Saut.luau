@@ -1,7 +1,8 @@
 -- Saut (T-303, voir Conception/Saut.md).
 local Saut = {}
 
--- distance (studs) = puissance choisie, bornée entre Squat.PUISSANCE_DEPART et la puissance maximale.
+-- distance (studs) = Squat.distance(puissance choisie), la puissance étant bornée entre Squat.PUISSANCE_DEPART et
+-- la puissance maximale.
 -- La jauge a un effet fictif (D-27) : elle affiche « +bonus » (0 en bas à JAUGE_BONUS_MAX en haut) et « Parfait ! »
 -- au-dessus de JAUGE_PARFAIT (part de la hauteur), sans rien changer au saut.
 Saut.JAUGE_BONUS_MAX = 20

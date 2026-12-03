@@ -11,24 +11,24 @@ export type Paire = {
 	prix: number, -- en pièces ; 0 = gratuite
 }
 
--- Prix (T-104, Conception/Progression.md) : paire n (n ≥ 2) = 150 × 3,3 ^ (n − 2), arrondi à deux chiffres ;
--- les paires 16 à 30 suivront la même formule. Raretés provisoires, pour l'affichage de la carte seulement.
+-- Prix (T-106, Conception/Progression.md) : paire n (n ≥ 2) = 160 × 2,92 ^ (n − 2), arrondi à deux chiffres ;
+-- les paires 16 à 60 suivront la même formule. Raretés provisoires, pour l'affichage de la carte seulement.
 Chaussures.PAIRES = {
 	{ id = "Chaussons", nom = "Chaussons", rarete = "Commun", prix = 0 },
-	{ id = "Baskets", nom = "Baskets", rarete = "Commun", prix = 150 },
-	{ id = "Crampons", nom = "Crampons", rarete = "Peu commun", prix = 500 },
-	{ id = "Sandales", nom = "Sandales", rarete = "Peu commun", prix = 1600 },
-	{ id = "BottesCowboy", nom = "Bottes de cowboy", rarete = "Rare", prix = 5400 },
-	{ id = "Babouches", nom = "Babouches dorées", rarete = "Rare", prix = 18000 },
-	{ id = "ApresSki", nom = "Après-ski", rarete = "Rare", prix = 59000 },
-	{ id = "Raquettes", nom = "Raquettes", rarete = "Épique", prix = 190000 },
-	{ id = "Patins", nom = "Patins à glace", rarete = "Épique", prix = 640000 },
-	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Épique", prix = 2100000 },
-	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Épique", prix = 7000000 },
-	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Légendaire", prix = 23000000 },
-	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Légendaire", prix = 76000000 },
-	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Légendaire", prix = 250000000 },
-	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Légendaire", prix = 830000000 },
+	{ id = "Baskets", nom = "Baskets", rarete = "Commun", prix = 160 },
+	{ id = "Crampons", nom = "Crampons", rarete = "Peu commun", prix = 470 },
+	{ id = "Sandales", nom = "Sandales", rarete = "Peu commun", prix = 1400 },
+	{ id = "BottesCowboy", nom = "Bottes de cowboy", rarete = "Rare", prix = 4000 },
+	{ id = "Babouches", nom = "Babouches dorées", rarete = "Rare", prix = 12000 },
+	{ id = "ApresSki", nom = "Après-ski", rarete = "Rare", prix = 34000 },
+	{ id = "Raquettes", nom = "Raquettes", rarete = "Épique", prix = 99000 },
+	{ id = "Patins", nom = "Patins à glace", rarete = "Épique", prix = 290000 },
+	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Épique", prix = 850000 },
+	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Épique", prix = 2500000 },
+	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Légendaire", prix = 7200000 },
+	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Légendaire", prix = 21000000 },
+	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Légendaire", prix = 61000000 },
+	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Légendaire", prix = 180000000 },
 } :: { Paire }
 
 -- Paire de départ, possédée et portée par tout nouveau joueur

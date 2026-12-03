@@ -1,119 +1,171 @@
 # Progression
 
-L'équilibrage complet du jeu, du premier saut à la zone 10 (T-104, 2026-12-02, P1 à la demande de KHALDI, [[Décisions]] D-26). Les formules et les tables viennent du modèle `outils/equilibrage/progression.py`, qui fait jouer des joueurs automatiques ; les valeurs vivent dans `src/shared/Config/` (`Squat`, `Animaux`, `Mutations`, `Tailles`, `Chaussures`, `Enclos`, `Saut`). Voir [[Économie]], [[Entraînement]], [[Saut]], [[Chaussures]], [[Animaux]], [[Enclos]].
+L'équilibrage complet du jeu, du premier saut à la sous-zone 20-3. Fait à T-104 pour dix zones (2026-12-02, D-26), refait à T-106 pour **vingt zones** (2026-12-03, P1 à la demande de KHALDI, D-28 et D-35). Les formules et les tables viennent du modèle `outils/equilibrage/progression.py`, qui fait jouer des joueurs automatiques ; les valeurs vivent dans `src/shared/Config/` (`Squat`, `Animaux`, `Mutations`, `Tailles`, `Chaussures`, `Enclos`, `Saut`). Voir [[Économie]], [[Entraînement]], [[Saut]], [[Chaussures]], [[Animaux]], [[Enclos]].
 
 ## Le principe : deux portes, une monnaie
 
 Pour attraper les animaux d'une sous-zone, il faut **les deux** :
 
-1. **L'atteindre** : assez de puissance, donc de niveaux de squat ([[Entraînement]]). Les niveaux viennent de la sueur, et la sueur de la **cage à squat**, achetée en pièces.
+1. **L'atteindre** : assez de puissance, donc de niveaux de squat ([[Entraînement]]). Les niveaux viennent de la sueur, et la sueur de la **cage à squat**, achetée en dollars.
 2. **Avoir les bonnes chaussures** : sans la paire de la sous-zone, on n'attrape que le plus commun, et pas à chaque fois ([[Chaussures]]).
 
-Les pièces viennent des animaux de l'enclos. Chaque sous-zone a donc **trois achats** : sa paire de chaussures, son niveau de cage, et un niveau d'enclos toutes les deux sous-zones. Le joueur alterne : il saute pour remplir l'enclos, il s'entraîne pendant que l'enclos rapporte, il achète, il va plus loin.
+Les dollars viennent des animaux de l'enclos. Chaque sous-zone a donc **trois achats** : sa paire de chaussures, son niveau de cage, et un niveau d'enclos un peu plus souvent qu'une zone sur deux. Le joueur alterne : il saute pour remplir l'enclos, il s'entraîne pendant que l'enclos rapporte, il achète, il va plus loin.
 
-Les prix montent un peu plus vite que les revenus (× 3,3 contre × 2,45 par sous-zone, et × 10 contre × 6 environ pour l'enclos) : chaque sous-zone dure environ **20 % de plus** que la précédente.
+Les prix montent un peu plus vite que les revenus (× 2,9 contre × 2,45 par sous-zone, et × 11,2 pour l'enclos) : chaque sous-zone dure environ **9 % de plus** que la précédente. Le jeu est rapide au début (dix zones en 7 h) et long à la fin (dix zones de plus en 130 h) : c'est la seconde moitié qui fait la durée de vie.
+
+## L'échelle (D-28, D-35)
+
+- **20 zones, 60 sous-zones** de 60 studs : le couloir fait 3 600 studs (T-204).
+- **Plus de 7 000 niveaux de squat** : 1 point de puissance = 0,5 stud, donc 120 niveaux par sous-zone ; la sous-zone 20-3 demande le niveau 7 041.
+- **60 niveaux de cage à squat** (un par sous-zone), **60 paires de chaussures**, **26 niveaux d'enclos** (10 à 60 places).
+- Les nombres vont jusqu'à 10²⁹ (prix de la dernière cage) : dollars en NumberValue (D-28), abréviations K, M, B, T, Qa, Qi, Sx, Sp, Oc (D-30).
 
 ## Formules
 
 | Quoi | Formule | Config |
 | --- | --- | --- |
-| Puissance (1 point = 1 stud) | 20 + 1 par niveau, fixe quel que soit le niveau | `Squat.puissance` |
-| Sueur pour finir le niveau n | 10 × 1,015^(n − 1) (chaque niveau : + 1,5 %) | `Squat.sueurNiveau` |
+| Puissance | 40 + 1 par niveau, fixe quel que soit le niveau | `Squat.puissance` |
+| Distance du saut | puissance choisie × 0,5 stud ; la jauge n'y ajoute rien (D-27) | `Squat.distance` |
+| Sueur pour finir le niveau n | 6 × 1,0065^(n − 1) (chaque niveau : + 0,65 %) | `Squat.sueurNiveau` |
 | Sueur par répétition | 2^(cage − 1) : chaque niveau de cage double | `Squat.sueurRepetition` |
 | Répétitions | 2 par seconde, automatiques ; × 2 pendant 2,5 s par pastille touchée | `Squat` |
-| Prix de la cage c | 200 × 3,3^(c − 2) | `Squat.prixCage` |
-| Prix de la paire p | 150 × 3,3^(p − 2) | `Chaussures.PAIRES` |
-| Prix du niveau d'enclos e | 150 × 10^(e − 2) | `Enclos.NIVEAUX` |
-| Revenu du plus commun de la sous-zone s | 2,45^(s − 1) pièces / s | `Animaux.revenu` |
+| Prix de la cage c | 650 × 2,9^(c − 2) | `Squat.prixCage` |
+| Prix de la paire p | 160 × 2,92^(p − 2) | `Chaussures.PAIRES` |
+| Prix du niveau d'enclos e | 150 × 11,2^(e − 2) | `Enclos.NIVEAUX` |
+| Revenu du plus commun de la sous-zone s | 2,45^(s − 1) dollars / s | `Animaux.revenu` |
 | Revenu d'un animal | espèce × mutation × taille | [[Animaux]] |
 | Vente | 20 × revenu par seconde | `Animaux.VENTE` |
-| Distance du saut | puissance choisie + jauge (0 à + 20) | `Saut.JAUGE_*` |
 
-Pourquoi + 1,5 % par niveau et pas + 20 % (exemple de départ « 100 puis 120 ») : une sous-zone fait 60 studs, donc 60 niveaux. À + 20 % par niveau, la soixantième demanderait 50 000 fois plus que la première ; à + 1,5 %, 2,4 fois plus, ce que le niveau de cage suivant (× 2) compense presque. Les niveaux restent fréquents : quelques secondes au début, une quinzaine en zone 5, une minute et demie en zone 8, une dizaine de minutes à la fin.
+Pourquoi + 0,65 % par niveau et pas + 20 % (exemple de départ « 100 puis 120 ») : une sous-zone fait 120 niveaux. À + 20 % par niveau, la dernière demanderait 10³²⁰ fois plus que la première ; à + 0,65 %, chaque sous-zone demande 2,2 fois plus de sueur que la précédente, ce que le niveau de cage suivant (× 2) compense presque. Les niveaux restent fréquents : une fraction de seconde au début, quelques secondes en zone 5, une demi-minute en zone 10, environ 6 minutes à la fin.
+
+Pourquoi 0,5 stud par point : 7 000 niveaux dans un couloir de 3 600 studs, sans allonger les sous-zones ni le vol. La puissance affichée monte donc de 40 à plus de 7 000.
 
 ## Table de la progression
 
-Une ligne par sous-zone : le niveau de squat qui l'atteint (jauge moyenne, + 12), sa paire de chaussures et le niveau de cage qu'on achète en y arrivant. Abréviations : K mille, M million, Md milliard, T mille milliards (10¹²), Qa 10¹⁵.
+Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussures et le niveau de cage qu'on achète en y arrivant. Les paires 31 à 60 seront nommées avec les biomes des zones 11 à 20 (T-107).
 
 | Sous-zone | Début (studs) | Niveau de squat | Paire (prix) | Cage (prix) |
 | --- | --- | --- | --- | --- |
 | 1-1 | 0 | 1 | Chaussons (offerte) | 1. Barre à vide (départ) |
-| 1-2 | 60 | 29 | Baskets (150) | 2. 5 kg (200) |
-| 1-3 | 120 | 89 | Crampons (500) | 3. 10 kg (660) |
-| 2-1 | 180 | 149 | Sandales (1,6 K) | 4. 20 kg (2,2 K) |
-| 2-2 | 240 | 209 | Bottes de cowboy (5,4 K) | 5. 50 kg (7,2 K) |
-| 2-3 | 300 | 269 | Babouches dorées (18 K) | 6. 100 kg (24 K) |
-| 3-1 | 360 | 329 | Après-ski (59 K) | 7. 200 kg (78 K) |
-| 3-2 | 420 | 389 | Raquettes (190 K) | 8. Pneu de tracteur (260 K) |
-| 3-3 | 480 | 449 | Patins à glace (640 K) | 9. Enclume (850 K) |
-| 4-1 | 540 | 509 | Semelles de basalte (2,1 M) | 10. Coffre-fort (2,8 M) |
-| 4-2 | 600 | 569 | Bottes de pompier (7 M) | 11. Piano (9,3 M) |
-| 4-3 | 660 | 629 | Bottes magma (23 M) | 12. Voiture (31 M) |
-| 5-1 | 720 | 689 | Sabots nuage (76 M) | 13. Éléphant (100 M) |
-| 5-2 | 780 | 749 | Chaussons plume (250 M) | 14. Camion (330 M) |
-| 5-3 | 840 | 809 | Sandales ailées (830 M) | 15. Bus (1,1 Md) |
-| 6-1 | 900 | 869 | Tennis guimauve (2,7 Md) | 16. Baleine (3,6 Md) |
-| 6-2 | 960 | 929 | Bottes réglisse (9 Md) | 17. Locomotive (12 Md) |
-| 6-3 | 1020 | 989 | Baskets arc-en-ciel (30 Md) | 18. Avion (40 Md) |
-| 7-1 | 1080 | 1049 | Bottes de pluie (98 Md) | 19. Fusée (130 Md) |
-| 7-2 | 1140 | 1109 | Baskets éclair (320 Md) | 20. Paquebot (430 Md) |
-| 7-3 | 1200 | 1169 | Bottes tonnerre (1,1 T) | 21. Pyramide (1,4 T) |
-| 8-1 | 1260 | 1229 | Sabots quartz (3,5 T) | 22. Gratte-ciel (4,7 T) |
-| 8-2 | 1320 | 1289 | Baskets prisme (12 T) | 23. Iceberg (15 T) |
-| 8-3 | 1380 | 1349 | Bottes diamant (38 T) | 24. Montagne (51 T) |
-| 9-1 | 1440 | 1409 | Bottes lunaires (130 T) | 25. Météorite (170 T) |
-| 9-2 | 1500 | 1469 | Bottes antigravité (420 T) | 26. Lune (560 T) |
-| 9-3 | 1560 | 1529 | Bottes-fusées (1,4 Qa) | 27. Planète (1,8 Qa) |
-| 10-1 | 1620 | 1589 | Baskets comète (4,5 Qa) | 28. Soleil (6,1 Qa) |
-| 10-2 | 1680 | 1649 | Bottes nébuleuse (15 Qa) | 29. Nébuleuse (20 Qa) |
-| 10-3 | 1740 | 1709 | Chaussures supernova (49 Qa) | 30. Trou noir (66 Qa) |
+| 1-2 | 60 | 81 | Baskets (160) | 2. 5 kg (650) |
+| 1-3 | 120 | 201 | Crampons (470) | 3. 10 kg (1,9 K) |
+| 2-1 | 180 | 321 | Sandales (1,4 K) | 4. 20 kg (5,5 K) |
+| 2-2 | 240 | 441 | Bottes de cowboy (4 K) | 5. 50 kg (16 K) |
+| 2-3 | 300 | 561 | Babouches dorées (12 K) | 6. 100 kg (46 K) |
+| 3-1 | 360 | 681 | Après-ski (34 K) | 7. 200 kg (130 K) |
+| 3-2 | 420 | 801 | Raquettes (99 K) | 8. Pneu de tracteur (390 K) |
+| 3-3 | 480 | 921 | Patins à glace (290 K) | 9. Enclume (1,1 M) |
+| 4-1 | 540 | 1041 | Semelles de basalte (850 K) | 10. Coffre-fort (3,3 M) |
+| 4-2 | 600 | 1161 | Bottes de pompier (2,5 M) | 11. Piano (9,4 M) |
+| 4-3 | 660 | 1281 | Bottes magma (7,2 M) | 12. Voiture (27 M) |
+| 5-1 | 720 | 1401 | Sabots nuage (21 M) | 13. Éléphant (79 M) |
+| 5-2 | 780 | 1521 | Chaussons plume (61 M) | 14. Camion (230 M) |
+| 5-3 | 840 | 1641 | Sandales ailées (180 M) | 15. Bus (670 M) |
+| 6-1 | 900 | 1761 | Tennis guimauve (520 M) | 16. Baleine (1,9 B) |
+| 6-2 | 960 | 1881 | Bottes réglisse (1,5 B) | 17. Locomotive (5,6 B) |
+| 6-3 | 1020 | 2001 | Baskets arc-en-ciel (4,5 B) | 18. Avion (16 B) |
+| 7-1 | 1080 | 2121 | Bottes de pluie (13 B) | 19. Fusée (47 B) |
+| 7-2 | 1140 | 2241 | Baskets éclair (38 B) | 20. Paquebot (140 B) |
+| 7-3 | 1200 | 2361 | Bottes tonnerre (110 B) | 21. Pyramide (400 B) |
+| 8-1 | 1260 | 2481 | Sabots quartz (320 B) | 22. Gratte-ciel (1,2 T) |
+| 8-2 | 1320 | 2601 | Baskets prisme (950 B) | 23. Iceberg (3,3 T) |
+| 8-3 | 1380 | 2721 | Bottes diamant (2,8 T) | 24. Montagne (9,7 T) |
+| 9-1 | 1440 | 2841 | Bottes lunaires (8,1 T) | 25. Météorite (28 T) |
+| 9-2 | 1500 | 2961 | Bottes antigravité (24 T) | 26. Golem de pierre (81 T) |
+| 9-3 | 1560 | 3081 | Bottes-fusées (69 T) | 27. Dragon (240 T) |
+| 10-1 | 1620 | 3201 | Baskets comète (200 T) | 28. Château fort (680 T) |
+| 10-2 | 1680 | 3321 | Bottes nébuleuse (590 T) | 29. Kraken (2 Qa) |
+| 10-3 | 1740 | 3441 | Chaussures supernova (1,7 Qa) | 30. Volcan (5,8 Qa) |
+| 11-1 | 1800 | 3561 | Paire 31 (5 Qa) | 31. Île flottante (17 Qa) |
+| 11-2 | 1860 | 3681 | Paire 32 (15 Qa) | 32. Gâteau géant (48 Qa) |
+| 11-3 | 1920 | 3801 | Paire 33 (43 Qa) | 33. Cristal géant (140 Qa) |
+| 12-1 | 1980 | 3921 | Paire 34 (120 Qa) | 34. Nuage d'orage (410 Qa) |
+| 12-2 | 2040 | 4041 | Paire 35 (360 Qa) | 35. Arbre-monde (1,2 Qi) |
+| 12-3 | 2100 | 4161 | Paire 36 (1,1 Qi) | 36. Titan de fer (3,4 Qi) |
+| 13-1 | 2160 | 4281 | Paire 37 (3,1 Qi) | 37. Colosse de lave (9,9 Qi) |
+| 13-2 | 2220 | 4401 | Paire 38 (9,1 Qi) | 38. Ville (29 Qi) |
+| 13-3 | 2280 | 4521 | Paire 39 (27 Qi) | 39. Glacier (83 Qi) |
+| 14-1 | 2340 | 4641 | Paire 40 (77 Qi) | 40. Continent (240 Qi) |
+| 14-2 | 2400 | 4761 | Paire 41 (230 Qi) | 41. Satellite (700 Qi) |
+| 14-3 | 2460 | 4881 | Paire 42 (660 Qi) | 42. Station spatiale (2 Sx) |
+| 15-1 | 2520 | 5001 | Paire 43 (1,9 Sx) | 43. Astéroïde (5,9 Sx) |
+| 15-2 | 2580 | 5121 | Paire 44 (5,6 Sx) | 44. Comète (17 Sx) |
+| 15-3 | 2640 | 5241 | Paire 45 (16 Sx) | 45. Lune (50 Sx) |
+| 16-1 | 2700 | 5361 | Paire 46 (48 Sx) | 46. Planète rouge (140 Sx) |
+| 16-2 | 2760 | 5481 | Paire 47 (140 Sx) | 47. Planète à anneaux (420 Sx) |
+| 16-3 | 2820 | 5601 | Paire 48 (410 Sx) | 48. Géante gazeuse (1,2 Sp) |
+| 17-1 | 2880 | 5721 | Paire 49 (1,2 Sp) | 49. Naine blanche (3,5 Sp) |
+| 17-2 | 2940 | 5841 | Paire 50 (3,5 Sp) | 50. Soleil (10 Sp) |
+| 17-3 | 3000 | 5961 | Paire 51 (10 Sp) | 51. Géante rouge (30 Sp) |
+| 18-1 | 3060 | 6081 | Paire 52 (30 Sp) | 52. Étoile à neutrons (86 Sp) |
+| 18-2 | 3120 | 6201 | Paire 53 (87 Sp) | 53. Pulsar (250 Sp) |
+| 18-3 | 3180 | 6321 | Paire 54 (250 Sp) | 54. Amas d'étoiles (720 Sp) |
+| 19-1 | 3240 | 6441 | Paire 55 (740 Sp) | 55. Nébuleuse (2,1 Oc) |
+| 19-2 | 3300 | 6561 | Paire 56 (2,2 Oc) | 56. Galaxie spirale (6,1 Oc) |
+| 19-3 | 3360 | 6681 | Paire 57 (6,3 Oc) | 57. Quasar (18 Oc) |
+| 20-1 | 3420 | 6801 | Paire 58 (18 Oc) | 58. Trou noir (51 Oc) |
+| 20-2 | 3480 | 6921 | Paire 59 (54 Oc) | 59. Amas de galaxies (150 Oc) |
+| 20-3 | 3540 | 7041 | Paire 60 (160 Oc) | 60. Univers (430 Oc) |
 
-Les noms des paires 16 à 30 sont ceux de T-103 : ils suivront les biomes naturels de D-23 si l'équipe les renomme. Enclos : un niveau toutes les deux sous-zones environ, table dans [[Enclos]].
+
+Enclos : un niveau toutes les deux ou trois sous-zones, table dans [[Enclos]]. Charges et matières des cages : [[Entraînement]].
 
 ## Rythme obtenu (modèle)
 
-Temps passé en jeu, sans compter les revenus hors ligne (qui raccourcissent tout pour un vrai joueur). Trois joueurs types : **appliqué** (touche presque toutes les pastilles, saute 35 % du temps), **occasionnel** (une pastille sur deux, saute 20 % du temps), **AFK** (laisse son personnage s'entraîner, saute 10 % du temps, aucune pastille).
+Temps passé en jeu, sans compter les revenus hors ligne (qui raccourcissent la part « dollars » pour un vrai joueur, pas la part « niveaux »). Trois joueurs types : **appliqué** (touche presque toutes les pastilles, saute 35 % du temps), **occasionnel** (une pastille sur deux, saute 20 % du temps), **AFK** (laisse son personnage s'entraîner, saute 10 % du temps, aucune pastille).
 
 | Arrivée en | Appliqué | Occasionnel | AFK | Revenu de l'enclos (appliqué) |
 | --- | --- | --- | --- | --- |
-| 1-3 | 6 min | 6 min | 8 min | 80 / s |
-| Zone 2 | 9 min | 11 min | 13 min | 170 / s |
-| Zone 3 | 25 min | 29 min | 34 min | 3 K / s |
-| Zone 4 | 52 min | 59 min | 1 h 13 | 60 K / s |
-| Zone 5 | 1 h 36 | 1 h 50 | 2 h 15 | 1,9 M / s |
-| Zone 6 | 2 h 56 | 3 h 18 | 4 h 05 | 22 M / s |
-| Zone 7 | 5 h 23 | 5 h 44 | 7 h 04 | 560 M / s |
-| Zone 8 | 9 h 07 | 9 h 35 | 12 h 08 | 62 Md / s |
-| Zone 9 | 14 h 18 | 17 h 47 | 21 h 45 | 210 Md / s |
-| Zone 10 | 27 h 15 | 31 h 35 | 38 h 43 | 2,4 T / s |
-| 10-3 (fin) | 41 h 30 | 47 h 45 | 57 h 40 | 15 T / s |
+| 1-3 | 8 min | 10 min | 12 min | 96,9 / s |
+| Zone 2 | 13 min | 15 min | 18 min | 119 / s |
+| Zone 3 | 30 min | 34 min | 38 min | 2,9 K / s |
+| Zone 4 | 53 min | 1 h 00 | 1 h 11 | 54,7 K / s |
+| Zone 5 | 1 h 21 | 1 h 31 | 1 h 52 | 826 K / s |
+| Zone 6 | 1 h 56 | 2 h 08 | 2 h 40 | 17,4 M / s |
+| Zone 7 | 2 h 46 | 3 h 00 | 3 h 52 | 258 M / s |
+| Zone 8 | 3 h 49 | 4 h 07 | 5 h 13 | 9,89 B / s |
+| Zone 9 | 5 h 04 | 5 h 36 | 6 h 54 | 83,5 B / s |
+| Zone 10 | 6 h 56 | 7 h 19 | 8 h 58 | 2,91 T / s |
+| Zone 11 | 9 h 08 | 9 h 49 | 11 h 14 | 39,3 T / s |
+| Zone 12 | 12 h 07 | 13 h 15 | 15 h 05 | 516 T / s |
+| Zone 13 | 16 h 10 | 18 h 14 | 20 h 44 | 14,1 Qa / s |
+| Zone 14 | 21 h 01 | 23 h 56 | 28 h 25 | 135 Qa / s |
+| Zone 15 | 28 h 05 | 31 h 25 | 37 h 19 | 1,84 Qi / s |
+| Zone 16 | 36 h 49 | 40 h 51 | 49 h 31 | 44,4 Qi / s |
+| Zone 17 | 47 h 48 | 53 h 25 | 65 h 50 | 588 Qi / s |
+| Zone 18 | 62 h 46 | 69 h 28 | 85 h 14 | 8,79 Sx / s |
+| Zone 19 | 84 h 44 | 94 h 00 | 114 h 20 | 120 Sx / s |
+| Zone 20 | 113 h 27 | 125 h 45 | 150 h 28 | 1,97 Sp / s |
+| 20-3 (fin) | 137 h 07 | 152 h 23 | 180 h 16 | 8,75 Sp / s |
 
-- **Première heure** (joueur appliqué) : un achat toutes les 30 s à 5 min, jamais plus de 5 min sans rien à acheter (règle de [[Boucles de gameplay]]) : enclos 2 à 0:50, Baskets à 1:20, cage 2 à 1:40, Crampons à 2:30, cage 3 à 3:20, Bois III à 4:30, Sandales à 5:20… Rubis (enclos 7) vers 52 min.
-- Le joueur AFK n'est pas puni : il met 40 % de temps en plus. Les pastilles et les sauts actifs vont plus vite, sans être obligatoires.
+
+- **Première heure** (joueur appliqué) : un achat toutes les 30 s à 5 min, jamais plus de 5 min sans rien à acheter (règle de [[Boucles de gameplay]]) : enclos 2 à 0:50, Baskets à 1:20, Crampons à 2:10, cage 2 à 3:00, Sandales à 4:40, Bois III à 5:30, cage 3 à 6:00… Diamant (enclos 6) vers 42 min.
+- Le joueur AFK n'est pas puni : il met 30 % de temps en plus. Les pastilles et les sauts actifs vont plus vite, sans être obligatoires.
 - Le modèle se relance avec `python outils/equilibrage/progression.py` (profils `actif`, `occasionnel`, `afk`, `achats`, `tables`).
 
-## Après la zone 10 : la collection
+## Après la sous-zone 20-3 : la collection
 
-La progression principale dure 40 à 60 heures de jeu. Ensuite, la durée de vie vient de la chasse, à chances fixes :
+La progression principale dure 140 à 180 heures de jeu. Ensuite (et pendant), la durée de vie vient de la chasse, à chances fixes (un saut ≈ 9 s) :
 
 | Objectif | Chance par saut | Sauts en moyenne | Temps de saut |
 | --- | --- | --- | --- |
 | Index d'une zone hors secret | 5 % pour le plus rare | 20 | quelques minutes |
 | Secret d'une zone | 0,1 % | 1 000 | 2 h 30 |
-| Les dix secrets | | 10 000 | 25 h |
+| Les vingt secrets | | 20 000 | 50 h |
 | Mutation Galaxie | 0,05 % | 2 000 | 5 h |
 | Taille Titan | 0,02 % | 5 000 | 12 h 30 |
 | Titan Galaxie (le Graal) | 0,000 01 % | 10 millions | hors de portée sans chance du serveur ni saut chanceux |
 
-Un enclos plein (40 places) de légendaires et de secrets mutés est l'objectif des plus acharnés ; les chances du serveur et les sauts chanceux ([[Monétisation]]) servent surtout ici.
+Un enclos plein (60 places) de légendaires et de secrets mutés est l'objectif des plus acharnés ; les chances du serveur et les sauts chanceux ([[Monétisation]]) servent surtout ici.
 
 ## Pour plus tard (à décider en équipe)
 
-- **Zones après la 10** : avec + 20 % par sous-zone, une zone 11 durerait une trentaine d'heures. Pour ajouter des zones, il faut soit une **renaissance** (on repart de la zone 1 avec un multiplicateur permanent, idée [[Loucas - Rebirth et talents]]), soit ralentir la croissance des prix au-delà de la zone 10 (× 3 au lieu de × 3,3).
+- **Renaissance** : repartir de la zone 1 avec un multiplicateur permanent (idée [[Loucas - Rebirth et talents]]). Avec 140 h de progression, elle n'est utile qu'après la mise à jour qui suivra le lancement.
 - Les multiplicateurs se multiplient entre eux (passes × index × chance du serveur) : chaque nouveau bonus passe d'abord par le modèle.
 
 ## À surveiller en jouant
 
-- La fin de la zone 10 : un niveau toutes les dix minutes. Si c'est trop lent, baisser `CROISSANCE_NIVEAU` au-delà du niveau 1 000 (le modèle doit être relancé).
-- La part des pièces gagnées en vendant : si les joueurs vendent tout au lieu de remplir l'enclos, baisser `VENTE`.
+- La fin du jeu : un niveau toutes les 6 minutes environ en zone 20. Si c'est trop lent, baisser `CROISSANCE_NIVEAU` au-delà du niveau 5 000 (le modèle doit être relancé).
+- La part des dollars gagnés en vendant : si les joueurs vendent tout au lieu de remplir l'enclos, baisser `VENTE`.
 - Le premier achat de chaussures (1 min 20) : il doit arriver avant que le joueur se lasse de la zone 1-1.
+- Les très grands nombres (jusqu'à 10²⁹) : vérifier l'affichage et la sauvegarde à T-308.

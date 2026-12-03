@@ -13,13 +13,13 @@ Le cœur du jeu : la même jauge que le lancer des références, mais c'est le j
 
 ## Distance
 
-`distance = puissance choisie` (D-27 : la jauge n'y ajoute rien)
+`distance = puissance choisie × 0,5` studs (D-27 : la jauge n'y ajoute rien ; T-106 : 0,5 stud par point)
 
-- La **puissance maximale** vient du niveau de squat ([[Entraînement]]). 1 point de puissance = 1 stud de distance (T-104) : 20 au départ, + 1 par niveau. Une sous-zone fait 60 studs, donc 60 niveaux ([[Progression]]).
+- La **puissance maximale** vient du niveau de squat ([[Entraînement]]). 1 point de puissance = 0,5 stud de distance (T-106, `Squat.distance`) : 40 au départ, + 1 par niveau. Une sous-zone fait 60 studs, donc 120 niveaux ([[Progression]]).
 - La **puissance choisie** se règle dans un petit panneau (provisoire en place : `PanneauPuissance`, sous les stats à gauche, caché pendant le saut), ouvert par un bouton à côté de la puissance dans le [[HUD]] : un curseur de MIN à MAXIMUM, la sous-zone d'atterrissage affichée en direct (« Atterrissage dans : Forêt 2 »), et un bouton « Maximum ». On peut ainsi viser une sous-zone précise, par exemple celle de ses meilleures [[Chaussures]]. Par défaut : le maximum.
 - La distance se mesure depuis la **ligne de départ** (bord avant de l'aire de saut) ; le point d'atterrissage est dans l'axe de l'aire, sur la sous-zone touchée (au bout de la dernière si le saut va plus loin).
 - Le **bonus de jauge** affiché va de + 0 à + 20 selon la hauteur du curseur, **« Parfait ! »** dans les 8 % du haut (`JAUGE_BONUS_MAX`, `JAUGE_PARFAIT`). Purement visuel depuis D-27 : plus de bonus de distance ni de chances de mutation × 1,5 (`Config/Mutations.BONUS_PARFAIT` n'est plus lu par le saut).
-- En attendant le squat (T-302), la puissance maximale est celle du niveau 1 (20) ; le serveur la recalcule dès que l'attribut `NiveauSquat` change.
+- En attendant le squat (T-302), la puissance maximale est celle du niveau 1 (40, soit 20 studs) ; le serveur la recalcule dès que l'attribut `NiveauSquat` change.
 
 ## Règles techniques
 

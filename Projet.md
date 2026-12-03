@@ -29,7 +29,7 @@ Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » 
 - [[Animaux]] : raretés, tirage, mutations, tailles, index
 - [[Enclos]] : places, revenus, vente
 - [[Économie]] : pièces, formules, rythme visé
-- [[Progression]] : équilibrage complet, table des 30 sous-zones, rythme des joueurs types
+- [[Progression]] : équilibrage complet à 20 zones, table des 60 sous-zones, rythme des joueurs types
 - [[Monétisation]] : passes, produits, règles Roblox
 
 ## Réalisation (comment on le fait)

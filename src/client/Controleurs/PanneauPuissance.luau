@@ -37,7 +37,7 @@ local function afficher(v: number)
 	local max = maximum()
 	curseur.Position = UDim2.fromScale(if max > MIN then (v - MIN) / (max - MIN) else 1, 0.5)
 	lblValeur.Text = string.format(Textes.PUISSANCE_REGLAGE, Nombres.abreger(v), Nombres.abreger(max))
-	local _, sz = Map.atterrissage(v)
+	local _, sz = Map.atterrissage(Squat.distance(v))
 	lblArrivee.Text = if sz
 		then string.format(
 			Textes.PUISSANCE_ATTERRISSAGE,
