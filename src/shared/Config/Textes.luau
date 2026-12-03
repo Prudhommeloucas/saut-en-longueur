@@ -82,6 +82,15 @@ return {
 	ANIMAUX_RETIRER = "RETIRER",
 	ANIMAUX_POSER = "POSER",
 	ANIMAUX_VENDRE = "VENDRE",
+	-- Écran de l'index (EcranIndex)
+	INDEX_INCONNU = "???",
+	INDEX_POURCENT = "(%d%%)",
+	INDEX_PROGRES = "%d/%d",
+	INDEX_DEBLOQUE = "Débloqué : %d/%d",
+	INDEX_RECOMPENSE = "Traînée %s",
+	INDEX_BONUS = "Coffre et +%d %% d'argent et de sueur",
+	INDEX_VERROUILLE = "VERROUILLÉ",
+	INDEX_RECUPERER = "RÉCUPÉRER",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
 }
