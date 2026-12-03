@@ -22,6 +22,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Dromadaire` | `ReplicatedStorage.Assets.Animaux.Dromadaire` | 46 | Animaux de la zone 2 | en cours |
 | `Caracal` | `ReplicatedStorage.Assets.Animaux.Caracal` | 49 | Animaux de la zone 2 | en cours |
 | `Sphinx` | `ReplicatedStorage.Assets.Animaux.Sphinx` | 43 | Animaux de la zone 2 | en cours |
+| `Manchot` | `ReplicatedStorage.Assets.Animaux.Manchot` | 42 | Animaux de la zone 3 | en cours |
+| `Phoque` | `ReplicatedStorage.Assets.Animaux.Phoque` | 44 | Animaux de la zone 3 | en cours |
+| `LievreArctique` | `ReplicatedStorage.Assets.Animaux.LievreArctique` | 43 | Animaux de la zone 3 | en cours |
+| `RenardPolaire` | `ReplicatedStorage.Assets.Animaux.RenardPolaire` | 46 | Animaux de la zone 3 | en cours |
+| `Morse` | `ReplicatedStorage.Assets.Animaux.Morse` | 44 | Animaux de la zone 3 | en cours |
+| `LoupBlanc` | `ReplicatedStorage.Assets.Animaux.LoupBlanc` | 48 | Animaux de la zone 3 | en cours |
+| `OursPolaire` | `ReplicatedStorage.Assets.Animaux.OursPolaire` | 45 | Animaux de la zone 3 | en cours |
+| `Orque` | `ReplicatedStorage.Assets.Animaux.Orque` | 46 | Animaux de la zone 3 | en cours |
+| `Yeti` | `ReplicatedStorage.Assets.Animaux.Yeti` | 48 | Animaux de la zone 3 | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -41,6 +50,8 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 Animaux de la zone 1 construits le 2026-12-01 (T-401, P2), détaillés le 2026-12-02 (P2), par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
 
 Animaux de la zone 2 (Désert) construits le 2026-12-03 (T-601, P2) par `assets/plans/animaux_z2.luau`, d'après la planche « Animaux de la zone 2 » (https://claude.ai/artifact/P96HQS9JKFV3QQDutJ1S9T). Même contrat que la zone 1, attribut `Zone` = 2.
+
+Animaux de la zone 3 (Banquise) construits le 2026-12-03 (T-602, P2) par `assets/plans/animaux_z3.luau`, d'après la planche « Animaux de la zone 3 » (https://claude.ai/artifact/E7XYV8aKDLDQh8NocBAuuH). Même contrat, `Zone` = 3 ; l'orque (rang 8) est le premier `Mythique`. Le modèle de l'orque comprend son glaçon (plus large que l'animal).
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
