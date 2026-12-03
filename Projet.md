@@ -14,7 +14,7 @@ Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » 
 - 2026-12-01 : le projet est réorganisé à partir de l'ancien jeu de l'équipe (stade, compagnons), puis fusionné dans son dépôt git. La conception du nouveau jeu remplace l'ancienne ; le code, les animations, les effets, les icônes, les passes et produits et l'organisation d'équipe sont repris. Le reste est gardé sous l'étiquette git `ancien-jeu` ([[Ancien jeu]]).
 - Les captures de la référence sont dans `inspiration/` : elles servent de repère pour la disposition de la map et du HUD, jamais d'image à importer ([[Référence]]).
 - Le jeu vit dans l'expérience du groupe OGC Studio, en Team Create ([[Lancement]]).
-- **Pas de code pour l'instant.** On fixe d'abord la conception, puis le plan de la map. Le code de l'ancien jeu reste dans `src/` pour être trié à la phase de code ([[Architecture du code]]).
+- 2026-12-03 : conception (phase 1) et map en blocs (phase 2) faites ; le code a commencé (sauvegarde, enclos, chaussures) et le code hérité est trié ([[Architecture du code]]).
 - L'avancement est dans [[Tableau de bord]], le plan dans [[Déroulé du développement]].
 
 ## Conception (ce qu'on veut faire)

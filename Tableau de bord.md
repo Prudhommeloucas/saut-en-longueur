@@ -4,7 +4,7 @@ Vue d'ensemble de l'avancement : tâches réservées, demandes ouvertes, idées,
 
 ## Phase en cours
 
-Phase 0 — Réorganisation (depuis le 2026-12-01), puis phase 1 — Conception chiffrée. Pas de code avant la fin de la phase 1.
+Phases 0 à 2 faites (sauf T-007, ranger l'ancien jeu). En cours depuis le 2026-12-02 : phase 3 (cœur du jeu : sauvegarde faite, enclos et boutique en partie), phase 4 (modèles et effets faits) et phase 6 (décors des zones 2 à 10, animaux des zones 2 à 4).
 
 ## Tâches en cours (réservées)
 
