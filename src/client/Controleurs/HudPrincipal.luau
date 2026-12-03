@@ -1,10 +1,14 @@
 -- HudPrincipal : écran de jeu permanent (HUD.md). Les écrans HudPrincipal et BarreSacADos sont construits dans
 -- StarterGui (assets/plans/hud_principal.luau) ; ce contrôleur met à jour la puissance et l'argent, et cache le HUD
--- pendant le mode saut. Les boutons Index, Boutique, Animaux et Regler n'ouvrent encore rien (écrans à venir).
+-- pendant le mode saut. Regler ouvre PanneauPuissance (son contrôleur) ; Index, Boutique et Animaux n'ouvrent encore
+-- rien (écrans à venir).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Nombres = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Nombres"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local SautConfig = require(Shared:WaitForChild("Config"):WaitForChild("Saut"))
+local Squat = require(Shared:WaitForChild("Config"):WaitForChild("Squat"))
+local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 
 local player = Players.LocalPlayer
@@ -35,11 +39,19 @@ function HudPrincipal.demarrer()
 	local lblPuissance = valeurs:WaitForChild("Puissance"):WaitForChild("Valeur") :: TextLabel
 	local lblArgent = valeurs:WaitForChild("Argent"):WaitForChild("Valeur") :: TextLabel
 
+	-- Puissance du prochain saut : celle choisie au panneau, sinon le maximum
 	local function majPuissance()
-		local p = player:GetAttribute("PuissanceMax")
-		lblPuissance.Text = Nombres.abreger(if type(p) == "number" then p else 0)
+		local max = player:GetAttribute("PuissanceMax")
+		lblPuissance.Text = Nombres.abreger(
+			SautConfig.puissanceUtilisee(
+				player:GetAttribute("PuissanceChoisie"),
+				if type(max) == "number" then max else Squat.PUISSANCE_DEPART,
+				Squat.PUISSANCE_DEPART
+			)
+		)
 	end
 	player:GetAttributeChangedSignal("PuissanceMax"):Connect(majPuissance)
+	player:GetAttributeChangedSignal("PuissanceChoisie"):Connect(majPuissance)
 	majPuissance()
 
 	task.spawn(function()

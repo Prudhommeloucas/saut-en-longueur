@@ -29,7 +29,7 @@ Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspir
 
 ## En place (2026-12-03, P1)
 
-`HudPrincipal` et `BarreSacADos` sont construits par `assets/plans/hud_principal.luau` (MCP, mode Edit) ; contrôleur `HudPrincipal` : puissance = attribut `PuissanceMax`, argent = leaderstat `Argent`, HUD caché pendant le mode saut. Icônes style emoji générées avec Higgsfield (GPT Image 2.6) et validées par KHALDI : livre violet à étoile (Index), boutique à auvent (Boutique), tête de renard (Animaux), bras contracté jaune (Puissance), curseurs (réglage), liasse de dollars (argent) ; [[Registre des images]]. Les boutons n'ouvrent encore rien et les cases du sac à dos sont vides (T-305). Retirés le même jour : écrans hérités (`EcranCompagnons`, `EcranOeuf`, `EcranEclosion`, `BoutonsProvisoires`), panneau provisoire de puissance, ligne des messages du serveur (`HudMessages`) ; les messages `Notif` du serveur ne s'affichent plus jusqu'à un nouvel écran.
+`HudPrincipal` et `BarreSacADos` sont construits par `assets/plans/hud_principal.luau` (MCP, mode Edit) ; contrôleur `HudPrincipal` : puissance du prochain saut (`PuissanceChoisie`, sinon `PuissanceMax`), argent = leaderstat `Argent`, HUD caché pendant le mode saut. Icônes style emoji générées avec Higgsfield (GPT Image 2.6) et validées par KHALDI : livre violet à étoile (Index), boutique à auvent (Boutique), tête de renard (Animaux), bras contracté jaune (Puissance), curseurs (réglage), liasse de dollars (argent) ; [[Registre des images]]. Le bouton rouge ouvre le réglage de la puissance ; Index, Boutique et Animaux n'ouvrent encore rien et les cases du sac à dos sont vides (T-305). Retirés le même jour : écrans hérités (`EcranCompagnons`, `EcranOeuf`, `EcranEclosion`, `BoutonsProvisoires`), panneau provisoire de puissance, ligne des messages du serveur (`HudMessages`) ; les messages `Notif` du serveur ne s'affichent plus jusqu'à un nouvel écran.
 
 ## Formes
 
@@ -45,7 +45,7 @@ Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspir
 | Écran | S'ouvre par | Contenu |
 | --- | --- | --- |
 | Jauge de saut | L'aire de saut | Jauge verticale au centre, curseur qui monte et descend, bonus à côté (« +14 »), « Toucher pour sauter ! » en dessous ; compteur de distance pendant le vol |
-| Réglage de la puissance | Bouton à côté de la puissance | Petit panneau en bas à gauche : « Puissance de saut 854 / 1 173 », curseur de MIN à MAXIMUM, « Atterrissage dans : Forêt 2 », bouton « Maximum », croix |
+| Réglage de la puissance | Bouton à côté de la puissance | **En place** (2026-12-03, P1) : panneau au-dessus des valeurs en bas à gauche, cadre du HUD ; « Puissance de saut », « 40 / 59 » en rouge, barre reprise de la jauge du saut (pilule au dégradé rouge → vert, contour et traits noirs, curseur blanc), bouton vert « MAX », croix rouge, « Atterrissage : zone 1-2 ». La valeur part au serveur au lâcher ; le HUD affiche ensuite la puissance choisie. Se ferme à la croix, au bouton rouge ou en entrant en mode saut. Il recouvre le bouton Boutique pendant qu'il est ouvert |
 | Squat | Le poste de squat | En bas au centre : bouton « Arrêter », barre « Niveau 12 — 1,3 K / 2 K » ; « +X 💧 » (sueur) qui flotte au-dessus du joueur ; la pastille de bonus apparaît au-dessus de la barre ([[Entraînement]]) |
 | Révélation | L'atterrissage | Rareté, nom, mutation, taille, revenu par seconde ; « Nouveau ! » si l'animal manquait à l'index |
 | Animaux | Bouton Animaux | Sac à dos et enclos : poser, retirer, verrouiller, vendre ; tri par revenu |

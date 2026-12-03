@@ -72,7 +72,7 @@ return {
 	SAUT_CONSIGNE_TACTILE = "Touche l'écran pour sauter !",
 	SAUT_BONUS = "+%d",
 	SAUT_PARFAIT = "Parfait !",
-	PUISSANCE_REGLAGE = "Puissance : %s / %s", -- panneau de puissance (provisoire, T-303)
+	PUISSANCE_REGLAGE = "%s / %s", -- panneau de puissance : choisie / maximum
 	PUISSANCE_MAX = "MAX",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",

@@ -5,6 +5,7 @@ require(script:WaitForChild("Interface")).demarrer()
 local ORDRE = {
 	"Audio", -- sons d'interface
 	"HudPrincipal", -- HUD permanent : boutons de menu, puissance, argent, sac à dos
+	"PanneauPuissance", -- réglage de la puissance, ouvert par le bouton Regler du HUD
 	"JaugeSaut", -- jauge du mode saut (effet fictif)
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
