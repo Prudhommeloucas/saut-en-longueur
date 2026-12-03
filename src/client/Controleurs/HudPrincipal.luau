@@ -1,7 +1,7 @@
 -- HudPrincipal : écran de jeu permanent (HUD.md). Les écrans HudPrincipal et BarreSacADos sont construits dans
 -- StarterGui (assets/plans/hud_principal.luau) ; ce contrôleur met à jour la puissance et l'argent, et cache le HUD
--- pendant le mode saut. Regler ouvre PanneauPuissance (son contrôleur) ; Index, Boutique et Animaux n'ouvrent encore
--- rien (écrans à venir).
+-- pendant le mode saut. Regler, Index, Boutique et Animaux ouvrent chacun un écran, géré par son propre contrôleur
+-- (PanneauPuissance, EcranIndex, EcranBoutique, EcranAnimaux).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

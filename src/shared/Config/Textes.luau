@@ -91,6 +91,9 @@ return {
 	INDEX_BONUS = "Coffre et +%d %% d'argent et de sueur",
 	INDEX_VERROUILLE = "VERROUILLÉ",
 	INDEX_RECUPERER = "RÉCUPÉRER",
+	-- Boutique en Robux (EcranBoutique) ; \u{E002} est l'icône Robux des polices de Roblox
+	BOUTIQUE_PRIX = "\u{E002} %d",
+	BOUTIQUE_PASSES = "Passes",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
 }

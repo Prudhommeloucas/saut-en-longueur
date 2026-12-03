@@ -8,6 +8,7 @@ local ORDRE = {
 	"PanneauPuissance", -- réglage de la puissance, ouvert par le bouton Regler du HUD
 	"EcranAnimaux", -- enclos et sac à dos, ouvert par le bouton Animaux du HUD
 	"EcranIndex", -- index des animaux, ouvert par le bouton Index du HUD
+	"EcranBoutique", -- boutique en Robux, ouverte par le bouton Boutique du HUD
 	"JaugeSaut", -- jauge du mode saut (effet fictif)
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
