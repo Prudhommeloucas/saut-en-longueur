@@ -31,9 +31,10 @@ Saut.MARGE_SERVEUR = 3 -- s après la fin prévue : si le joueur n'est pas reven
 Saut.MARGE_AIRE = 6 -- studs autour de l'aire de saut où le serveur accepte un lancer
 
 -- Animations du joueur (Registre des animations) ; appel et atterrissage ont été publiées en boucle
+Saut.ANIM_JAUGE = "rbxassetid://130972536325693" -- flexion pour canaliser sa force, tenue en boucle pendant la charge
 Saut.ANIM_APPEL = "rbxassetid://119848317194561"
 Saut.ANIM_VOL = "rbxassetid://88329723889520"
-Saut.ANIM_ATTERRISSAGE = "rbxassetid://109700021669266"
+-- Pas d'animation à l'atterrissage : l'ancienne « atterrissage » (109700021669266) faisait un petit saut
 
 -- Puissance du saut : la choisie (nil = toujours le maximum), bornée
 function Saut.puissanceUtilisee(choisie: unknown, max: number, min: number): number

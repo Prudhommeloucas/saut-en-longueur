@@ -553,7 +553,8 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 	end
 
 	local poignee = {}
-	function poignee.maj(a: number)
+	-- a de 0 à 1 ; camera et cible : les cubes entre la caméra et le joueur s'effacent pour ne jamais le cacher
+	function poignee.maj(a: number, camera: Vector3?, cible: Vector3?)
 		local t = os.clock()
 		local pulse = 0.5 + 0.5 * math.sin(t * (8 + 14 * a))
 		local diam = 3 + 6 * a + pulse * a
@@ -565,8 +566,19 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 			local k = lisse((a - c.depart) / (1 - c.depart))
 			local y = c.montee * k + math.sin(t * 3 + c.phase) * 0.25 * k
 			local tremble = if a > 0.6 then (math.random() - 0.5) * 0.15 * a else 0
-			c.piece.CFrame = CFrame.new(c.base + Vector3.new(tremble, y, tremble))
-				* CFrame.Angles(c.tourne.X * t * k, c.tourne.Y * t * k, c.tourne.Z * t * k)
+			local pos = c.base + Vector3.new(tremble, y, tremble)
+			c.piece.CFrame = CFrame.new(pos) * CFrame.Angles(c.tourne.X * t * k, c.tourne.Y * t * k, c.tourne.Z * t * k)
+			local cache = 0
+			if camera and cible then
+				local axe = cible - camera
+				local long = axe.Magnitude
+				local le = (pos - camera):Dot(axe) / math.max(long, 0.01) -- position le long du regard
+				if le > 0 and le < long then
+					local ecart = ((pos - camera) - axe.Unit * le).Magnitude
+					cache = 1 - math.clamp((ecart - 1) / 2.5, 0, 1)
+				end
+			end
+			c.piece.Transparency = 0.9 * cache
 		end
 	end
 	function poignee.lacher()
