@@ -134,4 +134,22 @@ texte("Sueur", 20, {
 	Text = "0 / 6",
 }, barre)
 
+-- Bouton « ARRÊTER » au-dessus de la barre, au centre (capture 172813) : rose vif, contour noir, grosses lettres
+local arreter = nouveau("ImageButton", {
+	Name = "Arreter",
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.new(0.5, 0, 0, -10),
+	Size = UDim2.fromOffset(150, 40),
+	BackgroundColor3 = Color3.fromHex("FF2E8A"),
+	AutoButtonColor = false,
+	ZIndex = 5,
+}, groupe)
+nouveau("UICorner", { CornerRadius = UDim.new(0, 12) }, arreter)
+nouveau("UIStroke", { Color = BORD, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, arreter)
+nouveau("UIGradient", {
+	Rotation = 90,
+	Color = ColorSequence.new(Color3.fromHex("FFFFFF"), Color3.fromHex("D9D9D9")),
+}, arreter)
+texte("Texte", 26, { Size = UDim2.fromScale(1, 1), ZIndex = 6, Text = "ARRÊTER" }, arreter)
+
 return "HudSquat construit"
