@@ -77,7 +77,7 @@ Index.ZONES = {
 			"Phénix",
 		},
 	},
-	-- Zones 5 et 6 : forêt (T-604) et savane (T-605). Zones 7 à 10 : biomes de la map ; espèces de la liste de T-102
+	-- Zones 5 à 7 : forêt, savane, jungle (T-604 à T-606). Zones 8 à 10 : biomes de la map ; espèces de la liste de T-102
 	-- rangées par numéro de zone (à revoir, D-29)
 	{
 		nom = "Forêt",
@@ -111,14 +111,14 @@ Index.ZONES = {
 		nom = "Jungle",
 		couleur = "2FAE4A",
 		especes = {
-			"Corbeau",
-			"Méduse volante",
-			"Furet éclair",
-			"Chèvre tonnerre",
-			"Loup d'orage",
-			"Tigre foudre",
-			"Raie électrique",
-			"Oiseau-tonnerre",
+			"Grenouille dorée",
+			"Toucan",
+			"Paresseux",
+			"Perroquet ara",
+			"Singe capucin",
+			"Tapir",
+			"Gorille",
+			"Tigre",
 		},
 	},
 	{
