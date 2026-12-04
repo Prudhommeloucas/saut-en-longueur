@@ -85,6 +85,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Bison` | `ReplicatedStorage.Assets.Animaux.Bison` | 29 | Animaux de la zone 9 | en cours |
 | `Puma` | `ReplicatedStorage.Assets.Animaux.Puma` | 31 | Animaux de la zone 9 | en cours |
 | `AigleRoyalDore` | `ReplicatedStorage.Assets.Animaux.AigleRoyalDore` | 23 | Animaux de la zone 9 | en cours |
+| `Marmotte` | `ReplicatedStorage.Assets.Animaux.Marmotte` | 23 | Animaux de la zone 10 | en cours |
+| `Lagopede` | `ReplicatedStorage.Assets.Animaux.Lagopede` | 20 | Animaux de la zone 10 | en cours |
+| `Chamois` | `ReplicatedStorage.Assets.Animaux.Chamois` | 33 | Animaux de la zone 10 | en cours |
+| `Bouquetin` | `ReplicatedStorage.Assets.Animaux.Bouquetin` | 37 | Animaux de la zone 10 | en cours |
+| `GypaeteBarbu` | `ReplicatedStorage.Assets.Animaux.GypaeteBarbu` | 22 | Animaux de la zone 10 | en cours |
+| `LynxBoreal` | `ReplicatedStorage.Assets.Animaux.LynxBoreal` | 43 | Animaux de la zone 10 | en cours |
+| `OursNoir` | `ReplicatedStorage.Assets.Animaux.OursNoir` | 30 | Animaux de la zone 10 | en cours |
+| `LeopardDesNeiges` | `ReplicatedStorage.Assets.Animaux.LeopardDesNeiges` | 45 | Animaux de la zone 10 | en cours |
+| `LoupArgente` | `ReplicatedStorage.Assets.Animaux.LoupArgente` | 35 | Animaux de la zone 10 | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -118,6 +127,8 @@ Animaux de la zone 7 (Jungle) construits le 2026-12-04 (T-606, P2) par `assets/p
 Animaux de la zone 8 (Marais) construits le 2026-12-04 (T-607, P2) par `assets/plans/animaux_z8.luau`, d'après la planche « Animaux de la zone 8 » (https://claude.ai/artifact/5nsF23MpLPZ8uTVDm4hLqT). Même contrat, `Zone` = 8, style réaliste (D-36) ; le crocodile (rang 8) est `Mythique`. La libellule et le héron comprennent leur flaque d'eau, la libellule ses roseaux.
 
 Animaux de la zone 9 (Canyon) construits le 2026-12-04 (T-608, P2) par `assets/plans/animaux_z9.luau`, d'après la planche « Animaux de la zone 9 » (https://claude.ai/artifact/LoKdDjcU2y2uFVKvYgmyRj). Même contrat, `Zone` = 9, style réaliste (D-36) ; le puma (rang 8) est `Mythique`. Plusieurs modèles comprennent leur support : terrier du chien de prairie, rocher du Gila, du mouflon et de l'aigle, souche du vautour.
+
+Animaux de la zone 10 (Montagne) construits le 2026-12-04 (T-609, P2) par `assets/plans/animaux_z10.luau`, d'après la planche « Animaux de la zone 10 » (https://claude.ai/artifact/CJv5XspGcBeV4bpDGnyd84). Même contrat, `Zone` = 10, style réaliste (D-36) ; le léopard des neiges (rang 8) est `Mythique`. Le lynx boréal, l'ours noir et le léopard des neiges reprennent la charpente du lynx (zone 5), de l'ours brun (zone 5) et du léopard (zone 6).
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 

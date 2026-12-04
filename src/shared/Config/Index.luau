@@ -77,8 +77,7 @@ Index.ZONES = {
 			"Phénix",
 		},
 	},
-	-- Zones 5 à 9 : forêt, savane, jungle, marais, canyon (T-604 à T-608). Zone 10 : biome de la map ; espèces de la liste de T-102
-	-- rangées par numéro de zone (à revoir, D-29)
+	-- Zones 5 à 10 : forêt, savane, jungle, marais, canyon, montagne (T-604 à T-609), style réaliste (D-36)
 	{
 		nom = "Forêt",
 		couleur = "3F9A2E",
@@ -153,14 +152,14 @@ Index.ZONES = {
 		nom = "Montagne",
 		couleur = "8D8D8D",
 		especes = {
-			"Étoile de mer stellaire",
-			"Poisson comète",
-			"Chat nébuleuse",
-			"Hibou galactique",
-			"Renard nova",
-			"Tortue planète",
-			"Serpent comète",
-			"Dragon galaxie",
+			"Marmotte",
+			"Lagopède",
+			"Chamois",
+			"Bouquetin",
+			"Gypaète barbu",
+			"Lynx boréal",
+			"Ours noir",
+			"Léopard des neiges",
 		},
 	},
 }
