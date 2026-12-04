@@ -1,7 +1,8 @@
--- PostesSquat : pose une machine à squat au poste de squat de chaque enclos (Model tagué « PosteSquat » dans la map).
--- Au lancement, les pièces provisoires du poste (Base, Poteau, Barre) sont retirées et remplacées par une copie d'une
--- machine de ServerStorage.MachinesSquat, posée au sol au centre du poste, barre parallèle à l'entrée de l'enclos,
--- le joueur tourné vers ses animaux. Le contrôleur client PoseSquat y fait faire les squats.
+-- PostesSquat : pose une machine à squat au poste de squat de chaque enclos (Model tagué « PosteSquat » dans la map),
+-- avec autour un cercle de tirets blancs au sol (comme l'anneau des cabanes, sans disque dedans). La machine est une
+-- copie d'une machine de ServerStorage.MachinesSquat, posée au centre de la Part « Emprise » du poste (invisible, au
+-- sol), tournée comme elle : le joueur regarde où regarde l'emprise (vers le couloir), barre parallèle à l'entrée de
+-- l'enclos. Le contrôleur client PoseSquat y fait faire les squats.
 --
 -- La machine suit la cage du propriétaire de l'enclos : celle dont l'attribut Style est la matière de son niveau de
 -- cage (attribut NiveauCage du joueur, Squat.CAGES), sinon « Simple ». Sans propriétaire, ou tant que NiveauCage
@@ -15,10 +16,16 @@ local SquatConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChil
 
 local PostesSquat = {}
 
-local PROVISOIRES = { Base = true, Poteau = true, Barre = true } -- pièces du poste provisoire de la map
+local PROVISOIRES = { Base = true, Poteau = true, Barre = true } -- anciennes pièces provisoires, si elles restent
 local PAR_DEFAUT = "Simple"
 
-type Poste = { modele: Model, enclos: Model?, sol: CFrame, avant: Vector3, nom: string? }
+-- Cercle de tirets autour de la machine : à MARGE_CERCLE studs de son coin le plus éloigné, tirets de la taille de
+-- ceux des cabanes (TIRET de long pour PAS_TIRETS de cercle)
+local MARGE_CERCLE = 0.6
+local TIRET = Vector3.new(0.95, 0.15, 0.45)
+local PAS_TIRETS = 1.75
+
+type Poste = { modele: Model, enclos: Model?, sol: CFrame, nom: string? }
 local postes: { Poste } = {}
 local suivis: { [Player]: RBXScriptConnection } = {}
 
@@ -43,6 +50,37 @@ local function machineVoulue(p: Poste): string
 	return PAR_DEFAUT
 end
 
+-- Cercle de tirets blancs lumineux au sol, tout autour de la machine
+local function cercle(p: Poste, machine: Model)
+	local ancien = p.modele:FindFirstChild("Anneau")
+	if ancien then
+		ancien:Destroy()
+	end
+	local _, taille = machine:GetBoundingBox()
+	local rayon = math.sqrt((taille.X / 2) ^ 2 + (taille.Z / 2) ^ 2) + MARGE_CERCLE
+	local n = math.max(12, math.floor(2 * math.pi * rayon / PAS_TIRETS + 0.5))
+	local a = Instance.new("Model")
+	a.Name = "Anneau"
+	for k = 0, n - 1 do
+		local ang = (k + 0.5) * 2 * math.pi / n
+		local t = Instance.new("Part")
+		t.Name = "Tiret"
+		t.Anchored = true
+		t.CanCollide = false
+		t.CanQuery = false
+		t.CanTouch = false
+		t.CastShadow = false
+		t.Material = Enum.Material.Neon
+		t.Color = Color3.new(1, 1, 1)
+		t.Size = TIRET
+		t.CFrame = p.sol
+			* CFrame.new(rayon * math.sin(ang), TIRET.Y / 2 + 0.01, rayon * math.cos(ang))
+			* CFrame.Angles(0, ang, 0)
+		t.Parent = a
+	end
+	a.Parent = p.modele
+end
+
 local function poser(p: Poste)
 	local nom = machineVoulue(p)
 	if p.nom == nom then
@@ -62,31 +100,34 @@ local function poser(p: Poste)
 	m.Name = "Machine"
 	m:SetAttribute("Machine", nom)
 	-- Pivot de la machine : au sol, au centre, tourné vers −Z (là où regarde le joueur) : ici vers l'enclos
-	m:PivotTo(CFrame.lookAt(p.sol.Position, p.sol.Position + p.avant))
+	-- (pivot de la machine : au sol, au centre, tourné vers −Z, là où regarde le joueur)
+	m:PivotTo(p.sol)
 	m.Parent = p.modele
 	p.nom = nom
+	cercle(p, m)
 end
 
 local function preparer(modele: Instance)
 	if not modele:IsA("Model") then
 		return
 	end
-	-- Sol du poste : le dessous de sa Base provisoire, sinon le bas de son emprise
-	local base = modele:FindFirstChild("Base")
-	local centre, taille = modele:GetBoundingBox()
-	local sol = if base and base:IsA("BasePart")
-		then base.CFrame * CFrame.new(0, -base.Size.Y / 2, 0)
-		else centre * CFrame.new(0, -taille.Y / 2, 0)
-	-- Le joueur regarde vers l'enclos : vers le centre de son Sol, à plat
+	-- Sol du poste et sens du joueur : l'Emprise (au sol, LookVector = là où il regarde). Sans emprise (ancienne
+	-- place), le bas du poste, dos à l'enclos.
+	local emprise = modele:FindFirstChild("Emprise")
 	local enclos = modele.Parent
-	local solEnclos = enclos and enclos:FindFirstChild("Sol")
-	local avant = Vector3.new(-1, 0, 0)
-	if solEnclos and solEnclos:IsA("BasePart") then
-		local d = (solEnclos.Position - sol.Position) * Vector3.new(1, 0, 1)
-		-- seulement l'axe principal, pour rester parallèle à l'entrée de l'enclos
-		avant = if math.abs(d.X) >= math.abs(d.Z)
-			then Vector3.new(math.sign(d.X), 0, 0)
-			else Vector3.new(0, 0, math.sign(d.Z))
+	local sol: CFrame
+	if emprise and emprise:IsA("BasePart") then
+		local bas = emprise.Position - Vector3.new(0, emprise.Size.Y / 2, 0)
+		local avant = emprise.CFrame.LookVector * Vector3.new(1, 0, 1)
+		sol = CFrame.lookAt(bas, bas + avant)
+	else
+		local centre, taille = modele:GetBoundingBox()
+		local bas = centre.Position - Vector3.new(0, taille.Y / 2, 0)
+		local solEnclos = enclos and enclos:FindFirstChild("Sol")
+		local avant = if solEnclos and solEnclos:IsA("BasePart")
+			then (bas - solEnclos.Position) * Vector3.new(1, 0, 1)
+			else Vector3.new(1, 0, 0)
+		sol = CFrame.lookAt(bas, bas + avant)
 	end
 	for _, k in modele:GetChildren() do
 		if PROVISOIRES[k.Name] and k:IsA("BasePart") then
@@ -97,7 +138,6 @@ local function preparer(modele: Instance)
 		modele = modele,
 		enclos = if enclos and enclos:IsA("Model") then enclos else nil,
 		sol = sol,
-		avant = avant,
 	}
 	table.insert(postes, p)
 	poser(p)

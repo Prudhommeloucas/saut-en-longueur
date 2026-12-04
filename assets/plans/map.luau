@@ -105,8 +105,6 @@ local PAL = {
 	boisCloture = rgb("#c59c59"),
 	boisPanneau = rgb("#c59c59"), -- panneau d'amélioration : couleurs de la clôture Bois (clotures.luau)
 	boisPanneauPoteau = rgb("#b88a4a"),
-	portique = rgb("#da3fe5"),
-	portiqueSol = rgb("#e79ae4"),
 	jaune = rgb("#fbe627"),
 	aireA = rgb("#f59f36"),
 	aireB = rgb("#fecf39"),
@@ -382,11 +380,9 @@ do
 		local ps = Instance.new("Model")
 		ps.Name = "PosteSquat"
 		local sx, sz = X_POSTES, z + 6
-		local base = bloc(ps, "Base", sx, sz, 16, 16, Y, 0.4, PAL.portiqueSol)
-		ps.PrimaryPart = base
-		bloc(ps, "Poteau", sx + 1, sz + 7, 1, 2, Y + 0.4, 10, PAL.portique)
-		bloc(ps, "Poteau", sx + 14, sz + 7, 1, 2, Y + 0.4, 10, PAL.portique)
-		bloc(ps, "Barre", sx + 1, sz + 7.5, 14, 1, Y + 10.4, 1, BLANC)
+		-- Emprise invisible au sol (LookVector : là où regarde le joueur, vers le couloir) : le service PostesSquat
+		-- y pose la machine à squat et son cercle de tirets au lancement
+		ps.PrimaryPart = emprise(ps, sx, sz, 16, Vector3.xAxis)
 		local pc = bloc(ps, "PanneauCharge", sx + 4, sz + 7, 8, 2, Y + 13, 4, BLANC)
 		pc.Transparency = 1
 		pc.CanCollide = false
