@@ -19,12 +19,13 @@ local SquatConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChil
 local player = Players.LocalPlayer
 local lisse = Posture.lisse
 
--- Bras qui tiennent la barre : écartés, coudes pliés vers le haut, mains sur la barre derrière la nuque
--- (torsion de 90° : le coude plie le bras dans le plan du dos ; le coude négatif replie l'avant-bras vers le haut,
--- l'avant-bras fait alors un écart de ecartBras − coude, soit presque la verticale)
-local BRAS = { epaule = 6, ecartBras = 68, torsionBras = 90, coude = -120, poignet = 0 }
+-- Bras qui tiennent la barre : coudes vers le bas le long du corps, avant-bras repliés vers le haut et l'arrière
+-- jusqu'à la barre, en prise large. Les angles exacts sont calculés pour chaque avatar (brasPour), d'après la
+-- longueur de ses bras, pour que ses mains tombent sur la barre ; BRAS sert si le rig n'a pas ses attaches.
+type Bras = { epaule: number, ecartBras: number, torsionBras: number, coude: number, poignet: number }
+local BRAS: Bras = { epaule = 0, ecartBras = 15, torsionBras = 15, coude = -145, poignet = 0 }
 
--- Debout sous la barre, pieds un peu plus écartés que les épaules
+-- Jambes et buste : debout sous la barre, pieds un peu plus écartés que les épaules...
 local HAUT: Posture.Pose = {
 	bassin = -3,
 	buste = 0,
@@ -33,13 +34,12 @@ local HAUT: Posture.Pose = {
 	ecartJambe = 13,
 	genou = -10,
 	talon = 0,
-	epaule = BRAS.epaule,
-	ecartBras = BRAS.ecartBras,
-	torsionBras = BRAS.torsionBras,
-	coude = BRAS.coude,
-	poignet = BRAS.poignet,
+	epaule = 0,
+	ecartBras = 0,
+	coude = 0,
+	poignet = 0,
 }
--- En bas : cuisses à l'horizontale, buste penché, regard devant
+-- ... et en bas : cuisses à l'horizontale, buste penché, regard devant
 local BAS: Posture.Pose = {
 	bassin = -32,
 	buste = -4,
@@ -48,11 +48,10 @@ local BAS: Posture.Pose = {
 	ecartJambe = 16,
 	genou = -120,
 	talon = 0,
-	epaule = BRAS.epaule + 4,
-	ecartBras = BRAS.ecartBras,
-	torsionBras = BRAS.torsionBras,
-	coude = BRAS.coude - 4,
-	poignet = BRAS.poignet,
+	epaule = 0,
+	ecartBras = 0,
+	coude = 0,
+	poignet = 0,
 }
 
 -- Une répétition : descente, un temps en bas, poussée (parts de la répétition)
@@ -66,6 +65,10 @@ local RETOUR = 0.25
 local BARRE_HAUT = 0.44
 local BARRE_ARRIERE = 0.62
 local RAYON_BARRE = 0.16
+-- Prise des mains sur la barre : à cette part de la largeur du torse à l'extérieur de chaque épaule
+local PRISE_LARGE = 0.73
+
+local brasCalcules = setmetatable({}, { __mode = "k" }) -- [personnage] = Bras
 
 type Machine = { modele: Model, socle: BasePart, barre: Model, axe: BasePart, origine: CFrame, axeDansBarre: CFrame }
 type Squat = {
@@ -73,6 +76,7 @@ type Squat = {
 	debut: number,
 	phase: number,
 	fin: number?, -- os.clock() du retour de la barre
+	barre: number, -- 0 : barre au rack, 1 : barre sur les épaules
 }
 
 local machines: { [Model]: Machine } = {}
@@ -140,17 +144,84 @@ local function placerBarre(m: Machine, point: Vector3)
 	m.barre:PivotTo(axe * m.axeDansBarre:Inverse())
 end
 
-local function pointEpaules(char: Model): Vector3?
-	local torse = char:FindFirstChild("UpperTorso") :: BasePart?
-	if not torse then
-		return nil
-	end
+-- Axe de la barre posée sur le dos, dans le repère du haut du torse
+local function barreDansTorse(torse: BasePart): Vector3
 	local s = torse.Size
-	return torse.CFrame * Vector3.new(0, s.Y * BARRE_HAUT + RAYON_BARRE * 0.5, s.Z * BARRE_ARRIERE)
+	return Vector3.new(0, s.Y * BARRE_HAUT + RAYON_BARRE * 0.5, s.Z * BARRE_ARRIERE)
+end
+
+local function attache(partie: Instance?, nom: string): CFrame?
+	local a = partie and partie:FindFirstChild(nom)
+	return if a and a:IsA("Attachment") then a.CFrame else nil
+end
+
+-- Angles des bras de cet avatar pour que ses mains tiennent la barre : on cherche, parmi les angles possibles, ceux
+-- qui posent le point de prise de la main droite sur l'axe de la barre, en prise large (PRISE_LARGE de la largeur du
+-- torse à l'extérieur de l'épaule), coude vers le bas (calcul fait comme Posture pose les articulations ; la main
+-- gauche suit par symétrie). Une fois par personnage, à sa première répétition.
+local function brasPour(char: Model): Bras
+	if brasCalcules[char] then
+		return brasCalcules[char]
+	end
+	local torse = char:FindFirstChild("UpperTorso") :: BasePart?
+	local bras, avantBras, main =
+		char:FindFirstChild("RightUpperArm"), char:FindFirstChild("RightLowerArm"), char:FindFirstChild("RightHand")
+	local a1 = attache(torse, "RightShoulderRigAttachment")
+	local b1, b2 = attache(bras, "RightShoulderRigAttachment"), attache(bras, "RightElbowRigAttachment")
+	local c1, c2 = attache(avantBras, "RightElbowRigAttachment"), attache(avantBras, "RightWristRigAttachment")
+	local d1, d2 = attache(main, "RightWristRigAttachment"), attache(main, "RightGripAttachment")
+	if not (torse and a1 and b1 and b2 and c1 and c2 and d1 and d2) then
+		return BRAS
+	end
+	local cible = barreDansTorse(torse) + Vector3.new(a1.Position.X + torse.Size.X * PRISE_LARGE, 0, 0)
+	local avant = b1:Inverse() * b2
+	local apres = c1:Inverse() * c2 * d1:Inverse() * d2
+	local function ecart(t: number, e: number, f: number, c: number): number
+		local epaule = CFrame.Angles(math.rad(e), 0, math.rad(f)) * CFrame.Angles(0, math.rad(t), 0)
+		return ((a1 * epaule * avant * CFrame.Angles(math.rad(c), 0, 0) * apres).Position - cible).Magnitude
+	end
+	-- (torsion, épaule, écart, coude) : grille grossière, puis affinage autour du meilleur
+	local mieux, m = math.huge, { BRAS.torsionBras, BRAS.epaule, BRAS.ecartBras, BRAS.coude }
+	for t = 0, 180, 15 do
+		for e = -40, 40, 10 do
+			for f = 0, 130, 10 do
+				for c = -170, -20, 10 do
+					local d = ecart(t, e, f, c)
+					if d < mieux then
+						mieux, m = d, { t, e, f, c }
+					end
+				end
+			end
+		end
+	end
+	for _, pas in { 3, 1 } do
+		local m0 = m
+		for t = m0[1] - 2 * pas, m0[1] + 2 * pas, pas do
+			for e = m0[2] - 2 * pas, m0[2] + 2 * pas, pas do
+				for f = m0[3] - 2 * pas, m0[3] + 2 * pas, pas do
+					for c = m0[4] - 2 * pas, m0[4] + 2 * pas, pas do
+						local d = ecart(t, e, f, c)
+						if d < mieux then
+							mieux, m = d, { t, e, f, c }
+						end
+					end
+				end
+			end
+		end
+	end
+	local r = { torsionBras = m[1], epaule = m[2], ecartBras = m[3], coude = m[4], poignet = 0 }
+	brasCalcules[char] = r
+	return r
+end
+
+local function avecBras(pose: Posture.Pose, bras: Bras): Posture.Pose
+	pose.epaule, pose.ecartBras, pose.torsionBras = bras.epaule, bras.ecartBras, bras.torsionBras
+	pose.coude, pose.poignet = bras.coude, bras.poignet
+	return pose
 end
 
 -- Pose de la répétition au point p (0 à 1)
-local function poseRepetition(p: number): Posture.Pose
+local function poseRepetition(p: number, bras: Bras): Posture.Pose
 	local d
 	if p < DESCENTE then
 		d = lisse(p / DESCENTE)
@@ -159,11 +230,11 @@ local function poseRepetition(p: number): Posture.Pose
 	else
 		d = 1 - lisse((p - DESCENTE - TENUE) / (1 - DESCENTE - TENUE))
 	end
-	return Posture.melanger(HAUT, BAS, d)
+	return avecBras(Posture.melanger(HAUT, BAS, d), bras)
 end
 
 local function commencer(char: Model, m: Machine)
-	enSquat[char] = { machine = m, debut = os.clock(), phase = 0 }
+	enSquat[char] = { machine = m, debut = os.clock(), phase = 0, barre = 0 }
 	if char == player.Character then
 		local hrp = char:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local hum = char:FindFirstChildOfClass("Humanoid")
@@ -213,26 +284,20 @@ local function animer(char: Model, e: Squat, dt: number)
 	local joueur = Players:GetPlayerFromCharacter(char)
 	local vitesse = if joueur then joueur:GetAttribute("VitesseSquat") or 1 else 1
 	local prise = math.clamp((maintenant - e.debut) / PRISE, 0, 1)
+	local bras = brasPour(char)
 	local pose
 	if prise < 1 then
-		pose = Posture.melanger(Posture.REPOS, HAUT, lisse(prise))
+		pose = Posture.melanger(Posture.REPOS, avecBras(table.clone(HAUT), bras), lisse(prise))
 	else
 		e.phase = (e.phase + dt * vitesse / SquatConfig.INTERVALLE) % 1
-		pose = poseRepetition(e.phase)
+		pose = poseRepetition(e.phase, bras)
 	end
 	local retour = if e.fin then math.clamp((maintenant - e.fin) / RETOUR, 0, 1) else 0
 	if retour > 0 then
 		pose = Posture.melanger(pose, Posture.REPOS, lisse(retour))
 	end
 	Posture.poser(char, pose)
-
-	-- La barre quitte le rack pour les épaules, les suit, puis y retourne
-	local epaules = pointEpaules(char)
-	if epaules and e.machine.barre.Parent then
-		local rack = (e.machine.origine * e.machine.axeDansBarre).Position
-		local w = lisse(prise) * (1 - lisse(retour))
-		placerBarre(e.machine, rack:Lerp(epaules, w))
-	end
+	e.barre = lisse(prise) * (1 - lisse(retour)) -- la barre quitte le rack pour les épaules, puis y retourne
 	if retour >= 1 then
 		liberer(char, e)
 	end
@@ -286,6 +351,19 @@ local function surImage(dt: number)
 	end
 end
 
+-- Après la physique, quand le corps a pris la pose de cette image : la barre se pose sur ses épaules (la placer
+-- avant la ferait flotter d'une image en retard sur le dos)
+local function placerBarres()
+	for char, e in enSquat do
+		local torse = char:FindFirstChild("UpperTorso") :: BasePart?
+		local m = e.machine
+		if torse and m.barre.Parent then
+			local rack = (m.origine * m.axeDansBarre).Position
+			placerBarre(m, rack:Lerp(torse.CFrame * barreDansTorse(torse), e.barre))
+		end
+	end
+end
+
 local PoseSquat = {}
 
 -- Le joueur est-il à une machine à squat ?
@@ -317,6 +395,7 @@ function PoseSquat.demarrer()
 	end)
 	UserInputService.JumpRequest:Connect(PoseSquat.quitter)
 	RunService.RenderStepped:Connect(surImage)
+	RunService.PostSimulation:Connect(placerBarres)
 end
 
 return PoseSquat
