@@ -83,7 +83,7 @@ Construits à T-402. Un dossier par rareté, nommé comme l'attribut `Rarete` (`
 
 Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effets commencent par `Mut` ou `Taille` pour ne pas se mélanger à ceux de la rareté : un animal peut porter les trois.
 
-- **Mutation** : un dossier par mutation, nommé comme l'attribut `Mutation` (`Dore`, `Cristal`, `Flamme`, `Foudre`, `Galaxie` ; `Emeraude` et `Diamant` construits en plus, en attente de décision).
+- **Mutation** : un dossier par mutation, nommé comme l'attribut `Mutation` (`Dore`, `Cristal`, `Emeraude`, `Flamme`, `Foudre`, `Diamant`, `Galaxie`).
   1. Matière : pour chaque Part de l'animal **sauf les yeux et les reflets** (noms qui commencent par `Oeil` ou `Reflet`) : `Color = Color:Lerp(Couleur, Melange)`, `Material = Enum.Material[Materiau]` (les Parts en `Neon` le restent), `Reflectance` et `Transparency` = attributs `Reflectance` et `Transparence` du dossier.
   2. Cloner chaque enfant direct du dossier (sauf `Parties`) dans la Part `Corps`, sans rien déplacer (`MutCentre` au centre du corps).
   3. S'il y a un sous-dossier `Parties` : cloner ses enfants dans **chaque** Part d'au moins 1 stud³ (yeux et reflets exclus), pour que la tête brille comme le corps.

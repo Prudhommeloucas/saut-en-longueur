@@ -1,6 +1,6 @@
 ---
 auteur: Loucas
-etat: proposee
+etat: acceptee
 date: 2026-12-02
 ---
 
@@ -34,4 +34,4 @@ Deux paliers de plus à viser entre les mutations existantes, et deux effets de 
 
 ## Décision de l'équipe
 
-À décider. Touche D-18 (les noms des mutations étaient fixés à cinq) : si l'idée est retenue, l'écrire dans [[Décisions]] et mettre à jour le tableau de [[Animaux]].
+Acceptée le 2026-12-04 par KHALDI (P1), D-37 : chances et valeurs proposées reprises telles quelles dans `Config/Mutations` et [[Animaux]].

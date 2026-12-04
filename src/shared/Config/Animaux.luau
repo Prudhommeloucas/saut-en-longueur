@@ -31,6 +31,14 @@ Animaux.CAPTURE_RETARD_MAX = 0
 Animaux.BONUS_CHANCE_PAIRE = 1.25
 Animaux.BONUS_PAIRES_MAX = 3
 
+-- Taille des modèles selon la zone (choix de KHALDI, 2026-12-04) : plus la zone est loin, plus ses animaux sont
+-- grands, sans compter les tailles tirées (Config/Tailles). Échelle posée par Model:ScaleTo(echelle(zone) × taille).
+Animaux.ECHELLE_ZONE = 0.1
+
+function Animaux.echelle(zone: number): number
+	return 1 + Animaux.ECHELLE_ZONE * (zone - 1)
+end
+
 -- Vente : VENTE × revenu par seconde de l'animal
 Animaux.VENTE = 20
 

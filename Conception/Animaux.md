@@ -49,8 +49,10 @@ Les noms sont fixés ([[Décisions]], D-18) ; les chances et valeurs sont des va
 | --- | --- | --- |
 | Doré | 10 % | × 1,5 |
 | Cristal | 3 % | × 3 |
+| Émeraude | 2 % | × 4 |
 | Flamme | 1 % | × 5 |
 | Foudre | 0,3 % | × 10 |
+| Diamant | 0,1 % | × 15 |
 | Galaxie | 0,05 % | × 25 |
 
 | Taille | Chance | Valeur | Échelle du modèle |
@@ -73,8 +75,8 @@ Un saut sur trois environ donne une mutation ou une taille : la révélation doi
 | Ampleur | Quand | Ce qu'on voit |
 | --- | --- | --- |
 | Petite | Doré, Grand | un éclat de la couleur de la mutation, un petit son |
-| Moyenne | Cristal, Flamme, Énorme, Géant | l'animal tourne, caméra rapprochée, nom de la mutation en gros |
-| Grande | Foudre, Galaxie, Colossal, Titan, secret | ralenti, écran qui s'assombrit, fanfare ; annoncée à tout le serveur |
+| Moyenne | Cristal, Émeraude, Flamme, Énorme, Géant | l'animal tourne, caméra rapprochée, nom de la mutation en gros |
+| Grande | Foudre, Diamant, Galaxie, Colossal, Titan, secret | ralenti, écran qui s'assombrit, fanfare ; annoncée à tout le serveur |
 
 ## Revenus
 

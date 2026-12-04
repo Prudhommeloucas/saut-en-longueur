@@ -20,3 +20,6 @@ Hors plan, demande de KHALDI : les 90 modèles d'animaux passent à 2 fois leur 
 ## Notes
 
 Essai d'abord sur un animal, validé par KHALDI, puis les 90.
+
+- 2026-12-04 : Émeraude et Diamant ajoutées (`Config/Mutations`, notes). `Config/Animaux.echelle(zone)` ajouté (+ 10 % par zone). Script `assets/plans/animaux_articuler.luau` écrit. Plan de la zone 1 passé à 10 px par stud avec des détails (45 à 61 pièces) ; ours noir détaillé dans le plan de la zone 10 (S encore à 1/20 là). Échantillon de la zone 1 construit et articulé dans `Workspace.Vitrine_P1.EchantillonZ1` (pas dans `Assets.Animaux`), en attente de l'avis de KHALDI.
+- 2026-12-05 : demande de KHALDI sur la zone 1 : hauteur selon le rang (`HAUTEUR_RANG` dans le plan : 2,5 / 5 / 7,5 / 10 studs par paire de rangs, 12 pour le secret ; remplace le ×2 uniforme), pattes allongées (corps remonté de 6 à 12 px de planche, pieds au sol inchangés ; jambes ajoutées au poussin et aux lapins), cous en 3 ou 4 blocs (âne, cheval, cerf). Articulation : membre `Cou` (la tête lui est reliée), règle « prolonge » (Cou2 oui, Coussinet non). Échantillon refait dans `EchantillonZ1` (+ dossier `Profil` : vues de côté). Reste : zones 2 à 10, puis reconstruire `Assets.Animaux`, articuler, mettre à jour Contrats, Animaux, Animations, Registre, Décisions (D-37 mutations, D-38 taille).
