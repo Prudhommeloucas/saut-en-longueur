@@ -15,6 +15,7 @@ local ORDRE = {
 	"PoseCharge", -- pose de puissance de la charge, aussi sur les autres joueurs pendant leur charge
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"PoseSquat", -- mouvement du joueur à la machine à squat, barre sur les épaules (aussi chez les autres)
+	"HudSquat", -- barre de progression du squat (niveau, sueur), à la place du sac à dos pendant les squats
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
 	"Rythme", -- entraînement actif : cercle et appuis
 	"Compagnons", -- compagnons qui suivent les joueurs
