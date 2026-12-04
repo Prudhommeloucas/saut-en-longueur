@@ -85,6 +85,18 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - **Panneau d'amélioration** : petit panneau en bois aux couleurs de la clôture Bois (poteaux `#B88A4A`, planche `#C59C59`), studs sur toutes les faces, deux poteaux, une planche de 6,4 × 3,4 et un rebord. Dessus : « animaux > places » en FredokaOne blanc cerné de brun ; dessous : bouton vert `#3DD63D` à coins ronds, bord vert foncé `#17721A`, prix en blanc (gris `#9AA0A6` « MAX » au niveau maximal). La police n'a pas les flèches comme « ▸ » : écrire « > ».
 - **Panneau au-dessus de l'enclos** : haut dans le ciel (18 studs au-dessus du repère `Panneau`), 12 studs de large. Avatar dans un rond jaune pâle cerné de noir, pseudo en blanc cerné de noir, revenu en jaune `#FFE14D`.
 
+## Machines à squat
+
+- Échantillon de cinq cages (2026-12-04, demande de KHALDI), construit par `assets/plans/machines_squat.luau` dans `ServerStorage.MachinesSquat` ([[Contrats]]). Pour les revoir côte à côte : `Workspace.VitrineSquat` (un mannequin R15 sous chaque barre), loin de la map ; la supprimer après usage.
+- Même charpente : deux montants (quatre pour les cages complètes), crochets en J à 4,4 au-dessus du socle, barre à 4,7 (hauteur des épaules d'un R15), traverse en haut. Blocs à studs sur toutes les faces ; barre, disques et planètes en cylindres et boules lisses.
+- **Simple** (17 Parts) : cage de bois `#B88A4A` à deux montants sur un tapis gris, barre d'acier, un disque noir de chaque côté. Aucune fantaisie.
+- **Diamant** (48 Parts) : cage complète blanc nacré `#E8F3F8`, sécurités, liseré et plaque en cristal bleu `#7DE6FF` (Plastic à 0,25 de transparence, comme les clôtures), diamant à cœur de Neon sur chaque montant, disques bleu `#2F8BFF`, blanc et cristal, disques de rechange au dos, paillettes.
+- **Galaxie** (55 Parts) : socle à trois marches violet nuit bordé de Neon magenta `#FF3DF2`, montants à bandes de Neon cyan `#33E6FF` et magenta, étoiles d'or `#FFD84A` au sommet, planète à anneau et sa lune au-dessus de la cage, disques en planètes à anneau, cristaux qui flottent, cercle de lumière sous le joueur, poussière d'étoiles.
+- **Forêt** (100 Parts, organique) : deux troncs noueux (blocs empilés un peu décalés et tournés, de plus en plus fins) à racines qui plongent dans la terre, arche de branches en courbe, feuillage en touffes de cubes au dessus plus clair et fleuri, lianes au-dessus de la tête du joueur, champignons rouges à points blancs, lucioles. Barre de bois clair, disques en rondins (cernes concentriques).
+- **Récif** (118 Parts, organique) : sable, rochers bleu-gris, deux troncs de corail rose à branches en bois de cerf et pointes claires, arche de corail orange, coraux en tubes jaunes, gorgone violette en éventail, algues qui ondulent, étoiles de mer, coquillages, bulles immobiles et bulles qui montent. Barre en os, disques en coquillages roses à bord et perle.
+- Pour l'aspect organique, le script a trois outils : `tronc` (montant noueux), `courbe` + `ligne` (arche en segments le long d'une courbe de Bézier) et `segment` (bloc tendu entre deux points : racines, branches). Tirages au sort à graine fixe : le modèle est le même à chaque lancement.
+- **Contour noir** : un Highlight `Contour` par machine, sans remplissage (`FillTransparency` 1), noir opaque, `DepthMode` Occluded (caché derrière les murs). Son trait fait 1 à 2 pixels quelle que soit la distance : à 0,35 de transparence il ne se voyait presque plus, il reste discret à 0. Le même procédé peut servir pour d'autres modèles, dans la limite de 31 Highlight affichés à la fois.
+
 ## À définir
 
 - Palette des biomes 2 à 10 ([[Map]]) : les couleurs du décor en donnent une première version, dans les fichiers de `assets/plans/decor/`.

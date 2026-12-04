@@ -27,6 +27,7 @@ ReplicatedStorage
 ServerStorage
   Decor              modèles de référence du décor, un dossier par biome
   Clotures           styles de clôture d'enclos, un dossier par style
+  MachinesSquat      cages à squat (échantillon : Simple, Diamant, Galaxie, Foret, Recif)
 StarterGui           un ScreenGui par écran
 SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
@@ -48,6 +49,14 @@ Construites par `assets/plans/clotures.luau` (2026-12-02). Lues en jeu par le mo
 
 - `ServerStorage.Clotures.<Style>` : `Bois`, `Fer`, `Or`, `Diamant`, `Rubis`, avec l'attribut `Niveau` (1 à 5). Chaque dossier contient un Model `Poteau` (pivot au sol, au centre) et un Model `Travee` (8 studs, pivot au sol au centre du poteau de départ, le long de +X, sans poteaux).
 - Une clôture posée en jeu est un Model `Cloture`, enfant du Model de l'enclos, avec les attributs `Style` et `Niveau` (niveau du style, 1 à 5). Poteaux et lisses bloquent le joueur ; chapeaux et gemmes non. Une travée plus courte que 8 est resserrée : ses Parts `Lisse` raccourcissent, les autres glissent le long de X.
+
+## Machines à squat (`MachinesSquat`)
+
+Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de cinq, début de T-409). Aucun code ne les lit encore.
+
+- `ServerStorage.MachinesSquat.<Nom>` : `Simple`, `Diamant`, `Galaxie`, `Foret`, `Recif`, avec l'attribut `Style` (`Bois`, `Diamant`, `Galaxie` : matières de cage de [[Entraînement]] ; `Foret`, `Recif` : hors du tableau pour l'instant) et, pour les trois premières, `Niveau` (premier niveau de cage de cette matière : 1, 16, 56). PrimaryPart `Socle` ; pivot au sol, au centre, là où se tient le joueur, tourné vers −Z.
+- Un Model `Barre` dans chaque machine (PrimaryPart `Axe`, axe le long de X, à 4,7 au-dessus du dessus du socle) : barre et disques, pour que le code la pose sur les épaules du joueur pendant les squats (T-302).
+- Un Highlight `Contour` dans chaque machine : le fin contour noir. Roblox n'affiche que 31 Highlight à la fois : cinq postes de squat en prennent cinq.
 
 ## Enclos en jeu (T-305)
 

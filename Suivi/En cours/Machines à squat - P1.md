@@ -10,7 +10,7 @@ tache: hors plan (début de T-409)
 
 ## Tâche
 
-Hors plan (demande de KHALDI), début de T-409 : échantillon de trois machines à squat (barre et cage), la première sans fantaisie, la troisième très décorée, la deuxième entre les deux, chacune avec un fin contour noir discret autour du modèle.
+Hors plan (demande de KHALDI), début de T-409 : échantillon de machines à squat (barre et cage), la première sans fantaisie, la troisième très décorée, la deuxième entre les deux, chacune avec un fin contour noir discret autour du modèle.
 
 ## Ce que la tâche touche
 
@@ -18,3 +18,5 @@ Hors plan (demande de KHALDI), début de T-409 : échantillon de trois machines 
 - Studio : `Workspace.VitrineSquat` (nouvelle, loin de la map), `ServerStorage.MachinesSquat` (nouveau).
 
 ## Notes
+
+Cinq machines construites (Simple, Diamant, Galaxie, puis Forêt et Récif, organiques, à la demande de KHALDI) dans `ServerStorage.MachinesSquat` et `Workspace.VitrineSquat`, contour noir par Highlight. En attente de l'avis de KHALDI. Reste ensuite : les autres matières de cage (Fer, Or, Rubis, Émeraude…), puis les poser sur les `PosteSquat` de la map (T-409, T-302).
