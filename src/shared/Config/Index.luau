@@ -77,7 +77,7 @@ Index.ZONES = {
 			"Phénix",
 		},
 	},
-	-- Zones 5 à 8 : forêt, savane, jungle, marais (T-604 à T-607). Zones 9 et 10 : biomes de la map ; espèces de la liste de T-102
+	-- Zones 5 à 9 : forêt, savane, jungle, marais, canyon (T-604 à T-608). Zone 10 : biome de la map ; espèces de la liste de T-102
 	-- rangées par numéro de zone (à revoir, D-29)
 	{
 		nom = "Forêt",
@@ -139,14 +139,14 @@ Index.ZONES = {
 		nom = "Canyon",
 		couleur = "D2733F",
 		especes = {
-			"Souris des cratères",
-			"Tortue cosmique",
-			"Poulpe astronaute",
-			"Chien astronaute",
-			"Méduse spatiale",
-			"Axolotl astral",
-			"Loup lunaire",
-			"Lion céleste",
+			"Chien de prairie",
+			"Lapin à queue blanche",
+			"Monstre de Gila",
+			"Coyote",
+			"Mouflon canadien",
+			"Vautour",
+			"Bison",
+			"Puma",
 		},
 	},
 	{
