@@ -71,12 +71,13 @@ local function surLancer(player: Player)
 	Remotes.SautDepart:FireClient(player, arrivee, distance)
 
 	local vol = SautConfig.dureeVol(distance)
-	task.delay(SautConfig.DUREE_ELAN, function()
+	local charge = SautConfig.dureeCharge()
+	task.delay(charge, function()
 		if char.Parent then
 			Personnage.majTrainees(player, char, true)
 		end
 	end)
-	task.delay(SautConfig.DUREE_ELAN + vol, function()
+	task.delay(charge + vol, function()
 		if char.Parent then
 			Personnage.majTrainees(player, char, false)
 		end
@@ -85,7 +86,7 @@ local function surLancer(player: Player)
 	end)
 	-- Le joueur revient seul au spawn après le fondu ; filet : s'il est encore dans le couloir sans avoir relancé,
 	-- le serveur l'y ramène
-	local fin = SautConfig.DUREE_ELAN + vol + SautConfig.ATTENTE_ATTERRISSAGE + SautConfig.FONDU
+	local fin = charge + vol + SautConfig.ATTENTE_ATTERRISSAGE + SautConfig.FONDU
 	task.delay(fin, function()
 		enSaut[player] = nil
 		if player.Parent then

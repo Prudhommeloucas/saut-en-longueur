@@ -419,34 +419,69 @@ local function lancer()
 	Cinema.bandes(true)
 	Cinema.flash(if parfait then 0.6 else 0.3, 0.3, if parfait then OR else nil)
 	Cinema.secousse(0.3)
-	Cinema.son("SautCharge", 0.7, 1, -(SautConfig.DUREE_ELAN + 0.1))
+	-- Le son de charge finit au décollage : ses dernières secondes, joués plus lentement pendant le ralenti
+	local total = SautConfig.dureeCharge()
+	local debutRalenti = SautConfig.DUREE_ELAN * SautConfig.RALENTI_DEBUT
+	local sonCharge = Cinema.son("SautCharge", 0.7, 1, -(debutRalenti + (total - debutRalenti) * 0.45 + 0.1))
 	Cinema.couleurs(0.15, 0.1, -0.04, SautConfig.DUREE_ELAN)
 	local cam = workspace.CurrentCamera
-	TweenService:Create(cam, TweenInfo.new(SautConfig.DUREE_ELAN, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+	TweenService:Create(cam, TweenInfo.new(debutRalenti, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
 		FieldOfView = CameraConfig.SAUT_FOV_CHARGE,
 	}):Play()
 	local torse = char:FindFirstChild("UpperTorso") :: BasePart?
 	local debut = os.clock()
-	local fige = 1 - SautConfig.ARRET_IMPACT / SautConfig.DUREE_ELAN -- l'image se fige juste avant le décollage
+	local horloge = 0 -- temps de la pose (tremblement, aura), ralenti pendant le ralenti
+	local auRalenti = false
 	lier(function(dt)
-		local a = math.min((os.clock() - debut) / SautConfig.DUREE_ELAN, 1)
-		if a >= fige then
-			return
+		local t = os.clock() - debut
+		if t >= total - SautConfig.ARRET_IMPACT then
+			return -- l'image se fige juste avant le décollage
 		end
+		local a, vitesse = SautConfig.progresCharge(t)
+		horloge += dt * vitesse
+
+		-- Entrée dans le ralenti : tout ralentit, le son descend, deux battements de cœur, l'image se durcit
+		if vitesse < 1 and not auRalenti then
+			auRalenti = true
+			Cinema.vitesse(vitesse)
+			Cinema.son("SautSouffle", 0.6, 0.35)
+			Cinema.son("SautImpulsion", 0.8, 0.5)
+			task.delay(0.8, function()
+				if etat == "elan" then
+					Cinema.son("SautImpulsion", 0.9, 0.45)
+				end
+			end)
+			if sonCharge then
+				TweenService:Create(sonCharge, TweenInfo.new(0.25), { PlaybackSpeed = 0.45 }):Play()
+			end
+			Cinema.couleurs(-0.35, 0.25, -0.05, 0.3)
+			Cinema.bandes(true, 0.3, 0.14)
+			TweenService:Create(cam, TweenInfo.new(total - t, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+				FieldOfView = CameraConfig.SAUT_FOV_RALENTI,
+			}):Play()
+		end
+		local rapproche = if auRalenti
+			then CameraConfig.SAUT_RAPPROCHE_RALENTI * lisse((t - debutRalenti) / (total - debutRalenti))
+			else 0
+
 		local force = math.clamp((a - TREMBLEMENT_DEBUT) / (1 - TREMBLEMENT_DEBUT), 0, 1)
-		PoseCharge.poser(char, a, math.sin(os.clock() * 55) * 2.5 * force)
-		Cinema.secousse(dt * 0.7 * a * a)
+		PoseCharge.poser(char, a, math.sin(horloge * 55) * 2.5 * force, horloge)
+		Cinema.secousse(dt * 0.7 * a * a * vitesse)
 		-- La caméra quitte d'abord le couloir des yeux pour se poser sur le joueur, puis tourne autour de lui en le
-		-- gardant au centre, jusqu'à la contre-plongée ; le regard suit le corps qui descend dans sa pose
+		-- gardant au centre, jusqu'à la contre-plongée ; le regard suit le corps qui descend dans sa pose. Au ralenti,
+		-- elle se rapproche doucement.
 		local versJoueur = lisse(a / 0.25)
 		local o = orbite(CameraConfig.SAUT_ARRIERE, CameraConfig.SAUT_AVANT, lisse((a - 0.1) / 0.9))
-		local corps = if torse then torse.Position + HAUT * 0.3 else pivot + HAUT * 0.5 -- le torse réel, pendant la flexion
+		local corps = if torse then torse.Position + HAUT * 0.3 else pivot + HAUT * 0.5 -- le torse réel, dans la pose
 		local regard = (pivot + AVANT * 30):Lerp(corps, versJoueur)
-		cam.CFrame = CFrame.lookAt(pivot + o, regard) * Cinema.secousseCF()
-		charge.maj(a, pivot + o, corps)
+		local position = pivot + o:Lerp((corps - pivot) * 0.5, rapproche)
+		cam.CFrame = CFrame.lookAt(position, regard) * Cinema.secousseCF()
+		charge.maj(a, position, corps)
 	end)
 
-	task.wait(SautConfig.DUREE_ELAN)
+	task.wait(total)
+	Cinema.vitesse(1)
+	Cinema.bandes(true, 0.15, 0.1)
 	-- La réponse du serveur arrive d'ordinaire pendant l'élan ; on l'attend encore un peu au besoin
 	local limite = os.clock() + 2
 	while not reponse and os.clock() < limite and etat == "elan" do

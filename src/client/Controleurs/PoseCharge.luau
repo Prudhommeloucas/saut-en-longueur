@@ -98,7 +98,8 @@ local function appliquer(char: Model, a: number, t: number)
 end
 
 -- Pose la charge au point a (0 à 1) ; tremblement en degrés, ajouté au buste et au bassin. À appeler à chaque image.
-function PoseCharge.poser(char: Model, a: number, tremblement: number?)
+-- horloge : temps qui fait pulser l'aura (ralenti pendant le ralenti) ; os.clock() sinon.
+function PoseCharge.poser(char: Model, a: number, tremblement: number?, horloge: number?)
 	actifs[char] = { a = a, t = tremblement or 0 }
 	appliquer(char, a, tremblement or 0)
 
@@ -116,7 +117,7 @@ function PoseCharge.poser(char: Model, a: number, tremblement: number?)
 		auras[char] = h
 		aura = h
 	end
-	local pulse = 0.5 + 0.5 * math.sin(os.clock() * (6 + 18 * a))
+	local pulse = 0.5 + 0.5 * math.sin((horloge or os.clock()) * (6 + 18 * a))
 	local force = lisse(a / 0.7)
 	-- remplissage léger (sinon, avec le flou lumineux, le personnage devient blanc), contour franc
 	aura.FillTransparency = 1 - force * (0.06 + 0.12 * pulse)
@@ -159,16 +160,19 @@ local function suivre(autre: Player)
 			return
 		end
 		local debut = os.clock()
+		local horloge = 0
 		local connexion
-		connexion = RunService.RenderStepped:Connect(function()
-			local a = (os.clock() - debut) / SautConfig.DUREE_ELAN
-			if a >= 1 or not char.Parent then
+		connexion = RunService.RenderStepped:Connect(function(dt)
+			local t = os.clock() - debut
+			if t >= SautConfig.dureeCharge() or not char.Parent then
 				connexion:Disconnect()
 				PoseCharge.remettre(char, char.Parent ~= nil)
 				return
 			end
+			local a, vitesse = SautConfig.progresCharge(t)
+			horloge += dt * vitesse
 			local force = math.clamp((a - 0.3) / 0.7, 0, 1)
-			PoseCharge.poser(char, a, math.sin(os.clock() * 55) * 2.5 * force)
+			PoseCharge.poser(char, a, math.sin(horloge * 55) * 2.5 * force, horloge)
 		end)
 	end)
 end

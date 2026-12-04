@@ -9,7 +9,11 @@ Saut.JAUGE_BONUS_MAX = 20
 Saut.JAUGE_PARFAIT = 0.92
 Saut.JAUGE_PERIODE = 1.5 -- s pour un aller-retour du curseur
 
-Saut.DUREE_ELAN = 2.2 -- s entre le clic et le décollage : charge genoux pliés, caméra qui passe devant
+Saut.DUREE_ELAN = 2.2 -- s de charge à vitesse normale (pose de puissance, caméra qui passe devant)
+-- Ralenti juste avant le décollage : à partir de RALENTI_DEBUT de la charge, la fin se joue au ralenti et dure
+-- DUREE_RALENTI secondes de plus. La charge dure donc dureeCharge() en tout ; le serveur s'y cale.
+Saut.DUREE_RALENTI = 1.6
+Saut.RALENTI_DEBUT = 0.82
 Saut.VOL_DUREE_BASE = 2 -- s ; durée du vol = base + distance / VOL_VITESSE, au plus VOL_DUREE_MAX
 Saut.VOL_VITESSE = 300 -- studs/s
 Saut.VOL_DUREE_MAX = 5.5
@@ -40,6 +44,21 @@ Saut.ANIM_VOL = "rbxassetid://88329723889520"
 -- Puissance du saut : la choisie (nil = toujours le maximum), bornée
 function Saut.puissanceUtilisee(choisie: unknown, max: number, min: number): number
 	return if type(choisie) == "number" then math.clamp(choisie, min, math.max(min, max)) else math.max(min, max)
+end
+
+function Saut.dureeCharge(): number
+	return Saut.DUREE_ELAN + Saut.DUREE_RALENTI
+end
+
+-- Avancement de la charge (0 à 1) après t secondes réelles, et vitesse du temps à ce moment (1, ou moins au ralenti)
+function Saut.progresCharge(t: number): (number, number)
+	local debutRalenti = Saut.DUREE_ELAN * Saut.RALENTI_DEBUT
+	if t < debutRalenti then
+		return t / Saut.DUREE_ELAN, 1
+	end
+	local reste = Saut.DUREE_ELAN - debutRalenti -- secondes de charge restantes, jouées en reste + DUREE_RALENTI
+	local vitesse = reste / (reste + Saut.DUREE_RALENTI)
+	return math.min(Saut.RALENTI_DEBUT + (t - debutRalenti) * vitesse / Saut.DUREE_ELAN, 1), vitesse
 end
 
 function Saut.dureeVol(distance: number): number

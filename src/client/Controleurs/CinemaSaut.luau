@@ -37,6 +37,8 @@ local banniere: Frame
 local banniereTexte: TextLabel
 
 local intensiteLignes = 0
+local vitesseTemps = 1 -- 1 normal, moins au ralenti (effets de la charge)
+local emetteursCharge: { ParticleEmitter } = {}
 local trauma = 0 -- secousse en cours, de 0 à 1 ; décroît seule
 local sons: { [string]: Sound } = {}
 local vent: Sound
@@ -200,12 +202,28 @@ local function construire()
 	banniereTexte.ZIndex = 7
 end
 
--- Bandes de cinéma : entrent en glissant, ou ressortent
-function CinemaSaut.bandes(visibles: boolean, duree: number?)
+-- Bandes de cinéma : entrent en glissant (hauteur : part de l'écran pour chacune, 0,1 par défaut), ou ressortent
+function CinemaSaut.bandes(visibles: boolean, duree: number?, hauteur: number?)
 	gui.Enabled = true
 	local d = duree or 0.4
-	tween(bandeHaut, d, { Position = UDim2.fromScale(0, if visibles then 0.1 else 0) })
-	tween(bandeBas, d, { Position = UDim2.fromScale(0, if visibles then 0.9 else 1) })
+	local h = hauteur or 0.1
+	bandeHaut.Size = UDim2.fromScale(1, math.max(h, 0.1))
+	bandeBas.Size = UDim2.fromScale(1, math.max(h, 0.1))
+	tween(bandeHaut, d, { Position = UDim2.fromScale(0, if visibles then h else 0) })
+	tween(bandeBas, d, { Position = UDim2.fromScale(0, if visibles then 1 - h else 1) })
+end
+
+-- Vitesse du temps des effets de la charge : 1 normal, moins au ralenti (particules, anneaux, éclairs)
+function CinemaSaut.vitesse(v: number)
+	vitesseTemps = math.max(v, 0.05)
+	for i = #emetteursCharge, 1, -1 do
+		local e = emetteursCharge[i]
+		if e.Parent then
+			e.TimeScale = vitesseTemps
+		else
+			table.remove(emetteursCharge, i)
+		end
+	end
 end
 
 function CinemaSaut.flash(force: number, duree: number?, teinte: Color3?)
@@ -526,7 +544,9 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 	etincelles.EmissionDirection = Enum.NormalId.Right -- le cylindre est couché : sa droite est le haut
 	etincelles.Shape = Enum.ParticleEmitterShape.Cylinder
 	etincelles.Rate = 0
+	etincelles.TimeScale = vitesseTemps
 	etincelles.Parent = anneau
+	table.insert(emetteursCharge, etincelles)
 
 	local cubes = {}
 	for i = 1, nombreCubes do
@@ -572,10 +592,15 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 	end
 
 	local dernierAnneau = 0
+	local horloge = 0 -- temps des effets de la charge, qui ralentit avec CinemaSaut.vitesse
+	local avant = os.clock()
 	local poignee = {}
 	-- a de 0 à 1 ; camera et cible : les cubes entre la caméra et le joueur s'effacent pour ne jamais le cacher
 	function poignee.maj(a: number, camera: Vector3?, cible: Vector3?)
-		local t = os.clock()
+		local maintenant = os.clock()
+		horloge += (maintenant - avant) * vitesseTemps
+		avant = maintenant
+		local t = horloge
 		local pulse = 0.5 + 0.5 * math.sin(t * (8 + 14 * a))
 		local diam = 3 + 6 * a + pulse * a
 		anneau.Size = Vector3.new(0.15, diam, diam)
@@ -595,16 +620,16 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 			r.Shape = Enum.PartType.Cylinder
 			r.Transparency = 0.55 - 0.25 * a
 			r.Parent = d
-			tween(r, 0.6, {
+			tween(r, 0.6 / vitesseTemps, {
 				Size = Vector3.new(0.05, 1.5, 1.5),
 				CFrame = CFrame.new(pieds + HAUT * (5 + 3 * a)) * CFrame.Angles(0, 0, math.pi / 2),
 				Transparency = 1,
 			}, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
-			Debris:AddItem(r, 0.65)
+			Debris:AddItem(r, 0.65 / vitesseTemps)
 		end
 
 		-- Petits éclairs autour du corps, à partir du milieu de la charge
-		if a > 0.45 and math.random() < 0.3 * a then
+		if a > 0.45 and math.random() < 0.3 * a * vitesseTemps then
 			local angle = math.random() * 2 * math.pi
 			local centre = pieds
 				+ Vector3.new(
@@ -618,7 +643,7 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 				if math.random() < 0.6 then BLANC else OR
 			)
 			e.Parent = d
-			Debris:AddItem(e, 0.05 + math.random() * 0.06)
+			Debris:AddItem(e, (0.05 + math.random() * 0.06) / vitesseTemps)
 		end
 
 		if a > 0.6 and not fissuresOuvertes then
@@ -681,6 +706,7 @@ end
 
 -- Retire tout : écran, effets, sons (aussi à la mort ou au changement de personnage)
 function CinemaSaut.toutArreter()
+	CinemaSaut.vitesse(1)
 	intensiteLignes = 0
 	trauma = 0
 	numeroBanniere += 1
