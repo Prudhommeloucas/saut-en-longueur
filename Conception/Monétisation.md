@@ -39,7 +39,7 @@ Le bouton « Cadeau » de la boutique permet d'offrir un achat à un autre joueu
 
 ## Poids des achats dans la progression
 
-Mesuré avec le modèle de [[Progression]] (T-104) : **Pièces × 2** fait gagner 20 à 30 % du temps de jeu, **Squats × 2** environ 30 %, les deux ensemble environ 45 %. Un joueur qui paie va nettement plus vite sans sauter de contenu : les portes (puissance et chaussures) restent les mêmes pour tous. Les lots sont calculés sur la progression du joueur, pour garder la même valeur du début à la fin.
+Mesuré avec le modèle de [[Progression]] (T-104) : **Pièces × 2** fait gagner 20 à 30 % du temps de jeu, **Squats × 2** environ 30 %, les deux ensemble environ 45 %. Un joueur qui paie va nettement plus vite sans sauter de contenu : les portes (puissance et chaussures) restent les mêmes pour tous. Les lots sont calculés sur la progression du joueur, pour garder la même valeur du début à la fin. La boutique affiche cette valeur (« +$470 », « +296 Puissance ») et non la durée (2026-12-04, KHALDI).
 
 ## Règles Roblox à respecter
 

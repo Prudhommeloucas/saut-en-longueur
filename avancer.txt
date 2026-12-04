@@ -1,0 +1,194 @@
+tu ne vois pas assez grand. Pour la cage a squat j'imanginais plus de 5000 niveau donc au moins 50 machine de squat et pour les zone je voyais 20 niveau
+
+Compris, je repasse tout à plus grande échelle : 20 zones (60 sous-zones), plus de 5 000 niveaux de squat et au moins 50 machines. Je commence par mettre à jour le dépôt et réserver la tâche.
+
+  Ran 1 shell command
+
+● Bash(cat > "Suivi/En cours/Équilibrage à 20 zones - P1.md" <<'EOF'
+      ---…)
+warning: in the working copy of 'Suivi/En cours/Équilibrage à 20 zones - P1.md', LF will be replaced by CRLF t
+he next time Git touches it
+d452b01 [P1] Chaussures 6 à 15 : place partagée synchronisée
+Created ~\Documents\Roblox\saut-en-longueur\Suivi\En cours\Équilibrage à 20 zones - P1.md +22
+Updated ~\Documents\Roblox\saut-en-longueur\Suivi\Poste 1.md +1 -1
+(a git step in this command can move the working tree, so these may be its changes, not edits)
+
+  Ran 1 shell command
+
+Attention : l'autre session travaille dans le même dossier (elle vient d'y faire un commit pas encore envoyé). Je n'ajouterai à git que mes propres fichiers. Je passe le modèle à 20 zones.
+
+● Bash(python - <<'EOF'
+      p='outils/equilibrage/progression.py'…)
+320:        rapport(Joueur(QTE_AFK, 0.10).jouer(400 * 3600))
+322:        rapport(Joueur(1.25, 0.20).jouer(400 * 3600))
+324:        j = Joueur(QTE_ACTIF, PART_SAUT).jouer(3600)
+328:        rapport(Joueur(QTE_ACTIF, PART_SAUT).jouer(300 * 3600))
+Updated outils\equilibrage\progression.py +21 -7
+import sys
+
+# --- Map --------------------------------------------------------------------------------------
+ZONES = 10
+ZONES = 20
+SOUS_ZONES = 3 * ZONES
+LARGEUR_SZ = 60  # studs par sous-zone (D-22)
+
+
+    return LARGEUR_SZ * (s - 1)
+
+
+# --- Force et niveaux -------------------------------------------------------------------------
+FORCE_DEPART = 20  # force du niveau 1 (studs)
+# --- Puissance et niveaux ---------------------------------------------------------------------
+FORCE_DEPART = 40  # puissance du niveau 1
+FORCE_PAR_NIVEAU = 1  # gain fixe par niveau
+STUDS_PAR_PUISSANCE = 0.5  # 1 point de puissance = 0,5 stud : 120 niveaux par sous-zone
+JAUGE_MAX = 20  # bonus de jauge (studs) en haut de la jauge
+JAUGE_MOYENNE = 12  # joueur moyen
+SUEUR_NIVEAU_1 = 10  # sueur pour passer du niveau 1 au 2
+
+
+# --- Cage à squat -----------------------------------------------------------------------------
+REPS_PAR_S = 2  # une répétition toutes les 0,5 s
+CAGES = 30  # une amélioration par sous-zone
+CAGES = 60  # une machine par sous-zone
+MULT_CAGE = 2.0  # chaque niveau de cage double la sueur par répétition
+PRIX_CAGE_2 = 200
+  Ran 1 shell command
+
+Attention : l'autre session travaille dans le même dossier (elle vient d'y faire un commit pas encore envoyé). Je n'ajouterai à git que mes propres fichiers. Je passe le modèle à 20 zones.
+
+● Bash(python - <<'EOF'
+      p='outils/equilibrage/progression.py'…)
+320:        rapport(Joueur(QTE_AFK, 0.10).jouer(400 * 3600))
+322:        rapport(Joueur(1.25, 0.20).jouer(400 * 3600))
+324:        j = Joueur(QTE_ACTIF, PART_SAUT).jouer(3600)
+328:        rapport(Joueur(QTE_ACTIF, PART_SAUT).jouer(300 * 3600))
+Updated outils\equilibrage\progression.py +21 -7
+import sys
+
+# --- Map --------------------------------------------------------------------------------------
+ZONES = 10
+ZONES = 20
+SOUS_ZONES = 3 * ZONES
+LARGEUR_SZ = 60  # studs par sous-zone (D-22)
+
+
+    return LARGEUR_SZ * (s - 1)
+
+
+# --- Force et niveaux -------------------------------------------------------------------------
+FORCE_DEPART = 20  # force du niveau 1 (studs)
+# --- Puissance et niveaux ---------------------------------------------------------------------
+FORCE_DEPART = 40  # puissance du niveau 1
+FORCE_PAR_NIVEAU = 1  # gain fixe par niveau
+STUDS_PAR_PUISSANCE = 0.5  # 1 point de puissance = 0,5 stud : 120 niveaux par sous-zone
+JAUGE_MAX = 20  # bonus de jauge (studs) en haut de la jauge
+JAUGE_MOYENNE = 12  # joueur moyen
+SUEUR_NIVEAU_1 = 10  # sueur pour passer du niveau 1 au 2
+
+
+# --- Cage à squat -----------------------------------------------------------------------------
+REPS_PAR_S = 2  # une répétition toutes les 0,5 s
+CAGES = 30  # une amélioration par sous-zone
+CAGES = 60  # une machine par sous-zone
+MULT_CAGE = 2.0  # chaque niveau de cage double la sueur par répétition
+PRIX_CAGE_2 = 200
+CROISSANCE_PRIX_CAGE = 3.3
+
+    ("Arc-en-ciel", 36),
+    ("Cosmique", 38),
+    ("Galaxie", 40),
+    ("Glace", 42),
+    ("Corail", 44),
+    ("Ambre", 46),
+    ("Topaze", 48),
+    ("Perle", 50),
+    ("Onyx", 52),
+    ("Néon", 54),
+    ("Aurore", 56),
+    ("Stellaire", 58),
+… +32 lines
+Allowed by auto mode
+
+SUEUR_NIVEAU_1=5 CROISSANCE_NIVEAU=1.0065 PRIX_CAGE_2=200 CROISSANCE_PRIX_CAGE=2.85 PRIX_PAIRE_2=150 CROISSANC
+E_PRIX_PAIRE=2.85 PRIX_ENCLOS_2=150 CROISSANCE_PRIX_ENCLOS=8
+err 15.237
+… +22 lines
+Shell cwd was reset to C:\Users\rachi\Documents\Roblox\saut-en-longueur
+Updated outils\equilibrage\progression.py +3 -3
+    if mode == "tables":
+        tables()
+    elif mode == "afk":  # laisse son personnage s'entraîner, saute peu, ne touche pas les pastilles
+        rapport(Joueur(QTE_AFK, 0.10).jouer(400 * 3600))
+        rapport(Joueur(QTE_AFK, 0.10).jouer(1000 * 3600))
+    elif mode == "occasionnel":  # touche une pastille sur deux, saute moins souvent
+        rapport(Joueur(1.25, 0.20).jouer(400 * 3600))
+        rapport(Joueur(1.25, 0.20).jouer(1000 * 3600))
+    elif mode == "achats":  # achats de la première heure du joueur type
+        j = Joueur(QTE_ACTIF, PART_SAUT).jouer(3600)
+        for t, quoi, n, prix in j.achats:
+            print(f"{hms(t):>11}  {quoi} {n}  ({court(prix)})")
+    else:
+        rapport(Joueur(QTE_ACTIF, PART_SAUT).jouer(300 * 3600))
+        rapport(Joueur(QTE_ACTIF, PART_SAUT).jouer(1000 * 3600))
+… +1 file changed
+outils\equilibrage\__pycache__\progression.cpython-310.pyc
+Allowed by auto mode
+
+Le modèle à 20 zones tourne (≈ 7 000 niveaux à la fin). Il va trop vite ; je lance le réglage automatique sur les cibles de rythme.
+
+  Ran 5 shell commands
+
+● Bash(python - <<'EOF'
+      import re…)
+30:SUEUR_NIVEAU_1 = 8  # sueur pour passer du niveau 1 au 2
+31:CROISSANCE_NIVEAU = 1.0065  # chaque niveau demande 0,65 % de sueur de plus que le précédent
+== actif
+… +41 lines
+Updated progression.py +7 -7
+STUDS_PAR_PUISSANCE = 0.5  # 1 point de puissance = 0,5 stud : 120 niveaux par sous-zone
+JAUGE_MAX = 20  # bonus de jauge (studs) en haut de la jauge
+JAUGE_MOYENNE = 12  # joueur moyen
+SUEUR_NIVEAU_1 = 10  # sueur pour passer du niveau 1 au 2
+CROISSANCE_NIVEAU = 1.015  # chaque niveau demande 1,5 % de sueur de plus que le précédent
+SUEUR_NIVEAU_1 = 8  # sueur pour passer du niveau 1 au 2
+CROISSANCE_NIVEAU = 1.0065  # chaque niveau demande 0,65 % de sueur de plus que le précédent
+
+
+def sueur_niveau(n):  # sueur pour passer du niveau n au niveau n + 1
+
+REPS_PAR_S = 2  # une répétition toutes les 0,5 s
+CAGES = 60  # une machine par sous-zone
+MULT_CAGE = 2.0  # chaque niveau de cage double la sueur par répétition
+PRIX_CAGE_2 = 200
+CROISSANCE_PRIX_CAGE = 3.3
+PRIX_CAGE_2 = 650
+CROISSANCE_PRIX_CAGE = 2.9
+
+
+def sueur_rep(c):
+
+
+
+# --- Chaussures -------------------------------------------------------------------------------
+PRIX_PAIRE_2 = 150
+CROISSANCE_PRIX_PAIRE = 3.3
+PRIX_PAIRE_2 = 160
+CROISSANCE_PRIX_PAIRE = 2.92
+
+
+def prix_paire(p):
+
+    ("Infini", 60),
+]
+PRIX_ENCLOS_2 = 150
+CROISSANCE_PRIX_ENCLOS = 10
+CROISSANCE_PRIX_ENCLOS = 11.2
+
+
+def prix_enclos(e):  # prix pour passer au niveau e (1 = départ)
+(timeout 10m)
+
+Réglage trouvé : fin du jeu en 145 h (joueur appliqué) à 186 h (AFK), environ 7 000 niveaux, 60 machines. Je génère les tables pour les notes.
+
+    ("Arc-en-ciel", 36),

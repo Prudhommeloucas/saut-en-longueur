@@ -94,6 +94,10 @@ return {
 	-- Boutique en Robux (EcranBoutique) ; \u{E002} est l'icône Robux des polices de Roblox
 	BOUTIQUE_PRIX = "\u{E002} %d",
 	BOUTIQUE_PASSES = "Passes",
+	-- valeur d'un lot, au-dessus de son prix
+	BOUTIQUE_VALEUR_ARGENT = "+$%s",
+	BOUTIQUE_VALEUR_PUISSANCE = "+%s Puissance",
+	BOUTIQUE_VALEUR_SAUTS = "+%s sauts",
 	-- Écran de vente (EcranVente)
 	VENTE_TOUT = "Vendre tout (%d)",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",

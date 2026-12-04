@@ -62,7 +62,7 @@ local function boutonPrix(props: { [string]: any }, taille: number, parent: Inst
 	end
 	coins(b, UDim.new(0, 8))
 	contour(b, BORD, 2.5)
-	degrade(b, "7CFC5A", "2DB84A")
+	degrade(b, "35FC00", "00B826") -- vert saturé (2026-12-04)
 	texte("Texte", BLANC, taille, { Size = UDim2.fromScale(1, 1), Text = "R$ 99" }, b)
 	return b
 end
@@ -230,7 +230,7 @@ nouveau("UIPadding", { PaddingTop = UDim.new(0, 8) }, grille)
 local lot = nouveau("Frame", { Name = "ModeleLot", Visible = false, BackgroundColor3 = BLANC }, cadre)
 coins(lot, UDim.new(0, 12))
 contour(lot, BORD, 2.5)
-degrade(lot, "5BE37D", "1E9E4A")
+degrade(lot, "00E339", "00A52E")
 local etiquette = nouveau("Frame", {
 	Name = "Etiquette",
 	AnchorPoint = Vector2.new(0.5, 0.5),

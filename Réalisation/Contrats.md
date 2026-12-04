@@ -104,8 +104,9 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | Attribut | Valeur | État |
 | --- | --- | --- |
 | `Pieces` | nombre | prévu |
-| `RevenuParSeconde` | nombre | prévu |
-| `NiveauSquat` | nombre | prévu |
+| `RevenuParSeconde` | nombre ; lu par `EcranBoutique` (valeur des lots d'argent) | prévu |
+| `NiveauSquat` | nombre ; lu par `EcranBoutique` (valeur des lots de puissance) | prévu |
+| `NiveauCage` | nombre (niveau de la cage à squat, 1 à 60) ; lu par `EcranBoutique` | prévu |
 | `PuissanceMax` | nombre (studs), posé par le service Saut d'après `NiveauSquat` (niveau 1 s'il manque) | en place (T-303) |
 | `PuissanceChoisie` | nombre (studs) ; absent = toujours le maximum | en place (T-303) |
 | `EnSaut` | vrai du lancer à la fin prévue du saut (le service Saut allume les traînées pendant ce temps) | en place (T-303) |

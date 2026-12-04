@@ -29,6 +29,8 @@ local ACCENTS_ECRANS = {
 	PanneauPuissance = Color3.fromHex("FF6A5A"),
 }
 -- Les boutons du HUD prennent l'accent de la fenêtre qu'ils ouvrent
+-- Force du reflet blanc sur les objets colorés, quand elle diffère de 0,3
+local REFLETS_ECRANS = { EcranBoutique = 0.1 }
 local ACCENTS_BOUTONS = {
 	Index = Color3.fromHex("9B3BE0"),
 	Boutique = Color3.fromHex("FF8A1A"),
@@ -56,7 +58,7 @@ local BLANC = Color3.new(1, 1, 1)
 local FROID = Color3.new(0.8, 0.83, 0.95) -- bas des fonds sombres
 
 local INCLINAISON = 20 -- degrés du rayon de l'éclat
-local PROJECTEUR_TOUR = 9 -- secondes par tour
+local PROJECTEUR_TOUR = 18 -- secondes par tour
 -- Dix faisceaux fins au centre, plus larges en s'effaçant (assets/images/interface/projecteur, registre des images)
 local IMAGE_PROJECTEUR = "rbxassetid://94315468047336"
 
@@ -274,6 +276,7 @@ local function projecteur(carte: GuiObject, nomCible: string, z: number)
 			Size = UDim2.fromScale(1, 1),
 			BackgroundTransparency = 1,
 			Image = IMAGE_PROJECTEUR,
+			ImageColor3 = BLANC,
 			ImageTransparency = 0,
 			ZIndex = z,
 		}, p)
@@ -393,7 +396,8 @@ local function embellir(o: Instance, ecran: ScreenGui, accent: Color3)
 	elseif v > 0.9 and s < 0.15 then
 		return -- fond blanc ou crème : rien à éclairer
 	else
-		reflet(o, 0.3, z)
+		-- reflet plus discret dans la boutique, pour garder des couleurs franches
+		reflet(o, REFLETS_ECRANS[ecran.Name] or 0.3, z)
 		if o:IsA("GuiButton") and not HUD[ecran.Name] then
 			eclatAuSurvol(o, balayage(o, 0.3, 0.65, z))
 		end
