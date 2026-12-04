@@ -24,7 +24,7 @@ $parties = New-Object System.Collections.ArrayList
 $reCouleurs = '(\w+)\s*=\s*"#([0-9A-Fa-f]{6})"'
 $rePartie = '^\s*\{\s*"(\w+)",\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(?:C\.(\w+)|"#([0-9A-Fa-f]{6})")(,\s*NEON)?\s*\},?\s*$'
 $reYeux = '^\s*yeux\(l,\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(\d+)(?:,\s*C\.(\w+))?\)'
-$reAnimal = '^\s*ANIMAUX\.(\w+)\s*=\s*\{\s*rang\s*=\s*(\d+),\s*rarete\s*=\s*"(\w+)",\s*nom\s*=\s*"([^"]+)",\s*phrase\s*=\s*"([^"]+)"'
+$tete = $null
 $reMulti = '^\s*((?:C\.\w+,\s*)*C\.\w+)\s*=\s*(.+)$'
 
 function Ajouter($nom, $fx, $fw, $pz, $pw, $haut, $h, $couleur, $neon) {
@@ -33,7 +33,8 @@ function Ajouter($nom, $fx, $fw, $pz, $pw, $haut, $h, $couleur, $neon) {
 
 foreach ($ligne in $lignes) {
 	if ($ligne -match '^\s*do\s*$') { $C = @{}; $parties = New-Object System.Collections.ArrayList; continue }
-	if ($ligne -match '^\s*local C = \{') {
+	# Couleurs : « local C = { a = "#..." } », y compris coupé sur plusieurs lignes par StyLua
+	if ($ligne -match '\w+\s*=\s*"#[0-9A-Fa-f]{6}"' -and $ligne -notmatch '^\s*C\.') {
 		foreach ($m in [regex]::Matches($ligne, $reCouleurs)) { $C[$m.Groups[1].Value] = "#" + $m.Groups[2].Value.ToUpper() }
 		continue
 	}
@@ -63,10 +64,21 @@ foreach ($ligne in $lignes) {
 		Ajouter "RefletD" ($xd + $t - 3) 2 $za 1 ($y + 1) 2 "#FFFFFF" $true
 		continue
 	}
-	$m = [regex]::Match($ligne, $reAnimal)
-	if ($m.Success) {
-		$g = $m.Groups
-		$animaux += [pscustomobject]@{ id = $g[1].Value; rang = [int]$g[2].Value; rarete = $g[3].Value; nom = $g[4].Value; phrase = $g[5].Value; parties = @($parties) }
+	# Fiche de l'animal, sur une ligne ou coupée sur plusieurs par StyLua
+	if ($ligne -match '^\s*ANIMAUX\.\w+\s*=') { $tete = "" }
+	if ($null -ne $tete) {
+		$tete += " " + $ligne.Trim()
+		if ($ligne -match '\}\s*$') {
+			$champ = { param($n) [regex]::Match($tete, "$n\s*=\s*""?([^"",}]+)""?").Groups[1].Value.Trim() }
+			$animaux += [pscustomobject]@{
+				id = [regex]::Match($tete, 'ANIMAUX\.(\w+)').Groups[1].Value
+				rang = [int](& $champ "rang"); rarete = (& $champ "rarete")
+				nom = [regex]::Match($tete, 'nom\s*=\s*"([^"]+)"').Groups[1].Value
+				phrase = [regex]::Match($tete, 'phrase\s*=\s*"([^"]+)"').Groups[1].Value
+				parties = @($parties)
+			}
+			$tete = $null
+		}
 	}
 }
 if ($animaux.Count -eq 0) { throw "Aucun animal lu dans $Source" }

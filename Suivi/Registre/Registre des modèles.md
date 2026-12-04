@@ -49,6 +49,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Lynx` | `ReplicatedStorage.Assets.Animaux.Lynx` | 47 | Animaux de la zone 5 | en cours |
 | `OursBrun` | `ReplicatedStorage.Assets.Animaux.OursBrun` | 40 | Animaux de la zone 5 | en cours |
 | `CerfBlanc` | `ReplicatedStorage.Assets.Animaux.CerfBlanc` | 41 | Animaux de la zone 5 | en cours |
+| `Suricate` | `ReplicatedStorage.Assets.Animaux.Suricate` | 30 | Animaux de la zone 6 | en cours |
+| `Gazelle` | `ReplicatedStorage.Assets.Animaux.Gazelle` | 35 | Animaux de la zone 6 | en cours |
+| `Hyene` | `ReplicatedStorage.Assets.Animaux.Hyene` | 37 | Animaux de la zone 6 | en cours |
+| `Zebre` | `ReplicatedStorage.Assets.Animaux.Zebre` | 43 | Animaux de la zone 6 | en cours |
+| `Rhinoceros` | `ReplicatedStorage.Assets.Animaux.Rhinoceros` | 37 | Animaux de la zone 6 | en cours |
+| `Leopard` | `ReplicatedStorage.Assets.Animaux.Leopard` | 44 | Animaux de la zone 6 | en cours |
+| `Girafe` | `ReplicatedStorage.Assets.Animaux.Girafe` | 41 | Animaux de la zone 6 | en cours |
+| `Elephant` | `ReplicatedStorage.Assets.Animaux.Elephant` | 44 | Animaux de la zone 6 | en cours |
+| `ElephantBlanc` | `ReplicatedStorage.Assets.Animaux.ElephantBlanc` | 47 | Animaux de la zone 6 | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -74,6 +83,8 @@ Animaux de la zone 3 (Banquise) construits le 2026-12-03 (T-602, P2) par `assets
 Animaux de la zone 4 (Volcan) construits le 2026-12-03 (T-603, P2) par `assets/plans/animaux_z4.luau`, d'après la planche « Animaux de la zone 4 » (https://claude.ai/artifact/MCTEKvmAtsuYPB4ogRm2RJ). Même contrat, `Zone` = 4 ; le phénix (rang 8) est `Mythique`. Lave, flammes et braises en Neon.
 
 Animaux de la zone 5 (Forêt) construits le 2026-12-04 (T-604, P2) par `assets/plans/animaux_z5.luau`, d'après la planche « Animaux de la zone 5 » (https://claude.ai/artifact/MLe1AJ3Sq1CXSqr2ga7S5k). Même contrat, `Zone` = 5 ; premier lot en **style réaliste** (D-36) ; l'ours brun (rang 8) est `Mythique`. La planche est tirée du script par `assets/plans/planche_animaux.ps1`.
+
+Animaux de la zone 6 (Savane) construits le 2026-12-04 (T-605, P2) par `assets/plans/animaux_z6.luau`, d'après la planche « Animaux de la zone 6 » (https://claude.ai/artifact/Y4V1aM25YrnFZDpk4gyjNW). Même contrat, `Zone` = 6, style réaliste (D-36) ; l'éléphant (rang 8) est `Mythique`.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 

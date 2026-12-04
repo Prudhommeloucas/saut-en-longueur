@@ -20,7 +20,7 @@ Raretés dans l'ordre : Commun, Peu commun, Rare, Épique, Légendaire, Mythique
 
 ## Liste des espèces
 
-Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zone 5 refaite en forêt à T-604 (2026-12-04, P2), les animaux des nuages iront dans une zone de fantaisie (11 à 20, D-29). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
+Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 et 6 refaites en forêt (T-604) et en savane (T-605) le 2026-12-04 (P2), les animaux des nuages et des bonbons iront dans une zone de fantaisie (11 à 20, D-29). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
 
 | Zone | Sous-zone 1 (rangs 1, 2, 3) | Sous-zone 2 (rangs 4, 5) | Sous-zone 3 (rangs 6, 7, 8) | Secret |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zone 5 refaite en forêt
 | 3 Banquise | Manchot, Phoque, Lièvre arctique | Renard polaire, Morse | Loup blanc, Ours polaire, Orque | Yéti |
 | 4 Volcan | Salamandre, Crabe des braises, Chauve-souris | Bélier de cendre, Tortue volcanique | Lion de magma, Golem de lave, Phénix | Dragon de lave |
 | 5 Forêt | Écureuil, Hérisson, Blaireau | Renard roux, Hibou grand-duc | Sanglier, Lynx, Ours brun | Cerf blanc |
-| 6 Bonbons | Ourson gélifié, Chaton guimauve, Escargot sucre d'orge | Grenouille réglisse, Poney sucette | Écureuil caramel, Licorne barbe à papa, Dragon chocolat | Hippo glace |
+| 6 Savane | Suricate, Gazelle, Hyène | Zèbre, Rhinocéros | Léopard, Girafe, Éléphant | Éléphant blanc |
 | 7 Orage | Corbeau, Méduse volante, Furet éclair | Chèvre tonnerre, Loup d'orage | Tigre foudre, Raie électrique, Oiseau-tonnerre | Hydre de l'orage |
 | 8 Cristaux | Luciole, Escargot quartz, Tatou améthyste | Renard cristal, Chouette opale | Panthère saphir, Serpent émeraude, Dragon diamant | Kirin de cristal |
 | 9 Lune | Souris des cratères, Tortue cosmique, Poulpe astronaute | Chien astronaute, Méduse spatiale | Axolotl astral, Loup lunaire, Lion céleste | Lapin de jade |
@@ -139,4 +139,4 @@ Chaque animal est un assemblage de quelques cubes : corps, tête, pattes, oreill
 - Pas de joues roses. Les détails en petits blocs, les effets de rareté et la limite de 50 Parts restent.
 - Marques et taches en petits blocs irréguliers : des raies régulières font un objet (le ventre du hibou ressemblait à un carnet).
 
-Planches [[Claude Design]] (privées : à partager depuis la page pour P1 et P3), une par zone : zone 1 (https://claude.ai/artifact/APsHTjeqa4nyfAFbHyraFJ), zone 2 (https://claude.ai/artifact/P96HQS9JKFV3QQDutJ1S9T), zone 3 (https://claude.ai/artifact/E7XYV8aKDLDQh8NocBAuuH), zone 4 (https://claude.ai/artifact/MCTEKvmAtsuYPB4ogRm2RJ), zone 5 (https://claude.ai/artifact/MLe1AJ3Sq1CXSqr2ga7S5k). Depuis la zone 5, la planche est tirée du script de construction par `assets/plans/planche_animaux.ps1` : on retouche le script, puis on régénère et on republie la planche.
+Planches [[Claude Design]] (privées : à partager depuis la page pour P1 et P3), une par zone : zone 1 (https://claude.ai/artifact/APsHTjeqa4nyfAFbHyraFJ), zone 2 (https://claude.ai/artifact/P96HQS9JKFV3QQDutJ1S9T), zone 3 (https://claude.ai/artifact/E7XYV8aKDLDQh8NocBAuuH), zone 4 (https://claude.ai/artifact/MCTEKvmAtsuYPB4ogRm2RJ), zone 5 (https://claude.ai/artifact/MLe1AJ3Sq1CXSqr2ga7S5k), zone 6 (https://claude.ai/artifact/Y4V1aM25YrnFZDpk4gyjNW). Depuis la zone 5, la planche est tirée du script de construction par `assets/plans/planche_animaux.ps1` : on retouche le script, puis on régénère et on republie la planche.
