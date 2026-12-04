@@ -10,7 +10,7 @@ Une animation par ligne, dès qu'elle est publiée sous le groupe OGC Studio, pr
 | `atterrissage` | 109700021669266 | Non | Ancienne `reception_reussie` (1,97 s) | publiée, retirée du saut le 2026-12-04 (elle faisait un petit saut) |
 | `celebration` | 76391129202083 | Non | Ancienne `celebration_record` (1,97 s) | publiée, pour la révélation |
 | `jauge` | 130972536325693 | Oui | Générée par le MCP dans la place partagée (« le joueur fait une flexion de jambe pour canaliser sa force », 6 s, flexion tenue), 2026-12-04, P1 | écartée (jambes dans le buste), remplacée par la pose `PoseCharge` ; objet `Assets.Animations.jauge` resté dans la place |
-| `squat` | | Oui | | à faire (T-407) |
+| `squat` | pas d'asset : posé par le code (`PoseSquat`, moteur `Posture`), 2026-12-04, P1 | Oui | | en jeu |
 
 États : `à faire`, `en cours`, `publiée`, `validée`.
 

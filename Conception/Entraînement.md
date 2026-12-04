@@ -7,6 +7,7 @@ Les squats remplacent la barre de traction des références. Ils donnent la puis
 - Une **cage à squat** à l'avant de chaque enclos ([[Map]]). Le joueur s'y place et fait des squats.
 - **Répétitions automatiques** : une toutes les 0,5 s, même sans rien faire. On peut donc laisser son personnage s'entraîner.
 - **Pastille** (petit jeu de réflexe) : toutes les 4 à 6 s, un cercle apparaît à l'écran pendant 2 s. Le toucher **double la vitesse des répétitions pendant 2,5 s**. Dix pastilles de suite sans en rater : « En feu ! », × 2,5 au lieu de × 2 jusqu'à la première ratée. Un joueur qui les touche presque toutes va environ 1,5 fois plus vite ; l'absence n'est pas punie.
+- **Le mouvement** (posé par le code, `PoseSquat`, vu de tous) : le joueur qui monte sur le socle se place au centre, face à l'avant de la machine, sort la barre du rack sur le haut de son dos, mains sur la barre, et enchaîne des squats complets (cuisses à l'horizontale, buste penché, regard devant), une répétition par `Squat.INTERVALLE`, plus vite avec l'attribut `VitesseSquat`. Sauter (ou le bouton « Arrêter » de T-302) repose la barre et le fait descendre devant la machine.
 - Pendant l'entraînement, en bas au centre : la barre de niveau (« Niveau 412 — 1,3 K / 2 K 💧 ») et un bouton « Arrêter ». Chaque répétition fait flotter « +X 💧 » au-dessus du joueur.
 
 ## Sueur, niveaux et puissance

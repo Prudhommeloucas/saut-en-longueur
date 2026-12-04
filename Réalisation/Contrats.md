@@ -52,7 +52,7 @@ Construites par `assets/plans/clotures.luau` (2026-12-02). Lues en jeu par le mo
 
 ## Machines à squat (`MachinesSquat`)
 
-Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de cinq, début de T-409). Aucun code ne les lit encore.
+Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de cinq, début de T-409). Le contrôleur `PoseSquat` les lit (sans les modifier) : toute Model dont un enfant est un Model `Barre` avec une PrimaryPart, et dont la PrimaryPart est le socle, est une machine à squat ; garder `Barre`, sa PrimaryPart (`Axe`), la PrimaryPart du socle et le pivot tourné vers −Z.
 
 - `ServerStorage.MachinesSquat.<Nom>` : `Simple`, `Diamant`, `Galaxie`, `Foret`, `Recif`, avec l'attribut `Style` (`Bois`, `Diamant`, `Galaxie` : matières de cage de [[Entraînement]] ; `Foret`, `Recif` : hors du tableau pour l'instant) et, pour les trois premières, `Niveau` (premier niveau de cage de cette matière : 1, 16, 56). PrimaryPart `Socle` ; pivot au sol, au centre, là où se tient le joueur, tourné vers −Z.
 - Un Model `Barre` dans chaque machine (PrimaryPart `Axe`, axe le long de X, à 4,7 au-dessus du dessus du socle) : barre et disques, pour que le code la pose sur les épaules du joueur pendant les squats (T-302).
@@ -119,6 +119,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | `PuissanceMax` | nombre (studs), posé par le service Saut d'après `NiveauSquat` (niveau 1 s'il manque) | en place (T-303) |
 | `PuissanceChoisie` | nombre (studs) ; absent = toujours le maximum | en place (T-303) |
 | `EnSaut` | vrai du lancer à la fin prévue du saut (le service Saut allume les traînées pendant ce temps) | en place (T-303) |
+| `VitesseSquat` | multiplicateur de la cadence des squats (2 pendant une pastille, 2,5 en feu) ; lu par `PoseSquat`, 1 s'il est absent | prévu (T-302) |
 | `Enclos` | numéro de l'enclos du joueur | en place (T-305) |
 | `NiveauEnclos`, `PlacesEnclos` | nombres (niveau 1 à 7, places maximales) | en place (T-305) |
 | `AnimauxEnclos` | nombre (0 tant que la pose n'existe pas) | posé à 0 (T-305) |
