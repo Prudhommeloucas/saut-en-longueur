@@ -16,6 +16,7 @@ Hors plan (demande de KHALDI), série de retouches jusqu'à son accord : project
 
 - Dépôt : `src/client/Lumiere.luau`, `src/client/Controleurs/EcranBoutique.luau` ; notes `Réalisation/HUD.md`.
 - Dépôt (suite) : `src/shared/Config/Boutique.luau`, `src/shared/Config/Textes.luau`, `Réalisation/Contrats.md`, `Conception/Monétisation.md`.
-- Studio : rien dans `StarterGui`.
+- `assets/plans/ecran_boutique.luau`.
+- Studio : `StarterGui.EcranBoutique`, dégradés de `ModeleLot` et de ses boutons `Acheter`.
 
 ## Notes
