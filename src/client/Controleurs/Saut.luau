@@ -29,6 +29,7 @@ local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Jauge = require(script.Parent.JaugeSaut)
 local Cinema = require(script.Parent.CinemaSaut)
+local PoseCharge = require(script.Parent.PoseCharge)
 local HudPrincipal = require(script.Parent.HudPrincipal)
 
 local player = Players.LocalPlayer
@@ -37,10 +38,9 @@ local HAUT = Vector3.yAxis
 local AVANT = Vector3.xAxis -- le couloir part vers +X
 local OR = Color3.fromRGB(255, 205, 80)
 
--- Charge : la flexion est l'animation « jauge » (vue de tous), qui entre en fondu pendant PART_ELAN_FLEXION de l'élan ;
--- par-dessus, un tremblement qui grandit, fait par le C0 du bassin et de la taille (vu du seul joueur).
-local ARTICULATIONS_TREMBLEMENT = { { "LowerTorso", "Root" }, { "UpperTorso", "Waist" } }
-local PART_ELAN_FLEXION = 0.6 -- part de l'élan passée à plier les jambes ; ensuite, tremblement qui grandit
+-- Charge : pose de puissance posée par le code (PoseCharge, vue de tous), avec un tremblement qui grandit après
+-- TREMBLEMENT_DEBUT de l'élan.
+local TREMBLEMENT_DEBUT = 0.3
 local ENTREE_CAMERA = 0.5 -- s pour que la caméra glisse derrière le joueur en entrant sur l'aire
 
 local Saut = {}
@@ -49,7 +49,6 @@ type SousZone = { debut: number, fin: number, zone: number, sous: number, couleu
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
 local reponse: { arrivee: Vector3?, distance: number? }? = nil
-local originesC0 = {} -- [Motor6D] = C0 d'origine pendant l'élan
 local pistes = {} -- [nom] = AnimationTrack du personnage actuel
 local fondu: Frame
 
@@ -118,27 +117,6 @@ local function animationsParDefaut(char: Model, actives: boolean)
 	end
 end
 
--- Tremblement de la charge (degrés), par-dessus l'animation
-local function trembler(char: Model, degres: number)
-	for _, j in ARTICULATIONS_TREMBLEMENT do
-		local partie = char:FindFirstChild(j[1])
-		local moteur = partie and partie:FindFirstChild(j[2])
-		if moteur and moteur:IsA("Motor6D") then
-			originesC0[moteur] = originesC0[moteur] or moteur.C0
-			moteur.C0 = originesC0[moteur] * CFrame.Angles(math.rad(degres), 0, math.rad(degres * 0.5))
-		end
-	end
-end
-
-local function remettreC0()
-	for moteur, c0 in originesC0 do
-		if moteur.Parent then
-			moteur.C0 = c0
-		end
-	end
-	table.clear(originesC0)
-end
-
 -- Sous-zones chargées, rangées le long du couloir (pour la bannière, le compteur et la couleur du sol)
 local function sousZones(): { SousZone }
 	local liste = {}
@@ -180,7 +158,9 @@ end
 -- Remet tout comme avant le mode saut (aussi à la mort ou au changement de personnage)
 local function reinitialiser()
 	RunService:UnbindFromRenderStep("Saut")
-	remettreC0()
+	if player.Character then
+		PoseCharge.remettre(player.Character)
+	end
 	for _, p in pistes do
 		p:Stop(0.2)
 	end
@@ -290,10 +270,7 @@ local function voler(
 	charge,
 	camSol: Vector3
 )
-	remettreC0()
-	if pistes.jauge then
-		pistes.jauge:Stop(0.08)
-	end
+	PoseCharge.remettre(char, true) -- l'aura jette un éclair au décollage
 	local appel = piste(hum, "appel", SautConfig.ANIM_APPEL, false)
 	local vol = piste(hum, "vol", SautConfig.ANIM_VOL, true)
 	if appel then
@@ -435,10 +412,6 @@ local function lancer()
 
 	-- Charge
 	animationsParDefaut(char, false)
-	local flexion = piste(hum, "jauge", SautConfig.ANIM_JAUGE, true)
-	if flexion then
-		flexion:Play(SautConfig.DUREE_ELAN * PART_ELAN_FLEXION) -- le fondu fait la descente en flexion
-	end
 	local pivot = hrp.Position
 	local pieds = pivot - HAUT * (hum.HipHeight + hrp.Size.Y / 2)
 	local aire = Map.premier("AireSaut") :: BasePart?
@@ -460,11 +433,11 @@ local function lancer()
 		if a >= fige then
 			return
 		end
-		local force = math.clamp((a - PART_ELAN_FLEXION * 0.5) / (1 - PART_ELAN_FLEXION * 0.5), 0, 1)
-		trembler(char, math.sin(os.clock() * 55) * 2.5 * force)
+		local force = math.clamp((a - TREMBLEMENT_DEBUT) / (1 - TREMBLEMENT_DEBUT), 0, 1)
+		PoseCharge.poser(char, a, math.sin(os.clock() * 55) * 2.5 * force)
 		Cinema.secousse(dt * 0.7 * a * a)
 		-- La caméra quitte d'abord le couloir des yeux pour se poser sur le joueur, puis tourne autour de lui en le
-		-- gardant au centre, jusqu'à la contre-plongée ; le regard suit le corps qui descend en flexion
+		-- gardant au centre, jusqu'à la contre-plongée ; le regard suit le corps qui descend dans sa pose
 		local versJoueur = lisse(a / 0.25)
 		local o = orbite(CameraConfig.SAUT_ARRIERE, CameraConfig.SAUT_AVANT, lisse((a - 0.1) / 0.9))
 		local corps = if torse then torse.Position + HAUT * 0.3 else pivot + HAUT * 0.5 -- le torse réel, pendant la flexion
@@ -499,10 +472,9 @@ local function entrer(char: Model, hrp: BasePart, aire: BasePart)
 	char:PivotTo(CFrame.lookAt(p, p + AVANT))
 	-- Ancré chez le joueur pendant la jauge et l'élan : ses touches ne le déplacent plus (plus de PlayerModule à couper)
 	hrp.Anchored = true
-	-- Animations chargées dès maintenant, pour que la flexion parte au clic (sinon elle arrive en retard)
+	-- Animations chargées dès maintenant, pour qu'elles partent à l'heure au décollage
 	local hum = char:FindFirstChildOfClass("Humanoid")
 	if hum then
-		piste(hum, "jauge", SautConfig.ANIM_JAUGE, true)
 		piste(hum, "appel", SautConfig.ANIM_APPEL, false)
 		piste(hum, "vol", SautConfig.ANIM_VOL, true)
 	end
@@ -548,7 +520,7 @@ end
 function Saut.demarrer()
 	task.spawn(function()
 		local animations = {}
-		for _, id in { SautConfig.ANIM_JAUGE, SautConfig.ANIM_APPEL, SautConfig.ANIM_VOL } do
+		for _, id in { SautConfig.ANIM_APPEL, SautConfig.ANIM_VOL } do
 			local anim = Instance.new("Animation")
 			anim.AnimationId = id
 			table.insert(animations, anim)

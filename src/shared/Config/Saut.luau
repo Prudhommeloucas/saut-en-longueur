@@ -31,7 +31,8 @@ Saut.MARGE_SERVEUR = 3 -- s après la fin prévue : si le joueur n'est pas reven
 Saut.MARGE_AIRE = 6 -- studs autour de l'aire de saut où le serveur accepte un lancer
 
 -- Animations du joueur (Registre des animations) ; appel et atterrissage ont été publiées en boucle
-Saut.ANIM_JAUGE = "rbxassetid://130972536325693" -- flexion pour canaliser sa force, tenue en boucle pendant la charge
+-- La charge n'est pas une animation : pose de puissance posée par le code (contrôleur PoseCharge). L'animation
+-- « jauge » générée (130972536325693) faisait rentrer les jambes dans le buste.
 Saut.ANIM_APPEL = "rbxassetid://119848317194561"
 Saut.ANIM_VOL = "rbxassetid://88329723889520"
 -- Pas d'animation à l'atterrissage : l'ancienne « atterrissage » (109700021669266) faisait un petit saut

@@ -10,14 +10,18 @@ Une animation ne se joue dans un jeu que si elle appartient au propriétaire du 
 
 | Identifiant | Description | Boucle |
 | --- | --- | --- |
-| `jauge` | Flexion pour canaliser sa force, tenue (en jeu : charge du saut, `Assets.Animations.jauge`) | Oui |
+| `jauge` | Flexion pour canaliser sa force. Générée puis **écartée** (jambes dans le buste) : la charge est une pose posée par le code (`PoseCharge`, [[Saut]]) | Oui |
 | `elan` | Quelques foulées rapides | Oui |
 | `appel` | Dernière foulée, genou levé, bras lancés vers le haut | Non |
 | `vol` | Corps tendu vers l'avant, jambes qui pédalent | Oui |
 | `atterrissage` | Réception accroupie, poing levé (retirée du saut : elle faisait un petit saut) | Non |
 | `squat` | Flexion complète avec la barre sur les épaules, une répétition par 0,5 s | Oui |
 
-`elan`, `appel`, `vol` et `atterrissage` existent déjà, publiées sous le groupe pour l'ancien jeu, ainsi que `celebration` pour la révélation ([[Registre des animations]]). `jauge` est faite (2026-12-04). Reste `squat`.
+`elan`, `appel`, `vol` et `atterrissage` existent déjà, publiées sous le groupe pour l'ancien jeu, ainsi que `celebration` pour la révélation ([[Registre des animations]]). Reste `squat` (la charge du saut n'a plus besoin de `jauge`).
+
+## Poses par le code
+
+Les avatars de la place ont des articulations **`AnimationConstraint`**, pas des `Motor6D` : changer un `C0` n'a aucun effet (l'ancienne flexion du saut ne s'est jamais vue). Pour poser un membre par le code, régler le `Transform` de l'`AnimationConstraint` **à chaque `RunService.PreSimulation`** : l'`Animator` le réécrit juste avant, à chaque image. Un réglage fait au `RenderStepped` est effacé. Exemple : `src/client/Controleurs/PoseCharge.luau`, qui sait aussi traiter les `Motor6D`. Ce qui est posé ainsi n'est vu que du client qui le fait : pour que tous le voient, chaque client le pose chez lui.
 
 Création : éditeur d'animation de Studio, ou outil de génération d'animation du MCP Roblox Studio à partir de ces descriptions, puis retouche à la main. L'outil du MCP doit être lancé **dans la place partagée** pour publier sous le groupe. Un objet `Animation` portant l'identifiant est rangé dans `ReplicatedStorage.Assets.Animations` ([[Contrats]]).
 

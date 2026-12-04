@@ -552,6 +552,26 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 		})
 	end
 
+	-- Fissures du sol, ouvertes au moment du cri
+	local fissures = {}
+	local fissuresOuvertes = false
+	local function ouvrirFissures()
+		fissuresOuvertes = true
+		local sombre = teinteSol:Lerp(Color3.new(0, 0, 0), 0.65)
+		for i = 1, 8 do
+			local angle = (i / 8) * 2 * math.pi + math.random() * 0.4
+			local dir = Vector3.new(math.cos(angle), 0, math.sin(angle))
+			local longueur = 3.5 + math.random() * 3.5
+			local f =
+				piece(Vector3.new(0.25, 0.08, 0.1), CFrame.lookAt(pieds, pieds + dir), sombre, Enum.Material.Slate)
+			f.Parent = d
+			local fin = CFrame.lookAt(pieds + dir * (1 + longueur / 2) + HAUT * 0.03, pieds + dir * 10 + HAUT * 0.03)
+			tween(f, 0.35, { Size = Vector3.new(0.18 + math.random() * 0.15, 0.08, longueur), CFrame = fin })
+			table.insert(fissures, f)
+		end
+	end
+
+	local dernierAnneau = 0
 	local poignee = {}
 	-- a de 0 à 1 ; camera et cible : les cubes entre la caméra et le joueur s'effacent pour ne jamais le cacher
 	function poignee.maj(a: number, camera: Vector3?, cible: Vector3?)
@@ -562,6 +582,48 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 		anneau.Transparency = 0.75 - 0.5 * a - 0.15 * pulse * a
 		lumiere.Brightness = 3 * a
 		etincelles.Rate = 10 + 110 * a
+
+		-- Anneaux d'énergie qui montent en tourbillon autour du joueur, de plus en plus serrés
+		if t - dernierAnneau > 0.32 - 0.22 * a then
+			dernierAnneau = t
+			local d0 = 5.5 - 1.5 * a
+			local r = piece(
+				Vector3.new(0.1, d0, d0),
+				CFrame.new(pieds + HAUT * 0.3) * CFrame.Angles(0, 0, math.pi / 2),
+				if math.random() < 0.5 then OR else BLANC
+			)
+			r.Shape = Enum.PartType.Cylinder
+			r.Transparency = 0.55 - 0.25 * a
+			r.Parent = d
+			tween(r, 0.6, {
+				Size = Vector3.new(0.05, 1.5, 1.5),
+				CFrame = CFrame.new(pieds + HAUT * (5 + 3 * a)) * CFrame.Angles(0, 0, math.pi / 2),
+				Transparency = 1,
+			}, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
+			Debris:AddItem(r, 0.65)
+		end
+
+		-- Petits éclairs autour du corps, à partir du milieu de la charge
+		if a > 0.45 and math.random() < 0.3 * a then
+			local angle = math.random() * 2 * math.pi
+			local centre = pieds
+				+ Vector3.new(
+					math.cos(angle) * (1.3 + math.random()),
+					0.8 + math.random() * 3,
+					math.sin(angle) * (1.3 + math.random())
+				)
+			local e = piece(
+				Vector3.new(0.12, 0.12, 0.8 + math.random() * 1.8),
+				CFrame.new(centre) * CFrame.Angles(math.random() * 6, math.random() * 6, 0),
+				if math.random() < 0.6 then BLANC else OR
+			)
+			e.Parent = d
+			Debris:AddItem(e, 0.05 + math.random() * 0.06)
+		end
+
+		if a > 0.6 and not fissuresOuvertes then
+			ouvrirFissures()
+		end
 		for _, c in cubes do
 			local k = lisse((a - c.depart) / (1 - c.depart))
 			local y = c.montee * k + math.sin(t * 3 + c.phase) * 0.25 * k
@@ -582,6 +644,14 @@ function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color
 		end
 	end
 	function poignee.lacher()
+		for _, f in fissures do
+			task.delay(0.6, function()
+				if f.Parent then
+					tween(f, 0.8, { Transparency = 1 })
+				end
+			end)
+			Debris:AddItem(f, 1.5)
+		end
 		etincelles.Rate = 0
 		etincelles:Emit(60)
 		tween(anneau, 0.35, { Size = Vector3.new(0.1, 22, 22), Transparency = 1 })

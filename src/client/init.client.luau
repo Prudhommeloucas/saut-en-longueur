@@ -12,6 +12,7 @@ local ORDRE = {
 	"EcranVente", -- vente des animaux, ouvert sur l'anneau du stand de vente
 	"JaugeSaut", -- jauge du mode saut (effet fictif)
 	"CinemaSaut", -- habillage de la cinématique du saut : bandes, compteur, effets, sons
+	"PoseCharge", -- pose de puissance de la charge, aussi sur les autres joueurs pendant leur charge
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
 	"Rythme", -- entraînement actif : cercle et appuis
