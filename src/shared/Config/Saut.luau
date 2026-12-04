@@ -20,6 +20,7 @@ Saut.VOL_DUREE_MAX = 5.5
 Saut.VOL_HAUTEUR = 0.3 -- hauteur de l'arc au-dessus de la ligne droite = part de la distance, bornée :
 Saut.VOL_HAUTEUR_MIN = 12
 Saut.VOL_HAUTEUR_MAX = 120
+Saut.DUREE_RECEPTION = 1.2 -- s pour se relever de la réception amortie (pose PoseCharge), pendant l'attente au sol
 Saut.ATTENTE_ATTERRISSAGE = 2 -- s au sol avant le fondu (la révélation de l'animal ira ici, T-304)
 
 -- Cinématique (contrôleurs Saut et CinemaSaut). Le vol garde sa durée (le serveur s'y cale) mais son temps est

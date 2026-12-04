@@ -206,11 +206,12 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	hrp.CFrame = CFrame.lookAt(fin, fin + AVANT)
 	hrp.AssemblyLinearVelocity = Vector3.zero
 	hum:ChangeState(Enum.HumanoidStateType.Landed)
-	-- Pas d'animation de réception (elle faisait un petit saut) : le joueur reprend sa pose de repos
+	-- Réception amortie posée par le code (PoseCharge) : genoux pliés à l'impact, puis le joueur se relève ; ensuite,
+	-- ses animations par défaut reprennent. (L'ancienne animation de réception faisait un petit saut.)
 	if pistes.vol then
-		pistes.vol:Stop(0.15)
+		pistes.vol:Stop(0.05)
 	end
-	animationsParDefaut(char, true)
+	PoseCharge.reception(char, 0)
 
 	local liste = sousZones()
 	local sz = sousZoneEn(liste, arrivee.X)
@@ -244,12 +245,23 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	-- Image figée un instant, puis la caméra tourne lentement autour du joueur
 	local camImpact = cam.CFrame
 	local o0 = camImpact.Position - fin
+	local releve = false
 	local debut = os.clock()
 	lier(function()
 		local t = os.clock() - debut
 		if t < SautConfig.ARRET_IMPACT then
 			cam.CFrame = camImpact * Cinema.secousseCF()
 			return
+		end
+		if releve == false then
+			local r = (t - SautConfig.ARRET_IMPACT) / SautConfig.DUREE_RECEPTION
+			if r < 1 then
+				PoseCharge.reception(char, r)
+			else
+				releve = true
+				PoseCharge.remettre(char)
+				animationsParDefaut(char, true)
+			end
 		end
 		local a = lisse((t - SautConfig.ARRET_IMPACT) / SautConfig.ATTENTE_ATTERRISSAGE)
 		local o = orbite(o0, CameraConfig.SAUT_ORBITE_FIN, a)
