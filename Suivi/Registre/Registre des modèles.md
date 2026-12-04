@@ -67,6 +67,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Gorille` | `ReplicatedStorage.Assets.Animaux.Gorille` | 28 | Animaux de la zone 7 | en cours |
 | `Tigre` | `ReplicatedStorage.Assets.Animaux.Tigre` | 49 | Animaux de la zone 7 | en cours |
 | `JaguarNoir` | `ReplicatedStorage.Assets.Animaux.JaguarNoir` | 40 | Animaux de la zone 7 | en cours |
+| `Libellule` | `ReplicatedStorage.Assets.Animaux.Libellule` | 20 | Animaux de la zone 8 | en cours |
+| `Crapaud` | `ReplicatedStorage.Assets.Animaux.Crapaud` | 26 | Animaux de la zone 8 | en cours |
+| `TortueDesMarais` | `ReplicatedStorage.Assets.Animaux.TortueDesMarais` | 27 | Animaux de la zone 8 | en cours |
+| `CanardColvert` | `ReplicatedStorage.Assets.Animaux.CanardColvert` | 23 | Animaux de la zone 8 | en cours |
+| `Castor` | `ReplicatedStorage.Assets.Animaux.Castor` | 23 | Animaux de la zone 8 | en cours |
+| `Heron` | `ReplicatedStorage.Assets.Animaux.Heron` | 22 | Animaux de la zone 8 | en cours |
+| `Loutre` | `ReplicatedStorage.Assets.Animaux.Loutre` | 24 | Animaux de la zone 8 | en cours |
+| `Crocodile` | `ReplicatedStorage.Assets.Animaux.Crocodile` | 34 | Animaux de la zone 8 | en cours |
+| `AlligatorAlbinos` | `ReplicatedStorage.Assets.Animaux.AlligatorAlbinos` | 35 | Animaux de la zone 8 | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -96,6 +105,8 @@ Animaux de la zone 5 (Forêt) construits le 2026-12-04 (T-604, P2) par `assets/p
 Animaux de la zone 6 (Savane) construits le 2026-12-04 (T-605, P2) par `assets/plans/animaux_z6.luau`, d'après la planche « Animaux de la zone 6 » (https://claude.ai/artifact/Y4V1aM25YrnFZDpk4gyjNW). Même contrat, `Zone` = 6, style réaliste (D-36) ; l'éléphant (rang 8) est `Mythique`.
 
 Animaux de la zone 7 (Jungle) construits le 2026-12-04 (T-606, P2) par `assets/plans/animaux_z7.luau`, d'après la planche « Animaux de la zone 7 » (https://claude.ai/artifact/3P9ceEXAAUx1BkS8kBY92r). Même contrat, `Zone` = 7, style réaliste (D-36) ; le tigre (rang 8) est `Mythique`. Le toucan et l'ara comprennent leur perchoir (branche sur deux poteaux).
+
+Animaux de la zone 8 (Marais) construits le 2026-12-04 (T-607, P2) par `assets/plans/animaux_z8.luau`, d'après la planche « Animaux de la zone 8 » (https://claude.ai/artifact/5nsF23MpLPZ8uTVDm4hLqT). Même contrat, `Zone` = 8, style réaliste (D-36) ; le crocodile (rang 8) est `Mythique`. La libellule et le héron comprennent leur flaque d'eau, la libellule ses roseaux.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 

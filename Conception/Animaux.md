@@ -20,7 +20,7 @@ Raretés dans l'ordre : Commun, Peu commun, Rare, Épique, Légendaire, Mythique
 
 ## Liste des espèces
 
-Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 7 refaites en forêt (T-604), savane (T-605) et jungle (T-606) le 2026-12-04 (P2), les animaux des nuages, des bonbons et de l'orage iront dans une zone de fantaisie (11 à 20, D-29). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
+Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 8 refaites en forêt (T-604), savane (T-605), jungle (T-606) et marais (T-607) le 2026-12-04 (P2), les animaux des nuages, des bonbons, de l'orage et des cristaux iront dans une zone de fantaisie (11 à 20, D-29). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
 
 | Zone | Sous-zone 1 (rangs 1, 2, 3) | Sous-zone 2 (rangs 4, 5) | Sous-zone 3 (rangs 6, 7, 8) | Secret |
 | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 7 refaites en
 | 5 Forêt | Écureuil, Hérisson, Blaireau | Renard roux, Hibou grand-duc | Sanglier, Lynx, Ours brun | Cerf blanc |
 | 6 Savane | Suricate, Gazelle, Hyène | Zèbre, Rhinocéros | Léopard, Girafe, Éléphant | Éléphant blanc |
 | 7 Jungle | Grenouille dorée, Toucan, Paresseux | Perroquet ara, Singe capucin | Tapir, Gorille, Tigre | Jaguar noir |
-| 8 Cristaux | Luciole, Escargot quartz, Tatou améthyste | Renard cristal, Chouette opale | Panthère saphir, Serpent émeraude, Dragon diamant | Kirin de cristal |
+| 8 Marais | Libellule, Crapaud, Tortue des marais | Canard colvert, Castor | Héron, Loutre, Crocodile | Alligator albinos |
 | 9 Lune | Souris des cratères, Tortue cosmique, Poulpe astronaute | Chien astronaute, Méduse spatiale | Axolotl astral, Loup lunaire, Lion céleste | Lapin de jade |
 | 10 Galaxie | Étoile de mer stellaire, Poisson comète, Chat nébuleuse | Hibou galactique, Renard nova | Tortue planète, Serpent comète, Dragon galaxie | Ourson trou noir |
 
@@ -139,4 +139,4 @@ Chaque animal est un assemblage de quelques cubes : corps, tête, pattes, oreill
 - Pas de joues roses. Les détails en petits blocs, les effets de rareté et la limite de 50 Parts restent.
 - Marques et taches en petits blocs irréguliers : des raies régulières font un objet (le ventre du hibou ressemblait à un carnet).
 
-Planches [[Claude Design]] (privées : à partager depuis la page pour P1 et P3), une par zone : zone 1 (https://claude.ai/artifact/APsHTjeqa4nyfAFbHyraFJ), zone 2 (https://claude.ai/artifact/P96HQS9JKFV3QQDutJ1S9T), zone 3 (https://claude.ai/artifact/E7XYV8aKDLDQh8NocBAuuH), zone 4 (https://claude.ai/artifact/MCTEKvmAtsuYPB4ogRm2RJ), zone 5 (https://claude.ai/artifact/MLe1AJ3Sq1CXSqr2ga7S5k), zone 6 (https://claude.ai/artifact/Y4V1aM25YrnFZDpk4gyjNW), zone 7 (https://claude.ai/artifact/3P9ceEXAAUx1BkS8kBY92r). Depuis la zone 5, la planche est tirée du script de construction par `assets/plans/planche_animaux.ps1` : on retouche le script, puis on régénère et on republie la planche.
+Planches [[Claude Design]] (privées : à partager depuis la page pour P1 et P3), une par zone : zone 1 (https://claude.ai/artifact/APsHTjeqa4nyfAFbHyraFJ), zone 2 (https://claude.ai/artifact/P96HQS9JKFV3QQDutJ1S9T), zone 3 (https://claude.ai/artifact/E7XYV8aKDLDQh8NocBAuuH), zone 4 (https://claude.ai/artifact/MCTEKvmAtsuYPB4ogRm2RJ), zone 5 (https://claude.ai/artifact/MLe1AJ3Sq1CXSqr2ga7S5k), zone 6 (https://claude.ai/artifact/Y4V1aM25YrnFZDpk4gyjNW), zone 7 (https://claude.ai/artifact/3P9ceEXAAUx1BkS8kBY92r), zone 8 (https://claude.ai/artifact/5nsF23MpLPZ8uTVDm4hLqT). Depuis la zone 5, la planche est tirée du script de construction par `assets/plans/planche_animaux.ps1` : on retouche le script, puis on régénère et on republie la planche.

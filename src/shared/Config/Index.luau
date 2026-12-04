@@ -77,7 +77,7 @@ Index.ZONES = {
 			"Phénix",
 		},
 	},
-	-- Zones 5 à 7 : forêt, savane, jungle (T-604 à T-606). Zones 8 à 10 : biomes de la map ; espèces de la liste de T-102
+	-- Zones 5 à 8 : forêt, savane, jungle, marais (T-604 à T-607). Zones 9 et 10 : biomes de la map ; espèces de la liste de T-102
 	-- rangées par numéro de zone (à revoir, D-29)
 	{
 		nom = "Forêt",
@@ -125,14 +125,14 @@ Index.ZONES = {
 		nom = "Marais",
 		couleur = "6B7D3A",
 		especes = {
-			"Luciole",
-			"Escargot quartz",
-			"Tatou améthyste",
-			"Renard cristal",
-			"Chouette opale",
-			"Panthère saphir",
-			"Serpent émeraude",
-			"Dragon diamant",
+			"Libellule",
+			"Crapaud",
+			"Tortue des marais",
+			"Canard colvert",
+			"Castor",
+			"Héron",
+			"Loutre",
+			"Crocodile",
 		},
 	},
 	{
