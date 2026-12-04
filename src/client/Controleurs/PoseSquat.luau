@@ -6,15 +6,21 @@
 -- Tout se passe chez chaque client : on pose son propre personnage et ceux des autres joueurs arrêtés sur un socle, et
 -- on déplace la barre chez soi. Le modèle de la machine n'est jamais modifié pour les autres ; il est lu d'après
 -- Contrats (Machines à squat) : un Model dont la PrimaryPart est le socle, pivot au sol, au centre, tourné vers −Z,
--- avec un Model « Barre » (PrimaryPart « Axe »). En attendant T-302 (gains, HUD, bouton Arrêter), c'est aussi ce
--- contrôleur qui fait monter le joueur à la machine.
+-- avec un Model « Barre » (PrimaryPart « Axe »). C'est aussi ce contrôleur qui fait monter le joueur à la machine.
+--
+-- Chacun n'utilise que la machine de son enclos (poste « PosteSquat » dont l'attribut Enclos est celui du joueur) : le
+-- service Squats ne donne la sueur que là. Pendant les squats, la caméra est fixe devant la machine
+-- (Camera.SQUAT_POSITION). Le cercle de tirets au sol ne se voit qu'autour de sa propre machine.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Posture = require(script.Parent.Parent:WaitForChild("Posture"))
-local SquatConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Squat"))
+local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
+local SquatConfig = require(Config:WaitForChild("Squat"))
+local CameraConfig = require(Config:WaitForChild("Camera"))
 
 local player = Players.LocalPlayer
 local lisse = Posture.lisse
@@ -119,15 +125,24 @@ local function resoudre(barre: Model): Machine?
 	return m
 end
 
--- Machine dont le socle porte ce point (au-dessus du socle, dans son emprise)
-local function machineSous(position: Vector3): Machine?
+-- Numéro d'enclos du poste qui porte cette machine (nil pour une machine hors d'un poste, comme la vitrine)
+local function enclosDe(m: Machine): number?
+	local poste = m.modele.Parent
+	return poste and poste:GetAttribute("Enclos")
+end
+
+-- Machine de l'enclos `enclos` dont le socle porte ce point (au-dessus du socle, dans son emprise)
+local function machineSous(position: Vector3, enclos: number?): Machine?
+	if enclos == nil then
+		return nil
+	end
 	for barre in barres do
 		if not barre.Parent then
 			barres[barre] = nil
 			continue
 		end
 		local m = resoudre(barre)
-		if m and m.socle.Parent then
+		if m and m.socle.Parent and enclosDe(m) == enclos then
 			local l = m.socle.CFrame:PointToObjectSpace(position)
 			local s = m.socle.Size
 			if math.abs(l.X) <= s.X / 2 and math.abs(l.Z) <= s.Z / 2 and l.Y > 0 and l.Y < 8 then
@@ -233,9 +248,33 @@ local function poseRepetition(p: number, bras: Bras): Posture.Pose
 	return avecBras(Posture.melanger(HAUT, BAS, d), bras)
 end
 
+-- Caméra fixe devant la machine, tournée vers le joueur ; rendue au joueur quand il descend
+local cameraFixe: Model? = nil -- son personnage, tant que la caméra est fixée sur lui
+
+local function bloquerCamera(char: Model, m: Machine)
+	cameraFixe = char
+	local camera = workspace.CurrentCamera
+	local pivot = m.modele:GetPivot()
+	camera.CameraType = Enum.CameraType.Scriptable
+	TweenService:Create(camera, TweenInfo.new(CameraConfig.SQUAT_TRANSITION, Enum.EasingStyle.Sine), {
+		CFrame = CFrame.lookAt(pivot * CameraConfig.SQUAT_POSITION, pivot * CameraConfig.SQUAT_CIBLE),
+	}):Play()
+end
+
+local function libererCamera()
+	cameraFixe = nil
+	local camera = workspace.CurrentCamera
+	camera.CameraType = Enum.CameraType.Custom
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		camera.CameraSubject = hum
+	end
+end
+
 local function commencer(char: Model, m: Machine)
 	enSquat[char] = { machine = m, debut = os.clock(), phase = 0, barre = 0 }
 	if char == player.Character then
+		bloquerCamera(char, m)
 		local hrp = char:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local hum = char:FindFirstChildOfClass("Humanoid")
 		if hrp and hum then
@@ -275,6 +314,7 @@ local function liberer(char: Model, e: Squat)
 			hrp.CFrame = hrp.CFrame + pivot.LookVector * (m.socle.Size.Z / 2 + 2.5)
 			hrp.Anchored = false
 		end
+		libererCamera()
 		quitte = m
 	end
 end
@@ -308,7 +348,7 @@ local function surImage(dt: number)
 	local char = player.Character
 	local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 	if char and hrp and not enSquat[char] and not hrp.Anchored then
-		local m = machineSous(hrp.Position)
+		local m = machineSous(hrp.Position, player:GetAttribute("Enclos"))
 		if m and m ~= quitte then
 			commencer(char, m)
 		elseif not m then
@@ -323,7 +363,7 @@ local function surImage(dt: number)
 		if autre == player or not (c and r) then
 			continue
 		end
-		local m = machineSous(r.Position)
+		local m = machineSous(r.Position, autre:GetAttribute("Enclos"))
 		local immobile = r.AssemblyLinearVelocity.Magnitude < 1
 		if m and immobile and not enSquat[c] then
 			arrets[c] = arrets[c] or os.clock()
@@ -344,6 +384,9 @@ local function surImage(dt: number)
 			animer(c, e, dt)
 		else
 			enSquat[c] = nil
+			if c == cameraFixe then
+				libererCamera() -- son personnage retiré (mort) : rendre la caméra, sinon elle resterait fixe
+			end
 			if e.machine.barre.Parent then
 				e.machine.barre:PivotTo(e.machine.origine)
 			end
@@ -360,6 +403,24 @@ local function placerBarres()
 		if torse and m.barre.Parent then
 			local rack = (m.origine * m.axeDansBarre).Position
 			placerBarre(m, rack:Lerp(torse.CFrame * barreDansTorse(torse), e.barre))
+		end
+	end
+end
+
+-- Tirets du cercle d'un poste : visibles chez le seul propriétaire de l'enclos
+local function montrerTiret(tiret: Instance)
+	local anneau = tiret.Parent
+	local poste = anneau and anneau.Parent
+	if tiret:IsA("BasePart") and anneau and anneau.Name == "Anneau" and poste then
+		local mien = player:GetAttribute("Enclos")
+		tiret.Transparency = if mien ~= nil and poste:GetAttribute("Enclos") == mien then 0 else 1
+	end
+end
+
+local function majAnneaux()
+	for _, d in workspace:GetDescendants() do
+		if d.Name == "Tiret" then
+			montrerTiret(d)
 		end
 	end
 end
@@ -387,12 +448,16 @@ function PoseSquat.demarrer()
 				ajouterBarre(d)
 			end
 		end
+		majAnneaux()
 	end)
 	workspace.DescendantAdded:Connect(function(d)
 		if d.Name == "Barre" then
 			ajouterBarre(d)
+		elseif d.Name == "Tiret" then
+			montrerTiret(d)
 		end
 	end)
+	player:GetAttributeChangedSignal("Enclos"):Connect(majAnneaux)
 	UserInputService.JumpRequest:Connect(PoseSquat.quitter)
 	RunService.RenderStepped:Connect(surImage)
 	RunService.PostSimulation:Connect(placerBarres)

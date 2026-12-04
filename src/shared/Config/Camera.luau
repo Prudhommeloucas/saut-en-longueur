@@ -16,4 +16,9 @@ return {
 	SAUT_FOV_VOL = 88,
 	SAUT_FOV_SOMMET = 76, -- au ralenti
 	SAUT_FOV_ATTERRISSAGE = 62,
+
+	-- Squats (T-302) : caméra fixe, dans le repère de la machine (X = droite du joueur, Y = haut, −Z = devant lui)
+	SQUAT_POSITION = Vector3.new(7, 6, -14), -- devant la machine, de trois quarts, un peu au-dessus
+	SQUAT_CIBLE = Vector3.new(0, 3.5, 0), -- vers le haut du corps du joueur
+	SQUAT_TRANSITION = 0.6, -- s pour aller se fixer
 }

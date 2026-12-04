@@ -11,6 +11,7 @@ local ORDRE = {
 	"Saut", -- saut : distance, atterrissage, traînées, retour au spawn ; puissance max et choisie
 	"Boutique", -- stands d'achat
 	"Enclos", -- attribution des enclos, niveaux, clôtures, panneau d'amélioration
+	"Squats", -- répétitions sur la machine de son enclos : sueur, niveau de squat
 	"PostesSquat", -- machine à squat au poste de squat de chaque enclos, selon la cage du propriétaire
 	"Chaussures", -- achat et port des paires au stand de chaussures de son enclos
 }

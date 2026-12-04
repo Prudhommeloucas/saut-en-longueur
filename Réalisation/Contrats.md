@@ -97,7 +97,7 @@ Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effet
 | `AireSaut` | Part au sol de l'aire de saut, à l'entrée du couloir ; y entrer lance le mode saut, son bord +X est la ligne de départ, le couloir part vers +X | — | lu par le code (T-303) |
 | `SousZone` | Part au sol de la sous-zone, toute sa surface ; son dessus est le sol d'atterrissage | `Zone` (nombre), `SousZone` (1 à 3) | lu par le code (T-303) |
 | `Enclos` | Model d'un enclos | `Numero` (1 à 5) ; une Part `Sol` où les animaux se promènent (invisible et sans collision : seul repère de taille et de position), une Part `Panneau` (avatar, nom, revenu), un Model `PanneauAgrandir` devant l'enclos ; posés par le code : `Proprietaire`, `Niveau` | lu par le code (T-305) |
-| `PosteSquat` | Model du poste de squat d'un enclos | `Enclos` (1 à 5) ; une Part `Emprise` (PrimaryPart, carré invisible au sol, LookVector = là où regarde le joueur : vers le couloir) et une Part `PanneauCharge` au-dessus ; au lancement, le service `PostesSquat` y pose un Model `Machine` (copie d'une machine de `MachinesSquat`, attribut `Machine` = son nom), au centre de l'emprise et tournée comme elle, et un Model `Anneau` (Parts `Tiret` : cercle de tirets blancs au sol autour de la machine) | lu par le code |
+| `PosteSquat` | Model du poste de squat d'un enclos | `Enclos` (1 à 5) ; une Part `Emprise` (PrimaryPart, carré invisible au sol, LookVector = là où regarde le joueur : vers le couloir) et une Part `PanneauCharge` au-dessus ; au lancement, le service `PostesSquat` y pose un Model `Machine` (copie d'une machine de `MachinesSquat`, attribut `Machine` = son nom), au centre de l'emprise et tournée comme elle, et un Model `Anneau` (Parts `Tiret` : cercle de tirets blancs au sol autour de la machine, rendu visible côté client pour le seul propriétaire par `PoseSquat`) ; seul le joueur dont l'attribut `Enclos` est celui du poste peut s'y entraîner | lu par le code |
 | `StandChaussures` | Model du stand de chaussures d'un enclos (un par enclos, rangé dans le Model de l'enclos) ; rendu visible côté client pour le seul propriétaire (les autres sont rangés dans `ReplicatedStorage.StandsChaussuresCaches` chez chaque joueur) | `Enclos` (1 à 5) ; une Part `Emprise` (PrimaryPart, carré invisible au sol, LookVector = avant du stand) et un Model `Cabane` (dont `Comptoir`, et `Anneau.ZoneInteraction` : disque au sol devant le comptoir, là où le joueur se place ; y marcher ouvre `EcranChaussures`) | lu par le code (T-306) |
 | `StandVente` | Model du stand de vente | mêmes `Emprise` et `Cabane` (avec `Anneau.ZoneInteraction`) que `StandChaussures`, plus `Cabane.Enseigne` (Part invisible portant le BillboardGui « VENDRE ») et `Cabane.Vendeur` (rig R6 ancré, avec Humanoid, sans script) | prévu |
 | `RetourSpawn` | Part où le joueur réapparaît après un saut, tourné vers +X | — | lu par le code (T-303) |
@@ -114,8 +114,9 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | --- | --- | --- |
 | `Pieces` | nombre | prévu |
 | `RevenuParSeconde` | nombre ; lu par `EcranBoutique` (valeur des lots d'argent) | prévu |
-| `NiveauSquat` | nombre ; lu par `EcranBoutique` (valeur des lots de puissance) | prévu |
-| `NiveauCage` | nombre (niveau de la cage à squat, 1 à 60) ; lu par `EcranBoutique` | prévu |
+| `NiveauSquat` | nombre, posé par le service `Squats` ; lu par `Saut` (puissance max) et `EcranBoutique` (valeur des lots de puissance) | en place (T-302) |
+| `Sueur` | nombre, sueur dans la barre du niveau en cours, posé par `Squats` | en place (T-302) |
+| `NiveauCage` | nombre (niveau de la cage à squat, 1 à 60), posé par `Squats` ; lu par `PostesSquat` et `EcranBoutique` | en place (T-302 ; achat à venir) |
 | `PuissanceMax` | nombre (studs), posé par le service Saut d'après `NiveauSquat` (niveau 1 s'il manque) | en place (T-303) |
 | `PuissanceChoisie` | nombre (studs) ; absent = toujours le maximum | en place (T-303) |
 | `EnSaut` | vrai du lancer à la fin prévue du saut (le service Saut allume les traînées pendant ce temps) | en place (T-303) |

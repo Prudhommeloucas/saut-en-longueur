@@ -45,6 +45,8 @@ Donnees.MODELE = {
 	enclos = { niveau = 1 }, -- T-305 : niveau de l'enclos (Config/Enclos), de 1 à 7
 	-- T-306 : paires de chaussures (Config/Chaussures) : possede[id] = true, porte = id ; la première est offerte
 	chaussures = { possede = { Chaussons = true }, porte = "Chaussons" },
+	-- T-302 : niveau de squat, sueur dans la barre du niveau en cours, niveau de la cage à squat (Config/Squat)
+	squat = { niveau = 1, sueur = 0, cage = 1 },
 }
 
 return Donnees
