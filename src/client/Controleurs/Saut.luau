@@ -1,28 +1,40 @@
--- Saut (joueur, T-303). En passant la limite du spawn (Part AireSaut), le joueur entre en mode saut : vue arrière
--- fixe et jauge (JaugeSaut, effet fictif). Au clic : élan genoux pliés pendant que la caméra tourne autour de lui
--- jusqu'à une vue avant en contre-plongée, décollage avec un souffle d'air, vol en arc suivi par la caméra jusqu'au
--- point d'atterrissage donné par le serveur, puis fondu au noir et retour devant la ligne de départ (RetourSpawn).
--- Le vol est une trajectoire calculée : le personnage (possédé par le joueur, donc vu de tous) est placé à chaque image.
+-- Saut (joueur, T-303 ; cinématique refaite le 2026-12-04). En passant la limite du spawn (Part AireSaut), le joueur
+-- entre en mode saut : la caméra glisse derrière lui et respire, la jauge apparaît (JaugeSaut, effet fictif).
+-- Au clic, une cinématique en plusieurs plans (habillage : CinemaSaut) :
+--   1. Charge : bandes de cinéma, genoux pliés, anneau d'or et étincelles, cubes du sol qui lévitent, caméra qui
+--      tourne jusqu'à une contre-plongée en serrant le champ, image qui tremble de plus en plus.
+--   2. Décollage : image figée un instant, flash, onde de choc, colonne d'air, cubes projetés, coup de champ.
+--   3. Vol : la caméra reste au sol et regarde le joueur jaillir, puis le poursuit, passe de profil au sommet (vol
+--      ralenti, salto avant), file devant lui et l'attend au point d'arrivée. Lignes de vitesse, vent, compteur de
+--      distance, bannière à chaque nouvelle zone.
+--   4. Atterrissage : image figée, impact (cubes du sol, ondes, poussière), distance finale et sous-zone, caméra
+--      qui tourne autour du joueur. Puis fondu au noir et retour devant la ligne de départ (RetourSpawn).
+-- Le vol est une trajectoire calculée, de même durée que celle du serveur : le personnage (possédé par le joueur,
+-- donc vu de tous, salto compris) est placé à chaque image.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
-local Debris = game:GetService("Debris")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local SautConfig = require(Config:WaitForChild("Saut"))
 local CameraConfig = require(Config:WaitForChild("Camera"))
+local Index = require(Config:WaitForChild("Index"))
+local Textes = require(Config:WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
+local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Jauge = require(script.Parent.JaugeSaut)
+local Cinema = require(script.Parent.CinemaSaut)
 local HudPrincipal = require(script.Parent.HudPrincipal)
 
 local player = Players.LocalPlayer
 
 local HAUT = Vector3.yAxis
 local AVANT = Vector3.xAxis -- le couloir part vers +X
+local OR = Color3.fromRGB(255, 205, 80)
 
 -- Élan genoux pliés, en attendant l'animation « jauge » (T-407) : articulations R15 tournées par leur C0, autour de X
 -- (degrés ; positif = vers l'avant pour une jambe). Un C0 changé chez le joueur ne se voit que chez lui.
@@ -38,9 +50,12 @@ local POSE_ELAN = {
 	{ "RightUpperArm", "RightShoulder", -50 },
 }
 local DESCENTE_ELAN = 0.9 -- studs : le bassin descend d'autant, pieds au sol
-local PART_ELAN_FLEXION = 0.6 -- part de l'élan passée à plier les jambes ; ensuite, léger tremblement
+local PART_ELAN_FLEXION = 0.6 -- part de l'élan passée à plier les jambes ; ensuite, tremblement qui grandit
+local ENTREE_CAMERA = 0.5 -- s pour que la caméra glisse derrière le joueur en entrant sur l'aire
 
 local Saut = {}
+
+type SousZone = { debut: number, fin: number, zone: number, sous: number, couleur: Color3 }
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
 local reponse: { arrivee: Vector3?, distance: number? }? = nil
@@ -61,6 +76,12 @@ local function orbite(o0: Vector3, o1: Vector3, a: number): Vector3
 	local angle = lerp(math.atan2(o0.Z, o0.X), math.atan2(o1.Z, o1.X))
 	local rayon = lerp(Vector3.new(o0.X, 0, o0.Z).Magnitude, Vector3.new(o1.X, 0, o1.Z).Magnitude)
 	return Vector3.new(math.cos(angle) * rayon, lerp(o0.Y, o1.Y), math.sin(angle) * rayon)
+end
+
+-- Une seule fonction de caméra à la fois, sous le nom « Saut »
+local function lier(fn: (number) -> ())
+	RunService:UnbindFromRenderStep("Saut")
+	RunService:BindToRenderStep("Saut", Enum.RenderPriority.Camera.Value + 1, fn)
 end
 
 local function personnage(): (Model?, Humanoid?, BasePart?)
@@ -133,53 +154,42 @@ local function remettreC0()
 	table.clear(originesC0)
 end
 
--- Souffle d'air au décollage : deux ondes blanches qui s'élargissent au sol et une bouffée de poussière
-local function souffle(pieds: Vector3)
-	for i, retard in { 0, 0.1 } do
-		task.delay(retard, function()
-			local onde = Instance.new("Part")
-			onde.Shape = Enum.PartType.Cylinder
-			onde.Anchored = true
-			onde.CanCollide = false
-			onde.CanQuery = false
-			onde.CanTouch = false
-			onde.CastShadow = false
-			onde.Material = Enum.Material.Neon
-			onde.Color = Color3.new(1, 1, 1)
-			onde.Transparency = 0.35
-			onde.Size = Vector3.new(0.2, 2, 2)
-			onde.CFrame = CFrame.new(pieds + HAUT * (0.15 * i)) * CFrame.Angles(0, 0, math.pi / 2)
-			onde.Parent = workspace
-			local d = 14 + 10 * i
-			TweenService:Create(onde, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				Size = Vector3.new(0.1, d, d),
-				Transparency = 1,
-			}):Play()
-			Debris:AddItem(onde, 0.6)
-		end)
+-- Sous-zones chargées, rangées le long du couloir (pour la bannière, le compteur et la couleur du sol)
+local function sousZones(): { SousZone }
+	local liste = {}
+	for _, sz in Map.tous("SousZone") do
+		local zone, sous = sz:GetAttribute("Zone"), sz:GetAttribute("SousZone")
+		if sz:IsA("BasePart") and type(zone) == "number" and type(sous) == "number" then
+			table.insert(liste, {
+				debut = sz.Position.X - sz.Size.X / 2,
+				fin = sz.Position.X + sz.Size.X / 2,
+				zone = zone,
+				sous = sous,
+				couleur = sz.Color,
+			})
+		end
 	end
-	local support = Instance.new("Part")
-	support.Anchored = true
-	support.CanCollide = false
-	support.CanQuery = false
-	support.CanTouch = false
-	support.Transparency = 1
-	support.Size = Vector3.one
-	support.CFrame = CFrame.new(pieds)
-	support.Parent = workspace
-	local poussiere = Instance.new("ParticleEmitter")
-	poussiere.Texture = "rbxasset://textures/particles/smoke_main.dds"
-	poussiere.Color = ColorSequence.new(Color3.new(1, 1, 1))
-	poussiere.Transparency = NumberSequence.new(0.2, 1)
-	poussiere.Size = NumberSequence.new(1.5, 5)
-	poussiere.Lifetime = NumberRange.new(0.4, 0.7)
-	poussiere.Speed = NumberRange.new(20, 35)
-	poussiere.SpreadAngle = Vector2.new(85, 85)
-	poussiere.Drag = 5
-	poussiere.Rate = 0
-	poussiere.Parent = support
-	poussiere:Emit(40)
-	Debris:AddItem(support, 1.5)
+	table.sort(liste, function(a, b)
+		return a.debut < b.debut
+	end)
+	return liste
+end
+
+local function sousZoneEn(liste: { SousZone }, x: number): SousZone?
+	for _, sz in liste do
+		if x >= sz.debut and x < sz.fin then
+			return sz
+		end
+	end
+	return nil
+end
+
+local function infoZone(zone: number): (string, Color3)
+	local z = Index.ZONES[zone]
+	if z then
+		return z.nom, Color3.fromHex(z.couleur)
+	end
+	return tostring(zone), OR
 end
 
 -- Remet tout comme avant le mode saut (aussi à la mort ou au changement de personnage)
@@ -203,6 +213,7 @@ local function reinitialiser()
 	cam.CameraType = Enum.CameraType.Custom
 	cam.CameraSubject = hum
 	cam.FieldOfView = CameraConfig.FOV_BASE
+	Cinema.toutArreter()
 	Jauge.cacher()
 	HudPrincipal.montrer(true)
 	reponse = nil
@@ -224,7 +235,78 @@ local function terminer()
 	TweenService:Create(fondu, TweenInfo.new(SautConfig.FONDU), { BackgroundTransparency = 1 }):Play()
 end
 
-local function voler(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vector3, distance: number)
+-- Atterrissage : impact, résultat, caméra qui tourne autour du joueur, puis retour
+local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vector3, distance: number, fin: Vector3)
+	local cam = workspace.CurrentCamera
+	hrp.CFrame = CFrame.lookAt(fin, fin + AVANT)
+	hrp.AssemblyLinearVelocity = Vector3.zero
+	hum:ChangeState(Enum.HumanoidStateType.Landed)
+	if pistes.vol then
+		pistes.vol:Stop(0.1)
+	end
+	local reception = piste(hum, "atterrissage", SautConfig.ANIM_ATTERRISSAGE, false)
+	if reception then
+		reception:Play(0.05)
+	end
+
+	local liste = sousZones()
+	local sz = sousZoneEn(liste, arrivee.X)
+	local sol = if sz then sz.couleur else Color3.fromRGB(120, 200, 90)
+	local echelle = math.clamp(0.8 + distance / 400, 0.8, 2.2)
+	Cinema.eclats(arrivee, math.round(SautConfig.CUBES_IMPACT * math.min(1, echelle / 1.6)), 20 * echelle, sol)
+	Cinema.onde(arrivee + HAUT * 0.2, 26 * echelle, 0.7)
+	task.delay(0.07, function()
+		Cinema.onde(arrivee + HAUT * 0.3, 44 * echelle, 1, OR, 0.55)
+	end)
+	Cinema.poussiere(arrivee, 45, 30, sol:Lerp(Color3.new(1, 1, 1), 0.5))
+	Cinema.flash(0.55, 0.35)
+	Cinema.flou(10, 0.3)
+	Cinema.secousse(1)
+	Cinema.son("SautImpulsion", 1.4, 0.85)
+	Cinema.vent(0, 1)
+	Cinema.lignes(0)
+	Cinema.courants(false)
+	Cinema.couleurs(0.2, 0.08, 0, 0.6)
+	local sous: string? = nil
+	local teinte: Color3? = nil
+	if sz then
+		local nom, c = infoZone(sz.zone)
+		sous, teinte = string.format(Textes.SAUT_SOUS_ZONE, nom, sz.sous), c
+	end
+	Cinema.resultat(Nombres.distance(distance), sous, teinte)
+	TweenService:Create(cam, TweenInfo.new(0.25, Enum.EasingStyle.Quad), {
+		FieldOfView = CameraConfig.SAUT_FOV_ATTERRISSAGE,
+	}):Play()
+
+	-- Image figée un instant, puis la caméra tourne lentement autour du joueur
+	local camImpact = cam.CFrame
+	local o0 = camImpact.Position - fin
+	local debut = os.clock()
+	lier(function()
+		local t = os.clock() - debut
+		if t < SautConfig.ARRET_IMPACT then
+			cam.CFrame = camImpact * Cinema.secousseCF()
+			return
+		end
+		local a = lisse((t - SautConfig.ARRET_IMPACT) / SautConfig.ATTENTE_ATTERRISSAGE)
+		local o = orbite(o0, CameraConfig.SAUT_ORBITE_FIN, a)
+		cam.CFrame = CFrame.lookAt(fin + o, fin + HAUT * 0.8) * Cinema.secousseCF()
+	end)
+	task.wait(SautConfig.ATTENTE_ATTERRISSAGE)
+	if etat == "vol" and player.Character == char then
+		terminer()
+	end
+end
+
+local function voler(
+	char: Model,
+	hum: Humanoid,
+	hrp: BasePart,
+	arrivee: Vector3,
+	distance: number,
+	charge,
+	camSol: Vector3
+)
 	remettreC0()
 	local appel = piste(hum, "appel", SautConfig.ANIM_APPEL, false)
 	local vol = piste(hum, "vol", SautConfig.ANIM_VOL, true)
@@ -236,7 +318,23 @@ local function voler(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vector3
 			vol:Play(0.25)
 		end
 	end)
-	souffle(hrp.Position - HAUT * (hum.HipHeight + hrp.Size.Y / 2))
+
+	-- Décollage
+	local pieds = hrp.Position - HAUT * (hum.HipHeight + hrp.Size.Y / 2)
+	charge.lacher()
+	Cinema.onde(pieds + HAUT * 0.15, 24, 0.55)
+	task.delay(0.08, function()
+		Cinema.onde(pieds + HAUT * 0.3, 40, 0.8, OR, 0.5)
+	end)
+	Cinema.colonne(pieds, 40)
+	Cinema.poussiere(pieds, 40, 30)
+	Cinema.flash(0.75, 0.4)
+	Cinema.flou(16, 0.35)
+	Cinema.secousse(0.9)
+	Cinema.son("SautImpulsion", 1.2)
+	Cinema.son("SautSouffle", 1)
+	Cinema.couleurs(0.3, 0.12, 0, 0.3)
+	Cinema.courants(true)
 	hrp.Anchored = false -- état Physics : les touches ne déplacent plus le joueur
 	hum:ChangeState(Enum.HumanoidStateType.Physics)
 
@@ -247,43 +345,91 @@ local function voler(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vector3
 	local function point(s: number): Vector3
 		return depart:Lerp(fin, s) + HAUT * (4 * h * s * (1 - s))
 	end
+	local liste = sousZones()
+	local zoneVue, sousVue = 0, 0
+	do -- la zone de départ ne s'annonce pas
+		local sz = sousZoneEn(liste, depart.X)
+		if sz then
+			zoneVue, sousVue = sz.zone, sz.sous
+		end
+	end
+	local passage = false
+	local sommet = false
 	local debut = os.clock()
 	local cam = workspace.CurrentCamera
-	TweenService:Create(cam, TweenInfo.new(0.4), { FieldOfView = CameraConfig.SAUT_FOV_VOL }):Play()
+	local k = SautConfig.VOL_RALENTI
+	local rec = CameraConfig.SAUT_RECEPTION
+	Cinema.compteur(Nombres.distance(0))
 
-	RunService:BindToRenderStep("Saut", Enum.RenderPriority.Camera.Value + 1, function()
+	lier(function()
 		local t = os.clock() - debut
-		local s = math.min(t / duree, 1)
+		local u = math.min(t / duree, 1)
+		local s = SautConfig.trajetVol(u)
 		local p = point(s)
-		if s < 1 then
-			hrp.CFrame = CFrame.lookAt(p, p + AVANT)
-			hrp.AssemblyLinearVelocity = (point(math.min(s + 0.01, 1)) - p) / (0.01 * duree)
+		local vitesse = 1 + k * math.cos(2 * math.pi * u) -- vitesse relative du trajet (1 - k au sommet)
+
+		-- Corps : sur l'arc, salto avant autour du sommet
+		if u < 1 then
+			local salto = lisse((u - SautConfig.SALTO_DEBUT) / (SautConfig.SALTO_FIN - SautConfig.SALTO_DEBUT))
+			hrp.CFrame = CFrame.lookAt(p, p + AVANT) * CFrame.Angles(-salto * 2 * math.pi, 0, 0)
+			local suivant = point(SautConfig.trajetVol(math.min(u + 0.01, 1)))
+			hrp.AssemblyLinearVelocity = (suivant - p) / (0.01 * duree)
 		end
-		local a = lisse(t / CameraConfig.SAUT_VERS_POURSUITE)
-		local regard = p + HAUT * 1.5 + AVANT * (6 * a)
-		cam.CFrame = CFrame.lookAt(p + orbite(CameraConfig.SAUT_AVANT, CameraConfig.SAUT_POURSUITE, a), regard)
+
+		-- Caméra : trois plans mêlés. A : restée au sol, elle regarde le joueur jaillir ; B : poursuite qui passe
+		-- de profil au sommet ; C : devant le joueur, au plus jusqu'au point d'arrivée, en bas, elle l'attend.
+		local wA = 1 - lisse(u / 0.16)
+		local wC = lisse((u - 0.6) / 0.25)
+		local profil = lisse((u - 0.18) / 0.3)
+		local posB = p + orbite(CameraConfig.SAUT_POURSUITE, CameraConfig.SAUT_PROFIL, profil)
+		local regardB = p + AVANT * (4 + 10 * profil) + HAUT
+		local posC =
+			Vector3.new(math.min(p.X + rec.X, fin.X + rec.X * 0.5), fin.Y + rec.Y + (p.Y - fin.Y) * 0.35, fin.Z + rec.Z)
+		local pos = posB:Lerp(camSol, wA):Lerp(posC, wC)
+		local regard = regardB:Lerp(p + HAUT * 1.5, wA):Lerp(p + HAUT * 0.5, wC)
+		local roulis = math.sin(u * math.pi) * 0.07 * (1 - wC)
+		local cadre = CFrame.lookAt(pos, regard) * CFrame.Angles(0, 0, roulis)
+		cam.CFrame = cadre * Cinema.secousseCF()
+		Cinema.majCourants(cadre)
+
+		local auSommet = math.sin(math.pi * u) ^ 6
+		cam.FieldOfView = CameraConfig.SAUT_FOV_VOL
+			+ (CameraConfig.SAUT_FOV_SOMMET - CameraConfig.SAUT_FOV_VOL) * auSommet
+			+ 8 * lisse((u - 0.75) / 0.25)
+			+ (CameraConfig.SAUT_FOV_IMPULSION - CameraConfig.SAUT_FOV_VOL) * math.exp(-t * 6)
+
+		-- Son et vitesse à l'écran
+		Cinema.vent(0.15 + 0.45 * vitesse / (1 + k), 0.75 + 0.4 * vitesse)
+		Cinema.lignes(math.clamp((vitesse - 0.6) / (k + 0.4), 0, 1))
+		if not sommet and u > 0.4 then
+			sommet = true
+			Cinema.couleurs(-0.05, 0.15, 0.02, 0.4) -- ralenti : image plus dure, un peu passée
+		end
+		if not passage and u > 0.66 then
+			passage = true
+			Cinema.son("VolPassage", 0.9)
+			Cinema.couleurs(0.3, 0.12, 0, 0.4)
+		end
+
+		-- Compteur et zones survolées
+		Cinema.compteur(Nombres.distance(distance * s))
+		local sz = sousZoneEn(liste, p.X)
+		if sz and sz.zone ~= zoneVue then
+			zoneVue, sousVue = sz.zone, sz.sous
+			local nom, couleur = infoZone(sz.zone)
+			Cinema.banniere(string.format(Textes.SAUT_ZONE, sz.zone, string.upper(nom)), couleur)
+			Cinema.battement()
+		elseif sz and sz.sous ~= sousVue then
+			sousVue = sz.sous
+			Cinema.battement()
+		end
 	end)
 
 	task.wait(duree)
 	if etat ~= "vol" or player.Character ~= char then
 		return
 	end
-	-- Atterrissage : posé au point du serveur ; la caméra reste en poursuite (render step toujours lié)
-	hrp.CFrame = CFrame.lookAt(fin, fin + AVANT)
-	hrp.AssemblyLinearVelocity = Vector3.zero
-	hum:ChangeState(Enum.HumanoidStateType.Landed)
-	if vol then
-		vol:Stop(0.1)
-	end
-	local reception = piste(hum, "atterrissage", SautConfig.ANIM_ATTERRISSAGE, false)
-	if reception then
-		reception:Play(0.05)
-	end
-	TweenService:Create(cam, TweenInfo.new(0.6), { FieldOfView = CameraConfig.FOV_BASE }):Play()
-	task.wait(SautConfig.ATTENTE_ATTERRISSAGE)
-	if etat == "vol" and player.Character == char then
-		terminer()
-	end
+	atterrir(char, hum, hrp, arrivee, distance, fin)
 end
 
 local function lancer()
@@ -293,7 +439,7 @@ local function lancer()
 	end
 	etat = "elan"
 	reponse = nil
-	Jauge.arreter()
+	local parfait = Jauge.arreter() >= SautConfig.JAUGE_PARFAIT
 	task.delay(0.8, function()
 		if etat ~= "jauge" then
 			Jauge.cacher()
@@ -301,18 +447,38 @@ local function lancer()
 	end)
 	Remotes.LancerSaut:FireServer()
 
+	-- Charge
 	animationsParDefaut(char, false)
 	local pivot = hrp.Position
+	local pieds = pivot - HAUT * (hum.HipHeight + hrp.Size.Y / 2)
+	local aire = Map.premier("AireSaut") :: BasePart?
+	local charge = Cinema.charge(pieds, SautConfig.CUBES_CHARGE, if aire then aire.Color else Color3.new(1, 1, 1))
+	Cinema.bandes(true)
+	Cinema.flash(if parfait then 0.6 else 0.3, 0.3, if parfait then OR else nil)
+	Cinema.secousse(0.3)
+	Cinema.son("SautCharge", 0.7, 1, -(SautConfig.DUREE_ELAN + 0.1))
+	Cinema.couleurs(0.15, 0.1, -0.04, SautConfig.DUREE_ELAN)
 	local cam = workspace.CurrentCamera
+	TweenService:Create(cam, TweenInfo.new(SautConfig.DUREE_ELAN, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+		FieldOfView = CameraConfig.SAUT_FOV_CHARGE,
+	}):Play()
 	local debut = os.clock()
-	RunService:BindToRenderStep("Saut", Enum.RenderPriority.Camera.Value + 1, function()
-		local a = (os.clock() - debut) / SautConfig.DUREE_ELAN
+	local fige = 1 - SautConfig.ARRET_IMPACT / SautConfig.DUREE_ELAN -- l'image se fige juste avant le décollage
+	lier(function(dt)
+		local a = math.min((os.clock() - debut) / SautConfig.DUREE_ELAN, 1)
+		if a >= fige then
+			return
+		end
 		local flexion = lisse(a / PART_ELAN_FLEXION)
-		local tremblement = if a > PART_ELAN_FLEXION then math.sin(os.clock() * 60) * 1.5 else 0
+		local tremblement = if a > PART_ELAN_FLEXION
+			then math.sin(os.clock() * 60) * (1 + 3 * (a - PART_ELAN_FLEXION) / (1 - PART_ELAN_FLEXION))
+			else 0
 		poserElan(char, flexion, tremblement)
+		charge.maj(a)
+		Cinema.secousse(dt * 0.7 * a * a)
 		local o = orbite(CameraConfig.SAUT_ARRIERE, CameraConfig.SAUT_AVANT, lisse(a))
 		local regard = (pivot + AVANT * 30):Lerp(pivot + HAUT * 1.8, lisse(a))
-		cam.CFrame = CFrame.lookAt(pivot + o, regard)
+		cam.CFrame = CFrame.lookAt(pivot + o, regard) * Cinema.secousseCF()
 	end)
 
 	task.wait(SautConfig.DUREE_ELAN)
@@ -324,11 +490,10 @@ local function lancer()
 	if etat ~= "elan" or player.Character ~= char then
 		return
 	end
-	RunService:UnbindFromRenderStep("Saut")
 	local r = reponse
 	if r and r.arrivee and r.distance then
 		etat = "vol"
-		voler(char, hum, hrp, r.arrivee, r.distance)
+		voler(char, hum, hrp, r.arrivee, r.distance, charge, pivot + CameraConfig.SAUT_AVANT)
 	else
 		terminer() -- lancer refusé : retour au spawn
 	end
@@ -344,7 +509,15 @@ local function entrer(char: Model, hrp: BasePart, aire: BasePart)
 	hrp.Anchored = true
 	local cam = workspace.CurrentCamera
 	cam.CameraType = Enum.CameraType.Scriptable
-	cam.CFrame = CFrame.lookAt(p + CameraConfig.SAUT_ARRIERE, p + AVANT * 30)
+	-- La caméra glisse derrière le joueur, puis respire doucement pendant la jauge
+	local depart = cam.CFrame
+	local cible = CFrame.lookAt(p + CameraConfig.SAUT_ARRIERE, p + AVANT * 30)
+	local debut = os.clock()
+	lier(function()
+		local t = os.clock() - debut
+		local respire = CFrame.Angles(math.sin(t * 0.9) * 0.006, math.sin(t * 0.6) * 0.01, 0)
+		cam.CFrame = depart:Lerp(cible, lisse(t / ENTREE_CAMERA)) * respire
+	end)
 	Jauge.afficher()
 end
 

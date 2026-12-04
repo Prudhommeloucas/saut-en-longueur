@@ -40,10 +40,10 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | --- | --- |
 | `jauge_charge` | Son qui monte et descend avec la jauge |
 | `jauge_parfait` | Tintement brillant |
-| `saut_elan` | Foulées rapides |
-| `saut_appel` | Impulsion sèche |
-| `vol_vent` | Vent en boucle, plus fort avec la vitesse |
-| `atterrissage` | Impact, plus lourd avec la distance |
+| `saut_elan` | Charge qui monte pendant l'élan (candidat en jeu : `Sons.SautCharge`) |
+| `saut_appel` | Impulsion sèche (candidats en jeu : `Sons.SautImpulsion` et `Sons.SautSouffle`) |
+| `vol_vent` | Vent en boucle, plus fort avec la vitesse (candidat en jeu : `Sons.VolVent`) ; `vol_passage`, souffle à la descente (`Sons.VolPassage`) |
+| `atterrissage` | Impact, plus lourd avec la distance (en jeu : sable du serveur + `Sons.SautImpulsion` grave chez le joueur) |
 | `retour_spawn` | Petit souffle de téléportation |
 
 ## Progression

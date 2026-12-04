@@ -5,7 +5,13 @@ return {
 	-- Saut (T-303) : décalages depuis le joueur. Le couloir part vers +X : X = devant, Y = haut, Z = droite.
 	SAUT_ARRIERE = Vector3.new(-10, 3.5, 3), -- vue fixe pendant la jauge (le joueur à gauche de la jauge)
 	SAUT_AVANT = Vector3.new(7, -1.2, 0), -- fin de l'élan : devant, en bas, levée vers la tête
-	SAUT_POURSUITE = Vector3.new(-18, 8, 5), -- pendant le vol
-	SAUT_VERS_POURSUITE = 0.9, -- s pour passer de la vue avant à la poursuite après le décollage
-	SAUT_FOV_VOL = 85,
+	SAUT_POURSUITE = Vector3.new(-18, 8, 5), -- pendant le vol, au début
+	SAUT_PROFIL = Vector3.new(-3, 2, 26), -- au sommet du vol (ralenti) : de profil, le couloir devant
+	SAUT_RECEPTION = Vector3.new(30, 3, 13), -- fin du vol : devant le joueur (au plus jusqu'au point d'arrivée), en bas
+	SAUT_ORBITE_FIN = Vector3.new(-5, 3.5, 11), -- au sol, la caméra tourne jusque-là autour du joueur
+	SAUT_FOV_CHARGE = 56, -- la caméra serre pendant la charge
+	SAUT_FOV_IMPULSION = 105, -- coup de champ au décollage
+	SAUT_FOV_VOL = 88,
+	SAUT_FOV_SOMMET = 76, -- au ralenti
+	SAUT_FOV_ATTERRISSAGE = 62,
 }

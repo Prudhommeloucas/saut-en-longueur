@@ -72,6 +72,8 @@ return {
 	SAUT_CONSIGNE_TACTILE = "Touche l'écran pour sauter !",
 	SAUT_BONUS = "+%d",
 	SAUT_PARFAIT = "Parfait !",
+	SAUT_ZONE = "ZONE %d · %s", -- bannière quand le vol entre dans une zone
+	SAUT_SOUS_ZONE = "%s %d", -- sous le compteur à l'atterrissage : « Désert 2 »
 	PUISSANCE_REGLAGE = "%s / %s", -- panneau de puissance : choisie / maximum
 	PUISSANCE_MAX = "MAX",
 	-- Écran des animaux (EcranAnimaux)

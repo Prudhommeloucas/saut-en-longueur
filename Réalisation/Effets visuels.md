@@ -46,7 +46,8 @@ L'échelle du modèle grandit avec la taille ([[Animaux]]), par `Model:ScaleTo`.
 
 | Moment | Effet proposé |
 | --- | --- |
-| Atterrissage du joueur | Nuage de poussière et onde au sol, plus grands avec la distance |
+| Charge et décollage | **Fait** (cinématique du saut, 2026-12-04, `CinemaSaut`) : anneau d'or, étincelles, cubes qui lévitent puis projetés, onde de choc, colonne d'air, flash, lignes de vitesse ([[Saut]]) |
+| Atterrissage du joueur | **Fait** (même tâche) : image figée, cubes du sol projetés, deux ondes, poussière, plus grands avec la distance |
 | Révélation de l'animal | Faisceau de la couleur de la rareté, puis l'animal apparaît en rebondissant. Plus la rareté est haute, plus l'attente et l'effet durent |
 | Mutation ou taille rare | Deuxième temps de révélation : éclat, nom de la mutation à l'écran |
 | Arrivée dans l'enclos | L'animal tombe du ciel avec un petit impact |
