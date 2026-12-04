@@ -31,6 +31,8 @@ Du plan à Studio :
 
 Une planche par zone : les huit animaux et le secret, en cubes, vus de face et de profil, à la même échelle, avec trois ou quatre couleurs chacun. On voit tout de suite si la famille va ensemble et si la rareté se lit. Claude les construit ensuite en Parts dans Studio.
 
+Depuis la zone 5, c'est l'inverse : on écrit d'abord le script de construction (`assets/plans/animaux_zN.luau`), et `assets/plans/planche_animaux.ps1` en tire la planche (vue de face, de profil, nombre de Parts). Une retouche se fait dans le script, puis on régénère la planche et on la republie.
+
 ## Usage 3 : écrans et vitrine
 
 - Maquettes des écrans du [[HUD]] aux tailles réelles (téléphone, tablette, ordinateur), avant construction dans Studio.

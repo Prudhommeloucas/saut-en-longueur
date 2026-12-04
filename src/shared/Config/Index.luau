@@ -77,19 +77,20 @@ Index.ZONES = {
 			"Phénix",
 		},
 	},
-	-- Zones 5 à 10 : biomes de la map ; espèces de la liste de T-102 rangées par numéro de zone (à revoir, D-29)
+	-- Zone 5 : espèces de la forêt (T-604). Zones 6 à 10 : biomes de la map ; espèces de la liste de T-102 rangées
+	-- par numéro de zone (à revoir, D-29)
 	{
 		nom = "Forêt",
 		couleur = "3F9A2E",
 		especes = {
-			"Colombe",
-			"Agneau nuage",
-			"Papillon céleste",
-			"Hibou du ciel",
-			"Raie volante",
-			"Aigle tempête",
-			"Pégase",
-			"Griffon",
+			"Écureuil",
+			"Hérisson",
+			"Blaireau",
+			"Renard roux",
+			"Hibou grand-duc",
+			"Sanglier",
+			"Lynx",
+			"Ours brun",
 		},
 	},
 	{

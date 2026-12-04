@@ -40,6 +40,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `GolemDeLave` | `ReplicatedStorage.Assets.Animaux.GolemDeLave` | 48 | Animaux de la zone 4 | en cours |
 | `Phenix` | `ReplicatedStorage.Assets.Animaux.Phenix` | 47 | Animaux de la zone 4 | en cours |
 | `DragonDeLave` | `ReplicatedStorage.Assets.Animaux.DragonDeLave` | 49 | Animaux de la zone 4 | en cours |
+| `Ecureuil` | `ReplicatedStorage.Assets.Animaux.Ecureuil` | 38 | Animaux de la zone 5 | en cours |
+| `Herisson` | `ReplicatedStorage.Assets.Animaux.Herisson` | 31 | Animaux de la zone 5 | en cours |
+| `Blaireau` | `ReplicatedStorage.Assets.Animaux.Blaireau` | 36 | Animaux de la zone 5 | en cours |
+| `RenardRoux` | `ReplicatedStorage.Assets.Animaux.RenardRoux` | 38 | Animaux de la zone 5 | en cours |
+| `HibouGrandDuc` | `ReplicatedStorage.Assets.Animaux.HibouGrandDuc` | 40 | Animaux de la zone 5 | en cours |
+| `Sanglier` | `ReplicatedStorage.Assets.Animaux.Sanglier` | 40 | Animaux de la zone 5 | en cours |
+| `Lynx` | `ReplicatedStorage.Assets.Animaux.Lynx` | 47 | Animaux de la zone 5 | en cours |
+| `OursBrun` | `ReplicatedStorage.Assets.Animaux.OursBrun` | 40 | Animaux de la zone 5 | en cours |
+| `CerfBlanc` | `ReplicatedStorage.Assets.Animaux.CerfBlanc` | 41 | Animaux de la zone 5 | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -63,6 +72,8 @@ Animaux de la zone 2 (Désert) construits le 2026-12-03 (T-601, P2) par `assets/
 Animaux de la zone 3 (Banquise) construits le 2026-12-03 (T-602, P2) par `assets/plans/animaux_z3.luau`, d'après la planche « Animaux de la zone 3 » (https://claude.ai/artifact/E7XYV8aKDLDQh8NocBAuuH). Même contrat, `Zone` = 3 ; l'orque (rang 8) est le premier `Mythique`. Le modèle de l'orque comprend son glaçon (plus large que l'animal).
 
 Animaux de la zone 4 (Volcan) construits le 2026-12-03 (T-603, P2) par `assets/plans/animaux_z4.luau`, d'après la planche « Animaux de la zone 4 » (https://claude.ai/artifact/MCTEKvmAtsuYPB4ogRm2RJ). Même contrat, `Zone` = 4 ; le phénix (rang 8) est `Mythique`. Lave, flammes et braises en Neon.
+
+Animaux de la zone 5 (Forêt) construits le 2026-12-04 (T-604, P2) par `assets/plans/animaux_z5.luau`, d'après la planche « Animaux de la zone 5 » (https://claude.ai/artifact/MLe1AJ3Sq1CXSqr2ga7S5k). Même contrat, `Zone` = 5 ; premier lot en **style réaliste** (D-36) ; l'ours brun (rang 8) est `Mythique`. La planche est tirée du script par `assets/plans/planche_animaux.ps1`.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
