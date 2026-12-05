@@ -49,7 +49,7 @@ local Saut = {}
 type SousZone = { debut: number, fin: number, zone: number, sous: number, couleur: Color3 }
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
-local reponse: { arrivee: Vector3?, distance: number? }? = nil
+local reponse: { arrivee: Vector3?, distance: number?, capture: Revelation.Capture? }? = nil
 local pistes = {} -- [nom] = AnimationTrack du personnage actuel
 local fondu: Frame
 
@@ -273,9 +273,8 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	if etat ~= "vol" or player.Character ~= char then
 		return
 	end
-	-- Révélation de l'animal attrapé (T-404). Tant que le tirage du serveur n'existe pas (T-304), une capture
-	-- factice dans Studio seulement.
-	local capture = if sz and RunService:IsStudio() then Revelation.captureFactice(sz.zone, sz.sous) else nil
+	-- Révélation de l'animal attrapé (T-404), tiré par le serveur au lancer (T-304)
+	local capture = reponse and reponse.capture
 	if capture then
 		RunService:UnbindFromRenderStep("Saut")
 		Cinema.cacherResultat()
@@ -602,10 +601,11 @@ function Saut.demarrer()
 	fondu.Active = false
 	fondu.Parent = ecran
 
-	Remotes.SautDepart.OnClientEvent:Connect(function(arrivee: unknown, distance: unknown)
+	Remotes.SautDepart.OnClientEvent:Connect(function(arrivee: unknown, distance: unknown, capture: unknown)
 		reponse = {
 			arrivee = if typeof(arrivee) == "Vector3" then arrivee else nil,
 			distance = if type(distance) == "number" then distance else nil,
+			capture = if type(capture) == "table" and type(capture.espece) == "string" then capture :: any else nil,
 		}
 	end)
 	UserInputService.InputBegan:Connect(function(input, traite)

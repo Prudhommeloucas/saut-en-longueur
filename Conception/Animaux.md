@@ -37,7 +37,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites e
 
 ## Tirage
 
-Fait par le serveur à l'atterrissage, en trois tirages indépendants.
+Fait par le serveur au lancer du saut (service `Capture`, T-304, 2026-12-05, P1), en trois tirages indépendants. Vérifié sur 100 000 tirages par cas : chances de base, secret, paires d'avance et de retard, mutations et tailles conformes. Rien d'attrapé : « Tes chaussures ne tiennent pas » à l'atterrissage.
 
 1. **L'espèce**, parmi celles de la sous-zone que permettent les [[Chaussures]]. Chances de base : 75 %, 20 %, 5 % dans les sous-zones à trois animaux ; 80 %, 20 % dans la sous-zone 2 ; 0,1 % pour le secret de la sous-zone 3. Avec des chaussures en retard sur la sous-zone, la capture n'est pas sûre (50 % avec une paire de retard, 20 % avec deux, rien au-delà) et ne donne que le plus commun ; avec des chaussures en avance, les chances des autres animaux et du secret sont × 1,25 par paire d'avance (trois au plus).
 2. **La mutation** (une au plus).
@@ -78,7 +78,7 @@ Un saut sur trois environ donne une mutation ou une taille : la révélation doi
 | Moyenne | Cristal, Émeraude, Flamme, Énorme, Géant | l'animal tourne, caméra rapprochée, nom de la mutation en gros |
 | Grande | Foudre, Diamant, Galaxie, Colossal, Titan, secret | ralenti, écran qui s'assombrit, fanfare ; annoncée à tout le serveur |
 
-Faite à T-404 (2026-12-05, planche [Révélation de la capture](https://claude.ai/artifact/BeUC7WBCLch8YDRkmdMUiD)) : attente dans un faisceau de la couleur de la rareté (0,6 s pour un Commun à 2,5 s pour un secret), apparition, carte, deuxième temps selon l'ampleur la plus forte de la mutation et de la taille, puis l'animal file vers le joueur. De 2 s (Commun sans rien) à 7 s environ (secret avec une grande mutation). **Un animal déjà dans l'index peut être passé** (bouton « Passer », choix de Loucas) : on va directement à la fin. Durées dans `Config/Revelation`. Le tirage et l'annonce au serveur viennent avec T-304 ; en attendant, Studio joue une capture factice à chaque saut.
+Faite à T-404 (2026-12-05, planche [Révélation de la capture](https://claude.ai/artifact/BeUC7WBCLch8YDRkmdMUiD) ; cinématique vue par l'animal demandée par KHALDI, P1) : **approche vue par les yeux de l'animal**, qui marche vers le joueur effrayé (caméra à la hauteur de ses yeux, balancement et roulis à chaque pas, pas lourds qui secouent l'image pour les grands animaux, bords de l'écran de la couleur de la rareté, 1,6 s pour un Commun à 3,5 s pour un secret) ; le joueur lève les bras, tremble, fait une tête effrayée ; puis coupe sur la scène de côté, l'animal bondit, carte, deuxième temps selon l'ampleur la plus forte de la mutation et de la taille, puis le joueur récupère l'animal, qui file vers lui ; il est déjà dans son enclos (ou son sac à dos si l'enclos est plein, [[Enclos]]). De 3 s (Commun sans rien) à 8 s environ (secret avec une grande mutation). **Un animal déjà dans l'index peut être passé** (bouton « Passer », choix de Loucas) : on va directement à la fin. Durées, pose et visage dans `Config/Revelation`. Reste : l'annonce à tout le serveur d'une grande ampleur (locale pour l'instant).
 
 ## Revenus
 

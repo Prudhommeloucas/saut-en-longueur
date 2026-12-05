@@ -1,14 +1,16 @@
--- Révélation de la capture (T-404, 2026-12-05, P2) : mise en scène jouée par le contrôleur Saut entre
--- l'atterrissage et le fondu du retour, d'après la planche Claude Design « Révélation de la capture ».
---   1. Attente : un faisceau de la couleur de la rareté tombe à côté du joueur (plus long pour les raretés hautes).
---   2. Apparition : l'animal sort du faisceau en rebondissant, habillé de ses effets ; le joueur le célèbre.
+-- Révélation de la capture (T-404, 2026-12-05, P2 ; cinématique vue par l'animal, P1) : mise en scène jouée par le
+-- contrôleur Saut entre l'atterrissage et le fondu du retour, d'après la planche Claude Design « Révélation de la
+-- capture ».
+--   1. Approche : la caméra est dans les yeux de l'animal (à sa hauteur) qui marche vers le joueur effrayé (pose et
+--      visage), bords de l'écran de la couleur de la rareté ; plus l'animal est rare, plus il prend son temps.
+--   2. Apparition : coupe sur la scène vue de côté ; l'animal bondit devant le joueur, rassuré, qui le célèbre.
 --   3. Carte en bas de l'écran (EcranRevelation) : rareté, nom, mutation, taille, revenu, « Nouveau ! ».
 --   4. Deuxième temps, s'il a une mutation ou une taille (ampleur la plus forte des deux, un secret = grande) :
 --      petite = éclat ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris,
 --      rayons, l'animal grandit jusqu'à sa taille, fanfare, musique baissée, bannière d'annonce.
---   5. Fin : l'animal rapetisse et file vers le joueur (le sac à dos).
+--   5. Fin : le joueur récupère l'animal : il rapetisse et file vers lui (le serveur l'a déjà mis dans son enclos).
 -- Un animal déjà dans l'index peut être passé (bouton Passer) : on saute directement à la fin.
--- La capture vient du tirage du serveur (T-304) ; en attendant, Saut en tire une factice dans Studio.
+-- La capture vient du tirage du serveur (T-304, service Capture), avec l'événement SautDepart.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -19,20 +21,18 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local RevConfig = require(Config:WaitForChild("Revelation"))
 local Index = require(Config:WaitForChild("Index"))
-local AnimauxConfig = require(Config:WaitForChild("Animaux"))
-local Mutations = require(Config:WaitForChild("Mutations"))
-local Tailles = require(Config:WaitForChild("Tailles"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Cinema = require(script.Parent.CinemaSaut)
+local Posture = require(script.Parent.Parent:WaitForChild("Posture"))
 local Sons = require(Config:WaitForChild("Sons"))
 
 local player = Players.LocalPlayer
 
 local HAUT = Vector3.yAxis
-local AVANT = Vector3.xAxis -- le couloir part vers +X : la caméra regarde le joueur et l'animal depuis l'avant
+local AVANT = Vector3.xAxis -- le couloir part vers +X : l'animal arrive de devant le joueur
 local BLANC = Color3.new(1, 1, 1)
 local NOIR = Color3.new(0, 0, 0)
 local AMPLEURS = { petite = 1, moyenne = 2, grande = 3 }
@@ -72,6 +72,7 @@ local titre: TextLabel
 local echelleTitre: UIScale
 local annonce: Frame
 local assombri: CanvasGroup
+local couleurAssombri: Color3 -- couleur d'origine des bords (grande ampleur) ; la vignette de rareté les reteinte
 local passerBouton: TextButton
 
 local passe = false -- le joueur a demandé à passer
@@ -115,7 +116,8 @@ local function texteSur(fond: Color3): Color3
 	return if lum < 0.45 then BLANC else NOIR
 end
 
-local function couleurFaisceau(rarete: string, t: number): Color3
+-- Couleur de la rareté ; celle du secret passe par ses couleurs au fil de t
+local function couleurVive(rarete: string, t: number): Color3
 	if rarete ~= "Secret" then
 		return couleurRarete(rarete)
 	end
@@ -237,16 +239,116 @@ local function musique(baissee: boolean)
 		volumeMusique = nil
 	end
 end
+-- Position des yeux de l'animal dans le repère de son pivot (Parts « Oeil… ») ; à défaut, haut de l'avant du corps
+local function yeux(modele: Model, boite: Vector3): Vector3
+	local pivot = modele:GetPivot()
+	local somme, n = Vector3.zero, 0
+	for _, p in modele:GetDescendants() do
+		if p:IsA("BasePart") and string.sub(p.Name, 1, 4) == "Oeil" then
+			somme += pivot:PointToObjectSpace(p.Position)
+			n += 1
+		end
+	end
+	return if n > 0 then somme / n else Vector3.new(0, boite.Y * 0.8, -boite.Z * 0.4)
+end
+
+-- Visage effrayé, jusqu'à l'appel de la fonction rendue. Tête dynamique : ses FaceControls, réappliqués à chaque
+-- image après l'Animator (son animation d'humeur sourit) ; tête classique : le décalque « face » est caché et un visage dessiné le remplace.
+local function visagePeur(char: Model): () -> ()
+	local tete = char:FindFirstChild("Head")
+	if not (tete and tete:IsA("BasePart")) then
+		return function() end
+	end
+	local controles = tete:FindFirstChildWhichIsA("FaceControls", true)
+	if controles then
+		local avant = {}
+		for nom in RevConfig.VISAGE_PEUR do
+			avant[nom] = (controles :: any)[nom]
+		end
+		local cnx = RunService.PreSimulation:Connect(function()
+			for nom, v in RevConfig.VISAGE_PEUR do
+				pcall(function()
+					(controles :: any)[nom] = v
+				end)
+			end
+		end)
+		return function()
+			cnx:Disconnect()
+			for nom, v in avant do
+				pcall(function()
+					(controles :: any)[nom] = v
+				end)
+			end
+		end
+	end
+	local decalque = tete:FindFirstChild("face")
+	local transparence = if decalque and decalque:IsA("Decal") then decalque.Transparency else nil
+	if decalque and decalque:IsA("Decal") then
+		decalque.Transparency = 1
+	end
+	local sg = Instance.new("SurfaceGui")
+	sg.Name = "VisagePeur"
+	sg.Face = Enum.NormalId.Front
+	sg.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+	sg.CanvasSize = Vector2.new(100, 100)
+	sg.LightInfluence = 1
+	local function forme(x, y, l, h, couleur: Color3, rond: boolean, rotation: number?): Frame
+		local f = Instance.new("Frame")
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.Position = UDim2.fromScale(x, y)
+		f.Size = UDim2.fromScale(l, h)
+		f.BackgroundColor3 = couleur
+		f.BorderSizePixel = 0
+		f.Rotation = rotation or 0
+		if rond then
+			local c = Instance.new("UICorner")
+			c.CornerRadius = UDim.new(0.5, 0)
+			c.Parent = f
+		end
+		f.Parent = sg
+		return f
+	end
+	local sombre = Color3.fromRGB(30, 20, 20)
+	for _, x in { 0.33, 0.67 } do
+		local oeil = forme(x, 0.42, 0.2, 0.25, BLANC, true)
+		local trait = Instance.new("UIStroke")
+		trait.Thickness = 2
+		trait.Color = sombre
+		trait.Parent = oeil
+		forme(x, 0.44, 0.07, 0.08, sombre, true)
+		forme(x, 0.24, 0.2, 0.045, sombre, false, if x < 0.5 then -22 else 22) -- sourcils levés au milieu
+	end
+	forme(0.5, 0.72, 0.2, 0.2, Color3.fromRGB(70, 20, 25), true) -- bouche ouverte
+	forme(0.86, 0.3, 0.07, 0.11, Color3.fromRGB(150, 215, 255), true) -- goutte de sueur
+	sg.Parent = tete
+	return function()
+		sg:Destroy()
+		if decalque and decalque:IsA("Decal") and transparence then
+			decalque.Transparency = transparence
+		end
+	end
+end
+
+-- Bords de l'écran teintés : couleur et opacité (0 : rien)
+local function vignette(couleur: Color3, opacite: number, duree: number)
+	for _, bord in assombri:GetChildren() do
+		if bord:IsA("Frame") then
+			tween(bord, duree, { BackgroundColor3 = couleur })
+		end
+	end
+	tween(assombri, duree, { GroupTransparency = 1 - opacite })
+end
 
 -- Mise en scène -------------------------------------------------------------------------------------------------
 
--- Joue la révélation de la capture à côté du personnage ; rend la main à la fin (le contrôleur Saut fait le fondu).
+-- Joue la révélation de la capture autour du personnage ; rend la main à la fin (le contrôleur Saut fait le fondu).
 -- La caméra doit être libre (Saut a retiré la sienne).
 function Revelation.jouer(capture: Capture, char: Model)
 	local hrp = char:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local hum = char:FindFirstChildOfClass("Humanoid")
+	local tete = char:FindFirstChild("Head") :: BasePart?
 	local modele = Habillage.creer(capture.espece, capture.mutation, capture.taille)
-	if not (hrp and hum and modele) then
+	if not (hrp and hum and tete and modele) then
 		if modele then
 			modele:Destroy()
 		end
@@ -262,49 +364,70 @@ function Revelation.jouer(capture: Capture, char: Model)
 	-- la grande ampleur fait grandir l'animal de l'échelle de sa zone jusqu'à sa taille
 	local echelleDebut = if niveau == 3 and tailleInfo.echelle > 1 then echelleFin / tailleInfo.echelle else echelleFin
 	local _, boite = modele:GetBoundingBox()
+	local oeil = yeux(modele, boite) * (echelleDebut / echelleFin)
+	boite *= echelleDebut / echelleFin -- taille de l'animal pendant l'approche et l'apparition
 	local demi = math.max(boite.X, boite.Z) / 2
 
-	-- Placement : du côté du couloir le plus dégagé, au sol ; la caméra les regarde depuis l'avant
+	-- Placement : l'animal arrive du côté du couloir le plus dégagé (devant le joueur, sauf au bout du couloir) et
+	-- s'arrête face à lui ; la caméra filmera ensuite la scène de côté
 	local objets: { Instance } = { modele }
 	local exclus = { char, modele }
 	local pieds = hrp.Position - HAUT * (hum.HipHeight + hrp.Size.Y / 2)
+	local versAnimal = if libre(hrp.Position, AVANT, 200, exclus) >= libre(hrp.Position, -AVANT, 200, exclus)
+		then AVANT
+		else -AVANT
+	hrp.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + versAnimal)
+	local arret = demi + RevConfig.APPROCHE_ARRET
+	local loin = math.min(
+		math.max(RevConfig.APPROCHE_DEPART, arret + 6) * math.max(1, echelleDebut / 2),
+		libre(hrp.Position, versAnimal, 400, exclus) - demi - 1
+	)
+	loin = math.max(loin, arret + 4)
+	local place = sol(pieds + versAnimal * arret, exclus)
+	local solDepart = sol(pieds + versAnimal * loin, exclus)
+	local face = CFrame.lookAt(place, Vector3.new(pieds.X, place.Y, pieds.Z))
 	local cote = if libre(hrp.Position, Vector3.zAxis, 40, exclus)
 			>= libre(hrp.Position, -Vector3.zAxis, 40, exclus)
 		then Vector3.zAxis
 		else -Vector3.zAxis
-	local ecart = math.min(RevConfig.ECART + demi, libre(hrp.Position, cote, 40, exclus) - demi - 1)
-	ecart = math.max(ecart, 3)
-	local place = sol(pieds + cote * ecart, exclus)
+	local versCam = (cote + versAnimal * RevConfig.CAMERA_BIAIS).Unit
 	local milieu = (pieds + place) / 2
-	local hauteurVue = math.max(2.5, boite.Y * 0.45)
-	local recul = math.max(RevConfig.CAMERA_RECUL, boite.Magnitude * 1.7 + ecart * 0.6)
-	local cible = milieu + HAUT * hauteurVue
-	local camDepuis = cible + AVANT * recul + HAUT * RevConfig.CAMERA_HAUTEUR
-	local face = CFrame.lookAt(place, place + Vector3.new(camDepuis.X - place.X, 0, camDepuis.Z - place.Z))
+	local recul = math.max(RevConfig.CAMERA_RECUL, boite.Magnitude * 1.7 + arret * 0.6)
+	local camDepuis = milieu + HAUT * math.max(2.5, boite.Y * 0.45) + versCam * recul + HAUT * RevConfig.CAMERA_HAUTEUR
 
-	-- Le joueur se tourne vers la caméra
-	local versCam = Vector3.new(camDepuis.X - hrp.Position.X, 0, camDepuis.Z - hrp.Position.Z)
-	if versCam.Magnitude > 0.1 then
-		hrp.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + versCam)
-	end
-
-	-- Caméra : glisse depuis sa place actuelle, puis suit l'état (rapprochement, focalisation sur l'animal)
+	-- Caméra : d'abord par les yeux de l'animal qui approche (pov), puis plan de la scène qui suit l'état
+	-- (rapprochement, focalisation sur l'animal)
 	local cam = workspace.CurrentCamera
 	cam.CameraType = Enum.CameraType.Scriptable
-	local camDepart = cam.CFrame
+	cam.FieldOfView = RevConfig.FOV_POV
+	local pov = true
+	local povPos = solDepart
+	local povPas = 0 -- phase de la marche (radians)
+	local povForce = 1 -- ampleur du balancement (tombe à l'arrêt)
 	local debutCam = os.clock()
+	local camDepart = cam.CFrame
 	local pres = 0 -- 0 : plan large ; 1 : rapproché sur l'animal
 	local presCible = 0
-	tween(cam, 0.5, { FieldOfView = RevConfig.FOV })
 	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function(dt)
+		if pov then
+			local vers = Vector3.new(pieds.X - povPos.X, 0, pieds.Z - povPos.Z)
+			local corps = CFrame.lookAt(povPos, povPos + (if vers.Magnitude > 0.01 then vers else -versAnimal))
+			local amp = oeil.Y * RevConfig.BALANCEMENT * povForce
+			local depuis = corps:PointToWorldSpace(
+				Vector3.new(math.sin(povPas / 2) * amp * 0.6, oeil.Y + math.abs(math.sin(povPas)) * amp, oeil.Z)
+			)
+			local roulis = math.rad(RevConfig.ROULIS) * math.sin(povPas / 2) * povForce
+			cam.CFrame = CFrame.lookAt(depuis, tete.Position) * CFrame.Angles(0, 0, roulis) * Cinema.secousseCF()
+			return
+		end
 		pres += (presCible - pres) * math.min(1, dt * 4)
 		-- le cadrage suit la taille actuelle de l'animal (il grandit pendant la grande ampleur)
-		local k = (if modele.Parent then modele:GetScale() else echelleDebut) / echelleFin
-		local reculK = math.max(RevConfig.CAMERA_RECUL, boite.Magnitude * k * 1.7 + ecart * 0.6)
+		local k = (if modele.Parent then modele:GetScale() else echelleDebut) / echelleDebut
+		local reculK = math.max(RevConfig.CAMERA_RECUL, boite.Magnitude * k * 1.7 + arret * 0.6)
 		local large = milieu + HAUT * math.max(2.5, boite.Y * k * 0.45)
 		local vise = large:Lerp(place + HAUT * boite.Y * 0.5 * k, pres)
 		local r = reculK * (1 + (RevConfig.CAMERA_PRES - 1) * pres)
-		local depuis = vise + (AVANT * recul + HAUT * RevConfig.CAMERA_HAUTEUR).Unit * r
+		local depuis = vise + (versCam * recul + HAUT * RevConfig.CAMERA_HAUTEUR).Unit * r
 		local voulu = CFrame.lookAt(depuis, vise)
 		local a = lisse((os.clock() - debutCam) / 0.5)
 		cam.CFrame = camDepart:Lerp(voulu, a) * Cinema.secousseCF()
@@ -328,6 +451,14 @@ function Revelation.jouer(capture: Capture, char: Model)
 		end)
 	end
 
+	-- Le joueur a peur : recule les bras devant le visage, tremble, visage effrayé
+	Posture.poser(char, RevConfig.POSE_PEUR, RevConfig.TREMBLEMENT)
+	local finVisage = visagePeur(char)
+	local function rassurer()
+		Posture.remettre(char)
+		finVisage()
+	end
+
 	-- Temps de l'animal : rebond, tour sur lui-même, échelle
 	local angle = 0
 	local hop = 0
@@ -335,61 +466,58 @@ function Revelation.jouer(capture: Capture, char: Model)
 		modele:PivotTo(face * CFrame.new(0, hop, 0) * CFrame.Angles(0, angle, 0))
 	end
 
-	local faisceau: Part? = nil
-	local function finFaisceau()
-		if faisceau then
-			local f = faisceau
-			faisceau = nil
-			tween(f, 0.3, { Transparency = 1, Size = Vector3.new(0.2, f.Size.Y, 0.2) }).Completed:Once(function()
-				f:Destroy()
-			end)
-		end
-	end
-
-	local passeTot = false
 	repeat -- bloc qu'on quitte dès que le joueur passe
-		-- 1. Attente : faisceau
-		local attente = (RevConfig.RARETES[rarete] or RevConfig.RARETES.Commun).attente
-		local largeur = math.max(2, demi * 1.4)
-		local f = Instance.new("Part")
-		f.Name = "FaisceauRevelation"
-		f.Anchored = true
-		f.CanCollide = false
-		f.CanQuery = false
-		f.CastShadow = false
-		f.Material = Enum.Material.Neon
-		f.Shape = Enum.PartType.Cylinder
-		f.Color = couleurFaisceau(rarete, 0)
-		f.Transparency = 0.25
-		f.Size = Vector3.new(80, 0.3, 0.3)
-		f.CFrame = CFrame.new(place + HAUT * 40) * CFrame.Angles(0, 0, math.pi / 2)
-		f.Parent = workspace
-		faisceau = f
-		table.insert(objets, f)
-		tween(f, attente, { Size = Vector3.new(80, largeur, largeur) }, Enum.EasingStyle.Sine)
-		Cinema.onde(place + HAUT * 0.2, largeur * 2.5, attente, f.Color, 0.4)
-		local debut = os.clock()
-		local cnxCouleur = RunService.Heartbeat:Connect(function()
-			if faisceau then
-				local t = os.clock() - debut
-				faisceau.Color = couleurFaisceau(rarete, t)
-				faisceau.Transparency = 0.25 + 0.15 * math.sin(t * 14)
+		-- 1. Approche, vue par les yeux de l'animal : il marche vers le joueur et ralentit en arrivant. Plus il est
+		-- rare, plus il prend son temps ; plus il est grand, plus ses pas sont lents et lourds.
+		local approche = (RevConfig.RARETES[rarete] or RevConfig.RARETES.Commun).approche
+		Cinema.bandes(true, 0.3)
+		Cinema.flash(0.3, 0.2, couleurRarete(rarete))
+		vignette(couleurVive(rarete, 0), RevConfig.VIGNETTE, 0.3)
+		local frequence = RevConfig.PAS / math.sqrt(math.max(echelleDebut, 0.5))
+		local lourd = echelleDebut >= RevConfig.PAS_LOURD
+		local dernierPas = 0
+		local d0 = os.clock()
+		while not passe do
+			local t = os.clock() - d0
+			local a = t / approche
+			if a >= 1 then
+				break
 			end
-		end)
-		passeTot = attendre(attente)
-		cnxCouleur:Disconnect()
-		if passeTot then
+			local avance = TweenService:GetValue(a, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+			povPos = solDepart:Lerp(place, avance)
+			povForce = 1 - a ^ 3
+			povPas = t * frequence * 2 * math.pi
+			if rarete == "Secret" then
+				vignette(couleurVive(rarete, t), RevConfig.VIGNETTE, 0)
+			end
+			local pas = math.floor(t * frequence * 2)
+			if pas > dernierPas then
+				dernierPas = pas
+				if lourd then
+					Cinema.secousse(math.min(1, RevConfig.SECOUSSE_PAS * echelleDebut) * povForce)
+					Cinema.poussiere(povPos, 6, 6)
+				end
+			end
+			task.wait()
+		end
+		pov = false
+		if passe then
 			break
 		end
 
-		-- 2. Apparition : rebond hors du faisceau
-		modele:ScaleTo(echelleDebut * 0.05)
+		-- 2. Apparition : coupe sur la scène de côté ; l'animal bondit devant le joueur, rassuré, qui le célèbre
+		rassurer()
+		Cinema.bandes(false, 0.3)
+		cam.FieldOfView = RevConfig.FOV
+		camDepart = cam.CFrame
+		debutCam = os.clock() - 1 -- coupe franche, sans glissé
+		vignette(couleurVive(rarete, 0), RevConfig.VIGNETTE * 0.6, 0.4)
+		modele:ScaleTo(echelleDebut)
 		hop = 0
 		poser()
 		modele.Parent = workspace
-		finFaisceau()
 		Cinema.flash(0.45, 0.25, couleurRarete(rarete))
-		Cinema.eclats(place + HAUT, 12, 16, couleurFaisceau(rarete, 0), Enum.Material.Neon)
+		Cinema.eclats(place + HAUT, 12, 16, couleurVive(rarete, 0), Enum.Material.Neon)
 		Cinema.son("SautImpulsion", 0.8, 1.3)
 		local anim = (ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animations")):FindFirstChild(
 			"celebration_record"
@@ -401,18 +529,15 @@ function Revelation.jouer(capture: Capture, char: Model)
 			piste.Priority = Enum.AnimationPriority.Action
 			piste:Play(0.15)
 		end
-		local d0 = os.clock()
+		local dHop = os.clock()
 		local hauteurBond = math.max(2, boite.Y * 0.5)
-		while os.clock() - d0 < RevConfig.APPARITION and not passe do
-			local a = (os.clock() - d0) / RevConfig.APPARITION
-			local s = TweenService:GetValue(a, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-			modele:ScaleTo(math.max(0.01, echelleDebut * s))
+		while os.clock() - dHop < RevConfig.APPARITION and not passe do
+			local a = (os.clock() - dHop) / RevConfig.APPARITION
 			hop = 4 * a * (1 - a) * hauteurBond
 			poser()
 			task.wait()
 		end
 		hop = 0
-		modele:ScaleTo(echelleDebut)
 		poser()
 		Cinema.poussiere(place, 18, 10)
 		if passe then
@@ -461,7 +586,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		presCible = 1
 		if niveau == 3 then
 			-- Grande : bords assombris, image plus dure, rayons, l'animal grandit, fanfare, annonce
-			tween(assombri, 0.5, { GroupTransparency = 1 - RevConfig.ASSOMBRI })
+			vignette(couleurAssombri, RevConfig.ASSOMBRI, 0.5)
 			Cinema.couleurs(0.25, 0.15, -0.05, 0.5)
 			musique(true)
 			jouerSon("Record", 0.9)
@@ -556,7 +681,15 @@ function Revelation.jouer(capture: Capture, char: Model)
 		cnxPasser:Disconnect()
 	end
 	passerBouton.Visible = false
-	finFaisceau()
+	if pov then
+		-- passé pendant l'approche : fin de la vue de l'animal
+		pov = false
+		Cinema.bandes(false, 0.2)
+		cam.FieldOfView = RevConfig.FOV
+		camDepart = cam.CFrame
+		debutCam = os.clock() - 1
+	end
+	rassurer()
 	musique(false)
 	presCible = 0
 	tween(assombri, 0.3, { GroupTransparency = 1 })
@@ -606,34 +739,6 @@ function Revelation.arreter()
 	passe = true
 end
 
--- Capture factice (Studio seulement, en attendant le tirage du serveur, T-304) : une espèce de la zone, une mutation
--- et une taille tirées plus souvent que dans le jeu pour voir les trois ampleurs
-function Revelation.captureFactice(zone: number, sous: number): Capture?
-	local especes = {}
-	for _, m in ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animaux"):GetChildren() do
-		if m:GetAttribute("Zone") == zone then
-			table.insert(especes, m)
-		end
-	end
-	if #especes == 0 then
-		return nil
-	end
-	local modele = especes[math.random(#especes)]
-	local mutation = if math.random() < 0.5 then Mutations.LISTE[math.random(#Mutations.LISTE)].id else nil
-	local taille = if math.random() < 0.4 then Tailles.LISTE[math.random(#Tailles.LISTE)].id else nil
-	local s = 3 * (zone - 1) + sous
-	local revenu = AnimauxConfig.REVENU_DEPART * AnimauxConfig.CROISSANCE_SOUS_ZONE ^ (s - 1)
-	local m = Habillage.mutation(mutation)
-	revenu *= (if m then m.valeur else 1) * Habillage.taille(taille).valeur
-	return {
-		espece = modele.Name,
-		mutation = mutation,
-		taille = taille,
-		revenu = revenu,
-		nouveau = math.random() < 0.5,
-	}
-end
-
 function Revelation.demarrer()
 	gui = Interface.ecran("EcranRevelation")
 	local groupe = gui:WaitForChild("Groupe") :: Frame
@@ -645,6 +750,8 @@ function Revelation.demarrer()
 	echelleTitre = titre:WaitForChild("Echelle") :: UIScale
 	annonce = gui:WaitForChild("Annonce") :: Frame
 	assombri = gui:WaitForChild("Assombri") :: CanvasGroup
+	local bord = assombri:FindFirstChildWhichIsA("Frame")
+	couleurAssombri = if bord then bord.BackgroundColor3 else NOIR
 	cacherTout()
 end
 

@@ -12,12 +12,16 @@ local SautConfig = require(Config:WaitForChild("Saut"))
 local RevelationConfig = require(Config:WaitForChild("Revelation"))
 local Squat = require(Config:WaitForChild("Squat"))
 local Sons = require(Config:WaitForChild("Sons"))
+local Textes = require(Config:WaitForChild("Textes"))
 local EffetsConfig = require(Config:WaitForChild("Effets"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Effets = require(Shared:WaitForChild("Util"):WaitForChild("Effets"))
 local Donnees = require(script.Parent.Donnees)
 local Personnage = require(script.Parent.Personnage)
+local Capture = require(script.Parent.Capture)
+local Chaussures = require(script.Parent.Chaussures)
+local Enclos = require(script.Parent.Enclos)
 
 local Saut = {}
 
@@ -56,7 +60,7 @@ local function surLancer(player: Player)
 	local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local aire = Map.premier("AireSaut") :: BasePart?
 	local distance = Saut.distanceDe(player)
-	local arrivee = Map.atterrissage(distance) -- T-304 : tirer l'animal de la sous-zone (2e valeur renvoyée)
+	local arrivee, sousZone = Map.atterrissage(distance)
 	local ecart = hrp and aire and aire.CFrame:PointToObjectSpace(hrp.Position)
 	if
 		not (char and ecart and arrivee and aire)
@@ -69,7 +73,12 @@ local function surLancer(player: Player)
 
 	enSaut[player] = true
 	player:SetAttribute("EnSaut", true)
-	Remotes.SautDepart:FireClient(player, arrivee, distance)
+	-- L'animal est tiré et rangé dès le lancer (T-304) : un joueur qui part en plein vol le garde
+	local capture = Capture.attraper(player, sousZone, Chaussures.numero(player))
+	if capture then
+		Enclos.ajouter(player, capture)
+	end
+	Remotes.SautDepart:FireClient(player, arrivee, distance, capture)
 
 	local vol = SautConfig.dureeVol(distance)
 	local charge = SautConfig.dureeCharge()
@@ -84,6 +93,9 @@ local function surLancer(player: Player)
 		end
 		local echelle = math.clamp(distance / 200, EffetsConfig.SABLE_ECHELLE_MIN, EffetsConfig.SABLE_ECHELLE_MAX)
 		jouerSon(Effets.jouer("Sable", arrivee, echelle), Sons.Atterrissage, 1.5)
+		if not capture and player.Parent then
+			Remotes.Notif:FireClient(player, Textes.CAPTURE_RATEE)
+		end
 	end)
 	-- Le joueur revient seul au spawn après le fondu ; filet : s'il est encore dans le couloir sans avoir relancé,
 	-- le serveur l'y ramène

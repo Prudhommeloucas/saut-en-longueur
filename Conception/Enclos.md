@@ -7,7 +7,7 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 - Cinq enclos côte à côte au spawn, un par joueur : les serveurs sont de 5 joueurs. Chacun reçoit à son arrivée l'enclos libre de plus petit numéro, et le rend en partant.
 - Haut dans le ciel au-dessus de l'enclos, un panneau flottant : l'avatar du joueur dans un rond cerné de noir, son pseudo dessous, puis le revenu par seconde des animaux de l'enclos. Rien au-dessus d'un enclos libre.
 
-Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Reste, après la capture (T-304) : sac à dos, pose des animaux, revenus, hors ligne, vente.
+Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Fait le 2026-12-05 (P1, avec T-304) : un animal attrapé va **tout seul dans l'enclos** s'il reste une place (sinon dans le sac à dos), sauvegardé, posé au hasard sur le sol, et le panneau montre le revenu par seconde. Reste : poser et retirer depuis le sac à dos, revenus versés, hors ligne, vente.
 
 ## Sac à dos
 

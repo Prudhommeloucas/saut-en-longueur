@@ -56,6 +56,8 @@ return {
 	ENCLOS_DEJA_MAX = "Ton enclos est déjà au niveau maximal.",
 	ENCLOS_PAS_A_TOI = "Ce n'est pas ton enclos.",
 	ENCLOS_AUCUN = "Plus d'enclos libre sur ce serveur.",
+	ENCLOS_PLEIN = "Ton enclos est plein : l'animal va dans ton sac à dos.",
+	CAPTURE_RATEE = "Tes chaussures ne tiennent pas : rien attrapé !", -- chaussures en retard sur la sous-zone (T-304)
 	CHAUSSURES_TITRE = "CHAUSSURES", -- écran du stand de chaussures (T-306)
 	CHAUSSURES_ZONE = "Zone %d-%d",
 	CHAUSSURES_PRIX = "%s",

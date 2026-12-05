@@ -33,8 +33,8 @@ Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ord
 | Donnees | Chargement, sauvegarde, migrations : **fait** (T-301, 2026-12-02), repris du jeu terminé de KHALDI ([[Sauvegarde]]). Pour les autres services : `donnees`, `estCharge`, `auChargement`, `sauvegarderAsync` |
 | Squat | Postes, répétitions, bonus, niveaux, charges ([[Entraînement]]) |
 | Saut | Puissance choisie, bonus de jauge, distance, sous-zone d'atterrissage, retour au spawn ([[Saut]]) |
-| Capture | Tirage de l'espèce, de la mutation et de la taille ([[Animaux]]) |
-| Enclos | Attribution des cinq enclos, niveaux et améliorations, clôture (module serveur `Clotures`) : **fait** (T-305, 2026-12-02). À venir : sac à dos, pose dans l'enclos, revenus, hors ligne, vente ([[Enclos]]). Pour les autres services : `Enclos.numero`, `niveau`, `places`, `sol` |
+| Capture | Tirage de l'espèce, de la mutation et de la taille ([[Animaux]]) : **fait** (T-304, 2026-12-05), appelé par `Saut` au lancer. `Capture.tirer(zone, sous, paire, rnd)` (pur, testable), `Capture.revenu(animal)`, `Capture.attraper(player, sousZone, paire)` |
+| Enclos | Attribution des cinq enclos, niveaux et améliorations, clôture (module serveur `Clotures`) : **fait** (T-305, 2026-12-02). Pose de l'animal attrapé : **faite** (2026-12-05, `Enclos.ajouter`). À venir : pose depuis le sac à dos, revenus, hors ligne, vente ([[Enclos]]). Pour les autres services : `Enclos.numero`, `niveau`, `places`, `sol`, `ajouter` |
 | Chaussures | Achat et port des paires au stand de son enclos : **fait** (T-306, partie chaussures, 2026-12-02). Contrôleur client `Chaussures` : stands des autres enclos masqués, écran `EcranChaussures` ouvert sur l'anneau. Pour les autres services : `Chaussures.portee`, `numero` (pour le tirage, T-304) |
 | Boutique | Charges (les chaussures ont leur service, les améliorations d'enclos se font au panneau, service Enclos). Le service hérité `Boutique` ne gère plus que propulseur, tenue et matériel |
 | Index | Pages et bonus |
@@ -80,7 +80,7 @@ index {zone = {espece = true}}, passes, recusTraites, reglages,
 statistiques, derniereConnexion
 ```
 
-`chaussures` est en place (T-306) : `possede[id] = true`, `porte = id`, paire de départ offerte par le modèle de profil.
+`animaux` est en place (T-304, T-305) : liste de `{ espece, mutation, taille, dansEnclos }` ; le revenu se recalcule (`Capture.revenu`). `chaussures` est en place (T-306) : `possede[id] = true`, `porte = id`, paire de départ offerte par le modèle de profil.
 
 Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie (`Donnees.sauvegarderAsync`, [[Monétisation]]).
 

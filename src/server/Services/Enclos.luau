@@ -6,7 +6,10 @@
 --   - Le panneau en bois « PanneauAgrandir » devant l'enclos est affiché côté joueur (contrôleur Enclos) : son bouton
 --     vert envoie l'événement « AmeliorerEnclos », qui achète le niveau suivant.
 --   - Le panneau flottant « Panneau », haut dans le ciel, montre l'avatar, le pseudo et le revenu par seconde.
--- Reste pour T-305 après la capture (T-304) : pose des animaux, revenus, hors ligne, vente.
+--   - Pose (T-305, avec la capture T-304) : un animal attrapé va dans l'enclos s'il reste une place, sinon dans le
+--     sac à dos (profil : animaux = { { espece, mutation, taille, dansEnclos } }). Les animaux de l'enclos sont posés
+--     habillés (Util/HabillageAnimal) dans un dossier « Animaux » du Model de l'enclos, au hasard sur le « Sol ».
+-- Reste pour T-305 : revenus versés, hors ligne, vente, pose depuis le sac à dos.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -17,6 +20,8 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Effets = require(Shared:WaitForChild("Util"):WaitForChild("Effets"))
+local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
+local Capture = require(script.Parent.Capture)
 local Donnees = require(script.Parent.Donnees)
 local Clotures = require(script.Parent.Parent:WaitForChild("Clotures"))
 
@@ -185,10 +190,45 @@ local function afficherFlottant(f: Fiche)
 end
 
 -- Met l'enclos dans l'état de son propriétaire (ou de départ s'il est libre)
+-- Animaux de l'enclos du propriétaire, posés au hasard sur le sol ; compte et revenu par seconde
+local function poserAnimaux(f: Fiche)
+	local ancien = f.modele:FindFirstChild("Animaux")
+	if ancien then
+		ancien:Destroy()
+	end
+	local player = f.proprietaire
+	local data = player and Donnees.donnees(player)
+	if not (player and data) then
+		return
+	end
+	local dossier = Instance.new("Folder")
+	dossier.Name = "Animaux"
+	local nombre, revenu = 0, 0
+	local dessus = f.sol.CFrame * CFrame.new(0, f.sol.Size.Y / 2, 0)
+	local mx = math.max(0, f.sol.Size.X / 2 - Config.MARGE_ANIMAUX)
+	local mz = math.max(0, f.sol.Size.Z / 2 - Config.MARGE_ANIMAUX)
+	for _, a in data.animaux do
+		if a.dansEnclos then
+			nombre += 1
+			revenu += Capture.revenu(a)
+			local m = Habillage.creer(a.espece, a.mutation, a.taille)
+			if m then
+				local x, z = (math.random() * 2 - 1) * mx, (math.random() * 2 - 1) * mz
+				m:PivotTo(dessus * CFrame.new(x, 0, z) * CFrame.Angles(0, math.random() * 2 * math.pi, 0))
+				m.Parent = dossier
+			end
+		end
+	end
+	dossier.Parent = f.modele
+	player:SetAttribute("AnimauxEnclos", nombre)
+	player:SetAttribute("RevenuParSeconde", revenu)
+end
+
 local function appliquer(f: Fiche)
 	local player = f.proprietaire
 	local niveau = niveauDe(player)
 	construire(f, niveau)
+	poserAnimaux(f)
 	afficherFlottant(f)
 	f.modele:SetAttribute("Proprietaire", if player then player.UserId else nil)
 	f.modele:SetAttribute("Niveau", niveau)
@@ -196,9 +236,6 @@ local function appliquer(f: Fiche)
 		player:SetAttribute("Enclos", f.numero)
 		player:SetAttribute("NiveauEnclos", niveau)
 		player:SetAttribute("PlacesEnclos", Config.NIVEAUX[niveau].places)
-		if player:GetAttribute("AnimauxEnclos") == nil then
-			player:SetAttribute("AnimauxEnclos", 0)
-		end
 	end
 end
 
@@ -272,6 +309,28 @@ function Enclos.ameliorer(player: Player)
 end
 
 ---------------------------------------------------------------- Pour les autres services
+
+-- Animal attrapé (service Capture) : dans l'enclos s'il reste une place, sinon dans le sac à dos
+function Enclos.ajouter(player: Player, a: Capture.Animal)
+	local data = Donnees.donnees(player)
+	if not data then
+		return
+	end
+	local dans = 0
+	for _, x in data.animaux do
+		if x.dansEnclos then
+			dans += 1
+		end
+	end
+	local dansEnclos = dans < Enclos.places(player)
+	table.insert(data.animaux, { espece = a.espece, mutation = a.mutation, taille = a.taille, dansEnclos = dansEnclos })
+	local f = parJoueur[player]
+	if dansEnclos and f then
+		poserAnimaux(f)
+	elseif not dansEnclos then
+		Remotes.Notif:FireClient(player, Textes.ENCLOS_PLEIN)
+	end
+end
 
 -- Numéro de l'enclos du joueur (nil s'il n'en a pas)
 function Enclos.numero(player: Player): number?
