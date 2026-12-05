@@ -84,7 +84,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-617 Zone 17 (décor du biome fait, P2, 2026-12-05)
 - [ ] T-618 Zone 18 (décor du biome fait, P2, 2026-12-05)
 - [ ] T-619 Zone 19 (décor du biome fait, P2, 2026-12-05)
-- [ ] T-620 Zone 20
+- [ ] T-620 Zone 20 (décor du biome fait, P2, 2026-12-05)
 - [ ] T-610 Rééquilibrage (sur les vingt zones)
 
 ## Phase 7 — Monétisation
