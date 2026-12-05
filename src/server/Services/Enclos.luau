@@ -204,7 +204,7 @@ local function etiquette(m: Model, revenu: number)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Revenu"
 	gui.Adornee = corps
-	gui.Size = UDim2.fromOffset(110, 30)
+	gui.Size = UDim2.fromScale(4, 1.1) -- en studs : plus petit de loin, pour ne pas recouvrir l'enclos
 	gui.StudsOffsetWorldSpace = Vector3.new(0, cf.Position.Y + taille.Y / 2 - corps.Position.Y + 1, 0)
 	gui.LightInfluence = 0
 	gui.MaxDistance = 90
