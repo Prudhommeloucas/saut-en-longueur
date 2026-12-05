@@ -45,7 +45,7 @@ Un sol d'une autre couleur à l'entrée du couloir. Le joueur qui y entre voit a
 
 ## Zones
 
-Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Tous les biomes restent **simples et naturels**, sans fantaisie (D-23). Le couloir descend en escalier, 3 studs par sous-zone : le joueur voit loin devant lui.
+Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Zones 11 à 20 fixées à T-107 (2026-12-05, P2, D-39) : fantaisie permise (D-29), du ciel jusqu'au cosmos, en suivant les charges de squat 31 à 60 ([[Entraînement]]) ; animaux, décor, chaussures et sons à T-611 à T-620. Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Tous les biomes restent **simples et naturels**, sans fantaisie (D-23). Le couloir descend en escalier, 3 studs par sous-zone : le joueur voit loin devant lui.
 
 Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleur de murs, une couleur d'accent) et **beaucoup de petits modèles** qui lui sont propres, pour qu'on le reconnaisse au premier coup d'œil, même en plein vol. Les modèles restent en cubes à studs, comme dans les captures.
 
@@ -60,7 +60,18 @@ Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleu
 | 7 | Jungle | vert vif / vert émeraude | terre brune, herbe dense | rouge fleur | palmiers, lianes, grandes feuilles, fleurs, cascades |
 | 8 | Marais | vert olive / kaki | boue, herbe olive | vert d'eau | roseaux, nénuphars, troncs morts, flaques |
 | 9 | Canyon | terre cuite / orange clair | roche rouge en strates | sable | piliers rocheux, arches, buissons secs, cactus bas |
-| 10 | Montagne | gris roche / gris clair | roche grise, neige au sommet | bleu glace | sapins, rochers, plaques de neige, petits cairns || Plus tard | Plage, prairie fleurie, toundra, grottes… | | | | |
+| 10 | Montagne | gris roche / gris clair | roche grise, neige au sommet | bleu glace | sapins, rochers, plaques de neige, petits cairns |
+| 11 | Nuages | blanc / bleu ciel | nuages en cubes | or | îles flottantes, arcs-en-ciel, montgolfières, plumes |
+| 12 | Bonbons | rose / crème | biscuit et glaçage | menthe | sucettes, beignets, cornets de glace, sucres d'orge |
+| 13 | Cristaux | violet / lilas | améthyste | cyan | géodes, prismes lumineux, stalagmites de quartz |
+| 14 | Orage | gris ardoise / bleu nuit | nuages noirs | jaune éclair | éclairs en Neon, paratonnerres, flaques, girouettes |
+| 15 | Forêt enchantée | vert mousse / turquoise | racines géantes | rose lumineux | champignons géants lumineux, lucioles, arbre-monde |
+| 16 | Royaume des géants | pierre / herbe | remparts | rouge | tours de château, bottes et épées géantes, ponts-levis |
+| 17 | Enfers de lave | noir / rouge sombre | obsidienne | orange vif | colonnes de lave, cristaux de feu, ossements de dragon |
+| 18 | Lune | gris lunaire / blanc | cratères | bleu pâle | cratères, drapeaux, fusées, satellites |
+| 19 | Planètes | ocre / rouge Mars | anneaux | violet | planètes en orbite, astéroïdes, comètes |
+| 20 | Galaxie | violet nuit / bleu profond | ciel étoilé | blanc étoile | nébuleuses, étoiles filantes, trou noir au bout |
+| Plus tard | Plage, prairie fleurie, toundra, grottes… | | | | |
 
 Beaucoup de détails, mais le jeu doit tourner sur téléphone : modèles réutilisés d'une sous-zone à l'autre, peu de pièces par modèle, et chargement par distance (`StreamingEnabled`) ; à vérifier dès la construction de la zone 1 (T-202).
 

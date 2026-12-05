@@ -44,9 +44,9 @@ Décisions prises, et questions encore ouvertes. N'importe quel poste peut écri
 | D-36 | 2026-12-04 | **Animaux réalistes à partir de la zone 5** : vraies proportions et vraies couleurs, en cubes à studs, yeux lisibles avec reflet, petit accessoire discret, pas de joues roses ; « le plus mignon possible mais surtout réaliste ». Les zones 1 à 4 gardent le style mignon pour l'instant. Zone 5 en forêt : Écureuil, Hérisson, Blaireau, Renard roux, Hibou grand-duc, Sanglier, Lynx, Ours brun, Cerf blanc (secret) ; les animaux des nuages iront dans une zone 11 à 20. Choix de Loucas (P2), [[Animaux]]. |
 | D-37 | 2026-12-04 | **Mutations Émeraude et Diamant adoptées** (idée de Loucas) : Émeraude 2 %, × 4 ; Diamant 0,1 %, × 15 ; sept mutations au lieu de cinq (complète D-18). Effets déjà construits (T-403). Choix de KHALDI (P1), [[Animaux]]. |
 | D-38 | 2026-12-05 | **Taille des animaux** : hauteur de base selon le rang (2,5 studs pour les rangs 1-2, bien plus petits que le joueur ; 5 pour 3-4, à sa hauteur ; 7,5 pour 5-6 ; 10 pour 7-8 ; 12 pour le secret), puis + 10 % par zone (`Config/Animaux.echelle`), puis la taille tirée. Modèles plus détaillés, pattes plus longues aux pieds visibles, cous en plusieurs blocs, articulés par Motor6D pour bouger dans l'enclos (T-408). Fait sur la zone 1, zones 2 à 10 à suivre. Choix de KHALDI (P1). |
+| D-39 | 2026-12-05 | **Biomes des zones 11 à 20** (T-107) : Nuages, Bonbons, Cristaux, Orage, Forêt enchantée, Royaume des géants, Enfers de lave, Lune, Planètes, Galaxie, dans cet ordre, du ciel au cosmos comme les charges de squat 31 à 60 ; colorimétrie et détails dans [[Map]]. Choix de Loucas (P2). |
 
 ## Questions ouvertes
 
 | Question | Proposition |
 | --- | --- |
-| Biomes des zones 11 à 20 (D-29, T-107) | Candidats de T-101 : nuages, bonbons, orage, cristaux, lune, galaxie ; à compléter jusqu'à dix |

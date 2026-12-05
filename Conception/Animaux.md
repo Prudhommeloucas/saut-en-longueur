@@ -20,7 +20,7 @@ Raretés dans l'ordre : Commun, Peu commun, Rare, Épique, Légendaire, Mythique
 
 ## Liste des espèces
 
-Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites en forêt (T-604), savane (T-605), jungle (T-606), marais (T-607), canyon (T-608) et montagne (T-609) le 2026-12-04 (P2), les animaux des nuages, des bonbons, de l'orage, des cristaux, de la lune et de la galaxie iront dans une zone de fantaisie (11 à 20, D-29). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
+Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites en forêt (T-604), savane (T-605), jungle (T-606), marais (T-607), canyon (T-608) et montagne (T-609) le 2026-12-04 (P2), les animaux des nuages, des bonbons, de l'orage, des cristaux, de la lune et de la galaxie iront dans les zones de fantaisie (D-29, D-39 : nuages en 11, bonbons en 12, cristaux en 13, orage en 14, lune en 18, galaxie en 20). 80 animaux et 10 secrets. Les identifiants (sans accents ni espaces) sont le nom écrit d'un seul tenant : `Poussin`, `Ane`, `LapinCornu`, `SerpentASonnette` ; ceux de la zone 1 sont déjà les noms des modèles dans `Assets.Animaux` ([[Contrats]], [[Registre des modèles]]) ; les noms anglais à la traduction (T-802).
 
 | Zone | Sous-zone 1 (rangs 1, 2, 3) | Sous-zone 2 (rangs 4, 5) | Sous-zone 3 (rangs 6, 7, 8) | Secret |
 | --- | --- | --- | --- | --- |

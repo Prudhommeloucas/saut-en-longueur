@@ -41,7 +41,7 @@ Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel
 
 - Un dossier `Decor` dans chaque `Map.Couloir.ZoneN` (pas au spawn), remplacé à chaque lancement de `99_placement.luau`. Il contient des Models nommés par leur type (`Cactus`, `Igloo`, `Cascade`…).
 - Attribut `Emplacement` sur chaque Model : `Sol` (sur le sol du couloir, le long des murs), `Corniche`, `Sommet` ou `Mur` (accroché à la face côté couloir).
-- Le biome d'une zone se lit sur l'attribut `Biome` du dossier `ZoneN` (`Plaine`, `Desert`, `Banquise`, `Volcan`, `Foret`, `Savane`, `Jungle`, `Marais`, `Canyon`, `Montagne`) ; le spawn n'a pas de décor.
+- Le biome d'une zone se lit sur l'attribut `Biome` du dossier `ZoneN` (`Plaine`, `Desert`, `Banquise`, `Volcan`, `Foret`, `Savane`, `Jungle`, `Marais`, `Canyon`, `Montagne` ; zones 11 à 20, D-39 : `Nuages`, `Bonbons`, `Cristaux`, `Orage`, `ForetEnchantee`, `RoyaumeGeants`, `EnfersLave`, `Lune`, `Planetes`, `Galaxie`) ; le spawn n'a pas de décor.
 - `ServerStorage.Decor.<Biome>` : une variante de chaque modèle, avec l'attribut `Type` (`Arbre`, `Decor`, `Petit`, `Mur`).
 - Toutes les Parts sont ancrées, sans collision ni requête (`CanCollide`, `CanTouch`, `CanQuery` à faux). Le pivot de chaque modèle est au sol, au centre du pied.
 
