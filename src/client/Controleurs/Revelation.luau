@@ -10,7 +10,7 @@
 --   4. Deuxième temps, s'il a une mutation ou une taille (ampleur la plus forte des deux, un secret = grande) :
 --      petite = éclat ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris,
 --      rayons, l'animal grandit jusqu'à sa taille, fanfare, musique baissée, bannière d'annonce.
---   5. Fin : l'animal seul à l'écran, son revenu au-dessus de la tête (le serveur l'a déjà mis dans l'enclos) ; un clic
+--   5. Fin : l'animal seul à l'écran, son revenu au-dessus de la tête (le serveur l'a déjà mis dans le sac à dos) ; un clic
 --      ou 7 s, et retour au spawn.
 -- Un animal déjà eu avec la même mutation et la même taille peut être passé (bouton Passer) : retour direct.
 -- La capture vient du tirage du serveur (T-304, service Capture), avec l'événement SautDepart.
