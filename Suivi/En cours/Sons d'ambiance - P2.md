@@ -1,0 +1,22 @@
+---
+qui: P2
+prenom: Loucas
+etat: en cours
+debut: 2026-12-05
+tache: T-601 à T-609 (partie sons d'ambiance)
+---
+
+# Sons d'ambiance des zones 2 à 10
+
+## Tâche
+
+Partie « sons d'ambiance » de T-601 à T-609 : une ambiance en boucle par biome (`ambiance_<biome>`), entendue quand le joueur est dans la zone, pendant le vol et à l'atterrissage, avec un fondu d'une zone à l'autre.
+
+## Ce que la tâche touche
+
+- Dépôt : `src/client/Controleurs/Ambiance.luau` (nouveau), `src/shared/Config/Ambiance.luau` (nouveau), `src/client/init.client.luau` (une ligne) ; notes `Réalisation/Sons et musique.md`, `Suivi/Registre/Registre des sons.md`, `Réalisation/Contrats.md`, `Réalisation/Architecture du code.md`.
+- Studio : rien de construit (les sons sont créés par le code dans `SoundService`, groupe `Ambiance`).
+
+## Notes
+
+L'ambiance de la plaine (zone 1 et spawn) reste à T-406 ; le contrôleur la prendra si elle est renseignée dans `Config/Ambiance`.
