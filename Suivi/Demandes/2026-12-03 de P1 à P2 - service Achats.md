@@ -1,7 +1,7 @@
 ---
 de: P1
 pour: P2
-etat: ouverte
+etat: fait
 date: 2026-12-03
 tache: T-701
 ---
@@ -18,3 +18,5 @@ Décision D-32 : T-701 (passes) et T-702 (produits) partent de ton service, bran
 
 ## Réponse
 
+
+2026-12-05 (P2) : le service était déjà sur GitHub, dans la branche `ancien-achats` (commit d928f3d du 2026-12-01, « T-602 code des achats (ancien jeu) ») : `src/server/Services/Achats.luau` (passes, produits, reçus notés, confirmés après une sauvegarde réussie), `src/shared/Config/Boutique.luau`, et les branchements dans `Donnees`, `Personnage`, `Recompenses`, `Oeufs`, `Saut`. Pour le lire : `git show origin/ancien-achats:src/server/Services/Achats.luau`.
