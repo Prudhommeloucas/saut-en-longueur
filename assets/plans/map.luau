@@ -36,6 +36,10 @@
 -- Puis (d'après les retouches de KHALDI dans Studio) : stands de chaussures reculés de 9 vers l'enclos et
 -- tournés vers -Z (le poste de squat), stand de vente déplacé et tourné vers -X ; le « Sol » des enclos
 -- devient invisible et sans collision (on voit le sol du spawn), mais reste le repère du code.
+--
+-- T-204 (2026-12-05) : couloir allongé à 20 zones, biomes 11 à 20 de D-39 (fantaisie permise, D-29).
+-- Mode « zones seules » (ZONES_SEULES) : ne reconstruit que le sol, les murs et les sous-zones des zones
+-- demandées, dans leur dossier existant, sans toucher au reste de la map ni à leur dossier Decor.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -45,7 +49,10 @@ local CASE = 4 -- côté d'une case du damier, en studs
 
 local ZONE = 180 -- longueur d'une zone
 local SOUS_ZONE = 60 -- longueur d'une sous-zone (trois par zone)
-local NB_ZONES = 10
+local NB_ZONES = 20
+-- nil : toute la map est reconstruite. { de, a } : seules ces zones le sont (ex. { 10, 20 } pour T-204 :
+-- la zone 10 perd son mur du fond, les zones 11 à 20 sont ajoutées).
+local ZONES_SEULES = nil
 local L_SPAWN = 150 -- longueur du spawn (en X, le long du couloir)
 local W_SPAWN = 300 -- largeur du spawn (en Z, le long des enclos)
 local AIRE = 10 -- longueur de l'aire de saut, entre le bord du spawn (X = L_SPAWN) et le couloir
@@ -94,6 +101,17 @@ local BIOMES = {
 	{ "Marais", "#6b7d3a", "#7a8c46", "#4f4a2e", "#5d7a2e" },
 	{ "Canyon", "#d2733f", "#de8450", "#a8522b", "#d49058" },
 	{ "Montagne", "#8d8d8d", "#a0a0a0", "#6a6a6a", "#f2f6fa" },
+	-- Zones 11 à 20 (T-107, D-39) : fantaisie, du ciel au cosmos
+	{ "Nuages", "#ffffff", "#d6ecff", "#bcdcff", "#ffffff", "#a6cff7" },
+	{ "Bonbons", "#ff9ccf", "#fff0d8", "#c98a4f", "#fff4fa", "#b5773f", "#ffc4e2" },
+	{ "Cristaux", "#9b5de5", "#c3a6f0", "#6a3fb5", "#d8c8ff" },
+	{ "Orage", "#4a5568", "#2c3e66", "#2a2f3a", "#5a6275" },
+	{ "ForetEnchantee", "#3a8f6a", "#3fc1b0", "#5a3a28", "#2f9d78" },
+	{ "RoyaumeGeants", "#a9a9a0", "#58b847", "#8a8478", "#4caf3d" },
+	{ "EnfersLave", "#1c1a1c", "#6b1414", "#141016", "#2a1e22" },
+	{ "Lune", "#b8b8bc", "#e4e4e8", "#8c8c92", "#d0d0d6" },
+	{ "Planetes", "#c98a4a", "#c4502c", "#7a3a2a", "#d9a060" },
+	{ "Galaxie", "#2a1a4a", "#1a2a6a", "#140f2e", "#3a2a6a" },
 }
 
 local BLANC = rgb("#ffffff")
@@ -279,14 +297,20 @@ local function couleurs(b)
 	return rgb(b[2]), rgb(b[3]), rgb(b[4]), rgb(b[5]), b[6] and rgb(b[6]), b[7] and rgb(b[7])
 end
 
-local ancienne = workspace:FindFirstChild("Map")
-if ancienne then
-	ancienne:Destroy()
+local map
+if ZONES_SEULES then
+	map =
+		assert(workspace:FindFirstChild("Map"), "Workspace.Map absente : lancer le script entier (ZONES_SEULES = nil)")
+else
+	local ancienne = workspace:FindFirstChild("Map")
+	if ancienne then
+		ancienne:Destroy()
+	end
+	map = dossier(workspace, "Map")
 end
-local map = dossier(workspace, "Map")
 
 ----------------------------------------------------------------- Spawn (surélevé)
-do
+if not ZONES_SEULES then
 	local spawn = Instance.new("Folder")
 	spawn.Name = "Spawn"
 	local plaine = BIOMES[1]
@@ -335,7 +359,7 @@ end
 task.wait()
 
 ----------------------------------------------------------------- Enclos (sur le spawn)
-do
+if not ZONES_SEULES then
 	local enclosDossier = Instance.new("Folder")
 	enclosDossier.Name = "Enclos"
 	local cBois = PAL.boisCloture
@@ -404,7 +428,7 @@ end
 task.wait()
 
 ----------------------------------------------------------------- Stand de vente
-do
+if not ZONES_SEULES then
 	local stands = Instance.new("Folder")
 	stands.Name = "Stands"
 	local sv = Instance.new("Model")
@@ -419,11 +443,26 @@ end
 task.wait()
 
 ----------------------------------------------------------------- Couloir en escalier (une marche par zone)
-local couloir = dossier(map, "Couloir")
-for n = 1, NB_ZONES do
+local couloir = (ZONES_SEULES and map:FindFirstChild("Couloir")) or dossier(map, "Couloir")
+local premiere, derniere = 1, NB_ZONES
+if ZONES_SEULES then
+	premiere, derniere = ZONES_SEULES[1], ZONES_SEULES[2]
+end
+for n = premiere, derniere do
 	local b = BIOMES[n]
-	local zone = Instance.new("Folder")
-	zone.Name = "Zone" .. n
+	-- Zone existante (mode zones seules) : on garde le dossier et son Decor, on refait sol, murs et sous-zones
+	local zone = couloir:FindFirstChild("Zone" .. n)
+	if zone then
+		for _, nom in { "Sol", "Murs", "SousZone1", "SousZone2", "SousZone3" } do
+			local ancien = zone:FindFirstChild(nom)
+			if ancien then
+				ancien:Destroy()
+			end
+		end
+	else
+		zone = Instance.new("Folder")
+		zone.Name = "Zone" .. n
+	end
 	zone:SetAttribute("Biome", b[1])
 	local x0 = X_COULOIR + ZONE * (n - 1)
 	local cA, cB, cM, cS, cMB, cSB = couleurs(b)

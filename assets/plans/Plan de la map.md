@@ -27,14 +27,14 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 
 | Nom | Tag | Position X, Z | Taille X × Z | Hauteur | Attributs |
 | --- | --- | --- | --- | --- | --- |
-| Marche de la zone N (N = 1 à 10) | — | 160 + 180 × (N − 1), 110 | 180 × 80 | dessus à Y = −2 × (N − 1), épaisseur 6 (4 + une marche) | une marche par zone, trois dalles |
+| Marche de la zone N (N = 1 à 20) | — | 160 + 180 × (N − 1), 110 | 180 × 80 | dessus à Y = −2 × (N − 1), épaisseur 6 (4 + une marche) | une marche par zone, trois dalles |
 | `Bande` | — | début de chaque marche | 2 × 80 | comme la marche | blanc sablé `#f3ead6` |
 | `Dalle1` à `Dalle3` | — | après la bande | 58 × 80 | comme la marche | damier du biome |
 | `ZoneN.SousZoneK` | `SousZone` | 160 + 180 × (N − 1) + 60 × (K − 1), 110 | 60 × 80 | du dessus de la marche à + 2 | `Zone` = N, `SousZone` = K ; invisible, sans collision |
 | `MurGauche`, `MurDroit` (un par zone) | — | Z 110 vers −Z et Z 190 vers +Z, le long de la zone ; zone 1 dès X 150 | voir Murs | étage à 45, sommet à 90 au-dessus de la marche | couleurs du biome |
-| `MurFond` | — | X 1960 → 2004 | 44 × 168 | en deux étages, 90 au-dessus de la dernière marche (Y = −18) | ferme le couloir |
+| `MurFond` | — | X 3760 → 3804 | 44 × 168 | en deux étages, 90 au-dessus de la dernière marche (Y = −38) | ferme le couloir |
 
-Dix zones de 180 studs (1 800 au total), trois sous-zones égales de 60 ; une marche de 2 par zone, la dernière à Y = −18. Le couloir commence en X 160, juste après l'aire de saut (constante `AIRE`), et il est centré sur la largeur du spawn. Biomes et couleurs dans [[Map]].
+Vingt zones de 180 studs (3 600 au total ; zones 11 à 20 ajoutées à T-204, biomes de D-39), trois sous-zones égales de 60 ; une marche de 2 par zone, la dernière à Y = −38. Le couloir commence en X 160, juste après l'aire de saut (constante `AIRE`), et il est centré sur la largeur du spawn. Biomes et couleurs dans [[Map]].
 
 ## Murs
 

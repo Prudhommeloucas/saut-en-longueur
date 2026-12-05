@@ -45,7 +45,7 @@ Un sol d'une autre couleur à l'entrée du couloir. Le joueur qui y entre voit a
 
 ## Zones
 
-Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Zones 11 à 20 fixées à T-107 (2026-12-05, P2, D-39) : fantaisie permise (D-29), du ciel jusqu'au cosmos, en suivant les charges de squat 31 à 60 ([[Entraînement]]) ; animaux, décor, chaussures et sons à T-611 à T-620. Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Tous les biomes restent **simples et naturels**, sans fantaisie (D-23). Le couloir descend en escalier, 3 studs par sous-zone : le joueur voit loin devant lui.
+Fixées à T-101 (2026-12-01, P1, [[Décisions]] D-21). Zones 11 à 20 fixées à T-107 (2026-12-05, P2, D-39) : fantaisie permise (D-29), du ciel jusqu'au cosmos, en suivant les charges de squat 31 à 60 ([[Entraînement]]) ; couloir allongé à 20 zones à T-204 (2026-12-05, P2, sol, murs et sous-zones taguées, couleurs dans `assets/plans/map.luau`) ; animaux, décor, chaussures et sons à T-611 à T-620. Le lancement vise **10 zones**, soit 30 sous-zones et 80 animaux, plus 10 secrets. Tous les biomes restent **simples et naturels**, sans fantaisie (D-23). Le couloir descend en escalier, 3 studs par sous-zone : le joueur voit loin devant lui.
 
 Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleur de murs, une couleur d'accent) et **beaucoup de petits modèles** qui lui sont propres, pour qu'on le reconnaisse au premier coup d'œil, même en plein vol. Les modèles restent en cubes à studs, comme dans les captures.
 
