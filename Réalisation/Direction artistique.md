@@ -61,6 +61,7 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Zone 16, Royaume des géants (T-616, P2, 2026-12-05) : `16_royaume_geants.luau`, arbres `TourChateau`, `CheneRoyal`, `EpeeGeante` ; décors `BotteGeante`, `Tonneau` et `BouclierBlason` (petits), `CasqueGeant`, `BanniereMur` (mur).
 - Zone 17, Enfers de lave (T-617, P2, 2026-12-05) : `17_enfers_lave.luau`, arbres `ColonneLave`, `ArbreDeFeu`, `CraneDragon` ; décors `CotesDragon`, `CristauxFeu` et `BassinLave` (petits), `Brasero`, `CascadeLave` (mur). Lave et flammes en Neon ; plus sombre et plus fantastique que le volcan de la zone 4.
 - Zone 18, Lune (T-618, P2, 2026-12-05) : `18_lune.luau`, arbres `Fusee`, `Antenne`, `DomeLunaire` ; décors `Cratere`, `Drapeau` et `RocherLunaire` (petits), `Rover`, `PanneauxMur` (mur). Drapeaux aux couleurs du jeu, pas d un pays.
+- Zone 19, Planètes (T-619, P2, 2026-12-05) : `19_planetes.luau`, arbres `PlaneteAnneaux`, `SystemeOrbital`, `ArbreAlien` ; décors `Asteroide`, `Comete`, `PetitePlanete` et `GaletsMars` (petits), `PlanetesMur` (mur). Boules en tranches carrées tournées, en bandes de couleurs.
 - `99_placement.luau` ne refait que les zones et les dossiers de `ServerStorage.Decor` des biomes chargés : pour une seule zone, lancer `00_outils`, son fichier de biome, puis `99_placement`.
 - Pour les revoir tous côte à côte : `98_vitrine.luau` construit `Workspace.VitrineDecor` loin de la map ; la supprimer après usage.
 
