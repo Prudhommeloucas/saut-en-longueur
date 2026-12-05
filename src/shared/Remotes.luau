@@ -6,7 +6,7 @@ local RunService = game:GetService("RunService")
 local EVENEMENTS = {
 	-- joueur → serveur : () clic sur la jauge du saut (T-303)
 	"LancerSaut",
-	-- serveur → joueur : (arrivee: Vector3?, distance: number?, capture: {espece, mutation?, taille?, revenu, nouveau}?)
+	-- serveur → joueur : (arrivee: Vector3?, distance: number?, capture: {espece, mutation?, taille?, revenu, nouveau, connu}?)
 	-- point au sol où le saut atterrit et animal attrapé (T-304) ; arrivee nil : lancer refusé ; capture nil : rien
 	"SautDepart",
 	-- joueur → serveur : (puissance: number) puissance choisie au panneau ; au maximum ou plus : toujours le maximum

@@ -37,7 +37,7 @@ Donnees.MODELE = {
 	},
 	gemmes = 0,
 	index = {
-		trouves = {}, -- [espece] = { Normal = true, Argent = true, Or = true }
+		trouves = {}, -- [espece] = { ["mutation:taille"] = true } (T-304 : « Aucune:Normale », « Dore:Grand »…)
 		pages = {}, -- ["oeuf_stade:Normal"] = true quand la page est complète
 		chance = 0, -- bonus permanent de chance aux œufs (0,05 = +5 %)
 	},

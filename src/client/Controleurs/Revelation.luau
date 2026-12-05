@@ -8,14 +8,16 @@
 --   4. Deuxième temps, s'il a une mutation ou une taille (ampleur la plus forte des deux, un secret = grande) :
 --      petite = éclat ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris,
 --      rayons, l'animal grandit jusqu'à sa taille, fanfare, musique baissée, bannière d'annonce.
---   5. Fin : le joueur récupère l'animal : il rapetisse et file vers lui (le serveur l'a déjà mis dans son enclos).
--- Un animal déjà dans l'index peut être passé (bouton Passer) : on saute directement à la fin.
+--   5. Fin : l'animal seul à l'écran, son revenu au-dessus de la tête (le serveur l'a déjà mis dans l'enclos) ; un clic
+--      ou 7 s, et retour au spawn.
+-- Un animal déjà eu avec la même mutation et la même taille peut être passé (bouton Passer) : retour direct.
 -- La capture vient du tirage du serveur (T-304, service Capture), avec l'événement SautDepart.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
@@ -61,6 +63,7 @@ export type Capture = {
 	taille: string?,
 	revenu: number, -- par seconde
 	nouveau: boolean, -- l'espèce manquait à l'index du joueur
+	connu: boolean?, -- le joueur a déjà eu exactement cet animal (même mutation, même taille) : il peut passer
 }
 
 local Revelation = {}
@@ -329,6 +332,15 @@ local function visagePeur(char: Model): () -> ()
 	end
 end
 
+-- Cache le joueur chez soi (dernier plan : on ne voit que l'animal), ou le remontre
+local function montrerJoueur(char: Model, visible: boolean)
+	for _, d in char:GetDescendants() do
+		if d:IsA("BasePart") or d:IsA("Decal") then
+			d.LocalTransparencyModifier = if visible then 0 else 1
+		end
+	end
+end
+
 -- Bords de l'écran teintés : couleur et opacité (0 : rien)
 local function vignette(couleur: Color3, opacite: number, duree: number)
 	for _, bord in assombri:GetChildren() do
@@ -406,6 +418,8 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local povForce = 1 -- ampleur du balancement (tombe à l'arrêt)
 	local debutCam = os.clock()
 	local camDepart = cam.CFrame
+	local final = false -- dernier plan : l'animal seul, face à la caméra, son revenu au-dessus de la tête
+	local largeurEtiquette = math.max(8, boite.Magnitude * echelleFin / echelleDebut) -- studs
 	local pres = 0 -- 0 : plan large ; 1 : rapproché sur l'animal
 	local presCible = 0
 	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -418,6 +432,16 @@ function Revelation.jouer(capture: Capture, char: Model)
 			)
 			local roulis = math.rad(RevConfig.ROULIS) * math.sin(povPas / 2) * povForce
 			cam.CFrame = CFrame.lookAt(depuis, tete.Position) * CFrame.Angles(0, 0, roulis) * Cinema.secousseCF()
+			return
+		end
+		if final then
+			-- cadre de ses pattes au haut de l'étiquette
+			local h = boite.Y * modele:GetScale() / echelleDebut
+			local haut = h + largeurEtiquette * 0.45
+			local centre = place + HAUT * haut * 0.5
+			local r = math.max(10, haut * RevConfig.CAMERA_FIN)
+			local voulu = CFrame.lookAt(centre + face.LookVector * r + HAUT * haut * 0.15, centre)
+			cam.CFrame = camDepart:Lerp(voulu, lisse((os.clock() - debutCam) / 0.7))
 			return
 		end
 		pres += (presCible - pres) * math.min(1, dt * 4)
@@ -438,7 +462,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 	cacherTout()
 	gui.Enabled = true
 	local cnxPasser: RBXScriptConnection? = nil
-	if not capture.nouveau then
+	if capture.connu then
 		task.delay(RevConfig.PASSER_DELAI, function()
 			if enCours and not passe then
 				passerBouton.Visible = true
@@ -676,18 +700,15 @@ function Revelation.jouer(capture: Capture, char: Model)
 		break
 	until true
 
-	-- 5. Fin : l'animal rapetisse et file vers le joueur
+	-- 5. Fin. Passé (ou arrêté) : on part tout de suite. Sinon, dernier plan : l'animal seul, son revenu au-dessus de
+	-- la tête ; un clic, ou ATTENTE_FIN secondes, et le contrôleur Saut ramène le joueur au spawn.
 	if cnxPasser then
 		cnxPasser:Disconnect()
 	end
 	passerBouton.Visible = false
 	if pov then
-		-- passé pendant l'approche : fin de la vue de l'animal
 		pov = false
 		Cinema.bandes(false, 0.2)
-		cam.FieldOfView = RevConfig.FOV
-		camDepart = cam.CFrame
-		debutCam = os.clock() - 1
 	end
 	rassurer()
 	musique(false)
@@ -696,30 +717,79 @@ function Revelation.jouer(capture: Capture, char: Model)
 	if titre.Visible then
 		tween(titre, 0.3, { TextTransparency = 1 })
 	end
-	if not modele.Parent then
-		-- passé avant l'apparition : l'animal apparaît d'un coup pour filer vers le joueur
+	if not passe and modele.Parent then
 		angle, hop = 0, 0
 		modele:ScaleTo(echelleFin)
 		poser()
-		modele.Parent = workspace
-		montrerCarte()
+		montrerJoueur(char, false)
+		annonce.Visible = false
+		titre.Visible = false
+		tween(popCarte, 0.25, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+		local k = echelleFin / echelleDebut
+		local largeur = largeurEtiquette
+		local etiquette = Instance.new("BillboardGui")
+		etiquette.Name = "RevenuRevelation"
+		etiquette.AlwaysOnTop = true
+		etiquette.Size = UDim2.fromScale(0, 0)
+		etiquette.StudsOffsetWorldSpace = HAUT * (boite.Y * k + largeur * 0.22)
+		local ancre = Instance.new("Attachment")
+		ancre.Parent = modele.PrimaryPart or modele:FindFirstChildWhichIsA("BasePart")
+		ancre.WorldPosition = place
+		etiquette.Adornee = ancre
+		local function ligne(nom: string, texte: string, y: number, h: number, couleur: Color3)
+			local l = Instance.new("TextLabel")
+			l.Name = nom
+			l.BackgroundTransparency = 1
+			l.Position = UDim2.fromScale(0, y)
+			l.Size = UDim2.fromScale(1, h)
+			l.Font = Enum.Font.FredokaOne
+			l.TextScaled = true
+			l.Text = texte
+			l.TextColor3 = couleur
+			local trait = Instance.new("UIStroke")
+			trait.Thickness = 3
+			trait.Color = NOIR
+			trait.Parent = l
+			l.Parent = etiquette
+		end
+		ligne(
+			"Revenu",
+			string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(capture.revenu, 1)),
+			0,
+			0.7,
+			Color3.fromRGB(120, 255, 120)
+		)
+		ligne("Continuer", Textes.REVELATION_CONTINUER, 0.72, 0.28, BLANC)
+		etiquette.Parent = ancre
+		tween(etiquette, 0.4, { Size = UDim2.fromScale(largeur, largeur * 0.4) }, Enum.EasingStyle.Back) -- en studs
+		final = true
+		camDepart = cam.CFrame
+		debutCam = os.clock()
+		jouerSon("Pieces", 0.6)
+		Cinema.eclats(place + HAUT * boite.Y * k, 10, 10, Color3.fromRGB(120, 255, 120), Enum.Material.Neon)
+
+		local clique = false
+		local d5 = os.clock()
+		local cnxClic = UserInputService.InputBegan:Connect(function(input)
+			local t = input.UserInputType
+			if
+				os.clock() - d5 >= RevConfig.CLIC_DELAI
+				and (
+					t == Enum.UserInputType.MouseButton1
+					or t == Enum.UserInputType.Touch
+					or input.KeyCode == Enum.KeyCode.ButtonA
+				)
+			then
+				clique = true
+			end
+		end)
+		while not (clique or passe) and os.clock() - d5 < RevConfig.ATTENTE_FIN do
+			angle = math.sin((os.clock() - d5) * 1.2) * math.rad(RevConfig.BALANCE_FIN) -- l'animal se dandine
+			poser()
+			task.wait()
+		end
+		cnxClic:Disconnect()
 	end
-	local dureeFin = if passe then RevConfig.PASSER_FIN else RevConfig.FIN
-	local depart = modele:GetPivot()
-	local echelleDepart = modele:GetScale()
-	local d4 = os.clock()
-	while os.clock() - d4 < dureeFin do
-		local a = (os.clock() - d4) / dureeFin
-		local e = TweenService:GetValue(a, Enum.EasingStyle.Back, Enum.EasingDirection.In)
-		modele:ScaleTo(math.max(0.01, echelleDepart * (1 - e)))
-		local vers = hrp.Position + HAUT * 0.5
-		modele:PivotTo(depart:Lerp(CFrame.new(vers) * depart.Rotation, lisse(a)))
-		task.wait()
-	end
-	Cinema.eclats(hrp.Position, 8, 8, couleurRarete(rarete), Enum.Material.Neon)
-	jouerSon("Pieces", 0.6)
-	tween(popCarte, 0.2, { Scale = 0.5 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
-	task.wait(0.2)
 
 	-- Rangement
 	RunService:UnbindFromRenderStep("Revelation")
@@ -727,6 +797,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		o:Destroy()
 	end
 	cacherTout()
+	montrerJoueur(char, true)
 	enCours = false
 	passe = false
 end

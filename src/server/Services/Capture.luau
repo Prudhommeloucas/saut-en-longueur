@@ -112,7 +112,8 @@ end
 local rnd = Random.new()
 
 -- Atterrissage du joueur sur cette sous-zone, chaussures n° paire (Chaussures.numero) : tire, enregistre, et rend ce que la révélation montre
--- ({ espece, mutation, taille, revenu, nouveau }), ou nil si rien n'est attrapé.
+-- ({ espece, mutation, taille, revenu, nouveau, connu }), ou nil si rien n'est attrapé. nouveau : l'espèce manquait à
+-- l'index ; connu : le joueur a déjà eu exactement cet animal (même mutation, même taille), il peut passer la révélation.
 function Capture.attraper(player: Player, sousZone: BasePart?, paire: number): { [string]: any }?
 	local d = Donnees.donnees(player)
 	local zone = sousZone and sousZone:GetAttribute("Zone")
@@ -125,13 +126,15 @@ function Capture.attraper(player: Player, sousZone: BasePart?, paire: number): {
 		return nil
 	end
 	local nouveau = d.index.trouves[a.espece] == nil
-	Index.enregistrer(player, a.espece, "Normal")
+	-- l'index retient chaque variante attrapée : trouves[espece]["mutation:taille"] = true
+	local connu = not Index.enregistrer(player, a.espece, (a.mutation or "Aucune") .. ":" .. (a.taille or "Normale"))
 	return {
 		espece = a.espece,
 		mutation = a.mutation,
 		taille = a.taille,
 		revenu = Capture.revenu(a),
 		nouveau = nouveau,
+		connu = connu,
 	}
 end
 

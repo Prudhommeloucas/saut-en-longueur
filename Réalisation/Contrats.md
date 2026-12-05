@@ -130,6 +130,6 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 
 Attributs posés aujourd'hui par le code hérité (à remplacer en phase 3) : `Puissance`, `Vitesse`, `Record`, `Gemmes`, `Materiel`, `Entraine`, `Equipe`, `TiragesPayantsInterdits` ; événements réseau en place : ceux de `src/shared/Remotes.luau` ([[Scripts]]).
 
-Événements du saut (T-303) : `LancerSaut` (), `SautDepart` (arrivee: Vector3?, distance, capture?) — arrivee nil : refusé ; capture `{espece, mutation, taille, revenu, nouveau}` tirée par le serveur (T-304), nil : rien d'attrapé —, `ChoisirPuissance` (puissance). Les anciens `Appel`, `Reception`, `JetpackEtat` et `SautResultat`, les attributs `Appel`, `SautRare`, `Serie` et l'écran `HUDSaut` sont retirés (2026-12-03).
+Événements du saut (T-303) : `LancerSaut` (), `SautDepart` (arrivee: Vector3?, distance, capture?) — arrivee nil : refusé ; capture `{espece, mutation, taille, revenu, nouveau, connu}` tirée par le serveur (connu : variante déjà eue, la révélation peut être passée) (T-304), nil : rien d'attrapé —, `ChoisirPuissance` (puissance). Les anciens `Appel`, `Reception`, `JetpackEtat` et `SautResultat`, les attributs `Appel`, `SautRare`, `Serie` et l'écran `HUDSaut` sont retirés (2026-12-03).
 
 Événements des chaussures (T-306) : `AcheterChaussures` (id), `PorterChaussures` (id), `DemanderChaussures` (), `ChaussuresEtat` ({possede, porte}). L'attribut `Chaussures` n'est plus une famille de l'équipement hérité (`Equipement.FAMILLES`).

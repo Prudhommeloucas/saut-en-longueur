@@ -5,13 +5,13 @@ local Revelation = {}
 -- Raretés (attribut Rarete des modèles), dans l'ordre de Config/Index.RARETES : approche = durée de la marche de
 -- l'animal vers le joueur, vue par ses yeux (s)
 Revelation.RARETES = {
-	Commun = { indice = 1, approche = 1.6 },
-	PeuCommun = { indice = 2, approche = 1.8 },
-	Rare = { indice = 3, approche = 2.0 },
-	Epique = { indice = 4, approche = 2.3 },
-	Legendaire = { indice = 5, approche = 2.6 },
-	Mythique = { indice = 6, approche = 3.0 },
-	Secret = { indice = 7, approche = 3.5 },
+	Commun = { indice = 1, approche = 3.0 },
+	PeuCommun = { indice = 2, approche = 3.3 },
+	Rare = { indice = 3, approche = 3.6 },
+	Epique = { indice = 4, approche = 4.0 },
+	Legendaire = { indice = 5, approche = 4.5 },
+	Mythique = { indice = 6, approche = 5.0 },
+	Secret = { indice = 7, approche = 6.0 },
 }
 
 -- La vignette du secret passe par ces couleurs (celles de son effet de rareté)
@@ -20,7 +20,7 @@ Revelation.COULEURS_SECRET = { "3FE0FF", "9B5CFF", "FF4F8B" }
 -- Approche vue par les yeux de l'animal (caméra à la hauteur de ses Parts « Oeil »)
 Revelation.APPROCHE_DEPART = 22 -- studs entre le joueur et l'animal au début (plus pour les très grands animaux)
 Revelation.APPROCHE_ARRET = 2.5 -- studs entre l'avant de l'animal et le joueur à l'arrivée
-Revelation.PAS = 2.2 -- pas par seconde d'un animal d'échelle 1 (÷ racine de l'échelle : les grands marchent lentement)
+Revelation.PAS = 1.3 -- pas par seconde d'un animal d'échelle 1 (÷ racine de l'échelle : les grands marchent lentement)
 Revelation.BALANCEMENT = 0.08 -- balancement de la caméra à chaque pas, en part de la hauteur des yeux
 Revelation.ROULIS = 3 -- degrés : la caméra penche d'un côté puis de l'autre au rythme des pas
 Revelation.PAS_LOURD = 2 -- échelle à partir de laquelle chaque pas secoue l'image et soulève de la poussière
@@ -60,8 +60,8 @@ Revelation.VISAGE_PEUR = {
 	RightLipCornerPuller = 0,
 }
 
-Revelation.APPARITION = 0.5 -- s : après la coupe, l'animal bondit devant le joueur
-Revelation.APRES_APPARITION = 0.6 -- s : on regarde l'animal et la carte avant le deuxième temps (ou la fin)
+Revelation.APPARITION = 0.7 -- s : après la coupe, l'animal bondit devant le joueur
+Revelation.APRES_APPARITION = 1.2 -- s : on regarde l'animal et la carte avant le deuxième temps (ou la fin)
 
 -- Deuxième temps, selon l'ampleur la plus forte de la mutation et de la taille (champ revelation de leurs configs ;
 -- un secret est toujours « grande »)
@@ -75,10 +75,14 @@ Revelation.RALENTI = 0.35 -- vitesse des effets pendant le ralenti de la grande 
 Revelation.ASSOMBRI = 0.55 -- opacité des bords de l'écran pendant la grande ampleur
 Revelation.MUSIQUE_BAISSEE = 0.25 -- part du volume du groupe Musique pendant la grande ampleur
 
-Revelation.FIN = 0.6 -- s : le joueur récupère l'animal, qui rapetisse et file vers lui
-Revelation.PASSER_FIN = 0.35 -- s : fin plus courte quand le joueur passe la révélation
+-- Dernier plan : l'animal seul, son revenu au-dessus de la tête, jusqu'à un clic ou ATTENTE_FIN secondes
+Revelation.ATTENTE_FIN = 7
+Revelation.CLIC_DELAI = 0.4 -- s avant qu'un clic compte (pas de départ par un clic de trop)
+Revelation.CAMERA_FIN = 1.5 -- recul de la caméra, en hauteurs de l'animal avec son étiquette (10 studs au moins)
+Revelation.BALANCE_FIN = 12 -- degrés : l'animal se dandine
 
--- Le bouton « Passer » ne s'affiche que si l'animal est déjà dans l'index du joueur, après ce délai (s)
+-- Le bouton « Passer » ne s'affiche que si le joueur a déjà eu exactement cet animal (même mutation, même taille),
+-- après ce délai (s) ; il saute toute la révélation
 Revelation.PASSER_DELAI = 0.3
 
 -- Plan après la coupe : la caméra filme le joueur et l'animal de côté (studs, pour un animal de taille 1, agrandis
@@ -96,7 +100,8 @@ function Revelation.dureeMax(): number
 		+ Revelation.APPARITION
 		+ Revelation.APRES_APPARITION
 		+ Revelation.DEUXIEME_TEMPS.grande
-		+ Revelation.FIN
+		+ 1 -- passage au dernier plan
+		+ Revelation.ATTENTE_FIN
 end
 
 return Revelation

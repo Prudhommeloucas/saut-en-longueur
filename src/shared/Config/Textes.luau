@@ -57,6 +57,7 @@ return {
 	ENCLOS_PAS_A_TOI = "Ce n'est pas ton enclos.",
 	ENCLOS_AUCUN = "Plus d'enclos libre sur ce serveur.",
 	ENCLOS_PLEIN = "Ton enclos est plein : l'animal va dans ton sac à dos.",
+	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
 	CAPTURE_RATEE = "Tes chaussures ne tiennent pas : rien attrapé !", -- chaussures en retard sur la sous-zone (T-304)
 	CHAUSSURES_TITRE = "CHAUSSURES", -- écran du stand de chaussures (T-306)
 	CHAUSSURES_ZONE = "Zone %d-%d",
