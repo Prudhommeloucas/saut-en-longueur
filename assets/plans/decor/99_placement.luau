@@ -1,6 +1,7 @@
 --!nocheck
 -- Décor des biomes, étape finale : pose les modèles dans les zones du couloir. Après 00 à 10.
--- Relancer remplace le décor : les dossiers Decor des zones et ServerStorage.Decor.
+-- Relancer remplace le décor : les dossiers Decor des zones et ServerStorage.Decor, pour les seuls biomes
+-- chargés (00_outils puis 11_nuages seul, par exemple : seule la zone 11 est refaite).
 -- Le spawn n'a pas de décor (choix de KHALDI) : un ancien dossier Spawn.Decor est supprimé.
 --
 -- Répartition par zone (choix de KHALDI) : 2/3 des modèles sur le sol, 1/3 sur les murs.
@@ -328,15 +329,19 @@ for i, zone in zones do
 	end
 end
 
--- Modèles de référence : une variante de chaque, rangés par biome dans ServerStorage.Decor
+-- Modèles de référence : une variante de chaque, rangés par biome dans ServerStorage.Decor.
+-- Seuls les dossiers des biomes chargés sont remplacés (on peut ne lancer qu'un fichier de biome).
 do
-	local ancien = ServerStorage:FindFirstChild("Decor")
-	if ancien then
-		ancien:Destroy()
+	local racine = ServerStorage:FindFirstChild("Decor")
+	if not racine then
+		racine = Instance.new("Folder")
+		racine.Name = "Decor"
 	end
-	local racine = Instance.new("Folder")
-	racine.Name = "Decor"
 	for nom, b in D.biomes do
+		local ancien = racine:FindFirstChild(nom)
+		if ancien then
+			ancien:Destroy()
+		end
 		local f = Instance.new("Folder")
 		f.Name = nom
 		for _, liste in { b.arbres, b.decors } do

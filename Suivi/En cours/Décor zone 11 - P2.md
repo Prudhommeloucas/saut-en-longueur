@@ -20,3 +20,7 @@ Partie « décor du biome » de T-611 : 3 arbres et 5 éléments de décor pour 
 ## Notes
 
 On lance `00_outils`, puis le seul `11_nuages`, puis `99_placement` : seules les zones dont le biome est chargé sont redécorées.
+
+## Avancement (2026-12-05)
+
+`11_nuages.luau` écrit (3 arbres, 5 décors) et `99_placement.luau` adapté. Lancés dans la place partagée (outils, Nuages seul, pose) : 66 modèles dans `Zone11.Decor` (sol 44, corniches 14, sommets 4, faces 4), 2 161 pièces ; `ServerStorage.Decor.Nuages` ajouté, les dix autres biomes gardés. Une capture au sol montre îles flottantes, arcs-en-ciel, plumes, colonnes. Reste : l avis de Loucas.
