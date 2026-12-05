@@ -28,10 +28,28 @@ Revelation.ROULIS = 5 -- degrés : la caméra penche d'un côté puis de l'autre
 Revelation.LACET = 4 -- degrés : la tête se tourne d'un côté puis de l'autre
 Revelation.PLONGEE = 5 -- degrés : la tête pique vers le sol quand une patte frappe
 Revelation.ELAN = 0.6 -- à-coups : la vitesse varie de 1 − ELAN à 1 + ELAN dans chaque pas
+Revelation.SECHERESSE = 0.12 -- gauche-droite sec : 1 = balancier doux, près de 0 = bascule d'un coup à chaque pas
 Revelation.PAS_LOURD = 2 -- échelle à partir de laquelle chaque pas soulève de la poussière
 Revelation.SECOUSSE_PAS = 0.12 -- force de la secousse d'un pas, par unité d'échelle (au plus 1)
 Revelation.FOV_POV = 72
 Revelation.VIGNETTE = 0.55 -- opacité des bords de l'écran teintés de la couleur de la rareté (moins après la coupe)
+Revelation.VIGNETTE_BAT = 0.3 -- mutation rare : opacité de la vignette entre deux battements (0,9 à chaque pas)
+
+-- Compteur « 1 in N » des mutations rares (ampleur moyenne ou grande) pendant l'approche. N = mutation × rareté ×
+-- taille. Ce n'est PAS une vraie probabilité : des nombres énormes pour le spectacle (demande de KHALDI).
+Revelation.CHANCE_MUTATION = {
+	Cristal = 25000,
+	Emeraude = 150000,
+	Flamme = 1000000,
+	Foudre = 50000000,
+	Diamant = 1000000000,
+	Galaxie = 75000000000,
+}
+Revelation.CHANCE_RARETE =
+	{ Commun = 1, PeuCommun = 3, Rare = 10, Epique = 50, Legendaire = 300, Mythique = 2500, Secret = 100000 }
+Revelation.CHANCE_TAILLE = { Grand = 2, Enorme = 8, Geant = 40, Colossal = 500, Titan = 10000 }
+-- shortcut: texte gardé ici car Config/Textes est réservé (« Sac à dos et cage ») ; le déplacer dans Textes ensuite
+Revelation.TEXTE_CHANCE = "1 in %s"
 
 -- Le joueur a peur pendant l'approche : pose (Posture, degrés), tremblement (degrés), visage. VISAGE_PEUR : valeurs
 -- des FaceControls des têtes dynamiques ; les têtes classiques reçoivent un visage dessiné (contrôleur Revelation).
@@ -90,12 +108,8 @@ Revelation.BALANCE_FIN = 12 -- degrés : l'animal se dandine
 -- après ce délai (s) ; il saute toute la révélation
 Revelation.PASSER_DELAI = 0.3
 
--- Plan après la coupe : la caméra filme le joueur et l'animal de côté (studs, pour un animal de taille 1, agrandis
--- avec lui), un peu du côté de l'animal (CAMERA_BIAIS) pour voir sa face
-Revelation.CAMERA_RECUL = 15
-Revelation.CAMERA_HAUTEUR = 5
+-- Après la coupe, la caméra filme l'animal de face (CAMERA_FIN) ; elle se rapproche pendant le deuxième temps
 Revelation.CAMERA_PRES = 0.6 -- part du recul gardée quand la caméra se rapproche (moyenne et grande)
-Revelation.CAMERA_BIAIS = 0.4
 Revelation.FOV = 60
 
 -- Durée la plus longue possible (secret avec une grande mutation) : le serveur attend au moins autant avant de

@@ -3,7 +3,9 @@
 -- capture ».
 --   1. Approche : la caméra est dans les yeux de l'animal (à sa hauteur) qui marche vers le joueur effrayé (pose et
 --      visage), bords de l'écran de la couleur de la rareté ; plus l'animal est rare, plus il prend son temps.
---   2. Apparition : coupe sur la scène vue de côté ; l'animal bondit devant le joueur, rassuré, qui le célèbre.
+--      Mutation rare (moyenne ou grande) : la vignette bat à chaque pas dans la couleur de la mutation, et un compteur
+--      « 1 in N » monte jusqu'à un N énorme (pour le spectacle : ce n'est pas une vraie probabilité).
+--   2. Apparition : coupe sur l'animal, face à la caméra (le joueur est caché) ; il bondit.
 --   3. On regarde l'animal (la carte de rareté d'EcranRevelation n'est plus montrée, demande de KHALDI).
 --   4. Deuxième temps, s'il a une mutation ou une taille (ampleur la plus forte des deux, un secret = grande) :
 --      petite = éclat ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris,
@@ -294,6 +296,19 @@ local function montrerJoueur(char: Model, visible: boolean)
 	end
 end
 
+-- 12345678 → « 12 345 678 » (au-delà de 2^53 les derniers chiffres sont approchés : peu importe, c'est du spectacle)
+local function milliers(n: number): string
+	local s = string.format("%.0f", math.floor(n))
+	return (string.reverse((string.gsub(string.reverse(s), "(%d%d%d)", "%1 "))):gsub("^ ", ""))
+end
+
+-- N du compteur « 1 in N » d'une mutation rare : exagéré exprès (Config/Revelation), pas une vraie probabilité
+local function chanceAffichee(mutation: string, rarete: string, taille: string?): number
+	return (RevConfig.CHANCE_MUTATION[mutation] or 1000)
+		* (RevConfig.CHANCE_RARETE[rarete] or 1)
+		* (if taille then RevConfig.CHANCE_TAILLE[taille] or 1 else 1)
+end
+
 -- Bords de l'écran teintés : couleur et opacité (0 : rien)
 local function vignette(couleur: Color3, opacite: number, duree: number)
 	for _, bord in assombri:GetChildren() do
@@ -334,7 +349,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local demi = math.max(boite.X, boite.Z) / 2
 
 	-- Placement : l'animal arrive du côté du couloir le plus dégagé (devant le joueur, sauf au bout du couloir) et
-	-- s'arrête face à lui ; la caméra filmera ensuite la scène de côté
+	-- s'arrête face à lui ; la caméra le filme ensuite de face, depuis la place du joueur
 	local objets: { Instance } = { modele }
 	local exclus = { char, modele }
 	local pieds = hrp.Position - HAUT * (hum.HipHeight + hrp.Size.Y / 2)
@@ -351,17 +366,9 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local place = sol(pieds + versAnimal * arret, exclus)
 	local solDepart = sol(pieds + versAnimal * loin, exclus)
 	local face = CFrame.lookAt(place, Vector3.new(pieds.X, place.Y, pieds.Z))
-	local cote = if libre(hrp.Position, Vector3.zAxis, 40, exclus)
-			>= libre(hrp.Position, -Vector3.zAxis, 40, exclus)
-		then Vector3.zAxis
-		else -Vector3.zAxis
-	local versCam = (cote + versAnimal * RevConfig.CAMERA_BIAIS).Unit
-	local milieu = (pieds + place) / 2
-	local recul = math.max(RevConfig.CAMERA_RECUL, boite.Magnitude * 1.7 + arret * 0.6)
-	local camDepuis = milieu + HAUT * math.max(2.5, boite.Y * 0.45) + versCam * recul + HAUT * RevConfig.CAMERA_HAUTEUR
 
-	-- Caméra : d'abord par les yeux de l'animal qui approche (pov), puis plan de la scène qui suit l'état
-	-- (rapprochement, focalisation sur l'animal)
+	-- Caméra : d'abord par les yeux de l'animal qui approche (pov), puis l'animal de face, cadré avec la place de ses
+	-- étiquettes (rapproché pendant le deuxième temps)
 	local cam = workspace.CurrentCamera
 	cam.CameraType = Enum.CameraType.Scriptable
 	cam.FieldOfView = RevConfig.FOV_POV
@@ -371,7 +378,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local povForce = 1 -- ampleur du balancement (tombe à l'arrêt)
 	local debutCam = os.clock()
 	local camDepart = cam.CFrame
-	local final = false -- dernier plan : l'animal seul, face à la caméra, son revenu au-dessus de la tête
 	local largeurEtiquette = math.max(8, boite.Magnitude * echelleFin / echelleDebut) -- studs
 	local pres = 0 -- 0 : plan large ; 1 : rapproché sur l'animal
 	local presCible = 0
@@ -379,13 +385,15 @@ function Revelation.jouer(capture: Capture, char: Model)
 		if pov then
 			local vers = Vector3.new(pieds.X - povPos.X, 0, pieds.Z - povPos.Z)
 			local corps = CFrame.lookAt(povPos, povPos + (if vers.Magnitude > 0.01 then vers else -versAnimal))
-			-- démarche de bête : tête basse qui plonge à chaque pas et se balance d'un côté à l'autre
+			-- démarche de bête : tête basse qui pique à chaque pas (povPas = kπ) et bascule d'un côté à l'autre d'un
+			-- coup sec, au moment où la patte frappe, puis reste de ce côté
 			local amp = oeil.Y * RevConfig.BALANCEMENT * povForce
-			local appui = math.abs(math.sin(povPas)) -- 1 quand une patte frappe le sol
+			local appui = math.abs(math.cos(povPas)) ^ 6 -- 1 à l'impact, retombe vite
+			local s = math.sin(povPas)
+			local balance = math.sign(s) * math.abs(s) ^ RevConfig.SECHERESSE * povForce
 			local depuis = corps:PointToWorldSpace(
-				Vector3.new(math.sin(povPas / 2) * amp, oeil.Y * (1 - RevConfig.TETE_BASSE) - appui * amp, oeil.Z)
+				Vector3.new(balance * amp, oeil.Y * (1 - RevConfig.TETE_BASSE) - appui * amp, oeil.Z)
 			)
-			local balance = math.sin(povPas / 2) * povForce
 			cam.CFrame = CFrame.lookAt(depuis, tete.Position)
 				* CFrame.Angles(
 					-math.rad(RevConfig.PLONGEE) * appui * povForce,
@@ -395,28 +403,16 @@ function Revelation.jouer(capture: Capture, char: Model)
 				* Cinema.secousseCF()
 			return
 		end
-		if final then
-			-- cadre de « Clique pour continuer » (sous ses pattes) au haut du revenu, de loin
-			local h = boite.Y * modele:GetScale() / echelleDebut
-			local haut = h + largeurEtiquette * 0.4
-			local bas = -largeurEtiquette * 0.2
-			local centre = place + HAUT * (haut + bas) / 2
-			local r = math.max(14, (haut - bas) * RevConfig.CAMERA_FIN)
-			local voulu = CFrame.lookAt(centre + face.LookVector * r + HAUT * (haut - bas) * 0.15, centre)
-			cam.CFrame = camDepart:Lerp(voulu, lisse((os.clock() - debutCam) / 0.7))
-			return
-		end
+		-- de face : de « Clique pour continuer » (sous ses pattes) au haut du revenu ; le cadrage suit sa taille
+		-- actuelle (il grandit pendant la grande ampleur)
 		pres += (presCible - pres) * math.min(1, dt * 4)
-		-- le cadrage suit la taille actuelle de l'animal (il grandit pendant la grande ampleur)
-		local k = (if modele.Parent then modele:GetScale() else echelleDebut) / echelleDebut
-		local reculK = math.max(RevConfig.CAMERA_RECUL, boite.Magnitude * k * 1.7 + arret * 0.6)
-		local large = milieu + HAUT * math.max(2.5, boite.Y * k * 0.45)
-		local vise = large:Lerp(place + HAUT * boite.Y * 0.5 * k, pres)
-		local r = reculK * (1 + (RevConfig.CAMERA_PRES - 1) * pres)
-		local depuis = vise + (versCam * recul + HAUT * RevConfig.CAMERA_HAUTEUR).Unit * r
-		local voulu = CFrame.lookAt(depuis, vise)
-		local a = lisse((os.clock() - debutCam) / 0.5)
-		cam.CFrame = camDepart:Lerp(voulu, a) * Cinema.secousseCF()
+		local h = boite.Y * (if modele.Parent then modele:GetScale() else echelleDebut) / echelleDebut
+		local haut = h + largeurEtiquette * 0.4
+		local bas = -largeurEtiquette * 0.2
+		local centre = (place + HAUT * (haut + bas) / 2):Lerp(place + HAUT * h * 0.5, pres)
+		local r = math.max(14, (haut - bas) * RevConfig.CAMERA_FIN) * (1 + (RevConfig.CAMERA_PRES - 1) * pres)
+		local voulu = CFrame.lookAt(centre + face.LookVector * r + HAUT * (haut - bas) * 0.15, centre)
+		cam.CFrame = camDepart:Lerp(voulu, lisse((os.clock() - debutCam) / 0.7)) * Cinema.secousseCF()
 	end)
 
 	-- Écran
@@ -457,7 +453,19 @@ function Revelation.jouer(capture: Capture, char: Model)
 		local approche = (RevConfig.RARETES[rarete] or RevConfig.RARETES.Commun).approche
 		Cinema.bandes(true, 0.3)
 		Cinema.flash(0.3, 0.2, couleurRarete(rarete))
-		vignette(couleurVive(rarete, 0), RevConfig.VIGNETTE, 0.3)
+		-- mutation rare : vignette qui bat dans sa couleur et compteur « 1 in N »
+		local mutRare = Habillage.mutation(capture.mutation)
+		if mutRare and (AMPLEURS[mutRare.revelation] or 0) < 2 then
+			mutRare = nil
+		end
+		local couleurBat = if mutRare then Habillage.couleurMutation(mutRare.id) else couleurRarete(rarete)
+		local chance = if mutRare then chanceAffichee(mutRare.id, rarete, capture.taille) else 0
+		if mutRare then
+			vignette(couleurBat, RevConfig.VIGNETTE_BAT, 0)
+			montrerTitre(string.format(RevConfig.TEXTE_CHANCE, milliers(1)), couleurBat)
+		else
+			vignette(couleurVive(rarete, 0), RevConfig.VIGNETTE, 0.3)
+		end
 		local frequence = RevConfig.PAS / math.sqrt(math.max(echelleDebut, 0.5))
 		local lourd = echelleDebut >= RevConfig.PAS_LOURD
 		local dernierPas = 0
@@ -475,13 +483,22 @@ function Revelation.jouer(capture: Capture, char: Model)
 			povPos = solDepart:Lerp(place, avance)
 			povForce = 1 - a ^ 3
 			povPas = t * frequence * 2 * math.pi
-			if rarete == "Secret" then
+			if mutRare then
+				-- le compteur roule de plus en plus vite et finit pile sur N à l'arrivée
+				titre.Text = string.format(RevConfig.TEXTE_CHANCE, milliers(math.max(1, chance ^ (a ^ 1.6))))
+			elseif rarete == "Secret" then
 				vignette(couleurVive(rarete, t), RevConfig.VIGNETTE, 0)
 			end
 			local pas = math.floor(t * frequence * 2)
 			if pas > dernierPas then
 				dernierPas = pas
 				Cinema.secousse(math.min(1, RevConfig.SECOUSSE_PAS * math.max(echelleDebut, 0.7)) * povForce)
+				if mutRare then
+					-- battement : la vignette s'allume à chaque pas, puis retombe
+					assombri.GroupTransparency = 1 - 0.9
+					tween(assombri, 0.4, { GroupTransparency = 1 - RevConfig.VIGNETTE_BAT })
+					Cinema.flash(0.12, 0.15, couleurBat)
+				end
 				if lourd then
 					Cinema.poussiere(povPos, 6, 6)
 				end
@@ -492,14 +509,22 @@ function Revelation.jouer(capture: Capture, char: Model)
 		if passe then
 			break
 		end
+		if mutRare then
+			-- le compteur se fige sur N avec un coup
+			titre.Text = string.format(RevConfig.TEXTE_CHANCE, milliers(chance))
+			echelleTitre.Scale = 1.5
+			tween(echelleTitre, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+			Cinema.flash(0.5, 0.35, couleurBat)
+			Cinema.secousse(0.6)
+		end
 
-		-- 2. Apparition : coupe sur la scène de côté ; l'animal bondit devant le joueur, rassuré, qui le célèbre
+		-- 2. Apparition : coupe directe sur l'animal, de face (le joueur, rassuré, est caché) ; il bondit
 		rassurer()
+		montrerJoueur(char, false)
 		Cinema.bandes(false, 0.3)
 		cam.FieldOfView = RevConfig.FOV
-		camDepart = cam.CFrame
 		debutCam = os.clock() - 1 -- coupe franche, sans glissé
-		vignette(couleurVive(rarete, 0), RevConfig.VIGNETTE * 0.6, 0.4)
+		vignette(couleurBat, RevConfig.VIGNETTE * 0.6, 0.4)
 		modele:ScaleTo(echelleDebut)
 		hop = 0
 		poser()
@@ -507,16 +532,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 		Cinema.flash(0.45, 0.25, couleurRarete(rarete))
 		Cinema.eclats(place + HAUT, 12, 16, couleurVive(rarete, 0), Enum.Material.Neon)
 		Cinema.son("SautImpulsion", 0.8, 1.3)
-		local anim = (ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animations")):FindFirstChild(
-			"celebration_record"
-		)
-		local animator = hum:FindFirstChildOfClass("Animator")
-		if anim and anim:IsA("Animation") and animator then
-			local piste = animator:LoadAnimation(anim)
-			piste.Looped = false
-			piste.Priority = Enum.AnimationPriority.Action
-			piste:Play(0.15)
-		end
 		local dHop = os.clock()
 		local hauteurBond = math.max(2, boite.Y * 0.5)
 		while os.clock() - dHop < RevConfig.APPARITION and not passe do
@@ -598,6 +613,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 			local d1 = os.clock()
 			local longueur = math.max(14, boite.Magnitude * 2.2)
 			-- Les rayons tournent dans le plan face à la caméra, derrière l'animal
+			local camDepuis = place + face.LookVector * 20 + HAUT * boite.Y * 0.5
 			local derriere = (place - (camDepuis - place).Unit * (demi + 1)) + HAUT * boite.Y * 0.5
 			local axe = CFrame.lookAt(derriere, camDepuis)
 			local cnxRayons = RunService.Heartbeat:Connect(function()
@@ -684,7 +700,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 		angle, hop = 0, 0
 		modele:ScaleTo(echelleFin)
 		poser()
-		montrerJoueur(char, false)
 		annonce.Visible = false
 		titre.Visible = false
 		local k = echelleFin / echelleDebut
@@ -723,9 +738,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 			Color3.fromRGB(120, 255, 120)
 		)
 		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, -largeur * 0.12, BLANC)
-		final = true
-		camDepart = cam.CFrame
-		debutCam = os.clock()
 		jouerSon("Pieces", 0.6)
 		Cinema.eclats(place + HAUT * boite.Y * k, 10, 10, Color3.fromRGB(120, 255, 120), Enum.Material.Neon)
 
