@@ -16,5 +16,14 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `saut_souffle` | `9119466852` | 1 | Creator Store, Spirit Pass Bys Fast Overlapping Whooshes 2 (ProSoundEffects), gratuit | en jeu (candidat) |
 | `vol_vent` | `5113213873` | 0,15 à 0,6 | Creator Store, wind_loop_02 (WOOFER137), gratuit | en jeu (candidat, en boucle) |
 | `vol_passage` | `127183292018512` | 0,9 | Creator Store, whoosh! (LEV10_LEV20), gratuit | en jeu (candidat) |
+| `ambiance_desert` | `5516579371` + `9112864013` | 0,25 + 0,15 | Creator Store, Howling Wind ; Rural Mexican Ambience 2 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_banquise` | `551546110` | 0,35 | Creator Store, Snowstorm (ZacAttackk), gratuit | en jeu (candidat) |
+| `ambiance_volcan` | `318794788` + `9112795571` | 0,35 + 0,3 | Creator Store, Lava Bubbling Boiling Loop (dearjournal) ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_foret` | `9112806424` | 0,4 | Creator Store, Jungle Dawn 1, « woods ambience » (ProSoundEffects), gratuit | en jeu (candidat) |
+| `ambiance_savane` | `9112738331` | 0,35 | Creator Store, African Island Air 1 (ProSoundEffects), gratuit | en jeu (candidat) |
+| `ambiance_jungle` | `9112801967` | 0,4 | Creator Store, Jungle Ambience 2 (ProSoundEffects), gratuit | en jeu (candidat) |
+| `ambiance_marais` | `9112809528` | 0,4 | Creator Store, Jungle Frogs 4 (ProSoundEffects), gratuit | en jeu (candidat) |
+| `ambiance_canyon` | `5516579371` + `9113954299` | 0,3 + 0,12 | Creator Store, Howling Wind ; Coyotes Distant Barking Echo 2 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_montagne` | `9112761455` + `551546110` | 0,4 + 0,12 | Creator Store, Convict Lake 1 (ProSoundEffects) ; Snowstorm, gratuits | en jeu (candidat) |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).

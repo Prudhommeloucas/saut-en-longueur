@@ -40,7 +40,7 @@ Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ord
 | Index | Pages et bonus |
 | Monetisation | Passes, produits, reçus, chance du serveur, règles par pays. Base : le service `Achats` écrit par Loucas pour l'ancien jeu (reçus notés, confirmés après sauvegarde), pas encore envoyé ([[Ancien jeu]]) |
 
-Côté client : Hud, Saut (jauge, vol, caméra), Squat, Revelation, Enclos, Boutique, Index, Audio, Effets.
+Côté client : Hud, Saut (jauge, vol, caméra), Squat, Revelation, Enclos, Boutique, Index, Audio, Ambiance (boucle du biome sous le joueur, réglée dans `Config/Ambiance`), Effets.
 
 ## Code hérité de l'ancien jeu
 

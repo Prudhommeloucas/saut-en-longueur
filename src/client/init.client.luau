@@ -4,6 +4,7 @@ require(script:WaitForChild("Interface")).demarrer()
 
 local ORDRE = {
 	"Audio", -- sons d'interface
+	"Ambiance", -- ambiance du biome sous le joueur (zones du couloir)
 	"HudPrincipal", -- HUD permanent : boutons de menu, puissance, argent, sac à dos
 	"SacADos", -- barre du sac à dos, liste des animaux du joueur, pose dans l'enclos
 	"PanneauPuissance", -- réglage de la puissance, ouvert par le bouton Regler du HUD

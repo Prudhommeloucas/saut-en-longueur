@@ -33,6 +33,8 @@ SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
 ```
 
+Le groupe `Ambiance` est créé chez le joueur par le contrôleur `Ambiance` s'il manque. Le contrôleur y range une boucle par couche de biome (`Ambiance<Biome><n>`). Le biome joué est celui de la `SousZone` sous le joueur, vue de dessus (attribut `Biome` du dossier `ZoneN`).
+
 ## Décor des biomes (`Decor`)
 
 Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel : aucun code ne le lit pour l'instant.

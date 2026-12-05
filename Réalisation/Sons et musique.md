@@ -69,7 +69,7 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | Identifiant | Usage |
 | --- | --- |
 | `musique_spawn` | Boucle joyeuse de 1 à 2 minutes |
-| `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger) |
+| `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger). Zones 2 à 10 en jeu (candidats) : contrôleur `Ambiance`, une ou deux couches par biome dans `Config/Ambiance`, fondu de 2,5 s d'une zone à l'autre, silence hors du couloir. La plaine reste à T-406 |
 
 ## Règles
 

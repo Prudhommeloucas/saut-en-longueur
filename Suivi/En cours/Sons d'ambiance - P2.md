@@ -20,3 +20,7 @@ Partie « sons d'ambiance » de T-601 à T-609 : une ambiance en boucle par biom
 ## Notes
 
 L'ambiance de la plaine (zone 1 et spawn) reste à T-406 ; le contrôleur la prendra si elle est renseignée dans `Config/Ambiance`.
+
+## Avancement (2026-12-05)
+
+Contrôleur `Ambiance` et `Config/Ambiance` écrits (Selene et StyLua sans erreur). Une ou deux couches de sons gratuits du Creator Store par biome, inscrites au registre comme candidats. Essayé en partie de test (contrôleur injecté, joueur posé au-dessus de chaque zone) : chaque zone de 2 à 10 joue la bonne ambiance, silence au spawn et en zone 1, aucune erreur de chargement. Reste : l'écoute et l'avis de Loucas, puis le réglage des volumes.
