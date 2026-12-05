@@ -3,17 +3,25 @@
 -- répétition donne Squat.sueurRepetition(cage) de sueur ; la barre pleine fait monter le niveau de squat, que le
 -- service Saut traduit en puissance. Les machines des autres enclos ne donnent rien.
 -- Attributs posés : NiveauSquat, Sueur, NiveauCage (sauvegardés dans le profil, squat = { niveau, sueur, cage }).
--- Reste à faire (T-302) : pastille et VitesseSquat, achat de la cage, barre de niveau et bouton Arrêter.
+-- Achat de la cage (événement AmeliorerCage, panneau du contrôleur CageSquat) : niveau suivant contre Squat.prixCage ;
+-- le service PostesSquat repose alors la machine (Squat.machine).
+-- Reste à faire (T-302) : pastille et VitesseSquat.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local SquatConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Squat"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local SquatConfig = require(Shared:WaitForChild("Config"):WaitForChild("Squat"))
+local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
+local Effets = require(Shared:WaitForChild("Util"):WaitForChild("Effets"))
 local Donnees = require(script.Parent.Donnees)
 
 local Squats = {}
 
 local attente: { [Player]: number } = {} -- secondes passées sur sa machine depuis la dernière répétition
+local dernierAchat: { [Player]: number } = {}
 
 -- Le joueur est-il debout sur le socle de la machine de son propre enclos ?
 local function surSaMachine(player: Player): boolean
@@ -58,7 +66,46 @@ local function repetition(player: Player)
 	publier(player, s)
 end
 
+local function ameliorerCage(player: Player)
+	local data = Donnees.donnees(player)
+	local s = data and data.squat
+	local maintenant = os.clock()
+	if not s or maintenant - (dernierAchat[player] or 0) < SquatConfig.DELAI_ACHAT_CAGE then
+		return
+	end
+	dernierAchat[player] = maintenant
+	local suivante = SquatConfig.CAGES[s.cage + 1]
+	if not suivante then
+		return
+	end
+	local ls = player:FindFirstChild("leaderstats")
+	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
+	local prix = SquatConfig.prixCage(s.cage + 1)
+	if not pieces then
+		return
+	end
+	if pieces.Value < prix then
+		Remotes.Notif:FireClient(
+			player,
+			string.format(Textes.OBJET_MANQUE, Nombres.abreger(prix - pieces.Value), suivante.nom)
+		)
+		return
+	end
+	pieces.Value -= prix
+	s.cage += 1
+	publier(player, s)
+	local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if hrp then
+		Effets.jouer("Confettis", hrp.Position + Vector3.new(0, 4, 0))
+	end
+	Remotes.Notif:FireClient(
+		player,
+		string.format(Textes.CAGE_AMELIOREE, suivante.nom, Nombres.abreger(SquatConfig.sueurRepetition(s.cage)))
+	)
+end
+
 function Squats.demarrer()
+	Remotes.AmeliorerCage.OnServerEvent:Connect(ameliorerCage)
 	Donnees.auChargement(function(player)
 		publier(player, Donnees.donnees(player).squat)
 	end)
@@ -80,6 +127,7 @@ function Squats.demarrer()
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		attente[player] = nil
+		dernierAchat[player] = nil
 	end)
 end
 

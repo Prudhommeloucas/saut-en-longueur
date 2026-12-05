@@ -1,0 +1,295 @@
+-- SacADos (T-305) : la barre du sac à dos en bas au centre (écran BarreSacADos, plan hud_principal.luau) et la pose
+-- des animaux dans l'enclos.
+--   - Garde la liste de tous les animaux du joueur, envoyée par le serveur (« AnimauxEtat ») ; l'écran Animaux la lit
+--     ici (SacADos.liste, SacADos.surChangement).
+--   - Les dix cases montrent les animaux du sac à dos, du plus récent au plus ancien : vue du modèle, revenu par
+--     seconde en haut, mutation en bas (étiquettes ajoutées ici, les cases du plan n'ont que la touche).
+--   - Clic sur une case (ou touche 1 à 0) : l'animal est pris ; un fantôme suit la souris sur le sol de son enclos ;
+--     un clic sur ce sol l'y pose (« RangerAnimal »). Recliquer la case, ou Échap, le relâche.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
+local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
+local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
+local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+
+local player = Players.LocalPlayer
+
+export type Animal = {
+	n: number, -- position dans la liste du serveur (identifiant pour RangerAnimal)
+	espece: string,
+	mutation: string?,
+	taille: string?,
+	revenu: number,
+	dansEnclos: boolean,
+}
+
+local SacADos = {}
+SacADos.liste = {} :: { Animal }
+
+local POLICE = Enum.Font.FredokaOne
+local JAUNE = Color3.fromHex("#FFE14D")
+local ROUGE = Color3.fromHex("#FF5A5A")
+local TOUCHES = {
+	Enum.KeyCode.One,
+	Enum.KeyCode.Two,
+	Enum.KeyCode.Three,
+	Enum.KeyCode.Four,
+	Enum.KeyCode.Five,
+	Enum.KeyCode.Six,
+	Enum.KeyCode.Seven,
+	Enum.KeyCode.Eight,
+	Enum.KeyCode.Nine,
+	Enum.KeyCode.Zero,
+}
+
+type Case = {
+	bouton: ImageButton,
+	vue: ViewportFrame,
+	revenu: TextLabel,
+	mutation: TextLabel,
+	cle: string?,
+	bord: UIStroke?,
+}
+
+local cases: { Case } = {}
+local dansCase: { [number]: Animal } = {} -- [numéro de case] = animal
+local ecouteurs: { () -> () } = {}
+local pris: Animal? = nil
+local fantome: Model? = nil
+local aide: TextLabel
+
+local function etiquette(parent: Instance, nom: string, y: number, h: number, couleur: Color3): TextLabel
+	local t = Instance.new("TextLabel")
+	t.Name = nom
+	t.BackgroundTransparency = 1
+	t.Position = UDim2.fromScale(0, y)
+	t.Size = UDim2.fromScale(1, h)
+	t.Font = POLICE
+	t.TextScaled = true
+	t.TextColor3 = couleur
+	t.TextStrokeTransparency = 0
+	t.ZIndex = 3
+	t.Text = ""
+	t.Parent = parent
+	return t
+end
+
+-- Sol de son enclos (nil s'il n'en a pas ou s'il n'est pas chargé)
+local function monSol(): BasePart?
+	local numero = player:GetAttribute("Enclos")
+	for _, e in Map.tous("Enclos") do
+		if e:GetAttribute("Numero") == numero then
+			local sol = e:FindFirstChild("Sol")
+			return if sol and sol:IsA("BasePart") then sol else nil
+		end
+	end
+	return nil
+end
+
+-- Point du sol de son enclos sous la souris (ou sous le doigt : position d'un InputObject, sans la barre du haut)
+local function pointSurSol(doigt: Vector3?): Vector3?
+	local sol = monSol()
+	local camera = workspace.CurrentCamera
+	if not (sol and camera) then
+		return nil
+	end
+	local souris = UserInputService:GetMouseLocation()
+	local rayon = if doigt
+		then camera:ScreenPointToRay(doigt.X, doigt.Y)
+		else camera:ViewportPointToRay(souris.X, souris.Y)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { sol }
+	local r = workspace:Raycast(rayon.Origin, rayon.Direction * 500, params)
+	return r and r.Position
+end
+
+local function plein(): boolean
+	local n, places = player:GetAttribute("AnimauxEnclos"), player:GetAttribute("PlacesEnclos")
+	return type(n) == "number" and type(places) == "number" and n >= places
+end
+
+local function relacher()
+	pris = nil
+	if fantome then
+		fantome:Destroy()
+		fantome = nil
+	end
+	aide.Visible = false
+	for _, c in cases do
+		if c.bord then
+			c.bord.Color = Color3.new(0, 0, 0)
+		end
+	end
+end
+
+local function prendre(i: number)
+	local a = dansCase[i]
+	if not a or (pris and pris.n == a.n) then
+		relacher()
+		return
+	end
+	relacher()
+	pris = a
+	local bord = cases[i].bord
+	if bord then
+		bord.Color = JAUNE
+	end
+	local m = Habillage.creer(a.espece, a.mutation, a.taille)
+	if m then
+		for _, d in m:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.Transparency = 1 - (1 - d.Transparency) * 0.5
+				d.CanQuery = false
+			elseif d:IsA("ParticleEmitter") or d:IsA("BillboardGui") or d:IsA("Light") then
+				d:Destroy()
+			end
+		end
+		m.Name = "FantomeAnimal"
+		fantome = m
+	end
+	local nom = m and Habillage.nom(m) or a.espece
+	aide.Text = if plein() then Textes.ENCLOS_PLEIN else string.format(Textes.SAC_POSER, nom)
+	aide.TextColor3 = if plein() then ROUGE else Color3.new(1, 1, 1)
+	aide.Visible = true
+end
+
+local function remplirCases()
+	table.clear(dansCase)
+	local sac = {}
+	for _, a in SacADos.liste do
+		if not a.dansEnclos then
+			table.insert(sac, 1, a) -- le plus récent d'abord
+		end
+	end
+	for i, c in cases do
+		local a = sac[i]
+		dansCase[i] = a
+		local cle = a and (a.espece .. "|" .. (a.mutation or "") .. "|" .. (a.taille or "")) or nil
+		if cle ~= c.cle then
+			c.cle = cle
+			local m = a and Habillage.creer(a.espece, a.mutation, a.taille)
+			if m then
+				Interface.vue(c.vue, m, 0.9)
+			else
+				c.vue:ClearAllChildren()
+			end
+		end
+		c.revenu.Text = if a then string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu)) else ""
+		local mut = a and Habillage.mutation(a.mutation)
+		c.mutation.Text = if mut then mut.nom else ""
+		c.mutation.TextColor3 = if mut then Habillage.couleurMutation(a.mutation) else Color3.new(1, 1, 1)
+	end
+	if pris and not (SacADos.liste[pris.n] and not SacADos.liste[pris.n].dansEnclos) then
+		relacher()
+	end
+end
+
+-- fn est appelée à chaque nouvelle liste
+function SacADos.surChangement(fn: () -> ())
+	table.insert(ecouteurs, fn)
+end
+
+-- Demande au serveur de poser (dansEnclos = true) ou de retirer l'animal
+function SacADos.ranger(a: Animal, dansEnclos: boolean, position: Vector3?)
+	Remotes.RangerAnimal:FireServer(a.n, dansEnclos, position)
+end
+
+function SacADos.demarrer()
+	local ecran = Interface.ecran("BarreSacADos")
+	local barre = ecran:WaitForChild("Barre")
+	for i = 1, 10 do
+		local bouton = barre:WaitForChild("Case" .. i) :: ImageButton
+		local touche = bouton:FindFirstChild("Touche")
+		if touche and touche:IsA("GuiObject") then
+			touche.ZIndex = 3
+		end
+		local vue = Instance.new("ViewportFrame")
+		vue.Name = "Vue"
+		vue.BackgroundTransparency = 1
+		vue.Size = UDim2.fromScale(1, 1)
+		vue.ZIndex = 2
+		vue.Parent = bouton
+		cases[i] = {
+			bouton = bouton,
+			vue = vue,
+			revenu = etiquette(bouton, "Revenu", 0.02, 0.26, JAUNE),
+			mutation = etiquette(bouton, "Mutation", 0.74, 0.22, Color3.new(1, 1, 1)),
+			bord = bouton:FindFirstChildOfClass("UIStroke"),
+		}
+		bouton.Activated:Connect(function()
+			prendre(i)
+		end)
+	end
+	aide = etiquette(barre, "Aide", -0.75, 0.6, Color3.new(1, 1, 1))
+	aide.Visible = false
+
+	Remotes.AnimauxEtat.OnClientEvent:Connect(function(liste)
+		local nouvelle = {}
+		for i, a in liste do
+			a.n = i
+			nouvelle[i] = a
+		end
+		SacADos.liste = nouvelle
+		remplirCases()
+		for _, fn in ecouteurs do
+			task.spawn(fn)
+		end
+	end)
+
+	UserInputService.InputBegan:Connect(function(input, traite)
+		if traite then
+			return
+		end
+		for i, k in TOUCHES do
+			if input.KeyCode == k then
+				prendre(i)
+				return
+			end
+		end
+		if input.KeyCode == Enum.KeyCode.Escape then
+			relacher()
+		elseif
+			pris
+			and (
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			)
+		then
+			local point = pointSurSol(if input.UserInputType == Enum.UserInputType.Touch then input.Position else nil)
+			if point and not plein() then
+				SacADos.ranger(pris, true, point)
+				relacher()
+			end
+		end
+	end)
+
+	-- Le fantôme suit la souris, seulement au-dessus du sol de son enclos
+	RunService.RenderStepped:Connect(function()
+		if not fantome then
+			return
+		end
+		local point = pointSurSol()
+		if point then
+			fantome:PivotTo(CFrame.new(point))
+			fantome.Parent = workspace
+		else
+			fantome.Parent = nil
+		end
+	end)
+	-- Caché avec le HUD (mode saut) : on relâche
+	ecran:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if not ecran.Enabled then
+			relacher()
+		end
+	end)
+end
+
+return SacADos

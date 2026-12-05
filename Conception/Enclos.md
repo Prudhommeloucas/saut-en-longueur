@@ -7,13 +7,14 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 - Cinq enclos côte à côte au spawn, un par joueur : les serveurs sont de 5 joueurs. Chacun reçoit à son arrivée l'enclos libre de plus petit numéro, et le rend en partant.
 - Haut dans le ciel au-dessus de l'enclos, un panneau flottant : l'avatar du joueur dans un rond cerné de noir, son pseudo dessous, puis le revenu par seconde des animaux de l'enclos. Rien au-dessus d'un enclos libre.
 
-Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Fait le 2026-12-05 (P1, avec T-304) : un animal attrapé va **tout seul dans l'enclos** s'il reste une place (sinon dans le sac à dos), sauvegardé, posé au hasard sur le sol, et le panneau montre le revenu par seconde. Reste : poser et retirer depuis le sac à dos, revenus versés, hors ligne, vente.
+Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Fait le 2026-12-05 (P1, avec T-304) : l'animal attrapé est sauvegardé et le panneau montre le revenu par seconde de l'enclos. Fait le 2026-12-05 (P1, demande de KHALDI) : l'animal attrapé va **dans le sac à dos** (barre du bas), d'où le joueur le pose ; chaque animal de l'enclos garde sa place (sauvegardée) et porte au-dessus de lui son revenu par seconde (« $12/s », jaune, visible de tous jusqu'à 90 studs). Reste : revenus versés, hors ligne, vente.
 
 ## Sac à dos
 
 - Un animal attrapé ne va pas directement dans l'enclos : il va dans le **sac à dos**.
 - Les dix premiers animaux du sac à dos sont dans une barre en bas de l'écran (cases 1 à 0), avec leur revenu par seconde et leur mutation ([[HUD]]).
-- Le joueur **pose** un animal dans son enclos (le prendre dans la barre, toucher l'enclos), ou le **vend**. Il choisit donc les animaux qui travaillent.
+- Le joueur **pose** un animal dans son enclos, ou le **vend**. Il choisit donc les animaux qui travaillent. En jeu (contrôleur `SacADos`) : clic sur une case (ou touche 1 à 0), un fantôme de l'animal suit la souris sur le sol de son enclos, un clic l'y pose à cet endroit ; recliquer la case ou Échap le relâche. Enclos plein : l'aide au-dessus de la barre le dit en rouge et le clic ne pose rien.
+- L'**écran Animaux** montre tout ce que le joueur possède (enclos puis sac à dos, avec la vue du modèle) ; « POSER » met l'animal à une place au hasard dans l'enclos, « RETIRER » le remet dans le sac à dos. « VENDRE » et « POSER LES MEILLEURS » attendent la vente.
 - Seuls les animaux posés dans l'enclos rapportent.
 
 ## Revenus

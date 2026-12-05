@@ -1,16 +1,19 @@
 -- EcranAnimaux : les animaux du joueur, dans son enclos puis dans son sac à dos (HUD.md). L'écran est construit
 -- dans StarterGui (assets/plans/ecran_animaux.luau). S'ouvre et se ferme par le bouton Animaux du HUD, se ferme par
--- la croix et quand le HUD est caché (mode saut). Les cartes sont clonées depuis ModeleCarte ; leur vue reste vide
--- tant que les modèles des animaux ne sont pas finis.
--- shortcut: la liste vient d'EcranAnimaux.remplir et les boutons n'envoient rien ; à brancher avec T-305 (pose,
--- retrait, vente) une fois la capture (T-304) en place.
+-- la croix et quand le HUD est caché (mode saut). Les cartes sont clonées depuis ModeleCarte, avec la vue du modèle.
+-- La liste est celle du contrôleur SacADos (envoyée par le serveur) ; « POSER » / « RETIRER » pose l'animal au hasard
+-- dans l'enclos ou le remet dans le sac à dos.
+-- shortcut: « VENDRE » et « POSER LES MEILLEURS » n'envoient rien encore ; à brancher avec la vente (T-305).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
+local Index = require(Shared:WaitForChild("Config"):WaitForChild("Index"))
+local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local SacADos = require(script.Parent:WaitForChild("SacADos"))
 
 local player = Players.LocalPlayer
 
@@ -22,6 +25,7 @@ export type Animal = {
 	couleurMutation: Color3?,
 	couleur: Color3?, -- fond de la vignette et nom (rareté)
 	taille: string?, -- « Grand », « Géant »… (écran de vente)
+	source: SacADos.Animal?, -- l'animal du serveur, pour les boutons
 }
 
 local EcranAnimaux = {}
@@ -69,6 +73,17 @@ local function carte(a: Animal, ordre: number)
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Ranger.Texte.Text = if a.dansEnclos then Textes.ANIMAUX_RETIRER else Textes.ANIMAUX_POSER
 	c.Vendre.Texte.Text = Textes.ANIMAUX_VENDRE
+	local source = a.source
+	if source then
+		local m = Habillage.creer(source.espece, source.mutation, source.taille)
+		local vue = c.Vignette:FindFirstChild("Vue")
+		if m and vue and vue:IsA("ViewportFrame") then
+			Interface.vue(vue, m, 0.9)
+		end
+		c.Ranger.Activated:Connect(function()
+			SacADos.ranger(source, not a.dansEnclos)
+		end)
+	end
 	c.Parent = liste
 end
 
@@ -87,6 +102,33 @@ function EcranAnimaux.remplir(nouveaux: { Animal })
 		carte(a, if a.dansEnclos then 1 + i else 1000 + i)
 	end
 	majCompteurs()
+end
+
+-- Liste du serveur → cartes : nom de l'index, couleur de la rareté, mutation
+local function depuisServeur()
+	local dossier = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animaux")
+	local cartes: { Animal } = {}
+	for _, a in SacADos.liste do
+		local m = dossier:FindFirstChild(a.espece)
+		local zone, rang = m and m:GetAttribute("Zone"), m and m:GetAttribute("Rang")
+		local rarete = if rang == 0
+			then Index.RARETES[#Index.RARETES] -- secret
+			elseif type(zone) == "number" and type(rang) == "number" then Index.rarete(zone, rang)
+			else nil
+		local couleur = rarete and Color3.fromHex(rarete.couleur)
+		local mut = Habillage.mutation(a.mutation)
+		table.insert(cartes, {
+			nom = if m and m:IsA("Model") then Habillage.nom(m) else a.espece,
+			revenu = a.revenu,
+			dansEnclos = a.dansEnclos,
+			mutation = mut and mut.nom,
+			couleurMutation = mut and Habillage.couleurMutation(a.mutation),
+			couleur = couleur,
+			taille = Habillage.taille(a.taille).nom,
+			source = a,
+		})
+	end
+	EcranAnimaux.remplir(cartes)
 end
 
 local function fermer()
@@ -126,7 +168,8 @@ function EcranAnimaux.demarrer()
 
 	player:GetAttributeChangedSignal("PlacesEnclos"):Connect(majCompteurs)
 	player:GetAttributeChangedSignal("AnimauxEnclos"):Connect(majCompteurs)
-	EcranAnimaux.remplir({})
+	SacADos.surChangement(depuisServeur)
+	depuisServeur()
 end
 
 return EcranAnimaux

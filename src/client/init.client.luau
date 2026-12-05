@@ -5,6 +5,7 @@ require(script:WaitForChild("Interface")).demarrer()
 local ORDRE = {
 	"Audio", -- sons d'interface
 	"HudPrincipal", -- HUD permanent : boutons de menu, puissance, argent, sac à dos
+	"SacADos", -- barre du sac à dos, liste des animaux du joueur, pose dans l'enclos
 	"PanneauPuissance", -- réglage de la puissance, ouvert par le bouton Regler du HUD
 	"EcranAnimaux", -- enclos et sac à dos, ouvert par le bouton Animaux du HUD
 	"EcranIndex", -- index des animaux, ouvert par le bouton Index du HUD
@@ -17,6 +18,7 @@ local ORDRE = {
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"PoseSquat", -- mouvement du joueur à la machine à squat, barre sur les épaules (aussi chez les autres)
 	"HudSquat", -- barre de progression du squat (niveau, sueur), à la place du sac à dos pendant les squats
+	"CageSquat", -- panneau au-dessus de sa machine à squat : achat du niveau de cage suivant
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
 	"Rythme", -- entraînement actif : cercle et appuis
 	"Compagnons", -- compagnons qui suivent les joueurs

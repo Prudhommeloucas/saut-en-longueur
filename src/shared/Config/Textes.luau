@@ -56,7 +56,13 @@ return {
 	ENCLOS_DEJA_MAX = "Ton enclos est déjà au niveau maximal.",
 	ENCLOS_PAS_A_TOI = "Ce n'est pas ton enclos.",
 	ENCLOS_AUCUN = "Plus d'enclos libre sur ce serveur.",
-	ENCLOS_PLEIN = "Ton enclos est plein : l'animal va dans ton sac à dos.",
+	ENCLOS_PLEIN = "Ton enclos est plein : améliore-le ou retires-en un.",
+	SAC_POSER = "Clique dans ton enclos pour poser %s",
+	CAGE_TITRE = "Cage : %s", -- charge du niveau suivant
+	CAGE_SUEUR = "%s 💧 par squat",
+	CAGE_PRIX = "$%s",
+	CAGE_MAX = "MAX",
+	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
 	CAPTURE_RATEE = "Tes chaussures ne tiennent pas : rien attrapé !", -- chaussures en retard sur la sous-zone (T-304)
 	CHAUSSURES_TITRE = "CHAUSSURES", -- écran du stand de chaussures (T-306)

@@ -88,6 +88,16 @@ Squat.CAGES = {
 	{ id = "Univers", nom = "Univers", matiere = "Galaxie" },
 }
 
+-- Machine posée au poste de squat selon le niveau de cage : MACHINES[k] pour les cages 5k − 4 à 5k (une par matière),
+-- la dernière au-delà. Noms des modèles de ServerStorage.MachinesSquat.
+-- shortcut: cinq modèles pour douze matières ; à remplacer par un modèle par matière (attribut Style) avec T-409.
+Squat.MACHINES = { "Simple", "Foret", "Recif", "Diamant", "Galaxie" }
+Squat.DELAI_ACHAT_CAGE = 0.5 -- secondes entre deux achats de cage d'un même joueur
+
+function Squat.machine(c: number): string
+	return Squat.MACHINES[math.clamp(math.ceil(c / 5), 1, #Squat.MACHINES)]
+end
+
 -- Pastille (petit jeu de réflexe) : un cercle apparaît toutes les PASTILLE_MIN à PASTILLE_MAX secondes et reste
 -- PASTILLE_DUREE secondes. Le toucher multiplie la vitesse des répétitions par BOOST_VITESSE pendant BOOST_DUREE
 -- secondes (le boost repart de zéro, il ne s'additionne pas). Après SERIE_FEU pastilles de suite sans en rater,

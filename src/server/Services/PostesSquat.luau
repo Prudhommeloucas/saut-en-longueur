@@ -4,9 +4,7 @@
 -- sol), tournée comme elle : le joueur regarde où regarde l'emprise (vers le couloir), barre parallèle à l'entrée de
 -- l'enclos. Le contrôleur client PoseSquat y fait faire les squats.
 --
--- La machine suit la cage du propriétaire de l'enclos : celle dont l'attribut Style est la matière de son niveau de
--- cage (attribut NiveauCage du joueur, Squat.CAGES), sinon « Simple ». Sans propriétaire, ou tant que NiveauCage
--- n'existe pas (T-302), c'est « Simple ». Elle est reposée quand l'enclos change de propriétaire ou la cage de niveau.
+-- La machine suit la cage du propriétaire de l'enclos : Squat.machine(NiveauCage). Sans propriétaire, « Simple ». Elle est reposée quand l'enclos change de propriétaire ou la cage de niveau.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -36,18 +34,9 @@ end
 
 -- Nom de la machine pour ce poste, d'après la cage de son propriétaire
 local function machineVoulue(p: Poste): string
-	local modeles = ServerStorage:FindFirstChild("MachinesSquat")
 	local joueur = proprietaire(p)
 	local niveau = joueur and joueur:GetAttribute("NiveauCage")
-	local cage = type(niveau) == "number" and SquatConfig.CAGES[math.clamp(math.floor(niveau), 1, #SquatConfig.CAGES)]
-	if modeles and cage then
-		for _, m in modeles:GetChildren() do
-			if m:IsA("Model") and m:GetAttribute("Style") == cage.matiere then
-				return m.Name
-			end
-		end
-	end
-	return PAR_DEFAUT
+	return if type(niveau) == "number" then SquatConfig.machine(niveau) else PAR_DEFAUT
 end
 
 -- Cercle de tirets blancs lumineux au sol, tout autour de la machine

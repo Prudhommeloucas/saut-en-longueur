@@ -52,6 +52,14 @@ local EVENEMENTS = {
 	"DemanderChaussures",
 	-- serveur → joueur : (etat: { possede = { [id] = true }, porte = id })
 	"ChaussuresEtat",
+	-- joueur → serveur : () panneau au-dessus de sa machine à squat : acheter le niveau de cage suivant (T-302)
+	"AmeliorerCage",
+	-- serveur → joueur : (animaux: { { espece, mutation?, taille?, revenu, dansEnclos } }) tous ses animaux, dans
+	-- l'ordre du profil (la position dans la liste sert d'identifiant à RangerAnimal)
+	"AnimauxEtat",
+	-- joueur → serveur : (n: number, dansEnclos: boolean, position: Vector3?) poser l'animal n dans son enclos (à cette
+	-- position si elle est sur son sol, sinon au hasard) ou le remettre dans le sac à dos
+	"RangerAnimal",
 }
 
 local Remotes = {} :: { [string]: RemoteEvent }

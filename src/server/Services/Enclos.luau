@@ -6,10 +6,13 @@
 --   - Le panneau en bois « PanneauAgrandir » devant l'enclos est affiché côté joueur (contrôleur Enclos) : son bouton
 --     vert envoie l'événement « AmeliorerEnclos », qui achète le niveau suivant.
 --   - Le panneau flottant « Panneau », haut dans le ciel, montre l'avatar, le pseudo et le revenu par seconde.
---   - Pose (T-305, avec la capture T-304) : un animal attrapé va dans l'enclos s'il reste une place, sinon dans le
---     sac à dos (profil : animaux = { { espece, mutation, taille, dansEnclos } }). Les animaux de l'enclos sont posés
---     habillés (Util/HabillageAnimal) dans un dossier « Animaux » du Model de l'enclos, au hasard sur le « Sol ».
--- Reste pour T-305 : revenus versés, hors ligne, vente, pose depuis le sac à dos.
+--   - Sac à dos et pose (T-305) : un animal attrapé va dans le sac à dos (profil : animaux = { { espece, mutation,
+--     taille, dansEnclos, x?, z? } }). Le joueur le pose dans son enclos depuis la barre du sac à dos (à l'endroit
+--     cliqué) ou l'écran Animaux (au hasard), et l'en retire depuis l'écran Animaux : événement « RangerAnimal ».
+--     Les animaux de l'enclos sont posés habillés (Util/HabillageAnimal) dans un dossier « Animaux » du Model de
+--     l'enclos, à leur place (x, z dans le repère du sol à sa taille maximale), avec leur revenu au-dessus.
+--     Chaque changement renvoie la liste au joueur (« AnimauxEtat »).
+-- Reste pour T-305 : revenus versés, hors ligne, vente.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -50,6 +53,8 @@ type Fiche = {
 local fiches: { Fiche } = {} -- par numéro croissant
 local parJoueur: { [Player]: Fiche } = {}
 local dernierAchat: { [Player]: number } = {}
+local dernierRangement: { [Player]: number } = {}
+local DELAI_RANGEMENT = 0.2 -- s entre deux poses ou retraits d'un même joueur (chaque pose refait l'enclos)
 
 local function niveauDe(player: Player?): number
 	local data = player and Donnees.donnees(player)
@@ -189,8 +194,36 @@ local function afficherFlottant(f: Fiche)
 	end
 end
 
--- Met l'enclos dans l'état de son propriétaire (ou de départ s'il est libre)
--- Animaux de l'enclos du propriétaire, posés au hasard sur le sol ; compte et revenu par seconde
+-- Revenu par seconde flottant au-dessus d'un animal posé
+local function etiquette(m: Model, revenu: number)
+	local corps = m:FindFirstChild("Corps") or m.PrimaryPart
+	if not (corps and corps:IsA("BasePart")) then
+		return
+	end
+	local cf, taille = m:GetBoundingBox()
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Revenu"
+	gui.Adornee = corps
+	gui.Size = UDim2.fromOffset(110, 30)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, cf.Position.Y + taille.Y / 2 - corps.Position.Y + 1, 0)
+	gui.LightInfluence = 0
+	gui.MaxDistance = 90
+	local t = ligne(gui, "Texte", 0, 1, Color3.fromHex("#FFE14D"))
+	t.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(revenu))
+	gui.Parent = m
+end
+
+-- Point du sol de l'enclos (repère du sol à sa taille maximale), ramené à MARGE_ANIMAUX du bord du sol actuel
+local function surLeSol(f: Fiche, x: number, z: number): (number, number)
+	local l = f.sol.CFrame:PointToObjectSpace((f.solCF * CFrame.new(x, 0, z)).Position)
+	local mx = math.max(0, f.sol.Size.X / 2 - Config.MARGE_ANIMAUX)
+	local mz = math.max(0, f.sol.Size.Z / 2 - Config.MARGE_ANIMAUX)
+	local w =
+		f.solCF:PointToObjectSpace(f.sol.CFrame * Vector3.new(math.clamp(l.X, -mx, mx), 0, math.clamp(l.Z, -mz, mz)))
+	return w.X, w.Z
+end
+
+-- Animaux de l'enclos du propriétaire, chacun à sa place (tirée au hasard la première fois) ; compte et revenu
 local function poserAnimaux(f: Fiche)
 	local ancien = f.modele:FindFirstChild("Animaux")
 	if ancien then
@@ -204,17 +237,27 @@ local function poserAnimaux(f: Fiche)
 	local dossier = Instance.new("Folder")
 	dossier.Name = "Animaux"
 	local nombre, revenu = 0, 0
-	local dessus = f.sol.CFrame * CFrame.new(0, f.sol.Size.Y / 2, 0)
-	local mx = math.max(0, f.sol.Size.X / 2 - Config.MARGE_ANIMAUX)
-	local mz = math.max(0, f.sol.Size.Z / 2 - Config.MARGE_ANIMAUX)
+	local dessus = f.solCF * CFrame.new(0, f.sol.Size.Y / 2, 0)
 	for _, a in data.animaux do
 		if a.dansEnclos then
 			nombre += 1
-			revenu += Capture.revenu(a)
+			local r = Capture.revenu(a)
+			revenu += r
+			if type(a.x) ~= "number" or type(a.z) ~= "number" then
+				local hasard = f.sol.CFrame
+					* Vector3.new(
+						(math.random() * 2 - 1) * f.sol.Size.X / 2,
+						0,
+						(math.random() * 2 - 1) * f.sol.Size.Z / 2
+					)
+				local l = f.solCF:PointToObjectSpace(hasard)
+				a.x, a.z = l.X, l.Z
+			end
+			a.x, a.z = surLeSol(f, a.x, a.z)
 			local m = Habillage.creer(a.espece, a.mutation, a.taille)
 			if m then
-				local x, z = (math.random() * 2 - 1) * mx, (math.random() * 2 - 1) * mz
-				m:PivotTo(dessus * CFrame.new(x, 0, z) * CFrame.Angles(0, math.random() * 2 * math.pi, 0))
+				m:PivotTo(dessus * CFrame.new(a.x, 0, a.z) * CFrame.Angles(0, math.random() * 2 * math.pi, 0))
+				etiquette(m, r)
 				m.Parent = dossier
 			end
 		end
@@ -241,6 +284,25 @@ end
 
 ---------------------------------------------------------------- Attribution
 
+-- Envoie au joueur la liste de tous ses animaux (barre du sac à dos, écran Animaux)
+local function envoyerEtat(player: Player)
+	local data = Donnees.donnees(player)
+	if not data then
+		return
+	end
+	local liste = {}
+	for i, a in data.animaux do
+		liste[i] = {
+			espece = a.espece,
+			mutation = a.mutation,
+			taille = a.taille,
+			revenu = Capture.revenu(a),
+			dansEnclos = a.dansEnclos == true,
+		}
+	end
+	Remotes.AnimauxEtat:FireClient(player, liste)
+end
+
 local function attribuer(player: Player)
 	if parJoueur[player] or player.Parent ~= Players then
 		return
@@ -255,6 +317,7 @@ local function attribuer(player: Player)
 					afficherFlottant(f)
 				end
 			end)
+			envoyerEtat(player)
 			return
 		end
 	end
@@ -265,6 +328,7 @@ local function liberer(player: Player)
 	local f = parJoueur[player]
 	parJoueur[player] = nil
 	dernierAchat[player] = nil
+	dernierRangement[player] = nil
 	if f then
 		f.proprietaire = nil
 		appliquer(f)
@@ -308,28 +372,47 @@ function Enclos.ameliorer(player: Player)
 	Effets.jouer("Confettis", f.sol.Position + Vector3.new(0, 6, 0))
 end
 
+---------------------------------------------------------------- Sac à dos et pose
+
+-- Pose l'animal n dans l'enclos (à `position` si elle est donnée) ou le remet dans le sac à dos
+local function ranger(player: Player, n: unknown, dansEnclos: unknown, position: unknown)
+	local data = Donnees.donnees(player)
+	local f = parJoueur[player]
+	local a = data and type(n) == "number" and data.animaux[n]
+	local maintenant = os.clock()
+	if not (f and a and type(dansEnclos) == "boolean" and a.dansEnclos ~= dansEnclos) then
+		return
+	end
+	if maintenant - (dernierRangement[player] or 0) < DELAI_RANGEMENT then
+		return
+	end
+	dernierRangement[player] = maintenant
+	if dansEnclos then
+		if (player:GetAttribute("AnimauxEnclos") or 0) >= Enclos.places(player) then
+			Remotes.Notif:FireClient(player, Textes.ENCLOS_PLEIN)
+			return
+		end
+		a.x, a.z = nil, nil
+		if typeof(position) == "Vector3" then
+			local l = f.solCF:PointToObjectSpace(position)
+			a.x, a.z = surLeSol(f, l.X, l.Z)
+		end
+	end
+	a.dansEnclos = dansEnclos
+	poserAnimaux(f)
+	envoyerEtat(player)
+end
+
 ---------------------------------------------------------------- Pour les autres services
 
--- Animal attrapé (service Capture) : dans l'enclos s'il reste une place, sinon dans le sac à dos
+-- Animal attrapé (service Capture) : dans le sac à dos, d'où le joueur le pose dans son enclos
 function Enclos.ajouter(player: Player, a: Capture.Animal)
 	local data = Donnees.donnees(player)
 	if not data then
 		return
 	end
-	local dans = 0
-	for _, x in data.animaux do
-		if x.dansEnclos then
-			dans += 1
-		end
-	end
-	local dansEnclos = dans < Enclos.places(player)
-	table.insert(data.animaux, { espece = a.espece, mutation = a.mutation, taille = a.taille, dansEnclos = dansEnclos })
-	local f = parJoueur[player]
-	if dansEnclos and f then
-		poserAnimaux(f)
-	elseif not dansEnclos then
-		Remotes.Notif:FireClient(player, Textes.ENCLOS_PLEIN)
-	end
+	table.insert(data.animaux, { espece = a.espece, mutation = a.mutation, taille = a.taille, dansEnclos = false })
+	envoyerEtat(player)
 end
 
 -- Numéro de l'enclos du joueur (nil s'il n'en a pas)
@@ -373,6 +456,7 @@ function Enclos.demarrer()
 	Remotes.AmeliorerEnclos.OnServerEvent:Connect(function(player)
 		Enclos.ameliorer(player)
 	end)
+	Remotes.RangerAnimal.OnServerEvent:Connect(ranger)
 end
 
 return Enclos
