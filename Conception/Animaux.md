@@ -78,6 +78,8 @@ Un saut sur trois environ donne une mutation ou une taille : la révélation doi
 | Moyenne | Cristal, Émeraude, Flamme, Énorme, Géant | l'animal tourne, caméra rapprochée, nom de la mutation en gros |
 | Grande | Foudre, Diamant, Galaxie, Colossal, Titan, secret | ralenti, écran qui s'assombrit, fanfare ; annoncée à tout le serveur |
 
+Faite à T-404 (2026-12-05, planche [Révélation de la capture](https://claude.ai/artifact/BeUC7WBCLch8YDRkmdMUiD)) : attente dans un faisceau de la couleur de la rareté (0,6 s pour un Commun à 2,5 s pour un secret), apparition, carte, deuxième temps selon l'ampleur la plus forte de la mutation et de la taille, puis l'animal file vers le joueur. De 2 s (Commun sans rien) à 7 s environ (secret avec une grande mutation). **Un animal déjà dans l'index peut être passé** (bouton « Passer », choix de Loucas) : on va directement à la fin. Durées dans `Config/Revelation`. Le tirage et l'annonce au serveur viennent avec T-304 ; en attendant, Studio joue une capture factice à chaque saut.
+
 ## Revenus
 
 Fixés à T-104, étendus à vingt zones à T-106 ([[Progression]]). Le plus commun de la sous-zone s (s = 1 à 60) rapporte `2,45^(s − 1)` pièces par seconde ; dans sa sous-zone, chaque animal vaut × 1, × 2, × 5 (sous-zones à trois animaux) ou × 1, × 3 (sous-zone 2), et le secret × 100. Un animal rare d'une sous-zone vaut donc deux fois le commun de la suivante : il reste utile dans l'enclos après qu'on a avancé. Pièces par seconde, rangs dans l'ordre de la liste des espèces :

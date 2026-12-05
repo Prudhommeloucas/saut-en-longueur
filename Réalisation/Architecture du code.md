@@ -15,7 +15,8 @@ src/
   shared/            -> ReplicatedStorage.Shared
     Config/          une table par sujet : Zones, Animaux, Mutations, Tailles,
                      Chaussures, Squat, Enclos, Boutique, Sons, Textes
-    Util/            Map (objets de la map par leurs tags), Nombres (grands nombres), Effets
+    Util/            Map (objets de la map par leurs tags), Nombres (grands nombres), Effets,
+                     HabillageAnimal (clone une espèce avec ses effets de rareté, mutation, taille)
     Remotes.luau     liste unique des événements réseau
   server/            -> ServerScriptService.Server
     Services/        un module par système

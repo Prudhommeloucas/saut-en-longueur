@@ -81,6 +81,7 @@ return {
 	ANIMAUX_ENCLOS = "Dans ton enclos %d/%d",
 	ANIMAUX_SAC = "Sac à dos %d",
 	ANIMAUX_REVENU = "$%s/s",
+	REVELATION_ANNONCE = "%s a attrapé : %s !", -- bannière de la grande révélation (joueur, animal)
 	ANIMAUX_RETIRER = "RETIRER",
 	ANIMAUX_POSER = "POSER",
 	ANIMAUX_VENDRE = "VENDRE",

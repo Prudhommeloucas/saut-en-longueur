@@ -48,8 +48,8 @@ L'échelle du modèle grandit avec la taille ([[Animaux]]), par `Model:ScaleTo`.
 | --- | --- |
 | Charge et décollage | **Fait** (cinématique du saut, 2026-12-04, `CinemaSaut`) : pose de puissance et aura dorée (`PoseCharge`), anneau d'or, étincelles, anneaux d'énergie en tourbillon, petits éclairs, sol fissuré, cubes qui lévitent puis projetés, onde de choc, colonne d'air, flash, lignes de vitesse ([[Saut]]) |
 | Atterrissage du joueur | **Fait** (même tâche) : image figée, cubes du sol projetés, deux ondes, poussière, plus grands avec la distance |
-| Révélation de l'animal | Faisceau de la couleur de la rareté, puis l'animal apparaît en rebondissant. Plus la rareté est haute, plus l'attente et l'effet durent |
-| Mutation ou taille rare | Deuxième temps de révélation : éclat, nom de la mutation à l'écran |
+| Révélation de l'animal | **Fait** (T-404, 2026-12-05, contrôleur `Revelation`, durées dans `Config/Revelation`) : faisceau néon de la couleur de la rareté (plus long pour les raretés hautes, couleurs changeantes pour le secret), puis l'animal sort en rebondissant, habillé de ses effets ; le joueur joue `celebration_record`. À la fin, l'animal rapetisse et file vers le joueur |
+| Mutation ou taille rare | **Fait** (T-404) : petite = éclat et cubes de la couleur de la mutation ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris, rayons qui tournent derrière l'animal, l'animal grandit jusqu'à sa taille, fanfare provisoire (son `Record`), musique baissée, bannière (locale en attendant T-304) |
 | Arrivée dans l'enclos | L'animal tombe du ciel avec un petit impact |
 | Jauge parfaite | Éclat au lâcher, traînée derrière le joueur pendant le vol |
 | Montée de niveau au squat | Anneau lumineux qui monte le long du joueur |

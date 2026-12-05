@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local SautConfig = require(Config:WaitForChild("Saut"))
+local RevelationConfig = require(Config:WaitForChild("Revelation"))
 local Squat = require(Config:WaitForChild("Squat"))
 local Sons = require(Config:WaitForChild("Sons"))
 local EffetsConfig = require(Config:WaitForChild("Effets"))
@@ -93,7 +94,8 @@ local function surLancer(player: Player)
 			player:SetAttribute("EnSaut", nil)
 		end
 	end)
-	task.delay(fin + SautConfig.MARGE_SERVEUR, function()
+	-- (après la plus longue révélation possible de l'animal, T-404)
+	task.delay(fin + RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR, function()
 		local retour = Map.pointRetour()
 		local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local ligne = aire.Position.X + aire.Size.X / 2

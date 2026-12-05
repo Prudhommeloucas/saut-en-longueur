@@ -292,6 +292,17 @@ function CinemaSaut.resultat(valeur: string, sous: string?, teinte: Color3?)
 	end
 end
 
+-- Retire la distance finale et sa sous-zone (avant la révélation de l'animal, T-404)
+function CinemaSaut.cacherResultat()
+	tween(compteur, 0.25, { TextTransparency = 1 })
+	tween(sousTitre, 0.25, { TextTransparency = 1 })
+	task.delay(0.25, function()
+		compteur.Visible = false
+		sousTitre.Visible = false
+		compteur.TextTransparency = 0
+	end)
+end
+
 -- Bannière de zone : entre par la gauche, reste un moment, sort par la droite
 local numeroBanniere = 0
 function CinemaSaut.banniere(titre: string, teinte: Color3)

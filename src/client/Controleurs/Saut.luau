@@ -31,6 +31,7 @@ local Jauge = require(script.Parent.JaugeSaut)
 local Cinema = require(script.Parent.CinemaSaut)
 local PoseCharge = require(script.Parent.PoseCharge)
 local HudPrincipal = require(script.Parent.HudPrincipal)
+local Revelation = require(script.Parent.Revelation)
 
 local player = Players.LocalPlayer
 
@@ -158,6 +159,7 @@ end
 -- Remet tout comme avant le mode saut (aussi à la mort ou au changement de personnage)
 local function reinitialiser()
 	RunService:UnbindFromRenderStep("Saut")
+	Revelation.arreter()
 	if player.Character then
 		PoseCharge.remettre(player.Character)
 	end
@@ -268,9 +270,22 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 		cam.CFrame = CFrame.lookAt(fin + o, fin + HAUT * 0.8) * Cinema.secousseCF()
 	end)
 	task.wait(SautConfig.ATTENTE_ATTERRISSAGE)
-	if etat == "vol" and player.Character == char then
-		terminer()
+	if etat ~= "vol" or player.Character ~= char then
+		return
 	end
+	-- Révélation de l'animal attrapé (T-404). Tant que le tirage du serveur n'existe pas (T-304), une capture
+	-- factice dans Studio seulement.
+	local capture = if sz and RunService:IsStudio() then Revelation.captureFactice(sz.zone, sz.sous) else nil
+	if capture then
+		RunService:UnbindFromRenderStep("Saut")
+		Cinema.cacherResultat()
+		Cinema.bandes(false, 0.3)
+		Revelation.jouer(capture, char)
+		if etat ~= "vol" or player.Character ~= char then
+			return
+		end
+	end
+	terminer()
 end
 
 local function voler(
