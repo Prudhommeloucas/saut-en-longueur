@@ -14,6 +14,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local ContentProvider = game:GetService("ContentProvider")
@@ -30,10 +31,49 @@ local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Jauge = require(script.Parent.JaugeSaut)
 local Cinema = require(script.Parent.CinemaSaut)
 local PoseCharge = require(script.Parent.PoseCharge)
-local HudPrincipal = require(script.Parent.HudPrincipal)
 local Revelation = require(script.Parent.Revelation)
 
 local player = Players.LocalPlayer
+
+-- Pendant le saut, seuls les écrans du saut restent : les autres écrans du joueur et l'interface de Roblox (chat, liste
+-- des joueurs…) sont masqués, puis rendus tels qu'ils étaient
+local ECRANS_DU_SAUT = { HudSaut = true, CinemaSaut = true, FonduSaut = true, EcranRevelation = true }
+local masques: { ScreenGui } = {}
+local interfaceRoblox: { [Enum.CoreGuiType]: boolean }? = nil
+
+local function interface(visible: boolean)
+	if not visible then
+		for _, g in player:WaitForChild("PlayerGui"):GetChildren() do
+			if g:IsA("ScreenGui") and g.Enabled and not ECRANS_DU_SAUT[g.Name] then
+				g.Enabled = false
+				table.insert(masques, g)
+			end
+		end
+		if not interfaceRoblox then
+			local avant = {}
+			for _, t in Enum.CoreGuiType:GetEnumItems() do
+				if t ~= Enum.CoreGuiType.All then
+					avant[t] = StarterGui:GetCoreGuiEnabled(t)
+				end
+			end
+			interfaceRoblox = avant
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
+		end
+		return
+	end
+	for _, g in masques do
+		if g.Parent then
+			g.Enabled = true
+		end
+	end
+	table.clear(masques)
+	if interfaceRoblox then
+		for t, v in interfaceRoblox do
+			StarterGui:SetCoreGuiEnabled(t, v)
+		end
+		interfaceRoblox = nil
+	end
+end
 
 local HAUT = Vector3.yAxis
 local AVANT = Vector3.xAxis -- le couloir part vers +X
@@ -182,7 +222,7 @@ local function reinitialiser()
 	cam.FieldOfView = CameraConfig.FOV_BASE
 	Cinema.toutArreter()
 	Jauge.cacher()
-	HudPrincipal.montrer(true)
+	interface(true)
 	reponse = nil
 	etat = nil
 end
@@ -527,7 +567,7 @@ end
 
 local function entrer(char: Model, hrp: BasePart, aire: BasePart)
 	etat = "jauge"
-	HudPrincipal.montrer(false)
+	interface(false)
 	local p = Vector3.new(aire.Position.X, hrp.Position.Y, aire.Position.Z)
 	hrp.AssemblyLinearVelocity = Vector3.zero
 	char:PivotTo(CFrame.lookAt(p, p + AVANT))

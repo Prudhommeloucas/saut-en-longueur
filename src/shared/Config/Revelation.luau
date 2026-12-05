@@ -83,7 +83,7 @@ Revelation.MUSIQUE_BAISSEE = 0.25 -- part du volume du groupe Musique pendant la
 -- Dernier plan : l'animal seul, son revenu au-dessus de la tête, jusqu'à un clic ou ATTENTE_FIN secondes
 Revelation.ATTENTE_FIN = 7
 Revelation.CLIC_DELAI = 0.4 -- s avant qu'un clic compte (pas de départ par un clic de trop)
-Revelation.CAMERA_FIN = 2.6 -- recul de la caméra, en hauteurs de l'animal avec ses étiquettes (14 studs au moins)
+Revelation.CAMERA_FIN = 1.9 -- recul de la caméra, en hauteurs de l'animal avec ses étiquettes (14 studs au moins)
 Revelation.BALANCE_FIN = 12 -- degrés : l'animal se dandine
 
 -- Le bouton « Passer » ne s'affiche que si le joueur a déjà eu exactement cet animal (même mutation, même taille),
