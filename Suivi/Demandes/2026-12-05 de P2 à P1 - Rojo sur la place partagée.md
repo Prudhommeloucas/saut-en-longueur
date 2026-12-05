@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-05
 tache: T-601 à T-609 (sons d'ambiance)
 ---
@@ -18,3 +18,5 @@ P2 doit synchroniser le nouveau contrôleur `Ambiance` et `Config/Ambiance` (amb
 
 ## Réponse
 
+
+2026-12-05 (P2) : plus besoin, place partagée synchronisée par P2 une fois Rojo libre.
