@@ -77,7 +77,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-609 Zone 10 (décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-04)
 - [ ] T-611 Zone 11 (décor du biome fait, P2, 2026-12-05)
 - [ ] T-612 Zone 12 (décor du biome fait, P2, 2026-12-05)
-- [ ] T-613 Zone 13
+- [ ] T-613 Zone 13 (décor du biome fait, P2, 2026-12-05)
 - [ ] T-614 Zone 14
 - [ ] T-615 Zone 15
 - [ ] T-616 Zone 16
