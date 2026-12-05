@@ -57,6 +57,7 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Zone 12, Bonbons (T-612, P2, 2026-12-05) : `12_bonbons.luau`, arbres `SucetteGeante`, `ArbreBarbeAPapa`, `CornetGlace` ; décors `Beignet`, `SucreDOrge`, `BonbonEmballe` et `Guimauves` (petits), `CascadeChocolat` (mur).
 - Zone 13, Cristaux (T-613, P2, 2026-12-05) : `13_cristaux.luau`, arbres `GrandCristal`, `ArbreCristal`, `Obelisque` ; décors `Geode`, `GrappeAmethyste` et `PrismeLumineux` (petits), `StalagmitesQuartz`, `CristauxMur` (mur). Cristaux en Glass un peu transparent, cœur en Neon.
 - Zone 14, Orage (T-614, P2, 2026-12-05) : `14_orage.luau`, arbres `ArbreFoudroye`, `NuageOrage`, `Paratonnerre` ; décors `Eclair`, `Flaque` et `RocherMouille` (petits), `Girouette`, `RuissellementMur` (mur). Éclairs en Neon jaune à cœur blanc.
+- Zone 15, Forêt enchantée (T-615, P2, 2026-12-05) : `15_foret_enchantee.luau`, arbres `ArbreMonde`, `ChampignonGeant`, `SauleLumineux` ; décors `CercleChampignons`, `Lucioles` et `FleursLumineuses` (petits), `RacineGeante`, `LianesLumineuses` (mur). Lumières en Neon rose, cyan, violet et vert luciole.
 - `99_placement.luau` ne refait que les zones et les dossiers de `ServerStorage.Decor` des biomes chargés : pour une seule zone, lancer `00_outils`, son fichier de biome, puis `99_placement`.
 - Pour les revoir tous côte à côte : `98_vitrine.luau` construit `Workspace.VitrineDecor` loin de la map ; la supprimer après usage.
 
