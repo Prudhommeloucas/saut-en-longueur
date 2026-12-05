@@ -4,7 +4,7 @@
 --   1. Approche : la caméra est dans les yeux de l'animal (à sa hauteur) qui marche vers le joueur effrayé (pose et
 --      visage), bords de l'écran de la couleur de la rareté ; plus l'animal est rare, plus il prend son temps.
 --   2. Apparition : coupe sur la scène vue de côté ; l'animal bondit devant le joueur, rassuré, qui le célèbre.
---   3. Carte en bas de l'écran (EcranRevelation) : rareté, nom, mutation, taille, revenu, « Nouveau ! ».
+--   3. On regarde l'animal (la carte de rareté d'EcranRevelation n'est plus montrée, demande de KHALDI).
 --   4. Deuxième temps, s'il a une mutation ou une taille (ampleur la plus forte des deux, un secret = grande) :
 --      petite = éclat ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris,
 --      rayons, l'animal grandit jusqu'à sa taille, fanfare, musique baissée, bannière d'annonce.
@@ -70,7 +70,6 @@ local Revelation = {}
 
 local gui: ScreenGui
 local carte: Frame
-local popCarte: UIScale
 local titre: TextLabel
 local echelleTitre: UIScale
 local annonce: Frame
@@ -111,12 +110,6 @@ end
 local function couleurRarete(rarete: string): Color3
 	local r = RevConfig.RARETES[rarete] or RevConfig.RARETES.Commun
 	return Color3.fromHex(Index.RARETES[r.indice].couleur)
-end
-
--- Texte blanc sur les fonds sombres (secret, Galaxie), noir sinon
-local function texteSur(fond: Color3): Color3
-	local lum = fond.R * 0.3 + fond.G * 0.59 + fond.B * 0.11
-	return if lum < 0.45 then BLANC else NOIR
 end
 
 -- Couleur de la rareté ; celle du secret passe par ses couleurs au fil de t
@@ -161,46 +154,6 @@ local function sol(position: Vector3, exclus: { Instance }): Vector3
 	params.FilterDescendantsInstances = exclus
 	local r = workspace:Raycast(position + HAUT * 15, -HAUT * 40, params)
 	return if r then r.Position else position
-end
-
--- Carte --------------------------------------------------------------------------------------------------------
-
-local function remplirCarte(modele: Model, rarete: string, capture: Capture)
-	local contenu = carte:WaitForChild("Contenu")
-	local pastilleRarete = contenu:WaitForChild("Rarete") :: Frame
-	local r = RevConfig.RARETES[rarete] or RevConfig.RARETES.Commun
-	local couleur = couleurRarete(rarete)
-	pastilleRarete.BackgroundColor3 = couleur
-	local texteRarete = pastilleRarete:WaitForChild("Texte") :: TextLabel
-	texteRarete.Text = Index.RARETES[r.indice].nom
-	texteRarete.TextColor3 = texteSur(couleur);
-	(contenu:WaitForChild("Nom") :: TextLabel).Text = Habillage.nom(modele)
-
-	local badges = contenu:WaitForChild("Badges")
-	local m = Habillage.mutation(capture.mutation)
-	local badgeMut = badges:WaitForChild("Mutation") :: Frame
-	badgeMut.Visible = m ~= nil
-	if m then
-		local fond = Habillage.couleurMutation(m.id)
-		badgeMut.BackgroundColor3 = fond
-		local texteMut = badgeMut:WaitForChild("Texte") :: TextLabel
-		texteMut.Text = m.nom .. " ×" .. Interface.nombre(m.valeur)
-		texteMut.TextColor3 = texteSur(fond)
-	end
-	local t = Habillage.taille(capture.taille)
-	local badgeTaille = badges:WaitForChild("Taille") :: Frame
-	badgeTaille.Visible = t.id ~= "Normale"
-	(badgeTaille:WaitForChild("Texte") :: TextLabel).Text = t.nom .. " ×" .. Interface.nombre(t.valeur)
-	badges.Visible = badgeMut.Visible or badgeTaille.Visible;
-	(contenu:WaitForChild("Revenu") :: TextLabel).Text =
-		string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(capture.revenu, 1));
-	(carte:WaitForChild("Nouveau") :: Frame).Visible = capture.nouveau
-end
-
-local function montrerCarte()
-	popCarte.Scale = 0.4
-	carte.Visible = true
-	tween(popCarte, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
 end
 
 -- Grand titre : tombe en grossissant, puis reste
@@ -426,21 +379,30 @@ function Revelation.jouer(capture: Capture, char: Model)
 		if pov then
 			local vers = Vector3.new(pieds.X - povPos.X, 0, pieds.Z - povPos.Z)
 			local corps = CFrame.lookAt(povPos, povPos + (if vers.Magnitude > 0.01 then vers else -versAnimal))
+			-- démarche de bête : tête basse qui plonge à chaque pas et se balance d'un côté à l'autre
 			local amp = oeil.Y * RevConfig.BALANCEMENT * povForce
+			local appui = math.abs(math.sin(povPas)) -- 1 quand une patte frappe le sol
 			local depuis = corps:PointToWorldSpace(
-				Vector3.new(math.sin(povPas / 2) * amp * 0.6, oeil.Y + math.abs(math.sin(povPas)) * amp, oeil.Z)
+				Vector3.new(math.sin(povPas / 2) * amp, oeil.Y * (1 - RevConfig.TETE_BASSE) - appui * amp, oeil.Z)
 			)
-			local roulis = math.rad(RevConfig.ROULIS) * math.sin(povPas / 2) * povForce
-			cam.CFrame = CFrame.lookAt(depuis, tete.Position) * CFrame.Angles(0, 0, roulis) * Cinema.secousseCF()
+			local balance = math.sin(povPas / 2) * povForce
+			cam.CFrame = CFrame.lookAt(depuis, tete.Position)
+				* CFrame.Angles(
+					-math.rad(RevConfig.PLONGEE) * appui * povForce,
+					math.rad(RevConfig.LACET) * balance,
+					math.rad(RevConfig.ROULIS) * balance
+				)
+				* Cinema.secousseCF()
 			return
 		end
 		if final then
-			-- cadre de ses pattes au haut de l'étiquette
+			-- cadre de « Clique pour continuer » (sous ses pattes) au haut du revenu, de loin
 			local h = boite.Y * modele:GetScale() / echelleDebut
-			local haut = h + largeurEtiquette * 0.45
-			local centre = place + HAUT * haut * 0.5
-			local r = math.max(10, haut * RevConfig.CAMERA_FIN)
-			local voulu = CFrame.lookAt(centre + face.LookVector * r + HAUT * haut * 0.15, centre)
+			local haut = h + largeurEtiquette * 0.4
+			local bas = -largeurEtiquette * 0.2
+			local centre = place + HAUT * (haut + bas) / 2
+			local r = math.max(14, (haut - bas) * RevConfig.CAMERA_FIN)
+			local voulu = CFrame.lookAt(centre + face.LookVector * r + HAUT * (haut - bas) * 0.15, centre)
 			cam.CFrame = camDepart:Lerp(voulu, lisse((os.clock() - debutCam) / 0.7))
 			return
 		end
@@ -458,7 +420,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 	end)
 
 	-- Écran
-	remplirCarte(modele, rarete, capture)
 	cacherTout()
 	gui.Enabled = true
 	local cnxPasser: RBXScriptConnection? = nil
@@ -507,7 +468,10 @@ function Revelation.jouer(capture: Capture, char: Model)
 			if a >= 1 then
 				break
 			end
-			local avance = TweenService:GetValue(a, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+			-- par à-coups : l'animal pousse à chaque pas puis ralentit, de plus en plus lentement en arrivant
+			local w = 4 * math.pi * frequence
+			local ac = math.clamp((t - RevConfig.ELAN * math.sin(w * t) / w) / approche, 0, 1)
+			local avance = TweenService:GetValue(ac, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 			povPos = solDepart:Lerp(place, avance)
 			povForce = 1 - a ^ 3
 			povPas = t * frequence * 2 * math.pi
@@ -517,8 +481,8 @@ function Revelation.jouer(capture: Capture, char: Model)
 			local pas = math.floor(t * frequence * 2)
 			if pas > dernierPas then
 				dernierPas = pas
+				Cinema.secousse(math.min(1, RevConfig.SECOUSSE_PAS * math.max(echelleDebut, 0.7)) * povForce)
 				if lourd then
-					Cinema.secousse(math.min(1, RevConfig.SECOUSSE_PAS * echelleDebut) * povForce)
 					Cinema.poussiere(povPos, 6, 6)
 				end
 			end
@@ -568,8 +532,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 			break
 		end
 
-		-- 3. Carte
-		montrerCarte()
+		-- 3. On regarde l'animal (sans carte de rareté, demande de KHALDI)
 		if attendre(RevConfig.APRES_APPARITION) then
 			break
 		end
@@ -724,24 +687,22 @@ function Revelation.jouer(capture: Capture, char: Model)
 		montrerJoueur(char, false)
 		annonce.Visible = false
 		titre.Visible = false
-		tween(popCarte, 0.25, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
 		local k = echelleFin / echelleDebut
+		-- Revenu au-dessus de sa tête, « Clique pour continuer » sous ses pattes (tailles en studs)
 		local largeur = largeurEtiquette
-		local etiquette = Instance.new("BillboardGui")
-		etiquette.Name = "RevenuRevelation"
-		etiquette.AlwaysOnTop = true
-		etiquette.Size = UDim2.fromScale(0, 0)
-		etiquette.StudsOffsetWorldSpace = HAUT * (boite.Y * k + largeur * 0.22)
 		local ancre = Instance.new("Attachment")
 		ancre.Parent = modele.PrimaryPart or modele:FindFirstChildWhichIsA("BasePart")
 		ancre.WorldPosition = place
-		etiquette.Adornee = ancre
-		local function ligne(nom: string, texte: string, y: number, h: number, couleur: Color3)
+		local function etiquette(nom: string, texte: string, hauteur: number, decalage: number, couleur: Color3)
+			local b = Instance.new("BillboardGui")
+			b.Name = nom
+			b.AlwaysOnTop = true
+			b.Adornee = ancre
+			b.Size = UDim2.fromScale(0, 0)
+			b.StudsOffsetWorldSpace = HAUT * decalage
 			local l = Instance.new("TextLabel")
-			l.Name = nom
 			l.BackgroundTransparency = 1
-			l.Position = UDim2.fromScale(0, y)
-			l.Size = UDim2.fromScale(1, h)
+			l.Size = UDim2.fromScale(1, 1)
 			l.Font = Enum.Font.FredokaOne
 			l.TextScaled = true
 			l.Text = texte
@@ -750,18 +711,18 @@ function Revelation.jouer(capture: Capture, char: Model)
 			trait.Thickness = 3
 			trait.Color = NOIR
 			trait.Parent = l
-			l.Parent = etiquette
+			l.Parent = b
+			b.Parent = ancre
+			tween(b, 0.4, { Size = UDim2.fromScale(largeur, hauteur) }, Enum.EasingStyle.Back)
 		end
-		ligne(
-			"Revenu",
+		etiquette(
+			"RevenuRevelation",
 			string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(capture.revenu, 1)),
-			0,
-			0.7,
+			largeur * 0.28,
+			boite.Y * k + largeur * 0.2,
 			Color3.fromRGB(120, 255, 120)
 		)
-		ligne("Continuer", Textes.REVELATION_CONTINUER, 0.72, 0.28, BLANC)
-		etiquette.Parent = ancre
-		tween(etiquette, 0.4, { Size = UDim2.fromScale(largeur, largeur * 0.4) }, Enum.EasingStyle.Back) -- en studs
+		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, -largeur * 0.12, BLANC)
 		final = true
 		camDepart = cam.CFrame
 		debutCam = os.clock()
@@ -815,7 +776,6 @@ function Revelation.demarrer()
 	local groupe = gui:WaitForChild("Groupe") :: Frame
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
 	carte = groupe:WaitForChild("Carte") :: Frame
-	popCarte = carte:WaitForChild("Pop") :: UIScale
 	passerBouton = groupe:WaitForChild("Passer") :: TextButton
 	titre = gui:WaitForChild("Titre") :: TextLabel
 	echelleTitre = titre:WaitForChild("Echelle") :: UIScale
