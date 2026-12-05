@@ -55,6 +55,7 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Détails en cubes : bosses et dessus plus clair sur les feuillages, racines et marques d'écorce sur les troncs, touffes d'herbe et cailloux au pied, neige qui coule, fissures de lave en Neon (qui brille sans lumière dynamique), un peu de fumée sur le volcan.
 - Zone 11, Nuages (T-611, P2, 2026-12-05) : `11_nuages.luau`, arbres `ArbreCotonneux`, `Montgolfiere`, `IleFlottante` ; décors `ArcEnCiel`, `NuagePouf` et `Plume` (petits), `ColonneCeleste`, `CascadeNuage` (mur). Paillettes dorées en Neon.
 - Zone 12, Bonbons (T-612, P2, 2026-12-05) : `12_bonbons.luau`, arbres `SucetteGeante`, `ArbreBarbeAPapa`, `CornetGlace` ; décors `Beignet`, `SucreDOrge`, `BonbonEmballe` et `Guimauves` (petits), `CascadeChocolat` (mur).
+- Zone 13, Cristaux (T-613, P2, 2026-12-05) : `13_cristaux.luau`, arbres `GrandCristal`, `ArbreCristal`, `Obelisque` ; décors `Geode`, `GrappeAmethyste` et `PrismeLumineux` (petits), `StalagmitesQuartz`, `CristauxMur` (mur). Cristaux en Glass un peu transparent, cœur en Neon.
 - `99_placement.luau` ne refait que les zones et les dossiers de `ServerStorage.Decor` des biomes chargés : pour une seule zone, lancer `00_outils`, son fichier de biome, puis `99_placement`.
 - Pour les revoir tous côte à côte : `98_vitrine.luau` construit `Workspace.VitrineDecor` loin de la map ; la supprimer après usage.
 
