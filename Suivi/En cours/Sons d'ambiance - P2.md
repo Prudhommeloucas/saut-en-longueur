@@ -3,10 +3,10 @@ qui: P2
 prenom: Loucas
 etat: en cours
 debut: 2026-12-05
-tache: T-601 à T-609 (partie sons d'ambiance)
+tache: T-601 à T-609 et T-611 à T-620 (partie sons d'ambiance)
 ---
 
-# Sons d'ambiance des zones 2 à 10
+# Sons d'ambiance des zones 2 à 20
 
 ## Tâche
 
@@ -24,3 +24,4 @@ L'ambiance de la plaine (zone 1 et spawn) reste à T-406 ; le contrôleur la pre
 ## Avancement (2026-12-05)
 
 Contrôleur `Ambiance` et `Config/Ambiance` écrits (Selene et StyLua sans erreur). Une ou deux couches de sons gratuits du Creator Store par biome, inscrites au registre comme candidats. Essayé en partie de test (contrôleur injecté, joueur posé au-dessus de chaque zone) : chaque zone de 2 à 10 joue la bonne ambiance, silence au spawn et en zone 1, aucune erreur de chargement. Reste : l'écoute et l'avis de Loucas, puis le réglage des volumes.
+- 2026-12-05 : étendue aux zones 11 à 20 (biomes de fantaisie de D-39), mêmes fichiers.
