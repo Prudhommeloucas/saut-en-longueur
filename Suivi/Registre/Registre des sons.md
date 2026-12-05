@@ -25,5 +25,15 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `ambiance_marais` | `9112809528` | 0,4 | Creator Store, Jungle Frogs 4 (ProSoundEffects), gratuit | en jeu (candidat) |
 | `ambiance_canyon` | `5516579371` + `9113954299` | 0,3 + 0,12 | Creator Store, Howling Wind ; Coyotes Distant Barking Echo 2 (ProSoundEffects), gratuits | en jeu (candidat) |
 | `ambiance_montagne` | `9112761455` + `551546110` | 0,4 + 0,12 | Creator Store, Convict Lake 1 (ProSoundEffects) ; Snowstorm, gratuits | en jeu (candidat) |
+| `ambiance_nuages` | `9112761455` + `9120750072` | 0,25 + 0,2 | Creator Store, Convict Lake 1 ; Wind Chimes 2 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_bonbons` | `9043209862` + `9112835056` | 0,15 + 0,15 | Creator Store, Music Box 1 (APM Music) ; Neighborhood Birds 1 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_cristaux` | `9120751110` + `9112795583` | 0,25 + 0,12 | Creator Store, Wind Chimes 3 ; Hollow Rumble 3 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_orage` | `82247046952844` + `9120014718` | 0,4 + 0,2 | Creator Store, Light Thunder & Rain, pt. 14 (TooLostOfficial) ; Thunder Airy Whomps 7 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_foretenchantee` | `9114891426` + `9120750051` | 0,3 + 0,12 | Creator Store, Jungle Ambience 5 ; Wind Chimes 1 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_royaumegeants` | `9112832288` + `9112795571` | 0,35 + 0,12 | Creator Store, Mountain Birds 1 ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_enferslave` | `9112887827` + `318794788` | 0,3 + 0,3 | Creator Store, Toxic Fire 2 (ProSoundEffects) ; Lava Bubbling Boiling Loop, gratuits | en jeu (candidat) |
+| `ambiance_lune` | `9112795400` | 0,3 | Creator Store, Hollow Rumble 3 (ProSoundEffects), gratuit | en jeu (candidat) |
+| `ambiance_planetes` | `9112863633` + `9125742262` | 0,2 + 0,15 | Creator Store, Rumble Throb 1 ; Plasma Trails (ProSoundEffects), gratuits | en jeu (candidat) |
+| `ambiance_galaxie` | `9125742262` + `9120750072` | 0,2 + 0,12 | Creator Store, Plasma Trails ; Wind Chimes 2 (ProSoundEffects), gratuits | en jeu (candidat) |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).

@@ -25,3 +25,4 @@ L'ambiance de la plaine (zone 1 et spawn) reste à T-406 ; le contrôleur la pre
 
 Contrôleur `Ambiance` et `Config/Ambiance` écrits (Selene et StyLua sans erreur). Une ou deux couches de sons gratuits du Creator Store par biome, inscrites au registre comme candidats. Essayé en partie de test (contrôleur injecté, joueur posé au-dessus de chaque zone) : chaque zone de 2 à 10 joue la bonne ambiance, silence au spawn et en zone 1, aucune erreur de chargement. Reste : l'écoute et l'avis de Loucas, puis le réglage des volumes.
 - 2026-12-05 : étendue aux zones 11 à 20 (biomes de fantaisie de D-39), mêmes fichiers.
+- 2026-12-05 : zones 11 à 20 ajoutées dans `Config/Ambiance` (deux couches par biome sauf la Lune), essayées en partie de test (contrôleur injecté) : chaque zone joue la sienne, sans erreur de chargement.
