@@ -117,7 +117,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | --- | --- | --- |
 | `Pieces` | nombre | prévu |
 | `RevenuParSeconde` | nombre, revenu des animaux de l'enclos, posé par `Enclos` ; lu par le panneau flottant et `EcranBoutique` (valeur des lots d'argent) | en place (2026-12-05) |
-| `NiveauSquat` | nombre, posé par le service `Squats` ; lu par `Saut` (puissance max) et `EcranBoutique` (valeur des lots de puissance) | en place (T-302) |
+| `NiveauSquat` | nombre, posé par le service `Squats` ; lu par `Saut` (puissance max) et `EcranBoutique` (valeur des lots de puissance) ; en Studio, le bouton de test « Force » (ScreenGui `Triche`, événement `TricheForce`) en ajoute `Squat.TRICHE_NIVEAUX` | en place (T-302 ; bouton de test 2026-12-07) |
 | `Sueur` | nombre, sueur dans la barre du niveau en cours, posé par `Squats` | en place (T-302) |
 | `NiveauCage` | nombre (niveau de la cage à squat, 1 à 60), posé par `Squats` ; lu par `PostesSquat`, `CageSquat` et `EcranBoutique` | en place (T-302 ; achat par le BillboardGui `PanneauCage` du PlayerGui, posé sur l'`Emprise` de son poste, événement `AmeliorerCage`, 2026-12-05) |
 | `PuissanceMax` | nombre (studs), posé par le service Saut d'après `NiveauSquat` (niveau 1 s'il manque) | en place (T-303) |

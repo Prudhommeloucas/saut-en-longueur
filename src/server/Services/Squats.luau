@@ -8,6 +8,7 @@
 -- Reste à faire (T-302) : pastille et VitesseSquat.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -104,8 +105,20 @@ local function ameliorerCage(player: Player)
 	)
 end
 
+-- Bouton de test « Force » : refusé hors de Studio, pour qu'il ne serve jamais dans le jeu publié
+local function tricheForce(player: Player)
+	local data = Donnees.donnees(player)
+	local s = data and data.squat
+	if not (s and RunService:IsStudio()) then
+		return
+	end
+	s.niveau += SquatConfig.TRICHE_NIVEAUX
+	publier(player, s)
+end
+
 function Squats.demarrer()
 	Remotes.AmeliorerCage.OnServerEvent:Connect(ameliorerCage)
+	Remotes.TricheForce.OnServerEvent:Connect(tricheForce)
 	Donnees.auChargement(function(player)
 		publier(player, Donnees.donnees(player).squat)
 	end)

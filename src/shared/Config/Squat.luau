@@ -13,6 +13,9 @@ Squat.PUISSANCE_DEPART = 40
 Squat.PUISSANCE_PAR_NIVEAU = 1
 Squat.STUDS_PAR_PUISSANCE = 0.5
 
+-- Bouton de test « Force » (en Studio seulement, contrôleur Triche) : niveaux de squat donnés à chaque clic
+Squat.TRICHE_NIVEAUX = 1000
+
 -- Sueur à remplir pour passer du niveau n au niveau n + 1 : SUEUR_NIVEAU_1 × CROISSANCE_NIVEAU ^ (n − 1)
 -- (chaque niveau demande 0,65 % de sueur de plus que le précédent)
 Squat.SUEUR_NIVEAU_1 = 6

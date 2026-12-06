@@ -65,6 +65,8 @@ local EVENEMENTS = {
 	-- joueur → serveur : (n: number, dansEnclos: boolean, position: Vector3?) poser l'animal n dans son enclos (à cette
 	-- position si elle est sur son sol, sinon au hasard) ou le remettre dans le sac à dos
 	"RangerAnimal",
+	-- joueur → serveur : () bouton de test « Force » : + Squat.TRICHE_NIVEAUX niveaux de squat (en Studio seulement)
+	"TricheForce",
 }
 
 local Remotes = {} :: { [string]: RemoteEvent }

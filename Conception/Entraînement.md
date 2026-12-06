@@ -26,6 +26,8 @@ Elle s'améliore en pièces, **sur place** : un panneau flotte au-dessus de la c
 
 En jeu (2026-12-05, P1, demande de KHALDI) : contrôleur `CageSquat`, panneau au-dessus de sa seule machine (« Cage : 5 kg », « 2 💧 par squat », bouton vert avec le prix, gris s'il manque de l'argent, « MAX » au dernier niveau) ; le service `Squats` encaisse (`AmeliorerCage`), monte `NiveauCage`, confettis. En attendant les modèles de T-409, la machine change tous les cinq niveaux parmi les cinq déjà faits (`Squat.MACHINES`) : Simple (1 à 5), Forêt (6 à 10), Récif (11 à 15), Diamant (16 à 20), Galaxie (21 et plus).
 
+Pour essayer (2026-12-07, demande de KHALDI) : en **Studio seulement**, un bouton rouge « FORCE +1000 » à gauche de l'écran (contrôleur `Triche`) ajoute 1 000 niveaux de squat à chaque clic (`Squat.TRICHE_NIVEAUX`, 500 studs de saut). Le serveur le refuse hors de Studio. Attention : en mode `reel` (`Config/Donnees`), ces niveaux sont sauvegardés dans son vrai profil.
+
 Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une nouvelle **charge** sur la barre, de plus en plus absurde, pour qu'on voie de loin qui est avancé ; tous les cinq niveaux, la **cage elle-même** change de matière (comme les clôtures de l'[[Enclos]]). Les seize charges de T-103 (P2, validées par Loucas) sont gardées dans leur ordre ; T-104 en a ajouté quatorze (Coffre-fort, Piano, Bus, Locomotive à Météorite) et T-106 trente-cinq : des créatures et des lieux de fantaisie pour les zones 11 à 20, puis l'espace jusqu'à l'Univers (Lune, Soleil, Nébuleuse et Trou noir reculés à 45, 50, 55 et 58, « Planète » remplacée).
 
 | Niveau | Charge | Sueur / rép. | Prix | Cage |

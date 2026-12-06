@@ -26,6 +26,7 @@ local ORDRE = {
 	"DecorAnime", -- décor qui tourne, flotte, se balance ou pulse
 	"Enclos", -- panneau d'amélioration : invite du seul propriétaire, son de l'amélioration
 	"Chaussures", -- stand de chaussures : visible du seul propriétaire, écran d'achat sur l'anneau
+	"Triche", -- bouton de test « Force » (en Studio seulement)
 }
 
 for _, nom in ORDRE do
