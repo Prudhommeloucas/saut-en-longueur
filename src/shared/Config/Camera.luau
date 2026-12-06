@@ -13,9 +13,9 @@ return {
 	SAUT_FOV_BOOST = 24, -- coup de champ au passage d'un anneau
 	SAUT_RECEPTION = Vector3.new(30, 3, 13), -- fin du vol : devant le joueur (au plus jusqu'au point d'arrivée), en bas
 	SAUT_ORBITE_FIN = Vector3.new(-5, 3.5, 11), -- au sol, la caméra tourne jusque-là autour du joueur
-	SAUT_FOV_CHARGE = 56, -- la caméra serre pendant la charge
-	SAUT_FOV_RALENTI = 44, -- et plus encore pendant le ralenti d'avant le décollage
-	SAUT_RAPPROCHE_RALENTI = 0.3, -- part de la distance que la caméra gagne vers le joueur pendant le ralenti
+	SAUT_FOV_CHARGE = 66, -- la caméra serre un peu pendant la charge
+	SAUT_FOV_RALENTI = 60, -- et un peu plus pendant le ralenti d'avant le décollage
+	SAUT_RAPPROCHE_RALENTI = 0.1, -- part de la distance que la caméra gagne vers le joueur pendant le ralenti
 	SAUT_FOV_IMPULSION = 105, -- coup de champ au décollage
 	SAUT_FOV_VOL = 88,
 	SAUT_FOV_SOMMET = 76, -- au ralenti

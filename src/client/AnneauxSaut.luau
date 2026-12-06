@@ -1,27 +1,43 @@
 -- AnneauxSaut : anneaux du vol (D-40), chez le seul joueur qui saute (le contrôleur Saut les place et les traverse).
--- Un anneau est un cercle de blocs Neon de deux teintes, dans le plan perpendiculaire au couloir, avec un voile au
--- centre et une lumière ; il tourne sur lui-même, le prochain brille et pulse. Traversé : il éclate (blocs projetés,
--- onde, étincelles, lumière) ; raté : il s'éteint en gris. Tout est local et retiré par AnneauxSaut.toutArreter.
+-- Un anneau est un tourbillon de vent : trois filets d'air en spirale tournent autour du cercle et l'enroulent, en
+-- emportant des bouts d'air pâles, des feuilles et des grains de poussière (des cubes, en vraies matières, sans Neon) ;
+-- chaque filet laisse une traînée d'air. Le prochain anneau tourne plus vite et plus dense. Traversé : la rafale
+-- éclate, tout est soufflé vers l'extérieur et retombe, onde d'air et bouffée de poussière ; raté : le vent tombe et
+-- l'anneau se défait. Tout est local et retiré par AnneauxSaut.toutArreter.
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 
-local BLANC = Color3.new(1, 1, 1)
-local GRIS = Color3.fromRGB(120, 120, 130)
-local NB_BLOCS = 20
+local HAUT = Vector3.yAxis
+local FILETS = 4 -- spirales d'air autour du cercle
+local PAR_FILET = 22 -- morceaux emportés par chaque filet
+local TOURS = 3 -- tours que fait un filet autour du tube pendant un tour du cercle
+
+local AIR = { Color3.fromRGB(236, 246, 255), Color3.fromRGB(214, 234, 246), Color3.fromRGB(246, 250, 252) }
+local FEUILLES = { Color3.fromRGB(104, 168, 64), Color3.fromRGB(150, 190, 70), Color3.fromRGB(196, 160, 60) }
+local POUSSIERE = Color3.fromRGB(205, 186, 150)
 
 local AnneauxSaut = {}
+
+type Morceau = {
+	part: BasePart,
+	filet: number,
+	k: number, -- place le long du filet, 0 à 1
+	tube: number, -- écart au cercle (part du rayon du tube)
+	tourne: Vector3, -- rotation propre (rad/s)
+	air: boolean,
+}
 
 export type Anneau = {
 	centre: Vector3, -- centre affiché (rejoint doucement la cible donnée à maj)
 	rayon: number,
 	couleur: Color3,
-	angle: number,
-	pulse: number,
+	angle: number, -- rotation du tourbillon autour de son axe
+	enroulement: number, -- rotation des filets autour du tube
+	temps: number,
 	fini: boolean,
-	blocs: { BasePart },
-	locaux: { CFrame },
-	voile: BasePart,
-	lumiere: PointLight,
+	morceaux: { Morceau },
+	parts: { BasePart },
+	traines: { ParticleEmitter },
 }
 
 local dossier: Folder? = nil
@@ -37,11 +53,11 @@ local function rangement(): Folder
 end
 
 local function tween(objet: Instance, duree: number, props, style: Enum.EasingStyle?)
-	TweenService:Create(objet, TweenInfo.new(duree, style or Enum.EasingStyle.Quart, Enum.EasingDirection.Out), props)
+	TweenService:Create(objet, TweenInfo.new(duree, style or Enum.EasingStyle.Quad, Enum.EasingDirection.Out), props)
 		:Play()
 end
 
-local function piece(taille: Vector3, couleur: Color3): Part
+local function piece(taille: Vector3, couleur: Color3, matiere: Enum.Material): Part
 	local p = Instance.new("Part")
 	p.Anchored = true
 	p.CanCollide = false
@@ -50,160 +66,202 @@ local function piece(taille: Vector3, couleur: Color3): Part
 	p.CastShadow = false
 	p.Size = taille
 	p.Color = couleur
-	p.Material = Enum.Material.Neon
+	p.Material = matiere
 	p.TopSurface = Enum.SurfaceType.Smooth
 	p.BottomSurface = Enum.SurfaceType.Smooth
 	return p
 end
 
--- Gerbe d'étincelles à un point (laissée sur place : derrière un joueur rapide, elle fait traînée)
-function AnneauxSaut.etincelles(position: Vector3, couleur: Color3, nombre: number, vitesse: number)
-	local support = piece(Vector3.one * 0.2, couleur)
+local function aleatoire(min: number, max: number): number
+	return min + math.random() * (max - min)
+end
+
+-- Bouffée de poussière et d'air à un point (laissée sur place : derrière un joueur rapide, elle fait traînée)
+function AnneauxSaut.bouffee(position: Vector3, nombre: number, vitesse: number, taille: number)
+	local support = piece(Vector3.one * 0.2, POUSSIERE, Enum.Material.SmoothPlastic)
 	support.Transparency = 1
 	support.CFrame = CFrame.new(position)
 	support.Parent = rangement()
 	local e = Instance.new("ParticleEmitter")
 	e.Rate = 0
-	e.Lifetime = NumberRange.new(0.4, 0.9)
-	e.Speed = NumberRange.new(vitesse * 0.5, vitesse)
+	e.Lifetime = NumberRange.new(0.5, 1)
+	e.Speed = NumberRange.new(vitesse * 0.4, vitesse)
 	e.SpreadAngle = Vector2.new(180, 180)
-	e.Drag = 4
-	e.LightEmission = 1
-	e.Color = ColorSequence.new(couleur:Lerp(BLANC, 0.5), couleur)
-	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7), NumberSequenceKeypoint.new(1, 0) })
-	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) })
+	e.Drag = 5
+	e.RotSpeed = NumberRange.new(-90, 90)
+	e.Rotation = NumberRange.new(0, 360)
+	e.LightEmission = 0
+	e.Color = ColorSequence.new(AIR[1], POUSSIERE)
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, taille * 0.5), NumberSequenceKeypoint.new(1, taille) })
+	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
 	e.Parent = support
 	e:Emit(nombre)
-	Debris:AddItem(support, 1.2)
+	Debris:AddItem(support, 1.3)
 end
 
 function AnneauxSaut.nouveau(centre: Vector3, rayon: number, couleur: Color3): Anneau
 	local d = rangement()
-	local clair = couleur:Lerp(BLANC, 0.45)
-	local longueur = 2 * math.pi * rayon / NB_BLOCS * 1.04
-	local epaisseur = math.clamp(rayon * 0.14, 0.6, 1.3)
-	local blocs, locaux = {}, {}
-	for i = 1, NB_BLOCS do
-		local a = (i - 1) / NB_BLOCS * 2 * math.pi
-		local radial = Vector3.new(0, math.cos(a), math.sin(a))
-		local tangente = Vector3.new(0, -math.sin(a), math.cos(a))
-		-- X du bloc le long du cercle, Y vers l'extérieur, Z le long du couloir ; un bloc sur deux plus épais
-		local epais = if i % 2 == 0 then 1.25 else 1
-		local p = piece(
-			Vector3.new(longueur, epaisseur * epais, epaisseur * 1.6 * epais),
-			if i % 2 == 0 then clair else couleur
-		)
-		p.Parent = d
-		table.insert(blocs, p)
-		table.insert(locaux, CFrame.fromMatrix(radial * rayon, tangente, radial))
+	local echelle = math.clamp(rayon / 5, 0.8, 1.8)
+	local morceaux, parts, traines = {}, {}, {}
+	for f = 1, FILETS do
+		for i = 1, PAR_FILET do
+			local genre = if i % 6 == 0 then "feuille" elseif i % 9 == 0 then "poussiere" else "air"
+			local p
+			if genre == "feuille" then
+				p = piece(Vector3.new(0.9, 0.12, 0.6) * echelle, FEUILLES[math.random(#FEUILLES)], Enum.Material.Grass)
+			elseif genre == "poussiere" then
+				p = piece(Vector3.one * aleatoire(0.25, 0.45) * echelle, POUSSIERE, Enum.Material.Sand)
+			else
+				-- trait d'air allongé dans le sens du vent (Z : la longueur)
+				local s = aleatoire(0.35, 0.6) * echelle
+				p = piece(
+					Vector3.new(s, s * 0.6, s * aleatoire(3, 5)),
+					AIR[math.random(#AIR)],
+					Enum.Material.SmoothPlastic
+				)
+				p.Transparency = 0.4
+			end
+			p.Parent = d
+			table.insert(parts, p)
+			table.insert(morceaux, {
+				part = p,
+				filet = f,
+				k = (i - 1) / PAR_FILET + aleatoire(-0.01, 0.01),
+				tube = aleatoire(0.7, 1.15),
+				tourne = Vector3.new(aleatoire(-6, 6), aleatoire(-6, 6), aleatoire(-6, 6)),
+				air = genre == "air",
+			})
+			-- La tête de chaque filet laisse une traînée d'air qui dessine la spirale
+			if i == 1 then
+				local e = Instance.new("ParticleEmitter")
+				e.Rate = 70
+				e.Lifetime = NumberRange.new(0.4, 0.6)
+				e.Speed = NumberRange.new(0)
+				e.LightEmission = 0
+				e.Color = ColorSequence.new(AIR[1])
+				e.Size = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 1.4 * echelle),
+					NumberSequenceKeypoint.new(1, 0.4 * echelle),
+				})
+				e.Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 0.35),
+					NumberSequenceKeypoint.new(1, 1),
+				})
+				e.Parent = p
+				table.insert(traines, e)
+			end
+		end
 	end
-	local voile = piece(Vector3.new(0.15, rayon * 1.9, rayon * 1.9), couleur)
-	voile.Shape = Enum.PartType.Cylinder -- axe X : le long du couloir
-	voile.Transparency = 0.88
-	voile.Parent = d
-	local lumiere = Instance.new("PointLight")
-	lumiere.Color = couleur
-	lumiere.Range = math.min(rayon * 2.5, 60)
-	lumiere.Brightness = 2
-	lumiere.Parent = voile
 	local anneau: Anneau = {
 		centre = centre,
 		rayon = rayon,
 		couleur = couleur,
-		angle = math.random() * math.pi,
-		pulse = 0,
+		angle = math.random() * math.pi * 2,
+		enroulement = 0,
+		temps = 0,
 		fini = false,
-		blocs = blocs,
-		locaux = locaux,
-		voile = voile,
-		lumiere = lumiere,
+		morceaux = morceaux,
+		parts = parts,
+		traines = traines,
 	}
 	AnneauxSaut.maj(anneau, centre, 0, false)
 	return anneau
 end
 
--- À chaque image : l'anneau rejoint sa cible (l'arc change quand un anneau est traversé), tourne, et pulse s'il est
--- le prochain à traverser
+-- Position d'un morceau dans le repère de l'anneau (X le long du couloir, cercle dans le plan YZ)
+local function local_(a: Anneau, m: Morceau): Vector3
+	local phi = 2 * math.pi * m.k + a.angle
+	local theta = TOURS * 2 * math.pi * m.k + a.enroulement + (m.filet - 1) * 2 * math.pi / FILETS
+	local tube = a.rayon * 0.22 * m.tube
+	local r = a.rayon + tube * math.cos(theta)
+	return Vector3.new(tube * math.sin(theta), r * math.cos(phi), r * math.sin(phi))
+end
+
+-- À chaque image : l'anneau rejoint sa cible (l'arc change quand un anneau est traversé), le tourbillon tourne et
+-- s'enroule ; le prochain à traverser tourne plus vite, plus dense
 function AnneauxSaut.maj(a: Anneau, cible: Vector3, dt: number, prochain: boolean)
 	if a.fini then
 		return
 	end
 	a.centre = a.centre:Lerp(cible, 1 - math.exp(-dt * 8))
-	a.angle += dt * (if prochain then 1.6 else 0.5)
-	a.pulse += dt * (if prochain then 7 else 2)
-	local cf = CFrame.new(a.centre) * CFrame.Angles(a.angle, 0, 0)
-	local cfs = table.create(NB_BLOCS)
-	for i, l in a.locaux do
-		cfs[i] = cf * l
+	a.temps += dt
+	a.angle += dt * (if prochain then 2.4 else 0.9)
+	a.enroulement += dt * (if prochain then 9 else 4)
+	local cfs = table.create(#a.parts)
+	for i, m in a.morceaux do
+		local t = a.temps
+		local pos = a.centre + local_(a, m)
+		if m.air then
+			-- trait d'air couché le long de la spirale, comme emporté par le vent
+			local k = m.k
+			m.k = k + 0.004
+			local suite = a.centre + local_(a, m)
+			m.k = k
+			cfs[i] = CFrame.lookAt(pos, suite)
+			m.part.Transparency = if prochain then 0.3 else 0.5
+		else
+			cfs[i] = CFrame.new(pos) * CFrame.Angles(m.tourne.X * t, m.tourne.Y * t, m.tourne.Z * t)
+		end
 	end
-	workspace:BulkMoveTo(a.blocs, cfs, Enum.BulkMoveMode.FireCFrameChanged)
-	a.voile.CFrame = CFrame.new(a.centre)
-	local onde = (math.sin(a.pulse) + 1) / 2
-	local transparence = if prochain then 0 else 0.35
-	for _, b in a.blocs do
-		b.Transparency = transparence
+	workspace:BulkMoveTo(a.parts, cfs, Enum.BulkMoveMode.FireCFrameChanged)
+	for _, e in a.traines do
+		e.Rate = if prochain then 90 else 35
 	end
-	a.voile.Transparency = if prochain then 0.72 + 0.16 * onde else 0.9
-	a.lumiere.Brightness = if prochain then 2 + 3 * onde else 1
 end
 
--- Traversé : les blocs éclatent vers l'extérieur en tournant, le voile s'élargit en onde, gerbe d'étincelles. Plus
--- la série est longue, plus l'éclat est grand.
+-- Soufflé : chaque morceau part vers l'extérieur et un peu en avant, en tournant, et retombe (physique locale) en
+-- s'effaçant
+local function souffler(a: Anneau, force: number, duree: number)
+	for _, m in a.morceaux do
+		local p = m.part
+		local dehors = (p.Position - a.centre)
+		dehors = Vector3.new(0, dehors.Y, dehors.Z)
+		dehors = if dehors.Magnitude > 0.01 then dehors.Unit else HAUT
+		p.Anchored = false
+		p.AssemblyLinearVelocity = dehors * force * aleatoire(0.6, 1.2)
+			+ Vector3.xAxis * force * aleatoire(0.1, 0.5)
+			+ HAUT * force * aleatoire(0, 0.4)
+		p.AssemblyAngularVelocity = m.tourne * 2
+		tween(p, duree, { Transparency = 1 })
+		Debris:AddItem(p, duree + 0.1)
+	end
+	for _, e in a.traines do
+		e.Enabled = false
+	end
+end
+
+-- Traversé : la rafale éclate (plus fort en série), onde d'air dans le plan de l'anneau, bouffée de poussière
 function AnneauxSaut.traverser(a: Anneau, serie: number)
 	if a.fini then
 		return
 	end
 	a.fini = true
-	local force = 1 + 0.25 * math.min(serie - 1, 4)
-	local centre = CFrame.new(a.centre) * CFrame.Angles(a.angle, 0, 0)
-	for i, b in a.blocs do
-		local l = a.locaux[i]
-		local dehors = l.Position.Unit * a.rayon * (1.6 + math.random() * 0.8) * force
-		local cible = centre
-			* CFrame.new(l.Position + dehors + Vector3.new((math.random() - 0.5) * 6, 0, 0))
-			* l.Rotation
-			* CFrame.Angles(math.random() * 4, math.random() * 4, math.random() * 4)
-		b.Color = b.Color:Lerp(BLANC, 0.5)
-		tween(b, 0.6, { CFrame = cible, Size = b.Size * 0.3, Transparency = 1 })
-		Debris:AddItem(b, 0.7)
+	local force = 1 + 0.2 * math.min(serie - 1, 4)
+	souffler(a, a.rayon * 4 * force, 0.9)
+	-- Onde d'air : un cercle de bouts d'air qui s'élargit en s'effaçant
+	local nb = 18
+	for i = 1, nb do
+		local phi = 2 * math.pi * i / nb
+		local dir = Vector3.new(0, math.cos(phi), math.sin(phi))
+		local s = a.rayon * 0.18
+		local p = piece(Vector3.new(s * 0.6, s, s * 2.2), AIR[1], Enum.Material.SmoothPlastic)
+		p.Transparency = 0.35
+		p.CFrame = CFrame.lookAt(a.centre + dir * a.rayon, a.centre + dir * a.rayon * 2)
+		p.Parent = rangement()
+		local loin = a.centre + dir * a.rayon * 3.2 * force
+		tween(p, 0.55, { CFrame = CFrame.lookAt(loin, loin + dir), Size = p.Size * 0.4, Transparency = 1 })
+		Debris:AddItem(p, 0.6)
 	end
-	a.voile.Color = a.couleur:Lerp(BLANC, 0.6)
-	a.voile.Transparency = 0.2
-	local r = a.rayon * 2 * 2.8 * force
-	tween(a.voile, 0.5, { Size = Vector3.new(0.1, r, r), Transparency = 1 })
-	a.lumiere.Brightness = 10
-	a.lumiere.Range = math.min(a.rayon * 6, 60)
-	tween(a.lumiere, 0.6, { Brightness = 0 })
-	Debris:AddItem(a.voile, 0.7)
-	-- Deuxième onde, dans la couleur de l'anneau, un peu après
-	local onde = piece(Vector3.new(0.1, a.rayon * 2, a.rayon * 2), a.couleur)
-	onde.Shape = Enum.PartType.Cylinder
-	onde.CFrame = CFrame.new(a.centre)
-	onde.Transparency = 0.35
-	onde.Parent = rangement()
-	task.delay(0.06, function()
-		local r2 = a.rayon * 2 * 4 * force
-		tween(onde, 0.65, { Size = Vector3.new(0.1, r2, r2), Transparency = 1 })
-	end)
-	Debris:AddItem(onde, 0.8)
-	AnneauxSaut.etincelles(a.centre, a.couleur, math.round(40 * force), 40 * force)
+	AnneauxSaut.bouffee(a.centre, math.round(30 * force), a.rayon * 6, a.rayon * 0.5)
 end
 
--- Raté : l'anneau passe au gris et s'éteint en rapetissant un peu
+-- Raté : le vent tombe, l'anneau se défait doucement
 function AnneauxSaut.rater(a: Anneau)
 	if a.fini then
 		return
 	end
 	a.fini = true
-	for _, b in a.blocs do
-		b.Color = GRIS
-		b.Material = Enum.Material.SmoothPlastic
-		tween(b, 0.5, { Transparency = 1, Size = b.Size * 0.6 })
-		Debris:AddItem(b, 0.6)
-	end
-	tween(a.voile, 0.3, { Transparency = 1 })
-	tween(a.lumiere, 0.3, { Brightness = 0 })
-	Debris:AddItem(a.voile, 0.4)
+	souffler(a, a.rayon * 0.8, 0.6)
 end
 
 function AnneauxSaut.toutArreter()

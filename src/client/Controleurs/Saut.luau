@@ -518,16 +518,17 @@ local function voler(
 			elseif serie > 1 then string.format(SautConfig.TEXTE_COMBO, serie)
 			else SautConfig.TEXTE_BOOST
 		Cinema.boost(titre, an.couleur, serie)
-		Cinema.flash(0.45, 0.3, an.couleur)
+		Cinema.flash(0.25, 0.25, an.couleur)
 		Cinema.flou(12, 0.3)
 		Cinema.secousse(0.45)
-		Cinema.couleurs(0.55, 0.18, 0.05, 0.12)
+		Cinema.couleurs(0.35, 0.15, 0.03, 0.12)
 		remettreCouleurs()
-		Cinema.son("AnneauPasse", 0.8, 1 + 0.12 * (serie - 1))
-		Cinema.son("SautSouffle", 0.7, 1.15)
+		-- Rafale : souffle de plus en plus aigu dans une série, passage d'air et coup sourd
+		Cinema.son("SautSouffle", 1, 1 + 0.1 * (serie - 1))
+		Cinema.son("VolPassage", 0.7, 1.2)
 		Cinema.son("SautImpulsion", 0.5, 1.3)
 		Cinema.battement()
-		AnneauxSaut.etincelles(hrp.Position, an.couleur, 30, 25)
+		AnneauxSaut.bouffee(hrp.Position, 24, 18, 2.5)
 	end
 
 	local function rater(an: AnneauVol)
@@ -753,7 +754,7 @@ local function lancer()
 			Cinema.vitesse(vitesse)
 			Cinema.son("SautSouffle", 0.6, 0.35)
 			Cinema.son("SautImpulsion", 0.8, 0.5)
-			task.delay(0.8, function()
+			task.delay(SautConfig.DUREE_RALENTI * 0.5, function()
 				if etat == "elan" then
 					Cinema.son("SautImpulsion", 0.9, 0.45)
 				end

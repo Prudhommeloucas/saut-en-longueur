@@ -43,7 +43,7 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | `saut_elan` | Charge qui monte pendant l'élan (candidat en jeu : `Sons.SautCharge`) |
 | `saut_appel` | Impulsion sèche (candidats en jeu : `Sons.SautImpulsion` et `Sons.SautSouffle`) |
 | `vol_vent` | Vent en boucle, plus fort avec la vitesse (candidat en jeu : `Sons.VolVent`) ; `vol_passage`, souffle à la descente (`Sons.VolPassage`) |
-| `anneau_passe` | Anneau du vol traversé (D-40) : tintement de plus en plus aigu dans une série, avec souffle et impulsion. Provisoire : le son du record (`Sons.AnneauPasse`) ; anneau raté : `Sons.VolPassage` grave |
+| `anneau_passe` | Anneau de vent traversé (D-40) : rafale, de plus en plus aiguë dans une série. Provisoire : `Sons.SautSouffle` + `Sons.VolPassage` + `Sons.SautImpulsion` ; anneau raté : `Sons.VolPassage` grave. À remplacer par une vraie rafale de vent |
 | `atterrissage` | Impact, plus lourd avec la distance (en jeu : sable du serveur + `Sons.SautImpulsion` grave chez le joueur) |
 | `retour_spawn` | Petit souffle de téléportation |
 

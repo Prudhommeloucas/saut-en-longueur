@@ -871,7 +871,7 @@ end
 function CinemaSaut.demarrer()
 	construire()
 	local aCharger = {}
-	for _, nom in { "SautCharge", "SautImpulsion", "SautSouffle", "VolPassage", "AnneauPasse" } do
+	for _, nom in { "SautCharge", "SautImpulsion", "SautSouffle", "VolPassage" } do
 		local s = Instance.new("Sound")
 		s.Name = "Son" .. nom
 		s.SoundId = Sons[nom]

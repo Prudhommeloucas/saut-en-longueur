@@ -9,10 +9,10 @@ Saut.JAUGE_BONUS_MAX = 20
 Saut.JAUGE_PARFAIT = 0.92
 Saut.JAUGE_PERIODE = 1.5 -- s pour un aller-retour du curseur
 
-Saut.DUREE_ELAN = 2.2 -- s de charge à vitesse normale (pose de puissance, caméra qui passe devant)
+Saut.DUREE_ELAN = 1.4 -- s de charge à vitesse normale (pose de puissance, caméra qui passe devant)
 -- Ralenti juste avant le décollage : à partir de RALENTI_DEBUT de la charge, la fin se joue au ralenti et dure
 -- DUREE_RALENTI secondes de plus. La charge dure donc dureeCharge() en tout ; le serveur s'y cale.
-Saut.DUREE_RALENTI = 1.6
+Saut.DUREE_RALENTI = 0.5
 Saut.RALENTI_DEBUT = 0.82
 Saut.VOL_DUREE_BASE = 2 -- s ; durée du vol = base + distance / VOL_VITESSE, au plus VOL_DUREE_MAX
 Saut.VOL_VITESSE = 300 -- studs/s
@@ -41,7 +41,8 @@ Saut.ANNEAU_TOLERANCE = 1 -- studs ajoutés au rayon de l'anneau pour compter un
 Saut.ANNEAU_SURSAUT = 0.06 -- part de la distance dont le joueur remonte après un anneau, bornée :
 Saut.ANNEAU_SURSAUT_MIN = 4
 Saut.ANNEAU_SURSAUT_MAX = 40
-Saut.ANNEAU_COULEURS = { "#ffcd50", "#4fe3ff", "#ff6ec7", "#7dff6e", "#b98bff" } -- un par anneau, dans l'ordre
+-- Teinte de chaque anneau (tourbillon de vent), dans l'ordre : viseur, flash et « BOOST ! » la prennent
+Saut.ANNEAU_COULEURS = { "#eaf6ff", "#e4f5e0", "#f6efdd", "#e6eefc", "#eef8f0" }
 Saut.DIRECTION_SOUPLESSE = 7 -- vitesse (1/s) à laquelle le joueur rejoint le pointeur
 -- Textes du vol (ici tant que Config/Textes est réservé par une autre tâche)
 Saut.TEXTE_VISER = "Vise les anneaux !"
