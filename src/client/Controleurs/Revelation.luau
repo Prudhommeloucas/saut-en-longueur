@@ -121,12 +121,26 @@ local function couleurVive(rarete: string, t: number): Color3
 end
 
 -- Rayon horizontal : distance libre jusqu'au premier obstacle (mur), au plus max
-local function libre(depart: Vector3, direction: Vector3, max: number, exclus: { Instance }): number
+local function libre(depart: Vector3, direction: Vector3, max: number, liste: { Instance }, inclure: boolean?): number
 	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = exclus
+	params.FilterType = if inclure then Enum.RaycastFilterType.Include else Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = liste
 	local r = workspace:Raycast(depart, direction * max, params)
 	return if r then (r.Position - depart).Magnitude else max
+end
+
+-- Dossiers « Murs » des zones du couloir (Contrats) : seuls les murs comptent pour centrer l'animal, pas le décor
+local function mursCouloir(): { Instance }
+	local liste = {}
+	local couloir = workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("Couloir")
+	if couloir then
+		for _, d in couloir:GetDescendants() do
+			if d.Name == "Murs" then
+				table.insert(liste, d)
+			end
+		end
+	end
+	return liste
 end
 
 local function sol(position: Vector3, exclus: { Instance }): Vector3
@@ -254,8 +268,17 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local versAnimal = if libre(hrp.Position, AVANT, 200, exclus) >= libre(hrp.Position, -AVANT, 200, exclus)
 		then AVANT
 		else -AVANT
-	local place = sol(pieds + versAnimal * (demi + 3), exclus)
-	local face = CFrame.lookAt(place, Vector3.new(pieds.X, place.Y, pieds.Z))
+	-- au milieu de la largeur du couloir (le joueur est caché) : la caméra a la place de tourner et de monter
+	local devant = pieds + versAnimal * (demi + 3)
+	local travers = HAUT:Cross(versAnimal)
+	local murs = mursCouloir()
+	local droite = libre(devant + HAUT * 2, travers, 200, murs, true)
+	local gauche = libre(devant + HAUT * 2, -travers, 200, murs, true)
+	if droite < 200 and gauche < 200 then
+		devant += travers * (droite - gauche) / 2
+	end
+	local place = sol(devant, exclus)
+	local face = CFrame.lookAt(place, place - versAnimal)
 	montrerJoueur(char, false)
 
 	-- Silhouette : un Highlight noir et opaque, contour de la couleur de la rareté ; ses effets sont éteints
@@ -328,7 +351,10 @@ function Revelation.jouer(capture: Capture, char: Model)
 		-- pas de caméra dans les murs du couloir : d'abord tourner moins autour de l'animal, en dernier se rapprocher
 		for _, k in { 1, 0.5, 0 } do
 			local dir = CFrame.Angles(0, orbite * k, 0):VectorToWorldSpace(face.LookVector)
-			depuis = place + dir * recul + HAUT * math.max(1.5, h * RevConfig.HAUTEUR_CAMERA)
+			-- la vue part du ras du sol (contre-plongée) et monte pendant le compteur jusqu'à la vue d'en haut
+			local vue = RevConfig.HAUTEUR_CAMERA_DEPART
+				+ (RevConfig.HAUTEUR_CAMERA - RevConfig.HAUTEUR_CAMERA_DEPART) * lisse(progres)
+			depuis = place + dir * recul + HAUT * math.max(1.5, h * vue)
 			local r = workspace:Raycast(cible, depuis - cible, params)
 			if not r then
 				return CFrame.lookAt(depuis, cible)

@@ -63,7 +63,8 @@ Revelation.PALIER_RAYONS = 4 -- rayons derrière la silhouette
 Revelation.PALIER_SOL = 6 -- le sol tremble et fume à chaque palier
 Revelation.PALIER_GRAND = 9 -- musique baissée, image assombrie, fanfare, bannière d'annonce
 
--- Caméra pendant le compteur : vue d'en haut (HAUTEUR_CAMERA) qui tourne autour de la silhouette et recule à mesure qu'elle grandit.
+-- Caméra pendant le compteur : elle part du ras du sol (HAUTEUR_CAMERA_DEPART) et monte avec la silhouette jusqu'à la
+-- vue d'en haut (HAUTEUR_CAMERA), en tournant autour d'elle et en reculant à mesure qu'elle grandit.
 -- Cadrage : la silhouette occupe CADRE_DEPART puis CADRE_FIN de la hauteur de l'écran (plus CADRE_SUSPENSE pendant
 -- le suspense), centrée à CADRE_CENTRE de la hauteur (0 : haut ; le « 1 in N » est à 0,3) : elle reste sous le texte.
 Revelation.CADRE_DEPART = 0.16
@@ -71,7 +72,8 @@ Revelation.CADRE_FIN = 0.34
 Revelation.CADRE_SUSPENSE = 0.03
 Revelation.CADRE_CENTRE = 0.66
 Revelation.ORBITE = 35 -- degrés parcourus autour de l'animal pendant le compteur (finit de face ; moins près d'un mur)
-Revelation.HAUTEUR_CAMERA = 1.4 -- hauteur de la caméra, en hauteurs de l'animal : vue d'en haut, en plongée sur lui
+Revelation.HAUTEUR_CAMERA_DEPART = 0.15 -- hauteur de la caméra au début, en hauteurs de l'animal : contre-plongée
+Revelation.HAUTEUR_CAMERA = 1.4 -- à la fin du compteur et ensuite : vue d'en haut, en plongée sur lui
 Revelation.FOV_DEPART = 70
 Revelation.FOV_TENSION = 56 -- le champ se resserre pendant le compteur
 Revelation.FOV_SUSPENSE = 5 -- puis encore de ces degrés pendant le suspense
