@@ -70,6 +70,13 @@ Revelation.CADRE_DEPART = 0.16
 Revelation.CADRE_FIN = 0.34
 Revelation.CADRE_SUSPENSE = 0.03
 Revelation.CADRE_CENTRE = 0.66
+-- Après l'apparition, la caméra dézoome (vitesse DEZOOM) et l'animal descend sous le nom (titre à 0,3, nom à 0,41) ;
+-- au dernier plan encore plus, pour laisser au-dessus de lui son revenu et « Clique pour continuer »
+Revelation.CADRE_APPARITION = 0.24
+Revelation.CADRE_CENTRE_APPARITION = 0.7
+Revelation.CADRE_DERNIER = 0.2
+Revelation.CADRE_CENTRE_DERNIER = 0.76
+Revelation.DEZOOM = 5
 Revelation.ORBITE = 35 -- degrés parcourus autour de l'animal pendant le compteur (finit de face ; moins près d'un mur)
 Revelation.CONTRE_PLONGEE = 0.15 -- hauteur de la caméra en part de la hauteur de l'animal (bas : il domine)
 Revelation.FOV_DEPART = 70
@@ -86,7 +93,6 @@ Revelation.APRES_APPARITION = 0.9 -- s : on regarde l'animal avant le dernier pl
 Revelation.ATTENTE_FIN = 4
 Revelation.CLIC_DELAI = 0.3 -- s avant qu'un clic compte (pas de départ par un clic de trop)
 Revelation.BALANCE_FIN = 12 -- degrés : l'animal se dandine
-Revelation.RECUL_FIN = 1.6 -- recul de la caméra, en hauteurs de l'animal avec ses étiquettes (14 studs au moins)
 Revelation.MUSIQUE_BAISSEE = 0.25 -- part du volume du groupe Musique pendant les grands N
 
 -- Le bouton « Passer » ne s'affiche que si le joueur a déjà eu exactement cet animal (même mutation, même taille),

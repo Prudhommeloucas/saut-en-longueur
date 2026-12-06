@@ -302,16 +302,23 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local cam = workspace.CurrentCamera
 	cam.CameraType = Enum.CameraType.Scriptable
 	cam.FieldOfView = RevConfig.FOV_DEPART
+	-- la caméra ne bute que sur la map (murs, décor fixe), pas sur les éclats, la poussière ou les rayons
 	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = exclus
+	local map = workspace:FindFirstChild("Map")
+	if map then
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = { map }
+	else
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = exclus
+	end
 	local cote = if math.random() < 0.5 then -1 else 1
 	local progres = 0 -- avancée du compteur dans le temps (0 à 1)
 	local croissance = 0 -- avancée de la silhouette (0 à 1), qui suit le compteur
 	local tension = 0 -- avancée du suspense (0 à 1)
 	local compte = true
 	local debutFin: number? = nil -- début du passage au dernier plan
-	local largeurEtiquette = math.max(8, boite.Y * 1.3) -- studs
+	local largeurEtiquette = math.max(4, boite.Y * 1.3) -- studs
 	local function hauteur(): number
 		return boite.Y * base / echelleFin
 	end
@@ -342,7 +349,9 @@ function Revelation.jouer(capture: Capture, char: Model)
 		local taille = math.max(boite.Y * k, largeurBoite * k * vue.Y / math.max(vue.X, 1))
 		return math.max(3, taille / (part * 2 * tanV))
 	end
-	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function()
+	-- Cadrage lissé : part de la hauteur de l'écran prise par l'animal, et hauteur de son centre à l'écran
+	local cadrePart, cadreCentre = RevConfig.CADRE_DEPART, RevConfig.CADRE_CENTRE
+	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function(dt)
 		local h = hauteur()
 		local a = progres
 		if compte then
@@ -350,24 +359,31 @@ function Revelation.jouer(capture: Capture, char: Model)
 				+ (RevConfig.FOV_TENSION - RevConfig.FOV_DEPART) * lisse(a)
 				- RevConfig.FOV_SUSPENSE * lisse(tension)
 		end
-		-- la silhouette prend une part de l'écran qui va de CADRE_DEPART à CADRE_FIN pendant qu'elle grandit (la caméra
-		-- recule donc avec elle), un peu plus pendant le suspense ; elle reste sous le « 1 in N » (CADRE_CENTRE)
-		local part = RevConfig.CADRE_DEPART
-			+ (RevConfig.CADRE_FIN - RevConfig.CADRE_DEPART) * croissance
-			+ RevConfig.CADRE_SUSPENSE * lisse(tension)
-		local orbite = math.rad(RevConfig.ORBITE) * (1 - lisse(a)) * cote
-		local vue = plan(orbite, distanceCadre(part), place + HAUT * h * 0.5)
-		local tanV = math.tan(math.rad(cam.FieldOfView) / 2)
-		vue *= CFrame.Angles(math.atan((RevConfig.CADRE_CENTRE - 0.5) * 2 * tanV), 0, 0)
-		if debutFin then
-			-- de « Clique pour continuer » (sous ses pattes) au haut du revenu
-			local haut = h + largeurEtiquette * 0.4
-			local bas = -largeurEtiquette * 0.2
-			local centre = place + HAUT * (haut + bas) / 2
-			local derive = math.rad(8) * math.sin((os.clock() - debutFin) * 0.5) * cote
-			local fin = plan(derive, math.max(14, (haut - bas) * RevConfig.RECUL_FIN), centre)
-			vue = vue:Lerp(fin, lisse((os.clock() - debutFin) / 0.7))
+		-- Compteur : la silhouette prend une part de l'écran qui va de CADRE_DEPART à CADRE_FIN pendant qu'elle grandit
+		-- (la caméra recule donc avec elle), un peu plus pendant le suspense ; elle reste sous le « 1 in N ».
+		-- Apparition puis dernier plan : la caméra dézoome et l'animal descend, sous tous les textes (titre, nom,
+		-- revenu, « Clique pour continuer »).
+		local partCible, centreCible
+		if compte then
+			partCible = RevConfig.CADRE_DEPART
+				+ (RevConfig.CADRE_FIN - RevConfig.CADRE_DEPART) * croissance
+				+ RevConfig.CADRE_SUSPENSE * lisse(tension)
+			centreCible = RevConfig.CADRE_CENTRE
+			cadrePart, cadreCentre = partCible, centreCible
+		else
+			partCible = if debutFin then RevConfig.CADRE_DERNIER else RevConfig.CADRE_APPARITION
+			centreCible = if debutFin then RevConfig.CADRE_CENTRE_DERNIER else RevConfig.CADRE_CENTRE_APPARITION
+			local k = 1 - math.exp(-dt * RevConfig.DEZOOM)
+			cadrePart += (partCible - cadrePart) * k
+			cadreCentre += (centreCible - cadreCentre) * k
 		end
+		local orbite = math.rad(RevConfig.ORBITE) * (1 - lisse(a)) * cote
+		if debutFin then
+			orbite += math.rad(8) * math.sin((os.clock() - debutFin) * 0.5) * cote * lisse((os.clock() - debutFin) / 1)
+		end
+		local vue = plan(orbite, distanceCadre(cadrePart), place + HAUT * h * 0.5)
+		local tanV = math.tan(math.rad(cam.FieldOfView) / 2)
+		vue *= CFrame.Angles(math.atan((cadreCentre - 0.5) * 2 * tanV), 0, 0)
 		cam.CFrame = vue * Cinema.secousseCF()
 	end)
 
@@ -579,7 +595,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 			Interface.rebond(annonce, 1.2)
 		end
 		local dHop = os.clock()
-		local hauteurBond = math.max(2, boite.Y * 0.35)
+		local hauteurBond = math.max(1.5, boite.Y * 0.25)
 		while os.clock() - dHop < RevConfig.APPARITION and not passe do
 			local a = (os.clock() - dHop) / RevConfig.APPARITION
 			hop = 4 * a * (1 - a) * hauteurBond
@@ -607,15 +623,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 	passerBouton.Visible = false
 	musique(false)
 	tween(assombri, 0.3, { GroupTransparency = 1 })
-	for _, label in { titre, sousTitre } do
-		if label.Visible then
-			tween(label, 0.3, { TextTransparency = 1 })
-			local trait = label:FindFirstChild("Trait") :: UIStroke?
-			if trait then
-				tween(trait, 0.3, { Transparency = 1 })
-			end
-		end
-	end
+	-- « 1 in N » et le nom restent affichés au dernier plan, au-dessus du revenu et de « Clique pour continuer »
 	if not passe and modele.Parent then
 		annonce.Visible = false
 		angle, hop = 0, 0
@@ -654,7 +662,8 @@ function Revelation.jouer(capture: Capture, char: Model)
 			boite.Y + largeur * 0.2,
 			Color3.fromRGB(120, 255, 120)
 		)
-		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, -largeur * 0.12, BLANC)
+		-- « Clique pour continuer » au-dessus du revenu (tous les textes au-dessus de l'animal)
+		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, boite.Y + largeur * 0.45, BLANC)
 		jouerSon("Pieces", 0.6)
 		Cinema.eclats(place + HAUT * boite.Y, 10, 10, Color3.fromRGB(120, 255, 120), Enum.Material.Neon)
 
