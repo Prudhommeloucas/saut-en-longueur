@@ -33,10 +33,22 @@ Revelation.CHANCE_TAILLE = { Grand = 2, Enorme = 8, Geant = 40, Colossal = 500, 
 -- shortcut: texte gardé ici (Config/Textes est réservé par une autre tâche) ; le déplacer dans Textes ensuite
 Revelation.TEXTE_CHANCE = "1 in %s"
 
--- Durée du compteur (s) : COMPTE_MIN + COMPTE_DECADE par puissance de 10 de N, au plus COMPTE_MAX
-Revelation.COMPTE_MIN = 1.4
+-- Durée du compteur (s) : COMPTE_MIN + COMPTE_DECADE par puissance de 10 de N, au plus COMPTE_MAX. Il s'emballe puis
+-- ralentit en approchant de N (FREIN : plus c'est grand, plus la fin rampe)
+Revelation.COMPTE_MIN = 1.6
 Revelation.COMPTE_DECADE = 0.22
-Revelation.COMPTE_MAX = 4.2
+Revelation.COMPTE_MAX = 4.4
+Revelation.FREIN = 2.6
+
+-- Suspense, compteur figé sur N avant l'apparition (s) : SUSPENSE + SUSPENSE_DECADE par puissance de 10, au plus
+-- SUSPENSE_MAX. Battements de cœur aux moments donnés (part du suspense ; trois pour les plus grands N), puis un
+-- silence avant l'apparition ; la silhouette frémit de plus en plus
+Revelation.SUSPENSE = 0.9
+Revelation.SUSPENSE_DECADE = 0.05
+Revelation.SUSPENSE_MAX = 1.8
+Revelation.BATTEMENTS = { 0.05, 0.45 }
+Revelation.BATTEMENTS_GRAND = { 0.04, 0.32, 0.58 }
+Revelation.FREMISSEMENT = 4 -- degrés de frémissement de la silhouette à la fin du suspense
 
 -- Silhouette : elle part de SILHOUETTE_DEPART × sa taille finale et grandit avec le compteur. Sa taille finale est la
 -- taille de l'animal × (1 + GROSSISSEMENT × log10(N) / DECADES_MAX) : un N énorme donne un animal énorme.
@@ -51,14 +63,16 @@ Revelation.PALIER_RAYONS = 4 -- rayons derrière la silhouette
 Revelation.PALIER_SOL = 6 -- le sol tremble et fume à chaque palier
 Revelation.PALIER_GRAND = 9 -- musique baissée, image assombrie, fanfare, bannière d'annonce
 
--- Caméra pendant le compteur : contre-plongée qui tourne autour de la silhouette et recule à mesure qu'elle grandit,
--- puis pousse vers elle juste avant l'apparition
+-- Caméra pendant le compteur : contre-plongée qui tourne autour de la silhouette et recule à mesure qu'elle grandit
+-- (de RECUL_DEPART × son recul final jusqu'à ce recul), puis avance un peu pendant le suspense
 Revelation.ORBITE = 50 -- degrés parcourus autour de l'animal pendant le compteur (finit de face)
-Revelation.RECUL = 2.3 -- distance caméra-animal, en hauteurs de l'animal (10 studs au moins)
+Revelation.RECUL = 2.3 -- distance finale caméra-animal, en hauteurs de l'animal (10 studs au moins)
+Revelation.RECUL_DEPART = 0.4 -- part du recul final au début (la silhouette part de SILHOUETTE_DEPART de sa taille)
 Revelation.CONTRE_PLONGEE = 0.15 -- hauteur de la caméra en part de la hauteur de l'animal (bas : il domine)
-Revelation.POUSSEE = 0.7 -- part du recul gardée à la fin du compteur (la caméra s'approche)
+Revelation.AVANCE_SUSPENSE = 0.07 -- part du recul dont la caméra avance pendant le suspense
 Revelation.FOV_DEPART = 70
-Revelation.FOV_TENSION = 52 -- le champ se resserre jusqu'à l'apparition
+Revelation.FOV_TENSION = 56 -- le champ se resserre pendant le compteur
+Revelation.FOV_SUSPENSE = 5 -- puis encore de ces degrés pendant le suspense
 Revelation.FOV_COUP = 80 -- coup de champ à l'apparition, qui retombe à FOV
 Revelation.FOV = 62
 Revelation.VIGNETTE = 0.55 -- opacité des bords de l'écran teintés de la couleur de la rareté
@@ -79,7 +93,12 @@ Revelation.PASSER_DELAI = 0.3
 
 -- Durée la plus longue possible : le serveur attend au moins autant avant de ramener le joueur au spawn
 function Revelation.dureeMax(): number
-	return Revelation.COMPTE_MAX + Revelation.APPARITION + Revelation.APRES_APPARITION + 1 + Revelation.ATTENTE_FIN
+	return Revelation.COMPTE_MAX
+		+ Revelation.SUSPENSE_MAX
+		+ Revelation.APPARITION
+		+ Revelation.APRES_APPARITION
+		+ 1
+		+ Revelation.ATTENTE_FIN
 end
 
 return Revelation

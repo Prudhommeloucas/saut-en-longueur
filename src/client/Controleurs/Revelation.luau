@@ -296,8 +296,9 @@ function Revelation.jouer(capture: Capture, char: Model)
 		modele:PivotTo(face * CFrame.new(0, hop, 0) * CFrame.Angles(0, angle, 0))
 	end
 
-	-- Caméra. Compteur : contre-plongée qui tourne autour de la silhouette (finit de face), recule à mesure qu'elle
-	-- grandit puis pousse vers elle à la fin. Dernier plan : cadrage de l'animal avec ses étiquettes.
+	-- Caméra. Compteur : contre-plongée qui tourne autour de la silhouette (finit de face) et recule à mesure qu'elle
+	-- grandit, moins vite qu'elle ne grandit (elle remplit de plus en plus l'écran). Suspense : elle avance doucement.
+	-- Dernier plan : cadrage de l'animal avec ses étiquettes.
 	local cam = workspace.CurrentCamera
 	cam.CameraType = Enum.CameraType.Scriptable
 	cam.FieldOfView = RevConfig.FOV_DEPART
@@ -305,7 +306,10 @@ function Revelation.jouer(capture: Capture, char: Model)
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = exclus
 	local cote = if math.random() < 0.5 then -1 else 1
-	local progres = 0 -- avancée du compteur (0 à 1)
+	local progres = 0 -- avancée du compteur dans le temps (0 à 1)
+	local croissance = 0 -- avancée de la silhouette (0 à 1), qui suit le compteur
+	local tension = 0 -- avancée du suspense (0 à 1)
+	local reculFin = math.max(10, boite.Y * RevConfig.RECUL)
 	local compte = true
 	local debutFin: number? = nil -- début du passage au dernier plan
 	local largeurEtiquette = math.max(8, boite.Y * 1.3) -- studs
@@ -326,11 +330,15 @@ function Revelation.jouer(capture: Capture, char: Model)
 	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function()
 		local h = hauteur()
 		local a = progres
-		local pousse = 1 + (RevConfig.POUSSEE - 1) * lisse((a - 0.7) / 0.3)
+		local recul = reculFin
+			* (RevConfig.RECUL_DEPART + (1 - RevConfig.RECUL_DEPART) * croissance)
+			* (1 - RevConfig.AVANCE_SUSPENSE * lisse(tension))
 		local orbite = math.rad(RevConfig.ORBITE) * (1 - lisse(a)) * cote
-		local vue = plan(orbite, math.max(10, h * RevConfig.RECUL) * pousse, place + HAUT * h * 0.55)
+		local vue = plan(orbite, recul, place + HAUT * h * 0.55)
 		if compte then
-			cam.FieldOfView = RevConfig.FOV_DEPART + (RevConfig.FOV_TENSION - RevConfig.FOV_DEPART) * lisse(a)
+			cam.FieldOfView = RevConfig.FOV_DEPART
+				+ (RevConfig.FOV_TENSION - RevConfig.FOV_DEPART) * lisse(a)
+				- RevConfig.FOV_SUSPENSE * lisse(tension)
 		end
 		if debutFin then
 			-- de « Clique pour continuer » (sous ses pattes) au haut du revenu
@@ -431,8 +439,9 @@ function Revelation.jouer(capture: Capture, char: Model)
 				break
 			end
 			progres = a
-			-- le compteur part lentement puis s'emballe ; la silhouette suit le nombre de chiffres de N
-			local g = a ^ 1.5
+			-- le compteur s'emballe d'abord, puis ralentit et rampe vers N ; la silhouette suit le nombre de chiffres
+			local g = 1 - (1 - a) ^ RevConfig.FREIN
+			croissance = g
 			local v = math.max(1, n ^ g)
 			titre.Text = string.format(RevConfig.TEXTE_CHANCE, milliers(v))
 			base = echelleDepart + (echelleFin - echelleDepart) * g
@@ -466,12 +475,55 @@ function Revelation.jouer(capture: Capture, char: Model)
 			break
 		end
 
+		-- Suspense : le compteur est figé sur N, la musique se tait, l'image s'assombrit, la caméra avance, la
+		-- silhouette frémit de plus en plus et le cœur bat (vignette, coup sourd, titre) ; plus long pour les grands N
+		progres, croissance = 1, 1
+		base = echelleFin
+		titre.Text = string.format(RevConfig.TEXTE_CHANCE, milliers(n))
+		musique(true)
+		local dureeS = math.min(RevConfig.SUSPENSE_MAX, RevConfig.SUSPENSE + RevConfig.SUSPENSE_DECADE * decades)
+		Cinema.couleurs(-0.6, 0.25, if grand then -0.25 else -0.15, dureeS)
+		local battements = if grand then RevConfig.BATTEMENTS_GRAND else RevConfig.BATTEMENTS
+		local battu = 0
+		local dS = os.clock()
+		avant = dS
+		while not passe do
+			local maintenant = os.clock()
+			local s = (maintenant - dS) / dureeS
+			local dt = maintenant - avant
+			avant = maintenant
+			if s >= 1 then
+				break
+			end
+			tension = s
+			pouls *= math.exp(-dt * 10)
+			-- battements de cœur, puis un silence avant l'apparition
+			if battements[battu + 1] and s >= battements[battu + 1] then
+				battu += 1
+				pouls = RevConfig.POULS * 0.7
+				Cinema.secousse(0.12 + 0.05 * battu)
+				Cinema.son("SautImpulsion", 0.5 + 0.15 * battu, 0.5)
+				assombri.GroupTransparency = 1 - 0.85
+				tween(assombri, 0.35, { GroupTransparency = 1 - RevConfig.VIGNETTE })
+				echelleTitre.Scale = 1.12
+				tween(echelleTitre, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+			end
+			-- la silhouette frémit, son contour vacille
+			angle = math.rad(RevConfig.FREMISSEMENT) * math.noise(maintenant * 25, 7) * s
+			silhouette.OutlineTransparency = s * 0.6 * (0.5 + 0.5 * math.noise(maintenant * 30, 3))
+			majRayons(maintenant - d0, 1 - 0.4 * s)
+			poser()
+			task.wait()
+		end
+		angle = 0
+		if passe then
+			break
+		end
+
 		-- 2. Apparition : le compteur se fige sur N, la silhouette prend ses couleurs, l'animal bondit
 		compte = false
-		progres = 1
 		base, pouls = echelleFin, 0
 		poser()
-		titre.Text = string.format(RevConfig.TEXTE_CHANCE, milliers(n))
 		titre.TextColor3 = couleurMut:Lerp(BLANC, 0.4)
 		echelleTitre.Scale = 1.7
 		tween(echelleTitre, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
