@@ -309,7 +309,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local progres = 0 -- avancée du compteur dans le temps (0 à 1)
 	local croissance = 0 -- avancée de la silhouette (0 à 1), qui suit le compteur
 	local tension = 0 -- avancée du suspense (0 à 1)
-	local reculFin = math.max(10, boite.Y * RevConfig.RECUL)
 	local compte = true
 	local debutFin: number? = nil -- début du passage au dernier plan
 	local largeurEtiquette = math.max(8, boite.Y * 1.3) -- studs
@@ -317,29 +316,49 @@ function Revelation.jouer(capture: Capture, char: Model)
 		return boite.Y * base / echelleFin
 	end
 	local function plan(orbite: number, recul: number, cible: Vector3): CFrame
-		local dir = CFrame.Angles(0, orbite, 0):VectorToWorldSpace(face.LookVector)
 		local h = hauteur()
-		local depuis = place + dir * recul + HAUT * math.max(1.5, h * RevConfig.CONTRE_PLONGEE)
-		-- pas de caméra dans les murs du couloir
-		local r = workspace:Raycast(cible, depuis - cible, params)
-		if r then
-			depuis = r.Position + (cible - depuis).Unit * 0.8
+		local depuis: Vector3 = cible
+		-- pas de caméra dans les murs du couloir : d'abord tourner moins autour de l'animal, en dernier se rapprocher
+		for _, k in { 1, 0.5, 0 } do
+			local dir = CFrame.Angles(0, orbite * k, 0):VectorToWorldSpace(face.LookVector)
+			depuis = place + dir * recul + HAUT * math.max(1.5, h * RevConfig.CONTRE_PLONGEE)
+			local r = workspace:Raycast(cible, depuis - cible, params)
+			if not r then
+				return CFrame.lookAt(depuis, cible)
+			end
+			if k == 0 then
+				depuis = r.Position + (cible - depuis).Unit * 0.8
+			end
 		end
 		return CFrame.lookAt(depuis, cible)
+	end
+	-- Distance à laquelle la silhouette occupe la part `part` de la hauteur de l'écran (ou de sa largeur, si elle
+	-- est plus large que haute à l'écran)
+	local largeurBoite = math.max(boite.X, boite.Z)
+	local function distanceCadre(part: number): number
+		local vue = cam.ViewportSize
+		local tanV = math.tan(math.rad(cam.FieldOfView) / 2)
+		local k = base / echelleFin
+		local taille = math.max(boite.Y * k, largeurBoite * k * vue.Y / math.max(vue.X, 1))
+		return math.max(3, taille / (part * 2 * tanV))
 	end
 	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function()
 		local h = hauteur()
 		local a = progres
-		local recul = reculFin
-			* (RevConfig.RECUL_DEPART + (1 - RevConfig.RECUL_DEPART) * croissance)
-			* (1 - RevConfig.AVANCE_SUSPENSE * lisse(tension))
-		local orbite = math.rad(RevConfig.ORBITE) * (1 - lisse(a)) * cote
-		local vue = plan(orbite, recul, place + HAUT * h * 0.55)
 		if compte then
 			cam.FieldOfView = RevConfig.FOV_DEPART
 				+ (RevConfig.FOV_TENSION - RevConfig.FOV_DEPART) * lisse(a)
 				- RevConfig.FOV_SUSPENSE * lisse(tension)
 		end
+		-- la silhouette prend une part de l'écran qui va de CADRE_DEPART à CADRE_FIN pendant qu'elle grandit (la caméra
+		-- recule donc avec elle), un peu plus pendant le suspense ; elle reste sous le « 1 in N » (CADRE_CENTRE)
+		local part = RevConfig.CADRE_DEPART
+			+ (RevConfig.CADRE_FIN - RevConfig.CADRE_DEPART) * croissance
+			+ RevConfig.CADRE_SUSPENSE * lisse(tension)
+		local orbite = math.rad(RevConfig.ORBITE) * (1 - lisse(a)) * cote
+		local vue = plan(orbite, distanceCadre(part), place + HAUT * h * 0.5)
+		local tanV = math.tan(math.rad(cam.FieldOfView) / 2)
+		vue *= CFrame.Angles(math.atan((RevConfig.CADRE_CENTRE - 0.5) * 2 * tanV), 0, 0)
 		if debutFin then
 			-- de « Clique pour continuer » (sous ses pattes) au haut du revenu
 			local haut = h + largeurEtiquette * 0.4

@@ -63,13 +63,15 @@ Revelation.PALIER_RAYONS = 4 -- rayons derrière la silhouette
 Revelation.PALIER_SOL = 6 -- le sol tremble et fume à chaque palier
 Revelation.PALIER_GRAND = 9 -- musique baissée, image assombrie, fanfare, bannière d'annonce
 
--- Caméra pendant le compteur : contre-plongée qui tourne autour de la silhouette et recule à mesure qu'elle grandit
--- (de RECUL_DEPART × son recul final jusqu'à ce recul), puis avance un peu pendant le suspense
-Revelation.ORBITE = 50 -- degrés parcourus autour de l'animal pendant le compteur (finit de face)
-Revelation.RECUL = 2.3 -- distance finale caméra-animal, en hauteurs de l'animal (10 studs au moins)
-Revelation.RECUL_DEPART = 0.4 -- part du recul final au début (la silhouette part de SILHOUETTE_DEPART de sa taille)
+-- Caméra pendant le compteur : contre-plongée qui tourne autour de la silhouette et recule à mesure qu'elle grandit.
+-- Cadrage : la silhouette occupe CADRE_DEPART puis CADRE_FIN de la hauteur de l'écran (plus CADRE_SUSPENSE pendant
+-- le suspense), centrée à CADRE_CENTRE de la hauteur (0 : haut ; le « 1 in N » est à 0,3) : elle reste sous le texte.
+Revelation.CADRE_DEPART = 0.16
+Revelation.CADRE_FIN = 0.34
+Revelation.CADRE_SUSPENSE = 0.03
+Revelation.CADRE_CENTRE = 0.66
+Revelation.ORBITE = 35 -- degrés parcourus autour de l'animal pendant le compteur (finit de face ; moins près d'un mur)
 Revelation.CONTRE_PLONGEE = 0.15 -- hauteur de la caméra en part de la hauteur de l'animal (bas : il domine)
-Revelation.AVANCE_SUSPENSE = 0.07 -- part du recul dont la caméra avance pendant le suspense
 Revelation.FOV_DEPART = 70
 Revelation.FOV_TENSION = 56 -- le champ se resserre pendant le compteur
 Revelation.FOV_SUSPENSE = 5 -- puis encore de ces degrés pendant le suspense
