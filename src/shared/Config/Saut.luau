@@ -26,12 +26,35 @@ Saut.ATTENTE_ATTERRISSAGE = 1.4 -- s au sol (réception et caméra qui tourne) a
 -- Cinématique (contrôleurs Saut et CinemaSaut). Le vol garde sa durée (le serveur s'y cale) mais son temps est
 -- déformé : rapide au décollage et à l'arrivée, ralenti au sommet. VOL_RALENTI de 0 (aucun) à 0,9 (presque figé).
 Saut.VOL_RALENTI = 0.6
-Saut.SALTO_DEBUT = 0.3 -- part du vol où le salto avant commence et finit (un tour)
-Saut.SALTO_FIN = 0.7
+
+-- Anneaux du vol (D-40) : le serveur tire au lancer des anneaux le long de l'arc ; le joueur suit le pointeur (souris,
+-- doigt, manette) pour passer dedans. Chaque anneau traversé ajoute ANNEAU_BONUS de la distance de base (petit
+-- exprès : le boost est surtout visuel) et allonge le vol de ANNEAU_TEMPS secondes ; le joueur remonte d'un sursaut.
+Saut.ANNEAU_BONUS = 0.02
+Saut.ANNEAU_TEMPS = 0.6
+Saut.ANNEAUX_MIN = 3 -- autant d'anneaux que de secondes de vol de base, entre ces bornes
+Saut.ANNEAUX_MAX = 5
+Saut.ANNEAU_PLACE_DEBUT = 0.28 -- part de la distance de base où se trouvent le premier et le dernier anneau
+Saut.ANNEAU_PLACE_FIN = 0.85
+Saut.ANNEAU_ECART = 0.75 -- part de l'écart maximal du joueur (ecartCote, ecartHaut) où se placent les anneaux
+Saut.ANNEAU_TOLERANCE = 1 -- studs ajoutés au rayon de l'anneau pour compter un passage (le corps a une largeur)
+Saut.ANNEAU_SURSAUT = 0.06 -- part de la distance dont le joueur remonte après un anneau, bornée :
+Saut.ANNEAU_SURSAUT_MIN = 4
+Saut.ANNEAU_SURSAUT_MAX = 40
+Saut.ANNEAU_COULEURS = { "#ffcd50", "#4fe3ff", "#ff6ec7", "#7dff6e", "#b98bff" } -- un par anneau, dans l'ordre
+Saut.DIRECTION_SOUPLESSE = 7 -- vitesse (1/s) à laquelle le joueur rejoint le pointeur
+-- Textes du vol (ici tant que Config/Textes est réservé par une autre tâche)
+Saut.TEXTE_VISER = "Vise les anneaux !"
+Saut.TEXTE_VISER_TACTILE = "Glisse le doigt vers les anneaux !"
+Saut.TEXTE_BOOST = "BOOST !"
+Saut.TEXTE_COMBO = "BOOST x%d !"
+Saut.TEXTE_TOUS = "SANS FAUTE !"
+
 Saut.ARRET_IMPACT = 0.08 -- s où l'image se fige à l'impact (décollage et atterrissage)
 Saut.CUBES_CHARGE = 16 -- cubes qui lévitent autour du joueur pendant la charge, projetés au décollage
 Saut.CUBES_IMPACT = 22 -- cubes du sol projetés à l'atterrissage (au plus, selon la distance)
 Saut.FONDU = 0.4 -- s du fondu au noir, puis autant pour revenir
+Saut.ATTENTE_CAPTURE = 2 -- s au plus où le joueur attend en plus le tirage de l'animal, fait par le serveur à l'atterrissage
 Saut.MARGE_SERVEUR = 3 -- s après la fin prévue : si le joueur n'est pas revenu, le serveur le ramène
 Saut.MARGE_AIRE = 6 -- studs autour de l'aire de saut où le serveur accepte un lancer
 
@@ -74,6 +97,55 @@ end
 
 function Saut.hauteurVol(distance: number): number
 	return math.clamp(distance * Saut.VOL_HAUTEUR, Saut.VOL_HAUTEUR_MIN, Saut.VOL_HAUTEUR_MAX)
+end
+
+-- Anneaux (D-40) --------------------------------------------------------------------------------------------------
+
+export type Anneau = { f: number, cote: number, haut: number }
+
+function Saut.nombreAnneaux(distance: number): number
+	return math.clamp(math.floor(Saut.dureeVol(distance)), Saut.ANNEAUX_MIN, Saut.ANNEAUX_MAX)
+end
+
+-- Distance et durée du vol avec n anneaux traversés
+function Saut.distanceAvecAnneaux(distance: number, n: number): number
+	return distance * (1 + Saut.ANNEAU_BONUS * n)
+end
+
+function Saut.dureeVolAvecAnneaux(distance: number, n: number): number
+	return Saut.dureeVol(distance) + n * Saut.ANNEAU_TEMPS
+end
+
+-- Écart maximal du joueur autour de l'arc (studs), de côté et en hauteur, et rayon des anneaux : petits pour un petit
+-- saut, plus grands pour un long (le couloir fait 80 studs de large)
+function Saut.ecartCote(distance: number): number
+	return math.clamp(6 + distance * 0.08, 8, 24)
+end
+
+function Saut.ecartHaut(distance: number): number
+	return math.clamp(4 + distance * 0.04, 5, 14)
+end
+
+function Saut.rayonAnneau(distance: number): number
+	return math.clamp(3 + distance * 0.015, 4, 9)
+end
+
+-- Disposition tirée par le serveur au lancer : f = part de la distance de base, cote et haut de -1 à 1 (part de
+-- l'écart des anneaux). D'un anneau au suivant, le côté change franchement.
+function Saut.disposerAnneaux(distance: number, rng: Random): { Anneau }
+	local n = Saut.nombreAnneaux(distance)
+	local liste = {}
+	local cote = rng:NextNumber(-0.5, 0.5)
+	for i = 1, n do
+		local f = Saut.ANNEAU_PLACE_DEBUT + (Saut.ANNEAU_PLACE_FIN - Saut.ANNEAU_PLACE_DEBUT) * (i - 1) / (n - 1)
+		table.insert(liste, { f = f, cote = cote, haut = rng:NextNumber(-0.7, 0.8) })
+		local suivant = rng:NextNumber(-1, 1)
+		if math.abs(suivant - cote) < 0.6 then
+			suivant = (if cote > 0 then -1 else 1) * rng:NextNumber(0.4, 1)
+		end
+		cote = suivant
+	end
+	return liste
 end
 
 return Saut

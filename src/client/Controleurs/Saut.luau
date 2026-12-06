@@ -4,13 +4,14 @@
 --   1. Charge : bandes de cinéma, genoux pliés, anneau d'or et étincelles, cubes du sol qui lévitent, caméra qui
 --      tourne jusqu'à une contre-plongée en serrant le champ, image qui tremble de plus en plus.
 --   2. Décollage : image figée un instant, flash, onde de choc, colonne d'air, cubes projetés, coup de champ.
---   3. Vol : la caméra reste au sol et regarde le joueur jaillir, puis le poursuit, passe de profil au sommet (vol
---      ralenti, salto avant), file devant lui et l'attend au point d'arrivée. Lignes de vitesse, vent, compteur de
---      distance, bannière à chaque nouvelle zone.
+--   3. Vol (anneaux, D-40) : la caméra reste au sol et regarde le joueur jaillir, puis passe derrière lui. Des anneaux
+--      sont sur sa trajectoire : il suit le pointeur (souris, doigt, manette) pour passer dedans ; chacun l'allonge un
+--      peu et le relance (sursaut, vrille, éclat de l'anneau, « BOOST ! », flash, coup de champ). Après le dernier, la
+--      caméra file devant lui et l'attend au point d'arrivée. Lignes de vitesse, vent, compteur, bannière de zone.
 --   4. Atterrissage : image figée, impact (cubes du sol, ondes, poussière), distance finale et sous-zone, caméra
 --      qui tourne autour du joueur. Puis fondu au noir et retour devant la ligne de départ (RetourSpawn).
--- Le vol est une trajectoire calculée, de même durée que celle du serveur : le personnage (possédé par le joueur,
--- donc vu de tous, salto compris) est placé à chaque image.
+-- Le vol est une trajectoire calculée, de même durée que celle du serveur (allongée du même temps à chaque anneau) :
+-- le personnage (possédé par le joueur, donc vu de tous, vrilles comprises) est placé à chaque image.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -18,6 +19,7 @@ local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local ContentProvider = game:GetService("ContentProvider")
+local GuiService = game:GetService("GuiService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
@@ -32,6 +34,7 @@ local Jauge = require(script.Parent.JaugeSaut)
 local Cinema = require(script.Parent.CinemaSaut)
 local PoseCharge = require(script.Parent.PoseCharge)
 local Revelation = require(script.Parent.Revelation)
+local AnneauxSaut = require(script.Parent.Parent:WaitForChild("AnneauxSaut"))
 
 local player = Players.LocalPlayer
 
@@ -89,9 +92,22 @@ local Saut = {}
 type SousZone = { debut: number, fin: number, zone: number, sous: number, couleur: Color3 }
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
-local reponse: { arrivee: Vector3?, distance: number?, capture: Revelation.Capture? }? = nil
+local reponse: {
+	arrivee: Vector3?,
+	distance: number?,
+	anneaux: { SautConfig.Anneau },
+	capture: Revelation.Capture?,
+	captureRecue: boolean,
+}? =
+	nil
 local pistes = {} -- [nom] = AnimationTrack du personnage actuel
 local fondu: Frame
+-- Pointeur du vol : dernier appareil utilisé, dernier doigt posé (pixels, inset compris), manche gauche de la manette
+local dernierPointeur = if UserInputService.TouchEnabled and not UserInputService.MouseEnabled
+	then "tactile"
+	else "souris"
+local pointeurTactile: Vector2? = nil
+local manette = Vector2.zero
 
 local function lisse(a: number): number
 	a = math.clamp(a, 0, 1)
@@ -221,6 +237,8 @@ local function reinitialiser()
 	cam.CameraSubject = hum
 	cam.FieldOfView = CameraConfig.FOV_BASE
 	Cinema.toutArreter()
+	AnneauxSaut.toutArreter()
+	UserInputService.MouseIconEnabled = true
 	Jauge.cacher()
 	interface(true)
 	reponse = nil
@@ -310,10 +328,15 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 		cam.CFrame = CFrame.lookAt(fin + o, fin + HAUT * 0.8) * Cinema.secousseCF()
 	end)
 	task.wait(SautConfig.ATTENTE_ATTERRISSAGE)
+	-- L'animal est tiré par le serveur à l'atterrissage (T-304, sur la distance finale) : on l'attend au besoin
+	local limite = os.clock() + SautConfig.ATTENTE_CAPTURE
+	while etat == "vol" and reponse and not reponse.captureRecue and os.clock() < limite do
+		task.wait()
+	end
 	if etat ~= "vol" or player.Character ~= char then
 		return
 	end
-	-- Révélation de l'animal attrapé (T-404), tiré par le serveur au lancer (T-304)
+	-- Révélation de l'animal attrapé (T-404)
 	local capture = reponse and reponse.capture
 	if capture then
 		RunService:UnbindFromRenderStep("Saut")
@@ -327,12 +350,41 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	terminer()
 end
 
+-- Hauteur de bosse à donner à un arc qui part d'ici et descend de « chute » studs jusqu'à l'arrivée, pour que le joueur
+-- remonte d'abord de « gain » studs (sursaut après un anneau)
+local function bosse(chute: number, gain: number): number
+	local b = 8 * chute + 16 * gain
+	return (b + math.sqrt(math.max(256 * gain * (gain + chute), 0))) / 32
+end
+
+-- Position du pointeur à l'écran (pixels, inset compris) : souris, dernier doigt posé, ou manche gauche de la manette
+local function pointeurEcran(): Vector2
+	local taille = workspace.CurrentCamera.ViewportSize
+	if dernierPointeur == "tactile" then
+		return pointeurTactile or taille / 2
+	elseif dernierPointeur == "manette" then
+		return taille / 2 + Vector2.new(manette.X, -manette.Y) * taille * 0.42
+	end
+	return UserInputService:GetMouseLocation()
+end
+
+type AnneauVol = {
+	n: number, -- numéro de l'anneau (celui du serveur)
+	x: number,
+	dz: number, -- écart de côté et en hauteur par rapport à l'arc
+	dy: number,
+	etat: string, -- "devant", "pris", "rate"
+	couleur: Color3,
+	objet: AnneauxSaut.Anneau,
+}
+
 local function voler(
 	char: Model,
 	hum: Humanoid,
 	hrp: BasePart,
 	arrivee: Vector3,
 	distance: number,
+	disposition: { SautConfig.Anneau },
 	charge,
 	camSol: Vector3
 )
@@ -368,12 +420,123 @@ local function voler(
 	hum:ChangeState(Enum.HumanoidStateType.Physics)
 
 	local depart = hrp.Position
-	local fin = arrivee + HAUT * (hum.HipHeight + hrp.Size.Y / 2)
-	local duree = SautConfig.dureeVol(distance)
-	local h = SautConfig.hauteurVol(distance)
-	local function point(s: number): Vector3
-		return depart:Lerp(fin, s) + HAUT * (4 * h * s * (1 - s))
+	local hanches = HAUT * (hum.HipHeight + hrp.Size.Y / 2)
+	local z0 = depart.Z
+	-- Arc en cours : de a à b en T secondes à partir de t0 (temps déformé, Saut.trajetVol), bosse h au-dessus de la
+	-- ligne droite. Chaque anneau traversé fait repartir l'arc d'ici vers une arrivée plus loin, avec un sursaut.
+	local arc = {
+		t0 = 0,
+		T = SautConfig.dureeVol(distance),
+		a = depart,
+		b = arrivee + hanches,
+		h = SautConfig.hauteurVol(distance),
+	}
+	local function surArc(t: number): (Vector3, number)
+		local u = math.clamp((t - arc.t0) / arc.T, 0, 1)
+		local s = SautConfig.trajetVol(u)
+		return arc.a:Lerp(arc.b, s) + HAUT * (4 * arc.h * s * (1 - s)), u
 	end
+	local function hauteurEn(x: number): number
+		local s = math.clamp((x - arc.a.X) / math.max(arc.b.X - arc.a.X, 1), 0, 1)
+		return arc.a.Y + (arc.b.Y - arc.a.Y) * s + 4 * arc.h * s * (1 - s)
+	end
+	-- Hauteur des hanches posées au sol, à peu près (les zones descendent par marches de 2 studs)
+	local function solEn(x: number): number
+		local s = math.clamp((x - depart.X) / math.max(arc.b.X - depart.X, 1), 0, 1)
+		return depart.Y + (arc.b.Y - depart.Y) * s
+	end
+	local function arriveeA(d: number): Vector3
+		return Map.atterrissage(d) or arrivee + AVANT * (d - distance)
+	end
+
+	-- Anneaux, placés sur l'arc de base ; leur hauteur suit l'arc quand il change
+	local ecartCote, ecartHaut = SautConfig.ecartCote(distance), SautConfig.ecartHaut(distance)
+	local rayon = SautConfig.rayonAnneau(distance)
+	local function centreDe(an: AnneauVol): Vector3
+		local y = math.max(hauteurEn(an.x) + an.dy, solEn(an.x) - hanches.Y + rayon + 0.5)
+		return Vector3.new(an.x, y, z0 + an.dz)
+	end
+	local anneaux: { AnneauVol } = {}
+	for i, d in disposition do
+		local couleur = Color3.fromHex(SautConfig.ANNEAU_COULEURS[(i - 1) % #SautConfig.ANNEAU_COULEURS + 1])
+		local an = {
+			n = i,
+			x = depart.X + d.f * (arc.b.X - depart.X),
+			dz = d.cote * ecartCote * SautConfig.ANNEAU_ECART,
+			dy = d.haut * ecartHaut * SautConfig.ANNEAU_ECART,
+			etat = "devant",
+			couleur = couleur,
+		} :: any
+		an.objet = AnneauxSaut.nouveau(centreDe(an), rayon, couleur)
+		table.insert(anneaux, an)
+	end
+
+	local ecart = Vector2.zero -- écart du joueur autour de l'arc : X = de côté (Z du monde), Y = en hauteur
+	local pris, serie = 0, 0
+	local dCourante, arriveeCourante = distance, arrivee
+	local tBoost, tVrille = -math.huge, -math.huge
+	local pPrec: Vector3? = nil
+	local dirCorps = AVANT
+	local passage = false
+	local consigneOtee = false
+
+	local function remettreCouleurs()
+		task.delay(0.35, function()
+			if etat == "vol" then
+				Cinema.couleurs(0.3, 0.12, 0, 0.6)
+			end
+		end)
+	end
+
+	-- Anneau traversé : l'arc repart d'ici vers l'arrivée allongée, avec un sursaut et ANNEAU_TEMPS de vol en plus (le
+	-- serveur fait le même compte) ; le boost se voit bien plus qu'il ne compte
+	local function traverser(an: AnneauVol, t: number)
+		an.etat = "pris"
+		pris += 1
+		serie += 1
+		Remotes.AnneauSaut:FireServer(an.n)
+		AnneauxSaut.traverser(an.objet, serie)
+		dCourante = SautConfig.distanceAvecAnneaux(distance, pris)
+		arriveeCourante = arriveeA(dCourante)
+		local ici = surArc(t)
+		local cible = arriveeCourante + hanches
+		local gain = math.clamp(
+			distance * SautConfig.ANNEAU_SURSAUT,
+			SautConfig.ANNEAU_SURSAUT_MIN,
+			SautConfig.ANNEAU_SURSAUT_MAX
+		)
+		arc = {
+			t0 = t,
+			T = arc.t0 + arc.T - t + SautConfig.ANNEAU_TEMPS,
+			a = ici,
+			b = cible,
+			h = bosse(ici.Y - cible.Y, gain),
+		}
+		tBoost, tVrille = t, t
+		local titre = if pris == #anneaux
+			then SautConfig.TEXTE_TOUS
+			elseif serie > 1 then string.format(SautConfig.TEXTE_COMBO, serie)
+			else SautConfig.TEXTE_BOOST
+		Cinema.boost(titre, an.couleur, serie)
+		Cinema.flash(0.45, 0.3, an.couleur)
+		Cinema.flou(12, 0.3)
+		Cinema.secousse(0.45)
+		Cinema.couleurs(0.55, 0.18, 0.05, 0.12)
+		remettreCouleurs()
+		Cinema.son("AnneauPasse", 0.8, 1 + 0.12 * (serie - 1))
+		Cinema.son("SautSouffle", 0.7, 1.15)
+		Cinema.son("SautImpulsion", 0.5, 1.3)
+		Cinema.battement()
+		AnneauxSaut.etincelles(hrp.Position, an.couleur, 30, 25)
+	end
+
+	local function rater(an: AnneauVol)
+		an.etat = "rate"
+		serie = 0
+		AnneauxSaut.rater(an.objet)
+		Cinema.son("VolPassage", 0.35, 0.7)
+	end
+
 	local liste = sousZones()
 	local zoneVue, sousVue = 0, 0
 	do -- la zone de départ ne s'annonce pas
@@ -382,66 +545,139 @@ local function voler(
 			zoneVue, sousVue = sz.zone, sz.sous
 		end
 	end
-	local passage = false
-	local sommet = false
 	local debut = os.clock()
 	local cam = workspace.CurrentCamera
 	local k = SautConfig.VOL_RALENTI
 	local rec = CameraConfig.SAUT_RECEPTION
+	local chasse = CameraConfig.SAUT_CHASSE
+	local suivi = CameraConfig.SAUT_CHASSE_SUIVI
 	Cinema.compteur(Nombres.distance(0))
+	if #anneaux > 0 then
+		local tactile = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
+		Cinema.consigne(if tactile then SautConfig.TEXTE_VISER_TACTILE else SautConfig.TEXTE_VISER)
+	end
+	UserInputService.MouseIconEnabled = false -- le viseur le remplace
 
-	lier(function()
+	lier(function(dt)
 		local t = os.clock() - debut
-		local u = math.min(t / duree, 1)
-		local s = SautConfig.trajetVol(u)
-		local p = point(s)
-		local vitesse = 1 + k * math.cos(2 * math.pi * u) -- vitesse relative du trajet (1 - k au sommet)
-
-		-- Corps : sur l'arc, salto avant autour du sommet
-		if u < 1 then
-			local salto = lisse((u - SautConfig.SALTO_DEBUT) / (SautConfig.SALTO_FIN - SautConfig.SALTO_DEBUT))
-			hrp.CFrame = CFrame.lookAt(p, p + AVANT) * CFrame.Angles(-salto * 2 * math.pi, 0, 0)
-			local suivant = point(SautConfig.trajetVol(math.min(u + 0.01, 1)))
-			hrp.AssemblyLinearVelocity = (suivant - p) / (0.01 * duree)
+		local base, u = surArc(t)
+		local finArc = arc.t0 + arc.T
+		local devant: AnneauVol? = nil
+		for _, an in anneaux do
+			if an.etat == "devant" then
+				devant = an
+				break
+			end
 		end
 
-		-- Caméra : trois plans mêlés. A : restée au sol, elle regarde le joueur jaillir ; B : poursuite qui passe
-		-- de profil au sommet ; C : devant le joueur, au plus jusqu'au point d'arrivée, en bas, elle l'attend.
-		local wA = 1 - lisse(u / 0.16)
-		local wC = lisse((u - 0.6) / 0.25)
-		local profil = lisse((u - 0.18) / 0.3)
-		local posB = p + orbite(CameraConfig.SAUT_POURSUITE, CameraConfig.SAUT_PROFIL, profil)
-		local regardB = p + AVANT * (4 + 10 * profil) + HAUT
-		local posC =
-			Vector3.new(math.min(p.X + rec.X, fin.X + rec.X * 0.5), fin.Y + rec.Y + (p.Y - fin.Y) * 0.35, fin.Z + rec.Z)
-		local pos = posB:Lerp(camSol, wA):Lerp(posC, wC)
-		local regard = regardB:Lerp(p + HAUT * 1.5, wA):Lerp(p + HAUT * 0.5, wC)
-		local roulis = math.sin(u * math.pi) * 0.07 * (1 - wC)
-		local cadre = CFrame.lookAt(pos, regard) * CFrame.Angles(0, 0, roulis)
+		-- Caméra : au décollage, restée au sol, elle regarde le joueur jaillir (A) ; puis derrière l'arc, pour voir les
+		-- anneaux arriver (poursuite), reculant d'un coup à chaque anneau ; après le dernier, elle file devant et
+		-- attend le joueur à l'arrivée (C)
+		local depuisBoost = t - tBoost
+		local boostF = math.exp(-depuisBoost * 2.5)
+		local joueur = base + Vector3.new(0, ecart.Y, ecart.X)
+		local recul = 1 + CameraConfig.SAUT_CHASSE_RECUL * math.exp(-depuisBoost * 3)
+		local decal = Vector3.new(0, ecart.Y, ecart.X)
+		local posChasse = base + decal * suivi + Vector3.new(chasse.X * recul, chasse.Y, chasse.Z)
+		local regardChasse = base + decal * (2 * suivi) + AVANT * CameraConfig.SAUT_CHASSE_VISEE + HAUT
+		local wA = 1 - lisse(t / 0.3)
+		local wC = if devant then 0 else lisse((t - (finArc - 1.1)) / 0.8)
+		local posC = Vector3.new(
+			math.min(joueur.X + rec.X, arc.b.X + rec.X * 0.5),
+			arc.b.Y + rec.Y + (joueur.Y - arc.b.Y) * 0.35,
+			arc.b.Z + rec.Z
+		)
+		local pos = posChasse:Lerp(camSol, wA):Lerp(posC, wC)
+		local regard = regardChasse:Lerp(joueur + HAUT * 1.5, wA):Lerp(joueur + HAUT * 0.5, wC)
+		local auSommet = math.sin(math.pi * u) ^ 6
+		cam.FieldOfView = CameraConfig.SAUT_FOV_VOL
+			+ (CameraConfig.SAUT_FOV_SOMMET - CameraConfig.SAUT_FOV_VOL) * auSommet * (1 - boostF)
+			+ 8 * wC
+			+ (CameraConfig.SAUT_FOV_IMPULSION - CameraConfig.SAUT_FOV_VOL) * math.exp(-t * 6)
+			+ CameraConfig.SAUT_FOV_BOOST * math.exp(-depuisBoost * 4)
+
+		-- Le joueur rejoint le point visé par le pointeur, dans le plan du couloir où il se trouve
+		local cible = Vector2.zero
+		if devant then
+			if UserInputService.MouseBehavior ~= Enum.MouseBehavior.Default then
+				UserInputService.MouseBehavior = Enum.MouseBehavior.Default -- verrou de la souris (shift lock) levé
+			end
+			local ecran = pointeurEcran()
+			Cinema.viseur(ecran, devant.couleur)
+			cam.CFrame = CFrame.lookAt(pos, regard)
+			local r = cam:ViewportPointToRay(ecran.X, ecran.Y)
+			if r.Direction.X > 0.05 then
+				local touche = r.Origin + r.Direction * ((base.X - r.Origin.X) / r.Direction.X)
+				cible = Vector2.new(touche.Z - z0, touche.Y - base.Y)
+			else
+				cible = ecart
+			end
+		else
+			Cinema.viseur(nil)
+		end
+		local bas = math.min(math.max(-ecartHaut, solEn(base.X) + 0.5 - base.Y), ecartHaut)
+		cible = Vector2.new(math.clamp(cible.X, -ecartCote, ecartCote), math.clamp(cible.Y, bas, ecartHaut))
+		local ecartAvant = ecart
+		ecart = ecart:Lerp(cible, 1 - math.exp(-dt * SautConfig.DIRECTION_SOUPLESSE))
+		local vitEcart = (ecart - ecartAvant) / math.max(dt, 1e-3)
+		local p = base + Vector3.new(0, ecart.Y, ecart.X)
+
+		local roulis = math.clamp(vitEcart.X * 0.004, -0.1, 0.1) * (1 - wC) * (1 - wA)
+		local cadre = CFrame.lookAt(pos, regard) * CFrame.Angles(0, 0, -roulis)
 		cam.CFrame = cadre * Cinema.secousseCF()
 		Cinema.majCourants(cadre)
 
-		local auSommet = math.sin(math.pi * u) ^ 6
-		cam.FieldOfView = CameraConfig.SAUT_FOV_VOL
-			+ (CameraConfig.SAUT_FOV_SOMMET - CameraConfig.SAUT_FOV_VOL) * auSommet
-			+ 8 * lisse((u - 0.75) / 0.25)
-			+ (CameraConfig.SAUT_FOV_IMPULSION - CameraConfig.SAUT_FOV_VOL) * math.exp(-t * 6)
+		-- Anneaux : ils suivent l'arc, le prochain brille ; passage de leur plan : dedans, il est traversé, sinon raté
+		for _, an in anneaux do
+			if an.etat == "devant" then
+				AnneauxSaut.maj(an.objet, centreDe(an), dt, an == devant)
+				if pPrec and pPrec.X < an.x and p.X >= an.x then
+					local q = pPrec:Lerp(p, (an.x - pPrec.X) / (p.X - pPrec.X))
+					local c = an.objet.centre
+					if Vector2.new(q.Y - c.Y, q.Z - c.Z).Magnitude <= rayon + SautConfig.ANNEAU_TOLERANCE then
+						traverser(an, t)
+					else
+						rater(an)
+					end
+					if not consigneOtee then
+						consigneOtee = true
+						Cinema.consigne(nil)
+					end
+				end
+			end
+		end
+
+		-- Corps : tourné dans le sens de la course, penché dans les virages, une vrille à chaque anneau
+		if t < finArc then
+			local vit = if pPrec then (p - pPrec) / math.max(dt, 1e-3) else AVANT
+			local avance = math.max(vit.X, 1)
+			local dir =
+				Vector3.new(1, math.clamp(vit.Y / avance, -0.8, 0.8) * 0.6, math.clamp(vit.Z / avance, -0.8, 0.8) * 0.6)
+			dirCorps = dirCorps:Lerp(dir.Unit, 1 - math.exp(-dt * 10))
+			local penche = math.clamp(-vitEcart.X * 0.03, -0.8, 0.8)
+			local vrille = -2 * math.pi * lisse((t - tVrille) / 0.5)
+			hrp.CFrame = CFrame.lookAt(p, p + dirCorps) * CFrame.Angles(0, 0, penche + vrille)
+			hrp.AssemblyLinearVelocity = vit
+		end
+		pPrec = p
 
 		-- Son et vitesse à l'écran
-		Cinema.vent(0.15 + 0.45 * vitesse / (1 + k), 0.75 + 0.4 * vitesse)
-		Cinema.lignes(math.clamp((vitesse - 0.6) / (k + 0.4), 0, 1))
-		if not sommet and u > 0.4 then
-			sommet = true
-			Cinema.couleurs(-0.05, 0.15, 0.02, 0.4) -- ralenti : image plus dure, un peu passée
+		local vitesse = 1 + k * math.cos(2 * math.pi * u) -- vitesse relative du trajet (1 - k au sommet)
+		Cinema.vent(0.15 + 0.45 * vitesse / (1 + k) + 0.3 * boostF, 0.75 + 0.4 * vitesse + 0.3 * boostF)
+		Cinema.lignes(math.max(math.clamp((vitesse - 0.6) / (k + 0.4), 0, 1), boostF))
+		if not consigneOtee and t > 2 then
+			consigneOtee = true
+			Cinema.consigne(nil)
 		end
-		if not passage and u > 0.66 then
+		if not passage and wC > 0 then
 			passage = true
 			Cinema.son("VolPassage", 0.9)
 			Cinema.couleurs(0.3, 0.12, 0, 0.4)
 		end
 
 		-- Compteur et zones survolées
-		Cinema.compteur(Nombres.distance(distance * s))
+		local part = math.clamp((p.X - depart.X) / math.max(arc.b.X - depart.X, 1), 0, 1)
+		Cinema.compteur(Nombres.distance(dCourante * part))
 		local sz = sousZoneEn(liste, p.X)
 		if sz and sz.zone ~= zoneVue then
 			zoneVue, sousVue = sz.zone, sz.sous
@@ -454,11 +690,16 @@ local function voler(
 		end
 	end)
 
-	task.wait(duree)
-	if etat ~= "vol" or player.Character ~= char then
-		return
-	end
-	atterrir(char, hum, hrp, arrivee, distance, fin)
+	-- Fin du vol : l'heure d'arrivée recule à chaque anneau
+	repeat
+		task.wait()
+		if etat ~= "vol" or player.Character ~= char then
+			return
+		end
+	until os.clock() - debut >= arc.t0 + arc.T
+	Cinema.viseur(nil)
+	UserInputService.MouseIconEnabled = true
+	atterrir(char, hum, hrp, arriveeCourante, dCourante, arriveeCourante + hanches)
 end
 
 local function lancer()
@@ -559,7 +800,7 @@ local function lancer()
 	local r = reponse
 	if r and r.arrivee and r.distance then
 		etat = "vol"
-		voler(char, hum, hrp, r.arrivee, r.distance, charge, pivot + CameraConfig.SAUT_AVANT)
+		voler(char, hum, hrp, r.arrivee, r.distance, r.anneaux, charge, pivot + CameraConfig.SAUT_AVANT)
 	else
 		terminer() -- lancer refusé : retour au spawn
 	end
@@ -568,6 +809,9 @@ end
 local function entrer(char: Model, hrp: BasePart, aire: BasePart)
 	etat = "jauge"
 	interface(false)
+	-- Point de retour lu ici, où le spawn est chargé : Map le retient pour le retour, quand le streaming l'aura
+	-- déchargé loin dans le couloir (sinon le joueur restait à l'atterrissage)
+	Map.pointRetour()
 	local p = Vector3.new(aire.Position.X, hrp.Position.Y, aire.Position.Z)
 	hrp.AssemblyLinearVelocity = Vector3.zero
 	char:PivotTo(CFrame.lookAt(p, p + AVANT))
@@ -641,13 +885,53 @@ function Saut.demarrer()
 	fondu.Active = false
 	fondu.Parent = ecran
 
-	Remotes.SautDepart.OnClientEvent:Connect(function(arrivee: unknown, distance: unknown, capture: unknown)
+	Remotes.SautDepart.OnClientEvent:Connect(function(arrivee: unknown, distance: unknown, anneaux: unknown)
+		local liste = {}
+		if type(anneaux) == "table" then
+			for _, a in anneaux :: { any } do
+				if
+					type(a) == "table"
+					and type(a.f) == "number"
+					and type(a.cote) == "number"
+					and type(a.haut) == "number"
+				then
+					table.insert(liste, a)
+				end
+			end
+		end
 		reponse = {
 			arrivee = if typeof(arrivee) == "Vector3" then arrivee else nil,
 			distance = if type(distance) == "number" then distance else nil,
-			capture = if type(capture) == "table" and type(capture.espece) == "string" then capture :: any else nil,
+			anneaux = liste,
+			capture = nil,
+			captureRecue = false,
 		}
 	end)
+	Remotes.SautCapture.OnClientEvent:Connect(function(capture: unknown)
+		if reponse then
+			reponse.capture = if type(capture) == "table" and type((capture :: any).espece) == "string"
+				then capture :: any
+				else nil
+			reponse.captureRecue = true
+		end
+	end)
+	-- Pointeur du vol
+	local function suivrePointeur(input: InputObject)
+		local t = input.UserInputType
+		if t == Enum.UserInputType.Touch then
+			dernierPointeur = "tactile"
+			pointeurTactile = Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
+		elseif t == Enum.UserInputType.MouseMovement then
+			dernierPointeur = "souris"
+		elseif input.KeyCode == Enum.KeyCode.Thumbstick1 then
+			manette = Vector2.new(input.Position.X, input.Position.Y)
+			if manette.Magnitude > 0.2 then
+				dernierPointeur = "manette"
+			end
+		end
+	end
+	UserInputService.InputBegan:Connect(suivrePointeur)
+	UserInputService.InputChanged:Connect(suivrePointeur)
 	UserInputService.InputBegan:Connect(function(input, traite)
 		if etat == "jauge" and not traite and estClic(input) then
 			task.spawn(lancer)

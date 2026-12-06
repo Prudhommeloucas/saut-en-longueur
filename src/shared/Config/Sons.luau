@@ -10,6 +10,7 @@ return {
 	SautSouffle = "rbxassetid://9119466852", -- Spirit Pass Bys Fast Overlapping Whooshes 2 (ProSoundEffects)
 	VolVent = "rbxassetid://5113213873", -- wind_loop_02 (WOOFER137), en boucle
 	VolPassage = "rbxassetid://127183292018512", -- whoosh! (LEV10_LEV20), à la descente
+	AnneauPasse = "rbxassetid://9067124098", -- anneau du vol traversé (D-40) : provisoire, le son du record, plus aigu à chaque anneau
 	Jetpack = "rbxasset://sounds/action_falling.ogg",
 	-- Interface (HUD.md) : sons Roblox gratuits du Creator Store, provisoires
 	UiSurvol = "rbxassetid://10066931761", -- RBLX UI Hover 01

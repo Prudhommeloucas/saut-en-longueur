@@ -1,7 +1,8 @@
 -- Saut (T-303) : le serveur décide. Au clic sur la jauge, il vérifie que le joueur est sur l'aire de saut, prend
--- la puissance choisie (la jauge n'y change rien, D-27) et calcule le point et la sous-zone d'atterrissage ; le joueur
--- joue l'élan et le vol (contrôleur Saut). Le serveur allume les traînées pendant le vol, joue la gerbe et le son de
--- l'atterrissage, et ramène au spawn un joueur qui n'y est pas revenu de lui-même.
+-- la puissance choisie (la jauge n'y change rien, D-27), calcule la distance de base et tire les anneaux du vol
+-- (D-40) ; le joueur joue l'élan et le vol (contrôleur Saut) et annonce les anneaux qu'il traverse, qui allongent le
+-- saut. À l'atterrissage, le serveur tire l'animal sur la sous-zone finale (T-304). Il allume les traînées pendant le
+-- vol, joue la gerbe et le son de l'atterrissage, et ramène au spawn un joueur qui n'y est pas revenu de lui-même.
 -- Tient aussi les attributs PuissanceMax (d'après NiveauSquat) et PuissanceChoisie (panneau de puissance).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -25,7 +26,11 @@ local Enclos = require(script.Parent.Enclos)
 
 local Saut = {}
 
-local enSaut = {} -- [player] = true du lancer au retour
+-- Vol en cours d'un joueur : heures (os.clock) du décollage et de l'atterrissage prévu (allongé par les anneaux),
+-- nombre d'anneaux, dernier anneau traversé, anneaux traversés, atterri
+type Vol = { debutVol: number, finVol: number, nombre: number, dernier: number, pris: number, atterri: boolean }
+
+local enSaut: { [Player]: Vol } = {} -- du lancer au retour
 
 local function puissanceMax(player: Player): number
 	local niveau = player:GetAttribute("NiveauSquat") -- posé par T-302 ; niveau 1 en attendant
@@ -71,43 +76,59 @@ local function surLancer(player: Player)
 		return
 	end
 
-	enSaut[player] = true
-	player:SetAttribute("EnSaut", true)
-	-- L'animal est tiré et rangé dès le lancer (T-304) : un joueur qui part en plein vol le garde
-	local capture = Capture.attraper(player, sousZone, Chaussures.numero(player))
-	if capture then
-		Enclos.ajouter(player, capture)
-	end
-	Remotes.SautDepart:FireClient(player, arrivee, distance, capture)
-
-	local vol = SautConfig.dureeVol(distance)
+	-- Anneaux du vol (D-40) : tirés ici, traversés chez le joueur (AnneauSaut), qui allongent la fin du vol
+	local anneaux = SautConfig.disposerAnneaux(distance, Random.new())
 	local charge = SautConfig.dureeCharge()
-	task.delay(charge, function()
+	local debutVol = os.clock() + charge
+	local e: Vol = {
+		debutVol = debutVol,
+		finVol = debutVol + SautConfig.dureeVol(distance),
+		nombre = #anneaux,
+		dernier = 0,
+		pris = 0,
+		atterri = false,
+	}
+	enSaut[player] = e
+	player:SetAttribute("EnSaut", true)
+	Remotes.SautDepart:FireClient(player, arrivee, distance, anneaux)
+
+	task.spawn(function()
+		task.wait(charge)
 		if char.Parent then
 			Personnage.majTrainees(player, char, true)
 		end
-	end)
-	task.delay(charge + vol, function()
+		while os.clock() < e.finVol do
+			task.wait()
+		end
+		-- Atterrissage : distance finale avec les anneaux, puis l'animal est tiré et rangé (T-304)
+		e.atterri = true
+		local finale = SautConfig.distanceAvecAnneaux(distance, e.pris)
+		local point, sousZoneFinale = Map.atterrissage(finale)
 		if char.Parent then
 			Personnage.majTrainees(player, char, false)
 		end
-		local echelle = math.clamp(distance / 200, EffetsConfig.SABLE_ECHELLE_MIN, EffetsConfig.SABLE_ECHELLE_MAX)
-		jouerSon(Effets.jouer("Sable", arrivee, echelle), Sons.Atterrissage, 1.5)
-		if not capture and player.Parent then
-			Remotes.Notif:FireClient(player, Textes.CAPTURE_RATEE)
+		local echelle = math.clamp(finale / 200, EffetsConfig.SABLE_ECHELLE_MIN, EffetsConfig.SABLE_ECHELLE_MAX)
+		jouerSon(Effets.jouer("Sable", point or arrivee, echelle), Sons.Atterrissage, 1.5)
+		if player.Parent then
+			local capture = Capture.attraper(player, sousZoneFinale or sousZone, Chaussures.numero(player))
+			if capture then
+				Enclos.ajouter(player, capture)
+			end
+			Remotes.SautCapture:FireClient(player, capture, finale)
+			if not capture then
+				Remotes.Notif:FireClient(player, Textes.CAPTURE_RATEE)
+			end
 		end
-	end)
-	-- Le joueur revient seul au spawn après le fondu ; filet : s'il est encore dans le couloir sans avoir relancé,
-	-- le serveur l'y ramène
-	local fin = charge + vol + SautConfig.ATTENTE_ATTERRISSAGE + SautConfig.FONDU
-	task.delay(fin, function()
-		enSaut[player] = nil
+		-- Le joueur revient seul au spawn après le fondu ; filet : s'il est encore dans le couloir sans avoir relancé,
+		-- le serveur l'y ramène (après la plus longue révélation possible de l'animal, T-404)
+		task.wait(SautConfig.ATTENTE_ATTERRISSAGE + SautConfig.FONDU)
+		if enSaut[player] == e then
+			enSaut[player] = nil
+		end
 		if player.Parent then
 			player:SetAttribute("EnSaut", nil)
 		end
-	end)
-	-- (après la plus longue révélation possible de l'animal, T-404)
-	task.delay(fin + RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR, function()
+		task.wait(RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR)
 		local retour = Map.pointRetour()
 		local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local ligne = aire.Position.X + aire.Size.X / 2
@@ -115,6 +136,28 @@ local function surLancer(player: Player)
 			char:PivotTo(CFrame.lookAt(retour + Vector3.new(0, 3, 0), retour + Vector3.new(1, 3, 0)))
 		end
 	end)
+end
+
+-- Anneau traversé (D-40) : accepté pendant le vol, une fois par anneau et dans l'ordre (on peut en sauter). Le gain
+-- est borné (tous les anneaux au plus) : un client qui les annonce tous sans les traverser ne gagne que ce maximum.
+local function surAnneau(player: Player, n: unknown)
+	local e = enSaut[player]
+	local maintenant = os.clock()
+	if
+		not e
+		or e.atterri
+		or type(n) ~= "number"
+		or n ~= math.floor(n)
+		or n <= e.dernier
+		or n > e.nombre
+		or maintenant < e.debutVol
+		or maintenant > e.finVol + 0.3
+	then
+		return
+	end
+	e.dernier = n
+	e.pris += 1
+	e.finVol += SautConfig.ANNEAU_TEMPS
 end
 
 -- Puissance choisie au panneau : au maximum (ou plus), l'attribut disparaît et le saut suit toujours le maximum
@@ -139,6 +182,7 @@ end
 
 function Saut.demarrer()
 	Remotes.LancerSaut.OnServerEvent:Connect(surLancer)
+	Remotes.AnneauSaut.OnServerEvent:Connect(surAnneau)
 	Remotes.ChoisirPuissance.OnServerEvent:Connect(surChoix)
 	Players.PlayerAdded:Connect(surJoueur)
 	for _, player in Players:GetPlayers() do

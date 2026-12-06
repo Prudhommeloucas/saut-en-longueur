@@ -35,6 +35,9 @@ local compteur: TextLabel
 local sousTitre: TextLabel
 local banniere: Frame
 local banniereTexte: TextLabel
+local viseur: Frame
+local boostTexte: TextLabel
+local consigne: TextLabel
 
 local intensiteLignes = 0
 local vitesseTemps = 1 -- 1 normal, moins au ralenti (effets de la charge)
@@ -200,6 +203,51 @@ local function construire()
 	banniereTexte.Position = UDim2.fromScale(0.5, 0.5)
 	banniereTexte.Size = UDim2.fromScale(1, 1)
 	banniereTexte.ZIndex = 7
+
+	-- Anneaux du vol (D-40) : « BOOST ! » au passage d'un anneau, consigne au décollage
+	boostTexte = texte(textes, 58)
+	boostTexte.Name = "Boost"
+	boostTexte.Position = UDim2.fromOffset(422, 175)
+	boostTexte.Visible = false
+	boostTexte.ZIndex = 7
+	consigne = texte(textes, 28)
+	consigne.Name = "Consigne"
+	consigne.Position = UDim2.fromOffset(422, 122) -- sous le compteur, loin de la bannière de zone
+	consigne.Visible = false
+	consigne.ZIndex = 7
+
+	-- Viseur qui suit le pointeur pendant le vol (en pixels de l'écran, sans mise à l'échelle)
+	viseur = Instance.new("Frame")
+	viseur.Name = "Viseur"
+	viseur.AnchorPoint = Vector2.new(0.5, 0.5)
+	viseur.Size = UDim2.fromOffset(46, 46)
+	viseur.BackgroundTransparency = 1
+	viseur.Visible = false
+	viseur.ZIndex = 8
+	viseur.Parent = gui
+	local rond = Instance.new("UICorner")
+	rond.CornerRadius = UDim.new(0.5, 0)
+	rond.Parent = viseur
+	local cercle = Instance.new("UIStroke")
+	cercle.Name = "Cercle"
+	cercle.Thickness = 3
+	cercle.Color = BLANC
+	cercle.Parent = viseur
+	local point = Instance.new("Frame")
+	point.Name = "Point"
+	point.AnchorPoint = Vector2.new(0.5, 0.5)
+	point.Position = UDim2.fromScale(0.5, 0.5)
+	point.Size = UDim2.fromOffset(8, 8)
+	point.BackgroundColor3 = BLANC
+	point.ZIndex = 8
+	point.Parent = viseur
+	local rondPoint = Instance.new("UICorner")
+	rondPoint.CornerRadius = UDim.new(0.5, 0)
+	rondPoint.Parent = point
+	local ombre = Instance.new("UIStroke")
+	ombre.Thickness = 2
+	ombre.Color = Color3.fromRGB(20, 20, 30)
+	ombre.Parent = point
 end
 
 -- Bandes de cinéma : entrent en glissant (hauteur : part de l'écran pour chacune, 0,1 par défaut), ou ressortent
@@ -320,6 +368,68 @@ function CinemaSaut.banniere(titre: string, teinte: Color3)
 			tween(banniere, 0.3, { Position = UDim2.fromOffset(1150, 300), Rotation = 4 }, nil, Enum.EasingDirection.In)
 		end
 	end)
+end
+
+-- Viseur à cette position de l'écran (pixels, inset compris), teinté du prochain anneau ; nil : le cacher
+function CinemaSaut.viseur(position: Vector2?, teinte: Color3?)
+	viseur.Visible = position ~= nil
+	if position then
+		viseur.Position = UDim2.fromOffset(position.X, position.Y)
+		local cercle = viseur:FindFirstChild("Cercle") :: UIStroke
+		cercle.Color = teinte or BLANC
+	end
+end
+
+-- « BOOST ! » qui jaillit, grossit puis s'envole en s'effaçant ; force de 1 (premier anneau) à plus (série)
+local numeroBoost = 0
+function CinemaSaut.boost(titre: string, teinte: Color3, force: number)
+	numeroBoost += 1
+	local n = numeroBoost
+	boostTexte.Text = titre
+	boostTexte.TextColor3 = teinte:Lerp(BLANC, 0.25)
+	boostTexte.TextTransparency = 0
+	boostTexte.Position = UDim2.fromOffset(422, 185)
+	boostTexte.Rotation = (math.random() - 0.5) * 16
+	boostTexte.TextSize = 20
+	boostTexte.Visible = true
+	local trait = boostTexte:FindFirstChildOfClass("UIStroke")
+	if trait then
+		trait.Transparency = 0
+	end
+	tween(boostTexte, 0.3, { TextSize = 58 + 10 * math.min(force - 1, 4), Rotation = 0 }, Enum.EasingStyle.Back)
+	task.delay(0.55, function()
+		if n ~= numeroBoost then
+			return
+		end
+		tween(boostTexte, 0.4, { Position = UDim2.fromOffset(422, 135), TextTransparency = 1 })
+		if trait then
+			tween(trait, 0.4, { Transparency = 1 })
+		end
+	end)
+end
+
+-- Consigne sous le compteur (nil : la retirer en fondu, contour compris)
+local numeroConsigne = 0
+function CinemaSaut.consigne(message: string?)
+	numeroConsigne += 1
+	local n = numeroConsigne
+	local trait = consigne:FindFirstChildOfClass("UIStroke") :: UIStroke
+	if not message then
+		tween(consigne, 0.4, { TextTransparency = 1 })
+		tween(trait, 0.4, { Transparency = 1 })
+		task.delay(0.4, function()
+			if n == numeroConsigne then
+				consigne.Visible = false
+			end
+		end)
+		return
+	end
+	consigne.Text = message
+	consigne.TextTransparency = 1
+	trait.Transparency = 1
+	consigne.Visible = true
+	tween(consigne, 0.3, { TextTransparency = 0 })
+	tween(trait, 0.3, { Transparency = 0 })
 end
 
 -- Caméra ---------------------------------------------------------------------------------------------------------
@@ -731,6 +841,10 @@ function CinemaSaut.toutArreter()
 	compteur.Position = UDim2.fromOffset(422, 70)
 	sousTitre.Visible = false
 	banniere.Visible = false
+	numeroBoost += 1
+	boostTexte.Visible = false
+	consigne.Visible = false
+	viseur.Visible = false
 	for _, l in lignes do
 		l.BackgroundTransparency = 1
 	end
@@ -757,7 +871,7 @@ end
 function CinemaSaut.demarrer()
 	construire()
 	local aCharger = {}
-	for _, nom in { "SautCharge", "SautImpulsion", "SautSouffle", "VolPassage" } do
+	for _, nom in { "SautCharge", "SautImpulsion", "SautSouffle", "VolPassage", "AnneauPasse" } do
 		local s = Instance.new("Sound")
 		s.Name = "Son" .. nom
 		s.SoundId = Sons[nom]

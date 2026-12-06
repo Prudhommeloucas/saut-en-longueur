@@ -5,7 +5,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | Identifiant | Asset | Volume | Source et licence | État |
 | --- | --- | --- | --- | --- |
 | `pieces` | `135483737426662` | À régler | Creator Store, Coin Collect, gratuit | candidat (en jeu dans l'ancien jeu) |
-| `revelation_fanfare` | `9067124098` | À régler | Creator Store, victory fanfare sfx+, gratuit | candidat (ancien `record`) |
+| `revelation_fanfare` | `9067124098` | À régler | Creator Store, victory fanfare sfx+, gratuit | candidat (ancien `record`) ; aussi `Sons.AnneauPasse`, provisoire (D-40) |
 | `ui_survol` | `10066931761` | 0,25 | Creator Store, RBLX UI Hover 01 (Roblox), gratuit | en jeu (provisoire) |
 | `ui_clic` | `10128760939` | 0,5 | Creator Store, RBLX UI Select 01 (Roblox), gratuit | en jeu (provisoire) |
 | `ui_ouvrir` | `10128766965` | 0,4 | Creator Store, RBLX UI Swipe (Roblox), gratuit | en jeu (provisoire) |

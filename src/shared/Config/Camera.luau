@@ -5,8 +5,12 @@ return {
 	-- Saut (T-303) : décalages depuis le joueur. Le couloir part vers +X : X = devant, Y = haut, Z = droite.
 	SAUT_ARRIERE = Vector3.new(-10, 3.5, 3), -- vue fixe pendant la jauge (le joueur à gauche de la jauge)
 	SAUT_AVANT = Vector3.new(7, -1.2, 0), -- fin de l'élan : devant, en bas, levée vers la tête
-	SAUT_POURSUITE = Vector3.new(-18, 8, 5), -- pendant le vol, au début
-	SAUT_PROFIL = Vector3.new(-3, 2, 26), -- au sommet du vol (ralenti) : de profil, le couloir devant
+	-- Vol (anneaux, D-40) : derrière l'arc, pour voir les anneaux arriver et viser ; suit un peu l'écart du joueur
+	SAUT_CHASSE = Vector3.new(-20, 6, 0), -- depuis le point de l'arc (sans l'écart du joueur)
+	SAUT_CHASSE_VISEE = 30, -- studs devant le point de l'arc où elle regarde
+	SAUT_CHASSE_SUIVI = 0.25, -- part de l'écart du joueur que la caméra suit (le regard en suit le double)
+	SAUT_CHASSE_RECUL = 0.6, -- recul de plus au passage d'un anneau (part de la distance de poursuite), qui retombe
+	SAUT_FOV_BOOST = 24, -- coup de champ au passage d'un anneau
 	SAUT_RECEPTION = Vector3.new(30, 3, 13), -- fin du vol : devant le joueur (au plus jusqu'au point d'arrivée), en bas
 	SAUT_ORBITE_FIN = Vector3.new(-5, 3.5, 11), -- au sol, la caméra tourne jusque-là autour du joueur
 	SAUT_FOV_CHARGE = 56, -- la caméra serre pendant la charge

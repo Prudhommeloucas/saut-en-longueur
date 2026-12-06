@@ -37,7 +37,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites e
 
 ## Tirage
 
-Fait par le serveur au lancer du saut (service `Capture`, T-304, 2026-12-05, P1), en trois tirages indépendants. Vérifié sur 100 000 tirages par cas : chances de base, secret, paires d'avance et de retard, mutations et tailles conformes. Rien d'attrapé : « Tes chaussures ne tiennent pas » à l'atterrissage.
+Fait par le serveur à l'atterrissage, sur la sous-zone finale (au lancer jusqu'aux anneaux du vol, D-40) (service `Capture`, T-304, 2026-12-05, P1), en trois tirages indépendants. Vérifié sur 100 000 tirages par cas : chances de base, secret, paires d'avance et de retard, mutations et tailles conformes. Rien d'attrapé : « Tes chaussures ne tiennent pas » à l'atterrissage.
 
 1. **L'espèce**, parmi celles de la sous-zone que permettent les [[Chaussures]]. Chances de base : 75 %, 20 %, 5 % dans les sous-zones à trois animaux ; 80 %, 20 % dans la sous-zone 2 ; 0,1 % pour le secret de la sous-zone 3. Avec des chaussures en retard sur la sous-zone, la capture n'est pas sûre (50 % avec une paire de retard, 20 % avec deux, rien au-delà) et ne donne que le plus commun ; avec des chaussures en avance, les chances des autres animaux et du secret sont × 1,25 par paire d'avance (trois au plus).
 2. **La mutation** (une au plus).

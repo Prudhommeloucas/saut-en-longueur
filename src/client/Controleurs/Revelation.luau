@@ -13,7 +13,7 @@
 --   5. Fin : l'animal seul à l'écran, son revenu au-dessus de la tête (le serveur l'a déjà mis dans le sac à dos) ; un clic
 --      ou 7 s, et retour au spawn.
 -- Un animal déjà eu avec la même mutation et la même taille peut être passé (bouton Passer) : retour direct.
--- La capture vient du tirage du serveur (T-304, service Capture), avec l'événement SautDepart.
+-- La capture vient du tirage du serveur (T-304, service Capture) à l'atterrissage, avec l'événement SautCapture.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
