@@ -3,7 +3,7 @@
 --   1. Silhouette : l'animal apparaît devant le joueur (caché) en silhouette noire au contour de la couleur de sa
 --      rareté, et grandit pendant qu'un compteur « 1 in N » monte (N exagéré pour le spectacle : rareté × mutation ×
 --      taille, Config/Revelation). Plus N est grand, plus l'animal grossit et plus la mise en scène est forte : coup à
---      chaque puissance de 10, caméra en contre-plongée qui tourne autour de lui et recule, rayons, sol qui tremble,
+--      chaque puissance de 10, caméra en plongée qui tourne autour de lui et recule, rayons, sol qui tremble,
 --      image assombrie et musique baissée pour les plus grands N.
 --   2. Apparition : la caméra pousse vers lui, coup de champ, la silhouette prend ses couleurs, il bondit ; son nom
 --      s'affiche sous le compteur (bannière d'annonce pour les plus grands N).
@@ -296,7 +296,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		modele:PivotTo(face * CFrame.new(0, hop, 0) * CFrame.Angles(0, angle, 0))
 	end
 
-	-- Caméra. Compteur : contre-plongée qui tourne autour de la silhouette (finit de face) et recule à mesure qu'elle
+	-- Caméra. Compteur : vue d'en haut qui tourne autour de la silhouette (finit de face) et recule à mesure qu'elle
 	-- grandit, moins vite qu'elle ne grandit (elle remplit de plus en plus l'écran). Suspense : elle avance doucement.
 	-- Dernier plan : cadrage de l'animal avec ses étiquettes.
 	local cam = workspace.CurrentCamera
@@ -318,7 +318,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 	local tension = 0 -- avancée du suspense (0 à 1)
 	local compte = true
 	local debutFin: number? = nil -- début du passage au dernier plan
-	local largeurEtiquette = math.max(4, boite.Y * 1.3) -- studs
+	local largeurEtiquette = math.max(8, boite.Y * 1.3) -- studs
 	local function hauteur(): number
 		return boite.Y * base / echelleFin
 	end
@@ -328,7 +328,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		-- pas de caméra dans les murs du couloir : d'abord tourner moins autour de l'animal, en dernier se rapprocher
 		for _, k in { 1, 0.5, 0 } do
 			local dir = CFrame.Angles(0, orbite * k, 0):VectorToWorldSpace(face.LookVector)
-			depuis = place + dir * recul + HAUT * math.max(1.5, h * RevConfig.CONTRE_PLONGEE)
+			depuis = place + dir * recul + HAUT * math.max(1.5, h * RevConfig.HAUTEUR_CAMERA)
 			local r = workspace:Raycast(cible, depuis - cible, params)
 			if not r then
 				return CFrame.lookAt(depuis, cible)
@@ -349,9 +349,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		local taille = math.max(boite.Y * k, largeurBoite * k * vue.Y / math.max(vue.X, 1))
 		return math.max(3, taille / (part * 2 * tanV))
 	end
-	-- Cadrage lissé : part de la hauteur de l'écran prise par l'animal, et hauteur de son centre à l'écran
-	local cadrePart, cadreCentre = RevConfig.CADRE_DEPART, RevConfig.CADRE_CENTRE
-	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	RunService:BindToRenderStep("Revelation", Enum.RenderPriority.Camera.Value + 1, function()
 		local h = hauteur()
 		local a = progres
 		if compte then
@@ -359,31 +357,24 @@ function Revelation.jouer(capture: Capture, char: Model)
 				+ (RevConfig.FOV_TENSION - RevConfig.FOV_DEPART) * lisse(a)
 				- RevConfig.FOV_SUSPENSE * lisse(tension)
 		end
-		-- Compteur : la silhouette prend une part de l'écran qui va de CADRE_DEPART à CADRE_FIN pendant qu'elle grandit
-		-- (la caméra recule donc avec elle), un peu plus pendant le suspense ; elle reste sous le « 1 in N ».
-		-- Apparition puis dernier plan : la caméra dézoome et l'animal descend, sous tous les textes (titre, nom,
-		-- revenu, « Clique pour continuer »).
-		local partCible, centreCible
-		if compte then
-			partCible = RevConfig.CADRE_DEPART
-				+ (RevConfig.CADRE_FIN - RevConfig.CADRE_DEPART) * croissance
-				+ RevConfig.CADRE_SUSPENSE * lisse(tension)
-			centreCible = RevConfig.CADRE_CENTRE
-			cadrePart, cadreCentre = partCible, centreCible
-		else
-			partCible = if debutFin then RevConfig.CADRE_DERNIER else RevConfig.CADRE_APPARITION
-			centreCible = if debutFin then RevConfig.CADRE_CENTRE_DERNIER else RevConfig.CADRE_CENTRE_APPARITION
-			local k = 1 - math.exp(-dt * RevConfig.DEZOOM)
-			cadrePart += (partCible - cadrePart) * k
-			cadreCentre += (centreCible - cadreCentre) * k
-		end
+		-- la silhouette prend une part de l'écran qui va de CADRE_DEPART à CADRE_FIN pendant qu'elle grandit (la caméra
+		-- recule donc avec elle), un peu plus pendant le suspense ; elle reste sous le « 1 in N » (CADRE_CENTRE)
+		local part = RevConfig.CADRE_DEPART
+			+ (RevConfig.CADRE_FIN - RevConfig.CADRE_DEPART) * croissance
+			+ RevConfig.CADRE_SUSPENSE * lisse(tension)
 		local orbite = math.rad(RevConfig.ORBITE) * (1 - lisse(a)) * cote
-		if debutFin then
-			orbite += math.rad(8) * math.sin((os.clock() - debutFin) * 0.5) * cote * lisse((os.clock() - debutFin) / 1)
-		end
-		local vue = plan(orbite, distanceCadre(cadrePart), place + HAUT * h * 0.5)
+		local vue = plan(orbite, distanceCadre(part), place + HAUT * h * 0.5)
 		local tanV = math.tan(math.rad(cam.FieldOfView) / 2)
-		vue *= CFrame.Angles(math.atan((cadreCentre - 0.5) * 2 * tanV), 0, 0)
+		vue *= CFrame.Angles(math.atan((RevConfig.CADRE_CENTRE - 0.5) * 2 * tanV), 0, 0)
+		if debutFin then
+			-- de « Clique pour continuer » (sous ses pattes) au haut du revenu
+			local haut = h + largeurEtiquette * 0.4
+			local bas = -largeurEtiquette * 0.2
+			local centre = place + HAUT * (haut + bas) / 2
+			local derive = math.rad(8) * math.sin((os.clock() - debutFin) * 0.5) * cote
+			local fin = plan(derive, math.max(14, (haut - bas) * RevConfig.RECUL_FIN), centre)
+			vue = vue:Lerp(fin, lisse((os.clock() - debutFin) / 0.7))
+		end
 		cam.CFrame = vue * Cinema.secousseCF()
 	end)
 
@@ -595,7 +586,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 			Interface.rebond(annonce, 1.2)
 		end
 		local dHop = os.clock()
-		local hauteurBond = math.max(1.5, boite.Y * 0.25)
+		local hauteurBond = math.max(2, boite.Y * 0.35)
 		while os.clock() - dHop < RevConfig.APPARITION and not passe do
 			local a = (os.clock() - dHop) / RevConfig.APPARITION
 			hop = 4 * a * (1 - a) * hauteurBond
@@ -623,7 +614,15 @@ function Revelation.jouer(capture: Capture, char: Model)
 	passerBouton.Visible = false
 	musique(false)
 	tween(assombri, 0.3, { GroupTransparency = 1 })
-	-- « 1 in N » et le nom restent affichés au dernier plan, au-dessus du revenu et de « Clique pour continuer »
+	for _, label in { titre, sousTitre } do
+		if label.Visible then
+			tween(label, 0.3, { TextTransparency = 1 })
+			local trait = label:FindFirstChild("Trait") :: UIStroke?
+			if trait then
+				tween(trait, 0.3, { Transparency = 1 })
+			end
+		end
+	end
 	if not passe and modele.Parent then
 		annonce.Visible = false
 		angle, hop = 0, 0
@@ -662,8 +661,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 			boite.Y + largeur * 0.2,
 			Color3.fromRGB(120, 255, 120)
 		)
-		-- « Clique pour continuer » au-dessus du revenu (tous les textes au-dessus de l'animal)
-		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, boite.Y + largeur * 0.45, BLANC)
+		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, -largeur * 0.12, BLANC)
 		jouerSon("Pieces", 0.6)
 		Cinema.eclats(place + HAUT * boite.Y, 10, 10, Color3.fromRGB(120, 255, 120), Enum.Material.Neon)
 
