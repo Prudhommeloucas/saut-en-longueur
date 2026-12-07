@@ -19,6 +19,8 @@ Ils ne sont pas dans `ReplicatedStorage.Assets.Animaux` ni dans `Config/Animaux`
 
 **Ajout du 2026-12-07 : zone 12 aussi (T-612).** Les 9 animaux de la zone 12 (Bonbons) sont faits de la même façon et validés par Loucas : planche « Animaux de la zone 12 » (https://claude.ai/artifact/75ubQ5HLpMZ4jCcnuVQARv), script `assets/plans/animaux_z12.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`. Même question pour eux.
 
+**Ajout du 2026-12-07 : zone 13 aussi (T-613).** Les 9 animaux de la zone 13 (Cristaux), même façon, validés par Loucas : planche « Animaux de la zone 13 » (https://claude.ai/artifact/BGjcjiHr5PGeiLFkpGbPyr), script `assets/plans/animaux_z13.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`.
+
 ## Pourquoi
 
 Éviter qu'on modifie tous les deux `Assets.Animaux` et `Config/Animaux` en même temps.

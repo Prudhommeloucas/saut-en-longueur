@@ -112,6 +112,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `LicorneBarbeAPapa` | `ServerStorage.AnimauxApercu.LicorneBarbeAPapa` | 39 | Animaux de la zone 12 | aperçu |
 | `DragonChocolat` | `ServerStorage.AnimauxApercu.DragonChocolat` | 46 | Animaux de la zone 12 | aperçu |
 | `HippoGlace` | `ServerStorage.AnimauxApercu.HippoGlace` | 33 | Animaux de la zone 12 | aperçu |
+| `TaupeDeQuartz` | `ServerStorage.AnimauxApercu.TaupeDeQuartz` | 20 | Animaux de la zone 13 | aperçu |
+| `HerissonCristal` | `ServerStorage.AnimauxApercu.HerissonCristal` | 22 | Animaux de la zone 13 | aperçu |
+| `LezardAmethyste` | `ServerStorage.AnimauxApercu.LezardAmethyste` | 20 | Animaux de la zone 13 | aperçu |
+| `TortueGeode` | `ServerStorage.AnimauxApercu.TortueGeode` | 20 | Animaux de la zone 13 | aperçu |
+| `ChauveSourisPrisme` | `ServerStorage.AnimauxApercu.ChauveSourisPrisme` | 34 | Animaux de la zone 13 | aperçu |
+| `BelierAmethyste` | `ServerStorage.AnimauxApercu.BelierAmethyste` | 33 | Animaux de la zone 13 | aperçu |
+| `CerfDeCristal` | `ServerStorage.AnimauxApercu.CerfDeCristal` | 38 | Animaux de la zone 13 | aperçu |
+| `PanthereAmethyste` | `ServerStorage.AnimauxApercu.PanthereAmethyste` | 36 | Animaux de la zone 13 | aperçu |
+| `MammouthDeCristal` | `ServerStorage.AnimauxApercu.MammouthDeCristal` | 30 | Animaux de la zone 13 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -166,7 +175,10 @@ Animaux de la zone 9 (Canyon) construits le 2026-12-04 (T-608, P2) par `assets/p
 Animaux de la zone 10 (Montagne) construits le 2026-12-04 (T-609, P2) par `assets/plans/animaux_z10.luau`, d'après la planche « Animaux de la zone 10 » (https://claude.ai/artifact/CJv5XspGcBeV4bpDGnyd84). Même contrat, `Zone` = 10, style réaliste (D-36) ; le léopard des neiges (rang 8) est `Mythique`. Le lynx boréal, l'ours noir et le léopard des neiges reprennent la charpente du lynx (zone 5), de l'ours brun (zone 5) et du léopard (zone 6).
 
 Animaux de la zone 11 (Nuages) construits en aperçu le 2026-12-07 (T-611, P2) par `assets/plans/animaux_z11.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 11 » (https://claude.ai/artifact/3vezhH8NGka4mAvCowMoEv). Même contrat, `Zone` = 11, style réaliste féerique ; la plupart sont posés sur un petit nuage qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1 (animaux ×2 articulés).
-nAnimaux de la zone 12 (Bonbons) construits en aperçu le 2026-12-07 (T-612, P2) par `assets/plans/animaux_z12.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 12 » (https://claude.ai/artifact/75ubQ5HLpMZ4jCcnuVQARv). Même contrat, `Zone` = 12, style réaliste féerique ; chacun est posé sur un biscuit glacé, une pastille ou une gaufrette qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
+
+Animaux de la zone 12 (Bonbons) construits en aperçu le 2026-12-07 (T-612, P2) par `assets/plans/animaux_z12.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 12 » (https://claude.ai/artifact/75ubQ5HLpMZ4jCcnuVQARv). Même contrat, `Zone` = 12, style réaliste féerique ; chacun est posé sur un biscuit glacé, une pastille ou une gaufrette qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
+
+Animaux de la zone 13 (Cristaux) construits en aperçu le 2026-12-07 (T-613, P2) par `assets/plans/animaux_z13.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 13 » (https://claude.ai/artifact/BGjcjiHr5PGeiLFkpGbPyr). Même contrat, `Zone` = 13, style réaliste féerique ; chacun est posé sur un socle de roche bordé de cristaux qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
