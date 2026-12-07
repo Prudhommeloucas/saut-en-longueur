@@ -103,6 +103,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Pegase` | `ServerStorage.AnimauxApercu.Pegase` | 38 | Animaux de la zone 11 | aperçu |
 | `Griffon` | `ServerStorage.AnimauxApercu.Griffon` | 36 | Animaux de la zone 11 | aperçu |
 | `BaleineDesNuages` | `ServerStorage.AnimauxApercu.BaleineDesNuages` | 32 | Animaux de la zone 11 | aperçu |
+| `OursonGelifie` | `ServerStorage.AnimauxApercu.OursonGelifie` | 24 | Animaux de la zone 12 | aperçu |
+| `ChatonGuimauve` | `ServerStorage.AnimauxApercu.ChatonGuimauve` | 27 | Animaux de la zone 12 | aperçu |
+| `EscargotSucreDOrge` | `ServerStorage.AnimauxApercu.EscargotSucreDOrge` | 23 | Animaux de la zone 12 | aperçu |
+| `GrenouilleReglisse` | `ServerStorage.AnimauxApercu.GrenouilleReglisse` | 24 | Animaux de la zone 12 | aperçu |
+| `PoneySucette` | `ServerStorage.AnimauxApercu.PoneySucette` | 33 | Animaux de la zone 12 | aperçu |
+| `EcureuilCaramel` | `ServerStorage.AnimauxApercu.EcureuilCaramel` | 27 | Animaux de la zone 12 | aperçu |
+| `LicorneBarbeAPapa` | `ServerStorage.AnimauxApercu.LicorneBarbeAPapa` | 39 | Animaux de la zone 12 | aperçu |
+| `DragonChocolat` | `ServerStorage.AnimauxApercu.DragonChocolat` | 46 | Animaux de la zone 12 | aperçu |
+| `HippoGlace` | `ServerStorage.AnimauxApercu.HippoGlace` | 33 | Animaux de la zone 12 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -157,6 +166,7 @@ Animaux de la zone 9 (Canyon) construits le 2026-12-04 (T-608, P2) par `assets/p
 Animaux de la zone 10 (Montagne) construits le 2026-12-04 (T-609, P2) par `assets/plans/animaux_z10.luau`, d'après la planche « Animaux de la zone 10 » (https://claude.ai/artifact/CJv5XspGcBeV4bpDGnyd84). Même contrat, `Zone` = 10, style réaliste (D-36) ; le léopard des neiges (rang 8) est `Mythique`. Le lynx boréal, l'ours noir et le léopard des neiges reprennent la charpente du lynx (zone 5), de l'ours brun (zone 5) et du léopard (zone 6).
 
 Animaux de la zone 11 (Nuages) construits en aperçu le 2026-12-07 (T-611, P2) par `assets/plans/animaux_z11.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 11 » (https://claude.ai/artifact/3vezhH8NGka4mAvCowMoEv). Même contrat, `Zone` = 11, style réaliste féerique ; la plupart sont posés sur un petit nuage qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1 (animaux ×2 articulés).
+nAnimaux de la zone 12 (Bonbons) construits en aperçu le 2026-12-07 (T-612, P2) par `assets/plans/animaux_z12.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 12 » (https://claude.ai/artifact/75ubQ5HLpMZ4jCcnuVQARv). Même contrat, `Zone` = 12, style réaliste féerique ; chacun est posé sur un biscuit glacé, une pastille ou une gaufrette qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 

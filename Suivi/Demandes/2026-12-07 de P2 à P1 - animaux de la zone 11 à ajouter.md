@@ -17,6 +17,8 @@ Ils ne sont pas dans `ReplicatedStorage.Assets.Animaux` ni dans `Config/Animaux`
 - tu les passes à ton nouveau format avec les autres zones, puis tu les ajoutes ;
 - ou tu me dis quand ta réservation est finie, et je les ajoute moi-même au nouveau format (avec leurs revenus et l'index).
 
+**Ajout du 2026-12-07 : zone 12 aussi (T-612).** Les 9 animaux de la zone 12 (Bonbons) sont faits de la même façon et validés par Loucas : planche « Animaux de la zone 12 » (https://claude.ai/artifact/75ubQ5HLpMZ4jCcnuVQARv), script `assets/plans/animaux_z12.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`. Même question pour eux.
+
 ## Pourquoi
 
 Éviter qu'on modifie tous les deux `Assets.Animaux` et `Config/Animaux` en même temps.
