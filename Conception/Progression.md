@@ -42,7 +42,7 @@ Pourquoi 0,5 stud par point : 7 000 niveaux dans un couloir de 3 600 studs, sans
 
 ## Table de la progression
 
-Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussures et le niveau de cage qu'on achète en y arrivant. Les paires 31 à 60 seront nommées avec les biomes des zones 11 à 20 (T-107).
+Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussures et le niveau de cage qu'on achète en y arrivant. Les paires 31 à 60 sont nommées avec les biomes des zones 11 à 20 (2026-12-07, P2).
 
 | Sous-zone | Début (studs) | Niveau de squat | Paire (prix) | Cage (prix) |
 | --- | --- | --- | --- | --- |
@@ -76,36 +76,36 @@ Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussur
 | 10-1 | 1620 | 3201 | Chaussons d'escalade (200 T) | 28. Château fort (680 T) |
 | 10-2 | 1680 | 3321 | Bottes d'alpinisme (590 T) | 29. Kraken (2 Qa) |
 | 10-3 | 1740 | 3441 | Bottes de glacier (1,7 Qa) | 30. Volcan (5,8 Qa) |
-| 11-1 | 1800 | 3561 | Paire 31 (5 Qa) | 31. Île flottante (17 Qa) |
-| 11-2 | 1860 | 3681 | Paire 32 (15 Qa) | 32. Gâteau géant (48 Qa) |
-| 11-3 | 1920 | 3801 | Paire 33 (43 Qa) | 33. Cristal géant (140 Qa) |
-| 12-1 | 1980 | 3921 | Paire 34 (120 Qa) | 34. Nuage d'orage (410 Qa) |
-| 12-2 | 2040 | 4041 | Paire 35 (360 Qa) | 35. Arbre-monde (1,2 Qi) |
-| 12-3 | 2100 | 4161 | Paire 36 (1,1 Qi) | 36. Titan de fer (3,4 Qi) |
-| 13-1 | 2160 | 4281 | Paire 37 (3,1 Qi) | 37. Colosse de lave (9,9 Qi) |
-| 13-2 | 2220 | 4401 | Paire 38 (9,1 Qi) | 38. Ville (29 Qi) |
-| 13-3 | 2280 | 4521 | Paire 39 (27 Qi) | 39. Glacier (83 Qi) |
-| 14-1 | 2340 | 4641 | Paire 40 (77 Qi) | 40. Continent (240 Qi) |
-| 14-2 | 2400 | 4761 | Paire 41 (230 Qi) | 41. Satellite (700 Qi) |
-| 14-3 | 2460 | 4881 | Paire 42 (660 Qi) | 42. Station spatiale (2 Sx) |
-| 15-1 | 2520 | 5001 | Paire 43 (1,9 Sx) | 43. Astéroïde (5,9 Sx) |
-| 15-2 | 2580 | 5121 | Paire 44 (5,6 Sx) | 44. Comète (17 Sx) |
-| 15-3 | 2640 | 5241 | Paire 45 (16 Sx) | 45. Lune (50 Sx) |
-| 16-1 | 2700 | 5361 | Paire 46 (48 Sx) | 46. Planète rouge (140 Sx) |
-| 16-2 | 2760 | 5481 | Paire 47 (140 Sx) | 47. Planète à anneaux (420 Sx) |
-| 16-3 | 2820 | 5601 | Paire 48 (410 Sx) | 48. Géante gazeuse (1,2 Sp) |
-| 17-1 | 2880 | 5721 | Paire 49 (1,2 Sp) | 49. Naine blanche (3,5 Sp) |
-| 17-2 | 2940 | 5841 | Paire 50 (3,5 Sp) | 50. Soleil (10 Sp) |
-| 17-3 | 3000 | 5961 | Paire 51 (10 Sp) | 51. Géante rouge (30 Sp) |
-| 18-1 | 3060 | 6081 | Paire 52 (30 Sp) | 52. Étoile à neutrons (86 Sp) |
-| 18-2 | 3120 | 6201 | Paire 53 (87 Sp) | 53. Pulsar (250 Sp) |
-| 18-3 | 3180 | 6321 | Paire 54 (250 Sp) | 54. Amas d'étoiles (720 Sp) |
-| 19-1 | 3240 | 6441 | Paire 55 (740 Sp) | 55. Nébuleuse (2,1 Oc) |
-| 19-2 | 3300 | 6561 | Paire 56 (2,2 Oc) | 56. Galaxie spirale (6,1 Oc) |
-| 19-3 | 3360 | 6681 | Paire 57 (6,3 Oc) | 57. Quasar (18 Oc) |
-| 20-1 | 3420 | 6801 | Paire 58 (18 Oc) | 58. Trou noir (51 Oc) |
-| 20-2 | 3480 | 6921 | Paire 59 (54 Oc) | 59. Amas de galaxies (150 Oc) |
-| 20-3 | 3540 | 7041 | Paire 60 (160 Oc) | 60. Univers (430 Oc) |
+| 11-1 | 1800 | 3561 | Chaussons cumulus (5 Qa) | 31. Île flottante (17 Qa) |
+| 11-2 | 1860 | 3681 | Bottes arc-en-ciel (15 Qa) | 32. Gâteau géant (48 Qa) |
+| 11-3 | 1920 | 3801 | Bottes montgolfière (43 Qa) | 33. Cristal géant (140 Qa) |
+| 12-1 | 1980 | 3921 | Tennis guimauve (120 Qa) | 34. Nuage d'orage (410 Qa) |
+| 12-2 | 2040 | 4041 | Bottes réglisse (360 Qa) | 35. Arbre-monde (1,2 Qi) |
+| 12-3 | 2100 | 4161 | Baskets sucre d'orge (1,1 Qi) | 36. Titan de fer (3,4 Qi) |
+| 13-1 | 2160 | 4281 | Sabots quartz (3,1 Qi) | 37. Colosse de lave (9,9 Qi) |
+| 13-2 | 2220 | 4401 | Baskets prisme (9,1 Qi) | 38. Ville (29 Qi) |
+| 13-3 | 2280 | 4521 | Bottes diamant (27 Qi) | 39. Glacier (83 Qi) |
+| 14-1 | 2340 | 4641 | Bottes de pluie (77 Qi) | 40. Continent (240 Qi) |
+| 14-2 | 2400 | 4761 | Baskets éclair (230 Qi) | 41. Satellite (700 Qi) |
+| 14-3 | 2460 | 4881 | Bottes tonnerre (660 Qi) | 42. Station spatiale (2 Sx) |
+| 15-1 | 2520 | 5001 | Sabots champignon (1,9 Sx) | 43. Astéroïde (5,9 Sx) |
+| 15-2 | 2580 | 5121 | Chaussons mousse (5,6 Sx) | 44. Comète (17 Sx) |
+| 15-3 | 2640 | 5241 | Bottes lucioles (16 Sx) | 45. Lune (50 Sx) |
+| 16-1 | 2700 | 5361 | Pantoufles royales (48 Sx) | 46. Planète rouge (140 Sx) |
+| 16-2 | 2760 | 5481 | Solerets de chevalier (140 Sx) | 47. Planète à anneaux (420 Sx) |
+| 16-3 | 2820 | 5601 | Bottes de sept lieues (410 Sx) | 48. Géante gazeuse (1,2 Sp) |
+| 17-1 | 2880 | 5721 | Sabots d'obsidienne (1,2 Sp) | 49. Naine blanche (3,5 Sp) |
+| 17-2 | 2940 | 5841 | Baskets de braise (3,5 Sp) | 50. Soleil (10 Sp) |
+| 17-3 | 3000 | 5961 | Bottes cornues (10 Sp) | 51. Géante rouge (30 Sp) |
+| 18-1 | 3060 | 6081 | Bottes lunaires (30 Sp) | 52. Étoile à neutrons (86 Sp) |
+| 18-2 | 3120 | 6201 | Bottes antigravité (87 Sp) | 53. Pulsar (250 Sp) |
+| 18-3 | 3180 | 6321 | Bottes-fusées (250 Sp) | 54. Amas d'étoiles (720 Sp) |
+| 19-1 | 3240 | 6441 | Bottes martiennes (740 Sp) | 55. Nébuleuse (2,1 Oc) |
+| 19-2 | 3300 | 6561 | Baskets à anneaux (2,2 Oc) | 56. Galaxie spirale (6,1 Oc) |
+| 19-3 | 3360 | 6681 | Bottes astéroïde (6,3 Oc) | 57. Quasar (18 Oc) |
+| 20-1 | 3420 | 6801 | Baskets comète (18 Oc) | 58. Trou noir (51 Oc) |
+| 20-2 | 3480 | 6921 | Bottes nébuleuse (54 Oc) | 59. Amas de galaxies (150 Oc) |
+| 20-3 | 3540 | 7041 | Chaussures supernova (160 Oc) | 60. Univers (430 Oc) |
 
 
 Enclos : un niveau toutes les deux ou trois sous-zones, table dans [[Enclos]]. Charges et matières des cages : [[Entraînement]].

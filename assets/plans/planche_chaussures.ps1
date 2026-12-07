@@ -1,5 +1,5 @@
 ﻿# Planche Claude Design d'une série de chaussures, dessinée d'après les pièces réelles des modèles de Studio.
-# 1. Construire les modèles (assets/plans/chaussures_16_30.luau, AJOUTER = false), puis exporter leurs pièces avec
+# 1. Construire les modèles (assets/plans/chaussures_16_30.luau ou chaussures_31_60.luau, AJOUTER = false), puis exporter leurs pièces avec
 #    l'extrait EXPORT ci-dessous (execute_luau, contexte Edit) et coller le résultat dans un fichier .pieces.txt.
 # 2. powershell -File assets/plans/planche_chaussures.ps1 -Pieces assets/plans/chaussures_16_30.pieces.txt -Sortie <dossier>/project/Main.dc.html
 # Chaque paire est dessinée en deux vues de 3/4 (avant et arrière), projection orthogonale, faces ombrées.
@@ -13,7 +13,10 @@ param(
 	# Taille d'une vue en px ; -Inspection écrit une simple page, une paire par ligne, pour relire les modèles
 	[int]$Largeur = 280,
 	[int]$Hauteur = 200,
-	[switch]$Inspection
+	[switch]$Inspection,
+	# Titre et sous-titre de la planche
+	[string]$Titre = "Chaussures des zones 6 à 10",
+	[string]$SousTitre = "Paires 16 à 30, trois par zone, une par sous-zone."
 )
 
 $ErrorActionPreference = "Stop"
@@ -36,13 +39,53 @@ $fiches = @{
 	ChaussonsEscalade = @(28, "Chaussons d'escalade", "200 T", "Violets à bout pointu, gomme noire, brides jaunes à scratch, magnésie")
 	BottesAlpinisme   = @(29, "Bottes d'alpinisme", "590 T", "Rouges à jonc noir, crampons d'argent dessous, lacets jaunes, guêtre")
 	BottesGlacier     = @(30, "Bottes de glacier", "1,7 Qa", "Blocs de glace, bord de neige bosselé, cristaux à cœur lumineux")
+	ChaussonsCumulus    = @(31, "Chaussons cumulus", "5 Qa", "Chaussons blancs bouffis comme un nuage, semelle bleu ciel, gouttes de pluie")
+	BottesArcEnCiel     = @(32, "Bottes arc-en-ciel", "15 Qa", "Tige blanche rayée des six couleurs, petit arc sur le bout, bord en nuage")
+	BottesMontgolfiere  = @(33, "Bottes montgolfière", "43 Qa", "Pied en nacelle d'osier, cordes, tige en ballon rouge à fuseaux jaunes, brûleur allumé")
+	TennisGuimauve      = @(34, "Tennis guimauve", "120 Qa", "Roses à semelle blanche, guimauves sur les flancs, vermicelles de couleur sur le bout")
+	BottesReglisse      = @(35, "Bottes réglisse", "360 Qa", "Noires striées, bandes rose, blanche et jaune, spirale de réglisse sur chaque flanc")
+	BasketsSucreDOrge   = @(36, "Baskets sucre d'orge", "1,1 Qi", "Blanches à rayures rouges obliques, lacets menthe, canne en sucre d'orge au talon")
+	SabotsQuartz        = @(37, "Sabots quartz", "3,1 Qi", "Quartz rose à facettes, trois pointes de cristal à cœur lumineux sur le dessus")
+	BasketsPrisme       = @(38, "Baskets prisme", "9,1 Qi", "Verre bleuté, prisme sur le flanc qui défait un rayon blanc en arc-en-ciel lumineux")
+	BottesDiamant       = @(39, "Bottes diamant", "27 Qi", "Tige de diamant à facettes, bord d'argent, gros diamant à cœur cyan, éclats")
+	BottesDePluie       = @(40, "Bottes de pluie", "77 Qi", "Caoutchouc jaune, bout renforcé, anse au talon, nuage et gouttes sur la tige")
+	BasketsEclair       = @(41, "Baskets éclair", "230 Qi", "Bleu nuit à col et lacets jaunes, éclair lumineux sur chaque flanc et au talon")
+	BottesTonnerre      = @(42, "Bottes tonnerre", "660 Qi", "Ardoise, bord en nuage d'orage bosselé, éclairs lumineux qui descendent la tige")
+	SabotsChampignon    = @(43, "Sabots champignon", "1,9 Sx", "Pied crème à lamelles, chapeau rouge à pois blancs, touffe de mousse au talon")
+	ChaussonsMousse     = @(44, "Chaussons mousse", "5,6 Sx", "Mousse verte en touffes, petites fleurs, champignon rose au talon, une luciole")
+	BottesLucioles      = @(45, "Bottes lucioles", "16 Sx", "Vert nuit, bord en feuilles, liane, lucioles lumineuses tout le long de la tige")
+	PantouflesRoyales   = @(46, "Pantoufles royales", "48 Sx", "Velours pourpre à galon d'or, col d'hermine moucheté, couronne à rubis sur le bout")
+	SoleretsChevalier   = @(47, "Solerets de chevalier", "140 Sx", "Acier à lames articulées, bout pointu, grève à bord doré, rivets, plumet et éperon")
+	BottesSeptLieues    = @(48, "Bottes de sept lieues", "410 Sx", "Cuir brun à grand revers, sangle à boucle d'or, un 7 doré, traînées de vitesse")
+	SabotsObsidienne    = @(49, "Sabots d'obsidienne", "1,2 Sp", "Pierre noire à reflets violets, fissures de lave lumineuses, lave sous la semelle")
+	BasketsBraise       = @(50, "Baskets de braise", "3,5 Sp", "Charbon à col rouge braise, braises lumineuses sur les flancs, flamme au talon")
+	BottesCornues       = @(51, "Bottes cornues", "10 Sp", "Rouge sombre, cornes d'os recourbées, griffes au bout, piques au talon, yeux de lave")
+	BottesLunaires      = @(52, "Bottes lunaires", "30 Sp", "Bottes d'astronaute blanches matelassées, sangle bleu nuit, croissant de lune, étoiles")
+	BottesAntigravite   = @(53, "Bottes antigravité", "87 Sp", "Argent à bande cyan, ailerons, coussins lumineux et anneau flottant sous la semelle")
+	BottesFusees        = @(54, "Bottes-fusées", "250 Sp", "Blanches à ogive rouge, hublot, ailerons, tuyère au talon qui crache une flamme")
+	BottesMartiennes    = @(55, "Bottes martiennes", "740 Sp", "Rouille à crampons, poussière de sable, lacets orange, cratères et deux petites lunes")
+	BasketsAAnneaux     = @(56, "Baskets à anneaux", "2,2 Oc", "Sable et ocre en bandes comme une planète, entourées d'un anneau lumineux")
+	BottesAsteroide     = @(57, "Bottes astéroïde", "6,3 Oc", "Roche grise bosselée à cratères, pics au bord, minerais violets lumineux")
+	BasketsComete       = @(58, "Baskets comète", "18 Oc", "Bleu nuit, tête de comète glacée sur le bout, queue lumineuse le long des flancs")
+	BottesNebuleuse     = @(59, "Bottes nébuleuse", "54 Oc", "Violet profond, nuages roses et cyan lumineux, semées d'étoiles")
+	ChaussuresSupernova = @(60, "Chaussures supernova", "160 Oc", "Blanc et or, cœur d'étoile éclatante sur le bout, rayons et éclats lumineux")
 }
 $zones = @(
 	@(6, "Savane", "#F3E3B5", "#7A5A1E"),
 	@(7, "Jungle", "#CFEBC2", "#2D6A25"),
 	@(8, "Marais", "#DCE2BE", "#4E5C28"),
 	@(9, "Canyon", "#F4D3BF", "#8E4024"),
-	@(10, "Montagne", "#DCE6EE", "#3E5568")
+	@(10, "Montagne", "#DCE6EE", "#3E5568"),
+	@(11, "Nuages", "#E4F1FC", "#2F6A9E"),
+	@(12, "Bonbons", "#FCE3EE", "#A3305F"),
+	@(13, "Cristaux", "#EDE4FA", "#5E3E9A"),
+	@(14, "Orage", "#DDE1EA", "#36405A"),
+	@(15, "Forêt enchantée", "#DDEFD6", "#2E6A2A"),
+	@(16, "Royaume des géants", "#F4E6CF", "#7A4E16"),
+	@(17, "Enfers de lave", "#F6D9CC", "#9A2E14"),
+	@(18, "Lune", "#E6E8F0", "#3E4766"),
+	@(19, "Planètes", "#F3E1D3", "#8A4426"),
+	@(20, "Galaxie", "#E3DDF4", "#43327E")
 )
 
 function Norm($a) { $l = [math]::Sqrt($a[0] * $a[0] + $a[1] * $a[1] + $a[2] * $a[2]); @(($a[0] / $l), ($a[1] / $l), ($a[2] / $l)) }
@@ -176,7 +219,7 @@ $html = New-Object Text.StringBuilder
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Chaussures des zones 6 à 10</title>
+<title>$Titre</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -191,8 +234,8 @@ body{margin:0}
 <div style="width: 1520px; box-sizing: border-box; padding: 48px 56px 56px; background: #FBF8F1; font-family: Fredoka, system-ui, sans-serif; color: #26221C; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<h1 style="margin: 0; font-size: 48px; line-height: 1.05; font-weight: 700">Chaussures des zones 6 à 10</h1>
-<p style="margin: 0; font-size: 18px; color: #5B544A">Paires 16 à 30, trois par zone, une par sous-zone. Dessinées d'après les modèles construits dans Studio (cubes à studs, même échelle pour toutes).</p>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.05; font-weight: 700">$Titre</h1>
+<p style="margin: 0; font-size: 18px; color: #5B544A">$SousTitre Dessinées d'après les modèles construits dans Studio (cubes à studs, même échelle pour toutes).</p>
 </div>
 <p style="margin: 0; font-size: 15px; color: #5B544A; text-align: right">Une chaussure symétrique, clonée sur chaque pied<br>Pointe vers l'avant, rien au-dessus de 1,25 stud</p>
 </div>
@@ -201,7 +244,8 @@ body{margin:0}
 
 $parZone = @{}
 foreach ($paire in $paires) { $n = $fiches[$paire.id][0]; $parZone[[int][math]::Ceiling($n / 3)] += , $paire }
-foreach ($z in $zones) {
+$zonesPleines = @($zones | Where-Object { $parZone[[int]$_[0]] })
+foreach ($z in $zonesPleines) {
 	[void]$html.Append("<section style=`"background: $($z[2]); border-radius: 20px; padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 14px`">`n")
 	[void]$html.Append("<h2 style=`"margin: 0; font-size: 26px; font-weight: 600; color: $($z[3])`">Zone $($z[0]) · $($z[1])</h2>`n")
 	[void]$html.Append("<div style=`"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px`">`n")
@@ -226,7 +270,7 @@ foreach ($z in $zones) {
 [void]$html.Append(@"
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"`$preview":{"width":1520,"height":2560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"`$preview":{"width":1520,"height":$(220 + 470 * $zonesPleines.Count)}}'>
 class Component extends DCLogic {
 renderVals() {
 return {};

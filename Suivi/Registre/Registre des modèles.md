@@ -214,8 +214,40 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `ChaussonsEscalade` | `ReplicatedStorage.Assets.Chaussures.ChaussonsEscalade` | 27 | — | en jeu |
 | `BottesAlpinisme` | `ReplicatedStorage.Assets.Chaussures.BottesAlpinisme` | 41 | — | en jeu |
 | `BottesGlacier` | `ReplicatedStorage.Assets.Chaussures.BottesGlacier` | 40 | — | en jeu |
+| `ChaussonsCumulus` | `ReplicatedStorage.Assets.Chaussures.ChaussonsCumulus` | 19 | — | en jeu |
+| `BottesArcEnCiel` | `ReplicatedStorage.Assets.Chaussures.BottesArcEnCiel` | 23 | — | en jeu |
+| `BottesMontgolfiere` | `ReplicatedStorage.Assets.Chaussures.BottesMontgolfiere` | 31 | — | en jeu |
+| `TennisGuimauve` | `ReplicatedStorage.Assets.Chaussures.TennisGuimauve` | 26 | — | en jeu |
+| `BottesReglisse` | `ReplicatedStorage.Assets.Chaussures.BottesReglisse` | 22 | — | en jeu |
+| `BasketsSucreDOrge` | `ReplicatedStorage.Assets.Chaussures.BasketsSucreDOrge` | 31 | — | en jeu |
+| `SabotsQuartz` | `ReplicatedStorage.Assets.Chaussures.SabotsQuartz` | 20 | — | en jeu |
+| `BasketsPrisme` | `ReplicatedStorage.Assets.Chaussures.BasketsPrisme` | 35 | — | en jeu |
+| `BottesDiamant` | `ReplicatedStorage.Assets.Chaussures.BottesDiamant` | 23 | — | en jeu |
+| `BottesDePluie` | `ReplicatedStorage.Assets.Chaussures.BottesDePluie` | 22 | — | en jeu |
+| `BasketsEclair` | `ReplicatedStorage.Assets.Chaussures.BasketsEclair` | 22 | — | en jeu |
+| `BottesTonnerre` | `ReplicatedStorage.Assets.Chaussures.BottesTonnerre` | 21 | — | en jeu |
+| `SabotsChampignon` | `ReplicatedStorage.Assets.Chaussures.SabotsChampignon` | 17 | — | en jeu |
+| `ChaussonsMousse` | `ReplicatedStorage.Assets.Chaussures.ChaussonsMousse` | 20 | — | en jeu |
+| `BottesLucioles` | `ReplicatedStorage.Assets.Chaussures.BottesLucioles` | 27 | — | en jeu |
+| `PantouflesRoyales` | `ReplicatedStorage.Assets.Chaussures.PantouflesRoyales` | 19 | — | en jeu |
+| `SoleretsChevalier` | `ReplicatedStorage.Assets.Chaussures.SoleretsChevalier` | 24 | — | en jeu |
+| `BottesSeptLieues` | `ReplicatedStorage.Assets.Chaussures.BottesSeptLieues` | 25 | — | en jeu |
+| `SabotsObsidienne` | `ReplicatedStorage.Assets.Chaussures.SabotsObsidienne` | 20 | — | en jeu |
+| `BasketsBraise` | `ReplicatedStorage.Assets.Chaussures.BasketsBraise` | 28 | — | en jeu |
+| `BottesCornues` | `ReplicatedStorage.Assets.Chaussures.BottesCornues` | 23 | — | en jeu |
+| `BottesLunaires` | `ReplicatedStorage.Assets.Chaussures.BottesLunaires` | 24 | — | en jeu |
+| `BottesAntigravite` | `ReplicatedStorage.Assets.Chaussures.BottesAntigravite` | 20 | — | en jeu |
+| `BottesFusees` | `ReplicatedStorage.Assets.Chaussures.BottesFusees` | 22 | — | en jeu |
+| `BottesMartiennes` | `ReplicatedStorage.Assets.Chaussures.BottesMartiennes` | 29 | — | en jeu |
+| `BasketsAAnneaux` | `ReplicatedStorage.Assets.Chaussures.BasketsAAnneaux` | 21 | — | en jeu |
+| `BottesAsteroide` | `ReplicatedStorage.Assets.Chaussures.BottesAsteroide` | 27 | — | en jeu |
+| `BasketsComete` | `ReplicatedStorage.Assets.Chaussures.BasketsComete` | 24 | — | en jeu |
+| `BottesNebuleuse` | `ReplicatedStorage.Assets.Chaussures.BottesNebuleuse` | 27 | — | en jeu |
+| `ChaussuresSupernova` | `ReplicatedStorage.Assets.Chaussures.ChaussuresSupernova` | 29 | — | en jeu |
 
 Chaussures 16 à 30 (zones 6 à 10) construites le 2026-12-07 (P2) par `assets/plans/chaussures_16_30.luau`, d'après la planche « Chaussures des zones 6 à 10 » (https://claude.ai/artifact/QnvgwQWVUt7AZDgUySnpeJ).
+
+Chaussures 31 à 60 (zones 11 à 20) construites le 2026-12-07 (P2) par `assets/plans/chaussures_31_60.luau`, d'après la planche « Chaussures des zones 11 à 20 » (https://claude.ai/artifact/PncyrAhb5ymR8XnF4ys5Di).
 
 Animaux de la zone 1 construits le 2026-12-01 (T-401, P2), détaillés le 2026-12-02 (P2), par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
 

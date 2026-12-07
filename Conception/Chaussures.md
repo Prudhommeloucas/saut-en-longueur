@@ -39,7 +39,19 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
   - zone 9, canyon : **Chaussures de randonnée**, **Mocassins à franges** perlés, **Bottes cactus** à épines et fleur ;
   - zone 10, montagne : **Chaussons d'escalade** violets, **Bottes d'alpinisme** à crampons, **Bottes de glacier** à cristaux lumineux.
   Construits par `assets/plans/chaussures_16_30.luau` ; pièces exportées dans `chaussures_16_30.pieces.txt`, planche refaite par `planche_chaussures.ps1`. Raretés provisoires : Légendaire jusqu'à la paire 22, Mythique ensuite.
-- Reste à faire : les paires 31 à 60, et l'effet à la course.
+- Faits pour les paires 31 à 60 (2026-12-07, P2, même style, planche « Chaussures des zones 11 à 20 » validée par Loucas, https://claude.ai/artifact/PncyrAhb5ymR8XnF4ys5Di) :
+  - zone 11, nuages : **Chaussons cumulus** bouffis, **Bottes arc-en-ciel**, **Bottes montgolfière** à nacelle d'osier et ballon ;
+  - zone 12, bonbons : **Tennis guimauve**, **Bottes réglisse** à spirale, **Baskets sucre d'orge** à canne au talon ;
+  - zone 13, cristaux : **Sabots quartz** à pointes lumineuses, **Baskets prisme** qui défont un rayon en arc-en-ciel, **Bottes diamant** ;
+  - zone 14, orage : **Bottes de pluie** jaunes, **Baskets éclair**, **Bottes tonnerre** à bord en nuage et éclairs ;
+  - zone 15, forêt enchantée : **Sabots champignon** à chapeau rouge, **Chaussons mousse** fleuris, **Bottes lucioles** ;
+  - zone 16, royaume des géants : **Pantoufles royales** à hermine et couronne, **Solerets de chevalier**, **Bottes de sept lieues** ;
+  - zone 17, enfers de lave : **Sabots d'obsidienne** fissurés de lave, **Baskets de braise**, **Bottes cornues** ;
+  - zone 18, lune : **Bottes lunaires** d'astronaute, **Bottes antigravité** à anneau flottant, **Bottes-fusées** à flamme ;
+  - zone 19, planètes : **Bottes martiennes** à crampons, **Baskets à anneaux**, **Bottes astéroïde** à minerais ;
+  - zone 20, galaxie : **Baskets comète**, **Bottes nébuleuse**, **Chaussures supernova**.
+  Construits par `assets/plans/chaussures_31_60.luau` ; pièces dans `chaussures_31_60.pieces.txt`, planche par `planche_chaussures.ps1` (`-Titre`, `-SousTitre`). Toutes Mythique (raretés provisoires). Les soixante paires ont leur modèle.
+- Reste à faire : l'effet à la course.
 
 ### Achat (en jeu depuis T-306, 2026-12-02)
 
@@ -51,7 +63,7 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 
 ## Les soixante paires
 
-Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas). Les zones 6 à 10 sont renommées le 2026-12-07 (P2) pour suivre leurs biomes. Leurs anciens noms (Tennis guimauve, Bottes de pluie, Sabots quartz, Bottes lunaires, Chaussures supernova…) peuvent servir aux zones 11 à 20 de même thème (bonbons, orage, cristaux, lune, galaxie) ; les paires 31 à 60 se nommeront avec les biomes des zones 11 à 20 (T-107). Numérotées de 1 à 60 dans l'ordre du tableau : la paire 3 × (zone − 1) + n est faite pour la sous-zone n de la zone.
+Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas). Les zones 6 à 10 sont renommées le 2026-12-07 (P2) pour suivre leurs biomes. Leurs anciens noms (Tennis guimauve, Bottes de pluie, Sabots quartz, Bottes lunaires, Chaussures supernova…) peuvent servir aux zones 11 à 20 de même thème (bonbons, orage, cristaux, lune, galaxie) ; les paires 31 à 60 sont nommées le 2026-12-07 (P2, validées par Loucas) avec les biomes des zones 11 à 20 (T-107), en reprenant ces anciens noms. Numérotées de 1 à 60 dans l'ordre du tableau : la paire 3 × (zone − 1) + n est faite pour la sous-zone n de la zone.
 
 | Zone | Sous-zone 1 | Sous-zone 2 | Sous-zone 3 |
 | --- | --- | --- | --- |
@@ -65,6 +77,16 @@ Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas). L
 | 8 Marais | Cuissardes de pêcheur | Sabots nénuphar | Bottes crocodile |
 | 9 Canyon | Chaussures de randonnée | Mocassins à franges | Bottes cactus |
 | 10 Montagne | Chaussons d'escalade | Bottes d'alpinisme | Bottes de glacier |
+| 11 Nuages | Chaussons cumulus | Bottes arc-en-ciel | Bottes montgolfière |
+| 12 Bonbons | Tennis guimauve | Bottes réglisse | Baskets sucre d'orge |
+| 13 Cristaux | Sabots quartz | Baskets prisme | Bottes diamant |
+| 14 Orage | Bottes de pluie | Baskets éclair | Bottes tonnerre |
+| 15 Forêt enchantée | Sabots champignon | Chaussons mousse | Bottes lucioles |
+| 16 Royaume des géants | Pantoufles royales | Solerets de chevalier | Bottes de sept lieues |
+| 17 Enfers de lave | Sabots d'obsidienne | Baskets de braise | Bottes cornues |
+| 18 Lune | Bottes lunaires | Bottes antigravité | Bottes-fusées |
+| 19 Planètes | Bottes martiennes | Baskets à anneaux | Bottes astéroïde |
+| 20 Galaxie | Baskets comète | Bottes nébuleuse | Chaussures supernova |
 
 ## Équilibrage
 
