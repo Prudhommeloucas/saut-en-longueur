@@ -108,6 +108,11 @@ local function changer(biome: string?)
 	end
 end
 
+-- Biome de la zone du couloir au-dessus de laquelle est le joueur, ou nil hors du couloir (lu par Musique)
+function Ambiance.biome(): string?
+	return biomeActuel
+end
+
 function Ambiance.demarrer()
 	local existant = SoundService:FindFirstChild("Ambiance")
 	if existant and existant:IsA("SoundGroup") then

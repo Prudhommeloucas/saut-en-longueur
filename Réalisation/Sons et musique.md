@@ -69,8 +69,8 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 
 | Identifiant | Usage |
 | --- | --- |
-| `musique_spawn` | Boucle joyeuse de 1 à 2 minutes |
-| `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger). Zones 2 à 20 en jeu, validées par Loucas le 2026-12-05 (11 à 20 en fantaisie, D-39) : contrôleur `Ambiance`, une ou deux couches par biome dans `Config/Ambiance`, fondu de 2,5 s d'une zone à l'autre, silence hors du couloir. La plaine reste à T-406 |
+| `musique_spawn` | Boucle joyeuse de 1 à 2 minutes. En jeu (T-406) : Little Toys, contrôleur `Musique`, jouée hors du couloir (spawn, enclos, stands) et mise en pause en fondu de 2 s au-dessus du couloir, où l'ambiance prend le relais ; reprend où elle s'était arrêtée. Groupe `Musique`, réglages dans `Config/Musique` |
+| `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger). Zones 2 à 20 en jeu, validées par Loucas le 2026-12-05 (11 à 20 en fantaisie, D-39) : contrôleur `Ambiance`, une ou deux couches par biome dans `Config/Ambiance`, fondu de 2,5 s d'une zone à l'autre, silence hors du couloir. Plaine en jeu depuis T-406 (2026-12-07) : oiseaux légers et lointains, avec une couche d'air léger |
 
 ## Règles
 

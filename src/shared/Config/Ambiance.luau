@@ -10,8 +10,12 @@ Ambiance.INTERVALLE = 0.25
 Ambiance.VOLUME_GROUPE = 1
 
 -- Par biome (attribut Biome du dossier Map.Couloir.ZoneN) : une ou deux couches jouées ensemble, chacune un son
--- et son volume. La plaine (zone 1) reste à T-406 : sans entrée, la zone est silencieuse.
+-- et son volume.
 Ambiance.BIOMES = {
+	Plaine = {
+		{ son = "rbxassetid://9112832288", volume = 0.35 }, -- Mountain Birds 1, oiseaux légers et lointains (ProSoundEffects)
+		{ son = "rbxassetid://9112761455", volume = 0.12 }, -- Convict Lake 1, air et vent léger (ProSoundEffects)
+	},
 	Desert = {
 		{ son = "rbxassetid://5516579371", volume = 0.25 }, -- Howling Wind
 		{ son = "rbxassetid://9112864013", volume = 0.15 }, -- Rural Mexican Ambience 2 (ProSoundEffects)

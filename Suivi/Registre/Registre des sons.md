@@ -21,6 +21,8 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `squat_rep` | `106984966606682` | 0,35 | Creator Store, Cartoon Pop (Daily Sounds, synthétisé), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `niveau` | `127199850989931` | 0,6 | Creator Store, sfx celeste Level Up (eldani2056), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `achat` | `120891770644830` | 0,55 | Creator Store, cash-register-sound-fx (hotmoldybanana), gratuit | en jeu pour la cage (choisi par Claude pour Loucas, T-406) |
+| `ambiance_plaine` | `9112832288` + `9112761455` | 0,35 + 0,12 | Creator Store, Mountain Birds 1 ; Convict Lake 1 (ProSoundEffects), gratuits | en jeu (choisi par Claude pour Loucas, T-406) |
+| `musique_spawn` | `1835450413` | 0,25 | Creator Store, Little Toys (APM Music, bibliothèque sous licence), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `ambiance_desert` | `5516579371` + `9112864013` | 0,25 + 0,15 | Creator Store, Howling Wind ; Rural Mexican Ambience 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_banquise` | `551546110` | 0,35 | Creator Store, Snowstorm (ZacAttackk), gratuit | en jeu (validé par Loucas) |
 | `ambiance_volcan` | `318794788` + `9112795571` | 0,35 + 0,3 | Creator Store, Lava Bubbling Boiling Loop (dearjournal) ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
