@@ -39,7 +39,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites e
 | 13 Cristaux | Taupe de quartz, Hérisson cristal, Lézard améthyste | Tortue géode, Chauve-souris prisme | Bélier améthyste, Cerf de cristal, Panthère améthyste | Mammouth de cristal |
 | 14 Orage | Grenouille des flaques, Corbeau d'orage, Lapin tonnerre | Chat éclair, Renard foudre | Coq girouette, Tigre foudre, Lion de l'orage | Bison tonnerre |
 | 15 Forêt enchantée | Souris des mousses, Luciole géante, Crapaud champignon | Raton lanterne, Biche de mousse | Paon turquoise, Élan des racines, Renard à trois queues | Tortue arbre-monde |
-| 16 Royaume des géants | Pigeon messager, Lapin écuyer, Chèvre des remparts | Faucon royal, Ours porte-bannière | Sanglier cuirassé, Cheval de joute, Griffon royal | Éléphant de guerre |
+| 16 Royaume des géants | Pigeon messager, Lapin écuyer, Chèvre des remparts | Faucon royal, Ours porte-bannière | Sanglier cuirassé, Cheval de joute, Aigle à deux têtes | Éléphant de guerre |
 | 17 Enfers de lave | Scarabée de braise, Rat des cendres, Iguane d'obsidienne | Vipère de magma, Loup des enfers | Taureau de lave, Rhinocéros d'obsidienne, Cerbère | Béhémoth de lave |
 
 ## Tirage

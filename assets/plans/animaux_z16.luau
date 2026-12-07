@@ -333,51 +333,55 @@ do
 	}
 end
 
--- 8. Griffon royal (Mythique) : tête et serres d'aigle, corps de lion, ailes bordées d'or et couronne à joyau
+-- 8. Aigle à deux têtes (Mythique) : l'aigle noir des blasons, deux têtes couronnées d'or et un écu rouge sur la poitrine
 do
-	local C = { pelage = "#D0A060", blanc = "#F0EEE8", aile = "#8A6A48", dore = "#E8B830", serre = "#3A3A40" }
-	C.patte, C.touffe, C.rouge, C.oeil = "#E8C060", "#8A6A48", "#E83040", "#E8A020"
-	C.pierre, C.herbe = "#8A8A84", "#6AA84A"
+	local C = { plume = "#3A3030", poitrail = "#5A4A40", dore = "#E8B830", rouge = "#C83030", serre = "#3A3A40" }
+	C.joyau, C.oeil, C.pierre, C.herbe = "#E83040", "#E8A020", "#8A8A84", "#6AA84A"
 	local l = {
 		{ "Socle", 42, 76, 14, 122, 120, 8, C.pierre },
 		{ "Herbe", 44, 72, 16, 118, 118, 3, C.herbe },
-		{ "Corps", 64, 32, 38, 58, 66, 28, C.pelage },
-		{ "Poitrail", 66, 28, 90, 12, 60, 30, C.blanc },
-		{ "Tete", 68, 24, 94, 20, 38, 24, C.blanc },
-		{ "Bec", 74, 12, 114, 8, 46, 8, C.dore },
-		{ "BecPointe", 76, 8, 120, 4, 52, 6, C.dore },
-		{ "Couronne", 68, 24, 96, 16, 32, 6, C.dore },
-		{ "CouronneP1", 68, 4, 96, 16, 26, 6, C.dore },
-		{ "CouronneP2", 78, 4, 96, 16, 26, 6, C.dore },
-		{ "CouronneP3", 88, 4, 96, 16, 26, 6, C.dore },
-		{ "Joyau", 78, 4, 112, 1, 33, 4, C.rouge, NEON },
-		{ "AileG1", 48, 18, 56, 26, 50, 14, C.aile },
-		{ "AileG2", 38, 22, 54, 26, 38, 14, C.aile },
-		{ "AileG3", 32, 18, 52, 24, 26, 14, C.aile },
-		{ "AileGBord", 31, 20, 51, 26, 24, 3, C.dore },
-		{ "AileD1", 94, 18, 56, 26, 50, 14, C.aile },
-		{ "AileD2", 100, 22, 54, 26, 38, 14, C.aile },
-		{ "AileD3", 110, 18, 52, 24, 26, 14, C.aile },
-		{ "AileDBord", 109, 20, 51, 26, 24, 3, C.dore },
-		{ "PatteAvG", 68, 8, 88, 8, 94, 22, C.patte },
-		{ "SerreAvG", 67, 10, 88, 12, 116, 4, C.serre },
-		{ "PatteAvD", 84, 8, 88, 8, 94, 22, C.patte },
-		{ "SerreAvD", 83, 10, 88, 12, 116, 4, C.serre },
-		{ "CuisseArG", 62, 10, 40, 18, 74, 26, C.pelage },
-		{ "PatteArG", 66, 8, 42, 8, 96, 20, C.pelage },
-		{ "PiedArG", 66, 8, 42, 10, 116, 4, C.pelage },
-		{ "CuisseArD", 88, 10, 40, 18, 74, 26, C.pelage },
-		{ "PatteArD", 86, 8, 42, 8, 96, 20, C.pelage },
-		{ "PiedArD", 86, 8, 42, 10, 116, 4, C.pelage },
-		{ "Queue", 76, 8, 26, 14, 72, 6, C.pelage },
-		{ "QueueTouffe", 75, 10, 20, 8, 64, 12, C.touffe },
+		{ "Corps", 66, 28, 56, 26, 62, 34, C.plume },
+		{ "Poitrail", 68, 24, 82, 2, 66, 26, C.poitrail },
+		{ "Ecu", 74, 12, 84, 1, 70, 14, C.rouge },
+		{ "EcuBande", 78, 4, 85, 1, 72, 10, C.dore },
+		{ "CouG", 64, 10, 62, 12, 48, 16, C.plume },
+		{ "TeteG", 58, 14, 62, 18, 36, 14, C.plume },
+		{ "BecG", 60, 6, 80, 6, 42, 5, C.dore },
+		{ "CouronneG", 58, 14, 64, 14, 30, 6, C.dore },
+		{ "CouronneGP1", 58, 4, 64, 14, 26, 4, C.dore },
+		{ "CouronneGP2", 68, 4, 64, 14, 26, 4, C.dore },
+		{ "JoyauG", 63, 4, 78, 1, 31, 4, C.joyau, NEON },
+		{ "OeilGG", 59, 3, 78, 3, 40, 3, C.oeil },
+		{ "OeilGD", 68, 3, 78, 3, 40, 3, C.oeil },
+		{ "CouD", 86, 10, 62, 12, 48, 16, C.plume },
+		{ "TeteD", 88, 14, 62, 18, 36, 14, C.plume },
+		{ "BecD", 94, 6, 80, 6, 42, 5, C.dore },
+		{ "CouronneD", 88, 14, 64, 14, 30, 6, C.dore },
+		{ "CouronneDP1", 98, 4, 64, 14, 26, 4, C.dore },
+		{ "CouronneDP2", 88, 4, 64, 14, 26, 4, C.dore },
+		{ "JoyauD", 93, 4, 78, 1, 31, 4, C.joyau, NEON },
+		{ "OeilDG", 89, 3, 78, 3, 40, 3, C.oeil },
+		{ "OeilDD", 98, 3, 78, 3, 40, 3, C.oeil },
+		{ "AileG1", 48, 18, 58, 22, 52, 14, C.plume },
+		{ "AileG2", 38, 22, 56, 22, 40, 14, C.plume },
+		{ "AileG3", 32, 18, 54, 20, 28, 14, C.plume },
+		{ "AileGBord", 31, 20, 53, 22, 26, 3, C.dore },
+		{ "AileD1", 94, 18, 58, 22, 52, 14, C.plume },
+		{ "AileD2", 100, 22, 56, 22, 40, 14, C.plume },
+		{ "AileD3", 110, 18, 54, 20, 28, 14, C.plume },
+		{ "AileDBord", 109, 20, 53, 22, 26, 3, C.dore },
+		{ "PatteG", 70, 6, 70, 6, 96, 20, C.dore },
+		{ "SerreG", 68, 10, 70, 10, 116, 2, C.serre },
+		{ "PatteD", 84, 6, 70, 6, 96, 20, C.dore },
+		{ "SerreD", 82, 10, 70, 10, 116, 2, C.serre },
+		{ "Queue", 72, 16, 44, 14, 88, 16, C.plume },
+		{ "QueueBout", 71, 18, 42, 4, 100, 8, C.dore },
 	}
-	yeux(l, 70, 86, 114, 46, 4, C.oeil)
-	ANIMAUX.GriffonRoyal = {
+	ANIMAUX.AigleADeuxTetes = {
 		rang = 8,
 		rarete = "Mythique",
-		nom = "Griffon royal",
-		phrase = "Moitié aigle, moitié lion",
+		nom = "Aigle à deux têtes",
+		phrase = "Deux têtes pour garder le royaume",
 		parties = l,
 	}
 end
