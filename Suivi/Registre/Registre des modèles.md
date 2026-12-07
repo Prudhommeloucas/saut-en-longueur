@@ -94,6 +94,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `OursNoir` | `ReplicatedStorage.Assets.Animaux.OursNoir` | 30 | Animaux de la zone 10 | en cours |
 | `LeopardDesNeiges` | `ReplicatedStorage.Assets.Animaux.LeopardDesNeiges` | 45 | Animaux de la zone 10 | en cours |
 | `LoupArgente` | `ReplicatedStorage.Assets.Animaux.LoupArgente` | 35 | Animaux de la zone 10 | en cours |
+| `Colombe` | `ServerStorage.AnimauxApercu.Colombe` | 22 | Animaux de la zone 11 | aperçu |
+| `AgneauNuage` | `ServerStorage.AnimauxApercu.AgneauNuage` | 29 | Animaux de la zone 11 | aperçu |
+| `PapillonCeleste` | `ServerStorage.AnimauxApercu.PapillonCeleste` | 26 | Animaux de la zone 11 | aperçu |
+| `HibouDuCiel` | `ServerStorage.AnimauxApercu.HibouDuCiel` | 28 | Animaux de la zone 11 | aperçu |
+| `RaieVolante` | `ServerStorage.AnimauxApercu.RaieVolante` | 27 | Animaux de la zone 11 | aperçu |
+| `AigleTempete` | `ServerStorage.AnimauxApercu.AigleTempete` | 26 | Animaux de la zone 11 | aperçu |
+| `Pegase` | `ServerStorage.AnimauxApercu.Pegase` | 38 | Animaux de la zone 11 | aperçu |
+| `Griffon` | `ServerStorage.AnimauxApercu.Griffon` | 36 | Animaux de la zone 11 | aperçu |
+| `BaleineDesNuages` | `ServerStorage.AnimauxApercu.BaleineDesNuages` | 32 | Animaux de la zone 11 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -146,6 +155,8 @@ Animaux de la zone 8 (Marais) construits le 2026-12-04 (T-607, P2) par `assets/p
 Animaux de la zone 9 (Canyon) construits le 2026-12-04 (T-608, P2) par `assets/plans/animaux_z9.luau`, d'après la planche « Animaux de la zone 9 » (https://claude.ai/artifact/LoKdDjcU2y2uFVKvYgmyRj). Même contrat, `Zone` = 9, style réaliste (D-36) ; le puma (rang 8) est `Mythique`. Plusieurs modèles comprennent leur support : terrier du chien de prairie, rocher du Gila, du mouflon et de l'aigle, souche du vautour.
 
 Animaux de la zone 10 (Montagne) construits le 2026-12-04 (T-609, P2) par `assets/plans/animaux_z10.luau`, d'après la planche « Animaux de la zone 10 » (https://claude.ai/artifact/CJv5XspGcBeV4bpDGnyd84). Même contrat, `Zone` = 10, style réaliste (D-36) ; le léopard des neiges (rang 8) est `Mythique`. Le lynx boréal, l'ours noir et le léopard des neiges reprennent la charpente du lynx (zone 5), de l'ours brun (zone 5) et du léopard (zone 6).
+
+Animaux de la zone 11 (Nuages) construits en aperçu le 2026-12-07 (T-611, P2) par `assets/plans/animaux_z11.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 11 » (https://claude.ai/artifact/3vezhH8NGka4mAvCowMoEv). Même contrat, `Zone` = 11, style réaliste féerique ; la plupart sont posés sur un petit nuage qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1 (animaux ×2 articulés).
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
