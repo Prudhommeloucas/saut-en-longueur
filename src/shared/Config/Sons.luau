@@ -16,4 +16,25 @@ return {
 	UiClic = "rbxassetid://10128760939", -- RBLX UI Select 01
 	UiOuvrir = "rbxassetid://10128766965", -- RBLX UI Swipe
 	UiFermer = "rbxassetid://10066914500", -- RBLX UI Back
+	-- Squat et jauge du saut (T-406, Sons et musique.md) : Creator Store, gratuits
+	SquatRep = "rbxassetid://106984966606682", -- Cartoon Pop (Daily Sounds), à chaque répétition
+	Niveau = "rbxassetid://127199850989931", -- sfx celeste Level Up (eldani2056), niveau de squat gagné
+	AchatCage = "rbxassetid://120891770644830", -- cash-register-sound-fx (hotmoldybanana), cage achetée
+	JaugeCharge = "rbxassetid://93541357134683", -- UFO Hover (Daily Sounds), en boucle tant que la jauge bouge
+	JaugeParfait = "rbxassetid://4612374393", -- bling_diamond_pickup_2 (thienbao2109), « Parfait ! »
+
+	-- Volumes de ces sons
+	VOLUMES = {
+		SquatRep = 0.35,
+		Niveau = 0.6,
+		AchatCage = 0.55,
+		JaugeCharge = 0.2,
+		JaugeParfait = 0.7,
+	},
+	-- Hauteur (PlaybackSpeed) du son de la jauge : curseur en bas, puis en haut
+	JAUGE_VITESSE_BAS = 0.7,
+	JAUGE_VITESSE_HAUT = 1.5,
+	-- Hauteur de la répétition de squat tirée au hasard entre ces deux valeurs, pour qu'elle ne lasse pas
+	SQUAT_VITESSE_MIN = 0.92,
+	SQUAT_VITESSE_MAX = 1.1,
 }

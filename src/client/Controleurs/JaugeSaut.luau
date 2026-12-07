@@ -1,14 +1,17 @@
 -- JaugeSaut (T-303) : écran HudSaut, la jauge verticale au centre de l'écran pendant le mode saut. Le curseur monte
 -- et descend ; au clic il s'arrête et montre « +bonus » ou « Parfait ! ». Effet fictif (D-27) : rien n'est envoyé
 -- au serveur, la distance ne dépend que de la puissance choisie. Provisoire : construit par le code (T-307).
+-- Sons (T-406) : un bourdonnement en boucle dont la hauteur suit le curseur, et un tintement sur « Parfait ! ».
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local SautConfig = require(Config:WaitForChild("Saut"))
+local Sons = require(Config:WaitForChild("Sons"))
 local Textes = require(Config:WaitForChild("Textes"))
 
 local player = Players.LocalPlayer
@@ -21,6 +24,8 @@ local lblBonus: TextLabel
 local lblConsigne: TextLabel
 local connexion: RBXScriptConnection?
 local hauteur = 0
+local sonCharge: Sound
+local sonParfait: Sound
 
 local function texte(parent: Instance, taille: number): TextLabel
 	local t = Instance.new("TextLabel")
@@ -107,10 +112,23 @@ local function construire()
 	lblConsigne.AnchorPoint = Vector2.new(0.5, 0)
 	lblConsigne.Position = UDim2.new(0.5, 0, 1, 14)
 	lblConsigne.Size = UDim2.fromOffset(600, 50)
+
+	sonCharge = Instance.new("Sound")
+	sonCharge.Name = "SonJaugeCharge"
+	sonCharge.SoundId = Sons.JaugeCharge
+	sonCharge.Volume = Sons.VOLUMES.JaugeCharge
+	sonCharge.Looped = true
+	sonCharge.Parent = SoundService
+	sonParfait = Instance.new("Sound")
+	sonParfait.Name = "SonJaugeParfait"
+	sonParfait.SoundId = Sons.JaugeParfait
+	sonParfait.Volume = Sons.VOLUMES.JaugeParfait
+	sonParfait.Parent = SoundService
 end
 
 local function placer(h: number)
 	hauteur = h
+	sonCharge.PlaybackSpeed = Sons.JAUGE_VITESSE_BAS + h * (Sons.JAUGE_VITESSE_HAUT - Sons.JAUGE_VITESSE_BAS)
 	curseur.Position = UDim2.fromScale(0.5, 1 - h)
 	lblBonus.Text = string.format(Textes.SAUT_BONUS, bonus(h))
 end
@@ -131,6 +149,7 @@ function Jauge.afficher()
 	end)
 	placer(0)
 	gui.Enabled = true
+	sonCharge:Play()
 end
 
 -- Arrête le curseur et montre le résultat (fictif) ; renvoie la hauteur, de 0 à 1
@@ -139,9 +158,11 @@ function Jauge.arreter(): number
 		connexion:Disconnect()
 		connexion = nil
 	end
+	sonCharge:Stop()
 	lblConsigne.Visible = false
 	if hauteur >= SautConfig.JAUGE_PARFAIT then
 		lblBonus.Text = Textes.SAUT_PARFAIT
+		sonParfait:Play()
 	end
 	lblBonus.TextSize = 30
 	TweenService:Create(lblBonus, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
@@ -155,6 +176,7 @@ function Jauge.cacher()
 		connexion:Disconnect()
 		connexion = nil
 	end
+	sonCharge:Stop()
 	gui.Enabled = false
 end
 

@@ -38,8 +38,8 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 
 | Identifiant | Description |
 | --- | --- |
-| `jauge_charge` | Son qui monte et descend avec la jauge |
-| `jauge_parfait` | Tintement brillant |
+| `jauge_charge` | Son qui monte et descend avec la jauge. En jeu (T-406) : `Sons.JaugeCharge` en boucle, hauteur 0,7 en bas à 1,5 en haut (`JaugeSaut`) |
+| `jauge_parfait` | Tintement brillant. En jeu (T-406) : `Sons.JaugeParfait` |
 | `saut_elan` | Charge qui monte pendant l'élan (candidat en jeu : `Sons.SautCharge`) |
 | `saut_appel` | Impulsion sèche (candidats en jeu : `Sons.SautImpulsion` et `Sons.SautSouffle`) |
 | `vol_vent` | Vent en boucle, plus fort avec la vitesse (candidat en jeu : `Sons.VolVent`) ; `vol_passage`, souffle à la descente (`Sons.VolPassage`) |
@@ -51,11 +51,11 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 
 | Identifiant | Description |
 | --- | --- |
-| `squat_rep` | Effort court à chaque répétition, discret |
+| `squat_rep` | Effort court à chaque répétition, discret. En jeu (T-406) : `Sons.SquatRep`, petit pop à hauteur un peu variée, joué par `Audio` quand l'attribut `Sueur` monte sans changement de niveau |
 | `squat_bonus` | Pop quand on touche la pastille |
-| `niveau` | Montée de trois notes |
+| `niveau` | Montée de trois notes. En jeu (T-406) : `Sons.Niveau` quand `NiveauSquat` monte |
 | `pieces` | Pièces qui tombent (revenus, vente) |
-| `achat` | Caisse enregistreuse |
+| `achat` | Caisse enregistreuse. En jeu pour la cage (T-406) : `Sons.AchatCage` quand `NiveauCage` monte |
 | `vente` | Pièces versées |
 | `enclos_arrivee` | Petit impact et cri de l'animal |
 | `enclos_amelioration` | Coups de marteau puis petite fanfare, quand l'enclos monte de niveau. Provisoire : le son du record (`Sons.Amelioration`, T-305) |

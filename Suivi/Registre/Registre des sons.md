@@ -16,6 +16,11 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `saut_souffle` | `9119466852` | 1 | Creator Store, Spirit Pass Bys Fast Overlapping Whooshes 2 (ProSoundEffects), gratuit | en jeu (candidat) |
 | `vol_vent` | `5113213873` | 0,15 à 0,6 | Creator Store, wind_loop_02 (WOOFER137), gratuit | en jeu (candidat, en boucle) |
 | `vol_passage` | `127183292018512` | 0,9 | Creator Store, whoosh! (LEV10_LEV20), gratuit | en jeu (candidat) |
+| `jauge_charge` | `93541357134683` | 0,2 | Creator Store, UFO Hover (Daily Sounds, synthétisé), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
+| `jauge_parfait` | `4612374393` | 0,7 | Creator Store, bling_diamond_pickup_2 (thienbao2109), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
+| `squat_rep` | `106984966606682` | 0,35 | Creator Store, Cartoon Pop (Daily Sounds, synthétisé), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
+| `niveau` | `127199850989931` | 0,6 | Creator Store, sfx celeste Level Up (eldani2056), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
+| `achat` | `120891770644830` | 0,55 | Creator Store, cash-register-sound-fx (hotmoldybanana), gratuit | en jeu pour la cage (choisi par Claude pour Loucas, T-406) |
 | `ambiance_desert` | `5516579371` + `9112864013` | 0,25 + 0,15 | Creator Store, Howling Wind ; Rural Mexican Ambience 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_banquise` | `551546110` | 0,35 | Creator Store, Snowstorm (ZacAttackk), gratuit | en jeu (validé par Loucas) |
 | `ambiance_volcan` | `318794788` + `9112795571` | 0,35 + 0,3 | Creator Store, Lava Bubbling Boiling Loop (dearjournal) ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
