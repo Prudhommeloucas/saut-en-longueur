@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: close
 date: 2026-12-07
 tache: T-007
 ---
@@ -25,3 +25,4 @@ Alléger le Workspace (plus de 5 000 objets de l'ancien jeu), comme prévu à T-
 
 ## Réponse
 
+Fait le 2026-12-07 par P2, sans réponse contraire : `Mondes` et `Equipement` sont dans `ServerStorage.AncienJeu`. Pour revenir en arrière, les remettre à leur place d'origine.

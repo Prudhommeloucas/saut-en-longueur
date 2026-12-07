@@ -42,6 +42,21 @@ Réglé en plein jour : la texture de feu de Roblox est pâle au soleil, d'où l
 
 L'échelle du modèle grandit avec la taille ([[Animaux]]), par `Model:ScaleTo`. À partir de Géant (`Assets.Effets.Tailles`, T-403) : une ombre ronde au sol, de plus en plus marquée jusqu'au Titan, et une poussière avec une onde que le code émet quand l'animal retombe d'un bond (T-408). La poussière n'a pas pu être vue dans Studio en mode édition : à vérifier en jeu.
 
+## Chaussures (à la course)
+
+Fait le 2026-12-07 (P2, hors plan) : contrôleur client `EffetsChaussures`, réglages `Chaussures.EFFET_COURSE` par rareté dans `Config/Chaussures` ([[Chaussures]]). Sous chaque chaussure, joué chez chaque client pour tous les joueurs qui courent au sol (vitesse au-dessus de `EFFET_VITESSE`), éteint à l'arrêt et en l'air. Couleurs prises sur la paire : les deux couleurs les plus présentes, les couleurs vives comptant plus que les blancs et les gris des semelles.
+
+| Rareté | Effet |
+| --- | --- |
+| Commun | Petite poussière, teintée par la paire |
+| Peu commun, Rare | Poussière et carrés aux couleurs de la paire qui retombent (plus en Rare) |
+| Épique | En plus, étoiles qui brillent |
+| Légendaire | En plus, courte traînée au ras du sol |
+| Mythique | Le tout plus dense, traînée plus longue |
+
+Sans `LightEmission` fort : au soleil sur l'herbe, l'effet devient blanc.
+
+
 ## Moments clés
 
 | Moment | Effet proposé |

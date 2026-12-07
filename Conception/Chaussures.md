@@ -51,7 +51,7 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
   - zone 19, planètes : **Bottes martiennes** à crampons, **Baskets à anneaux**, **Bottes astéroïde** à minerais ;
   - zone 20, galaxie : **Baskets comète**, **Bottes nébuleuse**, **Chaussures supernova**.
   Construits par `assets/plans/chaussures_31_60.luau` ; pièces dans `chaussures_31_60.pieces.txt`, planche par `planche_chaussures.ps1` (`-Titre`, `-SousTitre`). Toutes Mythique (raretés provisoires). Les soixante paires ont leur modèle.
-- Reste à faire : l'effet à la course.
+- Effet à la course : fait le 2026-12-07 (contrôleur `EffetsChaussures`, réglages `EFFET_COURSE`), voir [[Effets visuels]].
 
 ### Achat (en jeu depuis T-306, 2026-12-02)
 

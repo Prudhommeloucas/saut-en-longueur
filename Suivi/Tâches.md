@@ -13,7 +13,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-004 Expérience Roblox — Humain (2026-11-15, P2 ; groupe OGC Studio, numéros dans [[Lancement]])
 - [x] T-005 Captures des références — Humain (2026-12-01, P1, dossier `inspiration/`)
 - [x] T-006 Fusion avec l'ancien jeu (2026-12-01, P1 ; [[Ancien jeu]])
-- [ ] T-007 Ranger l'ancien jeu dans la place partagée — Monde
+- [x] T-007 Ranger l'ancien jeu dans la place partagée — Monde (P2, 2026-12-07)
 
 ## Phase 1 — Conception chiffrée
 

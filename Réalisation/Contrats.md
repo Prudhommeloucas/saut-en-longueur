@@ -60,6 +60,9 @@ Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de 
 - Un Model `Barre` dans chaque machine (PrimaryPart `Axe`, axe le long de X, à 4,7 au-dessus du dessus du socle) : barre et disques, pour que le code la pose sur les épaules du joueur pendant les squats (T-302).
 - Un Highlight `Contour` dans chaque machine : le fin contour noir. Roblox n'affiche que 31 Highlight à la fois : cinq postes de squat en prennent cinq.
 
+- `ServerStorage.AncienJeu` : l'ancien jeu rangé (T-007), à ne pas réutiliser sans le dire : `Mondes`, `Equipement` ([[Ancien jeu]]).
+- Effet à la course des chaussures : posé par le client sur la PrimaryPart de chaque copie de paire d'`ObjetsSaut` (Attachments `EffetCourse`, `EffetCourseG`, `EffetCourseD`, Trail `EffetCourse`) ([[Effets visuels]]). Rien côté serveur.
+
 ## Enclos en jeu (T-305)
 
 - Le service `Enclos` retrouve chaque enclos par le tag `Enclos`. **L'entrée est du côté +X local de la Part `Sol`**, et le `Sol` de la map donne la taille maximale (60 × 52).

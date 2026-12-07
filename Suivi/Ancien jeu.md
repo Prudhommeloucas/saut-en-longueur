@@ -12,7 +12,7 @@ git checkout ancien-jeu -- assets/modeles/source/salle_cage.blend   # récupére
 git ls-tree -r --name-only ancien-jeu                         # tout lister
 ```
 
-Dans Studio, la map de l'ancien jeu est encore dans la place partagée (`Workspace.Mondes`, `ReplicatedStorage.Assets`). Elle sera rangée dans `ServerStorage.AncienJeu` (tâche T-007), pas supprimée.
+Dans Studio, l'ancien jeu est rangé dans `ServerStorage.AncienJeu` (T-007, 2026-12-07, P2), rien n'est supprimé : `Mondes` (l'ancien monde, venu du Workspace) et `Equipement` (anciennes chaussures et propulseurs, venus de `ReplicatedStorage.Assets`). Restent en place parce que le code hérité les lit encore, jusqu'à T-309 : `Assets.Compagnons`, `Assets.Oeufs`, `Assets.Versions`. Restent aussi, repris : `Assets.Animations`, `Assets.Effets`. `ServerStorage.Modeles` (anciens blocs de construction) n'a pas été déplacé.
 
 ## Repris dans le nouveau jeu
 
