@@ -107,6 +107,24 @@ Chaussures.COULEURS_RARETE = {
 	Mythique = "#FF4F8B",
 }
 
+-- Effet à la course (contrôleur EffetsChaussures, Effets visuels.md) : sous chaque chaussure, quand le joueur court
+-- au sol. Il grandit avec la rareté de la paire ; ses couleurs sont celles de la paire. Chaque rareté reprend
+-- l'effet de la précédente et en ajoute : poussière (taux par seconde), carrés (paillettes aux couleurs de la paire),
+-- étoiles qui brillent, traînée au ras du sol (durée de vie, s).
+export type EffetCourse = { poussiere: number, carres: number, etoiles: number, trainee: number }
+Chaussures.EFFET_COURSE = {
+	Commun = { poussiere = 6, carres = 0, etoiles = 0, trainee = 0 },
+	["Peu commun"] = { poussiere = 7, carres = 4, etoiles = 0, trainee = 0 },
+	Rare = { poussiere = 8, carres = 9, etoiles = 0, trainee = 0 },
+	["Épique"] = { poussiere = 8, carres = 12, etoiles = 5, trainee = 0 },
+	["Légendaire"] = { poussiere = 9, carres = 15, etoiles = 8, trainee = 0.25 },
+	Mythique = { poussiere = 10, carres = 20, etoiles = 12, trainee = 0.45 },
+} :: { [string]: EffetCourse }
+-- Vitesse horizontale (studs/s) au-dessus de laquelle le joueur « court »
+Chaussures.EFFET_VITESSE = 6
+-- Couleur de la poussière, mêlée à la couleur principale de la paire
+Chaussures.EFFET_POUSSIERE = Color3.fromRGB(225, 215, 195)
+
 -- Le joueur doit être à moins de cette distance (en studs) du bord de l'anneau de son stand pour acheter
 Chaussures.DISTANCE_STAND = 8
 
