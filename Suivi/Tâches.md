@@ -78,7 +78,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-611 Zone 11 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés en aperçu, P2, 2026-12-07, ajout au jeu avec P1)
 - [ ] T-612 Zone 12 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés en aperçu, P2, 2026-12-07, ajout au jeu avec P1)
 - [ ] T-613 Zone 13 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés en aperçu, P2, 2026-12-07, ajout au jeu avec P1)
-- [ ] T-614 Zone 14 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05)
+- [ ] T-614 Zone 14 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés en aperçu, P2, 2026-12-07, ajout au jeu avec P1)
 - [ ] T-615 Zone 15 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05)
 - [ ] T-616 Zone 16 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05)
 - [ ] T-617 Zone 17 (décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05)
