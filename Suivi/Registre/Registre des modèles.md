@@ -130,6 +130,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `TigreFoudre` | `ServerStorage.AnimauxApercu.TigreFoudre` | 33 | Animaux de la zone 14 | aperçu |
 | `LionDeLOrage` | `ServerStorage.AnimauxApercu.LionDeLOrage` | 39 | Animaux de la zone 14 | aperçu |
 | `BisonTonnerre` | `ServerStorage.AnimauxApercu.BisonTonnerre` | 35 | Animaux de la zone 14 | aperçu |
+| `SourisDesMousses` | `ServerStorage.AnimauxApercu.SourisDesMousses` | 22 | Animaux de la zone 15 | aperçu |
+| `LucioleGeante` | `ServerStorage.AnimauxApercu.LucioleGeante` | 25 | Animaux de la zone 15 | aperçu |
+| `CrapaudChampignon` | `ServerStorage.AnimauxApercu.CrapaudChampignon` | 26 | Animaux de la zone 15 | aperçu |
+| `RatonLanterne` | `ServerStorage.AnimauxApercu.RatonLanterne` | 29 | Animaux de la zone 15 | aperçu |
+| `BicheDeMousse` | `ServerStorage.AnimauxApercu.BicheDeMousse` | 34 | Animaux de la zone 15 | aperçu |
+| `PaonTurquoise` | `ServerStorage.AnimauxApercu.PaonTurquoise` | 31 | Animaux de la zone 15 | aperçu |
+| `ElanDesRacines` | `ServerStorage.AnimauxApercu.ElanDesRacines` | 40 | Animaux de la zone 15 | aperçu |
+| `RenardTroisQueues` | `ServerStorage.AnimauxApercu.RenardTroisQueues` | 39 | Animaux de la zone 15 | aperçu |
+| `TortueArbreMonde` | `ServerStorage.AnimauxApercu.TortueArbreMonde` | 27 | Animaux de la zone 15 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -190,6 +199,8 @@ Animaux de la zone 12 (Bonbons) construits en aperçu le 2026-12-07 (T-612, P2) 
 Animaux de la zone 13 (Cristaux) construits en aperçu le 2026-12-07 (T-613, P2) par `assets/plans/animaux_z13.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 13 » (https://claude.ai/artifact/BGjcjiHr5PGeiLFkpGbPyr). Même contrat, `Zone` = 13, style réaliste féerique ; chacun est posé sur un socle de roche bordé de cristaux qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Animaux de la zone 14 (Orage) construits en aperçu le 2026-12-07 (T-614, P2) par `assets/plans/animaux_z14.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 14 » (https://claude.ai/artifact/NtfGESVSvR4UTexWPJvbkH). Même contrat, `Zone` = 14, style réaliste féerique ; chacun est posé sur un socle d'ardoise couvert d'une flaque qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
+
+Animaux de la zone 15 (Forêt enchantée) construits en aperçu le 2026-12-07 (T-615, P2) par `assets/plans/animaux_z15.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 15 » (https://claude.ai/artifact/Yc3oTCFHMU4an9xQzYiV5v). Même contrat, `Zone` = 15, style réaliste féerique ; chacun est posé sur un socle de bois couvert de mousse qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
