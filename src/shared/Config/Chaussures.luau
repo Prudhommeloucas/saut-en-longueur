@@ -118,7 +118,7 @@ Chaussures.EFFET_COURSE = {
 	Rare = { poussiere = 8, carres = 9, etoiles = 0, trainee = 0 },
 	["Épique"] = { poussiere = 8, carres = 12, etoiles = 5, trainee = 0 },
 	["Légendaire"] = { poussiere = 9, carres = 15, etoiles = 8, trainee = 0.25 },
-	Mythique = { poussiere = 10, carres = 20, etoiles = 12, trainee = 0.45 },
+	Mythique = { poussiere = 10, carres = 25, etoiles = 12, trainee = 0.45 },
 } :: { [string]: EffetCourse }
 -- Vitesse horizontale (studs/s) au-dessus de laquelle le joueur « court »
 Chaussures.EFFET_VITESSE = 6

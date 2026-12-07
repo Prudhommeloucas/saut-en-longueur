@@ -19,7 +19,8 @@ type Effet = { emetteurs: { ParticleEmitter | Trail }, allume: boolean }
 local effets: { [BasePart]: Effet } = setmetatable({}, { __mode = "k" }) :: any
 local couleursParId: { [string]: { Color3 } } = {}
 
--- Les deux couleurs les plus présentes (en volume) des pièces visibles de la paire
+-- Les deux couleurs les plus présentes des pièces visibles de la paire, les couleurs vives comptant plus que les
+-- blancs et les gris (semelles), pour que l'effet se voie au soleil
 local function couleurs(m: Model): { Color3 }
 	local cache = couleursParId[m.Name]
 	if cache then
@@ -30,7 +31,8 @@ local function couleurs(m: Model): { Color3 }
 	for _, d in m:GetDescendants() do
 		if d:IsA("BasePart") and d ~= m.PrimaryPart and d.Transparency < 1 then
 			local cle = d.Color:ToHex()
-			volumes[cle] = (volumes[cle] or 0) + d.Size.X * d.Size.Y * d.Size.Z
+			local _, saturation = d.Color:ToHSV()
+			volumes[cle] = (volumes[cle] or 0) + d.Size.X * d.Size.Y * d.Size.Z * (saturation + 0.1)
 			parCle[cle] = d.Color
 		end
 	end
@@ -77,9 +79,9 @@ local function construire(m: Model, poignee: BasePart, reglage: Chaussures.Effet
 
 	if reglage.poussiere > 0 then
 		local e = emetteur(talon, POUSSIERE, reglage.poussiere)
-		e.Color = ColorSequence.new(Chaussures.EFFET_POUSSIERE:Lerp(c[1], 0.25))
-		e.Size = NumberSequence.new(0.5, 1.8)
-		e.Transparency = NumberSequence.new(0.45, 1)
+		e.Color = ColorSequence.new(Chaussures.EFFET_POUSSIERE:Lerp(c[1], 0.3))
+		e.Size = NumberSequence.new(0.7, 2.4)
+		e.Transparency = NumberSequence.new(0.3, 1)
 		e.Lifetime = NumberRange.new(0.35, 0.6)
 		e.Speed = NumberRange.new(1, 2.5)
 		e.SpreadAngle = Vector2.new(60, 60)
@@ -91,7 +93,7 @@ local function construire(m: Model, poignee: BasePart, reglage: Chaussures.Effet
 		local e = emetteur(talon, CARRE, reglage.carres)
 		e.Color = ColorSequence.new(c[1], c[2])
 		e.Size = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.3),
+			NumberSequenceKeypoint.new(0, 0.5),
 			NumberSequenceKeypoint.new(1, 0),
 		})
 		e.Lifetime = NumberRange.new(0.4, 0.7)
@@ -100,7 +102,6 @@ local function construire(m: Model, poignee: BasePart, reglage: Chaussures.Effet
 		e.Acceleration = Vector3.new(0, -18, 0)
 		e.Rotation = NumberRange.new(0, 360)
 		e.RotSpeed = NumberRange.new(-200, 200)
-		e.LightEmission = 0.3
 		table.insert(liste, e)
 	end
 	if reglage.etoiles > 0 then
@@ -108,13 +109,13 @@ local function construire(m: Model, poignee: BasePart, reglage: Chaussures.Effet
 		e.Color = ColorSequence.new(c[1]:Lerp(Color3.new(1, 1, 1), 0.4))
 		e.Size = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 0.2),
-			NumberSequenceKeypoint.new(0.3, 0.7),
+			NumberSequenceKeypoint.new(0.3, 1.1),
 			NumberSequenceKeypoint.new(1, 0),
 		})
 		e.Lifetime = NumberRange.new(0.3, 0.5)
 		e.Speed = NumberRange.new(0.5, 1.5)
 		e.SpreadAngle = Vector2.new(90, 90)
-		e.LightEmission = 0.8
+		e.LightEmission = 0.2 -- plus fort, l'effet devient blanc au soleil
 		e.Rotation = NumberRange.new(0, 360)
 		table.insert(liste, e)
 	end
@@ -133,8 +134,7 @@ local function construire(m: Model, poignee: BasePart, reglage: Chaussures.Effet
 		t.Attachment1 = a1
 		t.Lifetime = reglage.trainee
 		t.Color = ColorSequence.new(c[1], c[2])
-		t.Transparency = NumberSequence.new(0.35, 1)
-		t.LightEmission = 0.4
+		t.Transparency = NumberSequence.new(0.15, 1)
 		t.FaceCamera = false
 		t.Enabled = false
 		t.Parent = poignee
