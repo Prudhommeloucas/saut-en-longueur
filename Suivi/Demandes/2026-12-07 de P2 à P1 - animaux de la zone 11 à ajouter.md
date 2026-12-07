@@ -27,6 +27,8 @@ Ils ne sont pas dans `ReplicatedStorage.Assets.Animaux` ni dans `Config/Animaux`
 
 **Ajout du 2026-12-07 : zone 16 aussi (T-616).** Les 9 animaux de la zone 16 (Royaume des géants), même façon, validés par Loucas : planche « Animaux de la zone 16 » (https://claude.ai/artifact/EqSRYoNaNm8qxGdtYjEhKq), script `assets/plans/animaux_z16.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`.
 
+**Ajout du 2026-12-07 : zone 17 aussi (T-617).** Les 9 animaux de la zone 17 (Enfers de lave), même façon, validés par Loucas : planche « Animaux de la zone 17 » (https://claude.ai/artifact/ALGjRFfVbtWxNyLGAz9nt8), script `assets/plans/animaux_z17.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`.
+
 ## Pourquoi
 
 Éviter qu'on modifie tous les deux `Assets.Animaux` et `Config/Animaux` en même temps.

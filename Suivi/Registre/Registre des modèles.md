@@ -148,6 +148,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `ChevalDeJoute` | `ServerStorage.AnimauxApercu.ChevalDeJoute` | 31 | Animaux de la zone 16 | aperçu |
 | `GriffonRoyal` | `ServerStorage.AnimauxApercu.GriffonRoyal` | 36 | Animaux de la zone 16 | aperçu |
 | `ElephantDeGuerre` | `ServerStorage.AnimauxApercu.ElephantDeGuerre` | 36 | Animaux de la zone 16 | aperçu |
+| `ScarabeeDeBraise` | `ServerStorage.AnimauxApercu.ScarabeeDeBraise` | 22 | Animaux de la zone 17 | aperçu |
+| `RatDesCendres` | `ServerStorage.AnimauxApercu.RatDesCendres` | 24 | Animaux de la zone 17 | aperçu |
+| `IguaneDObsidienne` | `ServerStorage.AnimauxApercu.IguaneDObsidienne` | 30 | Animaux de la zone 17 | aperçu |
+| `VipereDeMagma` | `ServerStorage.AnimauxApercu.VipereDeMagma` | 21 | Animaux de la zone 17 | aperçu |
+| `LoupDesEnfers` | `ServerStorage.AnimauxApercu.LoupDesEnfers` | 34 | Animaux de la zone 17 | aperçu |
+| `TaureauDeLave` | `ServerStorage.AnimauxApercu.TaureauDeLave` | 33 | Animaux de la zone 17 | aperçu |
+| `RhinocerosDObsidienne` | `ServerStorage.AnimauxApercu.RhinocerosDObsidienne` | 30 | Animaux de la zone 17 | aperçu |
+| `Cerbere` | `ServerStorage.AnimauxApercu.Cerbere` | 43 | Animaux de la zone 17 | aperçu |
+| `BehemothDeLave` | `ServerStorage.AnimauxApercu.BehemothDeLave` | 35 | Animaux de la zone 17 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -212,6 +221,8 @@ Animaux de la zone 14 (Orage) construits en aperçu le 2026-12-07 (T-614, P2) pa
 Animaux de la zone 15 (Forêt enchantée) construits en aperçu le 2026-12-07 (T-615, P2) par `assets/plans/animaux_z15.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 15 » (https://claude.ai/artifact/Yc3oTCFHMU4an9xQzYiV5v). Même contrat, `Zone` = 15, style réaliste féerique ; chacun est posé sur un socle de bois couvert de mousse qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Animaux de la zone 16 (Royaume des géants) construits en aperçu le 2026-12-07 (T-616, P2) par `assets/plans/animaux_z16.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 16 » (https://claude.ai/artifact/EqSRYoNaNm8qxGdtYjEhKq). Même contrat, `Zone` = 16, style réaliste féerique ; chacun est posé sur un socle de pierre couvert d'herbe qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
+
+Animaux de la zone 17 (Enfers de lave) construits en aperçu le 2026-12-07 (T-617, P2) par `assets/plans/animaux_z17.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 17 » (https://claude.ai/artifact/ALGjRFfVbtWxNyLGAz9nt8). Même contrat, `Zone` = 17, style réaliste féerique ; chacun est posé sur un socle d'obsidienne fendu de lave qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
