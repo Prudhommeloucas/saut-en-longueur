@@ -157,6 +157,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `RhinocerosDObsidienne` | `ServerStorage.AnimauxApercu.RhinocerosDObsidienne` | 30 | Animaux de la zone 17 | aperçu |
 | `Cerbere` | `ServerStorage.AnimauxApercu.Cerbere` | 43 | Animaux de la zone 17 | aperçu |
 | `BehemothDeLave` | `ServerStorage.AnimauxApercu.BehemothDeLave` | 35 | Animaux de la zone 17 | aperçu |
+| `TardigradeLunaire` | `ServerStorage.AnimauxApercu.TardigradeLunaire` | 22 | Animaux de la zone 18 | aperçu |
+| `ChinchillaDesCrateres` | `ServerStorage.AnimauxApercu.ChinchillaDesCrateres` | 25 | Animaux de la zone 18 | aperçu |
+| `KangourouLunaire` | `ServerStorage.AnimauxApercu.KangourouLunaire` | 27 | Animaux de la zone 18 | aperçu |
+| `ChienDeLEspace` | `ServerStorage.AnimauxApercu.ChienDeLEspace` | 31 | Animaux de la zone 18 | aperçu |
+| `GrueLunaire` | `ServerStorage.AnimauxApercu.GrueLunaire` | 22 | Animaux de la zone 18 | aperçu |
+| `LamaDesEtoiles` | `ServerStorage.AnimauxApercu.LamaDesEtoiles` | 29 | Animaux de la zone 18 | aperçu |
+| `MeduseDeLune` | `ServerStorage.AnimauxApercu.MeduseDeLune` | 19 | Animaux de la zone 18 | aperçu |
+| `ChatDeLEclipse` | `ServerStorage.AnimauxApercu.ChatDeLEclipse` | 27 | Animaux de la zone 18 | aperçu |
+| `AxolotlCosmique` | `ServerStorage.AnimauxApercu.AxolotlCosmique` | 27 | Animaux de la zone 18 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -223,6 +232,8 @@ Animaux de la zone 15 (Forêt enchantée) construits en aperçu le 2026-12-07 (T
 Animaux de la zone 16 (Royaume des géants) construits en aperçu le 2026-12-07 (T-616, P2) par `assets/plans/animaux_z16.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 16 » (https://claude.ai/artifact/EqSRYoNaNm8qxGdtYjEhKq). Même contrat, `Zone` = 16, style réaliste féerique ; chacun est posé sur un socle de pierre couvert d'herbe qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Animaux de la zone 17 (Enfers de lave) construits en aperçu le 2026-12-07 (T-617, P2) par `assets/plans/animaux_z17.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 17 » (https://claude.ai/artifact/ALGjRFfVbtWxNyLGAz9nt8). Même contrat, `Zone` = 17, style réaliste féerique ; chacun est posé sur un socle d'obsidienne fendu de lave qui fait partie du modèle. Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
+
+Animaux de la zone 18 (Lune) construits en aperçu le 2026-12-07 (T-618, P2) par `assets/plans/animaux_z18.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 18 » (https://claude.ai/artifact/LytC1WjpatfCZhRMTZsoJ4). Même contrat, `Zone` = 18, style réaliste féerique ; chacun est posé sur un socle de régolithe avec un petit cratère qui fait partie du modèle (la méduse flotte au-dessus). Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
