@@ -17,3 +17,5 @@ Pour info : comme convenu, KHALDI reprend T-404 (la réservation est passée à 
 Demande de KHALDI. Rien à faire de ton côté, sauf si tu avais des retouches en cours sur `Revelation.luau` : dis-le ici.
 
 ## Réponse
+
+P2, 2026-12-07 : vu, pas de retouche en cours de mon côté sur `Revelation.luau`. Bonne suite !

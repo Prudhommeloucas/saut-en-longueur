@@ -109,6 +109,23 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `SabotsNuage` | `ReplicatedStorage.Assets.Chaussures.SabotsNuage` | 27 | — | en jeu |
 | `ChaussonsPlume` | `ReplicatedStorage.Assets.Chaussures.ChaussonsPlume` | 24 | — | en jeu |
 | `SandalesAilees` | `ReplicatedStorage.Assets.Chaussures.SandalesAilees` | 28 | — | en jeu |
+| `ChaussuresSafari` | `ReplicatedStorage.Assets.Chaussures.ChaussuresSafari` | 30 | — | en jeu |
+| `SandalesTressees` | `ReplicatedStorage.Assets.Chaussures.SandalesTressees` | 43 | — | en jeu |
+| `BottesZebre` | `ReplicatedStorage.Assets.Chaussures.BottesZebre` | 42 | — | en jeu |
+| `BottesExplorateur` | `ReplicatedStorage.Assets.Chaussures.BottesExplorateur` | 48 | — | en jeu |
+| `SandalesFeuille` | `ReplicatedStorage.Assets.Chaussures.SandalesFeuille` | 37 | — | en jeu |
+| `BasketsToucan` | `ReplicatedStorage.Assets.Chaussures.BasketsToucan` | 32 | — | en jeu |
+| `CuissardesPecheur` | `ReplicatedStorage.Assets.Chaussures.CuissardesPecheur` | 26 | — | en jeu |
+| `SabotsNenuphar` | `ReplicatedStorage.Assets.Chaussures.SabotsNenuphar` | 29 | — | en jeu |
+| `BottesCrocodile` | `ReplicatedStorage.Assets.Chaussures.BottesCrocodile` | 47 | — | en jeu |
+| `ChaussuresRando` | `ReplicatedStorage.Assets.Chaussures.ChaussuresRando` | 47 | — | en jeu |
+| `Mocassins` | `ReplicatedStorage.Assets.Chaussures.Mocassins` | 48 | — | en jeu |
+| `BottesCactus` | `ReplicatedStorage.Assets.Chaussures.BottesCactus` | 52 | — | en jeu |
+| `ChaussonsEscalade` | `ReplicatedStorage.Assets.Chaussures.ChaussonsEscalade` | 27 | — | en jeu |
+| `BottesAlpinisme` | `ReplicatedStorage.Assets.Chaussures.BottesAlpinisme` | 41 | — | en jeu |
+| `BottesGlacier` | `ReplicatedStorage.Assets.Chaussures.BottesGlacier` | 40 | — | en jeu |
+
+Chaussures 16 à 30 (zones 6 à 10) construites le 2026-12-07 (P2) par `assets/plans/chaussures_16_30.luau`, d'après la planche « Chaussures des zones 6 à 10 » (https://claude.ai/artifact/QnvgwQWVUt7AZDgUySnpeJ).
 
 Animaux de la zone 1 construits le 2026-12-01 (T-401, P2), détaillés le 2026-12-02 (P2), par `assets/plans/animaux_z1.luau` (relancer le script les reconstruit à l'identique). Ils passeront `en jeu` quand le code les utilisera (T-304, T-305).
 

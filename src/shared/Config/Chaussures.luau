@@ -12,7 +12,7 @@ export type Paire = {
 }
 
 -- Prix (T-106, Conception/Progression.md) : paire n (n ≥ 2) = 160 × 2,92 ^ (n − 2), arrondi à deux chiffres ;
--- les paires 16 à 60 suivront la même formule. Raretés provisoires, pour l'affichage de la carte seulement.
+-- les paires 16 à 30 la suivent aussi (zones 6 à 10), les suivantes de même. Raretés provisoires, pour l'affichage de la carte seulement.
 Chaussures.PAIRES = {
 	{ id = "Chaussons", nom = "Chaussons", rarete = "Commun", prix = 0 },
 	{ id = "Baskets", nom = "Baskets", rarete = "Commun", prix = 160 },
@@ -29,6 +29,26 @@ Chaussures.PAIRES = {
 	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Légendaire", prix = 21000000 },
 	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Légendaire", prix = 61000000 },
 	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Légendaire", prix = 180000000 },
+	-- Zone 6, savane
+	{ id = "ChaussuresSafari", nom = "Chaussures de safari", rarete = "Légendaire", prix = 520000000 },
+	{ id = "SandalesTressees", nom = "Sandales tressées", rarete = "Légendaire", prix = 1.5e9 },
+	{ id = "BottesZebre", nom = "Bottes zèbre", rarete = "Légendaire", prix = 4.5e9 },
+	-- Zone 7, jungle
+	{ id = "BottesExplorateur", nom = "Bottes d'explorateur", rarete = "Légendaire", prix = 13e9 },
+	{ id = "SandalesFeuille", nom = "Sandales feuille", rarete = "Légendaire", prix = 38e9 },
+	{ id = "BasketsToucan", nom = "Baskets toucan", rarete = "Légendaire", prix = 110e9 },
+	-- Zone 8, marais
+	{ id = "CuissardesPecheur", nom = "Cuissardes de pêcheur", rarete = "Légendaire", prix = 320e9 },
+	{ id = "SabotsNenuphar", nom = "Sabots nénuphar", rarete = "Mythique", prix = 950e9 },
+	{ id = "BottesCrocodile", nom = "Bottes crocodile", rarete = "Mythique", prix = 2.8e12 },
+	-- Zone 9, canyon
+	{ id = "ChaussuresRando", nom = "Chaussures de randonnée", rarete = "Mythique", prix = 8.1e12 },
+	{ id = "Mocassins", nom = "Mocassins à franges", rarete = "Mythique", prix = 24e12 },
+	{ id = "BottesCactus", nom = "Bottes cactus", rarete = "Mythique", prix = 69e12 },
+	-- Zone 10, montagne
+	{ id = "ChaussonsEscalade", nom = "Chaussons d'escalade", rarete = "Mythique", prix = 200e12 },
+	{ id = "BottesAlpinisme", nom = "Bottes d'alpinisme", rarete = "Mythique", prix = 590e12 },
+	{ id = "BottesGlacier", nom = "Bottes de glacier", rarete = "Mythique", prix = 1.7e15 },
 } :: { Paire }
 
 -- Paire de départ, possédée et portée par tout nouveau joueur

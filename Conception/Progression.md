@@ -61,21 +61,21 @@ Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussur
 | 5-1 | 720 | 1401 | Sabots nuage (21 M) | 13. Éléphant (79 M) |
 | 5-2 | 780 | 1521 | Chaussons plume (61 M) | 14. Camion (230 M) |
 | 5-3 | 840 | 1641 | Sandales ailées (180 M) | 15. Bus (670 M) |
-| 6-1 | 900 | 1761 | Tennis guimauve (520 M) | 16. Baleine (1,9 B) |
-| 6-2 | 960 | 1881 | Bottes réglisse (1,5 B) | 17. Locomotive (5,6 B) |
-| 6-3 | 1020 | 2001 | Baskets arc-en-ciel (4,5 B) | 18. Avion (16 B) |
-| 7-1 | 1080 | 2121 | Bottes de pluie (13 B) | 19. Fusée (47 B) |
-| 7-2 | 1140 | 2241 | Baskets éclair (38 B) | 20. Paquebot (140 B) |
-| 7-3 | 1200 | 2361 | Bottes tonnerre (110 B) | 21. Pyramide (400 B) |
-| 8-1 | 1260 | 2481 | Sabots quartz (320 B) | 22. Gratte-ciel (1,2 T) |
-| 8-2 | 1320 | 2601 | Baskets prisme (950 B) | 23. Iceberg (3,3 T) |
-| 8-3 | 1380 | 2721 | Bottes diamant (2,8 T) | 24. Montagne (9,7 T) |
-| 9-1 | 1440 | 2841 | Bottes lunaires (8,1 T) | 25. Météorite (28 T) |
-| 9-2 | 1500 | 2961 | Bottes antigravité (24 T) | 26. Golem de pierre (81 T) |
-| 9-3 | 1560 | 3081 | Bottes-fusées (69 T) | 27. Dragon (240 T) |
-| 10-1 | 1620 | 3201 | Baskets comète (200 T) | 28. Château fort (680 T) |
-| 10-2 | 1680 | 3321 | Bottes nébuleuse (590 T) | 29. Kraken (2 Qa) |
-| 10-3 | 1740 | 3441 | Chaussures supernova (1,7 Qa) | 30. Volcan (5,8 Qa) |
+| 6-1 | 900 | 1761 | Chaussures de safari (520 M) | 16. Baleine (1,9 B) |
+| 6-2 | 960 | 1881 | Sandales tressées (1,5 B) | 17. Locomotive (5,6 B) |
+| 6-3 | 1020 | 2001 | Bottes zèbre (4,5 B) | 18. Avion (16 B) |
+| 7-1 | 1080 | 2121 | Bottes d'explorateur (13 B) | 19. Fusée (47 B) |
+| 7-2 | 1140 | 2241 | Sandales feuille (38 B) | 20. Paquebot (140 B) |
+| 7-3 | 1200 | 2361 | Baskets toucan (110 B) | 21. Pyramide (400 B) |
+| 8-1 | 1260 | 2481 | Cuissardes de pêcheur (320 B) | 22. Gratte-ciel (1,2 T) |
+| 8-2 | 1320 | 2601 | Sabots nénuphar (950 B) | 23. Iceberg (3,3 T) |
+| 8-3 | 1380 | 2721 | Bottes crocodile (2,8 T) | 24. Montagne (9,7 T) |
+| 9-1 | 1440 | 2841 | Chaussures de randonnée (8,1 T) | 25. Météorite (28 T) |
+| 9-2 | 1500 | 2961 | Mocassins à franges (24 T) | 26. Golem de pierre (81 T) |
+| 9-3 | 1560 | 3081 | Bottes cactus (69 T) | 27. Dragon (240 T) |
+| 10-1 | 1620 | 3201 | Chaussons d'escalade (200 T) | 28. Château fort (680 T) |
+| 10-2 | 1680 | 3321 | Bottes d'alpinisme (590 T) | 29. Kraken (2 Qa) |
+| 10-3 | 1740 | 3441 | Bottes de glacier (1,7 Qa) | 30. Volcan (5,8 Qa) |
 | 11-1 | 1800 | 3561 | Paire 31 (5 Qa) | 31. Île flottante (17 Qa) |
 | 11-2 | 1860 | 3681 | Paire 32 (15 Qa) | 32. Gâteau géant (48 Qa) |
 | 11-3 | 1920 | 3801 | Paire 33 (43 Qa) | 33. Cristal géant (140 Qa) |

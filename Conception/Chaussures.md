@@ -32,19 +32,26 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 - Faits pour les paires 1 à 5 (2026-12-02, P1, version 2 détaillée) : **Chaussons** lapin roses, **Baskets** montantes blanches à éclair rouge, **Crampons** vert fluo à col chaussette, **Sandales** en cuir à boucles et fleur, **Bottes de cowboy** à bout pointu, étoile et éperon. Construits par `assets/plans/chaussures.luau`, rangés dans `ReplicatedStorage.Assets.Chaussures` ([[Contrats]], [[Registre des modèles]]).
 - Une seule chaussure par modèle, symétrique, clonée sur chaque pied (R15 et R6) ; la pose est décrite dans [[Direction artistique]].
 - Faits pour les paires 6 à 15 (2026-12-02, P1, même style) : **Babouches dorées** à bout relevé, **Après-ski** matelassés à col de fourrure, **Raquettes** (cadre et cordage sous une chaussure de rando), **Patins à glace** à lame, **Semelles de basalte** à lave, **Bottes de pompier** à bandes réfléchissantes, **Bottes magma** à flammes, **Sabots nuage**, **Chaussons plume**, **Sandales ailées**. Construits par `assets/plans/chaussures_6_15.luau`. En jeu avec des prix et des raretés provisoires dans `src/shared/Config/Chaussures.luau` ; prix de T-106 depuis.
-- Reste à faire : les paires 16 à 60, et l'effet à la course.
+- Faits pour les paires 16 à 30 (2026-12-07, P2, même style, planche Claude Design validée par Loucas) :
+  - zone 6, savane : **Chaussures de safari** à col kaki, **Sandales tressées**, **Bottes zèbre** à crinière ;
+  - zone 7, jungle : **Bottes d'explorateur** à boussole, **Sandales feuille**, **Baskets toucan** à bec orange ;
+  - zone 8, marais : **Cuissardes de pêcheur** à flotteur, **Sabots nénuphar** à fleur rose, **Bottes crocodile** à museau et yeux ;
+  - zone 9, canyon : **Chaussures de randonnée**, **Mocassins à franges** perlés, **Bottes cactus** à épines et fleur ;
+  - zone 10, montagne : **Chaussons d'escalade** violets, **Bottes d'alpinisme** à crampons, **Bottes de glacier** à cristaux lumineux.
+  Construits par `assets/plans/chaussures_16_30.luau` ; pièces exportées dans `chaussures_16_30.pieces.txt`, planche refaite par `planche_chaussures.ps1`. Raretés provisoires : Légendaire jusqu'à la paire 22, Mythique ensuite.
+- Reste à faire : les paires 31 à 60, et l'effet à la course.
 
 ### Achat (en jeu depuis T-306, 2026-12-02)
 
 - On marche sur l'anneau cyan de son stand : la fenêtre s'ouvre, elle se ferme en sortant. Les stands des autres enclos ne sont pas affichés.
 - **Dans l'ordre** : une paire ne s'achète qu'une fois la précédente possédée (`DANS_L_ORDRE`, choix de mise en œuvre, réglable). Les suivantes s'affichent « VERROUILLÉ », en silhouette.
 - Une paire achetée est portée tout de suite ; « PORTER » remet une paire possédée. Le serveur vérifie la paire, l'ordre, les pièces et que le joueur est à son stand.
-- Prix fixés à T-104, refaits à T-106 dans `src/shared/Config/Chaussures.luau` : paire p = 160 × 2,92^(p − 2), arrondi à deux chiffres (Baskets 160, Crampons 470, Sandales 1 400, Bottes de cowboy 4 000… Sandales ailées 180 M, Chaussures supernova 1,7 Qa, paire 60 160 Oc) ; table complète dans [[Progression]]. Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
+- Prix fixés à T-104, refaits à T-106 dans `src/shared/Config/Chaussures.luau` : paire p = 160 × 2,92^(p − 2), arrondi à deux chiffres (Baskets 160, Crampons 470, Sandales 1 400, Bottes de cowboy 4 000… Sandales ailées 180 M, Bottes de glacier 1,7 Qa, paire 60 160 Oc) ; table complète dans [[Progression]]. Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
 - Les chaussures n'agissent pas encore sur le tirage : la capture (T-304) lira `Chaussures.numero(joueur)`. Elles ne donnent plus de bonus d'appel au saut hérité.
 
 ## Les soixante paires
 
-Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas) ; les paires 31 à 60 se nommeront avec les biomes des zones 11 à 20 (T-107). Numérotées de 1 à 60 dans l'ordre du tableau : la paire 3 × (zone − 1) + n est faite pour la sous-zone n de la zone.
+Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas). Les zones 6 à 10 sont renommées le 2026-12-07 (P2) pour suivre leurs biomes. Leurs anciens noms (Tennis guimauve, Bottes de pluie, Sabots quartz, Bottes lunaires, Chaussures supernova…) peuvent servir aux zones 11 à 20 de même thème (bonbons, orage, cristaux, lune, galaxie) ; les paires 31 à 60 se nommeront avec les biomes des zones 11 à 20 (T-107). Numérotées de 1 à 60 dans l'ordre du tableau : la paire 3 × (zone − 1) + n est faite pour la sous-zone n de la zone.
 
 | Zone | Sous-zone 1 | Sous-zone 2 | Sous-zone 3 |
 | --- | --- | --- | --- |
@@ -53,11 +60,11 @@ Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas) ; 
 | 3 Banquise | Après-ski | Raquettes | Patins à glace |
 | 4 Volcan | Semelles de basalte | Bottes de pompier | Bottes magma |
 | 5 Nuages | Sabots nuage | Chaussons plume | Sandales ailées |
-| 6 Bonbons | Tennis guimauve | Bottes réglisse | Baskets arc-en-ciel |
-| 7 Orage | Bottes de pluie | Baskets éclair | Bottes tonnerre |
-| 8 Cristaux | Sabots quartz | Baskets prisme | Bottes diamant |
-| 9 Lune | Bottes lunaires | Bottes antigravité | Bottes-fusées |
-| 10 Galaxie | Baskets comète | Bottes nébuleuse | Chaussures supernova |
+| 6 Savane | Chaussures de safari | Sandales tressées | Bottes zèbre |
+| 7 Jungle | Bottes d'explorateur | Sandales feuille | Baskets toucan |
+| 8 Marais | Cuissardes de pêcheur | Sabots nénuphar | Bottes crocodile |
+| 9 Canyon | Chaussures de randonnée | Mocassins à franges | Bottes cactus |
+| 10 Montagne | Chaussons d'escalade | Bottes d'alpinisme | Bottes de glacier |
 
 ## Équilibrage
 

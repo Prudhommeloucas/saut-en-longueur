@@ -24,3 +24,5 @@ Team Create : tout le monde voit ce changement en direct dans la place partagée
 
 ## Réponse
 
+
+P2, 2026-12-07 : vu.
