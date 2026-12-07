@@ -175,6 +175,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `LemurienDesAnneaux` | `ServerStorage.AnimauxApercu.LemurienDesAnneaux` | 31 | Animaux de la zone 19 | aperçu |
 | `OrqueDeNeptune` | `ServerStorage.AnimauxApercu.OrqueDeNeptune` | 22 | Animaux de la zone 19 | aperçu |
 | `PieuvreDeSaturne` | `ServerStorage.AnimauxApercu.PieuvreDeSaturne` | 24 | Animaux de la zone 19 | aperçu |
+| `HamsterDesEtoiles` | `ServerStorage.AnimauxApercu.HamsterDesEtoiles` | 25 | Animaux de la zone 20 | aperçu |
+| `CoccinelleConstellation` | `ServerStorage.AnimauxApercu.CoccinelleConstellation` | 25 | Animaux de la zone 20 | aperçu |
+| `ManchotNebuleuse` | `ServerStorage.AnimauxApercu.ManchotNebuleuse` | 23 | Animaux de la zone 20 | aperçu |
+| `KoalaStellaire` | `ServerStorage.AnimauxApercu.KoalaStellaire` | 23 | Animaux de la zone 20 | aperçu |
+| `PandaGalactique` | `ServerStorage.AnimauxApercu.PandaGalactique` | 26 | Animaux de la zone 20 | aperçu |
+| `FennecDesEtoiles` | `ServerStorage.AnimauxApercu.FennecDesEtoiles` | 25 | Animaux de la zone 20 | aperçu |
+| `CygneDeLaVoieLactee` | `ServerStorage.AnimauxApercu.CygneDeLaVoieLactee` | 23 | Animaux de la zone 20 | aperçu |
+| `GuepardSupernova` | `ServerStorage.AnimauxApercu.GuepardSupernova` | 30 | Animaux de la zone 20 | aperçu |
+| `NarvalCosmique` | `ServerStorage.AnimauxApercu.NarvalCosmique` | 25 | Animaux de la zone 20 | aperçu |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |
@@ -244,6 +253,7 @@ Animaux de la zone 17 (Enfers de lave) construits en aperçu le 2026-12-07 (T-61
 
 Animaux de la zone 18 (Lune) construits en aperçu le 2026-12-07 (T-618, P2) par `assets/plans/animaux_z18.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 18 » (https://claude.ai/artifact/LytC1WjpatfCZhRMTZsoJ4). Même contrat, `Zone` = 18, style réaliste féerique ; chacun est posé sur un socle de régolithe avec un petit cratère qui fait partie du modèle (la méduse flotte au-dessus). Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 Animaux de la zone 19 (Planètes) construits en aperçu le 2026-12-07 (T-619, P2) par `assets/plans/animaux_z19.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 19 » (https://claude.ai/artifact/WeUM5pRLCFPLYDWB4nVetr). Même contrat, `Zone` = 19, style réaliste féerique ; chacun est posé sur un socle de roche rouge de Mars avec un galet d'astéroïde qui fait partie du modèle (l'orque flotte au-dessus). Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
+Animaux de la zone 20 (Galaxie) construits en aperçu le 2026-12-07 (T-620, P2) par `assets/plans/animaux_z20.luau` (`AJOUTER = false`), d'après la planche « Animaux de la zone 20 » (https://claude.ai/artifact/8rK4ZDpxNQVz99LTXQFzMK). Même contrat, `Zone` = 20, style réaliste féerique ; chacun est posé sur un socle de roche bleu nuit couvert de poussière violette, avec une petite étoile tombée, qui fait partie du modèle (le narval flotte au-dessus). Pas encore dans `Assets.Animaux` : l'ajout se fait avec P1.
 
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 

@@ -33,6 +33,8 @@ Ils ne sont pas dans `ReplicatedStorage.Assets.Animaux` ni dans `Config/Animaux`
 
 **Ajout du 2026-12-07 : zone 19 aussi (T-619).** Les 9 animaux de la zone 19 (Planètes), même façon, validés par Loucas : planche « Animaux de la zone 19 » (https://claude.ai/artifact/WeUM5pRLCFPLYDWB4nVetr), script `assets/plans/animaux_z19.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`.
 
+**Ajout du 2026-12-07 : zone 20 aussi (T-620).** Les 9 animaux de la zone 20 (Galaxie), même façon, validés par Loucas : planche « Animaux de la zone 20 » (https://claude.ai/artifact/8rK4ZDpxNQVz99LTXQFzMK), script `assets/plans/animaux_z20.luau`, modèles en aperçu dans `ServerStorage.AnimauxApercu`. Les zones 11 à 20 sont toutes prêtes (90 modèles dans l'aperçu).
+
 ## Pourquoi
 
 Éviter qu'on modifie tous les deux `Assets.Animaux` et `Config/Animaux` en même temps.
