@@ -40,7 +40,7 @@ Réglé en plein jour : la texture de feu de Roblox est pâle au soleil, d'où l
 
 ## Tailles
 
-L'échelle du modèle grandit avec la taille ([[Animaux]]), par `Model:ScaleTo`. À partir de Géant (`Assets.Effets.Tailles`, T-403) : une ombre ronde au sol, de plus en plus marquée jusqu'au Titan, et une poussière avec une onde que le code émet quand l'animal retombe d'un bond (T-408). La poussière n'a pas pu être vue dans Studio en mode édition : à vérifier en jeu.
+L'échelle du modèle grandit avec la taille ([[Animaux]]), par `Model:ScaleTo`. À partir de Géant (`Assets.Effets.Tailles`, T-403) : une ombre ronde au sol, de plus en plus marquée jusqu'au Titan, et une poussière avec une onde que le code émet quand l'animal retombe d'un bond (T-408 : fait le 2026-12-09 par `PromenadeAnimaux`, moitié de `Nombre` pour un pas, tout pour un bond de joie). La poussière n'a pas pu être vue dans Studio en mode édition : à vérifier en jeu.
 
 ## Chaussures (à la course)
 
@@ -67,7 +67,7 @@ Sans `LightEmission` fort : au soleil sur l'herbe, l'effet devient blanc.
 | Révélation de l'animal | **Fait** (T-404, contrôleur `Revelation`, réglages dans `Config/Revelation` ; version courte « 1 in N » le 2026-12-06) : silhouette noire (Highlight) au contour de la couleur de la rareté, qui grandit avec le compteur « 1 in N » ; plus N est grand, plus l'animal grossit et plus les effets sont forts (pouls à chaque puissance de 10, caméra en contre-plongée qui tourne puis pousse, rayons, sol qui tremble, image assombrie) ; puis l'animal prend ses couleurs et bondit, son nom sous le compteur. À la fin, son revenu au-dessus de la tête, jusqu'au clic ou 4 s |
 | Mutation ou taille rare | **Fait** (T-404) : petite = éclat et cubes de la couleur de la mutation ; moyenne = caméra rapprochée, tour sur lui-même, nom en gros ; grande = bords assombris, rayons qui tournent derrière l'animal, l'animal grandit jusqu'à sa taille, fanfare provisoire (son `Record`), musique baissée, bannière (locale en attendant T-304) |
 | Arrivée dans l'enclos | L'animal tombe du ciel avec un petit impact |
-| Vente d'un animal | **Fait** (T-305, 2026-12-09, P1, choix de KHALDI parmi quatre idées ; contrôleur `EffetsVente`, réglages `VENTE_*` dans `Config/Effets`) : tampon rouge « VENDU » de travers qui se pose sur la carte (0,12 s), puis la carte glisse vers la droite hors de la liste ; en cascade sur les cartes visibles pour « Vendre tout ». Vendu depuis l'enclos : chez tous les joueurs, l'animal se défait bloc par bloc du haut vers le bas (chaque bloc tombe en tournant, rétrécit et s'efface, 1,4 s en tout) et cinq pièces dorées montent en tournant |
+| Vente d'un animal | **Fait** (T-305, 2026-12-09, P1, choix de KHALDI parmi quatre idées ; contrôleur `EffetsVente`, réglages `VENTE_*` dans `Config/Effets`) : tampon rouge « VENDU » de travers qui se pose sur la carte (0,12 s), puis la carte glisse vers la droite hors de la liste ; en cascade sur les cartes visibles pour « Vendre tout ». Vendu depuis l'enclos : chez tous les joueurs, l'animal se défait bloc par bloc, là où il se promenait (`PromenadeAnimaux.position`), du haut vers le bas (chaque bloc tombe en tournant, rétrécit et s'efface, 1,4 s en tout) et cinq pièces dorées montent en tournant |
 | Jauge parfaite | Éclat au lâcher, traînée derrière le joueur pendant le vol |
 | Montée de niveau au squat | Anneau lumineux qui monte le long du joueur |
 | Chance du serveur active | Lueur colorée sur l'aire de saut, visible par tous |

@@ -54,7 +54,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-405 Sons de capture et de révélation (cris des 90 espèces choisis (zones 1 à 20), `Config/Cris` et `Util/Cri`, P2, 2026-12-09 ; reste : sons de révélation et de mutation, branchement avec P1)
 - [ ] T-406 Sons du saut, du squat, de l'interface, musique (sons de la jauge et du squat faits, P2, 2026-12-07 ; ambiance de la plaine et musique du spawn faites, P2, 2026-12-07 ; rafale des anneaux et retour au spawn faits, son de la pastille choisi, P2, 2026-12-09 ; reste : interface (attend T-307), appel de `SquatBonus` par la pastille (T-302))
 - [ ] T-407 Animations du joueur
-- [ ] T-408 Mouvements des animaux
+- [ ] T-408 Mouvements des animaux (promenade dans l'enclos faite, P1, 2026-12-09 ; reste : capture, arrivée)
 - [ ] T-409 Charges et cages à squat (60 niveaux), clôtures des niveaux d'enclos manquants
 
 ## Phase 5 — Interface
