@@ -1,6 +1,6 @@
 -- Index (écran EcranIndex) : zones, espèces, raretés et récompense d'une page complète. Voir Conception/Animaux.md.
 -- Noms des zones : ceux de la map en jeu (assets/plans/map.luau). Espèces : liste de T-102 (Animaux.md), rangées
--- du rang 1 au rang 8 ; le secret n'est pas encore montré dans l'index.
+-- du rang 1 au rang 8 ; le secret n'est pas encore montré dans l'index. Zones 1 à 20.
 local Index = {}
 
 -- Raretés dans l'ordre, avec la couleur des cases
@@ -160,6 +160,147 @@ Index.ZONES = {
 			"Lynx boréal",
 			"Ours noir",
 			"Léopard des neiges",
+		},
+	},
+	-- Zones 11 à 20 : fantaisie, du ciel au cosmos (T-611 à T-620, D-39), animaux de P2 en « réaliste féerique »
+	{
+		nom = "Nuages",
+		couleur = "A6CFF7",
+		especes = {
+			"Colombe",
+			"Agneau nuage",
+			"Papillon céleste",
+			"Hibou du ciel",
+			"Raie volante",
+			"Aigle tempête",
+			"Pégase",
+			"Griffon",
+		},
+	},
+	{
+		nom = "Bonbons",
+		couleur = "FF9CCF",
+		especes = {
+			"Ourson gélifié",
+			"Chaton guimauve",
+			"Escargot sucre d'orge",
+			"Grenouille réglisse",
+			"Poney sucette",
+			"Écureuil caramel",
+			"Licorne barbe à papa",
+			"Dragon chocolat",
+		},
+	},
+	{
+		nom = "Cristaux",
+		couleur = "9B5DE5",
+		especes = {
+			"Taupe de quartz",
+			"Hérisson cristal",
+			"Lézard améthyste",
+			"Tortue géode",
+			"Chauve-souris prisme",
+			"Bélier améthyste",
+			"Cerf de cristal",
+			"Panthère améthyste",
+		},
+	},
+	{
+		nom = "Orage",
+		couleur = "4A5568",
+		especes = {
+			"Grenouille des flaques",
+			"Corbeau d'orage",
+			"Lapin tonnerre",
+			"Chat éclair",
+			"Renard foudre",
+			"Coq girouette",
+			"Tigre foudre",
+			"Lion de l'orage",
+		},
+	},
+	{
+		nom = "Forêt enchantée",
+		couleur = "3FC1B0",
+		especes = {
+			"Souris des mousses",
+			"Luciole géante",
+			"Crapaud champignon",
+			"Raton lanterne",
+			"Biche de mousse",
+			"Paon turquoise",
+			"Élan des racines",
+			"Renard à trois queues",
+		},
+	},
+	{
+		nom = "Royaume des géants",
+		couleur = "D4A537",
+		especes = {
+			"Pigeon messager",
+			"Lapin écuyer",
+			"Chèvre des remparts",
+			"Faucon royal",
+			"Ours porte-bannière",
+			"Sanglier cuirassé",
+			"Cheval de joute",
+			"Aigle à deux têtes",
+		},
+	},
+	{
+		nom = "Enfers de lave",
+		couleur = "B3261E",
+		especes = {
+			"Scarabée de braise",
+			"Rat des cendres",
+			"Iguane d'obsidienne",
+			"Vipère de magma",
+			"Loup des enfers",
+			"Taureau de lave",
+			"Rhinocéros d'obsidienne",
+			"Cerbère",
+		},
+	},
+	{
+		nom = "Lune",
+		couleur = "B8B8BC",
+		especes = {
+			"Tardigrade lunaire",
+			"Chinchilla des cratères",
+			"Kangourou lunaire",
+			"Chien de l'espace",
+			"Grue lunaire",
+			"Lama des étoiles",
+			"Méduse de lune",
+			"Chat de l'éclipse",
+		},
+	},
+	{
+		nom = "Planètes",
+		couleur = "C4502C",
+		especes = {
+			"Gerboise de Mars",
+			"Escargot planète",
+			"Tatou comète",
+			"Chameau de Mars",
+			"Caméléon de Jupiter",
+			"Flamant de Vénus",
+			"Lémurien des anneaux",
+			"Orque de Neptune",
+		},
+	},
+	{
+		nom = "Galaxie",
+		couleur = "5B3A9E",
+		especes = {
+			"Hamster des étoiles",
+			"Coccinelle constellation",
+			"Manchot nébuleuse",
+			"Koala stellaire",
+			"Panda galactique",
+			"Fennec des étoiles",
+			"Cygne de la Voie lactée",
+			"Guépard supernova",
 		},
 	},
 }
