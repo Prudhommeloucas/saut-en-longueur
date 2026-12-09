@@ -45,5 +45,14 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `ambiance_lune` | `9112795400` | 0,3 | Creator Store, Hollow Rumble 3 (ProSoundEffects), gratuit | en jeu (validé par Loucas) |
 | `ambiance_planetes` | `9112863633` + `9125742262` | 0,2 + 0,15 | Creator Store, Rumble Throb 1 ; Plasma Trails (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_galaxie` | `9125742262` + `9120750072` | 0,2 + 0,12 | Creator Store, Plasma Trails ; Wind Chimes 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
+| `cri_poussin` | `9117006323` | 0,6 | Creator Store, Mouse Vocal 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lapin` | `9119235894` | 0,7 | Creator Store, Small Creature Whinnying 14 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_mouton` | `97263108343290` | 0,7 | Creator Store, sheep baa (ThatsFaciAgain), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_cochon` | `82686142684077` | 0,7 | Creator Store, pig oink (Aarvinen), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_vache` | `138037895676585` | 0,7 | Creator Store, Cow moo (BestEverNova2516), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_ane` | `7104445740` | 0,7 | Creator Store, Donkey sound (Pixelnyan_XD), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_cheval` | `609578817` | 0,7 | Creator Store, horse_exterior_whinny_05 (HeyOverHere), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_cerf` | `77355791369120` | 0,7 | Creator Store, Roe Deer Warning Call 1 (StultusBoi), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lapincornu` | `9119235894` (hauteur 0,7) + `4612374393` | 0,8 + 0,5 | cri du lapin plus grave et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).
