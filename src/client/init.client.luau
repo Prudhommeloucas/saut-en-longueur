@@ -9,6 +9,7 @@ local ORDRE = {
 	"HudPrincipal", -- HUD permanent : boutons de menu, puissance, argent, sac à dos
 	"SacADos", -- barre du sac à dos, liste des animaux du joueur, pose dans l'enclos
 	"PanneauPuissance", -- réglage de la puissance, ouvert par le bouton Regler du HUD
+	"EffetsVente", -- animal vendu : tampon « VENDU » sur sa carte, dislocation dans l'enclos
 	"EcranAnimaux", -- enclos et sac à dos, ouvert par le bouton Animaux du HUD
 	"EcranIndex", -- index des animaux, ouvert par le bouton Index du HUD
 	"EcranBoutique", -- boutique en Robux, ouverte par le bouton Boutique du HUD

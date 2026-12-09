@@ -14,8 +14,9 @@
 --     Chaque changement renvoie la liste au joueur (« AnimauxEtat »).
 --   - Vente (T-305) : « VendreAnimal » vend un animal (sac à dos ou enclos), « VendreTout » tout le sac à dos sauf
 --     les animaux gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. « GarderAnimal » pose ou ôte le
---     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite ».
--- Reste pour T-305 : revenus versés, hors ligne.
+--     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite » ; un animal
+--     vendu depuis l'enclos est annoncé à tous (« AnimalVendu », sa place) pour l'effet de dislocation.
+-- Revenus versés chaque seconde et gains hors ligne : service Revenus (lit l'attribut RevenuParSeconde posé ici).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -244,7 +245,7 @@ local function poserAnimaux(f: Fiche)
 	dossier.Name = "Animaux"
 	local nombre, revenu = 0, 0
 	local dessus = f.solCF * CFrame.new(0, f.sol.Size.Y / 2, 0)
-	for _, a in data.animaux do
+	for i, a in data.animaux do
 		if a.dansEnclos then
 			nombre += 1
 			local r = Capture.revenu(a)
@@ -263,6 +264,7 @@ local function poserAnimaux(f: Fiche)
 			local m = Habillage.creer(a.espece, a.mutation, a.taille)
 			if m then
 				m:PivotTo(dessus * CFrame.new(a.x, 0, a.z) * CFrame.Angles(0, math.random() * 2 * math.pi, 0))
+				m:SetAttribute("Numero", i) -- position dans data.animaux (retrouver le modèle d'un animal vendu)
 				etiquette(m, r)
 				m.Parent = dossier
 			end
@@ -460,9 +462,22 @@ local function vendre(player: Player, n: unknown, espece: unknown)
 	if not crediter(player, prix) then
 		return
 	end
+	local f = parJoueur[player]
+	local pivot: CFrame? = nil
+	local dossier = a.dansEnclos and f.modele:FindFirstChild("Animaux")
+	if dossier then
+		for _, m in dossier:GetChildren() do
+			if m:IsA("Model") and m:GetAttribute("Numero") == n then
+				pivot = m:GetPivot()
+			end
+		end
+	end
 	table.remove(data.animaux, n :: number)
 	if a.dansEnclos then
-		poserAnimaux(parJoueur[player])
+		poserAnimaux(f)
+	end
+	if pivot then
+		Remotes.AnimalVendu:FireAllClients(a.espece, a.mutation, a.taille, pivot)
 	end
 	envoyerEtat(player)
 	Remotes.VenteFaite:FireClient(player, prix, 1)

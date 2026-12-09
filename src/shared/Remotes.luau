@@ -75,6 +75,9 @@ local EVENEMENTS = {
 	"GarderAnimal",
 	-- serveur → joueur : (montant: number, nombre: number) vente faite : pièces reçues, animaux vendus
 	"VenteFaite",
+	-- serveur → joueurs : (espece: string, mutation: string?, taille: string?, pivot: CFrame) un animal posé dans un
+	-- enclos vient d'être vendu, à cet endroit : chaque joueur joue sa dislocation (EffetsVente)
+	"AnimalVendu",
 	-- joueur → serveur : () bouton de test « Force » : + Squat.TRICHE_NIVEAUX niveaux de squat (en Studio seulement)
 	"TricheForce",
 }

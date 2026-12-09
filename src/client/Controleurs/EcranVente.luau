@@ -17,6 +17,8 @@ local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAni
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local EcranAnimaux = require(script.Parent.EcranAnimaux)
 local SacADos = require(script.Parent.SacADos)
+local EffetsVente = require(script.Parent.EffetsVente)
+local EffetsConfig = require(Config:WaitForChild("Effets"))
 
 local joueur = Players.LocalPlayer
 
@@ -112,9 +114,27 @@ function EcranVente.demarrer()
 	end)
 	local tout = cadre.Valeur.VendreTout
 	EcranAnimaux.boutonSur(tout, tout.Texte, true, function()
-		if aVendre > 0 then
-			SacADos.vendreTout()
+		if aVendre == 0 then
+			return
 		end
+		-- Tampon « VENDU » en cascade sur les cartes visibles qui partent, de haut en bas
+		local haut, bas = liste.AbsolutePosition.Y, liste.AbsolutePosition.Y + liste.AbsoluteSize.Y
+		local visibles = {}
+		for _, c in liste:GetChildren() do
+			if c.Name == "Carte" and c:IsA("GuiObject") and c.Vendre.Texte.Text ~= Textes.ANIMAUX_GARDE then
+				local y = c.AbsolutePosition.Y
+				if y + c.AbsoluteSize.Y > haut and y < bas then
+					table.insert(visibles, c)
+				end
+			end
+		end
+		table.sort(visibles, function(x, y)
+			return x.AbsolutePosition.Y < y.AbsolutePosition.Y
+		end)
+		for i, c in visibles do
+			EffetsVente.tampon(c, (i - 1) * EffetsConfig.VENTE_TAMPON_CASCADE)
+		end
+		SacADos.vendreTout()
 	end)
 
 	local ouvertParAnneau = false

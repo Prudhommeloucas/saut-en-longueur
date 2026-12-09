@@ -16,6 +16,7 @@ local Index = require(Shared:WaitForChild("Config"):WaitForChild("Index"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local SacADos = require(script.Parent:WaitForChild("SacADos"))
+local EffetsVente = require(script.Parent:WaitForChild("EffetsVente"))
 
 local player = Players.LocalPlayer
 
@@ -126,6 +127,7 @@ function EcranAnimaux.brancherVente(c: Frame, a: Animal)
 	end
 	texte.Text = Textes.ANIMAUX_VENDRE
 	EcranAnimaux.boutonSur(vendre, texte, a.rare, function()
+		EffetsVente.tampon(c)
 		SacADos.vendre(source)
 	end)
 end

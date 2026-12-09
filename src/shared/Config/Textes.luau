@@ -98,6 +98,7 @@ return {
 	ANIMAUX_GARDE = "GARDÉ", -- bouton de vente d'un animal sous cadenas
 	VENTE_SUR = "SÛR ?", -- deuxième clic demandé avant de vendre un animal rare ou tout le sac
 	VENTE_GAIN = "+$%s", -- monte depuis l'argent du HUD après une vente
+	VENTE_TAMPON = "VENDU", -- tampon posé sur la carte d'un animal vendu
 	-- Écran de l'index (EcranIndex)
 	INDEX_INCONNU = "???",
 	INDEX_POURCENT = "(%d%%)",

@@ -15,4 +15,25 @@ Effets.TRAINEE_HAUTEUR = 2.2
 -- Couleur de la traînée du corps
 Effets.TRAINEE_NORMALE = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 160, 60))
 
+-- Vente d'un animal (contrôleur EffetsVente, T-305)
+-- Tampon « VENDU » sur la carte : angle (degrés), taille de départ (× sa taille finale), durée de la pose,
+-- temps posé, puis durée de la sortie de la carte vers la droite (secondes)
+Effets.VENTE_TAMPON_ANGLE = -12
+Effets.VENTE_TAMPON_DEPART = 1.8
+Effets.VENTE_TAMPON_POSE = 0.12
+Effets.VENTE_TAMPON_ATTENTE = 0.4
+Effets.VENTE_TAMPON_SORTIE = 0.35
+-- « Vendre tout » : écart entre les tampons de deux cartes (secondes)
+Effets.VENTE_TAMPON_CASCADE = 0.07
+-- Animal vendu depuis l'enclos, qui se défait bloc par bloc : temps entre le départ du bloc le plus haut et celui
+-- du plus bas, durée de la chute d'un bloc (secondes), écart de côté à l'arrivée (studs)
+Effets.VENTE_DISLOCATION_ETALE = 0.6
+Effets.VENTE_BLOC_DUREE = 0.7
+Effets.VENTE_BLOC_DERIVE = 1.5
+-- … et ses pièces qui montent : nombre, écart entre deux (secondes), hauteur (studs), durée (secondes)
+Effets.VENTE_PIECES = 5
+Effets.VENTE_PIECE_ECART = 0.08
+Effets.VENTE_PIECE_HAUTEUR = 6
+Effets.VENTE_PIECE_DUREE = 1.1
+
 return Effets
