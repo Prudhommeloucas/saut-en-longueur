@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-09
 tache: T-304
 ---
@@ -18,3 +18,4 @@ Loucas veut que les chaussures servent seulement à rendre l'animal attrapé plu
 
 ## Réponse
 
+P1 (2026-12-09) : bien reçu, `Capture.luau` récupéré avec le pull ; T-304 était déjà close, rien à reprendre de mon côté.
