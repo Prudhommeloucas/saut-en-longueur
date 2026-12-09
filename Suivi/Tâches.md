@@ -39,7 +39,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-302 Squats (répétitions, sueur, niveaux et sauvegarde, machine de son seul enclos, caméra fixe, barre de niveau et bouton Arrêter faits, P1, 2026-12-04 ; achat de la cage fait, P1, 2026-12-05 ; reste : pastille et `VitesseSquat`)
 - [x] T-303 Saut (2026-12-03, P1 ; jauge à effet fictif D-27, ancien saut retiré ; animation « jauge » laissée à T-407)
 - [x] T-304 Capture (2026-12-09, P1 ; tirage par le serveur fait le 2026-12-05 avec les chaussures, vérifié sur 100 000 tirages par cas)
-- [ ] T-305 Enclos (niveaux, clôtures, panneau d'amélioration et attribution faits, P1, 2026-12-02 ; sac à dos, pose et retrait, revenu au-dessus des animaux faits, P1, 2026-12-05 ; reste : revenus versés, hors ligne, vente)
+- [ ] T-305 Enclos (niveaux, clôtures, panneau d'amélioration et attribution faits, P1, 2026-12-02 ; sac à dos, pose et retrait, revenu au-dessus des animaux faits, P1, 2026-12-05 ; vente et cadenas faits, P1, 2026-12-09 ; reste : revenus versés, hors ligne)
 - [ ] T-306 Boutique (partie chaussures faite, P1, 2026-12-02 : achat et port au stand ; reste : charges)
 - [ ] T-307 Écrans provisoires
 - [ ] T-308 Simulation et réglage
