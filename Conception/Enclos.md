@@ -7,7 +7,7 @@ La base du joueur : ses animaux y vivent et rapportent des pièces. Voir [[Map]]
 - Cinq enclos côte à côte au spawn, un par joueur : les serveurs sont de 5 joueurs. Chacun reçoit à son arrivée l'enclos libre de plus petit numéro, et le rend en partant.
 - Haut dans le ciel au-dessus de l'enclos, un panneau flottant : l'avatar du joueur dans un rond cerné de noir, son pseudo dessous, puis le revenu par seconde des animaux de l'enclos. Rien au-dessus d'un enclos libre.
 
-Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Fait le 2026-12-05 (P1, avec T-304) : l'animal attrapé est sauvegardé et le panneau montre le revenu par seconde de l'enclos. Fait le 2026-12-05 (P1, demande de KHALDI) : l'animal attrapé va **dans le sac à dos** (barre du bas), d'où le joueur le pose ; chaque animal de l'enclos garde sa place (sauvegardée) et porte au-dessus de lui son revenu par seconde (« $12/s », jaune, visible de tous jusqu'à 90 studs). Reste : revenus versés, hors ligne, vente.
+Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. Fait le 2026-12-05 (P1, avec T-304) : l'animal attrapé est sauvegardé et le panneau montre le revenu par seconde de l'enclos. Fait le 2026-12-05 (P1, demande de KHALDI) : l'animal attrapé va **dans le sac à dos** (barre du bas), d'où le joueur le pose ; chaque animal de l'enclos garde sa place (sauvegardée) et porte au-dessus de lui son revenu par seconde (« $12/s », jaune, visible de tous jusqu'à 90 studs). Fait le 2026-12-09 (P1) : vente, revenus versés chaque seconde, revenus hors ligne. Reste : « Poser les meilleurs ».
 
 ## Sac à dos
 
@@ -21,6 +21,7 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 
 - Chaque animal de l'enclos rapporte son revenu par seconde ([[Animaux]]). Les pièces s'ajoutent automatiquement, sans bouton à toucher.
 - **Hors ligne** : au retour, le joueur reçoit les revenus de son absence, dans la limite de 2 heures (12 heures avec le passe « Repos prolongé », [[Monétisation]]) ; valeurs dans `Config/Animaux`.
+- En jeu depuis le 2026-12-09 (P1, service `Revenus`) : versement toutes les secondes (`Enclos.REVENUS_INTERVALLE`), les centimes gardés d'une seconde à l'autre. Hors ligne : absence = maintenant − dernière sauvegarde du profil, rien sous 60 s (`Enclos.HORS_LIGNE_MIN`) ; pièces versées par le serveur dès l'arrivée, puis écran « Bon retour ! » (durée, montant, plafond s'il a coupé, bouton « SUPER ! », [[HUD]]). Pas encore : passe « Repos prolongé » et « Pièces × 2 » (T-701), bonus de pièces de l'index.
 
 ## Places et niveaux
 

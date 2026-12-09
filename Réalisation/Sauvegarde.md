@@ -12,7 +12,7 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - **File par joueur** : sur un serveur, chargement, sauvegardes et libération d'un même joueur passent une à une (un retour rapide sur le même serveur attend la sauvegarde finale).
 - On ne joue jamais sans ses données : profil illisible ou Roblox injoignable, le joueur est renvoyé avec `Textes.DONNEES_INDISPONIBLES`.
 - Profil plus récent que le code (après un retour en arrière d'une mise à jour) : chargé en lecture seule, jamais réécrit.
-- `derniereSauvegarde` (os.time de la dernière sauvegarde réussie) servira aux revenus hors ligne de l'enclos.
+- `derniereSauvegarde` (os.time de la dernière sauvegarde réussie) sert aux revenus hors ligne de l'enclos (service `Revenus`, 2026-12-09) : absence = maintenant − cette valeur au chargement.
 
 ## Pour les autres services
 
