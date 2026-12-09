@@ -52,7 +52,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-403 Effets des mutations et des tailles (2026-12-02, P2 ; + Émeraude et Diamant proposées)
 - [ ] T-404 Révélation
 - [ ] T-405 Sons de capture et de révélation
-- [ ] T-406 Sons du saut, du squat, de l'interface, musique (sons de la jauge et du squat faits, P2, 2026-12-07 ; ambiance de la plaine et musique du spawn faites, P2, 2026-12-07 ; reste : interface, `squat_bonus`, `retour_spawn`, vraie rafale `anneau_passe`)
+- [ ] T-406 Sons du saut, du squat, de l'interface, musique (sons de la jauge et du squat faits, P2, 2026-12-07 ; ambiance de la plaine et musique du spawn faites, P2, 2026-12-07 ; rafale des anneaux et retour au spawn faits, son de la pastille choisi, P2, 2026-12-09 ; reste : interface (attend T-307), appel de `SquatBonus` par la pastille (T-302))
 - [ ] T-407 Animations du joueur
 - [ ] T-408 Mouvements des animaux
 - [ ] T-409 Charges et cages à squat (60 niveaux), clôtures des niveaux d'enclos manquants
