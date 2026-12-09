@@ -12,12 +12,16 @@
 --     Les animaux de l'enclos sont posés habillés (Util/HabillageAnimal) dans un dossier « Animaux » du Model de
 --     l'enclos, à leur place (x, z dans le repère du sol à sa taille maximale), avec leur revenu au-dessus.
 --     Chaque changement renvoie la liste au joueur (« AnimauxEtat »).
--- Reste pour T-305 : revenus versés, hors ligne, vente.
+--   - Vente (T-305) : « VendreAnimal » vend un animal (sac à dos ou enclos), « VendreTout » tout le sac à dos sauf
+--     les animaux gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. « GarderAnimal » pose ou ôte le
+--     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite ».
+-- Reste pour T-305 : revenus versés, hors ligne.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
+local AnimauxConfig = require(Shared:WaitForChild("Config"):WaitForChild("Animaux"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
@@ -55,6 +59,8 @@ local parJoueur: { [Player]: Fiche } = {}
 local dernierAchat: { [Player]: number } = {}
 local dernierRangement: { [Player]: number } = {}
 local DELAI_RANGEMENT = 0.2 -- s entre deux poses ou retraits d'un même joueur (chaque pose refait l'enclos)
+local derniereVente: { [Player]: number } = {}
+local DELAI_VENTE = 0.15 -- s entre deux ventes (ou deux cadenas) d'un même joueur
 
 local function niveauDe(player: Player?): number
 	local data = player and Donnees.donnees(player)
@@ -284,6 +290,11 @@ end
 
 ---------------------------------------------------------------- Attribution
 
+-- Prix de vente d'un animal, en pièces entières (au moins 1)
+local function prixDe(a: any): number
+	return math.max(1, math.floor(Capture.revenu(a) * AnimauxConfig.VENTE))
+end
+
 -- Envoie au joueur la liste de tous ses animaux (barre du sac à dos, écran Animaux)
 local function envoyerEtat(player: Player)
 	local data = Donnees.donnees(player)
@@ -297,7 +308,9 @@ local function envoyerEtat(player: Player)
 			mutation = a.mutation,
 			taille = a.taille,
 			revenu = Capture.revenu(a),
+			prix = prixDe(a),
 			dansEnclos = a.dansEnclos == true,
+			garde = a.garde == true,
 		}
 	end
 	Remotes.AnimauxEtat:FireClient(player, liste)
@@ -329,6 +342,7 @@ local function liberer(player: Player)
 	parJoueur[player] = nil
 	dernierAchat[player] = nil
 	dernierRangement[player] = nil
+	derniereVente[player] = nil
 	if f then
 		f.proprietaire = nil
 		appliquer(f)
@@ -403,6 +417,96 @@ local function ranger(player: Player, n: unknown, dansEnclos: unknown, position:
 	envoyerEtat(player)
 end
 
+---------------------------------------------------------------- Vente et cadenas
+
+-- Animal n du joueur, s'il est bien de l'espèce attendue (la liste du client peut avoir une vente de retard) ;
+-- sinon renvoie la liste à jour. Limité à une action toutes les DELAI_VENTE secondes.
+local function animalVise(player: Player, n: unknown, espece: unknown): any
+	local data = Donnees.donnees(player)
+	if not (data and parJoueur[player]) then
+		return nil
+	end
+	local maintenant = os.clock()
+	if maintenant - (derniereVente[player] or 0) < DELAI_VENTE then
+		return nil
+	end
+	derniereVente[player] = maintenant
+	local a = type(n) == "number" and data.animaux[n]
+	if not (a and type(espece) == "string" and a.espece == espece) then
+		envoyerEtat(player)
+		return nil
+	end
+	return a
+end
+
+local function crediter(player: Player, montant: number): boolean
+	local ls = player:FindFirstChild("leaderstats")
+	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
+	if not pieces then
+		return false
+	end
+	pieces.Value += montant
+	return true
+end
+
+-- Vend l'animal n (dans le sac à dos ou dans l'enclos), s'il n'est pas gardé
+local function vendre(player: Player, n: unknown, espece: unknown)
+	local a = animalVise(player, n, espece)
+	if not a or a.garde then
+		return
+	end
+	local data = Donnees.donnees(player)
+	local prix = prixDe(a)
+	if not crediter(player, prix) then
+		return
+	end
+	table.remove(data.animaux, n :: number)
+	if a.dansEnclos then
+		poserAnimaux(parJoueur[player])
+	end
+	envoyerEtat(player)
+	Remotes.VenteFaite:FireClient(player, prix, 1)
+end
+
+-- Vend tout le sac à dos, sauf les animaux gardés
+local function vendreTout(player: Player)
+	local data = Donnees.donnees(player)
+	if not (data and parJoueur[player]) then
+		return
+	end
+	local maintenant = os.clock()
+	if maintenant - (derniereVente[player] or 0) < DELAI_VENTE then
+		return
+	end
+	derniereVente[player] = maintenant
+	local gardes, total, nombre = {}, 0, 0
+	for _, a in data.animaux do
+		if a.dansEnclos or a.garde then
+			table.insert(gardes, a)
+		else
+			total += prixDe(a)
+			nombre += 1
+		end
+	end
+	if nombre > 0 and crediter(player, total) then
+		data.animaux = gardes
+		envoyerEtat(player)
+		Remotes.VenteFaite:FireClient(player, total, nombre)
+	end
+end
+
+-- Pose (garde = true) ou ôte le cadenas de l'animal n
+local function garder(player: Player, n: unknown, espece: unknown, garde: unknown)
+	if type(garde) ~= "boolean" then
+		return
+	end
+	local a = animalVise(player, n, espece)
+	if a then
+		a.garde = if garde then true else nil
+		envoyerEtat(player)
+	end
+end
+
 ---------------------------------------------------------------- Pour les autres services
 
 -- Animal attrapé (service Capture) : dans le sac à dos, d'où le joueur le pose dans son enclos
@@ -457,6 +561,9 @@ function Enclos.demarrer()
 		Enclos.ameliorer(player)
 	end)
 	Remotes.RangerAnimal.OnServerEvent:Connect(ranger)
+	Remotes.VendreAnimal.OnServerEvent:Connect(vendre)
+	Remotes.VendreTout.OnServerEvent:Connect(vendreTout)
+	Remotes.GarderAnimal.OnServerEvent:Connect(garder)
 end
 
 return Enclos

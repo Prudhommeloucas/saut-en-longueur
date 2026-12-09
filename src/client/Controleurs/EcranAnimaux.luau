@@ -2,8 +2,10 @@
 -- dans StarterGui (assets/plans/ecran_animaux.luau). S'ouvre et se ferme par le bouton Animaux du HUD, se ferme par
 -- la croix et quand le HUD est caché (mode saut). Les cartes sont clonées depuis ModeleCarte, avec la vue du modèle.
 -- La liste est celle du contrôleur SacADos (envoyée par le serveur) ; « POSER » / « RETIRER » pose l'animal au hasard
--- dans l'enclos ou le remet dans le sac à dos.
--- shortcut: « VENDRE » et « POSER LES MEILLEURS » n'envoient rien encore ; à brancher avec la vente (T-305).
+-- dans l'enclos ou le remet dans le sac à dos. « VENDRE » vend l'animal (deuxième clic « SÛR ? » s'il est rare : dans
+-- l'enclos, secret ou muté) ; le cadenas de la vignette le garde (il ne se vend plus). EcranVente reprend ces cartes
+-- (EcranAnimaux.cartes, EcranAnimaux.brancherVente).
+-- shortcut: « POSER LES MEILLEURS » n'envoie rien encore.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -25,6 +27,9 @@ export type Animal = {
 	couleurMutation: Color3?,
 	couleur: Color3?, -- fond de la vignette et nom (rareté)
 	taille: string?, -- « Grand », « Géant »… (écran de vente)
+	prix: number, -- prix de vente
+	garde: boolean, -- sous cadenas : ne se vend pas
+	rare: boolean, -- vente confirmée par un deuxième clic
 	source: SacADos.Animal?, -- l'animal du serveur, pour les boutons
 }
 
@@ -35,6 +40,95 @@ local liste: ScrollingFrame
 local modele: Frame
 local lblCompteur: TextLabel, lblEnclos: TextLabel, lblSac: TextLabel, lblVide: TextLabel
 local animaux: { Animal } = {}
+
+local OR = Color3.fromHex("#FFC83D")
+local GRIS = Color3.fromHex("#9AA4B2")
+local GRIS_BOUTON = Color3.fromHex("#5A606B")
+local CONFIRMATION = 2.5 -- s pendant lesquelles « SÛR ? » attend le deuxième clic
+
+-- Bouton à deux temps : le premier clic affiche « SÛR ? » (si confirmer), le second appelle action
+function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: boolean, action: () -> ())
+	local libelle = texte.Text
+	local arme = false
+	local jeton = 0
+	bouton.Activated:Connect(function()
+		jeton += 1
+		if confirmer and not arme then
+			arme = true
+			libelle = texte.Text
+			texte.Text = Textes.VENTE_SUR
+			local moi = jeton
+			task.delay(CONFIRMATION, function()
+				if jeton == moi then
+					arme = false
+					if texte.Text == Textes.VENTE_SUR then
+						texte.Text = libelle
+					end
+				end
+			end)
+			return
+		end
+		if texte.Text == Textes.VENTE_SUR then
+			texte.Text = libelle
+		end
+		arme = false
+		action()
+	end)
+end
+
+-- Cadenas fermé (or) ou ouvert (gris, anse levée)
+local function dessinerCadenas(cadenas: GuiObject, garde: boolean)
+	local couleur = if garde then OR else GRIS
+	local anse = cadenas:FindFirstChild("Anse") :: Frame?
+	local corps = cadenas:FindFirstChild("Corps") :: Frame?
+	if anse then
+		local trait = anse:FindFirstChildOfClass("UIStroke")
+		if trait then
+			trait.Color = couleur
+		end
+		anse.Position = if garde then UDim2.fromScale(0.5, 0.56) else UDim2.fromScale(0.62, 0.46)
+	end
+	if corps then
+		corps.BackgroundColor3 = couleur
+	end
+	cadenas.BackgroundTransparency = if garde then 0.1 else 0.45
+end
+
+-- Bouton « VENDRE » et cadenas d'une carte (écran Animaux et écran de vente)
+function EcranAnimaux.brancherVente(c: Frame, a: Animal)
+	local source = a.source
+	local vendre = c:FindFirstChild("Vendre") :: GuiButton?
+	local texte = vendre and vendre:FindFirstChild("Texte") :: TextLabel?
+	local cadenas = c.Vignette:FindFirstChild("Cadenas") :: GuiButton?
+	if cadenas then
+		dessinerCadenas(cadenas, a.garde)
+		cadenas.Visible = source ~= nil
+	end
+	if not (source and vendre and texte) then
+		return
+	end
+	if cadenas then
+		cadenas.Activated:Connect(function()
+			a.garde = not a.garde
+			dessinerCadenas(cadenas, a.garde)
+			SacADos.garder(source, a.garde)
+		end)
+	end
+	if a.garde then
+		texte.Text = Textes.ANIMAUX_GARDE
+		vendre.AutoButtonColor = false
+		vendre.BackgroundColor3 = GRIS_BOUTON
+		local degrade = vendre:FindFirstChildOfClass("UIGradient")
+		if degrade then
+			degrade.Enabled = false
+		end
+		return
+	end
+	texte.Text = Textes.ANIMAUX_VENDRE
+	EcranAnimaux.boutonSur(vendre, texte, a.rare, function()
+		SacADos.vendre(source)
+	end)
+end
 
 local function nombre(attr: string): number
 	local v = player:GetAttribute(attr)
@@ -72,7 +166,7 @@ local function carte(a: Animal, ordre: number)
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Ranger.Texte.Text = if a.dansEnclos then Textes.ANIMAUX_RETIRER else Textes.ANIMAUX_POSER
-	c.Vendre.Texte.Text = Textes.ANIMAUX_VENDRE
+	EcranAnimaux.brancherVente(c, a)
 	local source = a.source
 	if source then
 		local m = Habillage.creer(source.espece, source.mutation, source.taille)
@@ -104,11 +198,14 @@ function EcranAnimaux.remplir(nouveaux: { Animal })
 	majCompteurs()
 end
 
--- Liste du serveur → cartes : nom de l'index, couleur de la rareté, mutation
-local function depuisServeur()
+-- Liste du serveur → cartes : nom de l'index, couleur de la rareté, mutation (seulement le sac à dos si sacSeul)
+function EcranAnimaux.cartes(sacSeul: boolean?): { Animal }
 	local dossier = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animaux")
 	local cartes: { Animal } = {}
 	for _, a in SacADos.liste do
+		if sacSeul and a.dansEnclos then
+			continue
+		end
 		local m = dossier:FindFirstChild(a.espece)
 		local zone, rang = m and m:GetAttribute("Zone"), m and m:GetAttribute("Rang")
 		local rarete = if rang == 0
@@ -125,10 +222,17 @@ local function depuisServeur()
 			couleurMutation = mut and Habillage.couleurMutation(a.mutation),
 			couleur = couleur,
 			taille = Habillage.taille(a.taille).nom,
+			prix = a.prix,
+			garde = a.garde,
+			rare = a.dansEnclos or rang == 0 or a.mutation ~= nil,
 			source = a,
 		})
 	end
-	EcranAnimaux.remplir(cartes)
+	return cartes
+end
+
+local function depuisServeur()
+	EcranAnimaux.remplir(EcranAnimaux.cartes())
 end
 
 local function fermer()

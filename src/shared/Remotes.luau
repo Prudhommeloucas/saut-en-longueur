@@ -59,12 +59,22 @@ local EVENEMENTS = {
 	"ChaussuresEtat",
 	-- joueur → serveur : () panneau au-dessus de sa machine à squat : acheter le niveau de cage suivant (T-302)
 	"AmeliorerCage",
-	-- serveur → joueur : (animaux: { { espece, mutation?, taille?, revenu, dansEnclos } }) tous ses animaux, dans
-	-- l'ordre du profil (la position dans la liste sert d'identifiant à RangerAnimal)
+	-- serveur → joueur : (animaux: { { espece, mutation?, taille?, revenu, prix, dansEnclos, garde } }) tous ses
+	-- animaux, dans l'ordre du profil (la position dans la liste sert d'identifiant à RangerAnimal, VendreAnimal,
+	-- GarderAnimal ; prix : prix de vente)
 	"AnimauxEtat",
 	-- joueur → serveur : (n: number, dansEnclos: boolean, position: Vector3?) poser l'animal n dans son enclos (à cette
 	-- position si elle est sur son sol, sinon au hasard) ou le remettre dans le sac à dos
 	"RangerAnimal",
+	-- joueur → serveur : (n: number, espece: string) vendre l'animal n (refusé s'il est gardé ou n'est pas de
+	-- cette espèce) (T-305)
+	"VendreAnimal",
+	-- joueur → serveur : () vendre tout le sac à dos, sauf les animaux gardés
+	"VendreTout",
+	-- joueur → serveur : (n: number, espece: string, garde: boolean) poser ou ôter le cadenas de l'animal n
+	"GarderAnimal",
+	-- serveur → joueur : (montant: number, nombre: number) vente faite : pièces reçues, animaux vendus
+	"VenteFaite",
 	-- joueur → serveur : () bouton de test « Force » : + Squat.TRICHE_NIVEAUX niveaux de squat (en Studio seulement)
 	"TricheForce",
 }

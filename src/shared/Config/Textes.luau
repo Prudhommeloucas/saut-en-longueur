@@ -94,6 +94,9 @@ return {
 	ANIMAUX_RETIRER = "RETIRER",
 	ANIMAUX_POSER = "POSER",
 	ANIMAUX_VENDRE = "VENDRE",
+	ANIMAUX_GARDE = "GARDÉ", -- bouton de vente d'un animal sous cadenas
+	VENTE_SUR = "SÛR ?", -- deuxième clic demandé avant de vendre un animal rare ou tout le sac
+	VENTE_GAIN = "+$%s", -- monte depuis l'argent du HUD après une vente
 	-- Écran de l'index (EcranIndex)
 	INDEX_INCONNU = "???",
 	INDEX_POURCENT = "(%d%%)",

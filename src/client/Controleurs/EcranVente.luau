@@ -1,9 +1,9 @@
 -- EcranVente : vente des animaux du sac à dos au stand de vente (HUD.md, Enclos.md). L'écran est construit dans
 -- StarterGui (assets/plans/ecran_vente.luau). S'ouvre en marchant sur l'anneau du stand (tag StandVente) et se ferme
--- en le quittant, à la croix ou en mode saut. Cartes clonées depuis ModeleCarte, triées par prix ; vue vide tant que
--- les modèles des animaux ne sont pas finis.
--- shortcut: la liste vient d'EcranVente.remplir et « VENDRE » / « Vendre tout » n'envoient rien ; à brancher avec la
--- vente côté serveur (T-305), avec le verrou des animaux à garder (Enclos.md).
+-- en le quittant, à la croix ou en mode saut. Cartes clonées depuis ModeleCarte, triées par prix, avec la vue du
+-- modèle. Liste : le sac à dos du contrôleur SacADos, mise à jour à chaque envoi du serveur (T-305).
+-- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente). « Vendre tout (n) » vend le sac
+-- sauf les animaux gardés, après un deuxième clic « SÛR ? » ; la valeur affichée ne compte pas les animaux gardés.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,8 +13,10 @@ local Config = Shared:WaitForChild("Config")
 local AnimauxConfig = require(Config:WaitForChild("Animaux"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
+local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local EcranAnimaux = require(script.Parent.EcranAnimaux)
+local SacADos = require(script.Parent.SacADos)
 
 local joueur = Players.LocalPlayer
 
@@ -24,9 +26,10 @@ local gui: ScreenGui
 local cadre: Frame
 local liste: ScrollingFrame
 local animaux: { EcranAnimaux.Animal } = {}
+local aVendre = 0 -- animaux que « Vendre tout » vendrait
 
 local function prix(a: EcranAnimaux.Animal): number
-	return a.revenu * AnimauxConfig.VENTE
+	return a.prix or a.revenu * AnimauxConfig.VENTE
 end
 
 local function carte(a: EcranAnimaux.Animal, ordre: number)
@@ -44,7 +47,15 @@ local function carte(a: EcranAnimaux.Animal, ordre: number)
 	c.Taille.Text = if a.taille then string.upper(a.taille) else ""
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Prix.Text = "$" .. Nombres.abreger(prix(a))
-	c.Vendre.Texte.Text = Textes.ANIMAUX_VENDRE
+	EcranAnimaux.brancherVente(c, a)
+	local source = a.source
+	if source then
+		local m = Habillage.creer(source.espece, source.mutation, source.taille)
+		local vue = c.Vignette:FindFirstChild("Vue")
+		if m and vue and vue:IsA("ViewportFrame") then
+			Interface.vue(vue, m, 0.9)
+		end
+	end
 	c.Parent = liste
 end
 
@@ -60,12 +71,16 @@ function EcranVente.remplir(sac: { EcranAnimaux.Animal })
 		end
 	end
 	local total = 0
+	aVendre = 0
 	for i, a in animaux do
 		carte(a, i)
-		total += prix(a)
+		if not a.garde then
+			total += prix(a)
+			aVendre += 1
+		end
 	end
 	cadre.Valeur.Montant.Text = "$" .. Nombres.abreger(total)
-	cadre.Valeur.VendreTout.Texte.Text = string.format(Textes.VENTE_TOUT, #animaux)
+	cadre.Valeur.VendreTout.Texte.Text = string.format(Textes.VENTE_TOUT, aVendre)
 	liste.TitreSac.Text = string.format(Textes.ANIMAUX_SAC, #animaux)
 	liste.Vide.Visible = #animaux == 0
 end
@@ -91,7 +106,16 @@ function EcranVente.demarrer()
 	cadre = groupe:WaitForChild("Cadre") :: Frame
 	cadre:WaitForChild("ModeleCarte")
 	liste = cadre:WaitForChild("Liste") :: ScrollingFrame
-	EcranVente.remplir({})
+	EcranVente.remplir(EcranAnimaux.cartes(true))
+	SacADos.surChangement(function()
+		EcranVente.remplir(EcranAnimaux.cartes(true))
+	end)
+	local tout = cadre.Valeur.VendreTout
+	EcranAnimaux.boutonSur(tout, tout.Texte, true, function()
+		if aVendre > 0 then
+			SacADos.vendreTout()
+		end
+	end)
 
 	local ouvertParAnneau = false
 	local fermeSurAnneau = false -- fermé par la croix sans quitter l'anneau : ne pas le rouvrir

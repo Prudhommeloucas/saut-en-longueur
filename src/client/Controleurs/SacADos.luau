@@ -6,9 +6,12 @@
 --     seconde en haut, mutation en bas (étiquettes ajoutées ici, les cases du plan n'ont que la touche).
 --   - Clic sur une case (ou touche 1 à 0) : l'animal est pris ; un fantôme suit la souris sur le sol de son enclos ;
 --     un clic sur ce sol l'y pose (« RangerAnimal »). Recliquer la case, ou Échap, le relâche.
+--   - Vente et cadenas (T-305) : SacADos.vendre, SacADos.vendreTout, SacADos.garder ; à chaque vente faite
+--     (« VenteFaite ») : son de caisse et « +$… » qui monte depuis l'argent du HUD.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -18,6 +21,7 @@ local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Audio = require(script.Parent:WaitForChild("Audio"))
 
 local player = Players.LocalPlayer
 
@@ -27,7 +31,9 @@ export type Animal = {
 	mutation: string?,
 	taille: string?,
 	revenu: number,
+	prix: number, -- prix de vente
 	dansEnclos: boolean,
+	garde: boolean, -- sous cadenas : ne se vend pas
 }
 
 local SacADos = {}
@@ -202,6 +208,53 @@ function SacADos.ranger(a: Animal, dansEnclos: boolean, position: Vector3?)
 	Remotes.RangerAnimal:FireServer(a.n, dansEnclos, position)
 end
 
+-- Vend l'animal (refusé par le serveur s'il est gardé)
+function SacADos.vendre(a: Animal)
+	Remotes.VendreAnimal:FireServer(a.n, a.espece)
+end
+
+-- Vend tout le sac à dos sauf les animaux gardés
+function SacADos.vendreTout()
+	Remotes.VendreTout:FireServer()
+end
+
+-- Pose (garde = true) ou ôte le cadenas
+function SacADos.garder(a: Animal, garde: boolean)
+	Remotes.GarderAnimal:FireServer(a.n, a.espece, garde)
+end
+
+-- « +$… » qui monte depuis l'argent du HUD et s'efface
+local function gain(montant: number)
+	local hud = Interface.ecran("HudPrincipal")
+	local valeurs = hud:FindFirstChild("Valeurs")
+	local argent = valeurs and valeurs:FindFirstChild("Argent")
+	local ancre = argent and argent:FindFirstChild("Valeur")
+	if not (ancre and ancre:IsA("GuiObject")) then
+		return
+	end
+	local t = Instance.new("TextLabel")
+	t.Name = "GainVente"
+	t.BackgroundTransparency = 1
+	t.AnchorPoint = Vector2.new(0, 1)
+	t.Size = UDim2.fromOffset(240, 40)
+	t.Position = UDim2.fromOffset(ancre.AbsolutePosition.X, ancre.AbsolutePosition.Y)
+	t.Font = POLICE
+	t.TextSize = 34
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.TextColor3 = Color3.fromHex("#7CFC5A")
+	t.TextStrokeTransparency = 0
+	t.Text = string.format(Textes.VENTE_GAIN, Nombres.abreger(montant))
+	t.ZIndex = 10
+	t.Parent = hud
+	local info = TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(t, info, {
+		Position = t.Position - UDim2.fromOffset(0, 70),
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	}):Play()
+	task.delay(1.3, t.Destroy, t)
+end
+
 function SacADos.demarrer()
 	local ecran = Interface.ecran("BarreSacADos")
 	local barre = ecran:WaitForChild("Barre")
@@ -242,6 +295,11 @@ function SacADos.demarrer()
 		for _, fn in ecouteurs do
 			task.spawn(fn)
 		end
+	end)
+
+	Remotes.VenteFaite.OnClientEvent:Connect(function(montant: number)
+		Audio.jouer("AchatCage")
+		gain(montant)
 	end)
 
 	UserInputService.InputBegan:Connect(function(input, traite)

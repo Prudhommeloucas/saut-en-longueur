@@ -47,8 +47,8 @@ Donnees.MODELE = {
 	chaussures = { possede = { Chaussons = true }, porte = "Chaussons" },
 	-- T-302 : niveau de squat, sueur dans la barre du niveau en cours, niveau de la cage à squat (Config/Squat)
 	squat = { niveau = 1, sueur = 0, cage = 1 },
-	-- T-304, T-305 : animaux attrapés, dans l'ordre de capture : { espece, mutation?, taille?, dansEnclos, x?, z? }
-	-- (x, z : place dans l'enclos, repère du Sol à sa taille maximale)
+	-- T-304, T-305 : animaux attrapés, dans l'ordre de capture : { espece, mutation?, taille?, dansEnclos, x?, z?,
+	-- garde? } (x, z : place dans l'enclos, repère du Sol à sa taille maximale ; garde : sous cadenas, ne se vend pas)
 	animaux = {},
 }
 
