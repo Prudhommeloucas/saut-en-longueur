@@ -40,6 +40,10 @@
 -- T-204 (2026-12-05) : couloir allongé à 20 zones, biomes 11 à 20 de D-39 (fantaisie permise, D-29).
 -- Mode « zones seules » (ZONES_SEULES) : ne reconstruit que le sol, les murs et les sous-zones des zones
 -- demandées, dans leur dossier existant, sans toucher au reste de la map ni à leur dossier Decor.
+--
+-- Spawn moins profond (2026-12-09, demande de KHALDI) : le mur du fond (ouest) avance de 30 vers l'aire de saut
+-- (X_FOND) ; enclos, postes de squat et stands de chaussures avancent d'autant, le point d'apparition et le
+-- retour passent à 15 de l'aire de saut ; ils deviennent invisibles (plus de plaque blanche). Couloir inchangé.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -53,7 +57,8 @@ local NB_ZONES = 20
 -- nil : toute la map est reconstruite. { de, a } : seules ces zones le sont (ex. { 10, 20 } pour T-204 :
 -- la zone 10 perd son mur du fond, les zones 11 à 20 sont ajoutées).
 local ZONES_SEULES = nil
-local L_SPAWN = 150 -- longueur du spawn (en X, le long du couloir)
+local L_SPAWN = 150 -- bord +X du spawn (aire de saut), en X, le long du couloir
+local X_FOND = 30 -- mur du fond du spawn (ouest) : le spawn va de X_FOND à L_SPAWN (120 de profondeur)
 local W_SPAWN = 300 -- largeur du spawn (en Z, le long des enclos)
 local AIRE = 10 -- longueur de l'aire de saut, entre le bord du spawn (X = L_SPAWN) et le couloir
 local X_COULOIR = L_SPAWN + AIRE -- début du couloir
@@ -64,8 +69,8 @@ local Z_COULOIR = (W_SPAWN - LARGEUR) / 2 -- bord -Z du sol du couloir (couloir 
 local ENCLOS_X, ENCLOS_Z = 60, 52 -- taille d'un enclos
 local MARGE_X, MARGE_Z = 8, 6 -- du bord du spawn au premier enclos
 local ECART = 7 -- entre deux enclos
-local X_POSTES = MARGE_X + ENCLOS_X + 6 -- postes de squat et stands de chaussures, devant les enclos
-local CENTRE_SPAWN = Vector3.new(L_SPAWN - 30, 0, W_SPAWN / 2) -- point d'apparition et retour (X, Z)
+local X_POSTES = X_FOND + MARGE_X + ENCLOS_X + 6 -- postes de squat et stands de chaussures, devant les enclos
+local CENTRE_SPAWN = Vector3.new(L_SPAWN - 15, 0, W_SPAWN / 2) -- point d'apparition et retour (X, Z)
 local BANDE = 2 -- bande blanc sablé au début de chaque sous-zone
 local MARCHE = 2 -- chaque zone est 2 studs plus bas que la précédente
 local EPAISSEUR_SOL = 4 -- sous le sol, la dalle descend encore d'une marche pour cacher le vide
@@ -316,7 +321,7 @@ if not ZONES_SEULES then
 	local plaine = BIOMES[1]
 	local cA, cB, cM, cS, cMB, cSB = couleurs(plaine)
 
-	local sol = boite(spawn, "Sol", 0, L_SPAWN, 0, Y_SPAWN, 0, W_SPAWN, cA)
+	local sol = boite(spawn, "Sol", X_FOND, L_SPAWN, 0, Y_SPAWN, 0, W_SPAWN, cA)
 	damier(sol, cB, { Enum.NormalId.Top })
 
 	-- Mêmes hauteurs que les murs de la zone 1 (sol à y = 0) : ils se raccordent au couloir
@@ -325,9 +330,10 @@ if not ZONES_SEULES then
 	local c = { cM, cS, cMB, cSB }
 	local yE, yH = H_ETAGE, 2 * H_ETAGE
 	local L, W = L_SPAWN, W_SPAWN
-	mur(murs, "MurNord", "X", -e, L + e, -e, L + e, 0, -1, 0, yE, yH, c)
-	mur(murs, "MurSud", "X", -e, L + e, -e, L + e, W, 1, 0, yE, yH, c)
-	mur(murs, "MurOuest", "Z", 0, W, -RECUL, W + RECUL, 0, -1, 0, yE, yH, c)
+	local F = X_FOND
+	mur(murs, "MurNord", "X", F - e, L + e, F - e, L + e, 0, -1, 0, yE, yH, c)
+	mur(murs, "MurSud", "X", F - e, L + e, F - e, L + e, W, 1, 0, yE, yH, c)
+	mur(murs, "MurOuest", "Z", 0, W, -RECUL, W + RECUL, F, -1, 0, yE, yH, c)
 	-- Les murs est s'arrêtent là où commencent ceux du couloir, qui partent du bord du spawn (x = L)
 	mur(murs, "MurEst1", "Z", 0, Z_COULOIR - e, -RECUL, Z_COULOIR - e, L, 1, 0, yE, yH, c)
 	mur(murs, "MurEst2", "Z", Z_COULOIR + LARGEUR + e, W, Z_COULOIR + LARGEUR + e, W + RECUL, L, 1, 0, yE, yH, c)
@@ -339,6 +345,8 @@ if not ZONES_SEULES then
 	-- Centré sur le retour, posé dessus
 	sl.CFrame = CFrame.new(CENTRE_SPAWN + Vector3.new(0, Y_SPAWN + 0.4 + 0.5, 0) + DECALAGE)
 	sl.Color = BLANC
+	sl.Transparency = 1 -- invisible : le joueur apparaît sur le sol du spawn, sans plaque
+	sl.CanCollide = false
 	sl.TopSurface = Enum.SurfaceType.Studs
 	sl.Neutral = true
 	sl.Duration = 0
@@ -346,6 +354,8 @@ if not ZONES_SEULES then
 
 	local retour =
 		bloc(spawn, "RetourSpawn", CENTRE_SPAWN.X - 8, CENTRE_SPAWN.Z - 8, 16, 16, Y_SPAWN, 0.4, rgb("#ffe0b0"))
+	retour.Transparency = 1 -- repère du code seulement
+	retour.CanCollide = false
 	taguer(retour, "RetourSpawn")
 
 	-- Aire de saut au niveau du spawn, dans l'ouverture du mur, sur un socle
@@ -365,7 +375,7 @@ if not ZONES_SEULES then
 	local cBois = PAL.boisCloture
 	local Y = Y_SPAWN
 	for n = 1, 5 do
-		local x, z = MARGE_X, MARGE_Z + (ENCLOS_Z + ECART) * (n - 1)
+		local x, z = X_FOND + MARGE_X, MARGE_Z + (ENCLOS_Z + ECART) * (n - 1)
 		local EX, EZ = ENCLOS_X, ENCLOS_Z
 		local e = Instance.new("Model")
 		e.Name = "Enclos" .. n

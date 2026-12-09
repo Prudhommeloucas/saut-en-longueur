@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local EffetsConfig = require(Config:WaitForChild("Effets"))
+local PersonnageConfig = require(Config:WaitForChild("Personnage"))
 local Effets = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Effets"))
 local Donnees = require(script.Parent.Donnees)
 
@@ -137,6 +138,7 @@ local function surPersonnage(player: Player, char: Model)
 		return
 	end
 	hum.UseJumpPower = true
+	hum.WalkSpeed = PersonnageConfig.VITESSE_MARCHE
 	char:WaitForChild("HumanoidRootPart", 10)
 	task.wait(0.5) -- laisse le temps aux membres d'arriver
 	while not Donnees.estCharge(player) and player.Parent do
