@@ -25,4 +25,11 @@ Enclos.PANNEAU_LARGEUR = 12 -- largeur de ce panneau, en studs
 Enclos.DELAI_ACHAT = 0.5 -- secondes entre deux améliorations d'un même joueur
 Enclos.MARGE_ANIMAUX = 6 -- studs gardés libres entre les animaux posés et le bord du sol (clôture)
 
+-- Revenus (service Revenus) : le revenu par seconde de l'enclos est versé toutes les REVENUS_INTERVALLE secondes.
+-- Hors ligne : rien n'est versé ni montré pour une absence plus courte que HORS_LIGNE_MIN secondes ; l'écran
+-- « Bon retour » s'ouvre HORS_LIGNE_DELAI secondes après l'arrivée. Plafond d'absence : Config/Animaux.
+Enclos.REVENUS_INTERVALLE = 1
+Enclos.HORS_LIGNE_MIN = 60
+Enclos.HORS_LIGNE_DELAI = 2
+
 return Enclos

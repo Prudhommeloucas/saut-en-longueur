@@ -117,6 +117,15 @@ return {
 	BOUTIQUE_VALEUR_SAUTS = "+%s sauts",
 	-- Écran de vente (EcranVente)
 	VENTE_TOUT = "Vendre tout (%d)",
+	-- Écran du retour (HorsLigne)
+	HORS_LIGNE_ABSENCE = "Tu étais absent %s", -- durée de l'absence
+	HORS_LIGNE_TITRE = "Tes animaux ont rapporté",
+	HORS_LIGNE_MONTANT = "+$%s",
+	HORS_LIGNE_PLAFOND = "Gains limités à %s d'absence",
+	DUREE_MIN = "%d min",
+	DUREE_H = "%d h %02d",
+	DUREE_H_PILE = "%d h",
+	DUREE_J = "%d j %d h",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
 }

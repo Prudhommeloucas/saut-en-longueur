@@ -78,6 +78,9 @@ local EVENEMENTS = {
 	-- serveur → joueurs : (espece: string, mutation: string?, taille: string?, pivot: CFrame) un animal posé dans un
 	-- enclos vient d'être vendu, à cet endroit : chaque joueur joue sa dislocation (EffetsVente)
 	"AnimalVendu",
+	-- serveur → joueur : (montant: number, absence: number, plafond: number) au retour, pièces déjà versées pour les
+	-- revenus de l'enclos pendant l'absence (secondes ; plafond : absence maximale payée) (T-305, écran HorsLigne)
+	"RevenusHorsLigne",
 	-- joueur → serveur : () bouton de test « Force » : + Squat.TRICHE_NIVEAUX niveaux de squat (en Studio seulement)
 	"TricheForce",
 }

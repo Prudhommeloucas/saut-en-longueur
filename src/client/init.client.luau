@@ -11,6 +11,7 @@ local ORDRE = {
 	"PanneauPuissance", -- réglage de la puissance, ouvert par le bouton Regler du HUD
 	"EffetsVente", -- animal vendu : tampon « VENDU » sur sa carte, dislocation dans l'enclos
 	"EcranAnimaux", -- enclos et sac à dos, ouvert par le bouton Animaux du HUD
+	"HorsLigne", -- écran « Bon retour ! » : revenus de l'enclos pendant l'absence
 	"EcranIndex", -- index des animaux, ouvert par le bouton Index du HUD
 	"EcranBoutique", -- boutique en Robux, ouverte par le bouton Boutique du HUD
 	"EcranVente", -- vente des animaux, ouvert sur l'anneau du stand de vente
