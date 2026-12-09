@@ -1,5 +1,6 @@
 -- Capture (T-304) : le serveur tire l'animal attrapé à l'atterrissage, en trois tirages indépendants (espèce, mutation,
--- taille ; Conception/Animaux.md), avec les chaussures portées, et note l'espèce à l'index ; le service Saut confie
+-- taille ; Conception/Animaux.md), les chaussures portées n'aidant que la mutation et la taille (D-41), et note
+-- l'espèce à l'index ; le service Saut confie
 -- ensuite l'animal à l'enclos (Enclos.ajouter). Les espèces sont lues sur les modèles d'Assets.Animaux
 -- (attributs Zone et Rang ; rang 0 = secret de la sous-zone 3).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -7,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local AnimauxConfig = require(Config:WaitForChild("Animaux"))
+local ChaussuresConfig = require(Config:WaitForChild("Chaussures"))
 local Mutations = require(Config:WaitForChild("Mutations"))
 local Tailles = require(Config:WaitForChild("Tailles"))
 local Donnees = require(script.Parent.Donnees)
@@ -32,11 +34,11 @@ local function lireEspeces()
 	end
 end
 
--- Une au plus, tirée d'un seul nombre : chaque entrée garde exactement sa chance
-local function parmi(liste: { { id: string, chance: number } }, rnd: Random): string?
+-- Une au plus, tirée d'un seul nombre : chaque entrée garde exactement sa chance (× bonus des chaussures)
+local function parmi(liste: { { id: string, chance: number } }, bonus: number, rnd: Random): string?
 	local x = rnd:NextNumber()
 	for i = #liste, 1, -1 do -- de la plus rare à la plus commune
-		x -= liste[i].chance
+		x -= liste[i].chance * bonus
 		if x < 0 then
 			return liste[i].id
 		end
@@ -45,6 +47,8 @@ local function parmi(liste: { { id: string, chance: number } }, rnd: Random): st
 end
 
 -- Tirage pur (testable) : sous-zone `sous` de la zone `zone`, paire de chaussures n° `paire`. nil : rien d'attrapé.
+-- L'espèce ne dépend que de la sous-zone (chances de base) ; les chaussures augmentent seulement les chances de
+-- mutation et de taille (D-41, Config/Chaussures.bonus).
 function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random): Animal?
 	local liste = especes[zone]
 	local rangs = AnimauxConfig.RANGS[sous]
@@ -52,38 +56,32 @@ function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random): 
 		return nil
 	end
 	local premier = PREMIER_RANG[sous]
-	local retard = 3 * (zone - 1) + sous - paire
 	local espece: string?
-	if retard > 0 then
-		-- chaussures en retard : seulement le plus commun, et pas toujours
-		if rnd:NextNumber() >= (AnimauxConfig.CAPTURE_RETARD[retard] or AnimauxConfig.CAPTURE_RETARD_MAX) then
-			return nil
-		end
-		espece = liste[premier]
+	if sous == 3 and liste[0] and rnd:NextNumber() < AnimauxConfig.SECRET.chance then
+		espece = liste[0]
 	else
-		local bonus = AnimauxConfig.BONUS_CHANCE_PAIRE ^ math.min(-retard, AnimauxConfig.BONUS_PAIRES_MAX)
-		if sous == 3 and liste[0] and rnd:NextNumber() < AnimauxConfig.SECRET.chance * bonus then
-			espece = liste[0]
-		else
-			local poids, total = {}, 0
-			for k, r in rangs do
-				poids[k] = r.chance * (if k > 1 then bonus else 1)
-				total += poids[k]
-			end
-			local x = rnd:NextNumber() * total
-			for k, p in poids do
-				x -= p
-				if x < 0 or k == #poids then
-					espece = liste[premier + k - 1]
-					break
-				end
+		local total = 0
+		for _, r in rangs do
+			total += r.chance
+		end
+		local x = rnd:NextNumber() * total
+		for k, r in rangs do
+			x -= r.chance
+			if x < 0 or k == #rangs then
+				espece = liste[premier + k - 1]
+				break
 			end
 		end
 	end
 	if not espece then
 		return nil
 	end
-	return { espece = espece, mutation = parmi(Mutations.LISTE, rnd), taille = parmi(Tailles.LISTE, rnd) }
+	local bonus = ChaussuresConfig.bonus(paire)
+	return {
+		espece = espece,
+		mutation = parmi(Mutations.LISTE, bonus, rnd),
+		taille = parmi(Tailles.LISTE, bonus, rnd),
+	}
 end
 
 -- Revenu par seconde d'un animal : espèce × mutation × taille (0 si l'espèce est inconnue)

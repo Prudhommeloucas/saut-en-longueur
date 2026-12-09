@@ -19,17 +19,8 @@ Animaux.RANGS = {
 -- Secret de la sous-zone 3 de chaque zone : tiré avant les autres, avec cette chance
 Animaux.SECRET = { valeur = 100, chance = 0.001 }
 
--- Chaussures en retard sur la sous-zone d'atterrissage (paire de la sous-zone − paire portée) : chance d'attraper
--- quelque chose, et seulement l'animal le plus commun. Au-delà de la table : CAPTURE_RETARD_MAX (rien).
--- Ces chances sont choisies pour que viser plus loin que ses chaussures rapporte toujours moins que viser sa
--- propre sous-zone : 0,5 × 2,45 et 0,2 × 2,45² restent sous 1,4, la valeur moyenne d'une capture.
-Animaux.CAPTURE_RETARD = { [1] = 0.5, [2] = 0.2 }
-Animaux.CAPTURE_RETARD_MAX = 0
-
--- Chaussures en avance : chaque paire au-delà de celle de la sous-zone multiplie les chances des animaux autres
--- que le plus commun (et du secret) par BONUS_CHANCE_PAIRE, pour BONUS_PAIRES_MAX paires au plus.
-Animaux.BONUS_CHANCE_PAIRE = 1.25
-Animaux.BONUS_PAIRES_MAX = 3
+-- Les chaussures ne changent plus l'espèce attrapée (D-41) : seulement les chances de mutation et de taille
+-- (Config/Chaussures.BONUS_PAIRE).
 
 -- Taille des modèles selon la zone (choix de KHALDI, 2026-12-04) : plus la zone est loin, plus ses animaux sont
 -- grands, sans compter les tailles tirées (Config/Tailles). Échelle posée par Model:ScaleTo(echelle(zone) × taille).

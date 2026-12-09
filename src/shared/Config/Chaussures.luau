@@ -1,6 +1,6 @@
 -- Chaussures (T-306, partie chaussures) : les paires vendues au stand de chaussures de son enclos.
--- Voir Conception/Chaussures.md. Une paire par sous-zone, dans l'ordre : la paire n est « faite pour » la
--- sous-zone ((n − 1) mod 3) + 1 de la zone ⌈n / 3⌉. Le modèle porté est ReplicatedStorage.Assets.Chaussures.<id>.
+-- Voir Conception/Chaussures.md. Soixante paires, de plus en plus chères ; chacune augmente les chances de mutation et
+-- de taille de l'animal attrapé (BONUS_PAIRE). Le modèle porté est ReplicatedStorage.Assets.Chaussures.<id>.
 -- Seules les paires qui ont un modèle sont dans la liste ; les suivantes s'ajoutent avec leur modèle.
 local Chaussures = {}
 
@@ -139,9 +139,15 @@ for i, p in Chaussures.PAIRES do
 	Chaussures.PARID[p.id] = p
 end
 
--- Zone et sous-zone pour lesquelles la paire n° numero est faite
-function Chaussures.sousZone(numero: number): (number, number)
-	return math.ceil(numero / 3), (numero - 1) % 3 + 1
+-- Effet sur la capture (choix de Loucas, 2026-12-09, D-41) : les chaussures ne décident plus des animaux qu'on peut
+-- attraper (partout, ceux de la sous-zone d'atterrissage, chances de base). Chaque paire au-delà de la première
+-- augmente de BONUS_PAIRE les chances de mutation et de taille : × (1 + BONUS_PAIRE × (n − 1)) pour la paire n
+-- (× 3,95 pour la 60e, et les chances totales restent sous 100 %).
+Chaussures.BONUS_PAIRE = 0.05
+
+-- Multiplicateur des chances de mutation et de taille avec la paire n° numero
+function Chaussures.bonus(numero: number): number
+	return 1 + Chaussures.BONUS_PAIRE * (math.max(numero, 1) - 1)
 end
 
 return Chaussures

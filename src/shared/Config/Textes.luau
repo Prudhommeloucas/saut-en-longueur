@@ -64,9 +64,10 @@ return {
 	CAGE_MAX = "MAX",
 	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
-	CAPTURE_RATEE = "Tes chaussures ne tiennent pas : rien attrapé !", -- chaussures en retard sur la sous-zone (T-304)
+	CAPTURE_RATEE = "Rien à attraper ici !", -- atterrissage hors des sous-zones (T-304 ; plus de lien avec les chaussures, D-41)
 	CHAUSSURES_TITRE = "CHAUSSURES", -- écran du stand de chaussures (T-306)
-	CHAUSSURES_ZONE = "Zone %d-%d",
+	CHAUSSURES_BONUS = "Mutation/taille ×%s", -- bonus de la paire sur les chances de l'animal attrapé (D-41)
+	CHAUSSURES_SANS_BONUS = "Sans bonus",
 	CHAUSSURES_PRIX = "%s",
 	CHAUSSURES_GRATUIT = "GRATUIT",
 	CHAUSSURES_PORTER = "PORTER",

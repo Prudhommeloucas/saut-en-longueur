@@ -3,7 +3,7 @@
 --   - Marcher sur l'anneau de son stand ouvre l'écran « EcranChaussures » ; en sortir le ferme. La croix le ferme
 --     aussi, et il ne se rouvre qu'après être sorti de l'anneau.
 --   - L'écran est une rangée de cartes qui défile, une par paire (Config/Chaussures) : modèle qui tourne, nom,
---     rareté, sous-zone visée, et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
+--     rareté, bonus de mutation et de taille (D-41), et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
 --     Écran provisoire construit par le code (T-307) : le style des écrans reste à faire (T-501).
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
@@ -174,10 +174,13 @@ local function nouvelleCarte(liste: ScrollingFrame, paire: Config.Paire, numero:
 	nom.TextStrokeTransparency = 1 -- sombre sur fond blanc, sans contour
 	nom.Text = paire.nom
 	texte(cadre, "Rarete", UDim2.fromOffset(6, 124), UDim2.fromOffset(128, 16), couleur).Text = paire.rarete
-	local zone, sous = Config.sousZone(numero)
-	local lblZone = texte(cadre, "Zone", UDim2.fromOffset(6, 140), UDim2.fromOffset(128, 14), SOMBRE)
-	lblZone.TextStrokeTransparency = 1
-	lblZone.Text = string.format(Textes.CHAUSSURES_ZONE, zone, sous)
+	-- Bonus de la paire sur les chances de mutation et de taille (D-41)
+	local bonus = Config.bonus(numero)
+	local lblBonus = texte(cadre, "Bonus", UDim2.fromOffset(6, 140), UDim2.fromOffset(128, 14), SOMBRE)
+	lblBonus.TextStrokeTransparency = 1
+	lblBonus.Text = if bonus <= 1
+		then Textes.CHAUSSURES_SANS_BONUS
+		else string.format(Textes.CHAUSSURES_BONUS, (string.gsub(string.format("%.2f", bonus), "%.", ",")))
 
 	local bouton = Instance.new("TextButton")
 	bouton.Name = "Bouton"

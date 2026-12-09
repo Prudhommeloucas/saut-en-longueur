@@ -1,27 +1,19 @@
 # Chaussures
 
-Les chaussures remplacent la nourriture et les arcs des références : elles décident des animaux qu'on peut attraper, pas de la distance. Voir [[Animaux]] et [[Économie]].
+Les chaussures remplacent la nourriture et les arcs des références : elles rendent plus précieux l'animal attrapé (mutation et taille), sans décider de l'espèce ni de la distance (D-41). Voir [[Animaux]] et [[Économie]].
 
 ## Principe
 
 - Achetées en pièces au **stand de chaussures de son enclos**, visible de lui seul ([[Map]]). Le joueur en porte une paire ; une paire achetée est portée tout de suite, et on peut remettre une autre paire possédée.
 - Fenêtre du stand : une rangée de cartes qui défile, une par paire, avec son nom, sa rareté, son modèle, la sous-zone visée et un gros bouton « Acheter » (avec le prix) ou « Porter » ([[HUD]]).
-- **Une paire par sous-zone** : trois paires par zone, soixante pour vingt zones (D-28). La paire n° 4 est « faite pour » la sous-zone 1 de la zone 2, et ainsi de suite.
+- **Soixante paires** (D-28), de plus en plus chères, chacune un peu plus forte que la précédente ; elles ne sont plus « faites pour » une sous-zone (D-41).
 - La première paire est gratuite.
 
 ## Effet sur le tirage
 
-Dans une sous-zone, le tirage se fait entre ses animaux (trois, deux ou trois, [[Animaux]]) :
+Depuis D-41 (2026-12-09, Loucas), les chaussures n'ont **plus de lien avec les zones** : où qu'on atterrisse, on attrape un animal de la sous-zone, aux chances de base ([[Animaux]]). Une paire augmente seulement les **chances de mutation et de taille** de l'animal attrapé : × (1 + 0,05 × (n − 1)) pour la paire n (`Config/Chaussures.BONUS_PAIRE`), soit × 1,05 pour la deuxième, × 1,5 pour la onzième, × 3,95 pour la soixantième. La carte du stand affiche ce bonus (« Mutation/taille × 1,25 ») à la place de la sous-zone visée.
 
-| Chaussures portées | Animaux possibles dans la sous-zone |
-| --- | --- |
-| Une paire de retard | Seulement le plus commun, une fois sur deux |
-| Deux paires de retard | Seulement le plus commun, une fois sur cinq |
-| Trois paires de retard ou plus | Rien : « Tes chaussures ne tiennent pas ! » |
-| La paire de la sous-zone | Tous, chances de base |
-| Une paire plus loin | Tous ; chances des plus rares et du secret × 1,25 par paire d'avance, trois paires au plus (× 1,95) |
-
-Atterrir loin ne suffit donc pas : il faut aussi les bonnes chaussures. C'est le moteur d'achat principal. Le sélecteur de puissance permet de viser la sous-zone de ses meilleures chaussures ([[Saut]]).
+Pour aller plus loin, il faut donc sauter plus loin ; les chaussures rendent les animaux attrapés plus précieux. Valeur de départ, à régler ([[Économie]]).
 
 ## Apparence
 
