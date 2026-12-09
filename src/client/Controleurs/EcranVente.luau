@@ -1,9 +1,11 @@
--- EcranVente : vente des animaux du sac à dos au stand de vente (HUD.md, Enclos.md). L'écran est construit dans
--- StarterGui (assets/plans/ecran_vente.luau). S'ouvre en marchant sur l'anneau du stand (tag StandVente) et se ferme
--- en le quittant, à la croix ou en mode saut. Cartes clonées depuis ModeleCarte, triées par prix, avec la vue du
--- modèle. Liste : le sac à dos du contrôleur SacADos, mise à jour à chaque envoi du serveur (T-305).
--- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente). « Vendre tout (n) » vend le sac
--- sauf les animaux gardés, après un deuxième clic « SÛR ? » ; la valeur affichée ne compte pas les animaux gardés.
+-- EcranVente : le menu du marchand, au stand de vente (HUD.md, Enclos.md). L'écran est construit dans StarterGui
+-- (assets/plans/ecran_vente.luau). S'ouvre en marchant sur l'anneau du stand (tag StandVente) et se ferme en le
+-- quittant, à la croix ou en mode saut. Cartes clonées depuis ModeleCarte, avec la vue du modèle.
+-- Liste : tous les animaux du joueur (contrôleur SacADos, mise à jour à chaque envoi du serveur), ceux de l'enclos
+-- d'abord (titre TitreEnclos, caché s'il n'y en a pas), puis le sac à dos (TitreSac), chacun du plus cher au moins cher.
+-- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente ; « SÛR ? » pour un animal de
+-- l'enclos). « Vendre tout (n) » ne vend que le sac à dos, sauf les animaux gardés, après un deuxième clic « SÛR ? » ;
+-- la valeur affichée est celle de ce que « Vendre tout » vendrait.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -49,6 +51,7 @@ local function carte(a: EcranAnimaux.Animal, ordre: number)
 	c.Taille.Text = if a.taille then string.upper(a.taille) else ""
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Prix.Text = "$" .. Nombres.abreger(prix(a))
+	c:SetAttribute("DansEnclos", a.dansEnclos)
 	EcranAnimaux.brancherVente(c, a)
 	local source = a.source
 	if source then
@@ -61,9 +64,27 @@ local function carte(a: EcranAnimaux.Animal, ordre: number)
 	c.Parent = liste
 end
 
--- Remplace la liste affichée par les animaux du sac à dos, du plus cher au moins cher
-function EcranVente.remplir(sac: { EcranAnimaux.Animal })
-	animaux = table.clone(sac)
+-- Titre de la partie « enclos » : créé sur le modèle de TitreSac s'il manque à l'écran de Studio
+local function titreEnclos(): TextLabel
+	local t = liste:FindFirstChild("TitreEnclos") :: TextLabel?
+	if not t then
+		t = liste.TitreSac:Clone()
+		t.Name = "TitreEnclos"
+		t.Parent = liste
+	end
+	t.LayoutOrder = 0
+	liste.TitreSac.LayoutOrder = 1000
+	return t :: TextLabel
+end
+
+local function nombre(attr: string): number
+	local v = joueur:GetAttribute(attr)
+	return if type(v) == "number" then v else 0
+end
+
+-- Remplace la liste affichée par ces animaux : enclos puis sac à dos, chacun du plus cher au moins cher
+function EcranVente.remplir(tous: { EcranAnimaux.Animal })
+	animaux = table.clone(tous)
 	table.sort(animaux, function(x, y)
 		return x.revenu > y.revenu
 	end)
@@ -73,17 +94,28 @@ function EcranVente.remplir(sac: { EcranAnimaux.Animal })
 		end
 	end
 	local total = 0
+	local enclos, sac = 0, 0
 	aVendre = 0
 	for i, a in animaux do
-		carte(a, i)
-		if not a.garde then
-			total += prix(a)
-			aVendre += 1
+		if a.dansEnclos then
+			enclos += 1
+			carte(a, i)
+		else
+			sac += 1
+			carte(a, 1000 + i)
+			if not a.garde then
+				total += prix(a)
+				aVendre += 1
+			end
 		end
 	end
 	cadre.Valeur.Montant.Text = "$" .. Nombres.abreger(total)
 	cadre.Valeur.VendreTout.Texte.Text = string.format(Textes.VENTE_TOUT, aVendre)
-	liste.TitreSac.Text = string.format(Textes.ANIMAUX_SAC, #animaux)
+	local titre = titreEnclos()
+	titre.Text = string.format(Textes.ANIMAUX_ENCLOS, enclos, nombre("PlacesEnclos"))
+	titre.Visible = enclos > 0
+	liste.TitreSac.Text = string.format(Textes.ANIMAUX_SAC, sac)
+	liste.Vide.Text = Textes.VENTE_VIDE
 	liste.Vide.Visible = #animaux == 0
 end
 
@@ -108,9 +140,9 @@ function EcranVente.demarrer()
 	cadre = groupe:WaitForChild("Cadre") :: Frame
 	cadre:WaitForChild("ModeleCarte")
 	liste = cadre:WaitForChild("Liste") :: ScrollingFrame
-	EcranVente.remplir(EcranAnimaux.cartes(true))
+	EcranVente.remplir(EcranAnimaux.cartes())
 	SacADos.surChangement(function()
-		EcranVente.remplir(EcranAnimaux.cartes(true))
+		EcranVente.remplir(EcranAnimaux.cartes())
 	end)
 	local tout = cadre.Valeur.VendreTout
 	EcranAnimaux.boutonSur(tout, tout.Texte, true, function()
@@ -121,7 +153,12 @@ function EcranVente.demarrer()
 		local haut, bas = liste.AbsolutePosition.Y, liste.AbsolutePosition.Y + liste.AbsoluteSize.Y
 		local visibles = {}
 		for _, c in liste:GetChildren() do
-			if c.Name == "Carte" and c:IsA("GuiObject") and c.Vendre.Texte.Text ~= Textes.ANIMAUX_GARDE then
+			if
+				c.Name == "Carte"
+				and c:IsA("GuiObject")
+				and not c:GetAttribute("DansEnclos")
+				and c.Vendre.Texte.Text ~= Textes.ANIMAUX_GARDE
+			then
 				local y = c.AbsolutePosition.Y
 				if y + c.AbsoluteSize.Y > haut and y < bas then
 					table.insert(visibles, c)

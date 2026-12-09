@@ -1,7 +1,8 @@
 -- Écran de vente (2026-12-03, P1) : construit le ScreenGui EcranVente dans StarterGui.
 -- À lancer dans Studio par le MCP (execute_luau, mode Edit) ; remplace l'écran s'il existe.
 -- Disposition d'après inspiration/Capture d'écran 2026-12-01 172837.png : fenêtre centrée, bandeau rouge et croix,
--- encadré « VALEUR DU SAC À DOS » avec le bouton vert « Vendre tout (n) », liste à défiler des animaux du sac.
+-- encadré « VALEUR DU SAC À DOS » avec le bouton vert « Vendre tout (n) », liste à défiler des animaux : ceux de
+-- l'enclos (TitreEnclos, 2026-12-09) puis ceux du sac (TitreSac). Lancer ensuite cadenas_cartes.luau.
 -- Cadre et polices du HUD principal. Les cartes sont clonées par le contrôleur EcranVente depuis ModeleCarte ;
 -- leur vue « Vignette.Vue » reste vide tant que les modèles des animaux ne sont pas finis.
 local StarterGui = game:GetService("StarterGui")
@@ -190,8 +191,14 @@ nouveau("UIPadding", {
 	PaddingLeft = UDim.new(0, 3),
 	PaddingRight = UDim.new(0, 12),
 }, liste)
-texte("TitreSac", BLANC, 18, {
+texte("TitreEnclos", BLANC, 18, {
 	LayoutOrder = 0,
+	Size = UDim2.new(1, 0, 0, 24),
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "Dans ton enclos 0/6",
+}, liste)
+texte("TitreSac", BLANC, 18, {
+	LayoutOrder = 1000,
 	Size = UDim2.new(1, 0, 0, 24),
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Text = "Sac à dos 0",
@@ -200,7 +207,7 @@ local vide = texte("Vide", GRIS, 16, {
 	LayoutOrder = 5000,
 	Size = UDim2.new(1, 0, 0, 40),
 	TextWrapped = true,
-	Text = "Ton sac à dos est vide. Saute et attrape des animaux !",
+	Text = "Tu n'as aucun animal. Saute et attrapes-en !",
 }, liste)
 vide.UIStroke.Enabled = false
 
