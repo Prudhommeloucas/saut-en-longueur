@@ -70,7 +70,7 @@ Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de 
 - `PanneauAgrandir` est un Model (poteaux, `Planche`, `Rebord`) posé par `assets/plans/map.luau`. Le contrôleur client `Enclos` construit dans le PlayerGui un SurfaceGui `PanneauEnclosN` posé sur la `Planche` (face tournée vers l'entrée), pour que son bouton se clique ; le bouton envoie l'événement `AmeliorerEnclos`.
 - Le BillboardGui `Proprietaire` (avatar, pseudo, revenu) est posé par le serveur sur la Part `Panneau`, `Config.Enclos.PANNEAU_HAUTEUR` studs plus haut.
 - Attributs posés par le code sur le Model de l'enclos : `Proprietaire` (UserId, absent si libre) et `Niveau` (1 à 7, [[Enclos]]).
-- Dossier `Animaux` posé par le code dans le Model de l'enclos : les animaux du propriétaire qui sont dans l'enclos, habillés (`HabillageAnimal`), pivot sur le dessus du `Sol`, chacun avec un BillboardGui `Revenu` (2026-12-05). Événements : `AnimauxEtat` (liste au joueur), `RangerAnimal` (poser, retirer).
+- Dossier `Animaux` posé par le code dans le Model de l'enclos : les animaux du propriétaire qui sont dans l'enclos, habillés (`HabillageAnimal`), pivot sur le dessus du `Sol`, chacun avec un BillboardGui `Revenu` (2026-12-05) et l'attribut `Numero` (sa position dans la liste `animaux` du profil, pour retrouver un animal vendu). Événements : `AnimauxEtat` (liste au joueur), `RangerAnimal` (poser, retirer), `VendreAnimal`, `VendreTout`, `GarderAnimal`, `VenteFaite`, `AnimalVendu` (vente, 2026-12-09). Effet de vente : Model local `AnimalVendu` dans `Workspace`, créé et retiré par le contrôleur `EffetsVente` ; Frame `VenteTampon` posée un instant dans `EcranAnimaux` ou `EcranVente`.
 
 ## Modèles d'animaux (`Assets.Animaux`)
 

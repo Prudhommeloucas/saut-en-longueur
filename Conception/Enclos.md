@@ -70,5 +70,5 @@ En jeu depuis le 2026-12-09 (P1, T-305, choix de KHALDI pour le cadenas et la co
 - Prix de vente : `Animaux.VENTE` (20) fois le revenu par seconde de l'animal, arrondi à l'unité (au moins 1 $). Calculé par le serveur.
 - **Cadenas** en haut à gauche de la vignette de chaque carte : un clic le ferme (or) ou l'ouvre (gris). Un animal gardé ne se vend pas : son bouton devient « GARDÉ » (gris) et « Vendre tout » le saute. Sauvegardé avec l'animal.
 - **Deuxième clic « SÛR ? »** (2,5 s pour confirmer) avant de vendre un animal rare : posé dans l'enclos, secret ou muté ; et toujours avant « Vendre tout ». Les autres se vendent en un clic.
-- Après une vente : son de caisse (`AchatCage`) et « +$… » vert qui monte depuis l'argent du HUD.
+- Après une vente : son de caisse (`AchatCage`) et « +$… » vert qui monte depuis l'argent du HUD. La carte reçoit un tampon « VENDU » puis sort de la liste ; un animal vendu depuis l'enclos s'y défait bloc par bloc, vu de tous ([[Effets visuels]]).
 - Vendre un animal de l'enclos le retire de l'enclos et baisse le revenu par seconde.
