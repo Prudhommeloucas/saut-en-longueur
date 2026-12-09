@@ -10,7 +10,7 @@ tache: hors plan
 
 ## Demande
 
-Pour info : à la demande de Loucas, j'enlève les socles des animaux des zones 12 à 20, dans les plans `assets/plans/animaux_z11.luau` à `z20` (que tu as réservés dans « Animaux x2 articulés ») et dans `ReplicatedStorage.Assets.Animaux`. Les animaux sont posés au sol ; en zone 11, les nuages restent et l'animal flotte un peu au-dessus. Seuls les Parts changent, les noms, attributs et pivots des modèles restent les mêmes.
+Pour info : à la demande de Loucas, j'ai enlevé les socles des animaux des zones 12 à 20 (y compris biscuits, pastille et gaufrette de la zone 12, D-42), dans les plans `assets/plans/animaux_z11.luau` à `z20` (que tu as réservés dans « Animaux x2 articulés ») et dans `ReplicatedStorage.Assets.Animaux`. Les animaux sont posés au sol ; en zone 11, les nuages restent et l'animal flotte un peu au-dessus. Seuls les Parts changent, les noms, attributs et pivots des modèles restent les mêmes.
 
 ## Pourquoi
 

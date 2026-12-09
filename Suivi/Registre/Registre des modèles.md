@@ -289,6 +289,8 @@ Animaux de la zone 20 (Galaxie) construits en aperçu le 2026-12-07 (T-620, P2) 
 
 **Animaux des zones 11 à 20 ajoutés au jeu le 2026-12-09 (P1)** : les 90 modèles de P2 ont été déplacés tels quels de `ServerStorage.AnimauxApercu` (désormais vide) vers `ReplicatedStorage.Assets.Animaux`, sans retouche (choix de KHALDI : on garde les modèles de P2). Leurs noms affichés, couleurs de zone et rangs sont dans `Config/Index`. Les phrases « pas encore dans `Assets.Animaux` » ci-dessus sont dépassées.
 
+**Sans socle (2026-12-09, P2, D-42)** : dans les zones 12 à 20, les pièces du socle sont retirées de chaque modèle (`Socle`, `SocleBord`, `SocleCristal`, `Flaque`, `Mousse`, `Herbe`, `Croute`, `Fissure`, `Poussiere`, `Cratere`, `Galet`, `EtoileSol` ; en zone 12 `Biscuit`, `Glacage`, `BiscuitBord`, `Pastille`, `PastilleBord`, `Gaufrette`, `Quadrillage1` à `3` et les vermicelles posés dessus) et l'animal descend au sol, pivot toujours au sol sous le corps. Zone 11 : le nuage reste, l'animal est levé de 0,3 stud. Fait dans les plans et dans `ReplicatedStorage.Assets.Animaux` (mêmes positions). Les mentions « posé sur un socle » ci-dessus sont dépassées.
+
 Chaussures 1 à 5 construites le 2026-12-02 (P1, hors plan) par `assets/plans/chaussures.luau`, refaites le même jour en version 2, plus détaillée ; Parts comptées par chaussure, Poignee comprise (le personnage en porte deux). En jeu depuis T-306 (achat au stand, portées par le personnage). Chaussures 6 à 15 construites le même jour par `assets/plans/chaussures_6_15.luau`, en jeu dès leur ajout.
 
 États : `en cours`, `en jeu`, `à refaire`.
