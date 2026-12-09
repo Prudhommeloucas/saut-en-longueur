@@ -27,6 +27,7 @@ local ORDRE = {
 	"Rythme", -- entraînement actif : cercle et appuis
 	"Compagnons", -- compagnons qui suivent les joueurs
 	"DecorAnime", -- décor qui tourne, flotte, se balance ou pulse
+	"PromenadeAnimaux", -- animaux de l'enclos qui se promènent (bonds, pauses, joie), côté joueur
 	"Enclos", -- panneau d'amélioration : invite du seul propriétaire, son de l'amélioration
 	"Chaussures", -- stand de chaussures : visible du seul propriétaire, écran d'achat sur l'anneau
 	"EffetsChaussures", -- effet à la course sous les chaussures de chaque joueur

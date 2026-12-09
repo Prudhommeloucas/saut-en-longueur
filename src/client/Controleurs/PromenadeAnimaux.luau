@@ -1,0 +1,498 @@
+-- Promenade des animaux dans l'enclos (T-408) : chaque animal posé par le serveur (dossier « Animaux » de chaque
+-- enclos, tag « Enclos ») bouge chez chaque joueur, côté client seulement. Le serveur ne déplace jamais un animal
+-- après l'avoir posé : sa place sauvegardée reste le point de départ.
+--   - Pause (respiration, coup d'œil de côté, parfois un cri), puis petit trajet en bonds vers un point libre du
+--     sol de l'enclos (penché en avant, dandinement), parfois deux bonds de joie sur place avec un tour complet.
+--   - Les animaux ne se marchent pas dessus : une cible trop proche d'un autre est refusée, un trajet bloqué s'arrête.
+--   - Tailles Géant et plus : poussière et onde (Assets.Effets.Tailles) à chaque retombée.
+--   - Rien ne bouge loin de la caméra (Config/Promenade.DISTANCE). Les Parts sont déplacées en bloc (BulkMoveTo),
+--     d'après leur place relative au pivot posé par le serveur.
+--   - Le serveur refait la liste de l'enclos à chaque pose, retrait ou vente : un animal qui revient à la même place
+--     sauvegardée dans les MEMOIRE secondes reprend où il se promenait. `PromenadeAnimaux.position` donne la place
+--     actuelle d'un animal d'après celle du serveur (effet de vente).
+-- Réglages : Config/Promenade.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"):WaitForChild("Promenade"))
+local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
+local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
+
+local PromenadeAnimaux = {}
+
+type Etat = "pause" | "marche" | "joie"
+
+type Animal = {
+	modele: Model,
+	enclos: Model,
+	origine: CFrame, -- pivot posé par le serveur
+	cle: string,
+	offsets: { [BasePart]: CFrame }, -- place de chaque Part par rapport à l'origine
+	parts: { BasePart },
+	cframes: { CFrame },
+	sale: boolean, -- liste des Parts à refaire
+	y: number, -- hauteur du sol (pivot)
+	pos: Vector3, -- position au sol
+	yaw: number,
+	yawCible: number,
+	rayon: number,
+	hauteur: number,
+	racine: number, -- racine de l'échelle du modèle
+	etat: Etat,
+	temps: number, -- temps passé dans l'état
+	duree: number, -- durée de la pause ou de la joie
+	coupOeil: number?, -- moment du coup d'œil pendant la pause
+	cible: Vector3?,
+	arret: boolean, -- trajet fini : finir le bond en cours sans avancer
+	bond: number, -- phase des bonds (un entier par bond)
+	elan: number, -- 0 à l'arrêt, 1 en pleine marche (penché, dandinement)
+	yawJoie: number,
+	phase: number, -- décalage de la respiration
+	effets: { ParticleEmitter },
+	impair: boolean,
+	attente: number, -- temps non joué (mises à jour une image sur deux)
+	connexions: { RBXScriptConnection },
+}
+
+type Souvenir = { origine: Vector3, pos: Vector3, yaw: number, quand: number }
+
+local animaux: { [Model]: Animal } = {}
+local parEnclos: { [Model]: { [Model]: Animal } } = {}
+local memoire: { [string]: Souvenir } = {}
+local dernierCri: { [Model]: number } = {}
+
+local function hasard(a: number, b: number): number
+	return a + math.random() * (b - a)
+end
+
+local function cleDe(enclos: Model, modele: Model, origine: CFrame): string
+	local p = origine.Position
+	return string.format(
+		"%s|%s|%d|%d",
+		tostring(enclos:GetAttribute("Numero")),
+		tostring(modele:GetAttribute("Espece") or modele.Name),
+		math.round(p.X * 10),
+		math.round(p.Z * 10)
+	)
+end
+
+-- Angle de lacet pour regarder dans la direction d (l'animal regarde vers -Z)
+local function yawVers(d: Vector3): number
+	return math.atan2(-d.X, -d.Z)
+end
+
+local function ecartAngle(a: number, b: number): number
+	return (b - a + math.pi) % (2 * math.pi) - math.pi
+end
+
+---------------------------------------------------------------- Inscription
+
+local function ajouterPart(a: Animal, p: Instance)
+	if p:IsA("BasePart") and not a.offsets[p] then
+		a.offsets[p] = a.origine:ToObjectSpace(p.CFrame)
+		a.sale = true
+	end
+end
+
+local function refaireListe(a: Animal)
+	table.clear(a.parts)
+	table.clear(a.cframes)
+	for p in a.offsets do
+		if p.Parent then
+			table.insert(a.parts, p)
+		else
+			a.offsets[p] = nil
+		end
+	end
+	a.sale = false
+end
+
+local function oublier(modele: Model)
+	local a = animaux[modele]
+	if not a then
+		return
+	end
+	animaux[modele] = nil
+	local liste = parEnclos[a.enclos]
+	if liste then
+		liste[modele] = nil
+	end
+	for _, c in a.connexions do
+		c:Disconnect()
+	end
+	memoire[a.cle] = { origine = a.origine.Position, pos = a.pos, yaw = a.yaw, quand = os.clock() }
+end
+
+local function inscrire(enclos: Model, modele: Instance)
+	if not modele:IsA("Model") or animaux[modele] then
+		return
+	end
+	local m = modele :: Model
+	local origine = m:GetPivot()
+	local _, taille = m:GetBoundingBox()
+	local a: Animal = {
+		modele = m,
+		enclos = enclos,
+		origine = origine,
+		cle = cleDe(enclos, m, origine),
+		offsets = {},
+		parts = {},
+		cframes = {},
+		sale = true,
+		y = origine.Position.Y,
+		pos = origine.Position,
+		yaw = yawVers(origine.LookVector),
+		yawCible = 0,
+		rayon = math.max(taille.X, taille.Z) * 0.5 * 0.8,
+		hauteur = taille.Y,
+		racine = math.sqrt(math.max(0.1, m:GetScale())),
+		etat = "pause",
+		temps = 0,
+		duree = hasard(0, Config.PAUSE_MAX), -- départs décalés
+		coupOeil = nil,
+		cible = nil,
+		arret = false,
+		bond = 0,
+		elan = 0,
+		yawJoie = 0,
+		phase = math.random() * math.pi * 2,
+		effets = {},
+		impair = math.random() < 0.5,
+		attente = 0,
+		connexions = {},
+	}
+	a.yawCible = a.yaw
+	for _, d in m:GetDescendants() do
+		ajouterPart(a, d)
+		if d:IsA("ParticleEmitter") and (d.Name == "Poussiere" or d.Name == "Onde") then
+			table.insert(a.effets, d)
+		end
+	end
+	-- Reprendre la promenade d'avant si le serveur vient de reposer cet animal à la même place
+	local s = memoire[a.cle]
+	if s and os.clock() - s.quand < Config.MEMOIRE then
+		a.pos = Vector3.new(s.pos.X, a.y, s.pos.Z)
+		a.yaw = s.yaw
+		a.yawCible = s.yaw
+		memoire[a.cle] = nil
+	end
+	table.insert(
+		a.connexions,
+		m.DescendantAdded:Connect(function(d)
+			ajouterPart(a, d)
+		end)
+	)
+	table.insert(
+		a.connexions,
+		m.DescendantRemoving:Connect(function(d)
+			if d:IsA("BasePart") and a.offsets[d] then
+				a.offsets[d] = nil
+				a.sale = true
+			end
+		end)
+	)
+	table.insert(
+		a.connexions,
+		m.AncestryChanged:Connect(function()
+			if not m:IsDescendantOf(workspace) then
+				oublier(m)
+			end
+		end)
+	)
+	animaux[m] = a
+	parEnclos[enclos] = parEnclos[enclos] or {}
+	parEnclos[enclos][m] = a
+end
+
+local function suivreDossier(enclos: Model, dossier: Instance)
+	if dossier.Name ~= "Animaux" or not dossier:IsA("Folder") then
+		return
+	end
+	dossier.ChildAdded:Connect(function(m)
+		-- Laisser au modèle le temps d'arriver en entier (ses Parts suivent dans la même image)
+		task.defer(inscrire, enclos, m)
+	end)
+	for _, m in dossier:GetChildren() do
+		inscrire(enclos, m)
+	end
+end
+
+local function suivreEnclos(objet: Instance)
+	if not objet:IsA("Model") then
+		return
+	end
+	local enclos = objet :: Model
+	enclos.ChildAdded:Connect(function(enfant)
+		suivreDossier(enclos, enfant)
+	end)
+	for _, enfant in enclos:GetChildren() do
+		suivreDossier(enclos, enfant)
+	end
+end
+
+---------------------------------------------------------------- Comportement
+
+local function libre(a: Animal, p: Vector3): boolean
+	for _, b in parEnclos[a.enclos] or {} do
+		if b ~= a then
+			local mini = a.rayon + b.rayon + Config.ESPACE
+			if (p - b.pos).Magnitude < mini or (b.cible and (p - b.cible).Magnitude < mini) then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+-- Point libre du sol de l'enclos, à distance de trajet ; nil si l'enclos est trop petit pour l'animal
+local function choisirCible(a: Animal): Vector3?
+	local sol = a.enclos:FindFirstChild("Sol")
+	if not (sol and sol:IsA("BasePart")) then
+		return nil
+	end
+	local mx = sol.Size.X / 2 - a.rayon - Config.MARGE_BORD
+	local mz = sol.Size.Z / 2 - a.rayon - Config.MARGE_BORD
+	if mx <= 0 or mz <= 0 then
+		return nil
+	end
+	local l = sol.CFrame:PointToObjectSpace(a.pos)
+	for _ = 1, 10 do
+		local angle = math.random() * math.pi * 2
+		local dist = hasard(Config.TRAJET_MIN, Config.TRAJET_MAX) * a.racine
+		local x = math.clamp(l.X + math.cos(angle) * dist, -mx, mx)
+		local z = math.clamp(l.Z + math.sin(angle) * dist, -mz, mz)
+		local w = sol.CFrame:PointToWorldSpace(Vector3.new(x, 0, z))
+		local p = Vector3.new(w.X, a.y, w.Z)
+		if (p - a.pos).Magnitude >= Config.TRAJET_MIN * 0.5 and libre(a, p) then
+			return p
+		end
+	end
+	return nil
+end
+
+local function retomber(a: Animal, fort: boolean)
+	for _, e in a.effets do
+		local n = e:GetAttribute("Nombre")
+		if type(n) == "number" and n > 0 then
+			e:Emit(if fort then n else math.max(1, math.ceil(n / 2)))
+		end
+	end
+end
+
+local function crier(a: Animal, oeil: Vector3)
+	local t = os.clock()
+	if (a.pos - oeil).Magnitude <= Config.CRI_DISTANCE and t - (dernierCri[a.enclos] or 0) >= Config.CRI_INTERVALLE then
+		dernierCri[a.enclos] = t
+		Cri.jouer(tostring(a.modele:GetAttribute("Espece") or a.modele.Name), a.modele)
+	end
+end
+
+local function commencerPause(a: Animal, oeil: Vector3)
+	a.etat = "pause"
+	a.temps = 0
+	a.duree = hasard(Config.PAUSE_MIN, Config.PAUSE_MAX)
+	a.coupOeil = if math.random() < Config.CHANCE_COUP_OEIL then hasard(0.25, 0.7) * a.duree else nil
+	a.cible = nil
+	a.yawCible = a.yaw
+	if math.random() < Config.CHANCE_CRI then
+		crier(a, oeil)
+	end
+end
+
+local function finPause(a: Animal, oeil: Vector3)
+	if math.random() < Config.CHANCE_JOIE then
+		a.etat = "joie"
+		a.temps = 0
+		a.duree = Config.JOIE_BOND_DUREE * a.racine * 2
+		a.yawJoie = a.yaw
+		crier(a, oeil)
+		return
+	end
+	local cible = choisirCible(a)
+	if cible then
+		a.etat = "marche"
+		a.temps = 0
+		a.cible = cible
+		a.arret = false
+		a.bond = 0
+	else
+		commencerPause(a, oeil)
+	end
+end
+
+local function tourner(a: Animal, vitesse: number, dt: number)
+	local ecart = ecartAngle(a.yaw, a.yawCible)
+	local pas = math.rad(vitesse) * dt
+	a.yaw += math.clamp(ecart, -pas, pas)
+end
+
+-- Fait avancer l'animal de dt ; rend sa hauteur au-dessus du sol et son inclinaison (tangage, roulis, en radians)
+local function avancer(a: Animal, dt: number, oeil: Vector3): (number, number, number)
+	a.temps += dt
+	local h, tangage, roulis = 0, 0, 0
+	local respiration = math.rad(Config.RESPIRATION)
+		* math.sin(os.clock() * 2 * math.pi / Config.RESPIRATION_DUREE + a.phase)
+	local penche = math.rad(-Config.PENCHE)
+	if a.etat == "pause" then
+		a.elan = math.max(0, a.elan - dt * 5)
+		if a.coupOeil and a.temps >= a.coupOeil then
+			a.coupOeil = nil
+			a.yawCible = a.yaw + math.rad(hasard(-Config.COUP_OEIL, Config.COUP_OEIL))
+		end
+		tourner(a, Config.ROTATION * 0.5, dt)
+		-- Passage en douceur de la pose de marche (penché) à la respiration
+		tangage = respiration * (1 - a.elan) + penche * a.elan
+		if a.temps >= a.duree then
+			finPause(a, oeil)
+		end
+	elseif a.etat == "marche" then
+		a.elan = math.min(1, a.elan + dt * 5)
+		local vitesseBonds = Config.BONDS_PAR_SECONDE / a.racine
+		local avant = a.bond
+		a.bond += dt * vitesseBonds
+		local cible = a.cible
+		if not a.arret and cible then
+			local d = cible - a.pos
+			local reste = Vector3.new(d.X, 0, d.Z).Magnitude
+			if reste < 0.3 then
+				a.arret = true
+			else
+				a.yawCible = yawVers(d)
+				tourner(a, Config.ROTATION, dt)
+				-- Avance d'autant plus qu'il regarde vers sa cible (il tourne d'abord sur place)
+				local face = math.max(0, math.cos(ecartAngle(a.yaw, a.yawCible)))
+				local pas = math.min(reste, Config.VITESSE * a.racine * face * dt)
+				local suivant = a.pos + Vector3.new(d.X, 0, d.Z).Unit * pas
+				for _, b in parEnclos[a.enclos] or {} do
+					if b ~= a then
+						local mini = a.rayon + b.rayon
+						local nd = (suivant - b.pos).Magnitude
+						if nd < mini and nd < (a.pos - b.pos).Magnitude then
+							a.arret = true
+							break
+						end
+					end
+				end
+				if not a.arret then
+					a.pos = suivant
+				end
+			end
+		end
+		local frac = a.bond % 1
+		local hauteur = math.min(a.hauteur * Config.BOND_HAUTEUR, Config.BOND_HAUTEUR_MAX * a.racine)
+		h = hauteur * math.sin(math.pi * frac)
+		-- Nez levé en montant, baissé en retombant ; même valeur au début et à la fin d'un bond (pas de saccade)
+		local marche = penche * (1 - 0.6 * math.sin(2 * math.pi * frac))
+		tangage = respiration * (1 - a.elan) + marche * a.elan
+		local cote = if math.floor(a.bond) % 2 == 0 then 1 else -1
+		roulis = math.rad(Config.DANDINE) * math.sin(math.pi * frac) * cote * a.elan
+		if math.floor(a.bond) > math.floor(avant) then
+			retomber(a, false)
+			if a.arret then
+				commencerPause(a, oeil)
+				h = 0
+			end
+		end
+	elseif a.etat == "joie" then
+		local duree = a.duree / 2
+		local k = math.min(a.temps / duree, 2)
+		local avant = (a.temps - dt) / duree
+		local frac = k % 1
+		if k >= 2 then
+			frac = 0
+		end
+		local haut = math.min(a.hauteur * Config.JOIE_HAUTEUR, Config.JOIE_HAUTEUR_MAX * a.racine)
+		h = haut * math.sin(math.pi * frac)
+		if k >= 1 then
+			-- Second bond : un tour complet, qui ralentit à la fin
+			local t = math.min(k - 1, 1)
+			a.yaw = a.yawJoie + 2 * math.pi * (1 - (1 - t) ^ 3)
+		end
+		tangage = respiration + math.rad(8) * math.sin(math.pi * frac)
+		if math.floor(k) > math.floor(math.max(avant, 0)) then
+			retomber(a, true)
+		end
+		if a.temps >= a.duree then
+			a.yaw = a.yawJoie
+			commencerPause(a, oeil)
+			h = 0
+		end
+	end
+	return h, tangage, roulis
+end
+
+local function placer(a: Animal, h: number, tangage: number, roulis: number)
+	if a.sale then
+		refaireListe(a)
+	end
+	local pose = CFrame.new(a.pos.X, a.y + h, a.pos.Z) * CFrame.Angles(0, a.yaw, 0) * CFrame.Angles(tangage, 0, roulis)
+	local cframes = a.cframes
+	for i, p in a.parts do
+		cframes[i] = pose * a.offsets[p]
+	end
+	workspace:BulkMoveTo(a.parts, cframes, Enum.BulkMoveMode.FireCFrameChanged)
+end
+
+---------------------------------------------------------------- Accès
+
+-- Place actuelle (côté client) de l'animal que le serveur a posé à `pivot`, encore en promenade ou retiré depuis
+-- peu ; nil si aucun ne correspond
+function PromenadeAnimaux.position(pivot: CFrame): CFrame?
+	local p = pivot.Position
+	for _, a in animaux do
+		if (a.origine.Position - p).Magnitude < 0.05 then
+			return CFrame.new(a.pos) * CFrame.Angles(0, a.yaw, 0)
+		end
+	end
+	for _, s in memoire do
+		if (s.origine - p).Magnitude < 0.05 then
+			return CFrame.new(s.pos.X, p.Y, s.pos.Z) * CFrame.Angles(0, s.yaw, 0)
+		end
+	end
+	return nil
+end
+
+function PromenadeAnimaux.demarrer()
+	Map.surChaque("Enclos", suivreEnclos)
+
+	local distance2 = Config.DISTANCE * Config.DISTANCE
+	local proche2 = Config.DISTANCE_PROCHE * Config.DISTANCE_PROCHE
+	local image = false
+	RunService.RenderStepped:Connect(function(dt)
+		local camera = workspace.CurrentCamera
+		if not camera then
+			return
+		end
+		dt = math.min(dt, 0.1)
+		image = not image
+		local oeil = camera.CFrame.Position
+		for _, a in animaux do
+			local d = a.pos - oeil
+			local d2 = d:Dot(d)
+			if d2 <= distance2 then
+				a.attente += dt
+				if d2 <= proche2 or a.impair == image then
+					local pas = math.min(a.attente, 0.2)
+					a.attente = 0
+					placer(a, avancer(a, pas, oeil))
+				end
+			end
+		end
+	end)
+
+	-- Souvenirs trop vieux
+	task.spawn(function()
+		while true do
+			task.wait(5)
+			local t = os.clock()
+			for cle, s in memoire do
+				if t - s.quand > Config.MEMOIRE then
+					memoire[cle] = nil
+				end
+			end
+		end
+	end)
+end
+
+return PromenadeAnimaux

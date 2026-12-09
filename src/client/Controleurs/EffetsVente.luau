@@ -3,7 +3,7 @@
 --     le serveur renvoie la liste) ; un tampon rouge « VENDU » se pose de travers sur la copie, puis la copie glisse
 --     vers la droite hors de la liste. Appelé par EcranAnimaux (« VENDRE ») et EcranVente (« Vendre tout »).
 --   - Dans l'enclos : à l'événement « AnimalVendu » (envoyé à tous les joueurs), une copie locale de l'animal vendu
---     apparaît à sa place et se défait bloc par bloc, du haut vers le bas : chaque bloc tombe en tournant et s'efface ;
+--     apparaît là où il se promenait (PromenadeAnimaux) et se défait bloc par bloc, du haut vers le bas : chaque bloc tombe en tournant et s'efface ;
 --     quelques pièces montent. Rien n'est créé sur le serveur.
 -- Réglages : Config/Effets (VENTE_*).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -14,6 +14,7 @@ local Config = require(Shared:WaitForChild("Config"):WaitForChild("Effets"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
+local Promenade = require(script.Parent:WaitForChild("PromenadeAnimaux"))
 
 local EffetsVente = {}
 
@@ -230,7 +231,8 @@ end
 function EffetsVente.demarrer()
 	Remotes.AnimalVendu.OnClientEvent:Connect(function(espece, mutation, taille, pivot)
 		if type(espece) == "string" and typeof(pivot) == "CFrame" then
-			disloquer(espece, mutation, taille, pivot)
+			-- L'animal se promenait : il se défait là où le joueur le voyait, pas à sa place sauvegardée
+			disloquer(espece, mutation, taille, Promenade.position(pivot) or pivot)
 		end
 	end)
 end
