@@ -48,6 +48,22 @@ Cris.ESPECES = {
 		duree = 2.2,
 		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
 	},
+
+	-- Zone 3, Banquise (2026-12-09)
+	Manchot = { son = "rbxassetid://9117282431", volume = 0.7, duree = 2.2 }, -- Penguin Gentoo 2 (ProSoundEffects)
+	Phoque = { son = "rbxassetid://85646833995606", volume = 0.7, duree = 2.2 }, -- Sea Lion Barking SFX (the_turtlem)
+	LievreArctique = { son = "rbxassetid://9117009157", volume = 0.6 }, -- Mouse Vocal 32 (ProSoundEffects)
+	RenardPolaire = { son = "rbxassetid://9113950627", volume = 0.7, duree = 2.2 }, -- Coyote Barks Howls 7 (ProSoundEffects)
+	Morse = { son = "rbxassetid://9113630344", volume = 0.7 }, -- Bull Breaths 14 (ProSoundEffects)
+	LoupBlanc = { son = "rbxassetid://9120790529", volume = 0.7, duree = 2.2 }, -- Wolf Howl Two Versions 1 (ProSoundEffects)
+	OursPolaire = { son = "rbxassetid://9125470784", volume = 0.7 }, -- Creature Growls Lion Deep 18 (ProSoundEffects)
+	Orque = { son = "rbxassetid://7971843171", volume = 0.7, duree = 2.2 }, -- Whale Song 3 (tarPuddle)
+	-- Secret : voix grondante de géant, avec le tintement magique par-dessus
+	Yeti = {
+		son = "rbxassetid://9114628321", -- Goliath Vocal Deep Growling Voice 17 (ProSoundEffects)
+		volume = 0.8,
+		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
+	},
 }
 
 return Cris

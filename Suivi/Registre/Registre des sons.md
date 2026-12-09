@@ -63,5 +63,14 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_dromadaire` | `9113666460` (2,2 premières s) | 0,7 | Creator Store, Camel Grunts Groans 9 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_caracal` | `9120043112` | 0,7 | Creator Store, Tiger Hiss 12 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_sphinx` | `9120043112` (hauteur 0,75, 2,2 s) + `4612374393` | 0,8 + 0,5 | Tiger Hiss 12 plus grave et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_manchot` | `9117282431` (2,2 premières s) | 0,7 | Creator Store, Penguin Gentoo 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_phoque` | `85646833995606` (2,2 premières s) | 0,7 | Creator Store, Sea Lion Barking SFX (the_turtlem), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lievrearctique` | `9117009157` | 0,6 | Creator Store, Mouse Vocal 32 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_renardpolaire` | `9113950627` (2,2 premières s) | 0,7 | Creator Store, Coyote Barks Howls Cries Echo 7 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_morse` | `9113630344` | 0,7 | Creator Store, Bull Breaths 14 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_loupblanc` | `9120790529` (2,2 premières s) | 0,7 | Creator Store, Wolf Howl Two Versions 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_ourspolaire` | `9125470784` | 0,7 | Creator Store, Creature Growls Lion Deep Guttural Rumbling 18 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_orque` | `7971843171` (2,2 premières s) | 0,7 | Creator Store, Whale Song 3 (tarPuddle), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_yeti` | `9114628321` + `4612374393` | 0,8 + 0,5 | Goliath Vocal Deep Growling Voice 17 (ProSoundEffects) et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).
