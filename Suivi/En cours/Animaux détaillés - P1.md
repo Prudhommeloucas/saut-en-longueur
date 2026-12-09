@@ -6,16 +6,16 @@ debut: 2026-12-09
 tache: hors plan
 ---
 
-# Animaux plus détaillés (zone 1 d'abord)
+# Animaux plus détaillés (toutes les zones)
 
 ## Tâche
 
-Hors plan (demande de KHALDI) : retravailler les modèles 3D des animaux pour qu'ils soient moins cubiques, avec plus de blocs plus petits (arêtes arrondies en escalier). Le but : qu'une grande taille tirée (Colossal, Titan) ne montre plus de gros blocs plats. Zone 1 d'abord, montrée dans Studio avant d'aller plus loin.
+Hors plan (demande de KHALDI) : retravailler les modèles 3D des animaux pour qu'ils soient moins cubiques, avec plus de blocs plus petits (arêtes arrondies en escalier). Le but : qu'une grande taille tirée (Colossal, Titan) ne montre plus de gros blocs plats. Zone 1 validée par KHALDI le 2026-12-09 (arrondi et cous penchés du Cheval et du Cerf), puis appliqué à toutes les zones.
 
 ## Ce que la tâche touche
 
-- Dépôt : `assets/plans/animaux_z1.luau` (option d'arrondi et vitrine), notes `Réalisation/Direction artistique.md`.
-- Studio : `Workspace.VitrineAnimaux` (nouvelle, loin de la map) ; `ReplicatedStorage.Assets.Animaux` (modèles de la zone 1) seulement après l'accord de KHALDI.
+- Dépôt : `assets/plans/animaux_z1.luau` à `animaux_z20.luau` (arrondi, cous penchés des animaux à long cou), notes `Réalisation/Direction artistique.md`.
+- Studio : `Workspace.VitrineAnimaux` (nouvelle, loin de la map) ; `ReplicatedStorage.Assets.Animaux` (les 180 modèles, accord de KHALDI le 2026-12-09).
 
 ## Notes
 
