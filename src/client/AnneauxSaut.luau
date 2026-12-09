@@ -6,6 +6,11 @@
 -- l'anneau se défait. Tout est local et retiré par AnneauxSaut.toutArreter.
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
+local ContentProvider = game:GetService("ContentProvider")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+
+local Sons = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Sons"))
 
 local HAUT = Vector3.yAxis
 local FILETS = 4 -- spirales d'air autour du cercle
@@ -41,6 +46,24 @@ export type Anneau = {
 }
 
 local dossier: Folder? = nil
+
+-- Rafale de vent (anneau_passe, T-406), de plus en plus aiguë dans une série ; préchargée au chargement du module
+local rafale = Instance.new("Sound")
+rafale.Name = "SonAnneauRafale"
+rafale.SoundId = Sons.AnneauRafale
+rafale.Volume = Sons.VOLUMES.AnneauRafale
+rafale.Parent = SoundService
+task.spawn(function()
+	ContentProvider:PreloadAsync({ rafale })
+end)
+
+local function sonRafale(serie: number)
+	local s = rafale:Clone()
+	s.PlaybackSpeed = math.min(Sons.RAFALE_VITESSE + Sons.RAFALE_VITESSE_PAS * (serie - 1), Sons.RAFALE_VITESSE_MAX)
+	s.Parent = SoundService
+	s:Play()
+	Debris:AddItem(s, 4)
+end
 
 local function rangement(): Folder
 	if not (dossier and dossier.Parent) then
@@ -236,6 +259,7 @@ function AnneauxSaut.traverser(a: Anneau, serie: number)
 		return
 	end
 	a.fini = true
+	sonRafale(serie)
 	local force = 1 + 0.2 * math.min(serie - 1, 4)
 	souffler(a, a.rayon * 4 * force, 0.9)
 	-- Onde d'air : un cercle de bouts d'air qui s'élargit en s'effaçant

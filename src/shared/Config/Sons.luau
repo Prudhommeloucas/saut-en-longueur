@@ -22,6 +22,10 @@ return {
 	AchatCage = "rbxassetid://120891770644830", -- cash-register-sound-fx (hotmoldybanana), cage achetée
 	JaugeCharge = "rbxassetid://93541357134683", -- UFO Hover (Daily Sounds), en boucle tant que la jauge bouge
 	JaugeParfait = "rbxassetid://4612374393", -- bling_diamond_pickup_2 (thienbao2109), « Parfait ! »
+	-- Suite de T-406 : choisis à l'écoute par Loucas le 2026-12-09, Creator Store, gratuits
+	AnneauRafale = "rbxassetid://110536638811166", -- wind_gust (Ragdoll Labs), anneau de vent traversé (AnneauxSaut)
+	RetourSpawn = "rbxassetid://113381279319015", -- 279-S_appear (2Exclusive_Cory), téléportation au spawn (Audio)
+	SquatBonus = "rbxassetid://119697580657161", -- Bubble Pop Hitsound (Randommiked), pastille du squat (Audio.jouer)
 
 	-- Volumes de ces sons
 	VOLUMES = {
@@ -30,7 +34,18 @@ return {
 		AchatCage = 0.55,
 		JaugeCharge = 0.2,
 		JaugeParfait = 0.7,
+		AnneauRafale = 0.8,
+		RetourSpawn = 0.5,
+		SquatBonus = 0.6,
 	},
+	-- Rafale de l'anneau : de plus en plus aiguë dans une série (hauteur de base + PAS par anneau, plafonnée)
+	RAFALE_VITESSE = 1,
+	RAFALE_VITESSE_PAS = 0.08,
+	RAFALE_VITESSE_MAX = 1.4,
+	-- Retour au spawn : saut de position du personnage d'une image à l'autre (studs) compté comme une téléportation
+	RETOUR_SEUIL = 150,
+	-- … et seulement si le personnage arrive à moins de RETOUR_RAYON studs du point de retour (RetourSpawn)
+	RETOUR_RAYON = 30,
 	-- Hauteur (PlaybackSpeed) du son de la jauge : curseur en bas, puis en haut
 	JAUGE_VITESSE_BAS = 0.7,
 	JAUGE_VITESSE_HAUT = 1.5,

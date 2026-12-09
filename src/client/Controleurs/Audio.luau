@@ -2,12 +2,15 @@
 -- Les sons du squat suivent les attributs que le service Squats publie sur le joueur, sans toucher à son code :
 -- Sueur qui monte (même niveau) = une répétition ; NiveauSquat qui monte = un niveau gagné ; NiveauCage qui monte =
 -- une cage achetée. La première valeur reçue (chargement du profil) ne joue rien.
+-- Aussi : souffle du retour au spawn (téléportation du personnage) ; Audio.jouer("SquatBonus") pour la pastille.
 local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 
 local Sons = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Sons"))
+local Map = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Map"))
 
 local player = Players.LocalPlayer
 
@@ -84,6 +87,33 @@ local function brancherSquat()
 	end)
 end
 
+-- Retour au spawn (retour_spawn) : le contrôleur Saut téléporte le personnage sous le fondu noir ; un saut de
+-- position de plus de RETOUR_SEUIL studs d'une image à l'autre joue le souffle, sans toucher au code du saut.
+-- Un nouveau personnage (réapparition) repart de zéro et ne joue rien.
+local function brancherRetour()
+	local derniere: Vector3? = nil
+	player.CharacterAdded:Connect(function()
+		derniere = nil
+	end)
+	RunService.Heartbeat:Connect(function()
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if not hrp then
+			derniere = nil
+			return
+		end
+		local p = hrp.Position
+		if derniere and (p - derniere).Magnitude > Sons.RETOUR_SEUIL then
+			-- Seulement si le personnage arrive au point de retour (un vol très rapide ne compte pas)
+			local retour = Map.pointRetour()
+			if retour and (p - retour).Magnitude < Sons.RETOUR_RAYON then
+				Audio.jouer("RetourSpawn")
+			end
+		end
+		derniere = p
+	end)
+end
+
 function Audio.demarrer()
 	local aCharger = {}
 	for nom, volume in VOLUMES_UI do
@@ -102,7 +132,7 @@ function Audio.demarrer()
 	sonPieces.Volume = 0.7
 	sonPieces.Parent = SoundService
 
-	for _, nom in { "SquatRep", "Niveau", "AchatCage" } do
+	for _, nom in { "SquatRep", "Niveau", "AchatCage", "SquatBonus", "RetourSpawn" } do
 		local s = Instance.new("Sound")
 		s.Name = "Son" .. nom
 		s.SoundId = Sons[nom]
@@ -112,6 +142,7 @@ function Audio.demarrer()
 		table.insert(aCharger, s)
 	end
 	brancherSquat()
+	brancherRetour()
 
 	-- Préchargés à l'arrivée du joueur (Sons et musique.md, Règles)
 	task.spawn(function()

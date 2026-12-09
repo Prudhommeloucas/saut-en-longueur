@@ -43,16 +43,16 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | `saut_elan` | Charge qui monte pendant l'élan (candidat en jeu : `Sons.SautCharge`) |
 | `saut_appel` | Impulsion sèche (candidats en jeu : `Sons.SautImpulsion` et `Sons.SautSouffle`) |
 | `vol_vent` | Vent en boucle, plus fort avec la vitesse (candidat en jeu : `Sons.VolVent`) ; `vol_passage`, souffle à la descente (`Sons.VolPassage`) |
-| `anneau_passe` | Anneau de vent traversé (D-40) : rafale, de plus en plus aiguë dans une série. Provisoire : `Sons.SautSouffle` + `Sons.VolPassage` + `Sons.SautImpulsion` ; anneau raté : `Sons.VolPassage` grave. À remplacer par une vraie rafale de vent |
+| `anneau_passe` | Anneau de vent traversé (D-40) : rafale, de plus en plus aiguë dans une série. En jeu (T-406) : `Sons.AnneauRafale` (wind_gust), jouée par `AnneauxSaut.traverser`, hauteur 1 puis +0,08 par anneau de la série, au plus 1,4 (`RAFALE_VITESSE*` de `Config/Sons`). `Saut` joue encore par-dessus les anciennes couches provisoires (`SautSouffle`, `VolPassage`, `SautImpulsion`) ; anneau raté : `Sons.VolPassage` grave |
 | `atterrissage` | Impact, plus lourd avec la distance (en jeu : sable du serveur + `Sons.SautImpulsion` grave chez le joueur) |
-| `retour_spawn` | Petit souffle de téléportation |
+| `retour_spawn` | Petit souffle de téléportation. En jeu (T-406) : `Sons.RetourSpawn`, joué par `Audio` quand le personnage saute de plus de `RETOUR_SEUIL` studs d'une image à l'autre et arrive à moins de `RETOUR_RAYON` du point `RetourSpawn` (sans toucher au code du saut) |
 
 ## Progression
 
 | Identifiant | Description |
 | --- | --- |
 | `squat_rep` | Effort court à chaque répétition, discret. En jeu (T-406) : `Sons.SquatRep`, petit pop à hauteur un peu variée, joué par `Audio` quand l'attribut `Sueur` monte sans changement de niveau |
-| `squat_bonus` | Pop quand on touche la pastille |
+| `squat_bonus` | Pop quand on touche la pastille. Choisi (T-406) : `Sons.SquatBonus` ; la pastille (T-302) le jouera par `Audio.jouer("SquatBonus")` |
 | `niveau` | Montée de trois notes. En jeu (T-406) : `Sons.Niveau` quand `NiveauSquat` monte |
 | `pieces` | Pièces qui tombent (revenus, vente) |
 | `achat` | Caisse enregistreuse. En jeu pour la cage (T-406) : `Sons.AchatCage` quand `NiveauCage` monte |

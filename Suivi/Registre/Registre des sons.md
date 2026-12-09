@@ -18,6 +18,9 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `vol_passage` | `127183292018512` | 0,9 | Creator Store, whoosh! (LEV10_LEV20), gratuit | en jeu (candidat) |
 | `jauge_charge` | `93541357134683` | 0,2 | Creator Store, UFO Hover (Daily Sounds, synthétisé), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `jauge_parfait` | `4612374393` | 0,7 | Creator Store, bling_diamond_pickup_2 (thienbao2109), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
+| `anneau_passe` | `110536638811166` | 0,8 (hauteur 1 à 1,4 dans une série) | Creator Store, wind_gust (Ragdoll Labs), gratuit | en jeu, choisi à l'écoute par Loucas (T-406, 2026-12-09) |
+| `retour_spawn` | `113381279319015` | 0,5 | Creator Store, 279-S_appear (2Exclusive_Cory), gratuit | en jeu, choisi à l'écoute par Loucas (T-406, 2026-12-09) |
+| `squat_bonus` | `119697580657161` | 0,6 | Creator Store, Bubble Pop Hitsound (Randommiked), gratuit | choisi par Loucas (T-406, 2026-12-09) ; joué quand la pastille existera (T-302) |
 | `squat_rep` | `106984966606682` | 0,35 | Creator Store, Cartoon Pop (Daily Sounds, synthétisé), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `niveau` | `127199850989931` | 0,6 | Creator Store, sfx celeste Level Up (eldani2056), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `achat` | `120891770644830` | 0,55 | Creator Store, cash-register-sound-fx (hotmoldybanana), gratuit | en jeu pour la cage (choisi par Claude pour Loucas, T-406) |
