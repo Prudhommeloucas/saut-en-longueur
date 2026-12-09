@@ -54,5 +54,14 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_cheval` | `609578817` | 0,7 | Creator Store, horse_exterior_whinny_05 (HeyOverHere), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_cerf` | `77355791369120` | 0,7 | Creator Store, Roe Deer Warning Call 1 (StultusBoi), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_lapincornu` | `9119235894` (hauteur 0,7) + `4612374393` | 0,8 + 0,5 | cri du lapin plus grave et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_gerboise` | `9117010372` | 0,6 | Creator Store, Mouse Vocal 3 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_scorpion` | `9119531802` | 0,7 | Creator Store, Sprite Chitter 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lezard` | `9113989919` | 0,7 | Creator Store, Creature Vocal Spider Hiss Exhale 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_fennec` | `134287003226008` | 0,7 | Creator Store, bark (kubuspower), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_tatou` | `9113239707` | 0,6 | Creator Store, Baby Pigs 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_serpentasonnette` | `9118064045` (2,2 premières s) | 0,7 | Creator Store, Rattlesnake Hisses 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_dromadaire` | `9113666460` (2,2 premières s) | 0,7 | Creator Store, Camel Grunts Groans 9 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_caracal` | `9120043112` | 0,7 | Creator Store, Tiger Hiss 12 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_sphinx` | `9120043112` (hauteur 0,75, 2,2 s) + `4612374393` | 0,8 + 0,5 | Tiger Hiss 12 plus grave et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).

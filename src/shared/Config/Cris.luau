@@ -10,8 +10,9 @@ Cris.DISTANCE_MIN = 10
 -- Hauteur tirée au hasard autour de la hauteur du cri (± VARIATION), pour qu'il ne lasse pas dans l'enclos
 Cris.VARIATION = 0.06
 
--- Par espèce (identifiants de Conception/Animaux.md) : son, volume, hauteur (PlaybackSpeed, 1 par défaut) et, au
--- besoin, une couche jouée par-dessus après `decalage` secondes.
+-- Par espèce (noms des modèles de Assets.Animaux) : son, volume, hauteur (PlaybackSpeed, 1 par défaut), `duree`
+-- (secondes du son gardées, pour couper un enregistrement trop long) et, au besoin, une couche jouée par-dessus après
+-- `decalage` secondes.
 Cris.ESPECES = {
 	-- Zone 1, Plaine (2026-12-09)
 	Poussin = { son = "rbxassetid://9117006323", volume = 0.6 }, -- Mouse Vocal 2 (ProSoundEffects), couin aigu
@@ -28,6 +29,24 @@ Cris.ESPECES = {
 		volume = 0.8,
 		vitesse = 0.7,
 		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 }, -- bling_diamond_pickup_2
+	},
+
+	-- Zone 2, Désert (2026-12-09)
+	Gerboise = { son = "rbxassetid://9117010372", volume = 0.6 }, -- Mouse Vocal 3 (ProSoundEffects)
+	Scorpion = { son = "rbxassetid://9119531802", volume = 0.7 }, -- Sprite Chitter 4 (ProSoundEffects)
+	Lezard = { son = "rbxassetid://9113989919", volume = 0.7 }, -- Creature Vocal Spider Hiss Exhale 1 (ProSoundEffects)
+	Fennec = { son = "rbxassetid://134287003226008", volume = 0.7 }, -- bark (kubuspower)
+	Tatou = { son = "rbxassetid://9113239707", volume = 0.6 }, -- Baby Pigs 1 (ProSoundEffects)
+	SerpentASonnette = { son = "rbxassetid://9118064045", volume = 0.7, duree = 2.2 }, -- Rattlesnake Hisses 4 (ProSoundEffects)
+	Dromadaire = { son = "rbxassetid://9113666460", volume = 0.7, duree = 2.2 }, -- Camel Grunts Groans 9 (ProSoundEffects)
+	Caracal = { son = "rbxassetid://9120043112", volume = 0.7 }, -- Tiger Hiss 12 (ProSoundEffects)
+	-- Secret : sifflement de tigre plus grave, avec le tintement magique par-dessus (même famille que le Lapin cornu)
+	Sphinx = {
+		son = "rbxassetid://9120043112",
+		volume = 0.8,
+		vitesse = 0.75,
+		duree = 2.2,
+		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
 	},
 }
 

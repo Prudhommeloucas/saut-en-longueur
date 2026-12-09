@@ -16,12 +16,17 @@ local function emplacement(parent: Instance?): Instance
 	return parent or SoundService
 end
 
-local function lancer(son: string, volume: number, vitesse: number, parent: Instance)
+local function lancer(son: string, volume: number, vitesse: number, parent: Instance, duree: number?)
 	local s = Instance.new("Sound")
 	s.Name = "Cri"
 	s.SoundId = son
 	s.Volume = volume
 	s.PlaybackSpeed = vitesse
+	if duree then
+		-- Seules les `duree` premières secondes de l'enregistrement sont jouées
+		s.PlaybackRegionsEnabled = true
+		s.PlaybackRegion = NumberRange.new(0, duree)
+	end
 	s.RollOffMode = Enum.RollOffMode.InverseTapered
 	s.RollOffMinDistance = Cris.DISTANCE_MIN
 	s.RollOffMaxDistance = Cris.DISTANCE_MAX
@@ -41,7 +46,7 @@ function Cri.jouer(espece: string, parent: Instance?): boolean
 	end
 	local ou = emplacement(parent)
 	local ecart = 1 + (math.random() * 2 - 1) * Cris.VARIATION
-	lancer(c.son, c.volume, (c.vitesse or 1) * ecart, ou)
+	lancer(c.son, c.volume, (c.vitesse or 1) * ecart, ou, c.duree)
 	local couche = c.couche
 	if couche then
 		task.delay(couche.decalage or 0, function()
