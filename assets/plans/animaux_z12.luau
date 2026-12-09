@@ -22,20 +22,55 @@ local NEON = Enum.Material.Neon
 local OEIL, REFLET = "#1B1B22", "#FFFFFF"
 
 -- p = { nom, fx, fw, pz, pw, haut, h, couleur (hex), matiere? } ; pc = centre du corps en profil
+-- Arêtes arrondies en escalier (demande de KHALDI, 2026-12-09, comme la zone 1) : un bloc d'au moins 6 px
+-- d'épaisseur devient trois blocs croisés (arêtes coupées de r) et un quatrième en retrait de r / 2, pour qu'une grande
+-- taille (Colossal, Titan) ne montre pas un gros pavé. Le cœur garde le nom et toute la hauteur ; le Neon reste un cube.
+-- inclinaison (p[10], radians, facultative) penche le haut du bloc vers l'avant (cous penchés, voir incline).
 local function partie(modele: Model, pc: number, p)
-	local part = Instance.new("Part")
-	part.Name = p[1]
-	part.Size = Vector3.new(p[3] * S, p[7] * S, p[5] * S)
-	part.CFrame = CFrame.new((p[2] + p[3] / 2 - 80) * S, (128 - (p[6] + p[7] / 2)) * S, -((p[4] + p[5] / 2) - pc) * S)
-	part.Color = Color3.fromHex(p[8])
-	part.Material = p[9] or Enum.Material.Plastic
-	part.TopSurface = Enum.SurfaceType.Studs
-	part.BottomSurface = Enum.SurfaceType.Inlet
-	part.Anchored = true
-	part.CanCollide = false
-	part.CastShadow = p[3] * S > 0.3
-	part.Parent = modele
-	return part
+	local w, h, d = p[3], p[7], p[5]
+	local cf = CFrame.new((p[2] + w / 2 - 80) * S, (128 - (p[6] + h / 2)) * S, -((p[4] + d / 2) - pc) * S)
+		* CFrame.Angles(-(p[10] or 0), 0, 0)
+	local function bloc(nom, x, y, z)
+		local part = Instance.new("Part")
+		part.Name = nom
+		part.Size = Vector3.new(x, y, z) * S
+		part.CFrame = cf
+		part.Color = Color3.fromHex(p[8])
+		part.Material = p[9] or Enum.Material.Plastic
+		part.TopSurface = Enum.SurfaceType.Studs
+		part.BottomSurface = Enum.SurfaceType.Inlet
+		part.Anchored = true
+		part.CanCollide = false
+		part.CastShadow = p[3] * S > 0.3
+		part.Parent = modele
+		return part
+	end
+	local m = math.min(w, h, d)
+	local r = math.floor(m * 0.22 + 0.5)
+	if p[9] == Enum.Material.Neon or m < 6 or r < 1 then
+		return bloc(p[1], w, h, d)
+	end
+	local coeur = bloc(p[1], w - 2 * r, h, d - 2 * r)
+	bloc(p[1] .. "_X", w, h - 2 * r, d - 2 * r)
+	bloc(p[1] .. "_Z", w - 2 * r, h - 2 * r, d)
+	if r >= 2 then
+		bloc(p[1] .. "_R", w - r, h - r, d - r)
+	end
+	return coeur
+end
+
+-- Bloc penché le long d'un axe de profil A -> B ({ pz, hauteur au-dessus du sol }, en px de planche) : un cou en pente
+-- au lieu d'une colonne ou d'un escalier de cubes. ep = épaisseur perpendiculaire à l'axe ; decal = décalage
+-- perpendiculaire (+ vers la gorge, - vers la nuque) ; s0..s1 = portion de l'axe couverte (tout l'axe par défaut).
+local function incline(liste, nom, fx, fw, A, B, ep, decal, s0, s1, couleur, matiere)
+	local df, du = B[1] - A[1], B[2] - A[2]
+	local long = math.sqrt(df * df + du * du)
+	df, du = df / long, du / long
+	s0, s1 = s0 or 0, s1 or long
+	local s = (s0 + s1) / 2
+	local f, u = A[1] + df * s + du * decal, A[2] + du * s - df * decal
+	local L = s1 - s0
+	table.insert(liste, { nom, fx, fw, f - ep / 2, ep, 128 - u - L / 2, L, couleur, matiere, math.atan2(df, du) })
 end
 
 -- Deux yeux carrés de « taille » px, posés au ras de l'avant de la tête (zAvant), et un petit reflet blanc
@@ -181,14 +216,11 @@ do
 	local l = {
 		{ "Corps", 66, 28, 44, 48, 86, 26, C.robe },
 		{ "Ventre", 65, 30, 50, 36, 110, 4, C.robeF },
-		{ "Cou", 70, 20, 86, 14, 68, 26, C.robe },
 		{ "Tete", 70, 20, 96, 16, 56, 18, C.robe },
 		{ "Museau", 72, 16, 110, 10, 64, 12, C.museau },
 		{ "Naseaux", 74, 12, 120, 1, 68, 3, C.naseau },
 		{ "OreilleG", 71, 4, 100, 4, 50, 8, C.robe },
 		{ "OreilleD", 85, 4, 100, 4, 50, 8, C.robe },
-		{ "Criniere1", 76, 8, 82, 8, 62, 30, C.rose },
-		{ "Criniere2", 76, 8, 92, 6, 52, 16, C.bleu },
 		{ "Toupet", 74, 12, 110, 4, 54, 8, C.jaune },
 		{ "PatteAvG", 68, 7, 82, 7, 112, 12, C.robe },
 		{ "SabotAvG", 68, 7, 82, 8, 124, 4, C.sabot },
@@ -208,6 +240,12 @@ do
 		{ "Spirale2", 103, 4, 69, 1, 75, 4, C.jaune },
 	}
 	yeux(l, 69, 86, 113, 59, 5)
+	-- Cou penché (demande de KHALDI, 2026-12-09) : de l'épaule au dessous de la tête au lieu d'une colonne de cubes
+	local A, B = { 86, 38 }, { 102, 62 }
+	incline(l, "Cou", 70, 20, A, B, 14, 0, nil, nil, C.robe)
+	incline(l, "CouBase", 69, 22, A, B, 18, 0, 0, 8, C.robe)
+	incline(l, "Criniere1", 76, 8, A, B, 6, -10, 0, 14, C.rose)
+	incline(l, "Criniere2", 76, 8, A, B, 6, -9, 14, 30, C.bleu)
 	ANIMAUX.PoneySucette = {
 		rang = 5,
 		rarete = "Rare",
@@ -257,8 +295,6 @@ do
 	local l = {
 		{ "Corps", 66, 28, 40, 56, 74, 28, C.blanc },
 		{ "Ventre", 65, 30, 46, 44, 100, 4, C.ombre },
-		{ "Cou1", 70, 20, 90, 14, 58, 26, C.blanc },
-		{ "Cou2", 71, 18, 98, 12, 46, 20, C.blanc },
 		{ "Tete", 70, 20, 102, 16, 34, 18, C.blanc },
 		{ "Museau", 72, 16, 116, 12, 42, 12, C.blanc },
 		{ "Naseaux", 74, 12, 128, 1, 46, 4, C.naseau },
@@ -268,9 +304,6 @@ do
 		{ "Corne2", 78, 4, 111, 4, 14, 8, C.dore },
 		{ "Corne3", 79, 2, 112, 2, 8, 6, C.doreC },
 		{ "CorneSpirale", 76, 8, 112, 2, 26, 2, C.doreF },
-		{ "Criniere1", 74, 12, 86, 10, 52, 30, C.rose },
-		{ "Criniere2", 75, 10, 94, 8, 36, 20, C.bleu },
-		{ "Criniere3", 72, 4, 88, 8, 64, 14, C.bleu },
 		{ "Toupet", 74, 12, 116, 4, 34, 6, C.rose },
 		{ "PatteAvG", 68, 7, 86, 7, 102, 22, C.blanc },
 		{ "SabotAvG", 68, 7, 86, 8, 124, 4, C.sabot },
@@ -287,9 +320,16 @@ do
 		{ "Queue3", 75, 10, 26, 8, 112, 10, C.rose },
 		{ "Paillette1", 64, 2, 70, 2, 78, 2, C.doreC, NEON },
 		{ "Paillette2", 94, 2, 56, 2, 82, 2, C.doreC, NEON },
-		{ "Paillette3", 72, 2, 92, 2, 62, 2, C.doreC, NEON },
 	}
 	yeux(l, 69, 86, 119, 37, 5)
+	-- Cou penché (demande de KHALDI, 2026-12-09) : de l'épaule au dessous de la tête au lieu d'une colonne de cubes
+	local A, B = { 90, 48 }, { 109, 82 }
+	incline(l, "Cou", 71, 18, A, B, 14, 0, nil, nil, C.blanc)
+	incline(l, "CouBase", 70, 20, A, B, 20, 0, 0, 14, C.blanc)
+	incline(l, "Criniere1", 74, 12, A, B, 8, -12, 0, 20, C.rose)
+	incline(l, "Criniere2", 75, 10, A, B, 7, -9.5, 20, 42, C.bleu)
+	incline(l, "Criniere3", 72, 4, A, B, 6, -10, 6, 16, C.bleu)
+	incline(l, "Paillette3", 71, 2, A, B, 2, -13, 11, 13, C.doreC)
 	ANIMAUX.LicorneBarbeAPapa = {
 		rang = 7,
 		rarete = "Epique",

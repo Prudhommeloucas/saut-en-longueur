@@ -116,7 +116,13 @@ function HabillageAnimal.creer(espece: string, mutationId: string?, tailleId: st
 				end
 				p.Reflectance = dossierMut:GetAttribute("Reflectance") or p.Reflectance
 				p.Transparency = dossierMut:GetAttribute("Transparence") or p.Transparency
-				if parties and p ~= corps and p.Size.X * p.Size.Y * p.Size.Z >= 1 then
+				-- Pas sur les blocs d'arrondi (_X, _Z, _R, D-44) : ils doublent le bloc qui porte le nom
+				if
+					parties
+					and p ~= corps
+					and not string.match(p.Name, "_[XZR]$")
+					and p.Size.X * p.Size.Y * p.Size.Z >= 1
+				then
 					clonerEnfants(parties, p)
 				end
 			end

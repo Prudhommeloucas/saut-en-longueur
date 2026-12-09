@@ -14,12 +14,22 @@ local PALETTE = {
 	joue = Color3.fromRGB(255, 143, 171),
 }
 
--- p = { nom, fx, fw, pz, pw, haut, h, couleur, matiere? }
-local function partie(modele: Model, pc: number, p)
+-- Arêtes arrondies en escalier (demande de KHALDI, 2026-12-09) : un gros bloc devient trois blocs croisés
+-- (arêtes coupées de r), plus un quatrième en retrait de r / 2 qui fait une seconde marche. Le modèle reste lisible
+-- en grande taille (Colossal, Titan) au lieu d'un gros pavé plat. Seuls les blocs d'au moins ARRONDI_MIN px
+-- d'épaisseur sont arrondis ; les détails fins et le Neon restent des cubes.
+-- VITRINE = true : construit Workspace.VitrineAnimaux (avant / après, en taille normale et Colossal) au lieu
+-- de ReplicatedStorage.Assets.Animaux.
+local ARRONDIR = true
+local VITRINE = false
+local ARRONDI_MIN = 6 -- px de planche
+local ARRONDI_PART = 0.22 -- r = ARRONDI_PART × la plus petite dimension
+
+local function bloc(modele, nom, taille, cf, p)
 	local part = Instance.new("Part")
-	part.Name = p[1]
-	part.Size = Vector3.new(p[3] * S, p[7] * S, p[5] * S)
-	part.CFrame = CFrame.new((p[2] + p[3] / 2 - 80) * S, (128 - (p[6] + p[7] / 2)) * S, -((p[4] + p[5] / 2) - pc) * S)
+	part.Name = nom
+	part.Size = taille * S
+	part.CFrame = cf
 	part.Color = p[8]
 	part.Material = p[9] or Enum.Material.Plastic
 	part.TopSurface = Enum.SurfaceType.Studs
@@ -31,6 +41,27 @@ local function partie(modele: Model, pc: number, p)
 	return part
 end
 
+-- p = { nom, fx, fw, pz, pw, haut, h, couleur, matiere?, inclinaison? } ; renvoie la Part qui porte le nom
+-- (le cœur du bloc). inclinaison (radians) penche le haut du bloc vers l'avant, autour de son centre.
+local function partie(modele: Model, pc: number, p, arrondir: boolean?)
+	local w, h, d = p[3], p[7], p[5]
+	local c = CFrame.new(Vector3.new(p[2] + w / 2 - 80, 128 - (p[6] + h / 2), -((p[4] + d / 2) - pc)) * S)
+		* CFrame.Angles(-(p[10] or 0), 0, 0)
+	local m = math.min(w, h, d)
+	local r = math.floor(m * ARRONDI_PART + 0.5)
+	if not arrondir or p[9] == Enum.Material.Neon or m < ARRONDI_MIN or r < 1 then
+		return bloc(modele, p[1], Vector3.new(w, h, d), c, p)
+	end
+	-- Le cœur garde le nom, toute la hauteur (dessus à studs, pivot inchangé) et le centre du bloc
+	local coeur = bloc(modele, p[1], Vector3.new(w - 2 * r, h, d - 2 * r), c, p)
+	bloc(modele, p[1] .. "_X", Vector3.new(w, h - 2 * r, d - 2 * r), c, p)
+	bloc(modele, p[1] .. "_Z", Vector3.new(w - 2 * r, h - 2 * r, d), c, p)
+	if r >= 2 then
+		bloc(modele, p[1] .. "_R", Vector3.new(w - r, h - r, d - r), c, p)
+	end
+	return coeur
+end
+
 -- Yeux brillants : œil noir et petit reflet blanc en haut à gauche, posé devant
 local function yeux(liste, fxG, fxD, pz, haut, h, couleur)
 	h = h or 10
@@ -40,6 +71,20 @@ local function yeux(liste, fxG, fxD, pz, haut, h, couleur)
 		table.insert(liste, { "RefletG", fxG + 1, 3, pz + 3, 1, haut + 1, 3, PALETTE.blanc, Enum.Material.Neon })
 		table.insert(liste, { "RefletD", fxD + 1, 3, pz + 3, 1, haut + 1, 3, PALETTE.blanc, Enum.Material.Neon })
 	end
+end
+
+-- Bloc penché le long d'un axe de profil A -> B ({ pz, hauteur au-dessus du sol }, en px de planche) : pour un cou
+-- en pente au lieu d'un escalier de cubes. ep = épaisseur perpendiculaire à l'axe ; decal = décalage
+-- perpendiculaire (+ vers la gorge, - vers la nuque) ; s0..s1 = portion de l'axe couverte (tout l'axe par défaut).
+local function incline(liste, nom, fx, fw, A, B, ep, decal, s0, s1, couleur, matiere)
+	local df, du = B[1] - A[1], B[2] - A[2]
+	local long = math.sqrt(df * df + du * du)
+	df, du = df / long, du / long
+	s0, s1 = s0 or 0, s1 or long
+	local s = (s0 + s1) / 2
+	local f, u = A[1] + df * s + du * decal, A[2] + du * s - df * decal
+	local L = s1 - s0
+	table.insert(liste, { nom, fx, fw, f - ep / 2, ep, 128 - u - L / 2, L, couleur, matiere, math.atan2(df, du) })
 end
 
 local function rgb(r, g, b)
@@ -425,10 +470,6 @@ do
 		{ "FenteAvG", 60, 2, 101, 1, 124, 4, rgb(40, 25, 15) },
 		{ "FenteAvD", 98, 2, 101, 1, 124, 4, rgb(40, 25, 15) },
 		{ "QueueBout", 77, 8, 15, 8, 100, 4, or_, METAL },
-		{ "Cou", 64, 32, 88, 22, 50, 20, brun },
-		{ "Cou2", 65, 30, 94, 20, 38, 16, brun },
-		{ "Cou3", 66, 28, 100, 16, 28, 14, brun },
-		{ "Gorge", 69, 22, 113, 3, 44, 12, museau },
 		{ "Poitrail", 64, 32, 104, 8, 58, 10, brun },
 		{ "Tete", 60, 40, 100, 44, 12, 30, brun },
 		{ "Museau", 64, 32, 134, 20, 34, 18, museau },
@@ -441,10 +482,6 @@ do
 		{ "OreilleGInt", 64, 4, 120, 1, 4, 8, museau },
 		{ "OreilleD", 90, 8, 112, 8, 2, 12, brun },
 		{ "OreilleDInt", 92, 4, 120, 1, 4, 8, museau },
-		{ "Criniere", 76, 10, 88, 10, 10, 50, or_, METAL },
-		{ "Tresse1", 75, 12, 85, 4, 18, 7, tresse, METAL },
-		{ "Tresse2", 75, 12, 85, 4, 32, 7, tresse, METAL },
-		{ "Tresse3", 75, 12, 85, 4, 46, 7, tresse, METAL },
 		{ "PatteAvG", 56, 10, 90, 10, 96, 22, brun },
 		{ "ChaussetteG", 56, 10, 90, 10, 118, 6, PALETTE.blanc },
 		{ "SabotAvG", 55, 12, 89, 12, 124, 4, sabot },
@@ -461,6 +498,16 @@ do
 		{ "QueueRuban", 75, 12, 13, 12, 92, 3, violet },
 	}
 	yeux(l, 66, 86, 141, 22)
+	-- Cou penché (2026-12-09) : de l'épaule au dessous de la tête, plus épais à la base ; crinière et tresses
+	-- couchées sur la nuque au lieu d'un mur vertical
+	local A, B = { 94, 58 }, { 110, 96 }
+	incline(l, "Cou", 66, 28, A, B, 20, 0, nil, nil, brun)
+	incline(l, "CouBase", 65, 30, A, B, 26, 0, 0, 18, brun)
+	incline(l, "Gorge", 71, 18, A, B, 2, 10.5, 16, 34, museau)
+	incline(l, "Criniere", 76, 10, A, B, 8, -12, -2, 62, or_, METAL)
+	for i, s0 in { 8, 24, 40 } do
+		incline(l, "Tresse" .. i, 75, 12, A, B, 12, -12, s0, s0 + 6, tresse, METAL)
+	end
 	ANIMAUX.Cheval = { pc = 70, rang = 7, rarete = "Epique", parties = l }
 end
 
@@ -488,11 +535,6 @@ do
 		{ "FleurD3", 101, 4, 107, 8, 20, 4, rose },
 		{ "FenteAvG", 61, 2, 99, 1, 124, 4, rgb(40, 25, 10) },
 		{ "FenteAvD", 97, 2, 99, 1, 124, 4, rgb(40, 25, 10) },
-		{ "Cou", 68, 24, 90, 16, 56, 18, fauve },
-		{ "Cou2", 69, 22, 96, 14, 46, 14, fauve },
-		{ "Cou3", 70, 20, 100, 12, 38, 10, fauve },
-		{ "Gorge", 72, 16, 110, 3, 50, 10, creme },
-		{ "Poitrail", 70, 20, 106, 1, 58, 14, creme },
 		{ "Tete", 58, 44, 100, 40, 28, 32, fauve },
 		{ "Museau", 68, 24, 136, 6, 52, 8, creme },
 		{ "Nez", 75, 10, 138, 8, 52, 8, sabot },
@@ -525,6 +567,11 @@ do
 		{ "Queue", 77, 6, 24, 4, 70, 8, creme },
 	}
 	yeux(l, 66, 86, 138, 40, 12)
+	-- Cou penché (2026-12-09), plus fin que celui du cheval, gorge crème
+	local A, B = { 92, 50 }, { 108, 84 }
+	incline(l, "Cou", 69, 22, A, B, 16, 0, nil, nil, fauve)
+	incline(l, "CouBase", 67, 26, A, B, 22, 0, 0, 14, fauve)
+	incline(l, "Gorge", 74, 12, A, B, 2, 8.5, 12, 26, creme)
 	ANIMAUX.Cerf = { pc = 66, rang = 8, rarete = "Legendaire", parties = l }
 end
 
@@ -587,23 +634,7 @@ do
 end
 
 -- Construction
-local RS = game:GetService("ReplicatedStorage")
-local assets = RS:FindFirstChild("Assets") or Instance.new("Folder")
-assets.Name = "Assets"
-assets.Parent = RS
-local dossier = assets:FindFirstChild("Animaux")
-if not dossier then
-	dossier = Instance.new("Folder")
-	dossier.Name = "Animaux"
-	dossier.Parent = assets
-end
-
-local bilan = {}
-for id, a in ANIMAUX do
-	local ancien = dossier:FindFirstChild(id)
-	if ancien then
-		ancien:Destroy()
-	end
+local function construire(id, a, arrondir)
 	local m = Instance.new("Model")
 	m.Name = id
 	local haut = math.huge
@@ -613,7 +644,7 @@ for id, a in ANIMAUX do
 	S = HAUTEUR_RANG[a.rang] / (128 - haut)
 	local corps
 	for _, p in a.parties do
-		local part = partie(m, a.pc, p)
+		local part = partie(m, a.pc, p, arrondir)
 		if p[1] == "Corps" then
 			corps = part
 			part.CanCollide = false
@@ -626,8 +657,71 @@ for id, a in ANIMAUX do
 	m:SetAttribute("Zone", 1)
 	m:SetAttribute("Rang", a.rang)
 	m:SetAttribute("Rarete", a.rarete)
+	return m
+end
+
+local ORDRE = { "Poussin", "Lapin", "Mouton", "Cochon", "Vache", "Ane", "Cheval", "Cerf", "LapinCornu" }
+local bilan = {}
+
+if VITRINE then
+	-- Trois rangées, loin de la map : après en taille normale, puis avant et après en Colossal (× 3)
+	local ORIGINE = Vector3.new(0, 0, 3000)
+	local vieille = workspace:FindFirstChild("VitrineAnimaux")
+	if vieille then
+		vieille:Destroy()
+	end
+	local vitrine = Instance.new("Folder")
+	vitrine.Name = "VitrineAnimaux"
+	local sol = Instance.new("Part")
+	sol.Name = "Sol"
+	sol.Anchored = true
+	sol.Size = Vector3.new(440, 1, 300)
+	sol.CFrame = CFrame.new(ORIGINE + Vector3.new(0, -0.5, 100))
+	sol.Color = Color3.fromRGB(124, 196, 90)
+	sol.TopSurface = Enum.SurfaceType.Studs
+	sol.Parent = vitrine
+	local RANGEES = {
+		{ nom = "ApresNormal", arrondir = true, echelle = 1, z = 0, pas = 16 },
+		{ nom = "AvantColossal", arrondir = false, echelle = 3, z = 90, pas = 44 },
+		{ nom = "ApresColossal", arrondir = true, echelle = 3, z = 200, pas = 44 },
+	}
+	for _, rg in RANGEES do
+		local dossier = Instance.new("Folder")
+		dossier.Name = rg.nom
+		dossier.Parent = vitrine
+		for i, id in ORDRE do
+			local m = construire(id, ANIMAUX[id], rg.arrondir)
+			m:ScaleTo(rg.echelle)
+			-- Ils regardent vers -Z : on les voit de face depuis le côté -Z de chaque rangée
+			m:PivotTo(CFrame.new(ORIGINE + Vector3.new((i - 5) * rg.pas, 0, rg.z)))
+			m.Parent = dossier
+			if rg.nom == "ApresNormal" then
+				table.insert(bilan, id .. "=" .. #m:GetChildren())
+			end
+		end
+	end
+	vitrine.Parent = workspace
+	return "Vitrine construite (Parts après arrondi) : " .. table.concat(bilan, ", ")
+end
+
+local RS = game:GetService("ReplicatedStorage")
+local assets = RS:FindFirstChild("Assets") or Instance.new("Folder")
+assets.Name = "Assets"
+assets.Parent = RS
+local dossier = assets:FindFirstChild("Animaux")
+if not dossier then
+	dossier = Instance.new("Folder")
+	dossier.Name = "Animaux"
+	dossier.Parent = assets
+end
+for id, a in ANIMAUX do
+	local ancien = dossier:FindFirstChild(id)
+	if ancien then
+		ancien:Destroy()
+	end
+	local m = construire(id, a, ARRONDIR)
 	m.Parent = dossier
-	table.insert(bilan, id .. "=" .. #a.parties)
+	table.insert(bilan, id .. "=" .. #m:GetChildren())
 end
 table.sort(bilan)
 return table.concat(bilan, ", ")

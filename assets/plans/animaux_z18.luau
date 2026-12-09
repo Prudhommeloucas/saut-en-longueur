@@ -22,20 +22,55 @@ local NEON = Enum.Material.Neon
 local OEIL, REFLET = "#1B1B22", "#FFFFFF"
 
 -- p = { nom, fx, fw, pz, pw, haut, h, couleur (hex), matiere? } ; pc = centre du corps en profil
+-- Arêtes arrondies en escalier (demande de KHALDI, 2026-12-09, comme la zone 1) : un bloc d'au moins 6 px
+-- d'épaisseur devient trois blocs croisés (arêtes coupées de r) et un quatrième en retrait de r / 2, pour qu'une grande
+-- taille (Colossal, Titan) ne montre pas un gros pavé. Le cœur garde le nom et toute la hauteur ; le Neon reste un cube.
+-- inclinaison (p[10], radians, facultative) penche le haut du bloc vers l'avant (cous penchés, voir incline).
 local function partie(modele: Model, pc: number, p)
-	local part = Instance.new("Part")
-	part.Name = p[1]
-	part.Size = Vector3.new(p[3] * S, p[7] * S, p[5] * S)
-	part.CFrame = CFrame.new((p[2] + p[3] / 2 - 80) * S, (128 - (p[6] + p[7] / 2)) * S, -((p[4] + p[5] / 2) - pc) * S)
-	part.Color = Color3.fromHex(p[8])
-	part.Material = p[9] or Enum.Material.Plastic
-	part.TopSurface = Enum.SurfaceType.Studs
-	part.BottomSurface = Enum.SurfaceType.Inlet
-	part.Anchored = true
-	part.CanCollide = false
-	part.CastShadow = p[3] * S > 0.3
-	part.Parent = modele
-	return part
+	local w, h, d = p[3], p[7], p[5]
+	local cf = CFrame.new((p[2] + w / 2 - 80) * S, (128 - (p[6] + h / 2)) * S, -((p[4] + d / 2) - pc) * S)
+		* CFrame.Angles(-(p[10] or 0), 0, 0)
+	local function bloc(nom, x, y, z)
+		local part = Instance.new("Part")
+		part.Name = nom
+		part.Size = Vector3.new(x, y, z) * S
+		part.CFrame = cf
+		part.Color = Color3.fromHex(p[8])
+		part.Material = p[9] or Enum.Material.Plastic
+		part.TopSurface = Enum.SurfaceType.Studs
+		part.BottomSurface = Enum.SurfaceType.Inlet
+		part.Anchored = true
+		part.CanCollide = false
+		part.CastShadow = p[3] * S > 0.3
+		part.Parent = modele
+		return part
+	end
+	local m = math.min(w, h, d)
+	local r = math.floor(m * 0.22 + 0.5)
+	if p[9] == Enum.Material.Neon or m < 6 or r < 1 then
+		return bloc(p[1], w, h, d)
+	end
+	local coeur = bloc(p[1], w - 2 * r, h, d - 2 * r)
+	bloc(p[1] .. "_X", w, h - 2 * r, d - 2 * r)
+	bloc(p[1] .. "_Z", w - 2 * r, h - 2 * r, d)
+	if r >= 2 then
+		bloc(p[1] .. "_R", w - r, h - r, d - r)
+	end
+	return coeur
+end
+
+-- Bloc penché le long d'un axe de profil A -> B ({ pz, hauteur au-dessus du sol }, en px de planche) : un cou en pente
+-- au lieu d'une colonne ou d'un escalier de cubes. ep = épaisseur perpendiculaire à l'axe ; decal = décalage
+-- perpendiculaire (+ vers la gorge, - vers la nuque) ; s0..s1 = portion de l'axe couverte (tout l'axe par défaut).
+local function incline(liste, nom, fx, fw, A, B, ep, decal, s0, s1, couleur, matiere)
+	local df, du = B[1] - A[1], B[2] - A[2]
+	local long = math.sqrt(df * df + du * du)
+	df, du = df / long, du / long
+	s0, s1 = s0 or 0, s1 or long
+	local s = (s0 + s1) / 2
+	local f, u = A[1] + df * s + du * decal, A[2] + du * s - df * decal
+	local L = s1 - s0
+	table.insert(liste, { nom, fx, fw, f - ep / 2, ep, 128 - u - L / 2, L, couleur, matiere, math.atan2(df, du) })
 end
 
 -- Deux yeux carrés de « taille » px, posés au ras de l'avant de la tête (zAvant), et un petit reflet blanc
@@ -200,8 +235,6 @@ do
 		{ "AileG", 66, 3, 46, 38, 70, 16, C.gris },
 		{ "AileD", 91, 3, 46, 38, 70, 16, C.gris },
 		{ "Queue", 70, 20, 36, 14, 70, 14, C.noir },
-		{ "Cou1", 74, 12, 84, 8, 44, 26, C.blanc },
-		{ "Cou2", 75, 10, 88, 8, 34, 12, C.noir },
 		{ "Tete", 74, 12, 90, 14, 24, 12, C.noir },
 		{ "Couronne", 75, 10, 92, 8, 22, 3, C.bleu, NEON },
 		{ "JoueG", 73, 1, 96, 6, 28, 6, C.blanc },
@@ -213,6 +246,11 @@ do
 		{ "PiedD", 82, 7, 64, 8, 126, 2, C.noir },
 	}
 	yeux(l, 74, 83, 104, 26, 3, C.bleu)
+	-- Cou penché (demande de KHALDI, 2026-12-09) : de l'épaule au dessous de la tête au lieu d'une colonne de cubes
+	local A, B = { 82, 56 }, { 95, 96 }
+	incline(l, "Cou", 74, 12, A, B, 8, 0, 0, 32, C.blanc)
+	incline(l, "CouBase", 73, 14, A, B, 12, 0, 0, 8, C.blanc)
+	incline(l, "CouHaut", 75, 10, A, B, 9, 0, 30, nil, C.noir)
 	ANIMAUX.GrueLunaire = {
 		rang = 5,
 		rarete = "Rare",
@@ -234,7 +272,6 @@ do
 		{ "Etoile2", 62, 1, 72, 3, 78, 3, C.etoile, NEON },
 		{ "Etoile3", 97, 1, 62, 3, 74, 3, C.etoile, NEON },
 		{ "Etoile4", 97, 1, 72, 3, 78, 3, C.etoile, NEON },
-		{ "Cou", 70, 20, 86, 12, 38, 40, C.blanc },
 		{ "Tete", 70, 20, 88, 18, 30, 16, C.blanc },
 		{ "Museau", 73, 14, 106, 8, 36, 10, C.museau },
 		{ "Nez", 76, 8, 114, 1, 38, 4, C.nez },
@@ -251,6 +288,10 @@ do
 		{ "Queue", 76, 8, 40, 6, 70, 10, C.blanc },
 	}
 	yeux(l, 71, 85, 106, 34, 4)
+	-- Cou penché (demande de KHALDI, 2026-12-09) : de l'épaule au dessous de la tête au lieu d'une colonne de cubes
+	local A, B = { 84, 52 }, { 96, 88 }
+	incline(l, "Cou", 70, 20, A, B, 12, 0, nil, nil, C.blanc)
+	incline(l, "CouBase", 69, 22, A, B, 16, 0, 0, 10, C.blanc)
 	ANIMAUX.LamaDesEtoiles = {
 		rang = 6,
 		rarete = "Rare",

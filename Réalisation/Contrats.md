@@ -79,6 +79,7 @@ Construits à T-401 (zone 1), puis par zone ; zones 1 à 20 dans le jeu depuis l
 - `PrimaryPart` = la Part `Corps`. Le **pivot du modèle est au sol**, sous le centre du corps : `modele:PivotTo(cf)` pose l'animal sur ses pattes. L'animal **regarde vers -Z** (le `LookVector` du pivot).
 - Attributs du Model : `Espece` (identifiant), `Zone` (nombre), `Rang` (1 à 8, 0 pour le secret), `Rarete` (`Commun`, `PeuCommun`, `Rare`, `Epique`, `Legendaire`, `Mythique`, `Secret`).
 - Toutes les Parts sont ancrées et sans collision ; le code qui les fait bouger les désancre ou les soude ([[Animaux]], T-408).
+- Blocs d'arrondi (D-44) : une Part épaisse est doublée de Parts nommées comme elle avec `_X`, `_Z` ou `_R` à la fin (même centre). Le code qui pose quelque chose sur « chaque Part » les saute (`HabillageAnimal`) ; `animaux_articuler.luau` les rattache au membre de la Part d'origine (règle du nom qui prolonge).
 - Taille de base : environ 4 à 6 studs de haut. Les tailles (Grand à Titan) se font par `Model:ScaleTo`.
 
 ## Effets de rareté (`Assets.Effets.Raretes`)

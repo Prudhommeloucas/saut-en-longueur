@@ -21,6 +21,8 @@ La simplicité des formes laisse toute la place à deux choses, qui reçoivent l
 
 - Map et animaux construits dans Studio par le MCP Roblox Studio, d'après un plan ou une planche [[Claude Design]].
 - Un animal = un Model de quelques Parts, avec une `PrimaryPart` au centre du corps, rangé dans `ReplicatedStorage.Assets.Animaux` ([[Contrats]]).
+- **Arêtes arrondies en escalier** (D-44, demande de KHALDI, 2026-12-09) : dans les plans `assets/plans/animaux_zN.luau`, tout bloc d'au moins 6 px de planche d'épaisseur devient trois blocs croisés (arêtes coupées de r = 22 % de sa plus petite dimension) et un quatrième en retrait de r / 2. Le bloc d'origine garde son nom (`Corps` reste la `PrimaryPart`), les autres prennent `_X`, `_Z`, `_R`. Le Neon et les détails fins restent des cubes. But : une grande taille (Colossal, Titan) ne montre plus un gros pavé plat.
+- **Cous penchés** (D-44) : les animaux à long cou (chevaux, cerfs, girafe, zèbre, lama, échassiers, cygne…) ont un cou en pente fait de blocs inclinés (`incline` dans les plans), de l'épaule au dessous de la tête, plus épais à la base ; crinière, taches et rayures sont couchées sur le cou. Plus de colonne ni d'escalier de cubes.
 - Les versions mutées et les tailles ne sont pas des modèles à part : le code applique la matière, les effets et l'échelle sur le modèle de base.
 - Blender n'est pas nécessaire pour ce style. Il reste disponible pour les rendus d'icônes si besoin ([[Images]]).
 
@@ -121,5 +123,5 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 
 - **Pas de faces superposées** : deux faces tournées du même côté, dans le même plan, qui se recouvrent, clignotent en jeu (bug de texture, *z-fighting*), surtout avec les studs. Quand deux pièces se touchent ou s'emboîtent, leur donner des largeurs ou des hauteurs qui diffèrent d'au moins 0,05 stud (traverse plus courte et plus fine que les montants, plaques de sable d'épaisseurs différentes, cylindres concentriques d'épaisseurs différentes). Le script `assets/plans/verif_faces.luau` les cherche dans un dossier de modèles (signalé par KHALDI le 2026-12-04 sur les machines à squat).
 
-- Peu de Parts par animal (une vingtaine au plus) : il peut y en avoir une quarantaine par enclos, et cinq enclos.
+- Parts par animal : 40 à 110 depuis l'arrondi (D-44, 11 649 Parts pour les 180 animaux, contre 5 667 avant). Il peut y avoir une quarantaine d'animaux par enclos et cinq enclos : à surveiller en partie de test (images par seconde sur mobile).
 - Pas plus de quelques sources de lumière dynamiques visibles à la fois.

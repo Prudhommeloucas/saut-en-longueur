@@ -16,20 +16,55 @@ local NEON = Enum.Material.Neon
 local OEIL, REFLET = "#1B1B22", "#FFFFFF"
 
 -- p = { nom, fx, fw, pz, pw, haut, h, couleur (hex), matiere? } ; pc = centre du corps en profil
+-- Arêtes arrondies en escalier (demande de KHALDI, 2026-12-09, comme la zone 1) : un bloc d'au moins 6 px
+-- d'épaisseur devient trois blocs croisés (arêtes coupées de r) et un quatrième en retrait de r / 2, pour qu'une grande
+-- taille (Colossal, Titan) ne montre pas un gros pavé. Le cœur garde le nom et toute la hauteur ; le Neon reste un cube.
+-- inclinaison (p[10], radians, facultative) penche le haut du bloc vers l'avant (cous penchés, voir incline).
 local function partie(modele: Model, pc: number, p)
-	local part = Instance.new("Part")
-	part.Name = p[1]
-	part.Size = Vector3.new(p[3] * S, p[7] * S, p[5] * S)
-	part.CFrame = CFrame.new((p[2] + p[3] / 2 - 80) * S, (128 - (p[6] + p[7] / 2)) * S, -((p[4] + p[5] / 2) - pc) * S)
-	part.Color = Color3.fromHex(p[8])
-	part.Material = p[9] or Enum.Material.Plastic
-	part.TopSurface = Enum.SurfaceType.Studs
-	part.BottomSurface = Enum.SurfaceType.Inlet
-	part.Anchored = true
-	part.CanCollide = false
-	part.CastShadow = p[3] * S > 0.3
-	part.Parent = modele
-	return part
+	local w, h, d = p[3], p[7], p[5]
+	local cf = CFrame.new((p[2] + w / 2 - 80) * S, (128 - (p[6] + h / 2)) * S, -((p[4] + d / 2) - pc) * S)
+		* CFrame.Angles(-(p[10] or 0), 0, 0)
+	local function bloc(nom, x, y, z)
+		local part = Instance.new("Part")
+		part.Name = nom
+		part.Size = Vector3.new(x, y, z) * S
+		part.CFrame = cf
+		part.Color = Color3.fromHex(p[8])
+		part.Material = p[9] or Enum.Material.Plastic
+		part.TopSurface = Enum.SurfaceType.Studs
+		part.BottomSurface = Enum.SurfaceType.Inlet
+		part.Anchored = true
+		part.CanCollide = false
+		part.CastShadow = p[3] * S > 0.3
+		part.Parent = modele
+		return part
+	end
+	local m = math.min(w, h, d)
+	local r = math.floor(m * 0.22 + 0.5)
+	if p[9] == Enum.Material.Neon or m < 6 or r < 1 then
+		return bloc(p[1], w, h, d)
+	end
+	local coeur = bloc(p[1], w - 2 * r, h, d - 2 * r)
+	bloc(p[1] .. "_X", w, h - 2 * r, d - 2 * r)
+	bloc(p[1] .. "_Z", w - 2 * r, h - 2 * r, d)
+	if r >= 2 then
+		bloc(p[1] .. "_R", w - r, h - r, d - r)
+	end
+	return coeur
+end
+
+-- Bloc penché le long d'un axe de profil A -> B ({ pz, hauteur au-dessus du sol }, en px de planche) : un cou en pente
+-- au lieu d'une colonne ou d'un escalier de cubes. ep = épaisseur perpendiculaire à l'axe ; decal = décalage
+-- perpendiculaire (+ vers la gorge, - vers la nuque) ; s0..s1 = portion de l'axe couverte (tout l'axe par défaut).
+local function incline(liste, nom, fx, fw, A, B, ep, decal, s0, s1, couleur, matiere)
+	local df, du = B[1] - A[1], B[2] - A[2]
+	local long = math.sqrt(df * df + du * du)
+	df, du = df / long, du / long
+	s0, s1 = s0 or 0, s1 or long
+	local s = (s0 + s1) / 2
+	local f, u = A[1] + df * s + du * decal, A[2] + du * s - df * decal
+	local L = s1 - s0
+	table.insert(liste, { nom, fx, fw, f - ep / 2, ep, 128 - u - L / 2, L, couleur, matiere, math.atan2(df, du) })
 end
 
 -- Deux yeux carrés de « taille » px, posés au ras de l'avant de la tête (zAvant), et un petit reflet blanc
@@ -231,8 +266,6 @@ do
 		{ "AileD", 89, 2, 50, 32, 64, 22, C.fonce },
 		{ "Queue", 74, 12, 44, 10, 70, 10, C.fonce },
 		{ "Poitrine", 72, 16, 83, 3, 66, 20, C.blanc },
-		{ "Cou1", 75, 10, 80, 8, 44, 20, C.blanc },
-		{ "Cou2", 75, 10, 84, 8, 28, 18, C.blanc },
 		{ "Tete", 74, 12, 86, 14, 18, 12, C.blanc },
 		{ "CreteG", 73, 1, 86, 12, 18, 2, C.noir },
 		{ "CreteD", 86, 1, 86, 12, 18, 2, C.noir },
@@ -243,6 +276,10 @@ do
 		{ "PoissonQueue", 77, 6, 105, 3, 25, 8, C.poisson },
 	}
 	yeux(l, 73, 82, 97, 21, 4)
+	-- Cou penché (demande de KHALDI, 2026-12-09) : de l'épaule au dessous de la tête au lieu d'une colonne de cubes
+	local A, B = { 80, 62 }, { 91, 102 }
+	incline(l, "Cou", 75, 10, A, B, 8, 0, nil, nil, C.blanc)
+	incline(l, "CouBase", 74, 12, A, B, 11, 0, 0, 8, C.blanc)
 	ANIMAUX.Heron =
 		{ rang = 6, rarete = "Rare", nom = "Héron", phrase = "Un petit poisson au bout du bec", parties = l }
 end
