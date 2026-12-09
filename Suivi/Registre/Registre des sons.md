@@ -90,5 +90,50 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_lynx` | `9116288693` | 0,7 | Creator Store, Lion Cub Roar 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_oursbrun` | `911714442` | 0,7 | Creator Store, Grizzly Bear Roar (Skana_Ria), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_cerfblanc` | `77355791369120` (hauteur 0,8) + `4612374393` | 0,8 + 0,5 | le cri du cerf plus grave et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_suricate` | `9116952746` (hauteur 1,1, 2,2 s) | 0,6 | Creator Store, Monkeys Screams 6 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_gazelle` | `9113442867` (hauteur 1,3) | 0,7 | Creator Store, Billy Goat 7 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_hyene` | `102518411422829` | 0,7 | Creator Store, hyena laugh (Viktor_Blakee), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_zebre` | `1492416169` | 0,7 | Creator Store, Zebra_Bray (LudicrousCunningFox), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_rhinoceros` | `123797905578450` | 0,7 | Creator Store, rhinoceros (muydibujo), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_leopard` | `9116308111` (2,2 s) | 0,7 | Creator Store, Lion Roar Tired 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_girafe` | `83561915442689` (2,2 s) | 0,7 | Creator Store, giraffe (ScooobieSnax), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_elephant` | `9114300941` (2,2 s) | 0,7 | Creator Store, Elephant Trumpets Grunts 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_elephantblanc` | `338655234` (2,2 s) + `4612374393` | 0,8 + 0,5 | Elephant long trumpet 3 (LudicrousCunningFox) et tintement, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_grenouilledoree` | `73626983091367` | 0,7 | Creator Store, Frog Croak 1 (Zelgraz), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_toucan` | `9113844972` (2,2 s) | 0,6 | Creator Store, Cockatiel Whistling Chirps 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_paresseux` | `9117344730` (hauteur 0,5, 2,2 s) | 0,7 | Pig Grunts très ralenti (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_perroquetara` | `9116332476` (2,2 s) | 0,6 | Creator Store, Macaw Various Versions 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_singecapucin` | `94462529494609` (2,2 s) | 0,6 | Creator Store, Monkey sounds (angelothep0lice), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_tapir` | `9117009309` (hauteur 0,8) | 0,6 | Mouse Vocal 33 ralenti (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_gorille` | `9114628598` | 0,7 | Creator Store, Goliath Vocal 20 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_tigre` | `9120048719` | 0,7 | Creator Store, Tiger Roars 10 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_jaguarnoir` | `109394652451345` (2,2 s) + `4612374393` | 0,8 + 0,5 | panther growl (TheLegendOfSpyTF2) et tintement, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_libellule` | `9114871631` | 0,5 | Creator Store, Individual Flies Buzz 10 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_crapaud` | `105446346126478` (hauteur 0,7) | 0,7 | Creator Store, Frog Croak 2 (Zelgraz), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_tortuedesmarais` | `9113989919` (hauteur 0,8) | 0,7 | le cri du lézard plus grave (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_canardcolvert` | `140601322851309` (2,2 s) | 0,6 | Creator Store, Duck Quack Sound Effect (putrananda161), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_castor` | `9117003596` (hauteur 0,8, 2,2 s) | 0,6 | Creator Store, Mouse Vocal 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_heron` | `127585877029699` (hauteur 0,8) | 0,7 | Creator Store, crow_medium (Haloriur92), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_loutre` | `9117003596` (2,2 s) | 0,6 | Creator Store, Mouse Vocal 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_crocodile` | `9114808824` (2,2 s) | 0,7 | Creator Store, Hissing Alligator 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_alligatoralbinos` | `9114808824` (hauteur 0,85, 2,2 s) + `4612374393` | 0,8 + 0,5 | le crocodile plus grave et tintement, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_chiendeprairie` | `9113956187` (hauteur 1,6) | 0,6 | Creator Store, Coyotes Gruff Barking 13 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lapinqueueblanche` | `9119235894` (hauteur 1,2) | 0,7 | le cri du lapin plus aigu, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_monstredegila` | `9113989919` (hauteur 1,1) | 0,7 | le cri du lézard plus aigu (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_coyote` | `9113954502` (2,2 s) | 0,7 | Creator Store, Coyotes Distant Barking 5 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_moufloncanadien` | `9113443034` (hauteur 0,8) | 0,7 | Creator Store, Billy Goat 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_vautour` | `337699069` | 0,7 | Creator Store, Vulture Screech (LudicrousCunningFox), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_bison` | `9113628042` (2,2 s) | 0,7 | Creator Store, Bull Bellows 13 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_puma` | `9116288759` | 0,7 | Creator Store, Lion Cub Roar 3 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_aigleroyaldore` | `133423182233493` + `4612374393` | 0,7 + 0,5 | Eagle Screech 1 (Zelgraz) et tintement, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_marmotte` | `9117009309` (hauteur 1,7) | 0,6 | Mouse Vocal 33 très accéléré (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lagopede` | `127585877029699` (hauteur 1,3) | 0,6 | Creator Store, crow_medium (Haloriur92), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_chamois` | `9113442509` | 0,7 | Creator Store, Billy Goat 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_bouquetin` | `9113443034` | 0,7 | Creator Store, Billy Goat 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_gypaetebarbu` | `133423182233493` (hauteur 0,8) | 0,7 | Creator Store, Eagle Screech 1 (Zelgraz), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lynxboreal` | `9120039885` (hauteur 1,3) | 0,7 | Creator Store, Tiger Growls 8 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_oursnoir` | `6662965267` (2,2 s) | 0,7 | Creator Store, bear roar (ShaneSandwich), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_leoparddesneiges` | `9120039644` (2,2 s) | 0,7 | Creator Store, Tiger Growls 6 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_loupargente` | `9120789931` (2,2 s) + `4612374393` | 0,8 + 0,5 | Wolf Howl Human-Like 2 (ProSoundEffects) et tintement, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).
