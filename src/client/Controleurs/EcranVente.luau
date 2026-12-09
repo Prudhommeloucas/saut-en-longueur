@@ -4,8 +4,8 @@
 -- Liste : tous les animaux du joueur (contrôleur SacADos, mise à jour à chaque envoi du serveur), ceux de l'enclos
 -- d'abord (titre TitreEnclos, caché s'il n'y en a pas), puis le sac à dos (TitreSac), chacun du plus cher au moins cher.
 -- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente ; « SÛR ? » pour un animal de
--- l'enclos). « Vendre tout (n) » ne vend que le sac à dos, sauf les animaux gardés, après un deuxième clic « SÛR ? » ;
--- la valeur affichée est celle de ce que « Vendre tout » vendrait.
+-- l'enclos). « Vendre tout (n) » vend tous les animaux, enclos compris, sauf les animaux gardés, après un deuxième
+-- clic « SÛR ? » ; la valeur affichée est celle de ce que « Vendre tout » vendrait.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -103,10 +103,10 @@ function EcranVente.remplir(tous: { EcranAnimaux.Animal })
 		else
 			sac += 1
 			carte(a, 1000 + i)
-			if not a.garde then
-				total += prix(a)
-				aVendre += 1
-			end
+		end
+		if not a.garde then
+			total += prix(a)
+			aVendre += 1
 		end
 	end
 	cadre.Valeur.Montant.Text = "$" .. Nombres.abreger(total)
@@ -144,6 +144,7 @@ function EcranVente.demarrer()
 	SacADos.surChangement(function()
 		EcranVente.remplir(EcranAnimaux.cartes())
 	end)
+	cadre.Valeur.Titre.Text = Textes.VENTE_VALEUR
 	local tout = cadre.Valeur.VendreTout
 	EcranAnimaux.boutonSur(tout, tout.Texte, true, function()
 		if aVendre == 0 then
@@ -153,12 +154,7 @@ function EcranVente.demarrer()
 		local haut, bas = liste.AbsolutePosition.Y, liste.AbsolutePosition.Y + liste.AbsoluteSize.Y
 		local visibles = {}
 		for _, c in liste:GetChildren() do
-			if
-				c.Name == "Carte"
-				and c:IsA("GuiObject")
-				and not c:GetAttribute("DansEnclos")
-				and c.Vendre.Texte.Text ~= Textes.ANIMAUX_GARDE
-			then
+			if c.Name == "Carte" and c:IsA("GuiObject") and c.Vendre.Texte.Text ~= Textes.ANIMAUX_GARDE then
 				local y = c.AbsolutePosition.Y
 				if y + c.AbsoluteSize.Y > haut and y < bas then
 					table.insert(visibles, c)

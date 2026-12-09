@@ -32,6 +32,8 @@ local EVENEMENTS = {
 	"Fusionner",
 	-- serveur → joueur : (index: { trouves, pages, chance })
 	"IndexEtat",
+	-- joueur → serveur : (zone: number) récupérer la récompense de la page complète de cette zone de l'index
+	"RecupererIndex",
 	-- joueur → serveur : (tempsServeur: number) appui du rythme d'entraînement, à cette heure du serveur (T-202)
 	"Rythme",
 	-- serveur → joueur : (qualite: string?, gain: number) résultat de l'appui (nil : raté)

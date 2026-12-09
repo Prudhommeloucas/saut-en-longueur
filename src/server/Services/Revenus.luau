@@ -7,7 +7,8 @@
 --     plafonnée à Animaux.HORS_LIGNE_MAX (HORS_LIGNE_PASSE avec le passe « Repos prolongé », à brancher à T-701).
 --     Les pièces sont versées tout de suite par le serveur ; « RevenusHorsLigne » prévient le joueur (écran
 --     EcranHorsLigne, contrôleur HorsLigne).
--- Pas encore : passe « Pièces × 2 » (T-701) et bonus de pièces des pages d'index complètes (Animaux.BONUS_INDEX).
+-- Bonus des pages d'index récupérées (attribut BonusIndex, service Index) : × (1 + bonus) sur les deux.
+-- Pas encore : passe « Pièces × 2 » (T-701).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -35,7 +36,8 @@ local function verser(player: Player, montant: number)
 	if not pieces or montant ~= montant or montant <= 0 then
 		return
 	end
-	local total = (restes[player] or 0) + montant
+	local bonus = player:GetAttribute("BonusIndex")
+	local total = (restes[player] or 0) + montant * (1 + (if type(bonus) == "number" then bonus else 0))
 	local entier = math.floor(total)
 	restes[player] = total - entier
 	if entier > 0 then
@@ -74,7 +76,10 @@ local function horsLigne(player: Player)
 		return
 	end
 	local plafond = Revenus.plafondHorsLigne(player)
-	local montant = math.floor(Revenus.parSeconde(player) * math.min(absence, plafond))
+	local bonus = player:GetAttribute("BonusIndex")
+	local montant = math.floor(
+		Revenus.parSeconde(player) * math.min(absence, plafond) * (1 + (if type(bonus) == "number" then bonus else 0))
+	)
 	local pieces = argent(player)
 	if montant <= 0 or not pieces then
 		return

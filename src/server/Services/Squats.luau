@@ -57,7 +57,8 @@ local function repetition(player: Player)
 	if not s then
 		return
 	end
-	s.sueur += SquatConfig.sueurRepetition(s.cage)
+	local bonus = player:GetAttribute("BonusIndex") -- pages d'index récupérées (service Index)
+	s.sueur += SquatConfig.sueurRepetition(s.cage) * (1 + (if type(bonus) == "number" then bonus else 0))
 	local besoin = SquatConfig.sueurNiveau(s.niveau)
 	while s.sueur >= besoin do
 		s.sueur -= besoin

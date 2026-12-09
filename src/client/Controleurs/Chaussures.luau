@@ -2,9 +2,10 @@
 --   - Les stands de chaussures des autres enclos sont retirés de la vue (D-22) : le joueur ne voit que le sien.
 --   - Marcher sur l'anneau de son stand ouvre l'écran « EcranChaussures » ; en sortir le ferme. La croix le ferme
 --     aussi, et il ne se rouvre qu'après être sorti de l'anneau.
---   - L'écran est une rangée de cartes qui défile, une par paire (Config/Chaussures) : modèle qui tourne, nom,
---     rareté, bonus de mutation et de taille (D-41), et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
---     Écran provisoire construit par le code (T-307) : le style des écrans reste à faire (T-501).
+--   - L'écran, construit par le code dans le style des autres fenêtres (EcranVente : fond sombre, bandeau coloré,
+--     croix rouge), est une liste qui défile de groupes de trois paires (Config/Chaussures, une zone par groupe), chaque
+--     groupe sur un fond de la couleur de sa zone (Config/Index). Carte : modèle qui tourne, nom, rareté, bonus de
+--     mutation et de taille (D-41), et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,6 +14,7 @@ local SoundService = game:GetService("SoundService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Chaussures"))
+local IndexConfig = require(Shared:WaitForChild("Config"):WaitForChild("Index"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Sons = require(Shared:WaitForChild("Config"):WaitForChild("Sons"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
@@ -22,18 +24,22 @@ local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local joueur = Players.LocalPlayer
 local modeles = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Chaussures")
 
-local POLICE = Enum.Font.FredokaOne
+local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
 local BLANC = Color3.new(1, 1, 1)
-local SOMBRE = Color3.fromHex("#1C2A4A")
-local CREME = Color3.fromHex("#FFF6E0")
-local BLEU = Color3.fromHex("#3AA9EE")
-local ROUGE = Color3.fromHex("#F0233A")
-local OR = Color3.fromHex("#FFE14D")
-local BOUTONS = { -- fond, bord
-	acheter = { Color3.fromHex("#3DD63D"), Color3.fromHex("#17721A") },
-	porter = { Color3.fromHex("#2F8CFF"), Color3.fromHex("#14468C") },
-	portee = { Color3.fromHex("#9AA0A6"), Color3.fromHex("#4A4F55") },
-	verrou = { Color3.fromHex("#6B7078"), Color3.fromHex("#33363B") },
+local FOND = Color3.fromHex("2C2F36")
+local FOND_SOMBRE = Color3.fromHex("1E2026")
+local FOND_VUE = Color3.fromHex("3A3F4A")
+local BORD = Color3.fromHex("111111")
+local BORD_CLAIR = Color3.fromHex("4A4F59")
+local GRIS = Color3.fromHex("9AA4B2")
+local VERT = Color3.fromHex("7CFC5A")
+local BLEU = Color3.fromHex("3AA9EE")
+local PAR_GROUPE = 3
+local BOUTONS = { -- dégradé du bouton, du haut vers le bas
+	acheter = { "7CFC5A", "2DB84A" },
+	porter = { "5AB8FF", "2F7FE0" },
+	portee = { "B0B6BE", "6B7280" },
+	verrou = { "6B7078", "3A3D44" },
 }
 
 local Controleur = {}
@@ -41,7 +47,16 @@ local Controleur = {}
 local etat = { possede = { [Config.DEPART] = true } :: { [string]: boolean }, porte = Config.DEPART }
 local ecran: ScreenGui
 local lblPieces: TextLabel
-type Carte = { cadre: Frame, vue: ViewportFrame, modele: Model?, bouton: TextButton, bord: UIStroke }
+type Carte = {
+	cadre: Frame,
+	vue: ViewportFrame,
+	modele: Model?,
+	bouton: ImageButton,
+	degrade: UIGradient,
+	libelle: TextLabel,
+	bord: UIStroke,
+	couleur: Color3,
+}
 local cartes: { [string]: Carte } = {}
 
 ---------------------------------------------------------------- Stands visibles du seul propriétaire
@@ -80,35 +95,66 @@ end
 
 ---------------------------------------------------------------- Écran
 
-local function texte(parent: Instance, nom: string, pos: UDim2, taille: UDim2, couleur: Color3): TextLabel
-	local t = Instance.new("TextLabel")
-	t.Name = nom
-	t.BackgroundTransparency = 1
-	t.Position = pos
-	t.Size = taille
-	t.Font = POLICE
-	t.TextScaled = true
-	t.TextColor3 = couleur
-	t.TextStrokeColor3 = SOMBRE
-	t.TextStrokeTransparency = 0
-	t.Text = ""
-	t.Parent = parent
-	return t
+local function nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
+	local o = Instance.new(classe)
+	for k, v in props do
+		o[k] = v
+	end
+	o.Parent = parent
+	return o
 end
 
 local function coins(parent: Instance, rayon: number)
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, rayon)
-	c.Parent = parent
+	nouveau("UICorner", { CornerRadius = UDim.new(0, rayon) }, parent)
 end
 
 local function contour(parent: Instance, couleur: Color3, epaisseur: number): UIStroke
-	local s = Instance.new("UIStroke")
-	s.Color = couleur
-	s.Thickness = epaisseur
-	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	s.Parent = parent
-	return s
+	return nouveau("UIStroke", {
+		Color = couleur,
+		Thickness = epaisseur,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, parent)
+end
+
+-- Texte en lettres épaisses à contour sombre, comme les autres écrans
+local function texte(
+	nom: string,
+	couleur: Color3,
+	taille: number,
+	props: { [string]: any },
+	parent: Instance
+): TextLabel
+	local t = nouveau("TextLabel", {
+		Name = nom,
+		BackgroundTransparency = 1,
+		FontFace = POLICE,
+		TextColor3 = couleur,
+		TextSize = taille,
+		Text = "",
+	}, parent)
+	for k, v in props do
+		t[k] = v
+	end
+	nouveau("UIStroke", { Color = BORD, Thickness = 2 }, t)
+	return t
+end
+
+-- Bouton arrondi en dégradé, avec son libellé « Texte »
+local function bouton(nom: string, couleurs: { string }, props: { [string]: any }, taille: number, parent: Instance)
+	local b = nouveau("ImageButton", { Name = nom, BackgroundColor3 = BLANC, AutoButtonColor = false }, parent)
+	for k, v in props do
+		b[k] = v
+	end
+	coins(b, 9)
+	contour(b, BORD, 2.5)
+	local degrade = nouveau("UIGradient", {
+		Rotation = 90,
+		Color = ColorSequence.new(Color3.fromHex(couleurs[1]), Color3.fromHex(couleurs[2])),
+	}, b)
+	local libelle = texte("Texte", BLANC, taille, { Size = UDim2.fromScale(1, 1), TextScaled = true }, b)
+	nouveau("UITextSizeConstraint", { MaxTextSize = taille }, libelle)
+	nouveau("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }, libelle)
+	return b, degrade, libelle
 end
 
 local function majCarte(id: string)
@@ -129,11 +175,11 @@ local function majCarte(id: string)
 	else
 		style, libelle = "acheter", string.format(Textes.CHAUSSURES_PIECES, Nombres.abreger(paire.prix))
 	end
-	carte.bouton.Text = libelle
-	carte.bouton.BackgroundColor3 = BOUTONS[style][1]
-	carte.bouton.TextStrokeColor3 = BOUTONS[style][2]
-	carte.bord.Color = BOUTONS[style][2]
-	carte.bouton.AutoButtonColor = style == "acheter" or style == "porter"
+	carte.libelle.Text = libelle
+	local c = BOUTONS[style]
+	carte.degrade.Color = ColorSequence.new(Color3.fromHex(c[1]), Color3.fromHex(c[2]))
+	-- paire portée : contour blanc ; sinon celui de sa rareté
+	carte.bord.Color = if style == "portee" then BLANC else carte.couleur
 	-- Paire verrouillée : modèle en silhouette sombre
 	carte.vue.ImageColor3 = if verrou then Color3.fromRGB(35, 35, 45) else BLANC
 end
@@ -144,62 +190,60 @@ local function majCartes()
 	end
 end
 
-local function nouvelleCarte(liste: ScrollingFrame, paire: Config.Paire, numero: number)
+local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number)
 	local couleur = Color3.fromHex(Config.COULEURS_RARETE[paire.rarete] or "#9AA4B2")
-	local cadre = Instance.new("Frame")
-	cadre.Name = paire.id
-	cadre.LayoutOrder = numero
-	cadre.Size = UDim2.fromOffset(140, 198)
-	cadre.BackgroundColor3 = BLANC
-	coins(cadre, 12)
-	contour(cadre, couleur, 3)
+	local cadre = nouveau("Frame", {
+		Name = paire.id,
+		LayoutOrder = numero,
+		Size = UDim2.fromOffset(138, 166),
+		BackgroundColor3 = FOND_SOMBRE,
+	}, rangee)
+	coins(cadre, 10)
+	local bord = contour(cadre, couleur, 2.5)
 
-	local vue = Instance.new("ViewportFrame")
-	vue.Name = "Modele"
-	vue.Position = UDim2.fromOffset(8, 8)
-	vue.Size = UDim2.fromOffset(124, 92)
-	vue.BackgroundColor3 = Color3.fromHex("#E6F4FF")
-	vue.Ambient = Color3.fromRGB(170, 170, 170)
-	vue.LightColor = BLANC
-	vue.LightDirection = Vector3.new(-0.4, -1, -0.6)
-	coins(vue, 10)
-	vue.Parent = cadre
+	local vue = nouveau("ViewportFrame", {
+		Name = "Modele",
+		Position = UDim2.fromOffset(6, 6),
+		Size = UDim2.fromOffset(126, 70),
+		BackgroundColor3 = FOND_VUE,
+		Ambient = Color3.fromRGB(170, 170, 170),
+		LightColor = BLANC,
+		LightDirection = Vector3.new(-0.4, -1, -0.6),
+	}, cadre)
+	coins(vue, 8)
 	local source = modeles:FindFirstChild(paire.id)
 	local modele = if source and source:IsA("Model") then source:Clone() else nil
 	if modele then
 		Interface.vue(vue, modele, 0.95)
 	end
 
-	local nom = texte(cadre, "Nom", UDim2.fromOffset(6, 102), UDim2.fromOffset(128, 22), SOMBRE)
-	nom.TextStrokeTransparency = 1 -- sombre sur fond blanc, sans contour
-	nom.Text = paire.nom
-	texte(cadre, "Rarete", UDim2.fromOffset(6, 124), UDim2.fromOffset(128, 16), couleur).Text = paire.rarete
+	texte("Nom", BLANC, 15, {
+		Position = UDim2.fromOffset(4, 78),
+		Size = UDim2.fromOffset(130, 20),
+		TextScaled = true,
+		Text = paire.nom,
+	}, cadre)
+	texte("Rarete", couleur, 13, {
+		Position = UDim2.fromOffset(4, 98),
+		Size = UDim2.fromOffset(130, 16),
+		Text = paire.rarete,
+	}, cadre)
 	-- Bonus de la paire sur les chances de mutation et de taille (D-41)
 	local bonus = Config.bonus(numero)
-	local lblBonus = texte(cadre, "Bonus", UDim2.fromOffset(6, 140), UDim2.fromOffset(128, 14), SOMBRE)
-	lblBonus.TextStrokeTransparency = 1
-	lblBonus.Text = if bonus <= 1
-		then Textes.CHAUSSURES_SANS_BONUS
-		else string.format(Textes.CHAUSSURES_BONUS, (string.gsub(string.format("%.2f", bonus), "%.", ",")))
+	local lblBonus = texte("Bonus", GRIS, 12, {
+		Position = UDim2.fromOffset(4, 114),
+		Size = UDim2.fromOffset(130, 14),
+		Text = if bonus <= 1
+			then Textes.CHAUSSURES_SANS_BONUS
+			else string.format(Textes.CHAUSSURES_BONUS, (string.gsub(string.format("%.2f", bonus), "%.", ","))),
+	}, cadre)
+	lblBonus.UIStroke.Enabled = false
 
-	local bouton = Instance.new("TextButton")
-	bouton.Name = "Bouton"
-	bouton.Position = UDim2.fromOffset(8, 158)
-	bouton.Size = UDim2.fromOffset(124, 32)
-	bouton.Font = POLICE
-	bouton.TextScaled = true
-	bouton.TextColor3 = BLANC
-	bouton.TextStrokeTransparency = 0
-	coins(bouton, 10)
-	local bord = contour(bouton, SOMBRE, 3)
-	local marge = Instance.new("UIPadding")
-	marge.PaddingTop = UDim.new(0, 5)
-	marge.PaddingBottom = UDim.new(0, 5)
-	marge.PaddingLeft = UDim.new(0, 6)
-	marge.PaddingRight = UDim.new(0, 6)
-	marge.Parent = bouton
-	bouton.Parent = cadre
-	bouton.Activated:Connect(function()
+	local b, degrade, libelle = bouton("Bouton", BOUTONS.acheter, {
+		Position = UDim2.fromOffset(8, 130),
+		Size = UDim2.fromOffset(122, 30),
+	}, 18, cadre)
+	b.Activated:Connect(function()
 		if etat.porte == paire.id then
 			return
 		elseif etat.possede[paire.id] then
@@ -209,93 +253,137 @@ local function nouvelleCarte(liste: ScrollingFrame, paire: Config.Paire, numero:
 		end
 	end)
 
-	cadre.Parent = liste
-	cartes[paire.id] = { cadre = cadre, vue = vue, modele = modele, bouton = bouton, bord = bord }
+	cartes[paire.id] = {
+		cadre = cadre,
+		vue = vue,
+		modele = modele,
+		bouton = b,
+		degrade = degrade,
+		libelle = libelle,
+		bord = bord,
+		couleur = couleur,
+	}
+end
+
+-- Groupe de trois paires (une zone) sur un fond de la couleur de la zone
+local function nouveauGroupe(liste: ScrollingFrame, g: number): Frame
+	local zone = IndexConfig.ZONES[g]
+	local fond = nouveau("Frame", {
+		Name = "Groupe" .. g,
+		LayoutOrder = g,
+		Size = UDim2.new(1, 0, 0, 200),
+		BackgroundColor3 = if zone then Color3.fromHex(zone.couleur) else BORD_CLAIR,
+	}, liste)
+	coins(fond, 12)
+	contour(fond, BORD, 2.5)
+	texte("Titre", BLANC, 16, {
+		Position = UDim2.fromOffset(10, 3),
+		Size = UDim2.new(1, -20, 0, 22),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = string.format(Textes.CHAUSSURES_GROUPE, g, if zone then zone.nom else ""),
+	}, fond)
+	local rangee = nouveau("Frame", {
+		Name = "Rangee",
+		Position = UDim2.fromOffset(0, 27),
+		Size = UDim2.new(1, 0, 0, 166),
+		BackgroundTransparency = 1,
+	}, fond)
+	nouveau("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0, 6),
+	}, rangee)
+	return rangee
 end
 
 local function construire()
-	ecran = Instance.new("ScreenGui")
-	ecran.Name = "EcranChaussures"
-	ecran.ResetOnSpawn = false
-	ecran.Enabled = false
-	ecran.DisplayOrder = 5
-	ecran.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	ecran = nouveau("ScreenGui", {
+		Name = "EcranChaussures",
+		ResetOnSpawn = false,
+		Enabled = false,
+		DisplayOrder = 5,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	})
+	local groupe = nouveau("Frame", {
+		Name = "Groupe",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(484, 336),
+		BackgroundTransparency = 1,
+	}, ecran)
+	Interface.suivreEchelle(nouveau("UIScale", { Name = "Echelle" }, groupe))
 
-	-- Racine à la taille de conception (844 × 390), mise à l'échelle de l'écran
-	local racine = Instance.new("Frame")
-	racine.Name = "Racine"
-	racine.AnchorPoint = Vector2.new(0.5, 0.5)
-	racine.Position = UDim2.fromScale(0.5, 0.5)
-	racine.Size = UDim2.fromOffset(844, 390)
-	racine.BackgroundTransparency = 1
-	racine.Parent = ecran
-	local echelle = Instance.new("UIScale")
-	echelle.Name = "Echelle"
-	echelle.Parent = racine
-	Interface.suivreEchelle(echelle)
+	local cadre = nouveau("Frame", {
+		Name = "Cadre",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = FOND,
+		Active = true,
+	}, groupe)
+	coins(cadre, 16)
+	contour(cadre, BORD, 3)
 
-	local fenetre = Instance.new("Frame")
-	fenetre.Name = "Fenetre"
-	fenetre.AnchorPoint = Vector2.new(0.5, 0.5)
-	fenetre.Position = UDim2.fromScale(0.5, 0.52)
-	fenetre.Size = UDim2.fromOffset(640, 272)
-	fenetre.BackgroundColor3 = CREME
-	coins(fenetre, 16)
-	contour(fenetre, SOMBRE, 4)
-	fenetre.Parent = racine
-
-	local bandeau = Instance.new("Frame")
-	bandeau.Name = "Bandeau"
-	bandeau.Size = UDim2.fromOffset(640, 46)
-	bandeau.BackgroundColor3 = BLEU
+	-- Bandeau bleu : coins arrondis en haut seulement
+	local bandeau =
+		nouveau("Frame", { Name = "Bandeau", Size = UDim2.new(1, 0, 0, 44), BackgroundColor3 = BLEU }, cadre)
 	coins(bandeau, 16)
-	bandeau.Parent = fenetre
-	texte(bandeau, "Titre", UDim2.fromOffset(18, 6), UDim2.fromOffset(300, 34), BLANC).Text = Textes.CHAUSSURES_TITRE
-	lblPieces = texte(bandeau, "Pieces", UDim2.fromOffset(330, 10), UDim2.fromOffset(250, 26), OR)
-	lblPieces.TextXAlignment = Enum.TextXAlignment.Right
-	local titre = bandeau:FindFirstChild("Titre") :: TextLabel
-	titre.TextXAlignment = Enum.TextXAlignment.Left
+	nouveau("Frame", {
+		Name = "Bas",
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.fromScale(0, 1),
+		Size = UDim2.new(1, 0, 0, 16),
+		BackgroundColor3 = BLEU,
+		BorderSizePixel = 0,
+	}, bandeau)
+	texte("Titre", BLANC, 26, {
+		Position = UDim2.fromOffset(14, 0),
+		Size = UDim2.new(0.5, 0, 1, 0),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = Textes.CHAUSSURES_TITRE,
+		ZIndex = 2,
+	}, bandeau)
+	lblPieces = texte("Pieces", VERT, 22, {
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -50, 0, 0),
+		Size = UDim2.new(0.5, -50, 1, 0),
+		TextXAlignment = Enum.TextXAlignment.Right,
+		ZIndex = 2,
+	}, bandeau)
+	local fermer = bouton("Fermer", { "FF6B6B", "C9252B" }, {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -8, 0.5, 0),
+		Size = UDim2.fromOffset(32, 32),
+		ZIndex = 3,
+	}, 20, bandeau)
+	fermer.Texte.Text = "X"
+	fermer.Texte.ZIndex = 3
 
-	local fermer = Instance.new("TextButton")
-	fermer.Name = "Fermer"
-	fermer.AnchorPoint = Vector2.new(0.5, 0.5)
-	fermer.Position = UDim2.new(1, -4, 0, 4)
-	fermer.Size = UDim2.fromOffset(40, 40)
-	fermer.BackgroundColor3 = ROUGE
-	fermer.Font = POLICE
-	fermer.Text = "X"
-	fermer.TextScaled = true
-	fermer.TextColor3 = BLANC
-	fermer.TextStrokeTransparency = 0
-	fermer.ZIndex = 3
-	coins(fermer, 20)
-	contour(fermer, SOMBRE, 3)
-	fermer.Parent = fenetre
+	local liste = nouveau("ScrollingFrame", {
+		Name = "Liste",
+		Position = UDim2.fromOffset(10, 52),
+		Size = UDim2.new(1, -14, 1, -60),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		ScrollBarThickness = 6,
+		ScrollBarImageColor3 = BORD_CLAIR,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(),
+	}, cadre)
+	nouveau("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 8) }, liste)
+	nouveau("UIPadding", {
+		PaddingTop = UDim.new(0, 3),
+		PaddingBottom = UDim.new(0, 6),
+		PaddingLeft = UDim.new(0, 3),
+		PaddingRight = UDim.new(0, 12),
+	}, liste)
 
-	local liste = Instance.new("ScrollingFrame")
-	liste.Name = "Liste"
-	liste.Position = UDim2.fromOffset(12, 56)
-	liste.Size = UDim2.fromOffset(616, 210)
-	liste.BackgroundTransparency = 1
-	liste.BorderSizePixel = 0
-	liste.ScrollingDirection = Enum.ScrollingDirection.X
-	liste.AutomaticCanvasSize = Enum.AutomaticSize.X
-	liste.CanvasSize = UDim2.new()
-	liste.ScrollBarThickness = 6
-	liste.ScrollBarImageColor3 = SOMBRE
-	liste.Parent = fenetre
-	local disposition = Instance.new("UIListLayout")
-	disposition.FillDirection = Enum.FillDirection.Horizontal
-	disposition.SortOrder = Enum.SortOrder.LayoutOrder
-	disposition.Padding = UDim.new(0, 12)
-	disposition.Parent = liste
-	local marge = Instance.new("UIPadding")
-	marge.PaddingLeft = UDim.new(0, 4)
-	marge.PaddingTop = UDim.new(0, 2)
-	marge.Parent = liste
-
+	local rangee: Frame
 	for numero, paire in Config.PAIRES do
-		nouvelleCarte(liste, paire, numero)
+		if (numero - 1) % PAR_GROUPE == 0 then
+			rangee = nouveauGroupe(liste, (numero - 1) // PAR_GROUPE + 1)
+		end
+		nouvelleCarte(rangee, paire, numero)
 	end
 	ecran.Parent = joueur:WaitForChild("PlayerGui")
 	return fermer

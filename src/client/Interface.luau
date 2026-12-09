@@ -166,6 +166,11 @@ end
 
 -- Inscrit un élément du HUD qui glisse vers son bord le plus proche quand un menu s'ouvre (sauf celui qui l'a ouvert)
 function Interface.auBord(objet: GuiObject)
+	-- animer d'abord : animerBouton recentre l'ancre et déplace le bouton ; noter la place avant, c'était le faire
+	-- revenir décalé d'une demi-taille (coupé au bord gauche) quand le DescendantAdded différé passait après
+	if objet:IsA("GuiButton") then
+		animerBouton(objet)
+	end
 	table.insert(bords, { objet = objet, place = objet.Position })
 end
 

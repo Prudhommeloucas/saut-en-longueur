@@ -12,8 +12,8 @@
 --     Les animaux de l'enclos sont posés habillés (Util/HabillageAnimal) dans un dossier « Animaux » du Model de
 --     l'enclos, à leur place (x, z dans le repère du sol à sa taille maximale), avec leur revenu au-dessus.
 --     Chaque changement renvoie la liste au joueur (« AnimauxEtat »).
---   - Vente (T-305) : « VendreAnimal » vend un animal (sac à dos ou enclos), « VendreTout » tout le sac à dos sauf
---     les animaux gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. « GarderAnimal » pose ou ôte le
+--   - Vente (T-305) : « VendreAnimal » vend un animal (sac à dos ou enclos), « VendreTout » tous les animaux, sac à dos et
+--     enclos, sauf les animaux gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. « GarderAnimal » pose ou ôte le
 --     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite » ; un animal
 --     vendu depuis l'enclos est annoncé à tous (« AnimalVendu », sa place) pour l'effet de dislocation.
 -- Revenus versés chaque seconde et gains hors ligne : service Revenus (lit l'attribut RevenuParSeconde posé ici).
@@ -483,10 +483,11 @@ local function vendre(player: Player, n: unknown, espece: unknown)
 	Remotes.VenteFaite:FireClient(player, prix, 1)
 end
 
--- Vend tout le sac à dos, sauf les animaux gardés
+-- Vend tous les animaux, sac à dos et enclos, sauf les animaux gardés
 local function vendreTout(player: Player)
 	local data = Donnees.donnees(player)
-	if not (data and parJoueur[player]) then
+	local f = parJoueur[player]
+	if not (data and f) then
 		return
 	end
 	local maintenant = os.clock()
@@ -495,19 +496,41 @@ local function vendreTout(player: Player)
 	end
 	derniereVente[player] = maintenant
 	local gardes, total, nombre = {}, 0, 0
-	for _, a in data.animaux do
-		if a.dansEnclos or a.garde then
+	local vendusEnclos: { [number]: any } = {} -- [n dans data.animaux] = animal vendu depuis l'enclos
+	for n, a in data.animaux do
+		if a.garde then
 			table.insert(gardes, a)
 		else
 			total += prixDe(a)
 			nombre += 1
+			if a.dansEnclos then
+				vendusEnclos[n] = a
+			end
 		end
 	end
-	if nombre > 0 and crediter(player, total) then
-		data.animaux = gardes
-		envoyerEtat(player)
-		Remotes.VenteFaite:FireClient(player, total, nombre)
+	if nombre == 0 or not crediter(player, total) then
+		return
 	end
+	-- places des modèles vendus depuis l'enclos, avant de les retirer (effet de dislocation)
+	local pivots = {}
+	local dossier = f.modele:FindFirstChild("Animaux")
+	if dossier then
+		for _, m in dossier:GetChildren() do
+			local a = m:IsA("Model") and vendusEnclos[m:GetAttribute("Numero") :: number]
+			if a then
+				table.insert(pivots, { a, m:GetPivot() })
+			end
+		end
+	end
+	data.animaux = gardes
+	if next(vendusEnclos) then
+		poserAnimaux(f)
+	end
+	for _, v in pivots do
+		Remotes.AnimalVendu:FireAllClients(v[1].espece, v[1].mutation, v[1].taille, v[2])
+	end
+	envoyerEtat(player)
+	Remotes.VenteFaite:FireClient(player, total, nombre)
 end
 
 -- Pose (garde = true) ou ôte le cadenas de l'animal n

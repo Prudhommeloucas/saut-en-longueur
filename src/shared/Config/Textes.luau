@@ -65,7 +65,8 @@ return {
 	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
 	CAPTURE_RATEE = "Rien à attraper ici !", -- atterrissage hors des sous-zones (T-304 ; plus de lien avec les chaussures, D-41)
-	CHAUSSURES_TITRE = "CHAUSSURES", -- écran du stand de chaussures (T-306)
+	CHAUSSURES_TITRE = "Chaussures", -- écran du stand de chaussures (T-306)
+	CHAUSSURES_GROUPE = "Zone %d · %s", -- titre d'un groupe de trois paires
 	CHAUSSURES_BONUS = "Mutation/taille ×%s", -- bonus de la paire sur les chances de l'animal attrapé (D-41)
 	CHAUSSURES_SANS_BONUS = "Sans bonus",
 	CHAUSSURES_PRIX = "%s",
@@ -109,6 +110,7 @@ return {
 	INDEX_BONUS = "Coffre et +%d %% d'argent et de sueur",
 	INDEX_VERROUILLE = "VERROUILLÉ",
 	INDEX_RECUPERER = "RÉCUPÉRER",
+	INDEX_RECUPERE = "RÉCUPÉRÉ", -- récompense de la page déjà prise
 	-- Boutique en Robux (EcranBoutique) ; \u{E002} est l'icône Robux des polices de Roblox
 	BOUTIQUE_PRIX = "\u{E002} %d",
 	BOUTIQUE_PASSES = "Passes",
@@ -118,6 +120,7 @@ return {
 	BOUTIQUE_VALEUR_SAUTS = "+%s sauts",
 	-- Écran de vente (EcranVente)
 	VENTE_TOUT = "Vendre tout (%d)",
+	VENTE_VALEUR = "VALEUR DE TES ANIMAUX", -- ce que « Vendre tout » rapporte (sans les animaux gardés)
 	-- Écran du retour (HorsLigne)
 	HORS_LIGNE_ABSENCE = "Tu étais absent %s", -- durée de l'absence
 	HORS_LIGNE_TITRE = "Tes animaux ont rapporté",
