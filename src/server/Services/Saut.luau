@@ -90,7 +90,13 @@ local function surLancer(player: Player)
 	}
 	enSaut[player] = e
 	player:SetAttribute("EnSaut", true)
-	Remotes.SautDepart:FireClient(player, arrivee, distance, anneaux)
+	-- Arrivée après 0, 1, 2… anneaux, bornée au bout de la map : le joueur ne la calcule pas lui-même, car le
+	-- streaming a pu lui décharger l'aire de saut ou les dernières sous-zones (il sortait alors de la map)
+	local arrivees = {}
+	for n = 0, #anneaux do
+		table.insert(arrivees, Map.atterrissage(SautConfig.distanceAvecAnneaux(distance, n)) or arrivee)
+	end
+	Remotes.SautDepart:FireClient(player, arrivee, distance, anneaux, arrivees)
 
 	task.spawn(function()
 		task.wait(charge)

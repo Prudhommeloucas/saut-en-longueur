@@ -96,6 +96,7 @@ local reponse: {
 	arrivee: Vector3?,
 	distance: number?,
 	anneaux: { SautConfig.Anneau },
+	arrivees: { Vector3 }, -- [n + 1] = arrivée après n anneaux, bornée au bout de la map par le serveur
 	capture: Revelation.Capture?,
 	captureRecue: boolean,
 }? =
@@ -385,6 +386,7 @@ local function voler(
 	arrivee: Vector3,
 	distance: number,
 	disposition: { SautConfig.Anneau },
+	arrivees: { Vector3 },
 	charge,
 	camSol: Vector3
 )
@@ -445,8 +447,10 @@ local function voler(
 		local s = math.clamp((x - depart.X) / math.max(arc.b.X - depart.X, 1), 0, 1)
 		return depart.Y + (arc.b.Y - depart.Y) * s
 	end
-	local function arriveeA(d: number): Vector3
-		return Map.atterrissage(d) or arrivee + AVANT * (d - distance)
+	-- Arrivée après n anneaux : calculée par le serveur, qui a toute la map (chez le joueur, le streaming a pu décharger
+	-- l'aire de saut ou les dernières sous-zones, et l'arrivée ne serait plus bornée au bout de la map)
+	local function arriveeApres(n: number): Vector3
+		return arrivees[n + 1] or arrivees[#arrivees] or arrivee
 	end
 
 	-- Anneaux, placés sur l'arc de base ; leur hauteur suit l'arc quand il change
@@ -497,7 +501,7 @@ local function voler(
 		Remotes.AnneauSaut:FireServer(an.n)
 		AnneauxSaut.traverser(an.objet, serie)
 		dCourante = SautConfig.distanceAvecAnneaux(distance, pris)
-		arriveeCourante = arriveeA(dCourante)
+		arriveeCourante = arriveeApres(pris)
 		local ici = surArc(t)
 		local cible = arriveeCourante + hanches
 		local gain = math.clamp(
@@ -801,7 +805,7 @@ local function lancer()
 	local r = reponse
 	if r and r.arrivee and r.distance then
 		etat = "vol"
-		voler(char, hum, hrp, r.arrivee, r.distance, r.anneaux, charge, pivot + CameraConfig.SAUT_AVANT)
+		voler(char, hum, hrp, r.arrivee, r.distance, r.anneaux, r.arrivees, charge, pivot + CameraConfig.SAUT_AVANT)
 	else
 		terminer() -- lancer refusé : retour au spawn
 	end
@@ -886,28 +890,39 @@ function Saut.demarrer()
 	fondu.Active = false
 	fondu.Parent = ecran
 
-	Remotes.SautDepart.OnClientEvent:Connect(function(arrivee: unknown, distance: unknown, anneaux: unknown)
-		local liste = {}
-		if type(anneaux) == "table" then
-			for _, a in anneaux :: { any } do
-				if
-					type(a) == "table"
-					and type(a.f) == "number"
-					and type(a.cote) == "number"
-					and type(a.haut) == "number"
-				then
-					table.insert(liste, a)
+	Remotes.SautDepart.OnClientEvent:Connect(
+		function(arrivee: unknown, distance: unknown, anneaux: unknown, arrivees: unknown)
+			local bornes = {}
+			if type(arrivees) == "table" then
+				for _, p in arrivees :: { any } do
+					if typeof(p) == "Vector3" then
+						table.insert(bornes, p)
+					end
 				end
 			end
+			local liste = {}
+			if type(anneaux) == "table" then
+				for _, a in anneaux :: { any } do
+					if
+						type(a) == "table"
+						and type(a.f) == "number"
+						and type(a.cote) == "number"
+						and type(a.haut) == "number"
+					then
+						table.insert(liste, a)
+					end
+				end
+			end
+			reponse = {
+				arrivee = if typeof(arrivee) == "Vector3" then arrivee else nil,
+				distance = if type(distance) == "number" then distance else nil,
+				anneaux = liste,
+				arrivees = bornes,
+				capture = nil,
+				captureRecue = false,
+			}
 		end
-		reponse = {
-			arrivee = if typeof(arrivee) == "Vector3" then arrivee else nil,
-			distance = if type(distance) == "number" then distance else nil,
-			anneaux = liste,
-			capture = nil,
-			captureRecue = false,
-		}
-	end)
+	)
 	Remotes.SautCapture.OnClientEvent:Connect(function(capture: unknown)
 		if reponse then
 			reponse.capture = if type(capture) == "table" and type((capture :: any).espece) == "string"
