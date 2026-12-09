@@ -72,5 +72,14 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_ourspolaire` | `9125470784` | 0,7 | Creator Store, Creature Growls Lion Deep Guttural Rumbling 18 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_orque` | `7971843171` (2,2 premières s) | 0,7 | Creator Store, Whale Song 3 (tarPuddle), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_yeti` | `9114628321` + `4612374393` | 0,8 + 0,5 | Goliath Vocal Deep Growling Voice 17 (ProSoundEffects) et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_salamandre` | `9118884310` (2,2 premières s) | 0,6 | Creator Store, Searing Bursts 7 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_crabedesbraises` | `9113957586` | 0,7 | Creator Store, Crab Claw Repetitive Clicks 8 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_chauvesouris` | `117491181431951` (2,2 premières s) | 0,6 | Creator Store, bat-sound-squeak (marcos964), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_belierdecendre` | `9113443288` | 0,7 | Creator Store, Billy Goat 5 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_tortuevolcanique` | `9113989919` (hauteur 0,7) | 0,7 | le cri du lézard plus grave (Spider Hiss Exhale 1, ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_liondemagma` | `9116295546` | 0,7 | Creator Store, Lion Roar Cu 3 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_golemdelave` | `9114628818` (2,2 premières s) | 0,7 | Creator Store, Goliath Vocal Deep Growling Voice 22 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_phenix` | `9117889959` (2,2 premières s) | 0,7 | Creator Store, Prehistoric Bird 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_dragondelave` | `122225901664901` (2,2 s) + `4612374393` | 0,8 + 0,5 | Dragon Roar (vavasad) et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).

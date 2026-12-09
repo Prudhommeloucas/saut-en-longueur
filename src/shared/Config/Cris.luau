@@ -64,6 +64,24 @@ Cris.ESPECES = {
 		volume = 0.8,
 		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
 	},
+
+	-- Zone 4, Volcan (2026-12-09)
+	Salamandre = { son = "rbxassetid://9118884310", volume = 0.6, duree = 2.2 }, -- Searing Bursts 7 (ProSoundEffects)
+	CrabeDesBraises = { son = "rbxassetid://9113957586", volume = 0.7 }, -- Crab Claw Repetitive Clicks 8 (ProSoundEffects)
+	ChauveSouris = { son = "rbxassetid://117491181431951", volume = 0.6, duree = 2.2 }, -- bat-sound-squeak (marcos964)
+	BelierDeCendre = { son = "rbxassetid://9113443288", volume = 0.7 }, -- Billy Goat 5 (ProSoundEffects)
+	-- Le sifflement du lézard, plus grave
+	TortueVolcanique = { son = "rbxassetid://9113989919", volume = 0.7, vitesse = 0.7 },
+	LionDeMagma = { son = "rbxassetid://9116295546", volume = 0.7 }, -- Lion Roar Cu 3 (ProSoundEffects)
+	GolemDeLave = { son = "rbxassetid://9114628818", volume = 0.7, duree = 2.2 }, -- Goliath Vocal 22 (ProSoundEffects)
+	Phenix = { son = "rbxassetid://9117889959", volume = 0.7, duree = 2.2 }, -- Prehistoric Bird 1 (ProSoundEffects)
+	-- Secret : rugissement de dragon, avec le tintement magique par-dessus
+	DragonDeLave = {
+		son = "rbxassetid://122225901664901", -- Dragon Roar (vavasad)
+		volume = 0.8,
+		duree = 2.2,
+		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
+	},
 }
 
 return Cris
