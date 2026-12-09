@@ -82,6 +82,24 @@ Cris.ESPECES = {
 		duree = 2.2,
 		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
 	},
+
+	-- Zone 5, Forêt (2026-12-09)
+	Ecureuil = { son = "rbxassetid://9125475743", volume = 0.6, duree = 2.2 }, -- Spider Chirking Squirrel-Like 9 (ProSoundEffects)
+	-- Souffle de taureau accéléré : un reniflement
+	Herisson = { son = "rbxassetid://9113630344", volume = 0.6, vitesse = 1.6 }, -- Bull Breaths 14 (ProSoundEffects)
+	Blaireau = { son = "rbxassetid://9116311708", volume = 0.7, vitesse = 1.2 }, -- Lion Snarl 7 (ProSoundEffects)
+	RenardRoux = { son = "rbxassetid://5378013663", volume = 0.6, duree = 2.2 }, -- Screaming fox (militarfox89)
+	HibouGrandDuc = { son = "rbxassetid://138183136", volume = 0.7, duree = 2.2 }, -- owl-hoot (bitdecay)
+	Sanglier = { son = "rbxassetid://1251737398", volume = 0.7 }, -- Wild_Boar_Grunt_4 (LudicrousCunningFox)
+	Lynx = { son = "rbxassetid://9116288693", volume = 0.7 }, -- Lion Cub Roar 4 (ProSoundEffects)
+	OursBrun = { son = "rbxassetid://911714442", volume = 0.7 }, -- Grizzly Bear Roar (Skana_Ria)
+	-- Secret : le cri du cerf de la zone 1 plus grave, avec le tintement magique par-dessus
+	CerfBlanc = {
+		son = "rbxassetid://77355791369120", -- Roe Deer Warning Call 1 (StultusBoi)
+		volume = 0.8,
+		vitesse = 0.8,
+		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
+	},
 }
 
 return Cris

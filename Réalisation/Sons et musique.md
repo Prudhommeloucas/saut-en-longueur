@@ -32,7 +32,7 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | `mutation_dore`, `mutation_cristal`, `mutation_flamme`, `mutation_foudre`, `mutation_galaxie` | Une signature par mutation, jouée au deuxième temps de la révélation |
 | `taille_rare` | Grondement grave pour Géant et plus |
 | `annonce_serveur` | Fanfare courte quand un joueur attrape un secret ou un Titan |
-| `cri_<espece>` | Un cri court par espèce, joué à la capture et de temps en temps dans l'enclos. T-405 : zones 1 à 4 choisies à l'écoute par Loucas (2026-12-09) dans `Config/Cris` (son, volume, hauteur, couche éventuelle : le Lapin cornu a le cri du lapin plus grave et un tintement). Se joue par `Util/Cri` : `Cri.jouer(espece)` à l'oreille, `Cri.jouer(espece, modele)` depuis l'animal, éteint au-delà de 80 studs, hauteur variée de ± 6 % ; `Cri.aPrecharger()` pour le préchargement. Zones 2 à 4 choisies le même jour (cris trop longs coupés par `duree`). Pas encore branché (capture, révélation et enclos chez P1). Zones 5 à 20 à choisir |
+| `cri_<espece>` | Un cri court par espèce, joué à la capture et de temps en temps dans l'enclos. T-405 : zones 1 à 5 choisies à l'écoute par Loucas (2026-12-09) dans `Config/Cris` (son, volume, hauteur, couche éventuelle : le Lapin cornu a le cri du lapin plus grave et un tintement). Se joue par `Util/Cri` : `Cri.jouer(espece)` à l'oreille, `Cri.jouer(espece, modele)` depuis l'animal, éteint au-delà de 80 studs, hauteur variée de ± 6 % ; `Cri.aPrecharger()` pour le préchargement. Zones 2 à 5 choisies le même jour (cris trop longs coupés par `duree`). Pas encore branché (capture, révélation et enclos chez P1). Zones 6 à 20 à choisir |
 
 ## Saut
 

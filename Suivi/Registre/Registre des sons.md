@@ -81,5 +81,14 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_golemdelave` | `9114628818` (2,2 premières s) | 0,7 | Creator Store, Goliath Vocal Deep Growling Voice 22 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_phenix` | `9117889959` (2,2 premières s) | 0,7 | Creator Store, Prehistoric Bird 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_dragondelave` | `122225901664901` (2,2 s) + `4612374393` | 0,8 + 0,5 | Dragon Roar (vavasad) et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_ecureuil` | `9125475743` (2,2 premières s) | 0,6 | Creator Store, Creature Vocal Spider Chirking Squirrel-Like 9 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_herisson` | `9113630344` (hauteur 1,6) | 0,6 | Bull Breaths 14 accéléré (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_blaireau` | `9116311708` (hauteur 1,2) | 0,7 | Creator Store, Lion Snarl 7 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_renardroux` | `5378013663` (2,2 premières s) | 0,6 | Creator Store, Screaming fox (militarfox89), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_hibougrandduc` | `138183136` (2,2 premières s) | 0,7 | Creator Store, owl-hoot (bitdecay), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_sanglier` | `1251737398` | 0,7 | Creator Store, Wild_Boar_Grunt_4 (LudicrousCunningFox), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lynx` | `9116288693` | 0,7 | Creator Store, Lion Cub Roar 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_oursbrun` | `911714442` | 0,7 | Creator Store, Grizzly Bear Roar (Skana_Ria), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_cerfblanc` | `77355791369120` (hauteur 0,8) + `4612374393` | 0,8 + 0,5 | le cri du cerf plus grave et tintement bling_diamond_pickup_2, gratuits | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).
