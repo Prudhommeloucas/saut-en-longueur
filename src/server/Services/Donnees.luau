@@ -386,7 +386,8 @@ end
 local function afficher(player: Player, data)
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
-	local pieces = Instance.new("IntValue")
+	-- NumberValue : un IntValue repasse à 0 au-delà de 9,2 × 10¹⁸, et les revenus montent à 10²² $/s (D-28)
+	local pieces = Instance.new("NumberValue")
 	pieces.Name = "Argent"
 	pieces.Value = data.pieces
 	pieces.Parent = ls

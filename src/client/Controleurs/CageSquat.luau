@@ -67,7 +67,7 @@ function CageSquat.demarrer()
 	bord.Parent = bouton
 	gui.Parent = player:WaitForChild("PlayerGui")
 
-	local argent: IntValue? = nil
+	local argent: NumberValue? = nil
 
 	local function afficher()
 		local cage = player:GetAttribute("NiveauCage")
@@ -117,7 +117,7 @@ function CageSquat.demarrer()
 		afficher()
 	end)
 	task.spawn(function()
-		argent = player:WaitForChild("leaderstats"):WaitForChild("Argent") :: IntValue
+		argent = player:WaitForChild("leaderstats"):WaitForChild("Argent") :: NumberValue
 		argent.Changed:Connect(afficher)
 		afficher()
 	end)

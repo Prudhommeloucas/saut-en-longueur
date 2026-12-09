@@ -372,7 +372,7 @@ function Enclos.ameliorer(player: Player)
 		return
 	end
 	local ls = player:FindFirstChild("leaderstats")
-	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
+	local pieces = ls and ls:FindFirstChild("Argent") :: NumberValue?
 	if not pieces then
 		return
 	end
@@ -443,7 +443,7 @@ end
 
 local function crediter(player: Player, montant: number): boolean
 	local ls = player:FindFirstChild("leaderstats")
-	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
+	local pieces = ls and ls:FindFirstChild("Argent") :: NumberValue?
 	if not pieces then
 		return false
 	end

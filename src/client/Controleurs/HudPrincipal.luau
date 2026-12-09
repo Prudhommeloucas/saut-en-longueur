@@ -72,7 +72,7 @@ function HudPrincipal.demarrer()
 	majPuissance()
 
 	task.spawn(function()
-		local argent = player:WaitForChild("leaderstats"):WaitForChild("Argent") :: IntValue
+		local argent = player:WaitForChild("leaderstats"):WaitForChild("Argent") :: NumberValue
 		local function majArgent()
 			lblArgent.Text = "$" .. Nombres.abreger(argent.Value)
 		end

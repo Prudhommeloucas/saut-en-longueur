@@ -80,7 +80,7 @@ local function ameliorerCage(player: Player)
 		return
 	end
 	local ls = player:FindFirstChild("leaderstats")
-	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
+	local pieces = ls and ls:FindFirstChild("Argent") :: NumberValue?
 	local prix = SquatConfig.prixCage(s.cage + 1)
 	if not pieces then
 		return

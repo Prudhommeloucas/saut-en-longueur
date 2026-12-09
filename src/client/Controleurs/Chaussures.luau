@@ -303,7 +303,7 @@ end
 
 local function majPieces()
 	local ls = joueur:FindFirstChild("leaderstats")
-	local pieces = ls and ls:FindFirstChild("Argent") :: IntValue?
+	local pieces = ls and ls:FindFirstChild("Argent") :: NumberValue?
 	lblPieces.Text = string.format(Textes.CHAUSSURES_PIECES, Nombres.abreger(if pieces then pieces.Value else 0))
 end
 

@@ -23,10 +23,10 @@ local Revenus = {}
 
 local restes: { [Player]: number } = {} -- fraction de pièce pas encore versée
 
-local function argent(player: Player): IntValue?
+local function argent(player: Player): NumberValue?
 	local ls = player:FindFirstChild("leaderstats")
 	local v = ls and ls:FindFirstChild("Argent")
-	return if v and v:IsA("IntValue") then v else nil
+	return if v and v:IsA("NumberValue") then v else nil
 end
 
 -- Ajoute `montant` pièces (fractionnaire) au joueur ; la partie décimale attend le versement suivant
