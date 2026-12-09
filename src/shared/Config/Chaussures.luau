@@ -12,43 +12,44 @@ export type Paire = {
 }
 
 -- Prix (2026-12-09, Conception/Progression.md) : paire n (n ≥ 2) = 120 × 3,95 ^ (n − 2), arrondi à deux chiffres ;
--- les paires 16 à 60 la suivent aussi (zones 6 à 20). Raretés provisoires, pour l'affichage de la carte seulement.
+-- les paires 16 à 60 la suivent aussi (zones 6 à 20). Raretés (2026-12-09, KHALDI : plus de raretés) : dix, de
+-- Commun à Éternel, une par six paires (deux zones) ; elles règlent la couleur de la carte et l'effet à la course.
 Chaussures.PAIRES = {
 	{ id = "Chaussons", nom = "Chaussons", rarete = "Commun", prix = 0 },
 	{ id = "Baskets", nom = "Baskets", rarete = "Commun", prix = 120 },
-	{ id = "Crampons", nom = "Crampons", rarete = "Peu commun", prix = 470 },
-	{ id = "Sandales", nom = "Sandales", rarete = "Peu commun", prix = 1900 },
-	{ id = "BottesCowboy", nom = "Bottes de cowboy", rarete = "Rare", prix = 7400 },
-	{ id = "Babouches", nom = "Babouches dorées", rarete = "Rare", prix = 29000 },
-	{ id = "ApresSki", nom = "Après-ski", rarete = "Rare", prix = 120000 },
-	{ id = "Raquettes", nom = "Raquettes", rarete = "Épique", prix = 460000 },
-	{ id = "Patins", nom = "Patins à glace", rarete = "Épique", prix = 1800000 },
-	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Épique", prix = 7100000 },
-	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Épique", prix = 2.8e7 },
-	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Légendaire", prix = 1.1e8 },
-	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Légendaire", prix = 4.4e8 },
-	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Légendaire", prix = 1.7e9 },
-	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Légendaire", prix = 6.8e9 },
+	{ id = "Crampons", nom = "Crampons", rarete = "Commun", prix = 470 },
+	{ id = "Sandales", nom = "Sandales", rarete = "Commun", prix = 1900 },
+	{ id = "BottesCowboy", nom = "Bottes de cowboy", rarete = "Commun", prix = 7400 },
+	{ id = "Babouches", nom = "Babouches dorées", rarete = "Commun", prix = 29000 },
+	{ id = "ApresSki", nom = "Après-ski", rarete = "Peu commun", prix = 120000 },
+	{ id = "Raquettes", nom = "Raquettes", rarete = "Peu commun", prix = 460000 },
+	{ id = "Patins", nom = "Patins à glace", rarete = "Peu commun", prix = 1800000 },
+	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Peu commun", prix = 7100000 },
+	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Peu commun", prix = 2.8e7 },
+	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Peu commun", prix = 1.1e8 },
+	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Rare", prix = 4.4e8 },
+	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Rare", prix = 1.7e9 },
+	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Rare", prix = 6.8e9 },
 	-- Zone 6, savane
-	{ id = "ChaussuresSafari", nom = "Chaussures de safari", rarete = "Légendaire", prix = 2.7e10 },
-	{ id = "SandalesTressees", nom = "Sandales tressées", rarete = "Légendaire", prix = 1.1e11 },
-	{ id = "BottesZebre", nom = "Bottes zèbre", rarete = "Légendaire", prix = 4.2e11 },
+	{ id = "ChaussuresSafari", nom = "Chaussures de safari", rarete = "Rare", prix = 2.7e10 },
+	{ id = "SandalesTressees", nom = "Sandales tressées", rarete = "Rare", prix = 1.1e11 },
+	{ id = "BottesZebre", nom = "Bottes zèbre", rarete = "Rare", prix = 4.2e11 },
 	-- Zone 7, jungle
-	{ id = "BottesExplorateur", nom = "Bottes d'explorateur", rarete = "Légendaire", prix = 1.7e12 },
-	{ id = "SandalesFeuille", nom = "Sandales feuille", rarete = "Légendaire", prix = 6.6e12 },
-	{ id = "BasketsToucan", nom = "Baskets toucan", rarete = "Légendaire", prix = 2.6e13 },
+	{ id = "BottesExplorateur", nom = "Bottes d'explorateur", rarete = "Épique", prix = 1.7e12 },
+	{ id = "SandalesFeuille", nom = "Sandales feuille", rarete = "Épique", prix = 6.6e12 },
+	{ id = "BasketsToucan", nom = "Baskets toucan", rarete = "Épique", prix = 2.6e13 },
 	-- Zone 8, marais
-	{ id = "CuissardesPecheur", nom = "Cuissardes de pêcheur", rarete = "Légendaire", prix = 1e14 },
-	{ id = "SabotsNenuphar", nom = "Sabots nénuphar", rarete = "Mythique", prix = 4.1e14 },
-	{ id = "BottesCrocodile", nom = "Bottes crocodile", rarete = "Mythique", prix = 1.6e15 },
+	{ id = "CuissardesPecheur", nom = "Cuissardes de pêcheur", rarete = "Épique", prix = 1e14 },
+	{ id = "SabotsNenuphar", nom = "Sabots nénuphar", rarete = "Épique", prix = 4.1e14 },
+	{ id = "BottesCrocodile", nom = "Bottes crocodile", rarete = "Épique", prix = 1.6e15 },
 	-- Zone 9, canyon
-	{ id = "ChaussuresRando", nom = "Chaussures de randonnée", rarete = "Mythique", prix = 6.3e15 },
-	{ id = "Mocassins", nom = "Mocassins à franges", rarete = "Mythique", prix = 2.5e16 },
-	{ id = "BottesCactus", nom = "Bottes cactus", rarete = "Mythique", prix = 9.9e16 },
+	{ id = "ChaussuresRando", nom = "Chaussures de randonnée", rarete = "Légendaire", prix = 6.3e15 },
+	{ id = "Mocassins", nom = "Mocassins à franges", rarete = "Légendaire", prix = 2.5e16 },
+	{ id = "BottesCactus", nom = "Bottes cactus", rarete = "Légendaire", prix = 9.9e16 },
 	-- Zone 10, montagne
-	{ id = "ChaussonsEscalade", nom = "Chaussons d'escalade", rarete = "Mythique", prix = 3.9e17 },
-	{ id = "BottesAlpinisme", nom = "Bottes d'alpinisme", rarete = "Mythique", prix = 1.5e18 },
-	{ id = "BottesGlacier", nom = "Bottes de glacier", rarete = "Mythique", prix = 6.1e18 },
+	{ id = "ChaussonsEscalade", nom = "Chaussons d'escalade", rarete = "Légendaire", prix = 3.9e17 },
+	{ id = "BottesAlpinisme", nom = "Bottes d'alpinisme", rarete = "Légendaire", prix = 1.5e18 },
+	{ id = "BottesGlacier", nom = "Bottes de glacier", rarete = "Légendaire", prix = 6.1e18 },
 	-- Zone 11, nuages
 	{ id = "ChaussonsCumulus", nom = "Chaussons cumulus", rarete = "Mythique", prix = 2.4e19 },
 	{ id = "BottesArcEnCiel", nom = "Bottes arc-en-ciel", rarete = "Mythique", prix = 9.5e19 },
@@ -58,37 +59,37 @@ Chaussures.PAIRES = {
 	{ id = "BottesReglisse", nom = "Bottes réglisse", rarete = "Mythique", prix = 5.8e21 },
 	{ id = "BasketsSucreDOrge", nom = "Baskets sucre d'orge", rarete = "Mythique", prix = 2.3e22 },
 	-- Zone 13, cristaux
-	{ id = "SabotsQuartz", nom = "Sabots quartz", rarete = "Mythique", prix = 9.1e22 },
-	{ id = "BasketsPrisme", nom = "Baskets prisme", rarete = "Mythique", prix = 3.6e23 },
-	{ id = "BottesDiamant", nom = "Bottes diamant", rarete = "Mythique", prix = 1.4e24 },
+	{ id = "SabotsQuartz", nom = "Sabots quartz", rarete = "Divin", prix = 9.1e22 },
+	{ id = "BasketsPrisme", nom = "Baskets prisme", rarete = "Divin", prix = 3.6e23 },
+	{ id = "BottesDiamant", nom = "Bottes diamant", rarete = "Divin", prix = 1.4e24 },
 	-- Zone 14, orage
-	{ id = "BottesDePluie", nom = "Bottes de pluie", rarete = "Mythique", prix = 5.6e24 },
-	{ id = "BasketsEclair", nom = "Baskets éclair", rarete = "Mythique", prix = 2.2e25 },
-	{ id = "BottesTonnerre", nom = "Bottes tonnerre", rarete = "Mythique", prix = 8.8e25 },
+	{ id = "BottesDePluie", nom = "Bottes de pluie", rarete = "Divin", prix = 5.6e24 },
+	{ id = "BasketsEclair", nom = "Baskets éclair", rarete = "Divin", prix = 2.2e25 },
+	{ id = "BottesTonnerre", nom = "Bottes tonnerre", rarete = "Divin", prix = 8.8e25 },
 	-- Zone 15, forêt enchantée
-	{ id = "SabotsChampignon", nom = "Sabots champignon", rarete = "Mythique", prix = 3.5e26 },
-	{ id = "ChaussonsMousse", nom = "Chaussons mousse", rarete = "Mythique", prix = 1.4e27 },
-	{ id = "BottesLucioles", nom = "Bottes lucioles", rarete = "Mythique", prix = 5.4e27 },
+	{ id = "SabotsChampignon", nom = "Sabots champignon", rarete = "Céleste", prix = 3.5e26 },
+	{ id = "ChaussonsMousse", nom = "Chaussons mousse", rarete = "Céleste", prix = 1.4e27 },
+	{ id = "BottesLucioles", nom = "Bottes lucioles", rarete = "Céleste", prix = 5.4e27 },
 	-- Zone 16, royaume des géants
-	{ id = "PantouflesRoyales", nom = "Pantoufles royales", rarete = "Mythique", prix = 2.1e28 },
-	{ id = "SoleretsChevalier", nom = "Solerets de chevalier", rarete = "Mythique", prix = 8.4e28 },
-	{ id = "BottesSeptLieues", nom = "Bottes de sept lieues", rarete = "Mythique", prix = 3.3e29 },
+	{ id = "PantouflesRoyales", nom = "Pantoufles royales", rarete = "Céleste", prix = 2.1e28 },
+	{ id = "SoleretsChevalier", nom = "Solerets de chevalier", rarete = "Céleste", prix = 8.4e28 },
+	{ id = "BottesSeptLieues", nom = "Bottes de sept lieues", rarete = "Céleste", prix = 3.3e29 },
 	-- Zone 17, enfers de lave
-	{ id = "SabotsObsidienne", nom = "Sabots d'obsidienne", rarete = "Mythique", prix = 1.3e30 },
-	{ id = "BasketsBraise", nom = "Baskets de braise", rarete = "Mythique", prix = 5.2e30 },
-	{ id = "BottesCornues", nom = "Bottes cornues", rarete = "Mythique", prix = 2.1e31 },
+	{ id = "SabotsObsidienne", nom = "Sabots d'obsidienne", rarete = "Cosmique", prix = 1.3e30 },
+	{ id = "BasketsBraise", nom = "Baskets de braise", rarete = "Cosmique", prix = 5.2e30 },
+	{ id = "BottesCornues", nom = "Bottes cornues", rarete = "Cosmique", prix = 2.1e31 },
 	-- Zone 18, lune
-	{ id = "BottesLunaires", nom = "Bottes lunaires", rarete = "Mythique", prix = 8.1e31 },
-	{ id = "BottesAntigravite", nom = "Bottes antigravité", rarete = "Mythique", prix = 3.2e32 },
-	{ id = "BottesFusees", nom = "Bottes-fusées", rarete = "Mythique", prix = 1.3e33 },
+	{ id = "BottesLunaires", nom = "Bottes lunaires", rarete = "Cosmique", prix = 8.1e31 },
+	{ id = "BottesAntigravite", nom = "Bottes antigravité", rarete = "Cosmique", prix = 3.2e32 },
+	{ id = "BottesFusees", nom = "Bottes-fusées", rarete = "Cosmique", prix = 1.3e33 },
 	-- Zone 19, planètes
-	{ id = "BottesMartiennes", nom = "Bottes martiennes", rarete = "Mythique", prix = 5e33 },
-	{ id = "BasketsAAnneaux", nom = "Baskets à anneaux", rarete = "Mythique", prix = 2e34 },
-	{ id = "BottesAsteroide", nom = "Bottes astéroïde", rarete = "Mythique", prix = 7.8e34 },
+	{ id = "BottesMartiennes", nom = "Bottes martiennes", rarete = "Éternel", prix = 5e33 },
+	{ id = "BasketsAAnneaux", nom = "Baskets à anneaux", rarete = "Éternel", prix = 2e34 },
+	{ id = "BottesAsteroide", nom = "Bottes astéroïde", rarete = "Éternel", prix = 7.8e34 },
 	-- Zone 20, galaxie
-	{ id = "BasketsComete", nom = "Baskets comète", rarete = "Mythique", prix = 3.1e35 },
-	{ id = "BottesNebuleuse", nom = "Bottes nébuleuse", rarete = "Mythique", prix = 1.2e36 },
-	{ id = "ChaussuresSupernova", nom = "Chaussures supernova", rarete = "Mythique", prix = 4.8e36 },
+	{ id = "BasketsComete", nom = "Baskets comète", rarete = "Éternel", prix = 3.1e35 },
+	{ id = "BottesNebuleuse", nom = "Bottes nébuleuse", rarete = "Éternel", prix = 1.2e36 },
+	{ id = "ChaussuresSupernova", nom = "Chaussures supernova", rarete = "Éternel", prix = 4.8e36 },
 } :: { Paire }
 
 -- Paire de départ, possédée et portée par tout nouveau joueur
@@ -105,6 +106,10 @@ Chaussures.COULEURS_RARETE = {
 	["Épique"] = "#9B5CFF",
 	["Légendaire"] = "#FFC83D",
 	Mythique = "#FF4F8B",
+	Divin = "#FFF27A",
+	["Céleste"] = "#4DE8FF",
+	Cosmique = "#3B4BFF",
+	["Éternel"] = "#FF2E2E",
 }
 
 -- Effet à la course (contrôleur EffetsChaussures, Effets visuels.md) : sous chaque chaussure, quand le joueur court
@@ -119,6 +124,10 @@ Chaussures.EFFET_COURSE = {
 	["Épique"] = { poussiere = 8, carres = 12, etoiles = 5, trainee = 0 },
 	["Légendaire"] = { poussiere = 9, carres = 15, etoiles = 8, trainee = 0.25 },
 	Mythique = { poussiere = 10, carres = 25, etoiles = 12, trainee = 0.45 },
+	Divin = { poussiere = 11, carres = 30, etoiles = 15, trainee = 0.55 },
+	["Céleste"] = { poussiere = 12, carres = 35, etoiles = 18, trainee = 0.65 },
+	Cosmique = { poussiere = 13, carres = 40, etoiles = 22, trainee = 0.75 },
+	["Éternel"] = { poussiere = 14, carres = 48, etoiles = 26, trainee = 0.9 },
 } :: { [string]: EffetCourse }
 -- Vitesse horizontale (studs/s) au-dessus de laquelle le joueur « court »
 Chaussures.EFFET_VITESSE = 6

@@ -3,7 +3,7 @@
 --   - Marcher sur l'anneau de son stand ouvre l'écran « EcranChaussures » ; en sortir le ferme. La croix le ferme
 --     aussi, et il ne se rouvre qu'après être sorti de l'anneau.
 --   - L'écran, construit par le code dans le style des autres fenêtres (EcranVente : fond sombre, bandeau coloré,
---     croix rouge), est une liste qui défile de groupes de trois paires (Config/Chaussures, une zone par groupe), chaque
+--     croix rouge), est une rangée qui défile vers la droite de groupes de trois paires (Config/Chaussures, une zone par groupe), chaque
 --     groupe sur un fond de la couleur de sa zone (Config/Index). Carte : modèle qui tourne, nom, rareté, bonus de
 --     mutation et de taille (D-41), et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
 local Players = game:GetService("Players")
@@ -271,7 +271,7 @@ local function nouveauGroupe(liste: ScrollingFrame, g: number): Frame
 	local fond = nouveau("Frame", {
 		Name = "Groupe" .. g,
 		LayoutOrder = g,
-		Size = UDim2.new(1, 0, 0, 200),
+		Size = UDim2.fromOffset(442, 206),
 		BackgroundColor3 = if zone then Color3.fromHex(zone.couleur) else BORD_CLAIR,
 	}, liste)
 	coins(fond, 12)
@@ -284,7 +284,7 @@ local function nouveauGroupe(liste: ScrollingFrame, g: number): Frame
 	}, fond)
 	local rangee = nouveau("Frame", {
 		Name = "Rangee",
-		Position = UDim2.fromOffset(0, 27),
+		Position = UDim2.fromOffset(0, 28),
 		Size = UDim2.new(1, 0, 0, 166),
 		BackgroundTransparency = 1,
 	}, fond)
@@ -309,7 +309,7 @@ local function construire()
 		Name = "Groupe",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromOffset(484, 336),
+		Size = UDim2.fromOffset(640, 286),
 		BackgroundTransparency = 1,
 	}, ecran)
 	Interface.suivreEchelle(nouveau("UIScale", { Name = "Echelle" }, groupe))
@@ -361,21 +361,25 @@ local function construire()
 	local liste = nouveau("ScrollingFrame", {
 		Name = "Liste",
 		Position = UDim2.fromOffset(10, 52),
-		Size = UDim2.new(1, -14, 1, -60),
+		Size = UDim2.new(1, -20, 1, -58),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 6,
 		ScrollBarImageColor3 = BORD_CLAIR,
-		ScrollingDirection = Enum.ScrollingDirection.Y,
-		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.X,
+		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		CanvasSize = UDim2.new(),
 	}, cadre)
-	nouveau("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 8) }, liste)
+	nouveau("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0, 10),
+	}, liste)
 	nouveau("UIPadding", {
 		PaddingTop = UDim.new(0, 3),
-		PaddingBottom = UDim.new(0, 6),
+		PaddingBottom = UDim.new(0, 10),
 		PaddingLeft = UDim.new(0, 3),
-		PaddingRight = UDim.new(0, 12),
+		PaddingRight = UDim.new(0, 3),
 	}, liste)
 
 	local rangee: Frame

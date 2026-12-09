@@ -53,6 +53,7 @@ Fait le 2026-12-07 (P2, hors plan) : contrôleur client `EffetsChaussures`, rég
 | Épique | En plus, étoiles qui brillent |
 | Légendaire | En plus, courte traînée au ras du sol |
 | Mythique | Le tout plus dense, traînée plus longue |
+| Divin, Céleste, Cosmique, Éternel | Ajoutées le 2026-12-09 (P1) : chacune encore plus dense, traînée de 0,55 s à 0,9 s |
 
 Sans `LightEmission` fort : au soleil sur l'herbe, l'effet devient blanc.
 
