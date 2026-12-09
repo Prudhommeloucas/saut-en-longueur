@@ -66,7 +66,7 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 
 En jeu depuis le 2026-12-09 (P1, T-305, choix de KHALDI pour le cadenas et la confirmation).
 
-- Au **stand de vente** (le sac à dos seulement), ou depuis l'écran des animaux (sac à dos et enclos).
+- Au **stand de vente** (menu du marchand) ou depuis l'écran des animaux : les deux listent tous les animaux, enclos puis sac à dos (le marchand ne montrait que le sac à dos jusqu'au 2026-12-09 : liste vide quand tout était dans l'enclos). « Vendre tout » ne vend que le sac à dos.
 - Fenêtre de vente : valeur du sac à dos (sans les animaux gardés), bouton « Vendre tout (n) », puis une ligne par animal (vue du modèle, mutation, nom, taille, revenu par seconde, prix, bouton « Vendre »).
 - Prix de vente : `Animaux.VENTE` (20) fois le revenu par seconde de l'animal, arrondi à l'unité (au moins 1 $). Calculé par le serveur.
 - **Cadenas** en haut à gauche de la vignette de chaque carte : un clic le ferme (or) ou l'ouvre (gris). Un animal gardé ne se vend pas : son bouton devient « GARDÉ » (gris) et « Vendre tout » le saute. Sauvegardé avec l'animal.
