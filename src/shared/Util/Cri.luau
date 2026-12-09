@@ -50,7 +50,7 @@ function Cri.jouer(espece: string, parent: Instance?): boolean
 	local couche = c.couche
 	if couche then
 		task.delay(couche.decalage or 0, function()
-			lancer(couche.son, couche.volume, (couche.vitesse or 1) * ecart, ou)
+			lancer(couche.son, couche.volume, (couche.vitesse or 1) * ecart, ou, couche.duree)
 		end)
 	end
 	return true

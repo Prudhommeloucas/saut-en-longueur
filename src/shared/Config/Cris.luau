@@ -12,7 +12,27 @@ Cris.VARIATION = 0.06
 
 -- Par espèce (noms des modèles de Assets.Animaux) : son, volume, hauteur (PlaybackSpeed, 1 par défaut), `duree`
 -- (secondes du son gardées, pour couper un enregistrement trop long) et, au besoin, une couche jouée par-dessus après
--- `decalage` secondes.
+-- `decalage` secondes (couche coupée à `duree` secondes si elle est donnée).
+
+-- Zones 11 à 20 : un vrai cri d'animal (souvent repris des zones 1 à 10, plus aigu ou plus grave) avec une couche
+-- propre à la zone, jouée 0,15 s après et coupée à 1,5 s (choix de Loucas à l'écoute, 2026-12-09). Les secrets gardent
+-- le tintement ; quelques espèces ont leur propre couche (ailes, tonnerre, rugissement).
+local function couche(son: string, volume: number, vitesse: number?, decalage: number?): { [string]: any }
+	return { son = son, volume = volume, vitesse = vitesse, decalage = decalage or 0.15, duree = 1.5 }
+end
+local VENT = couche("rbxassetid://119611082558157", 0.3) -- wind1 (bowofhashir), zone 11
+local BOING = couche("rbxassetid://9120787859", 0.35, 1.4) -- Wobble Board 6 (ProSoundEffects), zone 12
+local CRISTAL = couche("rbxassetid://97831431233822", 0.4) -- Crystal bell chime (CringeMustache), zone 13
+local ECLAIR = couche("rbxassetid://9114277757", 0.35) -- Electric Zaps 12 (ProSoundEffects), zone 14
+local ETINCELLES = couche("rbxassetid://120214050697813", 0.35) -- Magic_Sparkle (LosPalmosLLC), zone 15
+local LAVE = couche("rbxassetid://103148587203698", 0.45) -- Lava_Bubbles_Clip_2 (AirBubble Studio), zone 17
+local LUNE = couche("rbxassetid://1841354575", 0.35) -- Deep Gaia Soft breath impact (APMOfficial), zone 18
+local PLANETES = couche("rbxassetid://1841354575", 0.35, 0.8) -- zone 19
+local GALAXIE = couche("rbxassetid://1841354575", 0.35, 1.25) -- zone 20
+local TINTEMENT = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 } -- bling_diamond_pickup_2
+local TONNERRE = couche("rbxassetid://72827145254925", 0.35, 1, 0.3) -- thunder crack (DundeiEh)
+local AILES = couche("rbxassetid://9125386815", 0.4, 1.2, 0.2) -- Bat Noises Bursts Of Wings Flapping 3 (ProSoundEffects)
+
 Cris.ESPECES = {
 	-- Zone 1, Plaine (2026-12-09)
 	Poussin = { son = "rbxassetid://9117006323", volume = 0.6 }, -- Mouse Vocal 2 (ProSoundEffects), couin aigu
@@ -197,6 +217,151 @@ Cris.ESPECES = {
 		duree = 2.2,
 		couche = { son = "rbxassetid://4612374393", volume = 0.5, vitesse = 1.2, decalage = 0.15 },
 	},
+
+	-- Zone 11, Nuages (2026-12-09) : souffle de vent
+	Colombe = { son = "rbxassetid://140593595247553", volume = 0.7, couche = VENT }, -- pigeon_idle1 (Sans91537528bro)
+	AgneauNuage = { son = "rbxassetid://97263108343290", volume = 0.7, vitesse = 1.25, couche = VENT }, -- le mouton, aigu
+	-- Battements d'ailes accélérés et étincelles
+	PapillonCeleste = {
+		son = "rbxassetid://9125386815",
+		volume = 0.5,
+		vitesse = 1.5,
+		duree = 1.2,
+		couche = couche("rbxassetid://120214050697813", 0.4, 1.2, 0.1),
+	},
+	HibouDuCiel = { son = "rbxassetid://138183136", volume = 0.7, duree = 2.2, couche = VENT }, -- owl-hoot (bitdecay)
+	RaieVolante = { son = "rbxassetid://7971843171", volume = 0.6, vitesse = 1.4, duree = 2, couche = VENT }, -- Whale Song 3
+	AigleTempete = { son = "rbxassetid://133423182233493", volume = 0.7, couche = TONNERRE }, -- Eagle Screech 1 (Zelgraz)
+	Pegase = { son = "rbxassetid://609578817", volume = 0.7, couche = AILES }, -- horse_exterior_whinny_05
+	-- Cri d'aigle plus grave et rugissement de lion
+	Griffon = {
+		son = "rbxassetid://133423182233493",
+		volume = 0.7,
+		vitesse = 0.85,
+		couche = couche("rbxassetid://9116295546", 0.4, 1.1, 0.25),
+	},
+	BaleineDesNuages = { son = "rbxassetid://7971843171", volume = 0.8, vitesse = 0.8, duree = 2.2, couche = TINTEMENT },
+
+	-- Zone 12, Bonbons (2026-12-09) : boing
+	OursonGelifie = { son = "rbxassetid://911714442", volume = 0.6, vitesse = 1.6, couche = BOING }, -- l'ours brun, très aigu
+	ChatonGuimauve = { son = "rbxassetid://134699420140804", volume = 0.6, vitesse = 1.2, couche = BOING }, -- cat-meow short (xIittlekitx)
+	EscargotSucreDOrge = { son = "rbxassetid://9120310416", volume = 0.6, vitesse = 1.2, couche = BOING }, -- Underwater Bubbles 6 (ProSoundEffects)
+	GrenouilleReglisse = { son = "rbxassetid://73626983091367", volume = 0.7, vitesse = 1.2, couche = BOING }, -- Frog Croak 1
+	PoneySucette = { son = "rbxassetid://609578817", volume = 0.7, vitesse = 1.3, couche = BOING },
+	EcureuilCaramel = { son = "rbxassetid://9125475743", volume = 0.7, duree = 2.2, couche = BOING },
+	LicorneBarbeAPapa = {
+		son = "rbxassetid://609578817",
+		volume = 0.7,
+		vitesse = 1.1,
+		couche = couche("rbxassetid://120214050697813", 0.4, 1, 0.2),
+	},
+	DragonChocolat = { son = "rbxassetid://122225901664901", volume = 0.6, vitesse = 1.25, couche = BOING }, -- Dragon Roar, aigu
+	HippoGlace = { son = "rbxassetid://9113628042", volume = 0.8, vitesse = 0.75, duree = 2.2, couche = TINTEMENT }, -- Bull Bellows 13, grave
+
+	-- Zone 13, Cristaux (2026-12-09) : cloche de cristal
+	TaupeDeQuartz = { son = "rbxassetid://9117006323", volume = 0.6, vitesse = 0.8, couche = CRISTAL },
+	HerissonCristal = { son = "rbxassetid://9113630344", volume = 0.6, vitesse = 1.6, couche = CRISTAL },
+	LezardAmethyste = { son = "rbxassetid://9113989919", volume = 0.7, couche = CRISTAL },
+	TortueGeode = { son = "rbxassetid://9113989919", volume = 0.7, vitesse = 0.7, couche = CRISTAL },
+	ChauveSourisPrisme = { son = "rbxassetid://117491181431951", volume = 0.7, duree = 2.2, couche = CRISTAL },
+	BelierAmethyste = { son = "rbxassetid://9113443288", volume = 0.7, couche = CRISTAL },
+	CerfDeCristal = { son = "rbxassetid://77355791369120", volume = 0.7, couche = CRISTAL },
+	PanthereAmethyste = { son = "rbxassetid://109394652451345", volume = 0.7, couche = CRISTAL },
+	MammouthDeCristal = {
+		son = "rbxassetid://338655234",
+		volume = 0.8,
+		vitesse = 0.75,
+		duree = 2.2,
+		couche = TINTEMENT,
+	},
+
+	-- Zone 14, Orage (2026-12-09) : arc électrique
+	GrenouilleDesFlaques = { son = "rbxassetid://105446346126478", volume = 0.7, couche = ECLAIR },
+	CorbeauDOrage = { son = "rbxassetid://127585877029699", volume = 0.7, couche = ECLAIR },
+	LapinTonnerre = { son = "rbxassetid://9119235894", volume = 0.7, couche = ECLAIR },
+	ChatEclair = { son = "rbxassetid://134699420140804", volume = 0.6, couche = ECLAIR },
+	RenardFoudre = { son = "rbxassetid://5378013663", volume = 0.7, duree = 2.2, couche = ECLAIR },
+	CoqGirouette = { son = "rbxassetid://118653062220935", volume = 0.6, duree = 2.2, couche = ECLAIR }, -- rooster_crowing (awolfem)
+	TigreFoudre = { son = "rbxassetid://9120048719", volume = 0.7, couche = ECLAIR },
+	LionDeLOrage = { son = "rbxassetid://9116295546", volume = 0.7, vitesse = 0.9, couche = TONNERRE },
+	BisonTonnerre = { son = "rbxassetid://9113628042", volume = 0.8, vitesse = 0.9, duree = 2.2, couche = TINTEMENT },
+
+	-- Zone 15, Forêt enchantée (2026-12-09) : étincelles
+	SourisDesMousses = { son = "rbxassetid://9117010372", volume = 0.6, couche = ETINCELLES },
+	LucioleGeante = { son = "rbxassetid://9114871631", volume = 0.5, vitesse = 1.3, couche = ETINCELLES },
+	CrapaudChampignon = { son = "rbxassetid://105446346126478", volume = 0.7, vitesse = 0.7, couche = ETINCELLES },
+	RatonLanterne = { son = "rbxassetid://9117009157", volume = 0.6, vitesse = 0.8, couche = ETINCELLES },
+	BicheDeMousse = { son = "rbxassetid://77355791369120", volume = 0.7, vitesse = 1.2, couche = ETINCELLES },
+	PaonTurquoise = { son = "rbxassetid://9117257036", volume = 0.6, duree = 2.2, couche = ETINCELLES }, -- Peacock Call 3 (ProSoundEffects)
+	ElanDesRacines = { son = "rbxassetid://9113628042", volume = 0.7, vitesse = 1.1, duree = 2.2, couche = ETINCELLES },
+	RenardTroisQueues = { son = "rbxassetid://134287003226008", volume = 0.7, couche = ETINCELLES },
+	TortueArbreMonde = { son = "rbxassetid://9114628818", volume = 0.8, vitesse = 0.7, duree = 2.2, couche = TINTEMENT },
+
+	-- Zone 16, Royaume des géants (2026-12-09) : pas de couche
+	PigeonMessager = { son = "rbxassetid://132625515226114", volume = 0.7 }, -- pigeon_idle2 (Sans91537528bro)
+	LapinEcuyer = { son = "rbxassetid://9119235894", volume = 0.7, vitesse = 0.9 },
+	ChevreDesRemparts = { son = "rbxassetid://9113442509", volume = 0.7 },
+	FauconRoyal = { son = "rbxassetid://133423182233493", volume = 0.7, vitesse = 1.2 },
+	OursPorteBanniere = { son = "rbxassetid://911714442", volume = 0.7 },
+	SanglierCuirasse = { son = "rbxassetid://1251737398", volume = 0.7 },
+	ChevalDeJoute = { son = "rbxassetid://609578817", volume = 0.7, vitesse = 0.9 },
+	-- Deux cris d'aigle, le second plus aigu
+	AigleADeuxTetes = {
+		son = "rbxassetid://133423182233493",
+		volume = 0.7,
+		couche = couche("rbxassetid://133423182233493", 0.5, 1.3),
+	},
+	ElephantDeGuerre = { son = "rbxassetid://9114300941", volume = 0.8, duree = 2.2, couche = TINTEMENT },
+
+	-- Zone 17, Enfers de lave (2026-12-09) : bulles de lave
+	ScarabeeDeBraise = { son = "rbxassetid://9119531802", volume = 0.7, couche = LAVE },
+	RatDesCendres = { son = "rbxassetid://9117006323", volume = 0.6, vitesse = 0.7, couche = LAVE },
+	IguaneDObsidienne = { son = "rbxassetid://9113989919", volume = 0.7, vitesse = 0.9, couche = LAVE },
+	VipereDeMagma = { son = "rbxassetid://9118064045", volume = 0.7, duree = 2.2, couche = LAVE },
+	LoupDesEnfers = { son = "rbxassetid://9120790529", volume = 0.7, vitesse = 0.8, duree = 2.2, couche = LAVE },
+	TaureauDeLave = { son = "rbxassetid://9113628042", volume = 0.7, duree = 2.2, couche = LAVE },
+	RhinocerosDObsidienne = { son = "rbxassetid://123797905578450", volume = 0.7, vitesse = 0.85, couche = LAVE },
+	Cerbere = { son = "rbxassetid://9113956187", volume = 0.7, vitesse = 0.7, couche = LAVE }, -- aboiements graves
+	BehemothDeLave = { son = "rbxassetid://9114628818", volume = 0.8, vitesse = 0.6, duree = 2.2, couche = TINTEMENT },
+
+	-- Zone 18, Lune (2026-12-09) : souffle cosmique
+	TardigradeLunaire = { son = "rbxassetid://9117006323", volume = 0.6, vitesse = 1.4, couche = LUNE },
+	ChinchillaDesCrateres = { son = "rbxassetid://9117009157", volume = 0.6, vitesse = 1.2, couche = LUNE },
+	KangourouLunaire = { son = "rbxassetid://94829148292289", volume = 0.7, duree = 2.2, couche = LUNE }, -- kangaroo (SamTheTuna)
+	ChienDeLEspace = { son = "rbxassetid://134287003226008", volume = 0.7, vitesse = 0.9, couche = LUNE },
+	GrueLunaire = { son = "rbxassetid://4139639790", volume = 0.6, vitesse = 1.2, couche = LUNE }, -- goose_honk_b_01 (Marshenith)
+	LamaDesEtoiles = { son = "rbxassetid://9113666460", volume = 0.7, vitesse = 1.3, duree = 2.2, couche = LUNE },
+	MeduseDeLune = { son = "rbxassetid://9120310416", volume = 0.6, vitesse = 0.7, couche = LUNE },
+	ChatDeLEclipse = { son = "rbxassetid://134699420140804", volume = 0.6, vitesse = 0.8, couche = LUNE },
+	AxolotlCosmique = { son = "rbxassetid://9117006323", volume = 0.8, vitesse = 0.6, couche = TINTEMENT },
+
+	-- Zone 19, Planètes (2026-12-09) : souffle cosmique plus grave
+	GerboiseDeMars = { son = "rbxassetid://9117010372", volume = 0.6, vitesse = 0.9, couche = PLANETES },
+	EscargotPlanete = { son = "rbxassetid://9120310416", volume = 0.6, couche = PLANETES },
+	TatouComete = { son = "rbxassetid://9113239707", volume = 0.6, couche = PLANETES },
+	ChameauDeMars = { son = "rbxassetid://9113666460", volume = 0.7, duree = 2.2, couche = PLANETES },
+	CameleonDeJupiter = { son = "rbxassetid://9113989919", volume = 0.7, vitesse = 1.2, couche = PLANETES },
+	FlamantDeVenus = { son = "rbxassetid://4139639790", volume = 0.6, couche = PLANETES },
+	LemurienDesAnneaux = {
+		son = "rbxassetid://94462529494609",
+		volume = 0.7,
+		vitesse = 1.2,
+		duree = 2.2,
+		couche = PLANETES,
+	},
+	OrqueDeNeptune = { son = "rbxassetid://7971843171", volume = 0.7, vitesse = 1.1, duree = 2.2, couche = PLANETES },
+	PieuvreDeSaturne = { son = "rbxassetid://9120310416", volume = 0.8, vitesse = 0.6, couche = TINTEMENT },
+
+	-- Zone 20, Galaxie (2026-12-09) : souffle cosmique plus aigu
+	HamsterDesEtoiles = { son = "rbxassetid://9117006323", volume = 0.6, vitesse = 1.3, couche = GALAXIE },
+	CoccinelleConstellation = { son = "rbxassetid://9114871631", volume = 0.5, vitesse = 1.6, couche = GALAXIE },
+	ManchotNebuleuse = { son = "rbxassetid://9117282431", volume = 0.7, duree = 2.2, couche = GALAXIE },
+	KoalaStellaire = { son = "rbxassetid://9113630344", volume = 0.6, vitesse = 1.3, couche = GALAXIE },
+	PandaGalactique = { son = "rbxassetid://911714442", volume = 0.7, vitesse = 1.3, couche = GALAXIE },
+	FennecDesEtoiles = { son = "rbxassetid://134287003226008", volume = 0.7, vitesse = 1.2, couche = GALAXIE },
+	CygneDeLaVoieLactee = { son = "rbxassetid://4139639790", volume = 0.6, vitesse = 0.85, couche = GALAXIE },
+	GuepardSupernova = { son = "rbxassetid://9116288693", volume = 0.7, vitesse = 1.2, couche = GALAXIE },
+	NarvalCosmique = { son = "rbxassetid://7971843171", volume = 0.8, vitesse = 1.3, duree = 2.2, couche = TINTEMENT },
 }
 
 return Cris
