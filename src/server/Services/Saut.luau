@@ -116,6 +116,15 @@ local function surLancer(player: Player)
 		local echelle = math.clamp(finale / 200, EffetsConfig.SABLE_ECHELLE_MIN, EffetsConfig.SABLE_ECHELLE_MAX)
 		jouerSon(Effets.jouer("Sable", point or arrivee, echelle), Sons.Atterrissage, 1.5)
 		if player.Parent then
+			-- Record : 1 stud = 1 m, comme l'affiche le client (Nombres.distance(distance) sans conversion)
+			if finale > (player:GetAttribute("Record") or 0) then
+				player:SetAttribute("Record", finale)
+				local ls = player:FindFirstChild("leaderstats")
+				local record = ls and ls:FindFirstChild("Record (m)") :: IntValue?
+				if record then
+					record.Value = math.floor(finale)
+				end
+			end
 			local capture = Capture.attraper(player, sousZoneFinale or sousZone, Chaussures.numero(player))
 			if capture then
 				Enclos.ajouter(player, capture)

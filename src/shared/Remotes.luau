@@ -62,18 +62,20 @@ local EVENEMENTS = {
 	-- joueur → serveur : () panneau au-dessus de sa machine à squat : acheter le niveau de cage suivant (T-302)
 	"AmeliorerCage",
 	-- serveur → joueur : (animaux: { { espece, mutation?, taille?, revenu, prix, dansEnclos, garde } }) tous ses
-	-- animaux, dans l'ordre du profil (la position dans la liste sert d'identifiant à RangerAnimal, VendreAnimal,
-	-- GarderAnimal ; prix : prix de vente)
+	-- animaux, dans l'ordre du profil (la position dans la liste, vérifiée par espèce, mutation et taille, sert
+	-- d'identifiant à RangerAnimal, VendreAnimal, GarderAnimal ; prix : prix de vente)
 	"AnimauxEtat",
-	-- joueur → serveur : (n: number, dansEnclos: boolean, position: Vector3?) poser l'animal n dans son enclos (à cette
-	-- position si elle est sur son sol, sinon au hasard) ou le remettre dans le sac à dos
+	-- joueur → serveur : (n: number, espece: string, mutation: string?, taille: string?, dansEnclos: boolean,
+	-- position: Vector3?) poser l'animal n dans son enclos (à cette position si elle est sur son sol, sinon au hasard)
+	-- ou le remettre dans le sac à dos ; si l'animal n n'est pas celui-là, le serveur renvoie la liste à jour
 	"RangerAnimal",
-	-- joueur → serveur : (n: number, espece: string) vendre l'animal n (refusé s'il est gardé ou n'est pas de
-	-- cette espèce) (T-305)
+	-- joueur → serveur : (n: number, espece: string, mutation: string?, taille: string?) vendre l'animal n (refusé
+	-- s'il est gardé ; s'il n'est pas celui-là, le serveur renvoie la liste à jour) (T-305)
 	"VendreAnimal",
 	-- joueur → serveur : () vendre tout le sac à dos, sauf les animaux gardés
 	"VendreTout",
-	-- joueur → serveur : (n: number, espece: string, garde: boolean) poser ou ôter le cadenas de l'animal n
+	-- joueur → serveur : (n: number, espece: string, mutation: string?, taille: string?, garde: boolean) poser ou ôter
+	-- le cadenas de l'animal n (même vérification que VendreAnimal)
 	"GarderAnimal",
 	-- serveur → joueur : (montant: number, nombre: number) vente faite : pièces reçues, animaux vendus
 	"VenteFaite",

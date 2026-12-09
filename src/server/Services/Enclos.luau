@@ -390,12 +390,29 @@ end
 
 ---------------------------------------------------------------- Sac à dos et pose
 
+-- L'animal a est-il celui que le client désigne ? Sa liste peut avoir une vente de retard : la place n seule ne suffit pas
+local function estLeMeme(a: any, espece: unknown, mutation: unknown, taille: unknown): boolean
+	return a.espece == espece and a.mutation == mutation and a.taille == taille
+end
+
 -- Pose l'animal n dans l'enclos (à `position` si elle est donnée) ou le remet dans le sac à dos
-local function ranger(player: Player, n: unknown, dansEnclos: unknown, position: unknown)
+local function ranger(
+	player: Player,
+	n: unknown,
+	espece: unknown,
+	mutation: unknown,
+	taille: unknown,
+	dansEnclos: unknown,
+	position: unknown
+)
 	local data = Donnees.donnees(player)
 	local f = parJoueur[player]
 	local a = data and type(n) == "number" and data.animaux[n]
 	local maintenant = os.clock()
+	if a and not estLeMeme(a, espece, mutation, taille) then
+		envoyerEtat(player)
+		return
+	end
 	if not (f and a and type(dansEnclos) == "boolean" and a.dansEnclos ~= dansEnclos) then
 		return
 	end
@@ -421,9 +438,9 @@ end
 
 ---------------------------------------------------------------- Vente et cadenas
 
--- Animal n du joueur, s'il est bien de l'espèce attendue (la liste du client peut avoir une vente de retard) ;
--- sinon renvoie la liste à jour. Limité à une action toutes les DELAI_VENTE secondes.
-local function animalVise(player: Player, n: unknown, espece: unknown): any
+-- Animal n du joueur, s'il est bien celui attendu (espèce, mutation, taille : la liste du client peut avoir une vente
+-- de retard) ; sinon renvoie la liste à jour. Limité à une action toutes les DELAI_VENTE secondes.
+local function animalVise(player: Player, n: unknown, espece: unknown, mutation: unknown, taille: unknown): any
 	local data = Donnees.donnees(player)
 	if not (data and parJoueur[player]) then
 		return nil
@@ -434,7 +451,7 @@ local function animalVise(player: Player, n: unknown, espece: unknown): any
 	end
 	derniereVente[player] = maintenant
 	local a = type(n) == "number" and data.animaux[n]
-	if not (a and type(espece) == "string" and a.espece == espece) then
+	if not (a and estLeMeme(a, espece, mutation, taille)) then
 		envoyerEtat(player)
 		return nil
 	end
@@ -452,8 +469,8 @@ local function crediter(player: Player, montant: number): boolean
 end
 
 -- Vend l'animal n (dans le sac à dos ou dans l'enclos), s'il n'est pas gardé
-local function vendre(player: Player, n: unknown, espece: unknown)
-	local a = animalVise(player, n, espece)
+local function vendre(player: Player, n: unknown, espece: unknown, mutation: unknown, taille: unknown)
+	local a = animalVise(player, n, espece, mutation, taille)
 	if not a or a.garde then
 		return
 	end
@@ -475,6 +492,15 @@ local function vendre(player: Player, n: unknown, espece: unknown)
 	table.remove(data.animaux, n :: number)
 	if a.dansEnclos then
 		poserAnimaux(f)
+	else
+		-- Les modèles posés gardent leur place dans data.animaux, qui vient de reculer d'un cran
+		local poses = f.modele:FindFirstChild("Animaux")
+		for _, m in if poses then poses:GetChildren() else {} do
+			local numero = m:GetAttribute("Numero")
+			if type(numero) == "number" and numero > (n :: number) then
+				m:SetAttribute("Numero", numero - 1)
+			end
+		end
 	end
 	if pivot then
 		Remotes.AnimalVendu:FireAllClients(a.espece, a.mutation, a.taille, pivot)
@@ -534,11 +560,11 @@ local function vendreTout(player: Player)
 end
 
 -- Pose (garde = true) ou ôte le cadenas de l'animal n
-local function garder(player: Player, n: unknown, espece: unknown, garde: unknown)
+local function garder(player: Player, n: unknown, espece: unknown, mutation: unknown, taille: unknown, garde: unknown)
 	if type(garde) ~= "boolean" then
 		return
 	end
-	local a = animalVise(player, n, espece)
+	local a = animalVise(player, n, espece, mutation, taille)
 	if a then
 		a.garde = if garde then true else nil
 		envoyerEtat(player)

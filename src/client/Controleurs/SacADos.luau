@@ -205,12 +205,12 @@ end
 
 -- Demande au serveur de poser (dansEnclos = true) ou de retirer l'animal
 function SacADos.ranger(a: Animal, dansEnclos: boolean, position: Vector3?)
-	Remotes.RangerAnimal:FireServer(a.n, dansEnclos, position)
+	Remotes.RangerAnimal:FireServer(a.n, a.espece, a.mutation, a.taille, dansEnclos, position)
 end
 
 -- Vend l'animal (refusé par le serveur s'il est gardé)
 function SacADos.vendre(a: Animal)
-	Remotes.VendreAnimal:FireServer(a.n, a.espece)
+	Remotes.VendreAnimal:FireServer(a.n, a.espece, a.mutation, a.taille)
 end
 
 -- Vend tout le sac à dos sauf les animaux gardés
@@ -220,7 +220,7 @@ end
 
 -- Pose (garde = true) ou ôte le cadenas
 function SacADos.garder(a: Animal, garde: boolean)
-	Remotes.GarderAnimal:FireServer(a.n, a.espece, garde)
+	Remotes.GarderAnimal:FireServer(a.n, a.espece, a.mutation, a.taille, garde)
 end
 
 -- « +$… » qui monte depuis l'argent du HUD et s'efface
