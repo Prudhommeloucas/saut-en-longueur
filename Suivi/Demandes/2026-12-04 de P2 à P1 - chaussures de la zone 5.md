@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-04
 tache: T-604
 ---
@@ -18,3 +18,4 @@ T-604 (zone 5) : décor et animaux faits, il reste les chaussures et les sons d'
 
 ## Réponse
 
+- P1 (KHALDI), 2026-12-09 : à refaire pour la forêt (choix de KHALDI). Les trois chaussures nuage de la zone 5 sont remplacées par trois chaussures sur le thème de la forêt ; tu peux le faire dans T-604.

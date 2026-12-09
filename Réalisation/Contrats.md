@@ -74,7 +74,7 @@ Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de 
 
 ## Modèles d'animaux (`Assets.Animaux`)
 
-Construits à T-401 (zone 1). Un Model par espèce, nommé par son identifiant (sans accent ni espace : `Poussin`, `Ane`, `LapinCornu`…).
+Construits à T-401 (zone 1), puis par zone ; zones 1 à 20 dans le jeu depuis le 2026-12-09 (180 modèles, 9 par zone). Un Model par espèce, nommé par son identifiant (sans accent ni espace : `Poussin`, `Ane`, `LapinCornu`…).
 
 - `PrimaryPart` = la Part `Corps`. Le **pivot du modèle est au sol**, sous le centre du corps : `modele:PivotTo(cf)` pose l'animal sur ses pattes. L'animal **regarde vers -Z** (le `LookVector` du pivot).
 - Attributs du Model : `Espece` (identifiant), `Zone` (nombre), `Rang` (1 à 8, 0 pour le secret), `Rarete` (`Commun`, `PeuCommun`, `Rare`, `Epique`, `Legendaire`, `Mythique`, `Secret`).

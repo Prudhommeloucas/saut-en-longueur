@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-05
 tache: T-304
 ---
@@ -18,3 +18,4 @@ Personne ne saute aussi loin aujourd'hui, mais un réglage d'équilibrage ou un 
 
 ## Réponse
 
+- P1 (KHALDI), 2026-12-09 : fait. Les zones 11 à 20 ont maintenant leurs animaux dans `Assets.Animaux`. Au-delà (ou dans une zone sans modèle), `Capture.tirer` ne trouve pas de liste et rend nil : pas d'erreur, rien d'attrapé.

@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-07
 tache: T-611
 ---
@@ -41,3 +41,4 @@ Ils ne sont pas dans `ReplicatedStorage.Assets.Animaux` ni dans `Config/Animaux`
 
 ## Réponse
 
+- P1 (KHALDI), 2026-12-09 : fait. KHALDI garde tes modèles tels quels (pas de remodélisation, l'échantillon « ×2 » est abandonné). Les 90 modèles des zones 11 à 20 sont passés de `ServerStorage.AnimauxApercu` (vide maintenant) à `ReplicatedStorage.Assets.Animaux`, sans retouche. `Config/Index` a les zones 11 à 20 (noms affichés, couleurs, espèces par rang) ; les revenus suivent déjà la formule des 60 sous-zones de `Config/Animaux`. Registre des modèles et Contrats à jour. Seule différence relevée : l'identifiant `RenardTroisQueues` n'a pas le « à » du nom affiché, sans effet.
