@@ -221,14 +221,14 @@ local function diamant(cf)
 			part(m, "Coeur", "#C8FAFF", Vector3.new(0.35, 0.35, 0.35), g, { materiau = NEON, collision = false })
 		end
 		-- rangée de trous (bande) sur la face avant des montants de devant
-		part(m, "Trous", BLEU_GRIS, Vector3.new(0.25, 6.4, 0.06), base * CFrame.new(s * X_MONTANT, 4.4, zAv - 0.4))
+		part(m, "Trous", BLEU_GRIS, Vector3.new(0.25, 6.4, 0.06), base * CFrame.new(s * X_MONTANT, 4.4, zAv - 0.43))
 		part(m, "Pied", BLEU_GRIS, Vector3.new(0.85, 0.5, 4.2), base * CFrame.new(s * X_MONTANT, 0.25, (zAv + zAr) / 2))
 		part(
 			m,
 			"TraverseCote",
 			NACRE,
 			Vector3.new(0.65, 0.5, 2),
-			base * CFrame.new(s * X_MONTANT, H - 0.3, (zAv + zAr) / 2)
+			base * CFrame.new(s * X_MONTANT, H - 0.36, (zAv + zAr) / 2) -- dessus plus bas que les traverses avant
 		)
 		-- sécurité en cristal, à hauteur de squat profond
 		part(
@@ -335,7 +335,7 @@ local function galaxie(cf)
 			"TraverseCote",
 			NUIT,
 			Vector3.new(0.7, 0.5, 2),
-			base * CFrame.new(s * X_MONTANT, H - 0.3, (zAv + zAr) / 2)
+			base * CFrame.new(s * X_MONTANT, H - 0.36, (zAv + zAr) / 2) -- dessus plus bas que les traverses avant
 		)
 		part(
 			m,
@@ -438,10 +438,12 @@ end
 local function tronc(m, nom, couleurs, base, x, z, h, larg, n, rng)
 	local dh, y = h / n, 0
 	for i = 1, n do
-		local w = larg * (1 - 0.14 * (i - 1) / n) * (i % 2 == 0 and 0.9 or 1) -- nœuds, et pas de faces confondues
+		-- un bloc sur deux plus fin (nœuds) et des décalages plus petits que l'écart des largeurs :
+		-- deux blocs voisins n'ont jamais de faces dans le même plan
+		local w = larg * (1 - 0.14 * (i - 1) / n) * (i % 2 == 0 and 0.84 or 1)
 		local r = math.rad(rng:NextNumber(-4, 4))
 		local cf = base
-			* CFrame.new(x + rng:NextNumber(-0.1, 0.1), y + dh / 2, z + rng:NextNumber(-0.1, 0.1))
+			* CFrame.new(x + rng:NextNumber(-0.03, 0.03), y + dh / 2, z + rng:NextNumber(-0.03, 0.03))
 			* CFrame.Angles(0, r * 3, r)
 		part(m, nom, couleurs[(i - 1) % #couleurs + 1], Vector3.new(w, dh + 0.12, w), cf)
 		y += dh
@@ -743,7 +745,7 @@ local function recif(cf)
 		part(m, "Gorgone", "#D9B8FF", Vector3.new(0.4, 0.4, 0.22), lame * CFrame.new(0, long, 0), { collision = false })
 	end
 	-- étoiles de mer et coquillages sur le sable
-	for _, e in { { -3.4, -2.9, "#FF7A3D" }, { 3.3, -0.9, "#FFC43D" } } do
+	for _, e in { { -3.4, -2.9, "#FF7A3D" }, { 2.6, 0.4, "#FFC43D" } } do -- hors des plaques de sable clair
 		local c = base * CFrame.new(e[1], 0.06, e[2]) * CFrame.Angles(0, math.rad(rng:NextNumber(0, 72)), 0)
 		-- centre plus large et plus haut que les bras : il couvre l'endroit où les bras se croisent
 		part(m, "Etoile", e[3], Vector3.new(0.42, 0.12, 0.42), c, { collision = false })
@@ -752,8 +754,8 @@ local function recif(cf)
 				m,
 				"Bras",
 				e[3],
-				Vector3.new(0.22, 0.08, 0.55),
-				c * CFrame.Angles(0, math.rad(72 * k), 0) * CFrame.new(0, -0.01, -0.38),
+				Vector3.new(0.22, 0.08, 0.5),
+				c * CFrame.Angles(0, math.rad(72 * k), 0) * CFrame.new(0, -0.01, -0.46), -- part du bord du centre
 				{ collision = false }
 			)
 		end

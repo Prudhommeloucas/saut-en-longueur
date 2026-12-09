@@ -107,6 +107,7 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - **Galaxie** (55 Parts) : socle à trois marches violet nuit bordé de Neon magenta `#FF3DF2`, montants à bandes de Neon cyan `#33E6FF` et magenta, étoiles d'or `#FFD84A` au sommet, planète à anneau et sa lune au-dessus de la cage, disques en planètes à anneau, cristaux qui flottent, cercle de lumière sous le joueur, poussière d'étoiles.
 - **Forêt** (100 Parts, organique) : deux troncs noueux (blocs empilés un peu décalés et tournés, de plus en plus fins) à racines qui plongent dans la terre, arche de branches en courbe, feuillage en touffes de cubes au dessus plus clair et fleuri, lianes au-dessus de la tête du joueur, champignons rouges à points blancs, lucioles. Barre de bois clair, disques en rondins (cernes concentriques).
 - **Récif** (118 Parts, organique) : sable, rochers bleu-gris, deux troncs de corail rose à branches en bois de cerf et pointes claires, arche de corail orange, coraux en tubes jaunes, gorgone violette en éventail, algues qui ondulent, étoiles de mer, coquillages, bulles immobiles et bulles qui montent. Barre en os, disques en coquillages roses à bord et perle.
+- Les cinq ont été contrôlées avec `verif_faces.luau` : aucune face visible superposée (il reste des dessous posés sur le socle, invisibles).
 - Pour l'aspect organique, le script a trois outils : `tronc` (montant noueux), `courbe` + `ligne` (arche en segments le long d'une courbe de Bézier) et `segment` (bloc tendu entre deux points : racines, branches). Tirages au sort à graine fixe : le modèle est le même à chaque lancement.
 - **Contour noir** : un Highlight `Contour` par machine, sans remplissage (`FillTransparency` 1), noir opaque, `DepthMode` Occluded (caché derrière les murs). Son trait fait 1 à 2 pixels quelle que soit la distance : à 0,35 de transparence il ne se voyait presque plus, il reste discret à 0. Le même procédé peut servir pour d'autres modèles, dans la limite de 31 Highlight affichés à la fois.
 
@@ -117,6 +118,8 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - Style des écrans, plus tard.
 
 ## Limites techniques à tenir
+
+- **Pas de faces superposées** : deux faces tournées du même côté, dans le même plan, qui se recouvrent, clignotent en jeu (bug de texture, *z-fighting*), surtout avec les studs. Quand deux pièces se touchent ou s'emboîtent, leur donner des largeurs ou des hauteurs qui diffèrent d'au moins 0,05 stud (traverse plus courte et plus fine que les montants, plaques de sable d'épaisseurs différentes, cylindres concentriques d'épaisseurs différentes). Le script `assets/plans/verif_faces.luau` les cherche dans un dossier de modèles (signalé par KHALDI le 2026-12-04 sur les machines à squat).
 
 - Peu de Parts par animal (une vingtaine au plus) : il peut y en avoir une quarantaine par enclos, et cinq enclos.
 - Pas plus de quelques sources de lumière dynamiques visibles à la fois.
