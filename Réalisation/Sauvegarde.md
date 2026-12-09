@@ -4,6 +4,7 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 
 ## Fonctionnement
 
+- L'argent est affiché dans `leaderstats.Argent`, un **NumberValue** (2026-12-09) : un IntValue repassait à 0 au-delà de 9,2 × 10¹⁸, ce qu'un enclos de fin de jeu (jusqu'à 10²² $/s) atteint en quelques secondes ; un profil l'a perdu ainsi le 2026-12-09.
 - Magasin `SautEnLongueur_Joueurs`, clé `joueur_<UserId>`. **Ne jamais renommer le magasin** : tous les joueurs repartiraient de zéro.
 - Toute écriture passe par `UpdateAsync`, jamais `SetAsync`. Le UserId est associé à la clé (effacement RGPD).
 - **Verrou de session** dans la valeur : `_verrou = { serveur = JobId, session, heure }`, posé au chargement dans la même transformation que la lecture. Un serveur qui trouve le verrou récent d'un autre serveur réessaie (5 fois, attente 1, 2, 4, 8 s + aléa), puis renvoie le joueur. Un verrou de plus de 10 min (serveur planté) est repris.

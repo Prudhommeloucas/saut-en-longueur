@@ -119,6 +119,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | Attribut | Valeur | État |
 | --- | --- | --- |
 | `Pieces` | nombre | prévu |
+| `leaderstats.Argent` | **NumberValue** (pas IntValue : un IntValue repasse à 0 au-delà de 9,2 × 10¹⁸ ; corrigé le 2026-12-09), créé par `Donnees`, recopié dans `pieces` du profil ; seul le serveur le change | en place |
 | `RevenuParSeconde` | nombre, revenu des animaux de l'enclos, posé par `Enclos` ; lu par le panneau flottant, `EcranBoutique` (valeur des lots d'argent) et le service `Revenus` (versé chaque seconde) | en place (2026-12-05) |
 | `NiveauSquat` | nombre, posé par le service `Squats` ; lu par `Saut` (puissance max) et `EcranBoutique` (valeur des lots de puissance) ; en Studio, le bouton de test « Force » (ScreenGui `Triche`, événement `TricheForce`) en ajoute `Squat.TRICHE_NIVEAUX` | en place (T-302 ; bouton de test 2026-12-07) |
 | `Sueur` | nombre, sueur dans la barre du niveau en cours, posé par `Squats` | en place (T-302) |
