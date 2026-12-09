@@ -31,33 +31,33 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 | Niveau | Places | Profondeur (studs) | Clôture | Prix (dollars) |
 | --- | --- | --- | --- | --- |
 | Bois I | 10 | 36 | Bois | départ |
-| Bois II | 12 | 40 | Bois | 150 |
-| Bois III | 14 | 44 | Bois | 1,7 K |
-| Fer | 16 | 50 | Fer | 19 K |
-| Or | 18 | 60 (maximum) | Or | 210 K |
-| Diamant | 20 | 60 | Diamant | 2,4 M |
-| Rubis | 22 | 60 | Rubis | 26 M |
-| *Émeraude* | 24 | 60 | Émeraude | 300 M |
-| *Saphir* | 26 | 60 | Saphir | 3,3 B |
-| *Améthyste* | 28 | 60 | Améthyste | 37 B |
-| *Obsidienne* | 30 | 60 | Obsidienne | 420 B |
-| *Platine* | 32 | 60 | Platine | 4,7 T |
-| *Lave* | 34 | 60 | Lave | 52 T |
-| *Arc-en-ciel* | 36 | 60 | Arc-en-ciel | 580 T |
-| *Cosmique* | 38 | 60 | Cosmique | 6,5 Qa |
-| *Galaxie* | 40 | 60 | Galaxie | 73 Qa |
-| *Glace* | 42 | 60 | Glace | 820 Qa |
-| *Corail* | 44 | 60 | Corail | 9,2 Qi |
-| *Ambre* | 46 | 60 | Ambre | 100 Qi |
-| *Topaze* | 48 | 60 | Topaze | 1,2 Sx |
-| *Perle* | 50 | 60 | Perle | 13 Sx |
-| *Onyx* | 52 | 60 | Onyx | 140 Sx |
-| *Néon* | 54 | 60 | Néon | 1,6 Sp |
-| *Aurore* | 56 | 60 | Aurore | 18 Sp |
-| *Stellaire* | 58 | 60 | Stellaire | 200 Sp |
-| *Infini* | 60 | 60 | Infini | 2,3 Oc |
+| Bois II | 12 | 40 | Bois | 80 |
+| Bois III | 14 | 44 | Bois | 2 K |
+| Fer | 16 | 50 | Fer | 51 K |
+| Or | 18 | 60 (maximum) | Or | 1,3 M |
+| Diamant | 20 | 60 | Diamant | 32 M |
+| Rubis | 22 | 60 | Rubis | 810 M |
+| *Émeraude* | 24 | 60 | Émeraude | 20 B |
+| *Saphir* | 26 | 60 | Saphir | 520 B |
+| *Améthyste* | 28 | 60 | Améthyste | 13 T |
+| *Obsidienne* | 30 | 60 | Obsidienne | 330 T |
+| *Platine* | 32 | 60 | Platine | 8,3 Qa |
+| *Lave* | 34 | 60 | Lave | 210 Qa |
+| *Arc-en-ciel* | 36 | 60 | Arc-en-ciel | 5,2 Qi |
+| *Cosmique* | 38 | 60 | Cosmique | 130 Qi |
+| *Galaxie* | 40 | 60 | Galaxie | 3,3 Sx |
+| *Glace* | 42 | 60 | Glace | 84 Sx |
+| *Corail* | 44 | 60 | Corail | 2,1 Sp |
+| *Ambre* | 46 | 60 | Ambre | 53 Sp |
+| *Topaze* | 48 | 60 | Topaze | 1,3 Oc |
+| *Perle* | 50 | 60 | Perle | 34 Oc |
+| *Onyx* | 52 | 60 | Onyx | 850 Oc |
+| *Néon* | 54 | 60 | Néon | 22 No |
+| *Aurore* | 56 | 60 | Aurore | 540 No |
+| *Stellaire* | 58 | 60 | Stellaire | 14 Dc |
+| *Infini* | 60 | 60 | Infini | 340 Dc |
 
-- Largeur fixe de 52. Prix fixés à T-104, refaits à T-106 : × 11,2 par niveau, un niveau toutes les deux ou trois sous-zones ([[Progression]]) ; tout est dans `src/shared/Config/Enclos.luau`.
+- Largeur fixe de 52. Prix refaits le 2026-12-09 (D-43) : 80 × 25,2^(niveau − 2), un niveau toutes les deux ou trois sous-zones ([[Progression]]) ; tout est dans `src/shared/Config/Enclos.luau`.
 - **Vingt-six niveaux** (T-104 puis T-106, D-35) : les dix-neuf derniers (en italique) sont prévus pour aller jusqu'à la zone 20 et s'ajouteront à `Config/Enclos` avec leur clôture (`ServerStorage.Clotures.<style>`) ; en attendant, Rubis reste le maximum en jeu.
 - **Amélioration sur place** : un petit panneau en bois à studs, devant l'enclos à gauche de l'entrée, montre en blanc « animaux dans l'enclos > places après l'amélioration » (« 6 > 12 ») et un bouton vert cliquable avec le prix. Seul le propriétaire peut acheter ; l'achat donne des confettis, un son et la nouvelle clôture. Au maximum : « 6 / 22 » et un bouton gris « MAX ».
 - Un enclos libre montre le niveau Bois I et un panneau en bois vide. Le niveau est sauvegardé avec le joueur et le suit quel que soit l'enclos qu'il reçoit.

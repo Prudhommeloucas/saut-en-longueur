@@ -48,8 +48,8 @@ end
 
 -- Tirage pur (testable) : sous-zone `sous` de la zone `zone`, paire de chaussures n° `paire`. nil : rien d'attrapé.
 -- L'espèce ne dépend que de la sous-zone (chances de base) ; les chaussures augmentent seulement les chances de
--- mutation et de taille (D-41, Config/Chaussures.bonus).
-function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random): Animal?
+-- mutation et de taille (D-41, Config/Chaussures.bonus). impose : capture scénarisée (Config/Animaux.DEBUT).
+function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random, impose: { [string]: any }?): Animal?
 	local liste = especes[zone]
 	local rangs = AnimauxConfig.RANGS[sous]
 	if not (liste and rangs) then
@@ -57,7 +57,10 @@ function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random): 
 	end
 	local premier = PREMIER_RANG[sous]
 	local espece: string?
-	if sous == 3 and liste[0] and rnd:NextNumber() < AnimauxConfig.SECRET.chance then
+	impose = impose or {}
+	if impose.rang then
+		espece = liste[premier + math.min(impose.rang, #rangs) - 1]
+	elseif sous == 3 and liste[0] and rnd:NextNumber() < AnimauxConfig.SECRET.chance then
 		espece = liste[0]
 	else
 		local total = 0
@@ -79,8 +82,8 @@ function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random): 
 	local bonus = ChaussuresConfig.bonus(paire)
 	return {
 		espece = espece,
-		mutation = parmi(Mutations.LISTE, bonus, rnd),
-		taille = parmi(Tailles.LISTE, bonus, rnd),
+		mutation = impose.mutation or parmi(Mutations.LISTE, bonus, rnd),
+		taille = impose.taille or parmi(Tailles.LISTE, bonus, rnd),
 	}
 end
 
@@ -119,10 +122,12 @@ function Capture.attraper(player: Player, sousZone: BasePart?, paire: number): {
 	if not (d and type(zone) == "number" and type(sous) == "number") then
 		return nil
 	end
-	local a = Capture.tirer(zone, sous, paire, rnd)
+	local n = (d.captures or 0) + 1 -- captures du joueur depuis toujours (profil : captures)
+	local a = Capture.tirer(zone, sous, paire, rnd, AnimauxConfig.DEBUT[n])
 	if not a then
 		return nil
 	end
+	d.captures = n
 	local nouveau = d.index.trouves[a.espece] == nil
 	-- l'index retient chaque variante attrapée : trouves[espece]["mutation:taille"] = true
 	local connu = not Index.enregistrer(player, a.espece, (a.mutation or "Aucune") .. ":" .. (a.taille or "Normale"))

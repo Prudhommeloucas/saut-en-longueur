@@ -49,6 +49,8 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites e
 
 Fait par le serveur à l'atterrissage, sur la sous-zone finale (au lancer jusqu'aux anneaux du vol, D-40) (service `Capture`, T-304, 2026-12-05, P1), en trois tirages indépendants. On attrape toujours un animal de la sous-zone où l'on atterrit, quelles que soient les chaussures (D-41, 2026-12-09, Loucas). Rien d'attrapé seulement hors des sous-zones : « Rien à attraper ici ! ».
 
+**Premières captures garanties** (2026-12-09, D-43, [[Progression]]) : la n-ième capture du joueur reçoit ce que donne `Config/Animaux.DEBUT` à la place du tirage : 1re le plus commun, 2e le 2e animal de la sous-zone, 3e mutation Dorée, 5e taille Grand, 7e le plus rare de la sous-zone, 10e mutation Cristal, 14e le plus rare en taille Énorme, 20e mutation Flamme. Le compteur est le champ `captures` du profil.
+
 1. **L'espèce**, parmi celles de la sous-zone, aux chances de base : 75 %, 20 %, 5 % dans les sous-zones à trois animaux ; 80 %, 20 % dans la sous-zone 2 ; 0,1 % pour le secret de la sous-zone 3. Les [[Chaussures]] n'y changent rien.
 2. **La mutation** (une au plus), chances × le bonus des chaussures.
 3. **La taille**, chances × le bonus des chaussures.

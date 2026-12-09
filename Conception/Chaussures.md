@@ -11,9 +11,9 @@ Les chaussures remplacent la nourriture et les arcs des références : elles ren
 
 ## Effet sur le tirage
 
-Depuis D-41 (2026-12-09, Loucas), les chaussures n'ont **plus de lien avec les zones** : où qu'on atterrisse, on attrape un animal de la sous-zone, aux chances de base ([[Animaux]]). Une paire augmente seulement les **chances de mutation et de taille** de l'animal attrapé : × (1 + 0,05 × (n − 1)) pour la paire n (`Config/Chaussures.BONUS_PAIRE`), soit × 1,05 pour la deuxième, × 1,5 pour la onzième, × 3,95 pour la soixantième. La carte du stand affiche ce bonus (« Mutation/taille × 1,25 ») à la place de la sous-zone visée.
+Depuis D-41 (2026-12-09, Loucas), les chaussures n'ont **plus de lien avec les zones** : où qu'on atterrisse, on attrape un animal de la sous-zone, aux chances de base ([[Animaux]]). Une paire augmente seulement les **chances de mutation et de taille** de l'animal attrapé : × (1 + 0,75 × ln n) pour la paire n (`Config/Chaussures.BONUS_PAIRE`, D-43) : fort au début, plus doux ensuite, soit × 1,52 pour la deuxième, × 1,82 pour la troisième, × 2,7 pour la dixième, × 4,07 pour la soixantième (avant le 2026-12-09 : + 5 % par paire, qu'on ne sentait pas). La carte du stand affiche ce bonus (« Mutation/taille × 1,25 ») à la place de la sous-zone visée.
 
-Pour aller plus loin, il faut donc sauter plus loin ; les chaussures rendent les animaux attrapés plus précieux. Valeur de départ, à régler ([[Économie]]).
+Pour aller plus loin, il faut donc sauter plus loin ; les chaussures rendent les animaux attrapés plus précieux (le modèle les compte dans le rythme, [[Progression]]).
 
 ## Apparence
 
@@ -50,7 +50,7 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 - On marche sur l'anneau cyan de son stand : la fenêtre s'ouvre, elle se ferme en sortant. Les stands des autres enclos ne sont pas affichés.
 - **Dans l'ordre** : une paire ne s'achète qu'une fois la précédente possédée (`DANS_L_ORDRE`, choix de mise en œuvre, réglable). Les suivantes s'affichent « VERROUILLÉ », en silhouette.
 - Une paire achetée est portée tout de suite ; « PORTER » remet une paire possédée. Le serveur vérifie la paire, l'ordre, les pièces et que le joueur est à son stand.
-- Prix fixés à T-104, refaits à T-106 dans `src/shared/Config/Chaussures.luau` : paire p = 160 × 2,92^(p − 2), arrondi à deux chiffres (Baskets 160, Crampons 470, Sandales 1 400, Bottes de cowboy 4 000… Sandales ailées 180 M, Bottes de glacier 1,7 Qa, paire 60 160 Oc) ; table complète dans [[Progression]]. Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
+- Prix refaits le 2026-12-09 (D-43) dans `src/shared/Config/Chaussures.luau` : paire p = 120 × 3,95^(p − 2), arrondi à deux chiffres (Baskets 120, Crampons 470, Sandales 1 900, Bottes de cowboy 7 400… paire 60 4,8 Ud) ; table complète dans [[Progression]]. Raretés provisoires pour la carte : Commun, Commun, Peu commun, Peu commun, Rare.
 - Les chaussures n'agissent pas encore sur le tirage : la capture (T-304) lira `Chaussures.numero(joueur)`. Elles ne donnent plus de bonus d'appel au saut hérité.
 
 ## Les soixante paires

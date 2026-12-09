@@ -17,7 +17,7 @@ Les squats remplacent la barre de traction des références. Ils donnent la puis
 L'unité de la barre est la **sueur** (icône : une goutte bleue ; en anglais *Sweat*). Chaque répétition en donne ; la barre pleine fait monter le **niveau de squat**.
 
 - **Chaque niveau donne + 1 de puissance**, quel que soit le niveau. Puissance = 40 + niveau − 1 ; 1 point de puissance = 0,5 stud de saut ([[Saut]], T-106). C'est le nombre affiché dans le HUD à côté de l'icône de puissance.
-- **Chaque niveau demande 0,65 % de sueur de plus** que le précédent : 6 pour le niveau 1, 11 au niveau 100, 3,9 K au niveau 1 000, 1,6 B au niveau 3 000, 700 T au niveau 5 000, 300 Qi au niveau 7 000.
+- **Chaque niveau demande 0,579 % de sueur de plus** que le précédent (2^(1/120) : × 2 par sous-zone, autant que la cage suivante, D-43) : 6 pour le niveau 1, 11 au niveau 100, 1,9 K au niveau 1 000, 198 M au niveau 3 000, 20 T au niveau 5 000, 2,1 Qi au niveau 7 000.
 - Une sous-zone fait 60 studs : il faut 120 niveaux pour passer à la suivante, 7 041 pour atteindre la dernière (20-3). Le détail et les raisons sont dans [[Progression]].
 
 ## La cage à squat
@@ -33,68 +33,68 @@ Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une nouvelle
 | Niveau | Charge | Sueur / rép. | Prix | Cage |
 | --- | --- | --- | --- | --- |
 | 1 | Barre à vide | 1 | départ | Bois |
-| 2 | 5 kg | 2 | 650 | Bois |
-| 3 | 10 kg | 4 | 1,9 K | Bois |
-| 4 | 20 kg | 8 | 5,5 K | Bois |
-| 5 | 50 kg | 16 | 16 K | Bois |
-| 6 | 100 kg | 32 | 46 K | Fer |
-| 7 | 200 kg | 64 | 130 K | Fer |
-| 8 | Pneu de tracteur | 128 | 390 K | Fer |
-| 9 | Enclume | 256 | 1,1 M | Fer |
-| 10 | Coffre-fort | 512 | 3,3 M | Fer |
-| 11 | Piano | 1,02 K | 9,4 M | Or |
-| 12 | Voiture | 2,05 K | 27 M | Or |
-| 13 | Éléphant | 4,1 K | 79 M | Or |
-| 14 | Camion | 8,19 K | 230 M | Or |
-| 15 | Bus | 16,4 K | 670 M | Or |
-| 16 | Baleine | 32,8 K | 1,9 B | Diamant |
-| 17 | Locomotive | 65,5 K | 5,6 B | Diamant |
-| 18 | Avion | 131 K | 16 B | Diamant |
-| 19 | Fusée | 262 K | 47 B | Diamant |
-| 20 | Paquebot | 524 K | 140 B | Diamant |
-| 21 | Pyramide | 1,05 M | 400 B | Rubis |
-| 22 | Gratte-ciel | 2,1 M | 1,2 T | Rubis |
-| 23 | Iceberg | 4,19 M | 3,3 T | Rubis |
-| 24 | Montagne | 8,39 M | 9,7 T | Rubis |
-| 25 | Météorite | 16,8 M | 28 T | Rubis |
-| 26 | Golem de pierre | 33,6 M | 81 T | Émeraude |
-| 27 | Dragon | 67,1 M | 240 T | Émeraude |
-| 28 | Château fort | 134 M | 680 T | Émeraude |
-| 29 | Kraken | 268 M | 2 Qa | Émeraude |
-| 30 | Volcan | 537 M | 5,8 Qa | Émeraude |
-| 31 | Île flottante | 1,07 B | 17 Qa | Saphir |
-| 32 | Gâteau géant | 2,15 B | 48 Qa | Saphir |
-| 33 | Cristal géant | 4,29 B | 140 Qa | Saphir |
-| 34 | Nuage d'orage | 8,59 B | 410 Qa | Saphir |
-| 35 | Arbre-monde | 17,2 B | 1,2 Qi | Saphir |
-| 36 | Titan de fer | 34,4 B | 3,4 Qi | Obsidienne |
-| 37 | Colosse de lave | 68,7 B | 9,9 Qi | Obsidienne |
-| 38 | Ville | 137 B | 29 Qi | Obsidienne |
-| 39 | Glacier | 275 B | 83 Qi | Obsidienne |
-| 40 | Continent | 550 B | 240 Qi | Obsidienne |
-| 41 | Satellite | 1,1 T | 700 Qi | Lave |
-| 42 | Station spatiale | 2,2 T | 2 Sx | Lave |
-| 43 | Astéroïde | 4,4 T | 5,9 Sx | Lave |
-| 44 | Comète | 8,8 T | 17 Sx | Lave |
-| 45 | Lune | 17,6 T | 50 Sx | Lave |
-| 46 | Planète rouge | 35,2 T | 140 Sx | Arc-en-ciel |
-| 47 | Planète à anneaux | 70,4 T | 420 Sx | Arc-en-ciel |
-| 48 | Géante gazeuse | 141 T | 1,2 Sp | Arc-en-ciel |
-| 49 | Naine blanche | 281 T | 3,5 Sp | Arc-en-ciel |
-| 50 | Soleil | 563 T | 10 Sp | Arc-en-ciel |
-| 51 | Géante rouge | 1,13 Qa | 30 Sp | Cosmique |
-| 52 | Étoile à neutrons | 2,25 Qa | 86 Sp | Cosmique |
-| 53 | Pulsar | 4,5 Qa | 250 Sp | Cosmique |
-| 54 | Amas d'étoiles | 9,01 Qa | 720 Sp | Cosmique |
-| 55 | Nébuleuse | 18 Qa | 2,1 Oc | Cosmique |
-| 56 | Galaxie spirale | 36 Qa | 6,1 Oc | Galaxie |
-| 57 | Quasar | 72,1 Qa | 18 Oc | Galaxie |
-| 58 | Trou noir | 144 Qa | 51 Oc | Galaxie |
-| 59 | Amas de galaxies | 288 Qa | 150 Oc | Galaxie |
-| 60 | Univers | 576 Qa | 430 Oc | Galaxie |
+| 2 | 5 kg | 2 | 50 | Bois |
+| 3 | 10 kg | 4 | 200 | Bois |
+| 4 | 20 kg | 8 | 780 | Bois |
+| 5 | 50 kg | 16 | 3,1 K | Bois |
+| 6 | 100 kg | 32 | 12 K | Fer |
+| 7 | 200 kg | 64 | 48 K | Fer |
+| 8 | Pneu de tracteur | 128 | 190 K | Fer |
+| 9 | Enclume | 256 | 750 K | Fer |
+| 10 | Coffre-fort | 512 | 3 M | Fer |
+| 11 | Piano | 1,02 K | 12 M | Or |
+| 12 | Voiture | 2,05 K | 46 M | Or |
+| 13 | Éléphant | 4,1 K | 180 M | Or |
+| 14 | Camion | 8,19 K | 720 M | Or |
+| 15 | Bus | 16,4 K | 2,8 B | Or |
+| 16 | Baleine | 32,8 K | 11 B | Diamant |
+| 17 | Locomotive | 65,5 K | 44 B | Diamant |
+| 18 | Avion | 131 K | 180 B | Diamant |
+| 19 | Fusée | 262 K | 690 B | Diamant |
+| 20 | Paquebot | 524 K | 2,7 T | Diamant |
+| 21 | Pyramide | 1,05 M | 11 T | Rubis |
+| 22 | Gratte-ciel | 2,1 M | 43 T | Rubis |
+| 23 | Iceberg | 4,19 M | 170 T | Rubis |
+| 24 | Montagne | 8,39 M | 670 T | Rubis |
+| 25 | Météorite | 16,8 M | 2,6 Qa | Rubis |
+| 26 | Golem de pierre | 33,6 M | 10 Qa | Émeraude |
+| 27 | Dragon | 67,1 M | 41 Qa | Émeraude |
+| 28 | Château fort | 134 M | 160 Qa | Émeraude |
+| 29 | Kraken | 268 M | 640 Qa | Émeraude |
+| 30 | Volcan | 537 M | 2,5 Qi | Émeraude |
+| 31 | Île flottante | 1,07 B | 10 Qi | Saphir |
+| 32 | Gâteau géant | 2,15 B | 40 Qi | Saphir |
+| 33 | Cristal géant | 4,29 B | 160 Qi | Saphir |
+| 34 | Nuage d'orage | 8,59 B | 620 Qi | Saphir |
+| 35 | Arbre-monde | 17,2 B | 2,4 Sx | Saphir |
+| 36 | Titan de fer | 34,4 B | 9,6 Sx | Obsidienne |
+| 37 | Colosse de lave | 68,7 B | 38 Sx | Obsidienne |
+| 38 | Ville | 137 B | 150 Sx | Obsidienne |
+| 39 | Glacier | 275 B | 590 Sx | Obsidienne |
+| 40 | Continent | 550 B | 2,3 Sp | Obsidienne |
+| 41 | Satellite | 1,1 T | 9,3 Sp | Lave |
+| 42 | Station spatiale | 2,2 T | 37 Sp | Lave |
+| 43 | Astéroïde | 4,4 T | 140 Sp | Lave |
+| 44 | Comète | 8,8 T | 570 Sp | Lave |
+| 45 | Lune | 17,6 T | 2,3 Oc | Lave |
+| 46 | Planète rouge | 35,2 T | 8,9 Oc | Arc-en-ciel |
+| 47 | Planète à anneaux | 70,4 T | 35 Oc | Arc-en-ciel |
+| 48 | Géante gazeuse | 141 T | 140 Oc | Arc-en-ciel |
+| 49 | Naine blanche | 281 T | 550 Oc | Arc-en-ciel |
+| 50 | Soleil | 563 T | 2,2 No | Arc-en-ciel |
+| 51 | Géante rouge | 1,13 Qa | 8,6 No | Cosmique |
+| 52 | Étoile à neutrons | 2,25 Qa | 34 No | Cosmique |
+| 53 | Pulsar | 4,5 Qa | 130 No | Cosmique |
+| 54 | Amas d'étoiles | 9,01 Qa | 530 No | Cosmique |
+| 55 | Nébuleuse | 18 Qa | 2,1 Dc | Cosmique |
+| 56 | Galaxie spirale | 36 Qa | 8,2 Dc | Galaxie |
+| 57 | Quasar | 72,1 Qa | 32 Dc | Galaxie |
+| 58 | Trou noir | 144 Qa | 130 Dc | Galaxie |
+| 59 | Amas de galaxies | 288 Qa | 510 Dc | Galaxie |
+| 60 | Univers | 576 Qa | 2 Ud | Galaxie |
 
 
-Prix : 650 × 2,9^(niveau − 2). Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`). Modèles des charges et des cages : T-409.
+Prix : 50 × 3,95^(niveau − 2) (2026-12-09, D-43). Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`). Modèles des charges et des cages : T-409.
 
 ## Achats en Robux
 

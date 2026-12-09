@@ -22,6 +22,20 @@ Animaux.SECRET = { valeur = 100, chance = 0.001 }
 -- Les chaussures ne changent plus l'espèce attrapée (D-41) : seulement les chances de mutation et de taille
 -- (Config/Chaussures.BONUS_PAIRE).
 
+-- Premières captures scénarisées (équilibrage du 2026-12-09, D-43) : la n-ième capture du joueur reçoit ce qui est
+-- indiqué à la place du tirage. rang : rang dans la sous-zone d'atterrissage (borné au plus rare de la sous-zone) ;
+-- mutation, taille : identifiants de Config/Mutations et Config/Tailles. Le reste est tiré normalement.
+Animaux.DEBUT = {
+	[1] = { rang = 1 },
+	[2] = { rang = 2 },
+	[3] = { mutation = "Dore" },
+	[5] = { taille = "Grand" },
+	[7] = { rang = 3 },
+	[10] = { mutation = "Cristal" },
+	[14] = { rang = 3, taille = "Enorme" },
+	[20] = { mutation = "Flamme" },
+}
+
 -- Taille des modèles selon la zone (choix de KHALDI, 2026-12-04) : plus la zone est loin, plus ses animaux sont
 -- grands, sans compter les tailles tirées (Config/Tailles). Échelle posée par Model:ScaleTo(echelle(zone) × taille).
 Animaux.ECHELLE_ZONE = 0.1

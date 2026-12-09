@@ -11,84 +11,84 @@ export type Paire = {
 	prix: number, -- en pièces ; 0 = gratuite
 }
 
--- Prix (T-106, Conception/Progression.md) : paire n (n ≥ 2) = 160 × 2,92 ^ (n − 2), arrondi à deux chiffres ;
+-- Prix (2026-12-09, Conception/Progression.md) : paire n (n ≥ 2) = 120 × 3,95 ^ (n − 2), arrondi à deux chiffres ;
 -- les paires 16 à 60 la suivent aussi (zones 6 à 20). Raretés provisoires, pour l'affichage de la carte seulement.
 Chaussures.PAIRES = {
 	{ id = "Chaussons", nom = "Chaussons", rarete = "Commun", prix = 0 },
-	{ id = "Baskets", nom = "Baskets", rarete = "Commun", prix = 160 },
+	{ id = "Baskets", nom = "Baskets", rarete = "Commun", prix = 120 },
 	{ id = "Crampons", nom = "Crampons", rarete = "Peu commun", prix = 470 },
-	{ id = "Sandales", nom = "Sandales", rarete = "Peu commun", prix = 1400 },
-	{ id = "BottesCowboy", nom = "Bottes de cowboy", rarete = "Rare", prix = 4000 },
-	{ id = "Babouches", nom = "Babouches dorées", rarete = "Rare", prix = 12000 },
-	{ id = "ApresSki", nom = "Après-ski", rarete = "Rare", prix = 34000 },
-	{ id = "Raquettes", nom = "Raquettes", rarete = "Épique", prix = 99000 },
-	{ id = "Patins", nom = "Patins à glace", rarete = "Épique", prix = 290000 },
-	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Épique", prix = 850000 },
-	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Épique", prix = 2500000 },
-	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Légendaire", prix = 7200000 },
-	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Légendaire", prix = 21000000 },
-	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Légendaire", prix = 61000000 },
-	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Légendaire", prix = 180000000 },
+	{ id = "Sandales", nom = "Sandales", rarete = "Peu commun", prix = 1900 },
+	{ id = "BottesCowboy", nom = "Bottes de cowboy", rarete = "Rare", prix = 7400 },
+	{ id = "Babouches", nom = "Babouches dorées", rarete = "Rare", prix = 29000 },
+	{ id = "ApresSki", nom = "Après-ski", rarete = "Rare", prix = 120000 },
+	{ id = "Raquettes", nom = "Raquettes", rarete = "Épique", prix = 460000 },
+	{ id = "Patins", nom = "Patins à glace", rarete = "Épique", prix = 1800000 },
+	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Épique", prix = 7100000 },
+	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Épique", prix = 2.8e7 },
+	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Légendaire", prix = 1.1e8 },
+	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Légendaire", prix = 4.4e8 },
+	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Légendaire", prix = 1.7e9 },
+	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Légendaire", prix = 6.8e9 },
 	-- Zone 6, savane
-	{ id = "ChaussuresSafari", nom = "Chaussures de safari", rarete = "Légendaire", prix = 520000000 },
-	{ id = "SandalesTressees", nom = "Sandales tressées", rarete = "Légendaire", prix = 1.5e9 },
-	{ id = "BottesZebre", nom = "Bottes zèbre", rarete = "Légendaire", prix = 4.5e9 },
+	{ id = "ChaussuresSafari", nom = "Chaussures de safari", rarete = "Légendaire", prix = 2.7e10 },
+	{ id = "SandalesTressees", nom = "Sandales tressées", rarete = "Légendaire", prix = 1.1e11 },
+	{ id = "BottesZebre", nom = "Bottes zèbre", rarete = "Légendaire", prix = 4.2e11 },
 	-- Zone 7, jungle
-	{ id = "BottesExplorateur", nom = "Bottes d'explorateur", rarete = "Légendaire", prix = 13e9 },
-	{ id = "SandalesFeuille", nom = "Sandales feuille", rarete = "Légendaire", prix = 38e9 },
-	{ id = "BasketsToucan", nom = "Baskets toucan", rarete = "Légendaire", prix = 110e9 },
+	{ id = "BottesExplorateur", nom = "Bottes d'explorateur", rarete = "Légendaire", prix = 1.7e12 },
+	{ id = "SandalesFeuille", nom = "Sandales feuille", rarete = "Légendaire", prix = 6.6e12 },
+	{ id = "BasketsToucan", nom = "Baskets toucan", rarete = "Légendaire", prix = 2.6e13 },
 	-- Zone 8, marais
-	{ id = "CuissardesPecheur", nom = "Cuissardes de pêcheur", rarete = "Légendaire", prix = 320e9 },
-	{ id = "SabotsNenuphar", nom = "Sabots nénuphar", rarete = "Mythique", prix = 950e9 },
-	{ id = "BottesCrocodile", nom = "Bottes crocodile", rarete = "Mythique", prix = 2.8e12 },
+	{ id = "CuissardesPecheur", nom = "Cuissardes de pêcheur", rarete = "Légendaire", prix = 1e14 },
+	{ id = "SabotsNenuphar", nom = "Sabots nénuphar", rarete = "Mythique", prix = 4.1e14 },
+	{ id = "BottesCrocodile", nom = "Bottes crocodile", rarete = "Mythique", prix = 1.6e15 },
 	-- Zone 9, canyon
-	{ id = "ChaussuresRando", nom = "Chaussures de randonnée", rarete = "Mythique", prix = 8.1e12 },
-	{ id = "Mocassins", nom = "Mocassins à franges", rarete = "Mythique", prix = 24e12 },
-	{ id = "BottesCactus", nom = "Bottes cactus", rarete = "Mythique", prix = 69e12 },
+	{ id = "ChaussuresRando", nom = "Chaussures de randonnée", rarete = "Mythique", prix = 6.3e15 },
+	{ id = "Mocassins", nom = "Mocassins à franges", rarete = "Mythique", prix = 2.5e16 },
+	{ id = "BottesCactus", nom = "Bottes cactus", rarete = "Mythique", prix = 9.9e16 },
 	-- Zone 10, montagne
-	{ id = "ChaussonsEscalade", nom = "Chaussons d'escalade", rarete = "Mythique", prix = 200e12 },
-	{ id = "BottesAlpinisme", nom = "Bottes d'alpinisme", rarete = "Mythique", prix = 590e12 },
-	{ id = "BottesGlacier", nom = "Bottes de glacier", rarete = "Mythique", prix = 1.7e15 },
+	{ id = "ChaussonsEscalade", nom = "Chaussons d'escalade", rarete = "Mythique", prix = 3.9e17 },
+	{ id = "BottesAlpinisme", nom = "Bottes d'alpinisme", rarete = "Mythique", prix = 1.5e18 },
+	{ id = "BottesGlacier", nom = "Bottes de glacier", rarete = "Mythique", prix = 6.1e18 },
 	-- Zone 11, nuages
-	{ id = "ChaussonsCumulus", nom = "Chaussons cumulus", rarete = "Mythique", prix = 5e15 },
-	{ id = "BottesArcEnCiel", nom = "Bottes arc-en-ciel", rarete = "Mythique", prix = 15e15 },
-	{ id = "BottesMontgolfiere", nom = "Bottes montgolfière", rarete = "Mythique", prix = 43e15 },
+	{ id = "ChaussonsCumulus", nom = "Chaussons cumulus", rarete = "Mythique", prix = 2.4e19 },
+	{ id = "BottesArcEnCiel", nom = "Bottes arc-en-ciel", rarete = "Mythique", prix = 9.5e19 },
+	{ id = "BottesMontgolfiere", nom = "Bottes montgolfière", rarete = "Mythique", prix = 3.7e20 },
 	-- Zone 12, bonbons
-	{ id = "TennisGuimauve", nom = "Tennis guimauve", rarete = "Mythique", prix = 120e15 },
-	{ id = "BottesReglisse", nom = "Bottes réglisse", rarete = "Mythique", prix = 360e15 },
-	{ id = "BasketsSucreDOrge", nom = "Baskets sucre d'orge", rarete = "Mythique", prix = 1.1e18 },
+	{ id = "TennisGuimauve", nom = "Tennis guimauve", rarete = "Mythique", prix = 1.5e21 },
+	{ id = "BottesReglisse", nom = "Bottes réglisse", rarete = "Mythique", prix = 5.8e21 },
+	{ id = "BasketsSucreDOrge", nom = "Baskets sucre d'orge", rarete = "Mythique", prix = 2.3e22 },
 	-- Zone 13, cristaux
-	{ id = "SabotsQuartz", nom = "Sabots quartz", rarete = "Mythique", prix = 3.1e18 },
-	{ id = "BasketsPrisme", nom = "Baskets prisme", rarete = "Mythique", prix = 9.1e18 },
-	{ id = "BottesDiamant", nom = "Bottes diamant", rarete = "Mythique", prix = 27e18 },
+	{ id = "SabotsQuartz", nom = "Sabots quartz", rarete = "Mythique", prix = 9.1e22 },
+	{ id = "BasketsPrisme", nom = "Baskets prisme", rarete = "Mythique", prix = 3.6e23 },
+	{ id = "BottesDiamant", nom = "Bottes diamant", rarete = "Mythique", prix = 1.4e24 },
 	-- Zone 14, orage
-	{ id = "BottesDePluie", nom = "Bottes de pluie", rarete = "Mythique", prix = 77e18 },
-	{ id = "BasketsEclair", nom = "Baskets éclair", rarete = "Mythique", prix = 230e18 },
-	{ id = "BottesTonnerre", nom = "Bottes tonnerre", rarete = "Mythique", prix = 660e18 },
+	{ id = "BottesDePluie", nom = "Bottes de pluie", rarete = "Mythique", prix = 5.6e24 },
+	{ id = "BasketsEclair", nom = "Baskets éclair", rarete = "Mythique", prix = 2.2e25 },
+	{ id = "BottesTonnerre", nom = "Bottes tonnerre", rarete = "Mythique", prix = 8.8e25 },
 	-- Zone 15, forêt enchantée
-	{ id = "SabotsChampignon", nom = "Sabots champignon", rarete = "Mythique", prix = 1.9e21 },
-	{ id = "ChaussonsMousse", nom = "Chaussons mousse", rarete = "Mythique", prix = 5.6e21 },
-	{ id = "BottesLucioles", nom = "Bottes lucioles", rarete = "Mythique", prix = 16e21 },
+	{ id = "SabotsChampignon", nom = "Sabots champignon", rarete = "Mythique", prix = 3.5e26 },
+	{ id = "ChaussonsMousse", nom = "Chaussons mousse", rarete = "Mythique", prix = 1.4e27 },
+	{ id = "BottesLucioles", nom = "Bottes lucioles", rarete = "Mythique", prix = 5.4e27 },
 	-- Zone 16, royaume des géants
-	{ id = "PantouflesRoyales", nom = "Pantoufles royales", rarete = "Mythique", prix = 48e21 },
-	{ id = "SoleretsChevalier", nom = "Solerets de chevalier", rarete = "Mythique", prix = 140e21 },
-	{ id = "BottesSeptLieues", nom = "Bottes de sept lieues", rarete = "Mythique", prix = 410e21 },
+	{ id = "PantouflesRoyales", nom = "Pantoufles royales", rarete = "Mythique", prix = 2.1e28 },
+	{ id = "SoleretsChevalier", nom = "Solerets de chevalier", rarete = "Mythique", prix = 8.4e28 },
+	{ id = "BottesSeptLieues", nom = "Bottes de sept lieues", rarete = "Mythique", prix = 3.3e29 },
 	-- Zone 17, enfers de lave
-	{ id = "SabotsObsidienne", nom = "Sabots d'obsidienne", rarete = "Mythique", prix = 1.2e24 },
-	{ id = "BasketsBraise", nom = "Baskets de braise", rarete = "Mythique", prix = 3.5e24 },
-	{ id = "BottesCornues", nom = "Bottes cornues", rarete = "Mythique", prix = 10e24 },
+	{ id = "SabotsObsidienne", nom = "Sabots d'obsidienne", rarete = "Mythique", prix = 1.3e30 },
+	{ id = "BasketsBraise", nom = "Baskets de braise", rarete = "Mythique", prix = 5.2e30 },
+	{ id = "BottesCornues", nom = "Bottes cornues", rarete = "Mythique", prix = 2.1e31 },
 	-- Zone 18, lune
-	{ id = "BottesLunaires", nom = "Bottes lunaires", rarete = "Mythique", prix = 30e24 },
-	{ id = "BottesAntigravite", nom = "Bottes antigravité", rarete = "Mythique", prix = 87e24 },
-	{ id = "BottesFusees", nom = "Bottes-fusées", rarete = "Mythique", prix = 250e24 },
+	{ id = "BottesLunaires", nom = "Bottes lunaires", rarete = "Mythique", prix = 8.1e31 },
+	{ id = "BottesAntigravite", nom = "Bottes antigravité", rarete = "Mythique", prix = 3.2e32 },
+	{ id = "BottesFusees", nom = "Bottes-fusées", rarete = "Mythique", prix = 1.3e33 },
 	-- Zone 19, planètes
-	{ id = "BottesMartiennes", nom = "Bottes martiennes", rarete = "Mythique", prix = 740e24 },
-	{ id = "BasketsAAnneaux", nom = "Baskets à anneaux", rarete = "Mythique", prix = 2.2e27 },
-	{ id = "BottesAsteroide", nom = "Bottes astéroïde", rarete = "Mythique", prix = 6.3e27 },
+	{ id = "BottesMartiennes", nom = "Bottes martiennes", rarete = "Mythique", prix = 5e33 },
+	{ id = "BasketsAAnneaux", nom = "Baskets à anneaux", rarete = "Mythique", prix = 2e34 },
+	{ id = "BottesAsteroide", nom = "Bottes astéroïde", rarete = "Mythique", prix = 7.8e34 },
 	-- Zone 20, galaxie
-	{ id = "BasketsComete", nom = "Baskets comète", rarete = "Mythique", prix = 18e27 },
-	{ id = "BottesNebuleuse", nom = "Bottes nébuleuse", rarete = "Mythique", prix = 54e27 },
-	{ id = "ChaussuresSupernova", nom = "Chaussures supernova", rarete = "Mythique", prix = 160e27 },
+	{ id = "BasketsComete", nom = "Baskets comète", rarete = "Mythique", prix = 3.1e35 },
+	{ id = "BottesNebuleuse", nom = "Bottes nébuleuse", rarete = "Mythique", prix = 1.2e36 },
+	{ id = "ChaussuresSupernova", nom = "Chaussures supernova", rarete = "Mythique", prix = 4.8e36 },
 } :: { Paire }
 
 -- Paire de départ, possédée et portée par tout nouveau joueur
@@ -140,14 +140,15 @@ for i, p in Chaussures.PAIRES do
 end
 
 -- Effet sur la capture (choix de Loucas, 2026-12-09, D-41) : les chaussures ne décident plus des animaux qu'on peut
--- attraper (partout, ceux de la sous-zone d'atterrissage, chances de base). Chaque paire au-delà de la première
--- augmente de BONUS_PAIRE les chances de mutation et de taille : × (1 + BONUS_PAIRE × (n − 1)) pour la paire n
--- (× 3,95 pour la 60e, et les chances totales restent sous 100 %).
-Chaussures.BONUS_PAIRE = 0.05
+-- attraper (partout, ceux de la sous-zone d'atterrissage, chances de base). Chaque paire augmente les chances de
+-- mutation et de taille : × (1 + BONUS_PAIRE × ln n) pour la paire n, fort au début et plus doux ensuite (équilibrage
+-- du 2026-12-09, D-43) : × 1,52 pour la 2e, × 1,82 pour la 3e, × 2,7 pour la 10e, × 4,07 pour la 60e (les chances
+-- totales restent sous 100 %).
+Chaussures.BONUS_PAIRE = 0.75
 
 -- Multiplicateur des chances de mutation et de taille avec la paire n° numero
 function Chaussures.bonus(numero: number): number
-	return 1 + Chaussures.BONUS_PAIRE * (math.max(numero, 1) - 1)
+	return 1 + Chaussures.BONUS_PAIRE * math.log(math.max(numero, 1))
 end
 
 return Chaussures

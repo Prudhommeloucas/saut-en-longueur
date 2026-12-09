@@ -80,7 +80,7 @@ index {zone = {espece = true}}, passes, recusTraites, reglages,
 statistiques, derniereConnexion
 ```
 
-`animaux` est en place (T-304, T-305) : liste de `{ espece, mutation, taille, dansEnclos, x, z, garde }` (`garde` : cadenas, l'animal ne se vend pas) ; le revenu se recalcule (`Capture.revenu`). `chaussures` est en place (T-306) : `possede[id] = true`, `porte = id`, paire de départ offerte par le modèle de profil.
+`captures` (2026-12-09) : nombre de captures du joueur depuis toujours, pour les captures garanties du début (`Config/Animaux.DEBUT`) ; absent = 0, écrit par le service `Capture`. `animaux` est en place (T-304, T-305) : liste de `{ espece, mutation, taille, dansEnclos, x, z, garde }` (`garde` : cadenas, l'animal ne se vend pas) ; le revenu se recalcule (`Capture.revenu`). `chaussures` est en place (T-306) : `possede[id] = true`, `porte = id`, paire de départ offerte par le modèle de profil.
 
 Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie (`Donnees.sauvegarderAsync`, [[Monétisation]]).
 

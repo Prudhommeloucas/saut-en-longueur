@@ -1,4 +1,4 @@
--- Squat (T-104, refait pour 20 zones par T-106 ; utilisé par T-302) : sueur, niveaux, puissance, cage à squat et
+-- Squat (T-104, refait pour 20 zones par T-106, rééquilibré le 2026-12-09 ; utilisé par T-302) : sueur, niveaux, puissance, cage à squat et
 -- pastilles. Voir Conception/Entraînement.md et Conception/Progression.md. Valeurs tirées de
 -- outils/equilibrage/progression.py : si on en change une, relancer le modèle et mettre la note à jour.
 local Squat = {}
@@ -17,16 +17,17 @@ Squat.STUDS_PAR_PUISSANCE = 0.5
 Squat.TRICHE_NIVEAUX = 1000
 
 -- Sueur à remplir pour passer du niveau n au niveau n + 1 : SUEUR_NIVEAU_1 × CROISSANCE_NIVEAU ^ (n − 1)
--- (chaque niveau demande 0,65 % de sueur de plus que le précédent)
+-- (chaque niveau demande 0,579 % de sueur de plus que le précédent : 2^(1/120), une sous-zone de 120 niveaux demande
+-- deux fois plus de sueur que la précédente, autant que la cage suivante en donne ; équilibrage du 2026-12-09)
 Squat.SUEUR_NIVEAU_1 = 6
-Squat.CROISSANCE_NIVEAU = 1.0065
+Squat.CROISSANCE_NIVEAU = 1.00579
 
 -- Cage à squat : 60 niveaux (un par sous-zone). Chaque niveau double la sueur par répétition.
 -- Prix du niveau c (c ≥ 2) : PRIX_CAGE_2 × CROISSANCE_PRIX_CAGE ^ (c − 2), arrondi à deux chiffres.
 -- La charge posée sur la barre change à chaque niveau, la cage elle-même tous les cinq niveaux (matiere).
 Squat.MULTIPLICATEUR_CAGE = 2
-Squat.PRIX_CAGE_2 = 650
-Squat.CROISSANCE_PRIX_CAGE = 2.9
+Squat.PRIX_CAGE_2 = 50
+Squat.CROISSANCE_PRIX_CAGE = 3.95
 
 Squat.CAGES = {
 	{ id = "BarreAVide", nom = "Barre à vide", matiere = "Bois" },

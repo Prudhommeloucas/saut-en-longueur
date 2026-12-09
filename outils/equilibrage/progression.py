@@ -1,14 +1,18 @@
-# Modèle de progression (T-104, repris pour 20 zones par T-106) : formules d'équilibrage du jeu et joueur automatique.
-# Voir Conception/Progression.md. Bibliothèque standard seulement :
-#   python outils/equilibrage/progression.py            -> jalons du joueur type (actif)
-#   python outils/equilibrage/progression.py tables     -> tables de valeurs (prix, revenus, niveaux)
-#   python outils/equilibrage/progression.py afk        -> joueur qui laisse son personnage s'entraîner
+# Modèle de progression (refait le 2026-12-09, P1) : formules d'équilibrage du jeu et joueurs automatiques.
+# Suit les vraies règles du jeu : capture tirée dans la sous-zone d'atterrissage (D-40, D-41), chaussures qui ne
+# changent que les chances de mutation et de taille, anneaux du vol, durée réelle d'un saut, premières captures
+# scénarisées (Config/Animaux.DEBUT). Voir Conception/Progression.md. Bibliothèque standard seulement :
+#   python outils/equilibrage/progression.py            -> rythme médian (4 parties) des trois joueurs types
+#   python outils/equilibrage/progression.py actif      -> une partie du joueur appliqué, sous-zone par sous-zone
 #   python outils/equilibrage/progression.py occasionnel -> joueur moins appliqué
-#   python outils/equilibrage/progression.py achats     -> achats de la première heure
-# Les valeurs ici sont la source des tables de Conception/Progression.md et de src/shared/Config/ (Squat, Animaux, Chaussures, Enclos) :
-# si on en change une, on relance le modèle et on met les deux à jour.
+#   python outils/equilibrage/progression.py afk        -> joueur qui laisse son personnage s'entraîner
+#   python outils/equilibrage/progression.py debut      -> les 15 premières minutes, événement par événement
+#   python outils/equilibrage/progression.py tables     -> tables de valeurs (prix, revenus, niveaux)
+# Les valeurs ici sont la source des tables de Conception/Progression.md et de src/shared/Config/ (Squat, Animaux,
+# Chaussures, Enclos) : si on en change une, on relance le modèle et on met les deux à jour.
 import math
 import random
+import statistics
 import sys
 
 # --- Map --------------------------------------------------------------------------------------
@@ -17,17 +21,15 @@ SOUS_ZONES = 3 * ZONES
 LARGEUR_SZ = 60  # studs par sous-zone (D-22)
 
 
-def debut_sz(s):  # distance (studs) du début de la sous-zone s (1..60) depuis le début du couloir
+def debut_sz(s):  # distance (studs) du début de la sous-zone s (1..60)
     return LARGEUR_SZ * (s - 1)
 
 
-# --- Puissance et niveaux ---------------------------------------------------------------------
-FORCE_DEPART = 40  # puissance du niveau 1
-FORCE_PAR_NIVEAU = 1  # gain fixe par niveau
-STUDS_PAR_PUISSANCE = 0.5  # 1 point de puissance = 0,5 stud : 120 niveaux par sous-zone
-JAUGE_MOYENNE = 0  # la jauge n'ajoute rien à la distance (D-27) : distance = puissance × STUDS_PAR_PUISSANCE
-SUEUR_NIVEAU_1 = 6  # sueur pour passer du niveau 1 au 2
-CROISSANCE_NIVEAU = 1.0065  # chaque niveau demande 0,65 % de sueur de plus que le précédent
+# --- Puissance et niveaux (Config/Squat) -------------------------------------------------------
+PUISSANCE_DEPART = 40
+STUDS_PAR_PUISSANCE = 0.5  # 120 niveaux par sous-zone
+SUEUR_NIVEAU_1 = 6
+CROISSANCE_NIVEAU = 1.00579  # 2^(1/120) : une sous-zone (120 niveaux) demande × 2 de sueur, autant que la cage suivante
 
 
 def sueur_niveau(n):  # sueur pour passer du niveau n au niveau n + 1
@@ -39,185 +41,189 @@ def sueur_cumulee(n):  # sueur totale pour atteindre le niveau n depuis le nivea
     return SUEUR_NIVEAU_1 * (r ** (n - 1) - 1) / (r - 1)
 
 
-# --- Cage à squat -----------------------------------------------------------------------------
-REPS_PAR_S = 2  # une répétition toutes les 0,5 s
-CAGES = 60  # une machine par sous-zone
-MULT_CAGE = 2.0  # chaque niveau de cage double la sueur par répétition
-PRIX_CAGE_2 = 650
-CROISSANCE_PRIX_CAGE = 2.9
+def niveau_pour(s):  # niveau de squat qui fait atteindre le début de la sous-zone s (sans anneau)
+    return max(1, math.ceil(debut_sz(s) / STUDS_PAR_PUISSANCE) - PUISSANCE_DEPART + 1)
+
+
+# --- Cage à squat (Config/Squat) ---------------------------------------------------------------
+REPS_PAR_S = 2
+CAGES = 60
+MULT_CAGE = 2.0
+PRIX_CAGE_2 = 50
+CROISSANCE_PRIX_CAGE = 3.95
 
 
 def sueur_rep(c):
     return MULT_CAGE ** (c - 1)
 
 
-def prix_cage(c):  # prix pour passer au niveau de cage c (c >= 2)
-    return 0 if c == 1 else round_joli(PRIX_CAGE_2 * CROISSANCE_PRIX_CAGE ** (c - 2))
+def prix_cage(c):
+    return 0 if c <= 1 else round_joli(PRIX_CAGE_2 * CROISSANCE_PRIX_CAGE ** (c - 2))
 
 
-# Pastille (QTE) : toutes les 5 s en moyenne ; la toucher donne × 2 de vitesse pendant 2,5 s (série : jusqu'à × 3)
-QTE_ACTIF = 1.5  # moyenne d'un joueur qui touche presque toutes les pastilles
-QTE_AFK = 1.0
+# Pastille : × 2 pendant 2,5 s, une toutes les 5 s ; « En feu » × 2,5. Moyenne sur le temps de squat :
+QTE = {"actif": 1.55, "occasionnel": 1.25, "afk": 1.0}
 
-# --- Animaux ----------------------------------------------------------------------------------
-REVENU_1 = 1.0  # pièces / s du plus commun de la sous-zone 1-1
-CROISSANCE_SZ = 2.45  # chaque sous-zone : × 2,45 sur la valeur de ses animaux
-# Valeur relative de chaque animal dans sa sous-zone, et chance de base
-RANGS = {
+# --- Animaux (Config/Animaux, Mutations, Tailles) ----------------------------------------------
+REVENU_1 = 1.0
+CROISSANCE_SZ = 2.45
+RANGS = {  # (valeur × le plus commun, chance)
     1: [(1.0, 0.75), (2.0, 0.20), (5.0, 0.05)],
     2: [(1.0, 0.80), (3.0, 0.20)],
     3: [(1.0, 0.75), (2.0, 0.20), (5.0, 0.05)],
 }
-SECRET = (100.0, 0.001)  # sous-zone 3 seulement
-MUTATIONS = [(1.5, 0.10), (3, 0.03), (5, 0.01), (10, 0.003), (25, 0.0005)]
-TAILLES = [(1.5, 0.15), (2.5, 0.03), (4, 0.008), (8, 0.0015), (20, 0.0002)]
-VENTE = 20  # prix de vente = 20 × revenu par seconde
+SECRET = (100.0, 0.001)  # sous-zone 3 seulement, tiré avant les autres
+MUTATIONS = [  # (id, valeur, chance)
+    ("Dore", 1.5, 0.10), ("Cristal", 3, 0.03), ("Emeraude", 4, 0.02), ("Flamme", 5, 0.01),
+    ("Foudre", 10, 0.003), ("Diamant", 15, 0.001), ("Galaxie", 25, 0.0005),
+]
+TAILLES = [
+    ("Grand", 1.5, 0.15), ("Enorme", 2.5, 0.03), ("Geant", 4, 0.008), ("Colossal", 8, 0.0015), ("Titan", 20, 0.0002),
+]
+VENTE = 20
 
-# Chaussures en retard sur la sous-zone : chance de capture, et seulement le plus commun
-CAPTURE_RETARD = {0: 1.0, 1: 0.5, 2: 0.2}
-CAPTURE_RETARD_MAX = 0.0  # trois paires de retard ou plus : rien
-BONUS_CHANCE_PAR_PAIRE = 0.25  # chaque paire au-delà : chances des animaux rares × 1,25 (3 paires au plus)
+# Premières captures scénarisées (n° de capture du joueur -> ce qui est garanti). rang : dans la sous-zone (borné).
+DEBUT = {
+    1: {"rang": 1},
+    2: {"rang": 2},
+    3: {"mutation": "Dore"},
+    5: {"taille": "Grand"},
+    7: {"rang": 3},
+    10: {"mutation": "Cristal"},
+    14: {"rang": 3, "taille": "Enorme"},
+    20: {"mutation": "Flamme"},
+}
 
 
-def revenu_espece(s, rang_dans_sz):
-    k = (s - 1) % 3 + 1
-    return REVENU_1 * CROISSANCE_SZ ** (s - 1) * RANGS[k][rang_dans_sz - 1][0]
+def revenu_espece(s, rang):  # rang 1.. dans la sous-zone, 0 = secret
+    base = REVENU_1 * CROISSANCE_SZ ** (s - 1)
+    if rang == 0:
+        return base * SECRET[0]
+    return base * RANGS[(s - 1) % 3 + 1][rang - 1][0]
 
 
-# --- Chaussures -------------------------------------------------------------------------------
-PRIX_PAIRE_2 = 160
-CROISSANCE_PRIX_PAIRE = 2.92
+# --- Chaussures (Config/Chaussures) ------------------------------------------------------------
+PRIX_PAIRE_2 = 120
+CROISSANCE_PRIX_PAIRE = 3.95
+CHANCE_PAIRE = 0.75  # paire n : chances de mutation et de taille × (1 + 0,75 × ln n) : × 1,52 pour la 2e, × 4,07 pour la 60e
+
+
+def bonus_paire(n):
+    return 1 + CHANCE_PAIRE * math.log(max(n, 1))
 
 
 def prix_paire(p):
-    return 0 if p == 1 else round_joli(PRIX_PAIRE_2 * CROISSANCE_PRIX_PAIRE ** (p - 2))
+    return 0 if p <= 1 else round_joli(PRIX_PAIRE_2 * CROISSANCE_PRIX_PAIRE ** (p - 2))
 
 
-# --- Enclos -----------------------------------------------------------------------------------
-NIVEAUX_ENCLOS = [  # (nom, places) : les sept premiers sont ceux de D-24, + 2 places par niveau
-    ("Bois I", 10),
-    ("Bois II", 12),
-    ("Bois III", 14),
-    ("Fer", 16),
-    ("Or", 18),
-    ("Diamant", 20),
-    ("Rubis", 22),
-    ("Émeraude", 24),
-    ("Saphir", 26),
-    ("Améthyste", 28),
-    ("Obsidienne", 30),
-    ("Platine", 32),
-    ("Lave", 34),
-    ("Arc-en-ciel", 36),
-    ("Cosmique", 38),
-    ("Galaxie", 40),
-    ("Glace", 42),
-    ("Corail", 44),
-    ("Ambre", 46),
-    ("Topaze", 48),
-    ("Perle", 50),
-    ("Onyx", 52),
-    ("Néon", 54),
-    ("Aurore", 56),
-    ("Stellaire", 58),
-    ("Infini", 60),
+# --- Enclos (Config/Enclos) ---------------------------------------------------------------------
+NIVEAUX_ENCLOS = [
+    ("Bois I", 10), ("Bois II", 12), ("Bois III", 14), ("Fer", 16), ("Or", 18), ("Diamant", 20), ("Rubis", 22),
+    ("Émeraude", 24), ("Saphir", 26), ("Améthyste", 28), ("Obsidienne", 30), ("Platine", 32), ("Lave", 34),
+    ("Arc-en-ciel", 36), ("Cosmique", 38), ("Galaxie", 40), ("Glace", 42), ("Corail", 44), ("Ambre", 46),
+    ("Topaze", 48), ("Perle", 50), ("Onyx", 52), ("Néon", 54), ("Aurore", 56), ("Stellaire", 58), ("Infini", 60),
 ]
-PRIX_ENCLOS_2 = 150
-CROISSANCE_PRIX_ENCLOS = 11.2
+PRIX_ENCLOS_2 = 80
+CROISSANCE_PRIX_ENCLOS = 25.2  # ≈ 3,95^2,35 : un niveau toutes les deux à trois sous-zones
 
 
-def prix_enclos(e):  # prix pour passer au niveau e (1 = départ)
-    return 0 if e == 1 else round_joli(PRIX_ENCLOS_2 * CROISSANCE_PRIX_ENCLOS ** (e - 2))
+def prix_enclos(e):
+    return 0 if e <= 1 else round_joli(PRIX_ENCLOS_2 * CROISSANCE_PRIX_ENCLOS ** (e - 2))
 
 
-def round_joli(x):  # arrondi à 2 chiffres significatifs (prix lisibles : 1 500, 25 000, 3,4 M)
+def round_joli(x):  # deux chiffres significatifs (prix lisibles)
     if x < 100:
         return int(round(x))
     e = 10 ** (int(math.floor(math.log10(x))) - 1)
     return int(round(x / e) * e)
 
 
-# --- Joueur automatique -----------------------------------------------------------------------
-DUREE_SAUT = 9  # s : jauge, élan, vol, révélation, fondu
-PART_SAUT = 0.35  # part du temps passée à sauter quand sauter peut améliorer l'enclos
-GESTION = 0.92  # 8 % du temps à marcher, poser, vendre, acheter
+# --- Saut (Config/Saut) ---------------------------------------------------------------------------
+ANNEAU_BONUS = 0.02
+ANNEAUX = {"actif": 3, "occasionnel": 2, "afk": 1}  # anneaux traversés en moyenne par saut
+PART_SAUT = {"actif": 0.40, "occasionnel": 0.30, "afk": 0.12}  # part du temps à sauter quand c'est utile
+GESTION = 0.90  # 10 % du temps à marcher, poser, vendre, acheter
 
 
+def duree_saut(d, anneaux):  # aire, jauge, charge, vol, anneaux, révélation, fondu, retour à l'aire
+    return 10.5 + min(3.5, d / 300) + 0.6 * anneaux
+
+
+# --- Joueur automatique ---------------------------------------------------------------------------
 class Joueur:
-    def __init__(self, qte, part_saut, seed=1):
+    def __init__(self, profil="actif", seed=1, journal=False):
         self.rng = random.Random(seed)
-        self.qte = qte
-        self.part_saut = part_saut
+        self.qte, self.anneaux, self.part_saut = QTE[profil], ANNEAUX[profil], PART_SAUT[profil]
         self.t = 0.0
         self.pieces = 0.0
-        self.niveau = 1
-        self.sueur = 0.0
-        self.cage = 1
-        self.paire = 1
-        self.enclos = 1
-        self.animaux = []  # revenus par seconde des animaux posés, du plus fort au plus faible
+        self.niveau, self.sueur, self.cage, self.paire, self.enclos = 1, 0.0, 1, 1, 1
+        self.animaux = []
+        self.captures = 0
+        self.especes = set()
         self.jalons = {}
         self.achats = []
         self.dernier_achat = 0.0
-        self.attente_max = 0.0  # plus longue attente entre deux achats pendant la première heure
+        self.attentes = {}  # plus longue attente entre deux achats avant 15 min, 1 h
+        self.journal = [] if journal else None
 
-    def force(self):
-        return FORCE_DEPART + FORCE_PAR_NIVEAU * (self.niveau - 1)
+    def note(self, texte):
+        if self.journal is not None:
+            self.journal.append((self.t, texte))
 
-    def sz_max(self):  # dernière sous-zone atteinte avec la force maximale et une jauge moyenne
-        d = self.force() * STUDS_PAR_PUISSANCE + JAUGE_MOYENNE
-        return max(1, min(SOUS_ZONES, int(d // LARGEUR_SZ) + 1))
+    def distance(self):
+        d = (PUISSANCE_DEPART + self.niveau - 1) * STUDS_PAR_PUISSANCE
+        return d * (1 + ANNEAU_BONUS * self.anneaux)
 
-    def cible(self):  # sous-zone visée : celle des chaussures, ou la plus lointaine atteinte
-        return min(self.sz_max(), self.paire)
+    def sz(self):
+        return max(1, min(SOUS_ZONES, int(self.distance() // LARGEUR_SZ) + 1))
 
     def places(self):
         return NIVEAUX_ENCLOS[self.enclos - 1][1]
 
-    def revenu(self):
-        return sum(self.animaux)
+    def parmi(self, liste, bonus, impose):
+        if impose:
+            return next(v for i, v, _ in liste if i == impose)
+        x = self.rng.random()
+        for i, v, c in reversed(liste):
+            x -= c * bonus
+            if x < 0:
+                return v
+        return 1
 
     def tirage(self, s):
+        self.captures += 1
         k = (s - 1) % 3 + 1
-        retard = s - self.paire
-        if retard > 0:
-            if self.rng.random() > CAPTURE_RETARD.get(retard, CAPTURE_RETARD_MAX):
-                return None
-            v = revenu_espece(s, 1)
+        regle = DEBUT.get(self.captures, {})
+        if "rang" in regle:
+            rang = min(regle["rang"], len(RANGS[k]))
+        elif k == 3 and self.rng.random() < SECRET[1]:
+            rang = 0
         else:
-            avance = min(3, -retard)
-            bonus = (1 + BONUS_CHANCE_PAR_PAIRE) ** avance
-            rangs = RANGS[k]
-            poids = [rangs[0][1]] + [c * bonus for _, c in rangs[1:]]
-            tot = sum(poids)
-            x = self.rng.random() * tot
-            i = 0
-            while x > poids[i]:
-                x -= poids[i]
-                i += 1
-            v = revenu_espece(s, i + 1)
-            if k == 3 and self.rng.random() < SECRET[1] * bonus:
-                v = REVENU_1 * CROISSANCE_SZ ** (s - 1) * SECRET[0]
-        for m, c in MUTATIONS[::-1]:
-            if self.rng.random() < c:
-                v *= m
-                break
-        for m, c in TAILLES[::-1]:
-            if self.rng.random() < c:
-                v *= m
-                break
-        return v
+            x, rang = self.rng.random(), 1
+            for i, (_, c) in enumerate(RANGS[k]):
+                x -= c
+                if x < 0:
+                    rang = i + 1
+                    break
+        b = bonus_paire(self.paire)
+        mut = self.parmi(MUTATIONS, b, regle.get("mutation"))
+        tai = self.parmi(TAILLES, b, regle.get("taille"))
+        if (s, rang) not in self.especes:
+            self.especes.add((s, rang))
+            self.note(f"nouvelle espèce ({zs(s)}, rang {rang or 'secret'})")
+        if mut > 1 or tai > 1:
+            self.note(f"capture × {mut:g} mutation, × {tai:g} taille")
+        return revenu_espece(s, rang) * mut * tai
 
     def attraper(self, v):
         if len(self.animaux) < self.places():
             self.animaux.append(v)
-            self.animaux.sort(reverse=True)
         elif v > self.animaux[-1]:
             self.pieces += VENTE * self.animaux[-1]
             self.animaux[-1] = v
-            self.animaux.sort(reverse=True)
         else:
             self.pieces += VENTE * v
+        self.animaux.sort(reverse=True)
 
     def acheter(self):
         while True:
@@ -235,42 +241,44 @@ class Joueur:
                 return
             self.pieces -= prix
             setattr(self, quoi, getattr(self, quoi) + 1)
-            if self.t < 3600:
-                self.attente_max = max(self.attente_max, self.t - self.dernier_achat)
+            for limite in (900, 3600):
+                if self.t <= limite:
+                    self.attentes[limite] = max(self.attentes.get(limite, 0), self.t - self.dernier_achat)
             self.dernier_achat = self.t
             self.achats.append((self.t, quoi, getattr(self, quoi), prix))
+            self.note(f"achat {quoi} {getattr(self, quoi)} ({court(prix)})")
 
     def squat(self, dt):
+        avant = self.niveau
         self.sueur += dt * GESTION * REPS_PAR_S * sueur_rep(self.cage) * self.qte
         while self.sueur >= sueur_niveau(self.niveau):
             self.sueur -= sueur_niveau(self.niveau)
             self.niveau += 1
+        return self.niveau - avant
 
-    def jalon(self):
-        s = self.cible()
-        if s not in self.jalons:
-            self.jalons[s] = (self.t, self.niveau, self.cage, self.paire, self.enclos, self.revenu())
-
-    def jouer(self, duree, pas=10.0):
+    def jouer(self, duree, pas=5.0):
         while self.t < duree and len(self.jalons) < SOUS_ZONES:
-            # sauter vaut la peine si l'enclos n'est pas plein ou si la sous-zone visée peut l'améliorer
-            s = self.cible()
-            utile = len(self.animaux) < self.places() or revenu_espece(s, 1) * 3 > self.animaux[-1]
-            part = self.part_saut if utile else 0.0
-            if len(self.animaux) == 0:
-                part = 1.0
-            sauts = pas * GESTION * part / DUREE_SAUT
-            n = int(sauts) + (1 if self.rng.random() < sauts - int(sauts) else 0)
-            for _ in range(n):
-                v = self.tirage(s)
-                if v:
-                    self.attraper(v)
+            s = self.sz()
+            if s not in self.jalons:
+                self.jalons[s] = (self.t, self.niveau, self.cage, self.paire, self.enclos, sum(self.animaux))
+                self.note(f"arrivée en {zs(s)}")
+            utile = len(self.animaux) < self.places() or revenu_espece(s, 1) * 2 > self.animaux[-1]
+            part = 1.0 if not self.animaux else (self.part_saut if utile else 0.0)
+            temps_saut = pas * GESTION * part
+            if temps_saut:
+                self.reste_saut = getattr(self, "reste_saut", 0.0) + temps_saut
+                while self.reste_saut >= (ds := duree_saut(self.distance(), self.anneaux)):
+                    self.reste_saut -= ds
+                    self.attraper(self.tirage(s))
             self.squat(pas * (1 - part))
-            self.pieces += self.revenu() * pas
+            self.pieces += sum(self.animaux) * pas
             self.t += pas
             self.acheter()
-            self.jalon()
         return self
+
+
+def zs(s):
+    return f"{(s - 1) // 3 + 1}-{(s - 1) % 3 + 1}"
 
 
 def hms(t):
@@ -278,10 +286,8 @@ def hms(t):
     return f"{h} h {m:02d}" if h else f"{m} min {int(t % 60):02d}"
 
 
-SUFFIXES = (  # abréviations anglaises dans toutes les langues (D-30)
-    (1e30, " No"), (1e27, " Oc"), (1e24, " Sp"), (1e21, " Sx"), (1e18, " Qi"), (1e15, " Qa"), (1e12, " T"), (1e9, " B"),
-    (1e6, " M"), (1e3, " K"),
-)
+SUFFIXES = ((1e36, " Ud"), (1e33, " Dc"), (1e30, " No"), (1e27, " Oc"), (1e24, " Sp"), (1e21, " Sx"), (1e18, " Qi"), (1e15, " Qa"), (1e12, " T"),
+            (1e9, " B"), (1e6, " M"), (1e3, " K"))
 
 
 def court(x):
@@ -292,39 +298,44 @@ def court(x):
 
 
 def rapport(j):
-    print("sous-zone | temps actif | niveau | force | cage | paire | enclos | revenu/s")
+    print("sous-zone | temps | niveau | cage | paire | enclos | revenu/s")
     for s in sorted(j.jalons):
         t, n, c, p, e, r = j.jalons[s]
-        z, k = (s - 1) // 3 + 1, (s - 1) % 3 + 1
-        print(f"{z}-{k:<7} | {hms(t):>11} | {n:>6} | {FORCE_DEPART + n - 1:>5} | {c:>4} | {p:>5} | {e:>6} | {court(r)}")
-    print(f"plus longue attente entre deux achats (1re heure) : {hms(j.attente_max)}")
+        print(f"{zs(s):<9} | {hms(t):>11} | {n:>6} | {c:>4} | {p:>5} | {e:>6} | {court(r)}")
+    print(f"plus longue attente entre deux achats : {hms(j.attentes.get(900, 0))} (15 min), "
+          f"{hms(j.attentes.get(3600, 0))} (1 h)")
 
 
 def tables():
-    print("Sous-zone | début | niveau requis | sueur cumulée | revenu commun | prix paire | prix cage")
+    print("sous-zone | début | niveau | sueur cumulée | revenu commun | paire | cage")
     for s in range(1, SOUS_ZONES + 1):
-        d = debut_sz(s)
-        niv = max(1, math.ceil((d - JAUGE_MOYENNE) / STUDS_PAR_PUISSANCE) - FORCE_DEPART + 1)
-        print(
-            f"{(s - 1) // 3 + 1}-{(s - 1) % 3 + 1} | {d} | {niv} | {court(sueur_cumulee(niv))} | "
-            f"{court(revenu_espece(s, 1))} | {court(prix_paire(s))} | {court(prix_cage(s))}"
-        )
+        n = niveau_pour(s)
+        print(f"{zs(s)} | {debut_sz(s)} | {n} | {court(sueur_cumulee(n))} | {court(revenu_espece(s, 1))} | "
+              f"{court(prix_paire(s))} | {court(prix_cage(s))}")
     print("Enclos :")
     for e, (nom, places) in enumerate(NIVEAUX_ENCLOS, 1):
         print(f"  {nom}: {places} places, {court(prix_enclos(e))}")
 
 
+def rythme(graines=4):  # médiane de plusieurs parties : arrivée au début de chaque zone, pour les trois joueurs
+    profils = ("actif", "occasionnel", "afk")
+    parties = {p: [Joueur(p, g).jouer(1000 * 3600).jalons for g in range(graines)] for p in profils}
+    print("arrivée en | " + " | ".join(profils))
+    for s in [2, 3] + list(range(4, SOUS_ZONES + 1, 3)) + [SOUS_ZONES]:
+        ts = [statistics.median(j[s][0] if s in j else math.inf for j in parties[p]) for p in profils]
+        print(f"{zs(s):<10} | " + " | ".join(hms(t) if t < math.inf else "-" for t in ts))
+
+
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else "actif"
-    if mode == "tables":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "rythme"
+    if mode == "rythme":
+        rythme()
+    elif mode == "tables":
         tables()
-    elif mode == "afk":  # laisse son personnage s'entraîner, saute peu, ne touche pas les pastilles
-        rapport(Joueur(QTE_AFK, 0.10).jouer(1000 * 3600))
-    elif mode == "occasionnel":  # touche une pastille sur deux, saute moins souvent
-        rapport(Joueur(1.25, 0.20).jouer(1000 * 3600))
-    elif mode == "achats":  # achats de la première heure du joueur type
-        j = Joueur(QTE_ACTIF, PART_SAUT).jouer(3600)
-        for t, quoi, n, prix in j.achats:
-            print(f"{hms(t):>11}  {quoi} {n}  ({court(prix)})")
+    elif mode == "debut":
+        j = Joueur("actif", 1, journal=True).jouer(900)
+        for t, texte in j.journal:
+            print(f"{hms(t):>11}  {texte}")
+        print(f"niveau {j.niveau}, {len(j.especes)} espèces, {len(j.achats)} achats, revenu {court(sum(j.animaux))}/s")
     else:
-        rapport(Joueur(QTE_ACTIF, PART_SAUT).jouer(1000 * 3600))
+        rapport(Joueur(mode, 1).jouer(1000 * 3600))
