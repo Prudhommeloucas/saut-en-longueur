@@ -85,7 +85,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-618 Zone 18 (2026-12-10, P2, vérifiée : décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés, P2, 2026-12-07, ajoutés au jeu, P1, 2026-12-09 ; chaussures faites, P2, 2026-12-07)
 - [x] T-619 Zone 19 (2026-12-10, P2, vérifiée : décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés, P2, 2026-12-07, ajoutés au jeu, P1, 2026-12-09 ; chaussures faites, P2, 2026-12-07)
 - [x] T-620 Zone 20 (2026-12-10, P2, vérifiée : décor du biome fait, P2, 2026-12-05 ; sons d'ambiance faits, P2, 2026-12-05 ; animaux modélisés, P2, 2026-12-07, ajoutés au jeu, P1, 2026-12-09 ; chaussures faites, P2, 2026-12-07)
-- [ ] T-610 Rééquilibrage (sur les vingt zones)
+- [x] T-610 Rééquilibrage (sur les vingt zones) (2026-12-10, P2 ; D-45 : 25 premières minutes sans blocage, fin en 5 h 30, marche à 45)
 
 ## Phase 7 — Monétisation
 
