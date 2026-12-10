@@ -44,6 +44,18 @@ Promenade.JOIE_HAUTEUR = 0.35
 Promenade.JOIE_HAUTEUR_MAX = 6
 Promenade.JOIE_BOND_DUREE = 0.42
 
+-- Arrivée dans l'enclos (T-408) : l'animal qu'on vient de poser (attribut Arrivee posé par le serveur) tombe du ciel
+-- chez les joueurs qui le voient dans les ARRIVEE_FENETRE s, de CHUTE_HAUTEUR studs (× racine de l'échelle), à
+-- CHUTE_GRAVITE studs/s², en tournant de CHUTE_TOUR degrés, nez baissé de CHUTE_PENCHE degrés au départ ; son ombre
+-- au sol grandit et fonce (OMBRE_TRANSPARENCE à l'impact). À l'impact : poussière (Assets.Effets.Sable), cri, puis
+-- le saut de joie ci-dessus.
+Promenade.ARRIVEE_FENETRE = 3
+Promenade.CHUTE_HAUTEUR = 35
+Promenade.CHUTE_GRAVITE = 110
+Promenade.CHUTE_TOUR = 180
+Promenade.CHUTE_PENCHE = 15
+Promenade.OMBRE_TRANSPARENCE = 0.45
+
 -- Deux animaux ne s'approchent pas à moins de leurs deux rayons + ESPACE
 Promenade.ESPACE = 1
 

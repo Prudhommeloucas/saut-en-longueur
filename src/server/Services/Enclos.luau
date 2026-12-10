@@ -231,7 +231,9 @@ local function surLeSol(f: Fiche, x: number, z: number): (number, number)
 end
 
 -- Animaux de l'enclos du propriétaire, chacun à sa place (tirée au hasard la première fois) ; compte et revenu
-local function poserAnimaux(f: Fiche)
+-- arrivee : numéro (dans data.animaux) de l'animal qu'on vient de poser : il reçoit l'attribut Arrivee (heure du serveur),
+-- et chaque joueur le fait tomber du ciel (PromenadeAnimaux, T-408)
+local function poserAnimaux(f: Fiche, arrivee: number?)
 	local ancien = f.modele:FindFirstChild("Animaux")
 	if ancien then
 		ancien:Destroy()
@@ -265,6 +267,9 @@ local function poserAnimaux(f: Fiche)
 			if m then
 				m:PivotTo(dessus * CFrame.new(a.x, 0, a.z) * CFrame.Angles(0, math.random() * 2 * math.pi, 0))
 				m:SetAttribute("Numero", i) -- position dans data.animaux (retrouver le modèle d'un animal vendu)
+				if i == arrivee then
+					m:SetAttribute("Arrivee", workspace:GetServerTimeNow())
+				end
 				etiquette(m, r)
 				m.Parent = dossier
 			end
@@ -432,7 +437,7 @@ local function ranger(
 		end
 	end
 	a.dansEnclos = dansEnclos
-	poserAnimaux(f)
+	poserAnimaux(f, if dansEnclos then n :: number else nil)
 	envoyerEtat(player)
 end
 

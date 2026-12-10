@@ -5,6 +5,8 @@
 --     sol de l'enclos (penché en avant, dandinement), parfois deux bonds de joie sur place avec un tour complet.
 --   - Les animaux ne se marchent pas dessus : une cible trop proche d'un autre est refusée, un trajet bloqué s'arrête.
 --   - Tailles Géant et plus : poussière et onde (Assets.Effets.Tailles) à chaque retombée.
+--   - Arrivée (fin de T-408) : l'animal qu'on vient de poser (attribut Arrivee du serveur) tombe du ciel avec son ombre,
+--     s'écrase dans la poussière en criant, puis fait son saut de joie.
 --   - Rien ne bouge loin de la caméra (Config/Promenade.DISTANCE). Les Parts sont déplacées en bloc (BulkMoveTo),
 --     d'après leur place relative au pivot posé par le serveur.
 --   - Le serveur refait la liste de l'enclos à chaque pose, retrait ou vente : un animal qui revient à la même place
@@ -18,10 +20,11 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Promenade"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
+local Effets = require(Shared:WaitForChild("Util"):WaitForChild("Effets"))
 
 local PromenadeAnimaux = {}
 
-type Etat = "pause" | "marche" | "joie"
+type Etat = "pause" | "marche" | "joie" | "chute"
 
 type Animal = {
 	modele: Model,
@@ -52,6 +55,8 @@ type Animal = {
 	effets: { ParticleEmitter },
 	impair: boolean,
 	attente: number, -- temps non joué (mises à jour une image sur deux)
+	chuteH: number, -- hauteur de départ de la chute (arrivée dans l'enclos)
+	ombre: BasePart?, -- ombre au sol pendant la chute
 	connexions: { RBXScriptConnection },
 }
 
@@ -121,6 +126,10 @@ local function oublier(modele: Model)
 	for _, c in a.connexions do
 		c:Disconnect()
 	end
+	if a.ombre then
+		a.ombre:Destroy()
+		a.ombre = nil
+	end
 	memoire[a.cle] = { origine = a.origine.Position, pos = a.pos, yaw = a.yaw, quand = os.clock() }
 end
 
@@ -161,6 +170,8 @@ local function inscrire(enclos: Model, modele: Instance)
 		impair = math.random() < 0.5,
 		attente = 0,
 		connexions = {},
+		chuteH = 0,
+		ombre = nil,
 	}
 	a.yawCible = a.yaw
 	for _, d in m:GetDescendants() do
@@ -176,6 +187,38 @@ local function inscrire(enclos: Model, modele: Instance)
 		a.yaw = s.yaw
 		a.yawCible = s.yaw
 		memoire[a.cle] = nil
+	else
+		-- Arrivée : l'animal qu'on vient de poser (attribut Arrivee du serveur) tombe du ciel, si on le voit
+		local arrivee = m:GetAttribute("Arrivee")
+		local camera = workspace.CurrentCamera
+		if
+			type(arrivee) == "number"
+			and workspace:GetServerTimeNow() - arrivee < Config.ARRIVEE_FENETRE
+			and camera
+			and (camera.CFrame.Position - a.pos).Magnitude <= Config.DISTANCE
+		then
+			a.etat = "chute"
+			a.temps = 0
+			a.chuteH = Config.CHUTE_HAUTEUR * a.racine
+			a.yawJoie = a.yaw
+			local ombre = Instance.new("Part")
+			ombre.Name = "OmbreChute"
+			ombre.Shape = Enum.PartType.Cylinder
+			ombre.Anchored = true
+			ombre.CanCollide = false
+			ombre.CanQuery = false
+			ombre.CanTouch = false
+			ombre.CastShadow = false
+			ombre.Material = Enum.Material.SmoothPlastic
+			ombre.Color = Color3.new(0, 0, 0)
+			ombre.Transparency = 1
+			ombre.Size = Vector3.new(0.05, 0.1, 0.1)
+			ombre.CFrame = CFrame.new(a.pos.X, a.y + 0.06, a.pos.Z) * CFrame.Angles(0, 0, math.pi / 2)
+			ombre.Parent = workspace
+			a.ombre = ombre
+			-- en l'air dès la première image (les places relatives des Parts sont déjà prises)
+			m:PivotTo(origine + Vector3.yAxis * a.chuteH)
+		end
 	end
 	table.insert(
 		a.connexions,
@@ -393,6 +436,35 @@ local function avancer(a: Animal, dt: number, oeil: Vector3): (number, number, n
 				commencerPause(a, oeil)
 				h = 0
 			end
+		end
+	elseif a.etat == "chute" then
+		-- Chute du ciel à l'arrivée dans l'enclos : accélère, tourne d'un demi-tour, nez baissé ; son ombre grandit et
+		-- fonce au sol. À l'impact : poussière, cri, puis le saut de joie (deux bonds, un tour).
+		local h0 = math.max(a.chuteH, 0.01)
+		h = math.max(0, h0 - 0.5 * Config.CHUTE_GRAVITE * a.temps * a.temps)
+		local u = 1 - h / h0 -- 0 en haut, 1 au sol
+		a.yaw = a.yawJoie + math.rad(Config.CHUTE_TOUR) * (1 - (1 - u) ^ 2)
+		tangage = math.rad(-Config.CHUTE_PENCHE) * (1 - u)
+		local ombre = a.ombre
+		if ombre then
+			local d = a.rayon * 2 * (0.3 + 0.8 * u)
+			ombre.Size = Vector3.new(0.05, d, d)
+			ombre.Transparency = 1 - (1 - Config.OMBRE_TRANSPARENCE) * u
+		end
+		if h <= 0 then
+			if ombre then
+				ombre:Destroy()
+				a.ombre = nil
+			end
+			retomber(a, true)
+			Effets.jouerIci("Sable", Vector3.new(a.pos.X, a.y, a.pos.Z), a.racine)
+			dernierCri[a.enclos] = 0 -- l'arrivée crie toujours
+			crier(a, oeil)
+			a.etat = "joie"
+			a.temps = 0
+			a.duree = Config.JOIE_BOND_DUREE * a.racine * 2
+			a.yawJoie = a.yaw
+			a.yawCible = a.yaw
 		end
 	elseif a.etat == "joie" then
 		local duree = a.duree / 2
