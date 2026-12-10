@@ -8,6 +8,7 @@ local ORDRE = {
 	"Capture", -- tirage de l'animal attrapé à l'atterrissage (espèce, mutation, taille, avec les chaussures)
 	"Saut", -- saut : distance, atterrissage, traînées, retour au spawn ; puissance max et choisie
 	"Enclos", -- attribution des enclos, niveaux, clôtures, panneau d'amélioration
+	"Achats", -- passes en Robux : attributs Passe<cle> (avant Revenus, dont le plafond hors ligne lit Repos)
 	"Revenus", -- revenus de l'enclos versés chaque seconde, gains hors ligne au retour
 	"Squats", -- répétitions sur la machine de son enclos : sueur, niveau de squat
 	"PostesSquat", -- machine à squat au poste de squat de chaque enclos, selon la cage du propriétaire

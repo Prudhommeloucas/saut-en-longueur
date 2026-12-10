@@ -4,11 +4,11 @@
 --     au suivant : un revenu de 0,4 $/s rapporte bien 2 $ en 5 s.
 --   - Hors ligne : au chargement, absence = maintenant − derniereSauvegarde du profil (sauvegarde finale au départ,
 --     ou dernière autosauvegarde après une panne). Le joueur reçoit le revenu des animaux de son enclos × l'absence,
---     plafonnée à Animaux.HORS_LIGNE_MAX (HORS_LIGNE_PASSE avec le passe « Repos prolongé », à brancher à T-701).
+--     plafonnée à Animaux.HORS_LIGNE_MAX (HORS_LIGNE_PASSE avec le passe « Repos prolongé », T-701).
 --     Les pièces sont versées tout de suite par le serveur ; « RevenusHorsLigne » prévient le joueur (écran
 --     EcranHorsLigne, contrôleur HorsLigne).
 -- Bonus des pages d'index récupérées (attribut BonusIndex, service Index) : × (1 + bonus) sur les deux.
--- Pas encore : passe « Pièces × 2 » (T-701).
+-- Passe « Pièces × 2 » (T-701) : × Passes.PIECES sur les deux.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -16,6 +16,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local EnclosConfig = require(Config:WaitForChild("Enclos"))
 local AnimauxConfig = require(Config:WaitForChild("Animaux"))
+local Passes = require(Config:WaitForChild("Passes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Capture = require(script.Parent.Capture)
 local Donnees = require(script.Parent.Donnees)
@@ -23,11 +24,17 @@ local Donnees = require(script.Parent.Donnees)
 local Revenus = {}
 
 local restes: { [Player]: number } = {} -- fraction de pièce pas encore versée
+local ATTENTE_PASSES = 8 -- s au plus pour que Roblox dise quels passes le joueur possède
 
 local function argent(player: Player): NumberValue?
 	local ls = player:FindFirstChild("leaderstats")
 	local v = ls and ls:FindFirstChild("Argent")
 	return if v and v:IsA("NumberValue") then v else nil
+end
+
+-- Passe « Pièces × 2 »
+local function multiplicateur(player: Player): number
+	return if Passes.possede(player, "Pieces") then Passes.PIECES else 1
 end
 
 -- Ajoute `montant` pièces (fractionnaire) au joueur ; la partie décimale attend le versement suivant
@@ -37,7 +44,8 @@ local function verser(player: Player, montant: number)
 		return
 	end
 	local bonus = player:GetAttribute("BonusIndex")
-	local total = (restes[player] or 0) + montant * (1 + (if type(bonus) == "number" then bonus else 0))
+	local total = (restes[player] or 0)
+		+ montant * (1 + (if type(bonus) == "number" then bonus else 0)) * multiplicateur(player)
 	local entier = math.floor(total)
 	restes[player] = total - entier
 	if entier > 0 then
@@ -60,9 +68,8 @@ function Revenus.parSeconde(player: Player): number
 end
 
 -- Absence maximale payée hors ligne, en secondes
-function Revenus.plafondHorsLigne(_player: Player): number
-	-- T-701 : AnimauxConfig.HORS_LIGNE_PASSE si le joueur a le passe « Repos prolongé »
-	return AnimauxConfig.HORS_LIGNE_MAX
+function Revenus.plafondHorsLigne(player: Player): number
+	return if Passes.possede(player, "Repos") then AnimauxConfig.HORS_LIGNE_PASSE else AnimauxConfig.HORS_LIGNE_MAX
 end
 
 local function horsLigne(player: Player)
@@ -75,10 +82,22 @@ local function horsLigne(player: Player)
 	if absence < EnclosConfig.HORS_LIGNE_MIN then
 		return
 	end
+	-- les passes sont vérifiés auprès de Roblox en même temps (service Achats) : on attend leur réponse
+	local debut = os.clock()
+	while
+		player:GetAttribute(Passes.attribut("Repos")) == nil
+		and player.Parent
+		and os.clock() - debut < ATTENTE_PASSES
+	do
+		task.wait(0.2)
+	end
 	local plafond = Revenus.plafondHorsLigne(player)
 	local bonus = player:GetAttribute("BonusIndex")
 	local montant = math.floor(
-		Revenus.parSeconde(player) * math.min(absence, plafond) * (1 + (if type(bonus) == "number" then bonus else 0))
+		Revenus.parSeconde(player)
+			* math.min(absence, plafond)
+			* (1 + (if type(bonus) == "number" then bonus else 0))
+			* multiplicateur(player)
 	)
 	local pieces = argent(player)
 	if montant <= 0 or not pieces then

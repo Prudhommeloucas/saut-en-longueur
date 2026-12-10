@@ -34,13 +34,15 @@ local Jauge = require(script.Parent.JaugeSaut)
 local Cinema = require(script.Parent.CinemaSaut)
 local PoseCharge = require(script.Parent.PoseCharge)
 local Revelation = require(script.Parent.Revelation)
+local SautAuto = require(script.Parent.SautAuto)
+local Passes = require(Config:WaitForChild("Passes"))
 local AnneauxSaut = require(script.Parent.Parent:WaitForChild("AnneauxSaut"))
 
 local player = Players.LocalPlayer
 
 -- Pendant le saut, seuls les écrans du saut restent : les autres écrans du joueur et l'interface de Roblox (chat, liste
 -- des joueurs…) sont masqués, puis rendus tels qu'ils étaient
-local ECRANS_DU_SAUT = { HudSaut = true, CinemaSaut = true, FonduSaut = true, EcranRevelation = true }
+local ECRANS_DU_SAUT = { HudSaut = true, CinemaSaut = true, FonduSaut = true, EcranRevelation = true, SautAuto = true }
 local masques: { ScreenGui } = {}
 local interfaceRoblox: { [Enum.CoreGuiType]: boolean }? = nil
 
@@ -92,6 +94,7 @@ local Saut = {}
 type SousZone = { debut: number, fin: number, zone: number, sous: number, couleur: Color3 }
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
+local prochainAuto = 0 -- saut automatique : heure (os.clock) où remettre le joueur sur l'aire
 local reponse: {
 	arrivee: Vector3?,
 	distance: number?,
@@ -258,6 +261,7 @@ local function terminer()
 		char:PivotTo(CFrame.lookAt(p, p + AVANT))
 	end
 	reinitialiser()
+	prochainAuto = os.clock() + Passes.AUTO_DELAI
 	TweenService:Create(fondu, TweenInfo.new(SautConfig.FONDU), { BackgroundTransparency = 1 }):Play()
 end
 
@@ -840,6 +844,21 @@ local function entrer(char: Model, hrp: BasePart, aire: BasePart)
 		cam.CFrame = depart:Lerp(cible, lisse(t / ENTREE_CAMERA)) * respire
 	end)
 	Jauge.afficher()
+	if SautAuto.actif() then
+		-- Saut automatique : la jauge s'arrête seule quand le curseur passe AUTO_JAUGE en montant
+		task.spawn(function()
+			local avant = 0
+			while etat == "jauge" and player.Character == char do
+				local h = Jauge.hauteur()
+				if h >= Passes.AUTO_JAUGE and h >= avant then
+					lancer()
+					return
+				end
+				avant = h
+				task.wait()
+			end
+		end)
+	end
 end
 
 -- Entrée en mode saut : le joueur se trouve au-dessus de l'aire de saut
@@ -847,10 +866,17 @@ local function surveiller()
 	if etat then
 		return
 	end
-	local char, _, hrp = personnage()
+	local char, hum, hrp = personnage()
 	local aire = Map.premier("AireSaut") :: BasePart?
-	if not (char and hrp and aire) then
+	if not (char and hum and hrp and aire) then
 		return
+	end
+	-- Saut automatique : de retour au spawn (et pas à la machine à squat), le joueur est remis sur l'aire
+	if SautAuto.actif() and os.clock() >= prochainAuto and not hrp.Anchored and hum.Health > 0 then
+		prochainAuto = os.clock() + 1
+		local p = aire.Position + HAUT * (aire.Size.Y / 2 + hum.HipHeight + hrp.Size.Y / 2)
+		hrp.AssemblyLinearVelocity = Vector3.zero
+		char:PivotTo(CFrame.lookAt(p, p + AVANT))
 	end
 	local l = aire.CFrame:PointToObjectSpace(hrp.Position)
 	if math.abs(l.X) <= aire.Size.X / 2 and math.abs(l.Z) <= aire.Size.Z / 2 and l.Y > -2 and l.Y < 12 then

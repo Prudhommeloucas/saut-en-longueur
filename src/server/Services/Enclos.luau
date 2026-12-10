@@ -24,6 +24,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
 local AnimauxConfig = require(Shared:WaitForChild("Config"):WaitForChild("Animaux"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
+local Passes = require(Shared:WaitForChild("Config"):WaitForChild("Passes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
@@ -67,6 +68,11 @@ local function niveauDe(player: Player?): number
 	local data = player and Donnees.donnees(player)
 	local n = data and data.enclos and data.enclos.niveau
 	return if type(n) == "number" then math.clamp(math.floor(n), 1, NIVEAU_MAX) else 1
+end
+
+-- Places de l'enclos à ce niveau, avec le passe « Grand enclos » (T-701)
+local function placesDe(player: Player, niveau: number): number
+	return Config.NIVEAUX[niveau].places + (if Passes.possede(player, "GrandEnclos") then Passes.PLACES_EN_PLUS else 0)
 end
 
 ---------------------------------------------------------------- Construction
@@ -291,7 +297,7 @@ local function appliquer(f: Fiche)
 	if player then
 		player:SetAttribute("Enclos", f.numero)
 		player:SetAttribute("NiveauEnclos", niveau)
-		player:SetAttribute("PlacesEnclos", Config.NIVEAUX[niveau].places)
+		player:SetAttribute("PlacesEnclos", placesDe(player, niveau))
 	end
 end
 
@@ -335,6 +341,11 @@ local function attribuer(player: Player)
 			player:GetAttributeChangedSignal("RevenuParSeconde"):Connect(function()
 				if parJoueur[player] == f then
 					afficherFlottant(f)
+				end
+			end)
+			player:GetAttributeChangedSignal(Passes.attribut("GrandEnclos")):Connect(function()
+				if parJoueur[player] == f then
+					player:SetAttribute("PlacesEnclos", Enclos.places(player))
 				end
 			end)
 			envoyerEtat(player)
@@ -601,7 +612,7 @@ end
 
 -- Nombre maximal d'animaux dans l'enclos du joueur
 function Enclos.places(player: Player): number
-	return Config.NIVEAUX[niveauDe(player)].places
+	return placesDe(player, niveauDe(player))
 end
 
 -- Sol de l'enclos du joueur, à sa taille actuelle : là où ses animaux se promènent

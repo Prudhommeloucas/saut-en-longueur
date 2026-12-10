@@ -171,6 +171,11 @@ function Jauge.arreter(): number
 	return hauteur
 end
 
+-- Hauteur actuelle du curseur, de 0 à 1 (saut automatique : passe « Saut automatique », T-701)
+function Jauge.hauteur(): number
+	return hauteur
+end
+
 function Jauge.cacher()
 	if connexion then
 		connexion:Disconnect()

@@ -17,6 +17,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SquatConfig = require(Shared:WaitForChild("Config"):WaitForChild("Squat"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
+local Passes = require(Shared:WaitForChild("Config"):WaitForChild("Passes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Effets = require(Shared:WaitForChild("Util"):WaitForChild("Effets"))
@@ -66,7 +67,12 @@ local function repetition(player: Player)
 		return
 	end
 	local bonus = player:GetAttribute("BonusIndex") -- pages d'index récupérées (service Index)
-	s.sueur += SquatConfig.sueurRepetition(s.cage) * (1 + (if type(bonus) == "number" then bonus else 0))
+	s.sueur += SquatConfig.sueurRepetition(s.cage) * (1 + (if type(bonus) == "number" then bonus else 0)) * (if Passes.possede(
+			player,
+			"Squats"
+		)
+		then Passes.SQUATS
+		else 1)
 	local besoin = SquatConfig.sueurNiveau(s.niveau)
 	while s.sueur >= besoin do
 		s.sueur -= besoin

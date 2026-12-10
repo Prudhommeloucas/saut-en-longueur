@@ -13,6 +13,7 @@ local AnnonceConfig = require(Config:WaitForChild("Annonce"))
 local ChaussuresConfig = require(Config:WaitForChild("Chaussures"))
 local Mutations = require(Config:WaitForChild("Mutations"))
 local Tailles = require(Config:WaitForChild("Tailles"))
+local Passes = require(Config:WaitForChild("Passes"))
 local Donnees = require(script.Parent.Donnees)
 local Index = require(script.Parent.Index)
 local Remotes = require(Shared:WaitForChild("Remotes"))
@@ -52,7 +53,14 @@ end
 -- Tirage pur (testable) : sous-zone `sous` de la zone `zone`, paire de chaussures n° `paire`. nil : rien d'attrapé.
 -- L'espèce ne dépend que de la sous-zone (chances de base) ; les chaussures augmentent seulement les chances de
 -- mutation et de taille (D-41, Config/Chaussures.bonus). impose : capture scénarisée (Config/Animaux.DEBUT).
-function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random, impose: { [string]: any }?): Animal?
+function Capture.tirer(
+	zone: number,
+	sous: number,
+	paire: number,
+	rnd: Random,
+	impose: { [string]: any }?,
+	chance: number?
+): Animal?
 	local liste = especes[zone]
 	local rangs = AnimauxConfig.RANGS[sous]
 	if not (liste and rangs) then
@@ -82,7 +90,7 @@ function Capture.tirer(zone: number, sous: number, paire: number, rnd: Random, i
 	if not espece then
 		return nil
 	end
-	local bonus = ChaussuresConfig.bonus(paire)
+	local bonus = ChaussuresConfig.bonus(paire) * (chance or 1) -- chance : passe « Chance × 2 » (T-701)
 	return {
 		espece = espece,
 		mutation = impose.mutation or parmi(Mutations.LISTE, bonus, rnd),
@@ -134,7 +142,8 @@ function Capture.attraper(player: Player, sousZone: BasePart?, paire: number): {
 		return nil
 	end
 	local n = (d.captures or 0) + 1 -- captures du joueur depuis toujours (profil : captures)
-	local a = Capture.tirer(zone, sous, paire, rnd, AnimauxConfig.DEBUT[n])
+	local chance = if Passes.possede(player, "Chance") then Passes.CHANCE else 1
+	local a = Capture.tirer(zone, sous, paire, rnd, AnimauxConfig.DEBUT[n], chance)
 	if not a then
 		return nil
 	end

@@ -39,6 +39,8 @@ Donnees.MODELE = {
 	-- T-304, T-305 : animaux attrapés, dans l'ordre de capture : { espece, mutation?, taille?, dansEnclos, x?, z?,
 	-- garde? } (x, z : place dans l'enclos, repère du Sol à sa taille maximale ; garde : sous cadenas, ne se vend pas)
 	animaux = {},
+	-- T-701 : passes possédés, copie de ce que dit Roblox (passes[cle] = true, Config/Passes), si Roblox ne répond pas
+	passes = {},
 }
 
 return Donnees
