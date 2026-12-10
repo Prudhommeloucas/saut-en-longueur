@@ -1,4 +1,6 @@
 --!nocheck
+-- ATTENTION (D-47, 2026-12-10) : les supports au sol (rocher, bûche, feuille, branche, eau, neige…) ont été retirés à la main
+-- dans Assets.Animaux. Relancer ce plan les remettrait : les enlever d'abord ici (voir Registre des modèles).
 -- T-604 (partie animaux) : construit les 9 animaux de la zone 5 (Forêt) dans ReplicatedStorage.Assets.Animaux.
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit). Relancer remplace les modèles de la zone 5 seulement.
 --
