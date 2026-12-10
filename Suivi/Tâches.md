@@ -51,7 +51,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-402 Effets des raretés (2026-12-01, P2)
 - [x] T-403 Effets des mutations et des tailles (2026-12-02, P2 ; + Émeraude et Diamant proposées)
 - [x] T-404 Révélation (2026-12-09, P1 ; version courte « 1 in N », dernière retouche le 2026-12-07 ; l'annonce d'un secret ou d'un Titan à tout le serveur n'est pas faite, voir [[Effets visuels]])
-- [ ] T-405 Sons de capture et de révélation (cris des 90 espèces choisis (zones 1 à 20), `Config/Cris` et `Util/Cri`, P2, 2026-12-09 ; reste : sons de révélation et de mutation, branchement avec P1)
+- [x] T-405 Sons de capture et de révélation (2026-12-10, P2 ; cris des 180 espèces, sons de la révélation et des mutations ; l’annonce d’un secret à tout le serveur attend son effet)
 - [ ] T-406 Sons du saut, du squat, de l'interface, musique (sons de la jauge et du squat faits, P2, 2026-12-07 ; ambiance de la plaine et musique du spawn faites, P2, 2026-12-07 ; rafale des anneaux et retour au spawn faits, son de la pastille choisi, P2, 2026-12-09 ; reste : interface (attend T-307), appel de `SquatBonus` par la pastille (T-302))
 - [ ] T-407 Animations du joueur
 - [ ] T-408 Mouvements des animaux (promenade dans l'enclos faite, P1, 2026-12-09 ; reste : capture, arrivée)

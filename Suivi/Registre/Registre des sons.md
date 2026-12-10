@@ -5,7 +5,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | Identifiant | Asset | Volume | Source et licence | État |
 | --- | --- | --- | --- | --- |
 | `pieces` | `135483737426662` | À régler | Creator Store, Coin Collect, gratuit | candidat (en jeu dans l'ancien jeu) |
-| `revelation_fanfare` | `9067124098` | À régler | Creator Store, victory fanfare sfx+, gratuit | candidat (ancien `record`) |
+| `revelation_fanfare` | `9067124098` | À régler | Creator Store, victory fanfare sfx+, gratuit | retiré de la révélation (T-405, 2026-12-10) : remplacé par les signatures de rareté ; reste le son du record |
 | `ui_survol` | `10066931761` | 0,25 | Creator Store, RBLX UI Hover 01 (Roblox), gratuit | en jeu (provisoire) |
 | `ui_clic` | `10128760939` | 0,5 | Creator Store, RBLX UI Select 01 (Roblox), gratuit | en jeu (provisoire) |
 | `ui_ouvrir` | `10128766965` | 0,4 | Creator Store, RBLX UI Swipe (Roblox), gratuit | en jeu (provisoire) |
@@ -235,3 +235,28 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_narvalcosmique` | `7971843171` (hauteur 1,3, 2,2 s) + couche tintement | 0,8 | Creator Store, Whale Song 3 (tarPuddle), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).
+
+### Révélation (T-405, 2026-12-10)
+
+Choisis par Claude pour Loucas d'après le nom, la durée et l'auteur (à valider à l'écoute), Creator Store, gratuits. Réglages dans `Config/Sons.REVELATION`.
+
+| Identifiant | Asset | Volume | Source et licence | État |
+| --- | --- | --- | --- | --- |
+| `revelation_attente` | `1840444182` | 0,5 | Drum Rolls (A) (APM), hauteur 1 → 1,25 avec le compteur | en jeu |
+| `revelation_palier` | `120214050697813` | 0,45 | Magic_Sparkle (LosPalmosLLC), coupé à 0,9 s, plus aigu à chaque puissance de 10 | en jeu |
+| `revelation_coeur` | `176554627` | 0,9 | Slow Heartbeat (turohabaneero) | en jeu |
+| `revelation_commun` | `117011707307950` | 0,5 | Glitter Sparkle Magic Sound (Little Body Big Heart.) | en jeu |
+| `revelation_peu_commun` | `134821092416328` | 0,55 | Rewards Level Up - Next Tier (Los Calientes Studio) | en jeu |
+| `revelation_rare` | `128460880879263` | 0,6 | Rare Achievement (pasha323434) | en jeu |
+| `revelation_epique` | `1844584698` | 0,6 | Winner (APM) | en jeu |
+| `revelation_legendaire` | `1845411858` | 0,65 | Top Prize (APM) | en jeu |
+| `revelation_mythique` | `1844584907` | 0,7 | Glamour Fanfare 7 (APM) | en jeu |
+| `revelation_secret` | `1844584907` + `9125484526` | 0,75 + 0,6 | Glamour Fanfare 7 à 0,9 et Deep Hits Big Reverberant Booms (ProSoundEffects) | en jeu |
+| `mutation_dore` | `135483737426662` | 0,6 | pièces (Coin Collect) à 1,15 | en jeu |
+| `mutation_cristal` | `97831431233822` | 0,6 | Crystal bell chime (CringeMustache) | en jeu |
+| `mutation_emeraude` | `97831431233822` | 0,6 | la même cloche à 0,8 | en jeu |
+| `mutation_flamme` | `127373861091178` | 0,6 | fireblast_mushroom_03 (Feoletik_zhavachka2) | en jeu |
+| `mutation_foudre` | `72827145254925` | 0,6 | thunder crack (DundeiEh), coupé à 2 s | en jeu |
+| `mutation_diamant` | `4612374393` | 0,7 | bling_diamond_pickup_2 (thienbao2109) à 1,1 | en jeu |
+| `mutation_galaxie` | `1841354575` | 0,6 | Deep Gaia Soft breath impact (APM), coupé à 2,5 s | en jeu |
+| `taille_rare` | `9113222322` | 0,5 / 0,7 / 0,9 | Avalanche Rumble 8 (ProSoundEffects), coupé à 2,5 s ; Géant, Colossal (0,9), Titan (0,8) | en jeu |
