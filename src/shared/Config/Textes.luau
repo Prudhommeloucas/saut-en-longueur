@@ -21,6 +21,11 @@ return {
 	CAGE_PRIX = "$%s",
 	CAGE_MAX = "MAX",
 	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
+	-- Pastille du squat (T-302, contrôleur PastilleSquat)
+	PASTILLE_BOOST = "VITESSE x%s !",
+	PASTILLE_BADGE = "x%s",
+	PASTILLE_SERIE = "Série %d",
+	PASTILLE_FEU = "EN FEU !",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
 	CAPTURE_RATEE = "Rien à attraper ici !", -- atterrissage hors des sous-zones (T-304 ; plus de lien avec les chaussures, D-41)
 	CHAUSSURES_TITRE = "Chaussures", -- écran du stand de chaussures (T-306)

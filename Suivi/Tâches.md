@@ -36,7 +36,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 - [x] T-300 Tri du code hérité (2026-12-01, P2)
 - [x] T-301 Sauvegarde reprise du jeu terminé (2026-12-02, P1 ; [[Sauvegarde]])
-- [ ] T-302 Squats (répétitions, sueur, niveaux et sauvegarde, machine de son seul enclos, caméra fixe, barre de niveau et bouton Arrêter faits, P1, 2026-12-04 ; achat de la cage fait, P1, 2026-12-05 ; reste : pastille et `VitesseSquat`)
+- [x] T-302 Squats (répétitions, sueur, niveaux et sauvegarde, machine de son seul enclos, caméra fixe, barre de niveau et bouton Arrêter faits, P1, 2026-12-04 ; achat de la cage fait, P1, 2026-12-05 ; pastille et `VitesseSquat` faites, 2026-12-10, P1 ; charges laissées à T-409)
 - [x] T-303 Saut (2026-12-03, P1 ; jauge à effet fictif D-27, ancien saut retiré ; animation « jauge » laissée à T-407)
 - [x] T-304 Capture (2026-12-09, P1 ; tirage par le serveur fait le 2026-12-05 avec les chaussures, vérifié sur 100 000 tirages par cas)
 - [x] T-305 Enclos (2026-12-09, P1 ; niveaux, clôtures, panneau d'amélioration et attribution le 2026-12-02 ; sac à dos, pose et retrait le 2026-12-05 ; vente, cadenas, revenus versés et hors ligne le 2026-12-09 ; « Poser les meilleurs » pas fait)
@@ -52,7 +52,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-403 Effets des mutations et des tailles (2026-12-02, P2 ; + Émeraude et Diamant proposées)
 - [x] T-404 Révélation (2026-12-09, P1 ; version courte « 1 in N », dernière retouche le 2026-12-07 ; l'annonce d'un secret ou d'un Titan à tout le serveur n'est pas faite, voir [[Effets visuels]])
 - [x] T-405 Sons de capture et de révélation (2026-12-10, P2 ; cris des 180 espèces, sons de la révélation et des mutations ; l’annonce d’un secret à tout le serveur attend son effet)
-- [ ] T-406 Sons du saut, du squat, de l'interface, musique (sons de la jauge et du squat faits, P2, 2026-12-07 ; ambiance de la plaine et musique du spawn faites, P2, 2026-12-07 ; rafale des anneaux et retour au spawn faits, son de la pastille choisi, P2, 2026-12-09 ; reste : interface (attend T-307), appel de `SquatBonus` par la pastille (T-302))
+- [ ] T-406 Sons du saut, du squat, de l'interface, musique (sons de la jauge et du squat faits, P2, 2026-12-07 ; ambiance de la plaine et musique du spawn faites, P2, 2026-12-07 ; rafale des anneaux et retour au spawn faits, son de la pastille choisi, P2, 2026-12-09 ; appel de `SquatBonus` par la pastille fait, P1, 2026-12-10 ; reste : interface (attend T-307))
 - [ ] T-407 Animations du joueur
 - [ ] T-408 Mouvements des animaux (promenade dans l'enclos faite, P1, 2026-12-09 ; reste : capture, arrivée)
 - [ ] T-409 Charges et cages à squat (60 niveaux), clôtures des niveaux d'enclos manquants

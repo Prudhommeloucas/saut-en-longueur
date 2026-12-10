@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-09
 tache: T-302
 ---
@@ -18,3 +18,4 @@ C'est le son `squat_bonus` de T-406 (Bubble Pop Hitsound, choisi par Loucas le 2
 
 ## Réponse
 
+2026-12-10, P1 : fait. `Audio.jouer("SquatBonus")` est appelé par le contrôleur `PastilleSquat` au moment où le joueur touche la pastille (clic, doigt ou bouton X). Essayé en partie de test.

@@ -37,6 +37,11 @@ local EVENEMENTS = {
 	"ChaussuresEtat",
 	-- joueur → serveur : () panneau au-dessus de sa machine à squat : acheter le niveau de cage suivant (T-302)
 	"AmeliorerCage",
+	-- serveur → joueur : (id: number?, duree: number?) une pastille du squat apparaît pour duree secondes (T-302) ;
+	-- id nil : le joueur a quitté sa machine, retirer la pastille affichée
+	"PastilleSquat",
+	-- joueur → serveur : (id: number) le joueur a touché la pastille id à temps
+	"ToucherPastille",
 	-- serveur → joueur : (animaux: { { espece, mutation?, taille?, revenu, prix, dansEnclos, garde } }) tous ses
 	-- animaux, dans l'ordre du profil (la position dans la liste, vérifiée par espèce, mutation et taille, sert
 	-- d'identifiant à RangerAnimal, VendreAnimal, GarderAnimal ; prix : prix de vente)
