@@ -24,7 +24,7 @@ ReplicatedStorage
                      clonée sur chaque pied ; PrimaryPart `Poignee`, attributs `Numero` et `Nom`
     Charges          un Model par charge de squat
     Effets           particules et effets prêts à cloner
-    Animations       objets Animation
+    Animations       objets Animation nommés comme au Registre des animations (le code charge les identifiants de Config/Saut)
 ServerStorage
   Decor              modèles de référence du décor, un dossier par biome
   Clotures           styles de clôture d'enclos, un dossier par style

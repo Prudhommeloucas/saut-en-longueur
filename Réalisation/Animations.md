@@ -11,13 +11,13 @@ Une animation ne se joue dans un jeu que si elle appartient au propriétaire du 
 | Identifiant | Description | Boucle |
 | --- | --- | --- |
 | `jauge` | Flexion pour canaliser sa force. Générée puis **écartée** (jambes dans le buste) : la charge et la réception du saut sont posées par le code (`PoseCharge`, [[Saut]]) | Oui |
-| `elan` | Quelques foulées rapides | Oui |
-| `appel` | Dernière foulée, genou levé, bras lancés vers le haut | Non |
-| `vol` | Corps tendu vers l'avant, jambes qui pédalent | Oui |
+| `elan` | Quelques foulées rapides. **Pas utilisée** : le saut part sans course, la charge se fait debout (`PoseCharge`) | Oui |
+| `appel` | Dernière foulée, genou levé, bras lancés vers le haut. Jouée au décollage | Non |
+| `vol` | Corps tendu vers l'avant, jambes qui pédalent. Jouée en boucle pendant le vol, 0,35 s après l'appel | Oui |
 | `atterrissage` | Réception accroupie, poing levé (retirée du saut : elle faisait un petit saut) | Non |
 | `squat` | Flexion complète avec la barre sur les épaules, une répétition par 0,5 s. **Posée par le code** (`PoseSquat`), pas d'animation | Oui |
 
-`elan`, `appel`, `vol` et `atterrissage` existent déjà, publiées sous le groupe pour l'ancien jeu, ainsi que `celebration` pour la révélation ([[Registre des animations]]). `squat` est posé par le code (2026-12-04) ; la charge du saut n'a plus besoin de `jauge`.
+`elan`, `appel`, `vol` et `atterrissage` existent, publiées sous le groupe pour l'ancien jeu, ainsi que `celebration` ([[Registre des animations]]). **Bilan de T-407 (2026-12-10, P2)** : seules `appel` et `vol` jouent (`Config/Saut`, contrôleur `Saut`) ; la charge, la réception et le squat sont posés par le code ; `elan` (pas de course) et `celebration` (joueur caché pendant la révélation) restent publiées pour plus tard. Les objets `Animation` de `Assets.Animations` portent ces noms ; ceux de l'ancien jeu sont dans `ServerStorage.AncienJeu.Animations`.
 
 ## Poses par le code
 

@@ -87,7 +87,7 @@ La priorité de finition du jeu ([[Effets visuels]], [[Sons et musique]]).
 | T-404 | Révélation : mise en scène de la capture | M | T-402, T-403 | Une capture rare donne envie de la montrer |
 | T-405 | Sons de capture, de révélation et cris des animaux | M | T-404 | Registre rempli ; sons en jeu |
 | T-406 | Sons du saut, du squat, de l'interface, musique et ambiance de la plaine | M | T-307 | Registre rempli ; sons en jeu |
-| T-407 | Animations du joueur ([[Animations]]) : cinq déjà publiées ([[Registre des animations]]), restent `jauge` et `squat` | M | T-303 | Les six animations jouent au bon moment |
+| T-407 | Animations du joueur ([[Animations]]) : cinq déjà publiées ([[Registre des animations]]), restent `jauge` et `squat` | M | T-303 | Chaque moment du saut et du squat a son animation ou sa pose (bilan dans [[Animations]]) |
 | T-408 | Mouvements des animaux par le code (enclos, capture, arrivée) | M | T-401 | Les animaux vivent dans l'enclos |
 | T-409 | Modèles des charges et des cages à squat (60 niveaux) et clôtures des niveaux d'enclos encore sans modèle | M | T-106 | Dans `Assets`, inscrits au [[Registre des modèles]] |
 | T-410 | Finir les animaux : anatomie naturelle et cohérente des 180 animaux (proportions réelles partout, zones 1 à 4 comprises), avec le constructeur commun `assets/plans/animaux/` | L | T-401 | Les 180 modèles refaits dans `Assets.Animaux`, validés par KHALDI zone par zone, [[Registre des modèles]] à jour |

@@ -12,7 +12,7 @@ git checkout ancien-jeu -- assets/modeles/source/salle_cage.blend   # récupére
 git ls-tree -r --name-only ancien-jeu                         # tout lister
 ```
 
-Dans Studio, l'ancien jeu est rangé dans `ServerStorage.AncienJeu` (T-007, 2026-12-07, P2), rien n'est supprimé : `Mondes` (l'ancien monde, venu du Workspace) et `Equipement` (anciennes chaussures et propulseurs, venus de `ReplicatedStorage.Assets`). Restent en place parce que le code hérité les lit encore, jusqu'à T-309 : `Assets.Compagnons`, `Assets.Oeufs`, `Assets.Versions`. Restent aussi, repris : `Assets.Animations`, `Assets.Effets`. `ServerStorage.Modeles` (anciens blocs de construction) n'a pas été déplacé.
+Dans Studio, l'ancien jeu est rangé dans `ServerStorage.AncienJeu` (T-007, 2026-12-07, P2), rien n'est supprimé : `Mondes` (l'ancien monde, venu du Workspace) et `Equipement` (anciennes chaussures et propulseurs, venus de `ReplicatedStorage.Assets`). Restent en place parce que le code hérité les lit encore, jusqu'à T-309 : `Assets.Compagnons`, `Assets.Oeufs`, `Assets.Versions`. Restent aussi, repris : `Assets.Animations`, `Assets.Effets`. Les animations de l'ancien jeu non reprises (`vol_propulseur`, `reception_ratee`, mascotte) sont dans `ServerStorage.AncienJeu.Animations` (T-407, 2026-12-10). `ServerStorage.Modeles` (anciens blocs de construction) n'a pas été déplacé.
 
 ## Repris dans le nouveau jeu
 
