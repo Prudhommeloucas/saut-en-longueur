@@ -20,6 +20,8 @@ Les 11 passes et 15 produits ci-dessous ont été créés le 2026-12-01 pour l'a
 | 2104162568 | Éclosion automatique | libre | | créé, hors vente |
 | 2104948567 | Grand inventaire | libre (grand sac à dos ?) | | créé, hors vente |
 
+Les six premiers sont branchés dans le jeu (`Config/Passes`, clés `Pieces`, `Squats`, `SautAuto`, `Chance`, `GrandEnclos`, `Repos` ; T-701, 2026-12-10). Ils restent à renommer et à mettre en vente (T-703). En Studio, Roblox répond que le propriétaire du jeu possède tous les passes : pour essayer sans un passe, mettre son attribut `Passe<cle>` à faux sur le serveur.
+
 ## Produits
 
 Les 15 produits de l'ancien jeu (gemmes, boosts, vent favorable, tours de roue, catégorie immédiate, pack de départ) sont libres. Ils seront renommés en produits du nouveau jeu ([[Monétisation]] en prévoit 21) ; les 6 qui manquent se créent à T-703.

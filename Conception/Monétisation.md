@@ -21,6 +21,8 @@ Prix de départ, à ajuster après le lancement.
 | Grand enclos | 10 places en plus | 149 |
 | Repos prolongé | Revenus hors ligne jusqu'à 12 h | 99 |
 
+En jeu depuis le 2026-12-10 (T-701, P2) : service `Achats`, réglages et numéros dans `Config/Passes`. Chaque passe pose l'attribut `Passe<cle>` sur le joueur. Pièces × 2 multiplie les revenus en jeu et hors ligne, Squats × 2 la sueur de chaque répétition, Chance × 2 le bonus de mutation et de taille (avec celui des chaussures). Grand enclos ajoute 10 places à chaque niveau, Repos prolongé porte le plafond hors ligne à 12 h. **Saut automatique** : bouton « Auto » marche/arrêt à droite de l'écran (sans le passe, il propose l'achat). Allumé, le joueur est remis sur l'aire après chaque retour, la jauge s'arrête seule à 90 % en montant, et les sauts s'enchaînent jusqu'à ce qu'on l'éteigne.
+
 ## Produits (achat répétable)
 
 Prix relevés dans les captures des références (`inspiration/`), comme points de départ.
