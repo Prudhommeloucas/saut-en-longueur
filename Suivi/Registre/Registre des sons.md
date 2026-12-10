@@ -260,3 +260,4 @@ Choisis par Claude pour Loucas d'après le nom, la durée et l'auteur (à valide
 | `mutation_diamant` | `4612374393` | 0,7 | bling_diamond_pickup_2 (thienbao2109) à 1,1 | en jeu |
 | `mutation_galaxie` | `1841354575` | 0,6 | Deep Gaia Soft breath impact (APM), coupé à 2,5 s | en jeu |
 | `taille_rare` | `9113222322` | 0,5 / 0,7 / 0,9 | Avalanche Rumble 8 (ProSoundEffects), coupé à 2,5 s ; Géant, Colossal (0,9), Titan (0,8) | en jeu |
+| `annonce_serveur` | `1846126524` | 0,6 | Fanfare Announcement (APM), choisie par Loucas à l'écoute (2026-12-10) | en jeu |

@@ -72,7 +72,7 @@ Sans `LightEmission` fort : au soleil sur l'herbe, l'effet devient blanc.
 | Jauge parfaite | Éclat au lâcher, traînée derrière le joueur pendant le vol |
 | Montée de niveau au squat | Anneau lumineux qui monte le long du joueur |
 | Chance du serveur active | Lueur colorée sur l'aire de saut, visible par tous |
-| Animal secret ou Titan | Annonce à tout le serveur |
+| Animal secret ou Titan | Annonce à tout le serveur : bandeau en haut de l'écran et fanfare chez tous les joueurs (en place le 2026-12-10, `Config/Annonce`, [[HUD]]) |
 
 Déjà dans la place, faits pour l'ancien jeu : sable soulevé, confettis, éclat d'appel parfait, aura et traînée du corps (`ReplicatedStorage.Assets.Effets`, joués par le contrôleur `Effets` ; script de construction `outils/studio/effets_t111.luau`). Ils servent de point de départ pour l'atterrissage, la jauge parfaite et la révélation ([[Ancien jeu]]).
 
