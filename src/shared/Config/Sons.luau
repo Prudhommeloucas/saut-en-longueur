@@ -26,6 +26,7 @@ return {
 	AnneauRafale = "rbxassetid://110536638811166", -- wind_gust (Ragdoll Labs), anneau de vent traversé (AnneauxSaut)
 	RetourSpawn = "rbxassetid://113381279319015", -- 279-S_appear (2Exclusive_Cory), téléportation au spawn (Audio)
 	SquatBonus = "rbxassetid://119697580657161", -- Bubble Pop Hitsound (Randommiked), pastille du squat (Audio.jouer)
+	Annonce = "rbxassetid://1846126524", -- Fanfare Announcement (APM), annonce au serveur (AnnonceCapture) : à valider à l'écoute
 
 	-- Révélation de la capture (T-405, Sons et musique.md) : Creator Store, gratuits, choisis par Claude pour Loucas le
 	-- 2026-12-10 (à valider à l'écoute). Chaque son : id, volume, vitesse (hauteur), duree (secondes gardées) et, au

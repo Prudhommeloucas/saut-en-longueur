@@ -66,6 +66,9 @@ local EVENEMENTS = {
 	-- serveur → joueur : (montant: number, absence: number, plafond: number) au retour, pièces déjà versées pour les
 	-- revenus de l'enclos pendant l'absence (secondes ; plafond : absence maximale payée) (T-305, écran HorsLigne)
 	"RevenusHorsLigne",
+	-- serveur → joueurs : (userId: number, nom: string, espece: string, mutation: string?, taille: string?) un joueur
+	-- vient d'attraper un animal assez rare pour être annoncé à tout le serveur (Config/Annonce, contrôleur AnnonceCapture)
+	"AnnonceCapture",
 	-- joueur → serveur : () bouton de test « Force » : + Squat.TRICHE_NIVEAUX niveaux de squat (en Studio seulement)
 	"TricheForce",
 }

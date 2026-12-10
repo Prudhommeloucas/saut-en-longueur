@@ -19,6 +19,7 @@ local ORDRE = {
 	"CinemaSaut", -- habillage de la cinématique du saut : bandes, compteur, effets, sons
 	"PoseCharge", -- pose de puissance de la charge, aussi sur les autres joueurs pendant leur charge
 	"Revelation", -- révélation de l'animal attrapé, jouée par Saut entre l'atterrissage et le retour
+	"AnnonceCapture", -- bandeau en haut quand un joueur du serveur attrape un secret ou un Titan
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"PoseSquat", -- mouvement du joueur à la machine à squat, barre sur les épaules (aussi chez les autres)
 	"HudSquat", -- barre de progression du squat (niveau, sueur), à la place du sac à dos pendant les squats

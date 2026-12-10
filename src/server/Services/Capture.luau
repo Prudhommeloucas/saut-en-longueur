@@ -2,17 +2,20 @@
 -- taille ; Conception/Animaux.md), les chaussures portées n'aidant que la mutation et la taille (D-41), et note
 -- l'espèce à l'index ; le service Saut confie
 -- ensuite l'animal à l'enclos (Enclos.ajouter). Les espèces sont lues sur les modèles d'Assets.Animaux
--- (attributs Zone et Rang ; rang 0 = secret de la sous-zone 3).
+-- (attributs Zone et Rang ; rang 0 = secret de la sous-zone 3). Un animal assez rare (secret, Titan… : Config/Annonce)
+-- est annoncé à tout le serveur (événement AnnonceCapture).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local AnimauxConfig = require(Config:WaitForChild("Animaux"))
+local AnnonceConfig = require(Config:WaitForChild("Annonce"))
 local ChaussuresConfig = require(Config:WaitForChild("Chaussures"))
 local Mutations = require(Config:WaitForChild("Mutations"))
 local Tailles = require(Config:WaitForChild("Tailles"))
 local Donnees = require(script.Parent.Donnees)
 local Index = require(script.Parent.Index)
+local Remotes = require(Shared:WaitForChild("Remotes"))
 
 local Capture = {}
 
@@ -112,6 +115,14 @@ end
 
 local rnd = Random.new()
 
+-- L'animal est-il assez rare pour être annoncé à tout le serveur ? (secret, ou mutation ou taille de Config/Annonce)
+function Capture.annoncee(a: Animal): boolean
+	local fiche = fiches[a.espece]
+	return (AnnonceConfig.SECRET and fiche ~= nil and fiche.rang == 0)
+		or (a.taille ~= nil and AnnonceConfig.TAILLES[a.taille] == true)
+		or (a.mutation ~= nil and AnnonceConfig.MUTATIONS[a.mutation] == true)
+end
+
 -- Atterrissage du joueur sur cette sous-zone, chaussures n° paire (Chaussures.numero) : tire, enregistre, et rend ce que la révélation montre
 -- ({ espece, mutation, taille, revenu, nouveau, connu }), ou nil si rien n'est attrapé. nouveau : l'espèce manquait à
 -- l'index ; connu : le joueur a déjà eu exactement cet animal (même mutation, même taille), il peut passer la révélation.
@@ -131,6 +142,9 @@ function Capture.attraper(player: Player, sousZone: BasePart?, paire: number): {
 	local nouveau = d.index.trouves[a.espece] == nil
 	-- l'index retient chaque variante attrapée : trouves[espece]["mutation:taille"] = true
 	local connu = not Index.enregistrer(player, a.espece, (a.mutation or "Aucune") .. ":" .. (a.taille or "Normale"))
+	if Capture.annoncee(a) then
+		Remotes.AnnonceCapture:FireAllClients(player.UserId, player.DisplayName, a.espece, a.mutation, a.taille)
+	end
 	return {
 		espece = a.espece,
 		mutation = a.mutation,

@@ -28,6 +28,7 @@ return {
 	PASTILLE_FEU = "EN FEU !",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
 	CAPTURE_RATEE = "Rien à attraper ici !", -- atterrissage hors des sous-zones (T-304 ; plus de lien avec les chaussures, D-41)
+	ANNONCE_CAPTURE = "%s a attrapé %s !", -- bandeau de l'annonce au serveur : joueur, animal (contrôleur AnnonceCapture)
 	CHAUSSURES_TITRE = "Chaussures", -- écran du stand de chaussures (T-306)
 	CHAUSSURES_GROUPE = "Zone %d · %s", -- titre d'un groupe de trois paires
 	CHAUSSURES_BONUS = "Mutation/taille ×%s", -- bonus de la paire sur les chances de l'animal attrapé (D-41)
