@@ -23,11 +23,19 @@ Squat.SUEUR_NIVEAU_1 = 6
 Squat.CROISSANCE_NIVEAU = 1.00579
 
 -- Cage à squat : 60 niveaux (un par sous-zone). Chaque niveau double la sueur par répétition.
--- Prix du niveau c (c ≥ 2) : PRIX_CAGE_2 × CROISSANCE_PRIX_CAGE ^ (c − 2), arrondi à deux chiffres.
+-- Prix du niveau c (c ≥ 2) : PRIX_CAGE_2 × CROISSANCE_PRIX_CAGE ^ (c − 2) × remise(c), arrondi à deux chiffres
+-- (T-610, 2026-12-10 : fin du couloir en 5 à 6 h, 25 premières minutes sans blocage).
 -- La charge posée sur la barre change à chaque niveau, la cage elle-même tous les cinq niveaux (matiere).
 Squat.MULTIPLICATEUR_CAGE = 2
 Squat.PRIX_CAGE_2 = 50
-Squat.CROISSANCE_PRIX_CAGE = 3.95
+Squat.CROISSANCE_PRIX_CAGE = 3
+-- Remise du début (T-610) sur les prix de la cage et des chaussures (et de l'enclos, avec ses propres bornes) :
+-- × REMISE_DEPART au niveau 2, × REMISE au niveau REPRISE (fin de la zone 6, vers 25 min de jeu), entre les deux en
+-- progression géométrique ; puis la remise s'efface jusqu'au niveau FIN_REMISE (zone 12), où les prix sont pleins.
+Squat.REMISE_DEPART = 0.12
+Squat.REMISE = 0.1
+Squat.REPRISE = 18
+Squat.FIN_REMISE = 34
 
 Squat.CAGES = {
 	{ id = "BarreAVide", nom = "Barre à vide", matiere = "Bois" },
@@ -142,12 +150,23 @@ function Squat.sueurRepetition(c: number): number
 	return Squat.MULTIPLICATEUR_CAGE ^ (c - 1)
 end
 
+-- Remise du début sur le prix du niveau n (cage, paire, enclos) ; reprise et fin : bornes (par défaut celles de la cage)
+function Squat.remise(n: number, reprise: number?, fin: number?): number
+	local r = reprise or Squat.REPRISE
+	local f = fin or Squat.FIN_REMISE
+	if n <= r then
+		local a = math.clamp((n - 2) / (r - 2), 0, 1)
+		return Squat.REMISE_DEPART ^ (1 - a) * Squat.REMISE ^ a
+	end
+	return Squat.REMISE ^ math.clamp((f - n) / (f - r), 0, 1)
+end
+
 -- Prix en pièces pour passer au niveau de cage c (0 pour le niveau 1, possédé au départ)
 function Squat.prixCage(c: number): number
 	if c <= 1 then
 		return 0
 	end
-	return arrondi(Squat.PRIX_CAGE_2 * Squat.CROISSANCE_PRIX_CAGE ^ (c - 2))
+	return arrondi(Squat.PRIX_CAGE_2 * Squat.CROISSANCE_PRIX_CAGE ^ (c - 2) * Squat.remise(c))
 end
 
 return Squat

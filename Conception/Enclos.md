@@ -57,7 +57,7 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 | *Stellaire* | 58 | 60 | Stellaire | 14 Dc |
 | *Infini* | 60 | 60 | Infini | 340 Dc |
 
-- Largeur fixe de 52. Prix refaits le 2026-12-09 (D-43) : 80 × 25,2^(niveau − 2), un niveau toutes les deux ou trois sous-zones ([[Progression]]) ; tout est dans `src/shared/Config/Enclos.luau`.
+- Largeur fixe de 52. Prix refaits le 2026-12-10 (D-45, T-610) : 80 × 13,2^(niveau − 2) × remise du début (Bois II 10, Bois III 120, Fer 1 600, Or 20 000, Diamant 260 000, Rubis 3,3 M), un niveau toutes les deux ou trois sous-zones ([[Progression]]) ; tout est dans `src/shared/Config/Enclos.luau`.
 - **Vingt-six niveaux** (T-104 puis T-106, D-35) : les dix-neuf derniers (en italique) sont prévus pour aller jusqu'à la zone 20 et s'ajouteront à `Config/Enclos` avec leur clôture (`ServerStorage.Clotures.<style>`) ; en attendant, Rubis reste le maximum en jeu.
 - **Amélioration sur place** : un petit panneau en bois à studs, devant l'enclos à gauche de l'entrée, montre en blanc « animaux dans l'enclos > places après l'amélioration » (« 6 > 12 ») et un bouton vert cliquable avec le prix. Seul le propriétaire peut acheter ; l'achat donne des confettis, un son et la nouvelle clôture. Au maximum : « 6 / 22 » et un bouton gris « MAX ».
 - Un enclos libre montre le niveau Bois I et un panneau en bois vide. Le niveau est sauvegardé avec le joueur et le suit quel que soit l'enclos qu'il reçoit.

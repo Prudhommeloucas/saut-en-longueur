@@ -94,7 +94,7 @@ Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une nouvelle
 | 60 | Univers | 576 Qa | 2 Ud | Galaxie |
 
 
-Prix : 50 × 3,95^(niveau − 2) (2026-12-09, D-43). Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`). Modèles des charges et des cages : T-409.
+Prix : 50 × 3^(niveau − 2) × remise du début (`Squat.remise`, 2026-12-10, D-45) : 6, 18, 53, 160… ; prix pleins dès le niveau 34. Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`). Modèles des charges et des cages : T-409.
 
 ## Achats en Robux
 

@@ -22,7 +22,7 @@ Le détail, les tables et le rythme sont dans [[Progression]] (T-104, refaits po
 - **Sueur** : `2 répétitions / s × 2^(cage − 1)`, × 2 pendant les boosts de pastille ; le niveau n demande `6 × 1,00579^(n − 1)` (× 2 par sous-zone, comme la cage).
 - **Revenu d'un animal** : `2,45^(sous-zone − 1) × rang × mutation × taille` ([[Animaux]]).
 - **Vente** : 20 × revenu par seconde.
-- **Prix** : paire p = `120 × 3,95^(p − 2)` ; cage c = `50 × 3,95^(c − 2)` ; enclos e = `80 × 25,2^(e − 2)` ([[Chaussures]], [[Entraînement]], [[Enclos]]).
+- **Prix** (D-45) : paire p = `120 × 3^(p − 2) × remise(p)` ; cage c = `50 × 3^(c − 2) × remise(c)` ; enclos e = `80 × 13,2^(e − 2) × remise(e, 8, 15)` ; la remise du début (`Squat.remise`) vaut × 0,12 au 2e niveau, × 0,1 au 18e, puis s'efface jusqu'au 34e ([[Chaussures]], [[Entraînement]], [[Enclos]]).
 - **Chaussures** : chances de mutation et de taille × `(1 + 0,75 × ln p)` ([[Chaussures]]).
 - **Premières captures** garanties (2e animal, Doré, Grand, le plus rare, Cristal, Énorme, Flamme) : `Animaux.DEBUT` ([[Progression]]).
 - **Hors ligne** : revenus de l'enclos pendant l'absence, 2 h au plus (12 h avec le passe).

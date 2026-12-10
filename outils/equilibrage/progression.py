@@ -10,6 +10,7 @@
 #   python outils/equilibrage/progression.py tables     -> tables de valeurs (prix, revenus, niveaux)
 # Les valeurs ici sont la source des tables de Conception/Progression.md et de src/shared/Config/ (Squat, Animaux,
 # Chaussures, Enclos) : si on en change une, on relance le modèle et on met les deux à jour.
+# Depuis T-610 (2026-12-10), le modèle qui fait foi est progression.luau (prix × 3, remise du début, fin en 5 à 6 h).
 import math
 import random
 import statistics

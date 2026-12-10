@@ -3,19 +3,20 @@
 -- (« PanneauAgrandir »).
 -- Chaque amélioration ajoute 2 places. La clôture prend le style du niveau (ServerStorage.Clotures.<style>).
 -- longueur : profondeur de l'enclos (studs), comptée depuis l'entrée ; l'enclos de la map fait 60 au plus.
--- prix : pièces pour passer à ce niveau depuis le précédent : 80 × 25,2 ^ (niveau − 2) (2026-12-09, Conception/Progression.md).
+-- prix : pièces pour passer à ce niveau depuis le précédent : 80 × 13,2 ^ (niveau − 2) × Squat.remise(niveau, 8, 15)
+-- (T-610, 2026-12-10, Conception/Progression.md ; 13,2 = 3 ^ 2,35, un niveau toutes les deux à trois sous-zones).
 -- Dix-neuf niveaux de plus sont prévus (Émeraude à Infini, 24 à 60 places, T-106) : ils s'ajouteront ici avec
 -- leur clôture (T-409).
 local Enclos = {}
 
 Enclos.NIVEAUX = {
 	{ nom = "Bois I", style = "Bois", places = 10, longueur = 36, prix = 0 },
-	{ nom = "Bois II", style = "Bois", places = 12, longueur = 40, prix = 80 },
-	{ nom = "Bois III", style = "Bois", places = 14, longueur = 44, prix = 2000 },
-	{ nom = "Fer", style = "Fer", places = 16, longueur = 50, prix = 51000 },
-	{ nom = "Or", style = "Or", places = 18, longueur = 60, prix = 1300000 },
-	{ nom = "Diamant", style = "Diamant", places = 20, longueur = 60, prix = 3.2e7 },
-	{ nom = "Rubis", style = "Rubis", places = 22, longueur = 60, prix = 8.1e8 },
+	{ nom = "Bois II", style = "Bois", places = 12, longueur = 40, prix = 10 },
+	{ nom = "Bois III", style = "Bois", places = 14, longueur = 44, prix = 120 },
+	{ nom = "Fer", style = "Fer", places = 16, longueur = 50, prix = 1600 },
+	{ nom = "Or", style = "Or", places = 18, longueur = 60, prix = 20000 },
+	{ nom = "Diamant", style = "Diamant", places = 20, longueur = 60, prix = 260000 },
+	{ nom = "Rubis", style = "Rubis", places = 22, longueur = 60, prix = 3.3e6 },
 }
 
 Enclos.PORTE = 12 -- largeur de l'entrée, au milieu du côté avant
