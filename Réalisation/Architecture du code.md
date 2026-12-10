@@ -48,18 +48,18 @@ Trié à T-300 (2026-12-01, P2). Les modules retirés sont partis du dépôt (on
 
 | Module | Sort |
 | --- | --- |
-| `Util/Map`, `Util/Nombres`, `Util/Effets`, `Util/Apparence`, `Remotes` | Garder |
+| `Util/Map`, `Util/Nombres`, `Util/Effets`, `Remotes` | Garder (`Util/Apparence`, des compagnons, retiré à T-309) |
 | Contrôleurs `Audio`, `Effets`, `DecorAnime` | Garder, adapter |
 | Service `Donnees` | Remplacé à T-301 par le code du jeu terminé ([[Sauvegarde]]) ; ProfileStore et Wally ne servent plus |
-| Service `Boutique` | Réécrire : chaussures, charges, agrandissements |
-| Services `Compagnons`, `Oeufs`, `Index` ; contrôleurs `Compagnons`, `EcranCompagnons`, `EcranEclosion`, `EcranOeuf` | Adapter : animaux, tirage, révélation, index |
-| Services `Entrainement`, `Personnage` ; contrôleur `Rythme` | Adapter : squats, niveaux, pastille de bonus. Service `Stats` (vitesse sur la piste) retiré à T-303 |
+| Service `Boutique` (ancien catalogue d'équipement) | **Retiré à T-309** ; chaussures (service `Chaussures`), cage (`Squats`) et enclos (`Enclos`) ont leurs propres services |
+| Services `Compagnons`, `Oeufs` ; contrôleur `Compagnons` ; `Config/Compagnons`, `Config/Oeufs` | **Retirés à T-309** (le service `Index` est gardé pour le nouvel index, sans ses pages d'œufs) |
+| Service `Entrainement`, contrôleur `Rythme`, `Config/Equipement`, `Config/Mondes`, `Config/Stats` | **Retirés à T-309** (squats : service `Squats`) ; service `Personnage` gardé. Service `Stats` retiré à T-303 |
 | Service et contrôleur `Saut` | Réécrire : jauge et vol calculé |
 | Services `Anneaux`, `Paliers`, `Recompenses` ; contrôleurs `Paliers`, `Recompenses`, `Cadeau`, `TableauQuetes`, `BoutiqueProvisoire` ; `Config/Paliers`, `Config/Recompenses` | **Retirés à T-300**, avec leurs appels (garde de la boutique et des œufs, boosts, quêtes comptées), l'invite du magasin, 9 événements réseau et leurs textes |
 | Contrôleur `Hud` | Réduit à T-303 aux messages `Notif` et aux « +1 » d'entraînement (écran `HudMessages`) ; à refaire avec le HUD (T-307) |
 | `Config/*` | Réécrire avec les valeurs du nouveau jeu |
 
-Profil repris à zéro à T-301 (nouveau magasin, version 1) : les champs des services retirés (quêtes, paliers) sont partis ; ceux des services hérités encore en place (`compagnons`, `equipement`, `gemmes`, `index`) restent jusqu'à leur réécriture. Chaque tâche ajoute ses clés au modèle ([[Sauvegarde]]).
+Profil repris à zéro à T-301 (nouveau magasin, version 1) ; **version 2 à T-309** (2026-12-10) : la migration retire `stats`, `equipement`, `compagnons`, `gemmes`, `oeufsOuverts` et les pages d'œufs de l'index. Il ne reste plus de code de l'ancien jeu dans `src/` ; l'ancien monde (`Workspace.Mondes`) et ses assets sont encore dans la place, sans code. Chaque tâche ajoute ses clés au modèle ([[Sauvegarde]]).
 
 ## Règles
 

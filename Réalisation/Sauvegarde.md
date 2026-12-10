@@ -20,12 +20,13 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - `Donnees.donnees(player)` : la table du profil, à modifier directement ; `nil` tant que le joueur n'est pas chargé.
 - `Donnees.estCharge(player)`, `Donnees.auChargement(fn)`.
 - `Donnees.sauvegarderAsync(player)` : sauvegarde tout de suite et renvoie vrai si c'est écrit. À appeler après un achat en Robux, avant de le confirmer ([[Monétisation]]).
-- Pièces, record, stats, gemmes, matériel : passer par la leaderstat ou l'attribut, le service les recopie dans le profil.
+- Pièces, record : passer par la leaderstat ou l'attribut, le service les recopie dans le profil.
 
 ## Changer la forme des données
 
 - Ajouter une clé à `Config/Donnees.MODELE` suffit : elle est remplie toute seule chez les anciens joueurs.
 - Renommer, déplacer ou convertir une donnée : monter `VERSION` et écrire la migration `MIGRATIONS[ancienne version]` dans le service.
+- Version 2 (T-309, 2026-12-10) : `MIGRATIONS[1]` retire les clés de l'ancien jeu (`stats`, `equipement`, `compagnons`, `gemmes`, `oeufsOuverts`, `index.chance`, pages d'index autres que « zone:N »). Essayée sur un vrai profil v1 : chargé, réécrit en v2, record, pièces et chaussures gardés.
 - Ne stocker que des nombres (finis), textes, booléens et tables à clés texte ou listes sans trous.
 
 ## Studio

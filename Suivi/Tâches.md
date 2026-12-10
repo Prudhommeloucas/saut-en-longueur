@@ -43,7 +43,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-306 Boutique (partie chaussures faite, P1, 2026-12-02 : achat et port au stand ; reste : charges)
 - [ ] T-307 Écrans provisoires
 - [ ] T-308 Simulation et réglage
-- [ ] T-309 Retrait du code hérité et sauvegarde version 2
+- [x] T-309 Retrait du code hérité et sauvegarde version 2 (2026-12-10, P2 ; ancien monde et assets encore dans la place, sans code)
 
 ## Phase 4 — Animaux, effets, sons
 
