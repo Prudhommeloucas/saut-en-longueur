@@ -43,27 +43,22 @@ function SautAuto.demarrer()
 	ecran.ResetOnSpawn = false
 	ecran.DisplayOrder = 5
 	ecran.Parent = player:WaitForChild("PlayerGui")
-	local groupe = Instance.new("Frame")
-	groupe.Name = "Groupe"
-	groupe.BackgroundTransparency = 1
-	groupe.Size = UDim2.fromScale(1, 1)
-	groupe.Parent = ecran
-	local echelle = Instance.new("UIScale")
-	echelle.Name = "Echelle"
-	echelle.Parent = groupe
-	Interface.suivreEchelle(echelle)
-
+	-- sous le bouton Animaux du HUD ; l'échelle (Interface) s'applique au bouton seul, ancré au bord droit
 	bouton = Instance.new("TextButton")
 	bouton.Name = "Auto"
 	bouton.AnchorPoint = Vector2.new(1, 0.5)
-	bouton.Position = UDim2.new(1, -14, 0.5, 92)
+	bouton.Position = UDim2.new(1, -12, 0.66, 0)
 	bouton.Size = UDim2.fromOffset(104, 44)
 	bouton.AutoButtonColor = false
 	bouton.FontFace = POLICE
 	bouton.Text = "   " .. Textes.SAUT_AUTO
 	bouton.TextSize = 24
 	bouton.TextColor3 = Color3.new(1, 1, 1)
-	bouton.Parent = groupe
+	bouton.Parent = ecran
+	local echelle = Instance.new("UIScale")
+	echelle.Name = "Echelle"
+	echelle.Parent = bouton
+	Interface.suivreEchelle(echelle)
 	local coin = Instance.new("UICorner")
 	coin.CornerRadius = UDim.new(1, 0)
 	coin.Parent = bouton
