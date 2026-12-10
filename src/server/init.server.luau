@@ -16,6 +16,7 @@ local ORDRE = {
 	"Squats", -- répétitions sur la machine de son enclos : sueur, niveau de squat
 	"PostesSquat", -- machine à squat au poste de squat de chaque enclos, selon la cage du propriétaire
 	"Chaussures", -- achat et port des paires au stand de chaussures de son enclos
+	"Classements", -- record et revenu mondiaux, dix premiers sur les panneaux du spawn
 }
 
 for _, nom in ORDRE do

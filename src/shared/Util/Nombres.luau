@@ -62,4 +62,22 @@ function Nombres.cleDistance(metres: number): number
 	return Nombres.LIMITE_CM + math.floor(math.log10(cm / Nombres.LIMITE_CM) * 1000)
 end
 
+-- Mètres d'après une clé de Nombres.cleDistance (classements)
+function Nombres.depuisCleDistance(cle: number): number
+	if cle < Nombres.LIMITE_CM then
+		return cle / 100
+	end
+	return Nombres.LIMITE_CM * 10 ^ ((cle - Nombres.LIMITE_CM) / 1000) / 100
+end
+
+-- Clé entière d'un classement de très grands nombres (revenus jusqu'à 10^30 et plus) : log10(1 + x) × precision
+function Nombres.cleGrand(x: number, precision: number): number
+	return math.floor(math.log10(1 + math.max(x, 0)) * precision)
+end
+
+-- Nombre d'après une clé de Nombres.cleGrand
+function Nombres.depuisCleGrand(cle: number, precision: number): number
+	return 10 ^ (cle / precision) - 1
+end
+
 return Nombres
