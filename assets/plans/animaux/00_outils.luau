@@ -1,0 +1,338 @@
+--!nocheck
+-- Animaux, étape 0 : outils communs (refonte « anatomie naturelle », demande de KHALDI, 2026-12-10).
+-- À coller dans execute_luau du MCP Roblox Studio (contexte Edit), puis un fichier de zone (zone_01.luau…).
+-- Les fichiers se passent les outils par _G.Anim. Relancer un fichier de zone remplace ses 9 modèles.
+--
+-- Repère d'écriture : x = côté (x > 0 à droite de l'animal), y = hauteur, f = vers l'avant. A.v(x, y, f) donne
+-- le point du monde (l'animal regarde vers -Z). Les unités sont libres (des « cm » de l'animal) : A.construire
+-- remet l'animal à la hauteur voulue en studs, pose le plus bas point sur y = 0 et arrondit les gros blocs.
+--
+-- Anatomie (les mêmes règles pour toutes les zones) :
+--  - corps en tonneau : un bloc `Corps` (la PrimaryPart) et des volumes qui se chevauchent (poitrine, croupe) ;
+--  - membres en segments inclinés de plus en plus fins (A.chaine) : épaule, coude, genou ; hanche, grasset, jarret ;
+--    les pattes arrière plient vers l'arrière au jarret, les pattes avant restent presque droites ;
+--  - cou incliné, tête dans son propre repère (A.repere) : museau, oreilles, cornes et yeux suivent son inclinaison ;
+--  - yeux `OeilG`/`OeilD` (noir) avec reflet `RefletG`/`RefletD` (blanc Neon), noms lus par HabillageAnimal.
+
+local A = {}
+_G.Anim = A
+
+A.NEON = Enum.Material.Neon
+A.METAL = Enum.Material.Metal
+A.NOIR = Color3.fromRGB(27, 27, 34)
+A.BLANC = Color3.fromRGB(255, 255, 255)
+
+-- Hauteur du modèle en studs selon le rang (D-38) ; la zone et la taille tirée multiplient ensuite.
+A.HAUTEUR_RANG = { [1] = 2.5, [2] = 2.5, [3] = 5, [4] = 5, [5] = 7.5, [6] = 7.5, [7] = 10, [8] = 10, [0] = 12 }
+
+-- Arrondi en escalier (D-44) : appliqué après la mise à l'échelle, en studs
+local ARRONDI_MIN = 0.28 -- plus petite dimension sous laquelle un bloc reste un cube
+local ARRONDI_DOUBLE = 0.5 -- au-dessus, une seconde marche (_R)
+local ARRONDI_PART = 0.22
+
+function A.c(x)
+	if typeof(x) == "Color3" then
+		return x
+	end
+	return Color3.fromHex(x)
+end
+
+-- t > 0 éclaircit, t < 0 assombrit
+function A.nuance(c, t)
+	c = A.c(c)
+	if t > 0 then
+		return c:Lerp(Color3.new(1, 1, 1), t)
+	end
+	return c:Lerp(Color3.new(0, 0, 0), -t)
+end
+
+function A.v(x, y, f)
+	return Vector3.new(x, y, -f)
+end
+local v = A.v
+
+function A.nouveau(id)
+	return { id = id, pieces = {} }
+end
+
+-- o : { matiere, cube = true (jamais arrondi), rot = CFrame }
+local function ajouter(an, nom, cf, taille, couleur, o)
+	o = o or {}
+	table.insert(an.pieces, {
+		nom = nom,
+		cf = cf,
+		taille = Vector3.new(math.abs(taille.X), math.abs(taille.Y), math.abs(taille.Z)),
+		couleur = A.c(couleur),
+		matiere = o.matiere,
+		cube = o.cube,
+	})
+end
+
+-- Bloc droit : centre (A.v), taille (largeur, hauteur, longueur avant-arrière)
+function A.bloc(an, nom, centre, lx, ly, lf, couleur, o)
+	local cf = CFrame.new(centre) * ((o and o.rot) or CFrame.identity)
+	ajouter(an, nom, cf, Vector3.new(lx, ly, lf), couleur, o)
+end
+
+-- Repère orienté : origine (A.v) ; tangage (degrés, > 0 lève l'avant) ; lacet (degrés, > 0 tourne vers la gauche
+-- de l'animal) ; roulis (degrés). Ses points locaux s'écrivent aussi en (x, y, f).
+function A.repere(origine, tangage, lacet, roulis)
+	return CFrame.new(origine)
+		* CFrame.Angles(0, math.rad(lacet or 0), 0)
+		* CFrame.Angles(math.rad(tangage or 0), 0, 0)
+		* CFrame.Angles(0, 0, math.rad(roulis or 0))
+end
+
+-- Point d'un repère
+function A.p(R, x, y, f)
+	return R:PointToWorldSpace(v(x, y, f))
+end
+
+-- Bloc posé dans un repère (il en suit l'orientation) ; o.rot tourne encore le bloc autour de son centre
+function A.dans(an, nom, R, x, y, f, lx, ly, lf, couleur, o)
+	local cf = R * CFrame.new(v(x, y, f)) * ((o and o.rot) or CFrame.identity)
+	ajouter(an, nom, cf, Vector3.new(lx, ly, lf), couleur, o)
+end
+
+-- Rotation d'un bloc en degrés (tangage, lacet, roulis), pour o.rot
+function A.rot(tangage, lacet, roulis)
+	return CFrame.Angles(0, math.rad(lacet or 0), 0)
+		* CFrame.Angles(math.rad(tangage or 0), 0, 0)
+		* CFrame.Angles(0, 0, math.rad(roulis or 0))
+end
+
+-- Segment tendu de a à b (points du monde) : largeur le long de l'axe « côté » (o.cote, x par défaut),
+-- épaisseur dans l'autre sens. o.rab allonge le segment aux deux bouts (pour fermer les coudes).
+function A.segment(an, nom, a, b, larg, ep, couleur, o)
+	o = o or {}
+	local d = b - a
+	local y = d.Unit
+	local ref = o.cote or Vector3.xAxis
+	local x = ref - y * ref:Dot(y)
+	if x.Magnitude < 1e-4 then
+		x = Vector3.zAxis - y * y.Z
+	end
+	x = x.Unit
+	local z = x:Cross(y)
+	local cf = CFrame.fromMatrix((a + b) / 2, x, y, z)
+	ajouter(an, nom, cf, Vector3.new(larg, d.Magnitude + 2 * (o.rab or 0), ep), couleur, o)
+end
+
+-- Chaîne de segments par les points pts (monde), largeurs et épaisseurs données à chaque point (dégressives).
+-- Le premier segment porte le nom, les suivants nom2, nom3… Les coudes sont fermés par un léger recouvrement.
+function A.chaine(an, nom, pts, largs, eps, couleur, o)
+	o = o or {}
+	for i = 1, #pts - 1 do
+		local l = (largs[i] + largs[i + 1]) / 2
+		local e = (eps[i] + eps[i + 1]) / 2
+		-- un segment sur deux un peu plus épais : jamais deux faces dans le même plan quand la chaîne est droite
+		if i % 2 == 0 then
+			l, e = l * 1.06, e * 1.06
+		end
+		local rab = (i < #pts - 1 or o.rabFin) and math.min(l, e) * 0.3 or 0
+		local a, b = pts[i], pts[i + 1]
+		if i > 1 then
+			a = a - (b - a).Unit * math.min(l, e) * 0.3
+		end
+		A.segment(an, i == 1 and nom or (nom .. i), a, b + (b - a).Unit * rab, l, e, couleur, {
+			cote = o.cote,
+			matiere = o.matiere,
+			cube = o.cube,
+		})
+	end
+end
+
+-- Courbe de Bézier (monde) échantillonnée en n + 1 points
+function A.courbe(p0, p1, p2, p3, n)
+	local pts = {}
+	for i = 0, n do
+		local t = i / n
+		local u = 1 - t
+		table.insert(pts, p0 * u * u * u + p1 * 3 * u * u * t + p2 * 3 * u * t * t + p3 * t * t * t)
+	end
+	return pts
+end
+
+-- Liste de valeurs de a à b en n + 1 pas
+function A.degrade(a, b, n)
+	local t = {}
+	for i = 0, n do
+		table.insert(t, a + (b - a) * i / n)
+	end
+	return t
+end
+
+-- Patte avant d'un quadrupède, de l'épaule (x, y, f) au sol. o : ep (épaisseur en haut), pied (hauteur du sabot
+-- ou de la patte), couleur du pied, plie (avance du coude, < 0 = recule), sabot = true (sabot) ou patte (doigts).
+function A.patteAv(an, nom, x, y, f, couleur, o)
+	o = o or {}
+	local ep = o.ep or y * 0.16
+	local pied = o.pied or ep * 0.55
+	local pts = {
+		v(x, y, f),
+		v(x, y * 0.52, f - ep * 0.35 + (o.plie or 0)),
+		v(x, pied * 0.9, f - ep * 0.05),
+	}
+	A.chaine(an, nom, pts, { ep * 1.05, ep * 0.72, ep * 0.6 }, { ep * 1.25, ep * 0.78, ep * 0.6 }, couleur)
+	A.bloc(
+		an,
+		nom .. "Pied",
+		v(x, pied / 2, f + ep * 0.08),
+		ep * 0.72,
+		pied,
+		ep * (o.sabot and 0.8 or 1.05),
+		o.couleurPied or couleur
+	)
+end
+
+-- Patte arrière : hanche (x, y, f) -> grasset (en avant) -> jarret (en arrière) -> canon presque droit -> pied.
+-- o : ep, cuisse (épaisseur relative de la cuisse), jarret (hauteur relative du jarret), pied, couleurPied, sabot.
+function A.patteAr(an, nom, x, y, f, couleur, o)
+	o = o or {}
+	local ep = o.ep or y * 0.18
+	local pied = o.pied or ep * 0.5
+	local jarret = (o.jarret or 0.36) * y
+	local pts = {
+		v(x, y, f),
+		v(x, y * 0.66, f + ep * 0.55),
+		v(x, jarret, f - ep * 0.55),
+		v(x, pied * 0.9, f - ep * 0.4),
+	}
+	local cu = o.cuisse or 1.5
+	A.chaine(
+		an,
+		nom,
+		pts,
+		{ ep * cu, ep * 0.95, ep * 0.62, ep * 0.55 },
+		{ ep * cu * 1.15, ep * 1.0, ep * 0.6, ep * 0.55 },
+		couleur
+	)
+	A.bloc(
+		an,
+		nom .. "Pied",
+		v(x, pied / 2, f - ep * 0.25),
+		ep * 0.68,
+		pied,
+		ep * (o.sabot and 0.78 or 1.1),
+		o.couleurPied or couleur
+	)
+end
+
+-- Deux yeux sur une tête de repère R : (x, y, f) = coin avant de l'œil gauche dans R (le droit est symétrique),
+-- t = taille. Œil noir qui dépasse de la joue, reflet blanc en haut et vers l'avant. couleur : œil brillant (Neon).
+function A.yeux(an, R, x, y, f, t, couleur)
+	for _, s in { { "G", -1 }, { "D", 1 } } do
+		A.dans(an, "Oeil" .. s[1], R, s[2] * x, y, f - t * 0.5, t * 0.62, t, t, couleur or A.NOIR, {
+			matiere = couleur and A.NEON or nil,
+			cube = true,
+		})
+		if not couleur then
+			A.dans(
+				an,
+				"Reflet" .. s[1],
+				R,
+				s[2] * (x + t * 0.08),
+				y + t * 0.24,
+				f - t * 0.2,
+				t * 0.5,
+				t * 0.32,
+				t * 0.32,
+				A.BLANC,
+				{
+					matiere = A.NEON,
+					cube = true,
+				}
+			)
+		end
+	end
+end
+
+-- Met en Parts : hauteur (studs) du modèle fini, attributs { Zone, Rang, Rarete }
+local function bloc(modele, nom, taille, cf, p)
+	local part = Instance.new("Part")
+	part.Name = nom
+	part.Size = taille
+	part.CFrame = cf
+	part.Color = p.couleur
+	part.Material = p.matiere or Enum.Material.Plastic
+	part.TopSurface = Enum.SurfaceType.Studs
+	part.BottomSurface = Enum.SurfaceType.Inlet
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = true
+	part.CastShadow = math.max(taille.X, taille.Z) > 0.3
+	part.Parent = modele
+	return part
+end
+
+function A.construire(an, hauteur, attributs)
+	local minY, maxY = math.huge, -math.huge
+	for _, p in an.pieces do
+		local h = p.taille / 2
+		for _, sx in { -1, 1 } do
+			for _, sy in { -1, 1 } do
+				for _, sz in { -1, 1 } do
+					local y = p.cf:PointToWorldSpace(Vector3.new(sx * h.X, sy * h.Y, sz * h.Z)).Y
+					minY, maxY = math.min(minY, y), math.max(maxY, y)
+				end
+			end
+		end
+	end
+	local k = hauteur / (maxY - minY)
+	local m = Instance.new("Model")
+	m.Name = an.id
+	local corps
+	for _, p in an.pieces do
+		local pos = (p.cf.Position - Vector3.new(0, minY, 0)) * k
+		local cf = p.cf.Rotation + pos
+		local t = p.taille * k
+		local mini = math.min(t.X, t.Y, t.Z)
+		local part
+		if p.cube or p.matiere == A.NEON or mini < ARRONDI_MIN then
+			part = bloc(m, p.nom, t, cf, p)
+		else
+			local r = mini * ARRONDI_PART
+			part = bloc(m, p.nom, Vector3.new(t.X - 2 * r, t.Y, t.Z - 2 * r), cf, p)
+			bloc(m, p.nom .. "_X", Vector3.new(t.X, t.Y - 2 * r, t.Z - 2 * r), cf, p)
+			bloc(m, p.nom .. "_Z", Vector3.new(t.X - 2 * r, t.Y - 2 * r, t.Z), cf, p)
+			if mini >= ARRONDI_DOUBLE then
+				bloc(m, p.nom .. "_R", Vector3.new(t.X - r, t.Y - r, t.Z - r), cf, p)
+			end
+		end
+		if p.nom == "Corps" and not corps then
+			corps = part
+		end
+	end
+	assert(corps, an.id .. " : pas de bloc Corps")
+	m.PrimaryPart = corps
+	-- Pivot au sol sous le centre du corps : PivotTo pose l'animal sur ses pattes
+	corps.PivotOffset = corps.CFrame:Inverse() * CFrame.new(corps.Position.X, 0, corps.Position.Z)
+	m:SetAttribute("Espece", an.id)
+	for cle, val in attributs do
+		m:SetAttribute(cle, val)
+	end
+	return m
+end
+
+-- Construit une zone : animaux = { { id, rang, rarete, f = function(an) } } ; remplace les modèles de
+-- ReplicatedStorage.Assets.Animaux, ou, si vers est un dossier, les y range (vitrine).
+function A.zone(zone, animaux, vers)
+	local RS = game:GetService("ReplicatedStorage")
+	local dossier = vers or RS.Assets.Animaux
+	local bilan = {}
+	for _, d in animaux do
+		local an = A.nouveau(d.id)
+		d.f(an)
+		local m = A.construire(an, A.HAUTEUR_RANG[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
+		local ancien = dossier:FindFirstChild(d.id)
+		if ancien then
+			ancien:Destroy()
+		end
+		m.Parent = dossier
+		table.insert(bilan, d.id .. "=" .. #m:GetChildren())
+		task.wait()
+	end
+	return table.concat(bilan, ", ")
+end
+
+return "outils prêts"

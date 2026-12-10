@@ -56,6 +56,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-407 Animations du joueur
 - [ ] T-408 Mouvements des animaux (promenade dans l'enclos faite, P1, 2026-12-09 ; reste : capture, arrivée)
 - [ ] T-409 Charges et cages à squat (60 niveaux), clôtures des niveaux d'enclos manquants
+- [ ] T-410 Finir les animaux : anatomie naturelle et cohérente des 180 animaux (commencée, P1, 2026-12-10 : constructeur commun `assets/plans/animaux/00_outils.luau` et zone 1 refaite dans `zone_01.luau`, essais dans `Workspace.VitrineAnatomie`, pas encore validée par KHALDI ni posée dans `Assets.Animaux` ; reste : validation de la zone 1, zones 2 à 20, remplacement des modèles)
 
 ## Phase 5 — Interface
 

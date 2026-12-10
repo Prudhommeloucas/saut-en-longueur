@@ -90,6 +90,7 @@ La priorité de finition du jeu ([[Effets visuels]], [[Sons et musique]]).
 | T-407 | Animations du joueur ([[Animations]]) : cinq déjà publiées ([[Registre des animations]]), restent `jauge` et `squat` | M | T-303 | Les six animations jouent au bon moment |
 | T-408 | Mouvements des animaux par le code (enclos, capture, arrivée) | M | T-401 | Les animaux vivent dans l'enclos |
 | T-409 | Modèles des charges et des cages à squat (60 niveaux) et clôtures des niveaux d'enclos encore sans modèle | M | T-106 | Dans `Assets`, inscrits au [[Registre des modèles]] |
+| T-410 | Finir les animaux : anatomie naturelle et cohérente des 180 animaux (proportions réelles partout, zones 1 à 4 comprises), avec le constructeur commun `assets/plans/animaux/` | L | T-401 | Les 180 modèles refaits dans `Assets.Animaux`, validés par KHALDI zone par zone, [[Registre des modèles]] à jour |
 
 ## Phase 5 — Interface
 
