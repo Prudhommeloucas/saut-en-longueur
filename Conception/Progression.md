@@ -75,9 +75,9 @@ Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussur
 | 4-1 | 540 | 1041 | Semelles de basalte (7,1 M) | 10. Coffre-fort (3 M) |
 | 4-2 | 600 | 1161 | Bottes de pompier (28 M) | 11. Piano (12 M) |
 | 4-3 | 660 | 1281 | Bottes magma (110 M) | 12. Voiture (46 M) |
-| 5-1 | 720 | 1401 | Sabots nuage (440 M) | 13. Éléphant (180 M) |
-| 5-2 | 780 | 1521 | Chaussons plume (1,7 B) | 14. Camion (720 M) |
-| 5-3 | 840 | 1641 | Sandales ailées (6,8 B) | 15. Bus (2,8 B) |
+| 5-1 | 720 | 1401 | Sabots gland (440 M) | 13. Éléphant (180 M) |
+| 5-2 | 780 | 1521 | Chaussons renard (1,7 B) | 14. Camion (720 M) |
+| 5-3 | 840 | 1641 | Bottes de bûcheron (6,8 B) | 15. Bus (2,8 B) |
 | 6-1 | 900 | 1761 | Chaussures de safari (27 B) | 16. Baleine (11 B) |
 | 6-2 | 960 | 1881 | Sandales tressées (110 B) | 17. Locomotive (44 B) |
 | 6-3 | 1020 | 2001 | Bottes zèbre (420 B) | 18. Avion (180 B) |

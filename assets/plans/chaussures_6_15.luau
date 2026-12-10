@@ -3,7 +3,8 @@
 -- de la version 2 des paires 1 à 5 (`chaussures.luau`) : cubes simples à studs, bouts arrondis par paliers,
 -- semelles en couches, détails en fines lamelles. La lave et les flammes sont en Neon.
 --   6 Babouches dorées   7 Après-ski   8 Raquettes   9 Patins à glace   10 Semelles de basalte
---   11 Bottes de pompier   12 Bottes magma   13 Sabots nuage   14 Chaussons plume   15 Sandales ailées
+--   11 Bottes de pompier   12 Bottes magma
+-- Les paires 13 à 15 (thème nuages) ont été remplacées le 2026-12-10 par celles de la forêt : chaussures_zone5.luau.
 --
 -- Même convention que `chaussures.luau` : un Model par paire, UNE chaussure symétrique clonée sur chaque pied,
 -- PrimaryPart « Poignee » au centre du dessous du pied, pointe vers −Z, rien au-dessus de 1,25.
@@ -90,22 +91,6 @@ end
 local function neon(...)
 	for _, p in { ... } do
 		p.Material = Enum.Material.Neon
-	end
-end
-
--- Plume ou plaque inclinée sur le flanc (x = ±x) : part de (y, z), longue de l, montant de « angle » degrés vers
--- l'arrière (+Z)
-local function plumeFlanc(m, nom, couleur, x, y, z, l, angle, hauteur, epaisseur)
-	local a = math.rad(angle)
-	for _, s in { 1, -1 } do
-		bloc(
-			m,
-			nom,
-			couleur,
-			V(epaisseur or 0.04, hauteur or 0.1, l),
-			V(s * x, y + math.sin(a) * l / 2, z + math.cos(a) * l / 2),
-			V(-angle, 0, 0)
-		)
 	end
 end
 
@@ -384,124 +369,6 @@ local PAIRES = {
 			flamme(0.38, 0.64, 0.22, 0.5, 1.1)
 			flamme(-0.64, -0.38, 0.22, 0.5, 1.1)
 			flamme(-0.22, 0.22, 0.48, 0.66, 1.18)
-		end,
-	},
-	{
-		id = "SabotsNuage",
-		numero = 13,
-		nom = "Sabots nuage",
-		-- Sabots nuage : semelle épaisse bleu ciel, dessus en nuage de bosses blanches, talon ouvert, petit
-		-- arc-en-ciel sur chaque flanc de la semelle
-		construire = function(m)
-			local BLANC, NUAGE, OMBRE = rgb("#ffffff"), rgb("#eef4ff"), rgb("#cfdcf2")
-			local CIEL, CIEL_FONCE = rgb("#9fd8ff"), rgb("#5fb4f0")
-			boite(m, "Semelle", CIEL, -0.6, 0.6, -0.05, 0.22, -0.88, 0.62)
-			boite(m, "Semelle bout", CIEL, -0.46, 0.46, -0.05, 0.2, -1.0, -0.88)
-			boite(m, "Semelle talon", CIEL, -0.46, 0.46, -0.05, 0.22, 0.62, 0.7)
-			boite(m, "Filet", CIEL_FONCE, -0.61, 0.61, 0.0, 0.04, -0.88, 0.63)
-			boite(m, "Filet bout", CIEL_FONCE, -0.47, 0.47, 0.0, 0.04, -1.01, -0.88)
-			-- Dessus en nuage, fermé devant, ouvert derrière
-			boite(m, "Dessus", BLANC, -0.6, 0.6, 0.22, 0.54, -0.86, 0.06)
-			boite(m, "Dessus bout", BLANC, -0.46, 0.46, 0.2, 0.48, -0.98, -0.86)
-			boite(m, "Bosse", NUAGE, -0.4, 0.06, 0.54, 0.72, -0.8, -0.44)
-			boite(m, "Bosse", BLANC, -0.1, 0.42, 0.54, 0.66, -0.58, -0.2)
-			boite(m, "Bosse", NUAGE, -0.5, -0.14, 0.54, 0.62, -0.3, 0.02)
-			deux(m, "Bosse flanc", NUAGE, 0.6, 0.72, 0.26, 0.5, -0.8, -0.5)
-			deux(m, "Bosse flanc", BLANC, 0.6, 0.7, 0.32, 0.58, -0.42, -0.1)
-			deux(m, "Bosse flanc", NUAGE, 0.58, 0.66, 0.24, 0.42, -0.08, 0.12)
-			boite(m, "Bosse bout", NUAGE, -0.3, 0.3, 0.26, 0.46, -1.06, -0.98)
-			deux(m, "Ombre", OMBRE, 0.6, 0.73, 0.22, 0.27, -0.82, -0.48)
-			boite(m, "Talon", NUAGE, -0.58, 0.58, 0.22, 0.36, 0.44, 0.66)
-			-- Arc-en-ciel sur la semelle
-			deux(m, "Arc rouge", rgb("#ff5d6c"), 0.6, 0.62, 0.16, 0.2, 0.0, 0.5)
-			deux(m, "Arc jaune", rgb("#ffd23f"), 0.6, 0.62, 0.12, 0.16, 0.04, 0.46)
-			deux(m, "Arc vert", rgb("#5be07a"), 0.6, 0.62, 0.08, 0.12, 0.08, 0.42)
-		end,
-	},
-	{
-		id = "ChaussonsPlume",
-		numero = 14,
-		nom = "Chaussons plume",
-		-- Chaussons plume : chaussons ronds lilas, col de plumes blanches, roses et bleu ciel tout autour, grande
-		-- plume blanche au talon, bijou doré sur le dessus
-		construire = function(m)
-			local LILAS, LILAS_FONCE, CREME = rgb("#c9b3ff"), rgb("#9d82f0"), rgb("#fff1d6")
-			local BLANC, ROSE, CIEL, OR = rgb("#ffffff"), rgb("#ffb3d9"), rgb("#a8dcff"), rgb("#ffd25a")
-			boite(m, "Semelle", CREME, -0.62, 0.62, -0.05, 0.12, -0.9, 0.6)
-			boite(m, "Semelle bout", CREME, -0.48, 0.48, -0.05, 0.12, -1.0, -0.9)
-			boite(m, "Semelle talon", CREME, -0.48, 0.48, -0.05, 0.12, 0.6, 0.68)
-			boite(m, "Corps", LILAS, -0.6, 0.6, 0.12, 0.5, -0.88, 0.58)
-			boite(m, "Corps bout", LILAS, -0.46, 0.46, 0.12, 0.46, -0.98, -0.88)
-			boite(m, "Corps talon", LILAS, -0.46, 0.46, 0.12, 0.46, 0.58, 0.66)
-			boite(m, "Dessus", LILAS, -0.48, 0.48, 0.5, 0.6, -0.8, -0.2)
-			boite(m, "Col", LILAS_FONCE, -0.64, 0.64, 0.5, 0.62, -0.2, 0.64)
-			bloc(m, "Bijou", OR, V(0.16, 0.05, 0.16), V(0, 0.625, -0.5), V(0, 45, 0))
-			bloc(m, "Bijou coeur", ROSE, V(0.08, 0.05, 0.08), V(0, 0.65, -0.5), V(0, 45, 0))
-			-- Plumes du col : sur les flancs, couchées vers l'extérieur ; derrière, vers l'arrière
-			local couleurs = { BLANC, ROSE, CIEL, BLANC }
-			for i, z in { -0.12, 0.12, 0.36 } do
-				for _, s in { 1, -1 } do
-					bloc(m, "Plume", couleurs[i], V(0.42, 0.04, 0.17), V(s * 0.66, 0.7, z), V(0, 0, 35 * s))
-				end
-			end
-			for i, x in { -0.3, 0, 0.3 } do
-				bloc(m, "Plume", couleurs[i + 1], V(0.17, 0.04, 0.42), V(x, 0.7, 0.8), V(-35, 0, 0))
-			end
-			-- Grande plume au talon, penchée en arrière, nervure dorée
-			bloc(m, "Grande plume", BLANC, V(0.06, 0.5, 0.22), V(0, 0.9, 0.7), V(20, 0, 0))
-			bloc(
-				m,
-				"Grande plume bout",
-				ROSE,
-				V(0.06, 0.08, 0.14),
-				V(0, 0.9 + 0.29 * math.cos(math.rad(20)), 0.7 + 0.29 * math.sin(math.rad(20))),
-				V(20, 0, 0)
-			)
-			for _, s in { 1, -1 } do
-				bloc(m, "Nervure", OR, V(0.01, 0.5, 0.03), V(s * 0.035, 0.9, 0.7), V(20, 0, 0))
-			end
-		end,
-	},
-	{
-		id = "SandalesAilees",
-		numero = 15,
-		nom = "Sandales ailées",
-		-- Sandales ailées : sandales blanches à brides dorées montant à la cheville (spartiates), une aile blanche
-		-- de quatre plumes sur chaque flanc, pierre bleu ciel sur la bride des orteils
-		construire = function(m)
-			local BLANC, OR, OR_FONCE = rgb("#fbf8f0"), rgb("#ffc83a"), rgb("#d99a1e")
-			local AILE, AILE_OMBRE, CIEL = rgb("#ffffff"), rgb("#dfe8f5"), rgb("#8fd3ff")
-			boite(m, "Dessous", OR_FONCE, -0.6, 0.6, -0.06, 0.04, -0.66, 0.58)
-			boite(m, "Dessous bout", OR_FONCE, -0.46, 0.46, -0.06, 0.04, -0.76, -0.66)
-			boite(m, "Semelle", BLANC, -0.58, 0.58, 0.04, 0.18, -0.64, 0.56)
-			boite(m, "Semelle bout", BLANC, -0.44, 0.44, 0.04, 0.18, -0.74, -0.64)
-			boite(m, "Bord", OR, -0.6, 0.6, 0.18, 0.22, -0.66, 0.58)
-			boite(m, "Bord bout", OR, -0.46, 0.46, 0.18, 0.22, -0.76, -0.66)
-			-- Brides
-			boite(m, "Bride orteils", OR, -0.57, 0.57, 0.22, 0.4, -0.5, -0.32)
-			boite(m, "Pierre", CIEL, -0.07, 0.07, 0.26, 0.38, -0.52, -0.5)
-			boite(m, "Bride milieu", OR, -0.57, 0.57, 0.22, 0.44, -0.08, 0.08)
-			boite(m, "Contrefort", OR, -0.57, 0.57, 0.22, 0.5, 0.44, 0.58)
-			for i, y in { 0.56, 0.74, 0.92 } do
-				boite(m, "Lien" .. i, OR, -0.56, 0.56, y - 0.04, y + 0.04, -0.32, 0.54)
-			end
-			boite(m, "Montant devant", OR_FONCE, -0.06, 0.06, 0.4, 0.96, -0.34, -0.3)
-			boite(m, "Montant derriere", OR_FONCE, -0.06, 0.06, 0.22, 0.96, 0.52, 0.56)
-			deux(m, "Montant cote", OR_FONCE, 0.54, 0.58, 0.22, 0.6, 0.06, 0.18)
-			-- Ailes : attache dorée, quatre plumes de plus en plus courtes et basses
-			deux(m, "Attache", OR, 0.56, 0.64, 0.68, 0.9, 0.06, 0.26)
-			for i, p in { { 0.62, 35 }, { 0.52, 22 }, { 0.42, 10 }, { 0.32, -2 } } do
-				plumeFlanc(
-					m,
-					"Plume" .. i,
-					if i % 2 == 1 then AILE else AILE_OMBRE,
-					0.62 + i * 0.012,
-					0.86 - i * 0.07,
-					0.16,
-					p[1],
-					p[2]
-				)
-			end
 		end,
 	},
 }

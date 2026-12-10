@@ -69,7 +69,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-601 Zone 2 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-03 ; chaussures faites, P1, 2026-12-02 ; sons d'ambiance faits, P2, 2026-12-05)
 - [x] T-602 Zone 3 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-03 ; chaussures faites, P1, 2026-12-02 ; sons d'ambiance faits, P2, 2026-12-05)
 - [x] T-603 Zone 4 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-03 ; chaussures faites, P1, 2026-12-02 ; sons d'ambiance faits, P2, 2026-12-05)
-- [x] T-604 Zone 5 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-04 ; chaussures faites, P1, 2026-12-02, sur le thème nuages : à revoir pour la forêt, retouche à part ; sons d'ambiance faits, P2, 2026-12-05)
+- [x] T-604 Zone 5 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-04 ; chaussures faites, P1, 2026-12-02, refaites pour la forêt, P2, 2026-12-10 ; sons d'ambiance faits, P2, 2026-12-05)
 - [x] T-605 Zone 6 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-04 ; sons d'ambiance faits, P2, 2026-12-05 ; chaussures faites, P2, 2026-12-07)
 - [x] T-606 Zone 7 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-04 ; sons d'ambiance faits, P2, 2026-12-05 ; chaussures faites, P2, 2026-12-07)
 - [x] T-607 Zone 8 (2026-12-10, P2, vérifiée : décor du biome fait, P1, 2026-12-02 ; animaux faits, P2, 2026-12-04 ; sons d'ambiance faits, P2, 2026-12-05 ; chaussures faites, P2, 2026-12-07)

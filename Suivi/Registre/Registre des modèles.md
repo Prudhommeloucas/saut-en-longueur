@@ -196,9 +196,9 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `SemellesBasalte` | `ReplicatedStorage.Assets.Chaussures.SemellesBasalte` | 32 | — | en jeu |
 | `BottesPompier` | `ReplicatedStorage.Assets.Chaussures.BottesPompier` | 23 | — | en jeu |
 | `BottesMagma` | `ReplicatedStorage.Assets.Chaussures.BottesMagma` | 37 | — | en jeu |
-| `SabotsNuage` | `ReplicatedStorage.Assets.Chaussures.SabotsNuage` | 27 | — | en jeu |
-| `ChaussonsPlume` | `ReplicatedStorage.Assets.Chaussures.ChaussonsPlume` | 24 | — | en jeu |
-| `SandalesAilees` | `ReplicatedStorage.Assets.Chaussures.SandalesAilees` | 28 | — | en jeu |
+| `SabotsNuage` | `ReplicatedStorage.Assets.Chaussures.SabotsNuage` | 34 | — | en jeu (Sabots gland depuis le 2026-12-10, `chaussures_zone5.luau`) |
+| `ChaussonsPlume` | `ReplicatedStorage.Assets.Chaussures.ChaussonsPlume` | 28 | — | en jeu (Chaussons renard depuis le 2026-12-10) |
+| `SandalesAilees` | `ReplicatedStorage.Assets.Chaussures.SandalesAilees` | 50 | — | en jeu (Bottes de bûcheron depuis le 2026-12-10) |
 | `ChaussuresSafari` | `ReplicatedStorage.Assets.Chaussures.ChaussuresSafari` | 30 | — | en jeu |
 | `SandalesTressees` | `ReplicatedStorage.Assets.Chaussures.SandalesTressees` | 43 | — | en jeu |
 | `BottesZebre` | `ReplicatedStorage.Assets.Chaussures.BottesZebre` | 42 | — | en jeu |

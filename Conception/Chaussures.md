@@ -23,7 +23,8 @@ Chaque paire a sa couleur et sa forme en cubes, et un petit effet à la course (
 
 - Faits pour les paires 1 à 5 (2026-12-02, P1, version 2 détaillée) : **Chaussons** lapin roses, **Baskets** montantes blanches à éclair rouge, **Crampons** vert fluo à col chaussette, **Sandales** en cuir à boucles et fleur, **Bottes de cowboy** à bout pointu, étoile et éperon. Construits par `assets/plans/chaussures.luau`, rangés dans `ReplicatedStorage.Assets.Chaussures` ([[Contrats]], [[Registre des modèles]]).
 - Une seule chaussure par modèle, symétrique, clonée sur chaque pied (R15 et R6) ; la pose est décrite dans [[Direction artistique]].
-- Faits pour les paires 6 à 15 (2026-12-02, P1, même style) : **Babouches dorées** à bout relevé, **Après-ski** matelassés à col de fourrure, **Raquettes** (cadre et cordage sous une chaussure de rando), **Patins à glace** à lame, **Semelles de basalte** à lave, **Bottes de pompier** à bandes réfléchissantes, **Bottes magma** à flammes, **Sabots nuage**, **Chaussons plume**, **Sandales ailées**. Construits par `assets/plans/chaussures_6_15.luau`. En jeu avec des prix et des raretés provisoires dans `src/shared/Config/Chaussures.luau` ; prix de T-106 depuis.
+- Faits pour les paires 6 à 15 (2026-12-02, P1, même style) : **Babouches dorées** à bout relevé, **Après-ski** matelassés à col de fourrure, **Raquettes** (cadre et cordage sous une chaussure de rando), **Patins à glace** à lame, **Semelles de basalte** à lave, **Bottes de pompier** à bandes réfléchissantes, **Bottes magma** à flammes, **Sabots nuage**, **Chaussons plume**, **Sandales ailées** (ces trois-là remplacés le 2026-12-10, voir plus bas). Construits par `assets/plans/chaussures_6_15.luau`. En jeu avec des prix et des raretés provisoires dans `src/shared/Config/Chaussures.luau` ; prix de T-106 depuis.
+- Zone 5 refaite pour la forêt (2026-12-10, P2, choix de KHALDI) : **Sabots gland** (sabot de bois en gland, chapeau quadrillé, feuille de chêne), **Chaussons renard** (museau, truffe, oreilles, queue touffue), **Bottes de bûcheron** (semelle crantée, lacets jaunes, revers à carreaux rouges, sapin brodé). Identifiants gardés (`SabotsNuage`, `ChaussonsPlume`, `SandalesAilees`) pour ne pas toucher aux sauvegardes. Construits par `assets/plans/chaussures_zone5.luau`.
 - Faits pour les paires 16 à 30 (2026-12-07, P2, même style, planche Claude Design validée par Loucas) :
   - zone 6, savane : **Chaussures de safari** à col kaki, **Sandales tressées**, **Bottes zèbre** à crinière ;
   - zone 7, jungle : **Bottes d'explorateur** à boussole, **Sandales feuille**, **Baskets toucan** à bec orange ;
@@ -64,7 +65,7 @@ Les trente premières fixées à T-103 (2026-12-01, P2, validées par Loucas). L
 | 2 Désert | Sandales | Bottes de cowboy | Babouches dorées |
 | 3 Banquise | Après-ski | Raquettes | Patins à glace |
 | 4 Volcan | Semelles de basalte | Bottes de pompier | Bottes magma |
-| 5 Nuages | Sabots nuage | Chaussons plume | Sandales ailées |
+| 5 Forêt | Sabots gland | Chaussons renard | Bottes de bûcheron |
 | 6 Savane | Chaussures de safari | Sandales tressées | Bottes zèbre |
 | 7 Jungle | Bottes d'explorateur | Sandales feuille | Baskets toucan |
 | 8 Marais | Cuissardes de pêcheur | Sabots nénuphar | Bottes crocodile |

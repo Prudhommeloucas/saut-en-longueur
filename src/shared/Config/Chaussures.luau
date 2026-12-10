@@ -27,9 +27,9 @@ Chaussures.PAIRES = {
 	{ id = "SemellesBasalte", nom = "Semelles de basalte", rarete = "Peu commun", prix = 7100000 },
 	{ id = "BottesPompier", nom = "Bottes de pompier", rarete = "Peu commun", prix = 2.8e7 },
 	{ id = "BottesMagma", nom = "Bottes magma", rarete = "Peu commun", prix = 1.1e8 },
-	{ id = "SabotsNuage", nom = "Sabots nuage", rarete = "Rare", prix = 4.4e8 },
-	{ id = "ChaussonsPlume", nom = "Chaussons plume", rarete = "Rare", prix = 1.7e9 },
-	{ id = "SandalesAilees", nom = "Sandales ailées", rarete = "Rare", prix = 6.8e9 },
+	{ id = "SabotsNuage", nom = "Sabots gland", rarete = "Rare", prix = 4.4e8 },
+	{ id = "ChaussonsPlume", nom = "Chaussons renard", rarete = "Rare", prix = 1.7e9 },
+	{ id = "SandalesAilees", nom = "Bottes de bûcheron", rarete = "Rare", prix = 6.8e9 },
 	-- Zone 6, savane
 	{ id = "ChaussuresSafari", nom = "Chaussures de safari", rarete = "Rare", prix = 2.7e10 },
 	{ id = "SandalesTressees", nom = "Sandales tressées", rarete = "Rare", prix = 1.1e11 },
