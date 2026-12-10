@@ -31,6 +31,7 @@ local Saut = {}
 type Vol = { debutVol: number, finVol: number, nombre: number, dernier: number, pris: number, atterri: boolean }
 
 local enSaut: { [Player]: Vol } = {} -- du lancer au retour
+local apresSaut: { [Player]: number } = {} -- heure (os.clock) jusqu'où le joueur peut rester à son atterrissage
 
 local function puissanceMax(player: Player): number
 	local niveau = player:GetAttribute("NiveauSquat") -- posé par T-302 ; niveau 1 en attendant
@@ -143,6 +144,8 @@ local function surLancer(player: Player)
 		if player.Parent then
 			player:SetAttribute("EnSaut", nil)
 		end
+		-- la surveillance du couloir laisse le joueur à son atterrissage pendant la révélation
+		apresSaut[player] = os.clock() + RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR + 1
 		task.wait(RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR)
 		local retour = Map.pointRetour()
 		local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -195,7 +198,36 @@ local function surJoueur(player: Player)
 	player:GetAttributeChangedSignal("NiveauSquat"):Connect(majMax)
 end
 
+-- Surveillance du couloir : un joueur au-delà de la ligne de départ sans être en saut (tombé à pied, apparu là,
+-- atterrissage oublié) est ramené au spawn. Les barrières BarriereCouloir empêchent d'y descendre à pied.
+local function surveillerCouloir()
+	while true do
+		task.wait(SautConfig.SURVEILLANCE_COULOIR)
+		local aire = Map.premier("AireSaut") :: BasePart?
+		local retour = Map.pointRetour()
+		if aire and retour then
+			local ligne = aire.Position.X + aire.Size.X / 2
+			local maintenant = os.clock()
+			for _, player in Players:GetPlayers() do
+				local char = player.Character
+				local root = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
+				if
+					char
+					and root
+					and root.Position.X > ligne
+					and not enSaut[player]
+					and maintenant > (apresSaut[player] or 0)
+				then
+					root.AssemblyLinearVelocity = Vector3.zero
+					char:PivotTo(CFrame.lookAt(retour + Vector3.new(0, 3, 0), retour + Vector3.new(1, 3, 0)))
+				end
+			end
+		end
+	end
+end
+
 function Saut.demarrer()
+	task.spawn(surveillerCouloir)
 	Remotes.LancerSaut.OnServerEvent:Connect(surLancer)
 	Remotes.AnneauSaut.OnServerEvent:Connect(surAnneau)
 	Remotes.ChoisirPuissance.OnServerEvent:Connect(surChoix)
@@ -205,6 +237,7 @@ function Saut.demarrer()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		enSaut[player] = nil
+		apresSaut[player] = nil
 	end)
 end
 

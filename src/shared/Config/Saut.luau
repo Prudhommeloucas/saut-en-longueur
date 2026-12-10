@@ -57,6 +57,7 @@ Saut.CUBES_IMPACT = 22 -- cubes du sol projetés à l'atterrissage (au plus, sel
 Saut.FONDU = 0.4 -- s du fondu au noir, puis autant pour revenir
 Saut.ATTENTE_CAPTURE = 2 -- s au plus où le joueur attend en plus le tirage de l'animal, fait par le serveur à l'atterrissage
 Saut.MARGE_SERVEUR = 3 -- s après la fin prévue : si le joueur n'est pas revenu, le serveur le ramène
+Saut.SURVEILLANCE_COULOIR = 1 -- s entre deux contrôles : un joueur dans le couloir hors d'un saut est ramené au spawn
 Saut.MARGE_AIRE = 6 -- studs autour de l'aire de saut où le serveur accepte un lancer
 
 -- Animations du joueur (Registre des animations) ; appel et atterrissage ont été publiées en boucle
