@@ -27,6 +27,57 @@ return {
 	RetourSpawn = "rbxassetid://113381279319015", -- 279-S_appear (2Exclusive_Cory), téléportation au spawn (Audio)
 	SquatBonus = "rbxassetid://119697580657161", -- Bubble Pop Hitsound (Randommiked), pastille du squat (Audio.jouer)
 
+	-- Révélation de la capture (T-405, Sons et musique.md) : Creator Store, gratuits, choisis par Claude pour Loucas le
+	-- 2026-12-10 (à valider à l'écoute). Chaque son : id, volume, vitesse (hauteur), duree (secondes gardées) et, au
+	-- besoin, une couche jouée `decalage` secondes après. Joués par le contrôleur Revelation.
+	REVELATION = {
+		-- Roulement pendant le compteur « 1 in N » (coupé en fondu à la fin du compteur), de plus en plus aigu
+		roulement = { id = "rbxassetid://1840444182", volume = 0.5, vitesse = 1, vitesseFin = 1.25 }, -- Drum Rolls (A) (APM)
+		-- Coup à chaque puissance de 10 franchie, de plus en plus aigu (vitesse + PAS par puissance, au plus MAX)
+		palier = { id = "rbxassetid://120214050697813", volume = 0.45, vitesse = 0.9, duree = 0.9 }, -- Magic_Sparkle
+		palierPas = 0.06,
+		palierMax = 1.8,
+		-- Battement de cœur du suspense
+		coeur = { id = "rbxassetid://176554627", volume = 0.9, vitesse = 1 }, -- Slow Heartbeat (turohabaneero)
+		-- Signature de rareté à l'apparition, de plus en plus spectaculaire
+		rarete = {
+			Commun = { id = "rbxassetid://117011707307950", volume = 0.5, duree = 1.5 }, -- Glitter Sparkle Magic Sound
+			PeuCommun = { id = "rbxassetid://134821092416328", volume = 0.55, duree = 2.5 }, -- Rewards Level Up - Next Tier
+			Rare = { id = "rbxassetid://128460880879263", volume = 0.6, duree = 3 }, -- Rare Achievement (pasha323434)
+			Epique = { id = "rbxassetid://1844584698", volume = 0.6, duree = 3.5 }, -- Winner (APM)
+			Legendaire = { id = "rbxassetid://1845411858", volume = 0.65, duree = 4 }, -- Top Prize (APM)
+			Mythique = { id = "rbxassetid://1844584907", volume = 0.7, duree = 4.5 }, -- Glamour Fanfare 7 (APM)
+			Secret = {
+				id = "rbxassetid://1844584907",
+				volume = 0.75,
+				vitesse = 0.9,
+				duree = 5,
+				-- Deep Hits Big Reverberant Booms (ProSoundEffects) sous la fanfare
+				couche = { id = "rbxassetid://9125484526", volume = 0.6, decalage = 0, duree = 3 },
+			},
+		},
+		-- Signature de mutation, jouée MUTATION_DECALAGE secondes après la signature de rareté
+		mutation = {
+			Dore = { id = "rbxassetid://135483737426662", volume = 0.6, vitesse = 1.15 }, -- pièces
+			Cristal = { id = "rbxassetid://97831431233822", volume = 0.6 }, -- Crystal bell chime (CringeMustache)
+			Emeraude = { id = "rbxassetid://97831431233822", volume = 0.6, vitesse = 0.8 }, -- la cloche, plus grave
+			Flamme = { id = "rbxassetid://127373861091178", volume = 0.6 }, -- fireblast_mushroom_03
+			Foudre = { id = "rbxassetid://72827145254925", volume = 0.6, duree = 2 }, -- thunder crack (DundeiEh)
+			Diamant = { id = "rbxassetid://4612374393", volume = 0.7, vitesse = 1.1 }, -- bling_diamond_pickup_2
+			Galaxie = { id = "rbxassetid://1841354575", volume = 0.6, duree = 2.5 }, -- Deep Gaia Soft breath impact (APM)
+		},
+		mutationDecalage = 0.6,
+		-- Grondement des grandes tailles (Géant et plus), plus fort et plus grave pour Colossal et Titan
+		taille = { id = "rbxassetid://9113222322", volume = 0.5, duree = 2.5 }, -- Avalanche Rumble 8 (ProSoundEffects)
+		tailles = {
+			Geant = { volume = 0.5, vitesse = 1 },
+			Colossal = { volume = 0.7, vitesse = 0.9 },
+			Titan = { volume = 0.9, vitesse = 0.8 },
+		},
+		-- Cri de l'animal à l'apparition (Config/Cris), CRI_DECALAGE secondes après le coup
+		criDecalage = 0.25,
+	},
+
 	-- Volumes de ces sons
 	VOLUMES = {
 		SquatRep = 0.35,

@@ -28,6 +28,8 @@ local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAni
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Cinema = require(script.Parent.CinemaSaut)
 local Sons = require(Config:WaitForChild("Sons"))
+local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
+local SonsRev = Sons.REVELATION
 
 local player = Players.LocalPlayer
 
@@ -36,7 +38,7 @@ local AVANT = Vector3.xAxis -- le couloir part vers +X : l'animal arrive de deva
 local BLANC = Color3.new(1, 1, 1)
 local NOIR = Color3.new(0, 0, 0)
 
--- Son de Config/Sons hors de ceux que CinemaSaut charge (fanfare, pièces ; les vrais sons viendront avec T-405)
+-- Son de Config/Sons hors de ceux que CinemaSaut charge (pièces de la fin)
 local function jouerSon(nom: string, volume: number, vitesse: number?)
 	local id = Sons[nom]
 	if not id then
@@ -52,6 +54,37 @@ local function jouerSon(nom: string, volume: number, vitesse: number?)
 		s:Destroy()
 	end)
 	game:GetService("Debris"):AddItem(s, 10)
+end
+
+-- Son de la révélation décrit dans Config/Sons.REVELATION (id, volume, vitesse, duree, couche), joué à l'oreille, groupe
+-- Effets ; `volume` et `vitesse` multiplient ceux du réglage. Renvoie le Sound (pour le roulement, qu'on coupe).
+local function jouerRev(spec: { [string]: any }?, volume: number?, vitesse: number?): Sound?
+	if not spec then
+		return nil
+	end
+	local s = Instance.new("Sound")
+	s.SoundId = spec.id
+	s.Volume = (spec.volume or 0.6) * (volume or 1)
+	s.PlaybackSpeed = (spec.vitesse or 1) * (vitesse or 1)
+	if spec.duree then
+		s.PlaybackRegionsEnabled = true
+		s.PlaybackRegion = NumberRange.new(0, spec.duree)
+	end
+	local groupe = SoundService:FindFirstChild("Effets")
+	if groupe and groupe:IsA("SoundGroup") then
+		s.SoundGroup = groupe
+	end
+	s.Parent = SoundService
+	s:Play()
+	s.Ended:Once(function()
+		s:Destroy()
+	end)
+	game:GetService("Debris"):AddItem(s, 15)
+	local couche = spec.couche
+	if couche then
+		task.delay(couche.decalage or 0, jouerRev, couche, volume, vitesse)
+	end
+	return s
 end
 
 export type Capture = {
@@ -479,6 +512,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 
 		local duree = math.min(RevConfig.COMPTE_MAX, RevConfig.COMPTE_MIN + RevConfig.COMPTE_DECADE * decades)
 		local palier = 0
+		local roulement = jouerRev(SonsRev.roulement)
 		local d0 = os.clock()
 		local avant = d0
 		while not passe do
@@ -494,6 +528,10 @@ function Revelation.jouer(capture: Capture, char: Model)
 			-- le compteur s'emballe d'abord, puis ralentit et rampe vers N ; la silhouette suit le nombre de chiffres
 			local g = 1 - (1 - a) ^ RevConfig.FREIN
 			croissance = g
+			if roulement then
+				local r = SonsRev.roulement
+				roulement.PlaybackSpeed = (r.vitesse or 1) + ((r.vitesseFin or 1) - (r.vitesse or 1)) * g
+			end
 			local v = math.max(1, n ^ g)
 			titre.Text = string.format(RevConfig.TEXTE_CHANCE, milliers(v))
 			base = echelleDepart + (echelleFin - echelleDepart) * g
@@ -514,7 +552,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 				tween(echelleTitre, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
 				Cinema.secousse(math.min(0.7, 0.08 + 0.035 * p))
 				Cinema.flash(math.min(0.4, 0.1 + 0.02 * p), 0.15, couleurVive(rarete, t))
-				jouerSon("Record", 0.35, math.min(2.2, 1 + 0.08 * p))
+				jouerRev(SonsRev.palier, 1, math.min(SonsRev.palierMax, 1 + SonsRev.palierPas * p))
 				if decades >= RevConfig.PALIER_SOL and p >= 3 then
 					Cinema.poussiere(place, 8, 8 + p)
 					Cinema.onde(place + HAUT * 0.3, demi * 3, 0.5, couleurVive(rarete, t), 0.4)
@@ -522,6 +560,11 @@ function Revelation.jouer(capture: Capture, char: Model)
 			end
 			poser()
 			task.wait()
+		end
+		if roulement then
+			-- le roulement s'éteint en fondu : le suspense se joue dans le silence et les battements
+			tween(roulement, 0.25, { Volume = 0 })
+			game:GetService("Debris"):AddItem(roulement, 0.3)
 		end
 		if passe then
 			break
@@ -554,7 +597,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 				battu += 1
 				pouls = RevConfig.POULS * 0.7
 				Cinema.secousse(0.12 + 0.05 * battu)
-				Cinema.son("SautImpulsion", 0.5 + 0.15 * battu, 0.5)
+				jouerRev(SonsRev.coeur, 0.75 + 0.15 * battu)
 				assombri.GroupTransparency = 1 - 0.85
 				tween(assombri, 0.35, { GroupTransparency = 1 - RevConfig.VIGNETTE })
 				echelleTitre.Scale = 1.12
@@ -604,8 +647,25 @@ function Revelation.jouer(capture: Capture, char: Model)
 			table.insert(motsNom, tailleInfo.nom)
 		end
 		montrerTitre(sousTitre, string.upper(table.concat(motsNom, " ")), couleurMut)
+		-- Sons de l'apparition : signature de la rareté, cri de l'animal, mutation, grande taille
+		jouerRev(SonsRev.rarete[rarete] or SonsRev.rarete.Commun)
+		task.delay(SonsRev.criDecalage, function()
+			if not passe then
+				Cri.jouer(capture.espece)
+			end
+		end)
+		if mut then
+			task.delay(SonsRev.mutationDecalage, function()
+				if not passe then
+					jouerRev(SonsRev.mutation[mut.id])
+				end
+			end)
+		end
+		local grondement = SonsRev.tailles[tailleInfo.id]
+		if grondement then
+			jouerRev(SonsRev.taille, grondement.volume / (SonsRev.taille.volume or 1), grondement.vitesse)
+		end
 		if grand then
-			jouerSon("Record", 0.9)
 			local texteAnnonce = annonce:WaitForChild("Texte") :: TextLabel
 			texteAnnonce.Text = string.format(Textes.REVELATION_ANNONCE, player.DisplayName, table.concat(motsNom, " "))
 			annonce.Visible = true
