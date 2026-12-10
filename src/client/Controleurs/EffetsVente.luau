@@ -176,9 +176,7 @@ local function disloquer(espece: string, mutation: string?, taille: string?, piv
 			if d.Transparency < 1 then
 				table.insert(blocs, d)
 			end
-		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") then
-			d.Enabled = false
-		elseif d:IsA("Light") then
+		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then
 			d.Enabled = false
 		elseif d:IsA("BillboardGui") then
 			d:Destroy()
