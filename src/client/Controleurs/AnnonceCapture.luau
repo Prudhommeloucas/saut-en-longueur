@@ -35,7 +35,12 @@ local enCours = false
 local ecran: ScreenGui
 local son: Sound
 
+-- Couleur en texte RichText, éclaircie si elle est trop sombre pour se lire sur le fond du bandeau
 local function hex(c: Color3): string
+	local lum = 0.299 * c.R + 0.587 * c.G + 0.114 * c.B
+	if lum < 0.55 then
+		c = c:Lerp(Color3.new(1, 1, 1), (0.55 - lum) / 0.55 * 0.7)
+	end
 	return c:ToHex()
 end
 
@@ -85,7 +90,7 @@ local function montrer(a: Annonce)
 		Name = "Bandeau",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = HAUT_CACHE,
-		Size = UDim2.fromOffset(0, 64),
+		Size = UDim2.fromOffset(0, 72),
 		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundColor3 = FOND,
 		BackgroundTransparency = 0.08,
@@ -123,14 +128,14 @@ local function montrer(a: Annonce)
 	local vue = nouveau("ViewportFrame", {
 		Name = "Vue",
 		LayoutOrder = 1,
-		Size = UDim2.fromOffset(56, 56),
+		Size = UDim2.fromOffset(68, 68),
 		BackgroundTransparency = 1,
 		Ambient = Color3.fromRGB(200, 200, 200),
 		LightColor = Color3.new(1, 1, 1),
 	}, bandeau)
 	local modele = Habillage.creer(a.espece, a.mutation, nil)
 	if modele then
-		Interface.vue(vue, modele, 1.05)
+		Interface.vue(vue, modele, 0.75)
 	end
 
 	local texte = nouveau("TextLabel", {
