@@ -95,6 +95,7 @@ type SousZone = { debut: number, fin: number, zone: number, sous: number, couleu
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
 local prochainAuto = 0 -- saut automatique : heure (os.clock) où remettre le joueur sur l'aire
+local attenteEntree = 0 -- saut automatique : pas d'entrée en mode saut avant cette heure
 local reponse: {
 	arrivee: Vector3?,
 	distance: number?,
@@ -877,6 +878,11 @@ local function surveiller()
 		local p = aire.Position + HAUT * (aire.Size.Y / 2 + hum.HipHeight + hrp.Size.Y / 2)
 		hrp.AssemblyLinearVelocity = Vector3.zero
 		char:PivotTo(CFrame.lookAt(p, p + AVANT))
+		-- le serveur doit voir le joueur sur l'aire avant qu'il soit ancré (sinon il refuse le saut)
+		attenteEntree = os.clock() + Passes.AUTO_REPLICATION
+	end
+	if os.clock() < attenteEntree then
+		return
 	end
 	local l = aire.CFrame:PointToObjectSpace(hrp.Position)
 	if math.abs(l.X) <= aire.Size.X / 2 and math.abs(l.Z) <= aire.Size.Z / 2 and l.Y > -2 and l.Y < 12 then

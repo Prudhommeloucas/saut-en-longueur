@@ -24,6 +24,7 @@ Passes.PLACES_EN_PLUS = 10 -- places de l'enclos, à chaque niveau
 -- l'aire de saut AUTO_DELAI s après son retour au spawn
 Passes.AUTO_JAUGE = 0.9
 Passes.AUTO_DELAI = 0.6
+Passes.AUTO_REPLICATION = 0.4 -- s sur l'aire avant d'entrer en mode saut, le temps que le serveur voie le joueur arriver
 
 function Passes.attribut(cle: string): string
 	return "Passe" .. cle

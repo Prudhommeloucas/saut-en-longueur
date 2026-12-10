@@ -47,7 +47,7 @@ function SautAuto.demarrer()
 	bouton = Instance.new("TextButton")
 	bouton.Name = "Auto"
 	bouton.AnchorPoint = Vector2.new(1, 0.5)
-	bouton.Position = UDim2.new(1, -12, 0.66, 0)
+	bouton.Position = UDim2.new(1, -12, 0.76, 0)
 	bouton.Size = UDim2.fromOffset(104, 44)
 	bouton.AutoButtonColor = false
 	bouton.FontFace = POLICE
