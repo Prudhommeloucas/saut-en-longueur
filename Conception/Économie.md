@@ -23,7 +23,7 @@ Le détail, les tables et le rythme sont dans [[Progression]] (T-104, refaits po
 - **Revenu d'un animal** : `2,45^(sous-zone − 1) × rang × mutation × taille` ([[Animaux]]).
 - **Vente** : 20 × revenu par seconde.
 - **Prix** (D-45) : paire p = `120 × 3^(p − 2) × remise(p)` ; cage c = `50 × 3^(c − 2) × remise(c)` ; enclos e = `80 × 13,2^(e − 2) × remise(e, 8, 15)` ; la remise du début (`Squat.remise`) vaut × 0,12 au 2e niveau, × 0,1 au 18e, puis s'efface jusqu'au 34e ([[Chaussures]], [[Entraînement]], [[Enclos]]).
-- **Chaussures** : chances de mutation et de taille × `(1 + 0,75 × ln p)` ([[Chaussures]]).
+- **Chaussures** : chances de mutation et de taille × `(1 + 0,15 × ln p)` (D-46, [[Chaussures]]).
 - **Premières captures** garanties (2e animal, Doré, Grand, le plus rare, Cristal, Énorme, Flamme) : `Animaux.DEBUT` ([[Progression]]).
 - **Hors ligne** : revenus de l'enclos pendant l'absence, 2 h au plus (12 h avec le passe).
 - **Index** : chaque page de zone complète donne un coffre de 30 min de revenus et + 2 % de pièces et de sueur pour toujours (pas encore branché en jeu).

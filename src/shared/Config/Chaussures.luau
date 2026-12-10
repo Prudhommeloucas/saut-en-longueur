@@ -151,10 +151,10 @@ end
 
 -- Effet sur la capture (choix de Loucas, 2026-12-09, D-41) : les chaussures ne décident plus des animaux qu'on peut
 -- attraper (partout, ceux de la sous-zone d'atterrissage, chances de base). Chaque paire augmente les chances de
--- mutation et de taille : × (1 + BONUS_PAIRE × ln n) pour la paire n, fort au début et plus doux ensuite (équilibrage
--- du 2026-12-09, D-43) : × 1,52 pour la 2e, × 1,82 pour la 3e, × 2,7 pour la 10e, × 4,07 pour la 60e (les chances
--- totales restent sous 100 %).
-Chaussures.BONUS_PAIRE = 0.75
+-- mutation et de taille : × (1 + BONUS_PAIRE × ln n) pour la paire n, fort au début et plus doux ensuite (D-43).
+-- Baissé de 0,75 à 0,15 le 2026-12-10 (D-46, choix de Loucas, chances trop hautes) : × 1,1 pour la 2e, × 1,35 pour la
+-- 10e, × 1,61 pour la 60e (mutation 16 % → 27 %, taille 19 % → 31 % à la 60e paire).
+Chaussures.BONUS_PAIRE = 0.15
 
 -- Multiplicateur des chances de mutation et de taille avec la paire n° numero
 function Chaussures.bonus(numero: number): number

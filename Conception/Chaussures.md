@@ -11,7 +11,7 @@ Les chaussures remplacent la nourriture et les arcs des références : elles ren
 
 ## Effet sur le tirage
 
-Depuis D-41 (2026-12-09, Loucas), les chaussures n'ont **plus de lien avec les zones** : où qu'on atterrisse, on attrape un animal de la sous-zone, aux chances de base ([[Animaux]]). Une paire augmente seulement les **chances de mutation et de taille** de l'animal attrapé : × (1 + 0,75 × ln n) pour la paire n (`Config/Chaussures.BONUS_PAIRE`, D-43) : fort au début, plus doux ensuite, soit × 1,52 pour la deuxième, × 1,82 pour la troisième, × 2,7 pour la dixième, × 4,07 pour la soixantième (avant le 2026-12-09 : + 5 % par paire, qu'on ne sentait pas). La carte du stand affiche ce bonus (« Mutation/taille × 1,25 ») à la place de la sous-zone visée.
+Depuis D-41 (2026-12-09, Loucas), les chaussures n'ont **plus de lien avec les zones** : où qu'on atterrisse, on attrape un animal de la sous-zone, aux chances de base ([[Animaux]]). Une paire augmente seulement les **chances de mutation et de taille** de l'animal attrapé : × (1 + 0,15 × ln n) pour la paire n (`Config/Chaussures.BONUS_PAIRE`, D-43, baissé de 0,75 à 0,15 par D-46) : fort au début, plus doux ensuite, soit × 1,1 pour la deuxième, × 1,35 pour la dixième, × 1,61 pour la soixantième (mutation 16 % → 27 %, taille 19 % → 31 %) (avant le 2026-12-09 : + 5 % par paire, qu'on ne sentait pas). La carte du stand affiche ce bonus (« Mutation/taille × 1,10 ») à la place de la sous-zone visée.
 
 Pour aller plus loin, il faut donc sauter plus loin ; les chaussures rendent les animaux attrapés plus précieux (le modèle les compte dans le rythme, [[Progression]]).
 

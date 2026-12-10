@@ -1,6 +1,6 @@
 # Progression
 
-L'équilibrage complet du jeu, du premier saut à la sous-zone 20-3. Fait à T-104 pour dix zones (D-26), refait à T-106 pour vingt zones (D-35), puis refait de zéro le 2026-12-09 (P1, D-43, 15 premières minutes très récompensantes, ~140 h), puis **accéléré le 2026-12-10** (T-610, P2, choix de Loucas, D-45) : **25 premières minutes sans aucun blocage**, puis de plus en plus dur, **fin du couloir en 5 h 30** (joueur appliqué). Les formules et les tables viennent du modèle `outils/equilibrage/progression.luau` (version Luau de `progression.py`, à lancer dans Studio), qui suit les vraies règles du jeu (capture dans la sous-zone d'atterrissage, D-40 et D-41 ; anneaux ; durée réelle d'un saut ; premières captures scénarisées) et fait jouer trois joueurs automatiques ; les valeurs vivent dans `src/shared/Config/` (`Squat`, `Animaux`, `Mutations`, `Tailles`, `Chaussures`, `Enclos`). Voir [[Économie]], [[Entraînement]], [[Saut]], [[Chaussures]], [[Animaux]], [[Enclos]].
+L'équilibrage complet du jeu, du premier saut à la sous-zone 20-3. Fait à T-104 pour dix zones (D-26), refait à T-106 pour vingt zones (D-35), puis refait de zéro le 2026-12-09 (P1, D-43, 15 premières minutes très récompensantes, ~140 h), puis **accéléré le 2026-12-10** (T-610, P2, choix de Loucas, D-45) : **25 premières minutes sans aucun blocage**, puis de plus en plus dur, **fin du couloir en 5 h 30** (joueur appliqué) ; le bonus des chaussures baissé le même jour (D-46) la porte à **6 h 20**. Les formules et les tables viennent du modèle `outils/equilibrage/progression.luau` (version Luau de `progression.py`, à lancer dans Studio), qui suit les vraies règles du jeu (capture dans la sous-zone d'atterrissage, D-40 et D-41 ; anneaux ; durée réelle d'un saut ; premières captures scénarisées) et fait jouer trois joueurs automatiques ; les valeurs vivent dans `src/shared/Config/` (`Squat`, `Animaux`, `Mutations`, `Tailles`, `Chaussures`, `Enclos`). Voir [[Économie]], [[Entraînement]], [[Saut]], [[Chaussures]], [[Animaux]], [[Enclos]].
 
 ## Le principe : une porte, une monnaie
 
@@ -49,7 +49,7 @@ Les captures garanties sont dans `Config/Animaux.DEBUT` (n° de capture du joueu
 | Remise du début au niveau n | 0,12^(1 − a) × 0,1^a jusqu'au niveau 18 (a = (n − 2) / 16), puis 0,1^((34 − n) / 16) jusqu'au niveau 34, puis 1 ; enclos : bornes 8 et 15 | `Squat.remise` |
 | Prix de la cage c | 50 × 3^(c − 2) × remise(c) | `Squat.prixCage` |
 | Prix de la paire p | 120 × 3^(p − 2) × remise(p) | `Chaussures.PAIRES` |
-| Chances de mutation et de taille | × (1 + 0,75 × ln p) avec la paire p (× 1,52 pour la 2e, × 4,07 pour la 60e) | `Chaussures.bonus` |
+| Chances de mutation et de taille | × (1 + 0,15 × ln p) avec la paire p (× 1,1 pour la 2e, × 1,61 pour la 60e ; D-46, avant 0,75) | `Chaussures.bonus` |
 | Prix du niveau d'enclos e | 80 × 13,2^(e − 2) × remise(e, 8, 15) | `Enclos.NIVEAUX` |
 | Revenu du plus commun de la sous-zone s | 2,45^(s − 1) dollars / s | `Animaux.revenu` |
 | Revenu d'un animal | espèce × mutation × taille | [[Animaux]] |
@@ -65,8 +65,8 @@ Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussur
 | Sous-zone | Début (studs) | Niveau de squat | Paire (prix) | Cage (prix) |
 | --- | --- | --- | --- | --- |
 | 1-1 | 0 | 1 | Chaussons (offerte) | 1. Barre à vide (départ) |
-| 1-2 | 60 | 81 | Baskets (14) | 2. 5 kg (6) |
-| 1-3 | 120 | 201 | Crampons (43) | 3. 10 kg (18) |
+| 1-2 | 1 min 32 | 1 min 40 | 1 min 57 | 2. 5 kg (6) |
+| 1-3 | 2 min 42 | 2 min 55 | 3 min 30 | 3. 10 kg (18) |
 | 2-1 | 180 | 321 | Sandales (130) | 4. 20 kg (53) |
 | 2-2 | 240 | 441 | Bottes de cowboy (380) | 5. 50 kg (160) |
 | 2-3 | 300 | 561 | Babouches dorées (1,1 K) | 6. 100 kg (460) |
@@ -134,53 +134,53 @@ Temps passé en jeu, médiane de quatre parties, sans compter les revenus hors l
 
 | Arrivée en | Appliqué | Occasionnel | AFK |
 | --- | --- | --- | --- |
-| 1-2 | 1 min 32 | 1 min 37 | 1 min 57 |
-| 1-3 | 2 min 37 | 2 min 52 | 3 min 27 |
-| Zone 2 | 3 min 35 | 4 min 02 | 4 min 45 |
-| Zone 3 | 6 min 17 | 6 min 50 | 9 min 27 |
-| Zone 4 | 9 min 32 | 10 min 50 | 15 min 02 |
-| Zone 5 | 13 min 07 | 14 min 22 | 22 min 00 |
-| Zone 6 | 18 min 05 | 18 min 45 | 27 min 52 |
-| Zone 7 | 23 min 37 | 24 min 17 | 35 min 15 |
-| Zone 8 | 28 min 50 | 32 min 02 | 46 min 00 |
-| Zone 9 | 36 min 05 | 40 min 50 | 1 h 01 |
-| Zone 10 | 45 min 12 | 53 min 35 | 1 h 21 |
-| Zone 11 | 57 min 32 | 1 h 09 | 1 h 43 |
-| Zone 12 | 1 h 12 | 1 h 29 | 2 h 13 |
-| Zone 13 | 1 h 30 | 1 h 52 | 2 h 50 |
-| Zone 14 | 1 h 51 | 2 h 20 | 3 h 37 |
-| Zone 15 | 2 h 13 | 2 h 50 | 4 h 32 |
-| Zone 16 | 2 h 39 | 3 h 27 | 5 h 30 |
-| Zone 17 | 3 h 10 | 4 h 07 | 6 h 37 |
-| Zone 18 | 3 h 42 | 4 h 55 | 7 h 45 |
-| Zone 19 | 4 h 15 | 5 h 48 | 9 h 20 |
-| Zone 20 | 4 h 55 | 6 h 49 | 11 h 08 |
-| 20-3 (fin) | 5 h 26 | 7 h 37 | 12 h 28 |
+| 1-2 | 1 min 32 | 1 min 40 | 1 min 57 |
+| 1-3 | 2 min 42 | 2 min 55 | 3 min 30 |
+| Zone 2 | 3 min 45 | 4 min 10 | 4 min 57 |
+| Zone 3 | 6 min 40 | 7 min 15 | 10 min 27 |
+| Zone 4 | 10 min 07 | 11 min 10 | 16 min 10 |
+| Zone 5 | 14 min 02 | 15 min 35 | 23 min 45 |
+| Zone 6 | 19 min 25 | 21 min 37 | 30 min 32 |
+| Zone 7 | 25 min 12 | 29 min 00 | 38 min 57 |
+| Zone 8 | 31 min 47 | 37 min 10 | 50 min 37 |
+| Zone 9 | 41 min 30 | 48 min 45 | 1 h 07 |
+| Zone 10 | 50 min 52 | 1 h 02 | 1 h 27 |
+| Zone 11 | 1 h 05 | 1 h 19 | 1 h 51 |
+| Zone 12 | 1 h 21 | 1 h 43 | 2 h 27 |
+| Zone 13 | 1 h 43 | 2 h 10 | 3 h 10 |
+| Zone 14 | 2 h 07 | 2 h 42 | 4 h 02 |
+| Zone 15 | 2 h 31 | 3 h 20 | 5 h 00 |
+| Zone 16 | 3 h 02 | 4 h 04 | 6 h 08 |
+| Zone 17 | 3 h 36 | 4 h 55 | 7 h 34 |
+| Zone 18 | 4 h 13 | 5 h 51 | 9 h 11 |
+| Zone 19 | 4 h 57 | 6 h 55 | 11 h 04 |
+| Zone 20 | 5 h 46 | 8 h 07 | 13 h 13 |
+| 20-3 (fin) | 6 h 22 | 9 h 03 | 14 h 51 |
 
-- **25 premières minutes** : jamais plus de 1 min 05 sans achat (table plus haut) ; la remise efface les blocages.
-- **Première heure** : jamais plus de 2 min 20 sans achat.
-- **Les joueurs actifs sont récompensés** : l'occasionnel met 1,4 fois plus de temps, l'AFK 2,3 fois plus. C'est surtout le nombre de sauts : la capture se fait dans la sous-zone la plus lointaine, et un enclos se renouvelle en sautant. Les 25 premières minutes restent proches pour tous (zone 6 entre 18 et 28 min).
-- Le jeu n'a que 7 niveaux d'enclos (22 places, T-409 pour la suite) : avec 7 niveaux seulement, le modèle donne presque le même rythme (fin en 5 h 22).
+- **25 premières minutes** : jamais plus de 1 min 15 sans achat (1 min 05 avant D-46 ; table plus haut, d'avant D-46) ; la remise efface les blocages.
+- **Première heure** : jamais plus de 2 min 35 sans achat.
+- **Les joueurs actifs sont récompensés** : l'occasionnel met 1,4 fois plus de temps, l'AFK 2,3 fois plus. C'est surtout le nombre de sauts : la capture se fait dans la sous-zone la plus lointaine, et un enclos se renouvelle en sautant. Les 25 premières minutes restent proches pour tous (zone 6 entre 19 et 31 min).
+- Le jeu n'a que 7 niveaux d'enclos (22 places, T-409 pour la suite) : avec 7 niveaux seulement, le modèle donnait presque le même rythme (fin en 5 h 22, avant D-46).
 - Le modèle se relance dans Studio : coller `outils/equilibrage/progression.luau` dans execute_luau (contexte Edit) ou la barre de commande, après avoir choisi `MODE` : `rythme` (médiane de quatre parties), `debut` (les 25 premières minutes, événement par événement), `tables`. `progression.py` garde les réglages du 2026-12-09.
 
 ## Après la sous-zone 20-3 : la collection
 
-La progression principale dure 5 h 30 (appliqué) à 7 h 40 (occasionnel), 12 h 30 sans jouer activement. Ensuite (et pendant), la durée de vie vient de la chasse, à chances fixes (un saut ≈ 15 s en fin de couloir ; chances de mutation et de taille × 4,07 avec la 60e paire) :
+La progression principale dure 6 h 20 (appliqué) à 9 h (occasionnel), 15 h sans jouer activement (D-46). Ensuite (et pendant), la durée de vie vient de la chasse, à chances fixes (un saut ≈ 15 s en fin de couloir ; chances de mutation et de taille × 1,61 avec la 60e paire) :
 
 | Objectif | Chance par saut | Sauts en moyenne | Temps de saut |
 | --- | --- | --- | --- |
 | Index d'une zone hors secret | 5 % pour le plus rare | 20 | quelques minutes |
 | Secret d'une zone | 0,1 % | 1 000 | 4 h |
 | Les vingt secrets | | 20 000 | 80 h |
-| Mutation Galaxie | 0,2 % (60e paire) | 500 | 2 h |
-| Taille Titan | 0,08 % (60e paire) | 1 250 | 5 h |
-| Titan Galaxie (le Graal) | 0,000 17 % (60e paire) | 600 000 | hors de portée sans chance du serveur ni saut chanceux |
+| Mutation Galaxie | 0,08 % (60e paire) | 1 250 | 5 h |
+| Taille Titan | 0,032 % (60e paire) | 3 100 | 13 h |
+| Titan Galaxie (le Graal) | 0,000 026 % (60e paire) | 3 900 000 | hors de portée sans chance du serveur ni saut chanceux |
 
 Un enclos plein (60 places) de légendaires et de secrets mutés est l'objectif des plus acharnés ; les chances du serveur et les sauts chanceux ([[Monétisation]]) servent surtout ici.
 
 ## Pour plus tard (à décider en équipe)
 
-- **Renaissance** : repartir de la zone 1 avec un multiplicateur permanent (idée [[Loucas - Rebirth et talents]]). Avec 5 à 6 h de progression (D-45), elle devient utile tôt : à décider en équipe.
+- **Renaissance** : repartir de la zone 1 avec un multiplicateur permanent (idée [[Loucas - Rebirth et talents]]). Avec 6 à 7 h de progression (D-45, D-46), elle devient utile tôt : à décider en équipe.
 - Les multiplicateurs se multiplient entre eux (passes × index × chance du serveur) : chaque nouveau bonus passe d'abord par le modèle.
 
 ## À surveiller en jouant

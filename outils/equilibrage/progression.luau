@@ -84,7 +84,7 @@ local DEBUT = {
 -- Chaussures
 local PRIX_PAIRE_2 = 120
 local CROISSANCE_PRIX_PAIRE = 3
-local CHANCE_PAIRE = 0.75
+local CHANCE_PAIRE = 0.15 -- D-46 (2026-12-10), avant 0,75
 
 -- Enclos
 local PLACES_ENCLOS =
