@@ -55,7 +55,7 @@ Pendant les 15 premières minutes, jamais plus de 1 min 35 sans achat ; pendant 
 ## Grands nombres
 
 - Les nombres montent très haut (revenus de 10²² dollars par seconde en fin de jeu, prix jusqu'à 10²⁹) : affichage abrégé partout, avec un seul module de formatage (`src/shared/Util/Nombres.luau`) et les abréviations anglaises dans toutes les langues (D-30) : K, M, B, T (10¹²), Qa (10¹⁵), Qi (10¹⁸), Sx (10²¹), Sp (10²⁴), Oc (10²⁷). Dollars en NumberValue (D-28).
-- Les classements ordonnés de Roblox n'acceptent que des entiers : stocker un logarithme pour les très grandes valeurs.
+- Les classements ordonnés de Roblox n'acceptent que des entiers : stocker un logarithme pour les très grandes valeurs. En jeu (T-504) : record en centimètres (`Nombres.cleDistance`), revenu en log10(1 + revenu) × 10⁹ (`Nombres.cleGrand`), voir [[Sauvegarde]].
 
 ## À surveiller
 

@@ -29,6 +29,7 @@ Le schéma ne donne que les positions relatives ; les distances viennent du plan
 - **Un poste de squat à l'avant de chaque enclos**, avec un panneau flottant pour la charge suivante ([[Entraînement]]). Un panneau sur la clôture permet d'agrandir l'enclos.
 - **Un stand de chaussures par enclos**, à côté de son poste de squat ([[Chaussures]]). Seul le propriétaire de l'enclos le voit et peut s'en servir : les autres joueurs ne voient rien à cet endroit (affiché côté client). Décision de KHALDI, 2026-12-01 (D-22).
 - **Le stand de vente**, commun à tous, entre les enclos et l'aire de saut, reconnaissable au mot « VENDRE » qui flotte au-dessus, à son store rouge, à son vendeur et à l'anneau rouge au sol devant le comptoir ([[Enclos]], [[Direction artistique]]).
+- **Deux panneaux de classement** (T-504, D-33) contre les deux pans du mur est, de chaque côté de l'ouverture du couloir, face au point d'apparition : « Meilleurs sauts » (cadre orange) et « Plus gros revenus » (cadre vert), dix premiers mondiaux avec la tête de l'avatar. Cadres en cubes à studs, 24 × 30 studs.
 - Plus tard : stand d'événement, calendrier de cadeaux.
 
 ## L'aire de saut

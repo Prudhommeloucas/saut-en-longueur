@@ -62,7 +62,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-501 Style et maquettes
 - [ ] T-502 Écrans dans Studio (HUD principal, barre du sac à dos, réglage de la puissance, écran des animaux, index, boutique et vente faits, P1, 2026-12-03)
 - [ ] T-503 Icônes (six icônes du HUD principal faites, P1, 2026-12-03)
-- [ ] T-504 Classements
+- [x] T-504 Classements (2026-12-10, P2)
 
 ## Phase 6 — Contenu
 
