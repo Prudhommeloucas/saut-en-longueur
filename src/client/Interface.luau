@@ -4,12 +4,8 @@
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
-
-local CompagnonsConfig =
-	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Compagnons"))
 
 local Audio = require(script.Parent:WaitForChild("Controleurs"):WaitForChild("Audio"))
 local Lumiere = require(script.Parent:WaitForChild("Lumiere"))
@@ -271,20 +267,6 @@ function Interface.fermer(ecran: ScreenGui)
 		tween(e, 0.15, BACK, IN, { Scale = echelleActuelle * 0.6 }).Completed:Connect(fin)
 	else
 		fin()
-	end
-end
-
-function Interface.couleurRarete(rarete: string): Color3
-	return Color3.fromHex(CompagnonsConfig.COULEURS_RARETE[rarete] or "9AA4B2")
-end
-
--- Remplit une pastille (Frame ronde avec un TextLabel « Lettre ») pour une espèce, ou en « inconnu »
-function Interface.pastille(pastille: Frame, espece: string?)
-	local e = espece and CompagnonsConfig.ESPECES[espece]
-	pastille.BackgroundColor3 = if e then Color3.fromHex(e.couleur) else Color3.fromHex("2A3A66")
-	local lettre = pastille:FindFirstChild("Lettre") :: TextLabel?
-	if lettre then
-		lettre.Text = if e then string.sub(e.nom, 1, utf8.offset(e.nom, 2) - 1) else "?"
 	end
 end
 

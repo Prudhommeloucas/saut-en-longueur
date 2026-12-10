@@ -18,34 +18,10 @@ local EVENEMENTS = {
 	"ChoisirPuissance",
 	-- serveur → joueur : (message: string)
 	"Notif",
-	-- serveur → joueur : (etat: { liste = { [uid] = {espece, version, niveau, xp} }, equipes = {uid}, emplacements, inventaireMax })
-	"CompagnonsEtat",
-	-- joueur → serveur : (uid: string, equipe: boolean)
-	"EquiperCompagnon",
-	-- joueur → serveur : () équipe les meilleurs compagnons
-	"EquiperMeilleurs",
-	-- joueur → serveur : (oeufId: string) ouvrir un œuf
-	"OuvrirOeuf",
-	-- serveur → joueur : (resultat: { oeuf, espece, version, uid, nouveau: boolean })
-	"ResultatOeuf",
-	-- joueur → serveur : (espece: string, version: string) fusionner trois compagnons identiques
-	"Fusionner",
-	-- serveur → joueur : (index: { trouves, pages, chance })
+	-- serveur → joueur : (index: { trouves, pages })
 	"IndexEtat",
 	-- joueur → serveur : (zone: number) récupérer la récompense de la page complète de cette zone de l'index
 	"RecupererIndex",
-	-- joueur → serveur : (tempsServeur: number) appui du rythme d'entraînement, à cette heure du serveur (T-202)
-	"Rythme",
-	-- serveur → joueur : (qualite: string?, gain: number) résultat de l'appui (nil : raté)
-	"RythmeResultat",
-	-- joueur → serveur : (id: string) acheter un objet du catalogue d'équipement (T-203)
-	"AcheterObjet",
-	-- joueur → serveur : (id: string) monter d'un niveau un objet possédé
-	"AmeliorerObjet",
-	-- joueur → serveur : (id: string) porter un objet possédé
-	"PorterObjet",
-	-- serveur → joueur : (etat: { possede = { [id] = niveau }, porte = { [famille] = id } })
-	"EquipementEtat",
 	-- serveur → joueurs : (nom: string, position: Vector3, echelle: number?) effet ponctuel d'Assets.Effets à jouer
 	-- chez chaque joueur (T-111 : ParticleEmitter:Emit sur le serveur ne se voit pas chez les joueurs)
 	"Effet",

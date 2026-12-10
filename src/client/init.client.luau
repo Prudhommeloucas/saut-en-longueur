@@ -24,8 +24,6 @@ local ORDRE = {
 	"HudSquat", -- barre de progression du squat (niveau, sueur), à la place du sac à dos pendant les squats
 	"CageSquat", -- panneau au-dessus de sa machine à squat : achat du niveau de cage suivant
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
-	"Rythme", -- entraînement actif : cercle et appuis
-	"Compagnons", -- compagnons qui suivent les joueurs
 	"DecorAnime", -- décor qui tourne, flotte, se balance ou pulse
 	"PromenadeAnimaux", -- animaux de l'enclos qui se promènent (bonds, pauses, joie), côté joueur
 	"Enclos", -- panneau d'amélioration : invite du seul propriétaire, son de l'amélioration

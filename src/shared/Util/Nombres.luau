@@ -1,11 +1,34 @@
 -- Nombres : un seul endroit pour afficher les grands nombres (T-201, note Économie).
--- abreger(1234) → « 1,2 K » ; 3,4 M ; 5,6 Md ; puis notation en lettres : aa, ab… (× 1 000 à chaque fois).
+-- abreger(1234) → « 1,2 K » ; 3,4 M ; 5,6 B ; T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud… (abréviations anglaises dans toutes
+-- les langues, D-30, T-309), puis notation en lettres : aa, ab… (× 1 000 à chaque fois).
 -- Les classements ordonnés de Roblox n'acceptent que des entiers : distances en centimètres.
 local Nombres = {}
 
-local SUFFIXES = { "K", "M", "Md" }
+local SUFFIXES = {
+	"K",
+	"M",
+	"B",
+	"T",
+	"Qa",
+	"Qi",
+	"Sx",
+	"Sp",
+	"Oc",
+	"No",
+	"Dc",
+	"Ud",
+	"Dd",
+	"Td",
+	"Qad",
+	"Qid",
+	"Sxd",
+	"Spd",
+	"Ocd",
+	"Nod",
+	"Vg",
+}
 
--- Suffixe du rang r (1 = mille) : K, M, Md, puis aa, ab… az, ba…
+-- Suffixe du rang r (1 = mille) : K, M, B… Vg (10^63), puis aa, ab… az, ba…
 local function suffixe(r: number): string
 	if r <= #SUFFIXES then
 		return SUFFIXES[r]
@@ -24,7 +47,7 @@ local function decimal(x: number, decimales: number): string
 	return (s:gsub("%.", ","))
 end
 
--- Nombre abrégé pour l'affichage : « 999 », « 1,2 K », « 45,6 M », « 7,8 aa »
+-- Nombre abrégé pour l'affichage : « 999 », « 1,2 K », « 45,6 M », « 7,8 B »
 function Nombres.abreger(n: number, decimales: number?): string
 	if n ~= n then
 		return "0"

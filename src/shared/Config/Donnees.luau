@@ -17,7 +17,7 @@ Donnees.ALEA = 1 -- s ; aléa ajouté dans [0, ALEA]
 
 -- Version de la forme des données. À chaque changement de forme qu'une clé ajoutée ne suffit pas à décrire
 -- (renommer, déplacer, convertir) : +1 et une migration dans le service Donnees.
-Donnees.VERSION = 1
+Donnees.VERSION = 2 -- v2 (T-309, 2026-12-10) : clés de l'ancien jeu retirées (migration dans le service Donnees)
 
 -- Forme d'un profil neuf. Une clé ajoutée ici est remplie toute seule chez les anciens joueurs.
 -- Ne stocker que des nombres, textes, booléens et tables à clés texte (ou listes sans trous).
@@ -27,21 +27,10 @@ Donnees.MODELE = {
 	derniereSauvegarde = 0, -- os.time() de la dernière sauvegarde réussie (base des gains hors ligne)
 	pieces = 0,
 	record = 0, -- en mètres
-	stats = { Puissance = 0, Vitesse = 0 },
-	-- possede : [identifiant du catalogue] = niveau ; porte : [famille] = identifiant ; materiel : palier (T-202)
-	equipement = { possede = {}, porte = {}, materiel = 0 },
-	compagnons = {
-		liste = {}, -- [uid] = { espece, version, niveau, xp }
-		equipes = {}, -- liste d'uid, dans l'ordre d'affichage
-		prochainId = 1,
-	},
-	gemmes = 0,
 	index = {
 		trouves = {}, -- [espece] = { ["mutation:taille"] = true } (T-304 : « Aucune:Normale », « Dore:Grand »…)
-		pages = {}, -- ["oeuf_stade:Normal"] = true quand la page est complète
-		chance = 0, -- bonus permanent de chance aux œufs (0,05 = +5 %)
+		pages = {}, -- ["zone:N"] = true quand la récompense de la page de cette zone est prise
 	},
-	oeufsOuverts = 0,
 	enclos = { niveau = 1 }, -- T-305 : niveau de l'enclos (Config/Enclos), de 1 à 7
 	-- T-306 : paires de chaussures (Config/Chaussures) : possede[id] = true, porte = id ; la première est offerte
 	chaussures = { possede = { Chaussons = true }, porte = "Chaussons" },

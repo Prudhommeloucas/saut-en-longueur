@@ -13,7 +13,6 @@ local RunService = game:GetService("RunService")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local DonneesConfig = require(Config:WaitForChild("Donnees"))
-local Equipement = require(Config:WaitForChild("Equipement"))
 local Textes = require(Config:WaitForChild("Textes"))
 
 type Chargement = "ok" | "verrouille" | "illisible" | "erreur"
@@ -23,6 +22,27 @@ local Donnees = {}
 
 -- Migrations numérotées : MIGRATIONS[n] fait passer les données de la version n à n + 1.
 local MIGRATIONS: { [number]: (data: any) -> () } = {}
+
+-- v1 → v2 (T-309, 2026-12-10) : retrait de l'ancien jeu (stade et compagnons, D-31) : stats, équipement,
+-- compagnons, gemmes, œufs ouverts, et pages d'œufs et chance aux œufs de l'index (seules les pages « zone:N » restent).
+MIGRATIONS[1] = function(data)
+	data.stats = nil
+	data.equipement = nil
+	data.compagnons = nil
+	data.gemmes = nil
+	data.oeufsOuverts = nil
+	local index = data.index
+	if type(index) == "table" then
+		index.chance = nil
+		if type(index.pages) == "table" then
+			for cle in index.pages do
+				if type(cle) ~= "string" or not cle:match("^zone:%d+$") then
+					index.pages[cle] = nil
+				end
+			end
+		end
+	end
+end
 
 local magasin: DataStore? = nil
 local profils: { [Player]: any } = {} -- [player] = profil chargé (la table sauvegardée)
@@ -314,11 +334,6 @@ local function ecrire(player: Player)
 	end
 	data.pieces = ls["Argent"].Value
 	data.record = player:GetAttribute("Record") or data.record
-	data.stats.Puissance = player:GetAttribute("Puissance") or data.stats.Puissance
-	data.stats.Vitesse = player:GetAttribute("Vitesse") or data.stats.Vitesse
-	data.gemmes = player:GetAttribute("Gemmes") or data.gemmes
-	data.equipement.materiel = player:GetAttribute("Materiel") or data.equipement.materiel
-	-- Les objets possédés et leurs niveaux sont écrits directement dans le profil par la boutique
 end
 
 -- Renvoie (sauvegardé, verrou perdu). La file du joueur est prise pendant toute l'écriture.
@@ -398,16 +413,6 @@ local function afficher(player: Player, data)
 	ls.Parent = player
 
 	player:SetAttribute("Record", data.record)
-	player:SetAttribute("Puissance", data.stats.Puissance)
-	player:SetAttribute("Vitesse", data.stats.Vitesse)
-	player:SetAttribute("Gemmes", data.gemmes)
-	player:SetAttribute("Materiel", data.equipement.materiel or 0)
-	for _, famille in Equipement.FAMILLES do
-		local id = data.equipement.porte[famille]
-		local niveau = id and data.equipement.possede[id]
-		player:SetAttribute(famille, if niveau then id else nil)
-		player:SetAttribute(famille .. "Niveau", niveau)
-	end
 
 	pieces.Changed:Connect(function()
 		ecrire(player)
