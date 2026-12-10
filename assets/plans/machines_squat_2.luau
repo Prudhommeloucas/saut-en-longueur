@@ -1062,8 +1062,8 @@ local function cosmique(cf)
 				base,
 				etoiles[i - 1],
 				p,
-				i % 2 == 0 and 0.07 or 0.1,
-				i % 2 == 0 and 0.07 or 0.1,
+				i % 2 == 0 and 0.06 or 0.16,
+				i % 2 == 0 and 0.06 or 0.16,
 				{ materiau = NEON, collision = false, transparence = 0.3 }
 			)
 		end
@@ -1137,8 +1137,10 @@ local function bonbon(cf)
 			Vector3.new(s * 5.4, H + 0.6, zM),
 			6
 		)
+		-- profondeurs qui changent d'un segment à l'autre : pas de faces superposées dans les coudes
+		local profondeurs = { 0.7, 0.58, 0.46 }
 		for i = 1, #pts - 1 do
-			segment(m, "Crosse", i % 2 == 0 and ROUGE or BLANC, b, pts[i], pts[i + 1], ({ 0.7, 0.58, 0.46 })[(i - 1) % 3 + 1] -- profondeurs toutes différentes : pas de faces superposées)
+			segment(m, "Crosse", i % 2 == 0 and ROUGE or BLANC, b, pts[i], pts[i + 1], profondeurs[(i - 1) % 3 + 1])
 		end
 		-- sucette au dos : bâton blanc, disques roses et blancs concentriques d'épaisseurs différentes
 		local c = b * CFrame.new(s * 4.4, 3.6, 3.6)

@@ -111,6 +111,18 @@ Relevés non appliqués : ciel `#259CF2` (Lighting, hors de la map), clôture bl
 - **Récif** (118 Parts, organique) : sable, rochers bleu-gris, deux troncs de corail rose à branches en bois de cerf et pointes claires, arche de corail orange, coraux en tubes jaunes, gorgone violette en éventail, algues qui ondulent, étoiles de mer, coquillages, bulles immobiles et bulles qui montent. Barre en os, disques en coquillages roses à bord et perle.
 - Les cinq ont été contrôlées avec `verif_faces.luau` : aucune face visible superposée (il reste des dessous posés sur le socle, invisibles).
 - Pour l'aspect organique, le script a trois outils : `tronc` (montant noueux), `courbe` + `ligne` (arche en segments le long d'une courbe de Bézier) et `segment` (bloc tendu entre deux points : racines, branches). Tirages au sort à graine fixe : le modèle est le même à chaque lancement.
+- **Série 2** (2026-12-09, demande de KHALDI) : dix cages de plus, construites par `assets/plans/machines_squat_2.luau` (mêmes outils, plus `rack` pour une cage à deux ou quatre montants, `hexa` pour un prisme hexagonal, `gemme`, `eclat`, `arc`). On les voit dans `Workspace.VitrineSquat2`, à supprimer après usage. Neuf couvrent les matières de cage qui n'avaient pas encore de modèle, la dixième est hors tableau :
+  - **Fer** (64 Parts) : cage industrielle acier `#5B6470`, rivets, croix de renfort, bande de danger jaune et noire, gyrophare orange.
+  - **Or** (65) : deux colonnes dorées `#FFC93C` (base, bagues, chapiteau, rubis au sommet), tapis de velours `#B3123A` bordé d'or, couronne, piles de pièces et lingots.
+  - **Rubis** (54) : cage d'argent `#D9DDE3`, rubis taillés `#D41A3C` à cœur de Neon au sommet, rainures rouges, grappes de rubis aux quatre coins.
+  - **Émeraude** (54) : piliers de temple en pierre `#5F6B64`, chapiteaux d'or, émeraudes `#16B86A` qui sortent des piliers et du sol, arche de pierre, grand joyau, mousse.
+  - **Saphir** (58) : cage d'argent à flèches gothiques bleues `#1E4FD8`, arc brisé, estrade ronde sous le joueur, saphirs qui flottent.
+  - **Obsidienne** (55) : blocs de verre noir `#1B1622`, éclats tranchants, couronne de pics, fissures et braises violettes `#9B4DFF`.
+  - **Lave** (65) : colonnes de basalte hexagonales `#3B3330` à veines de lave, rivières de lave `#FF6A00` le long du socle, gouttes sous la dalle, braises.
+  - **Arc-en-ciel** (109) : montants à sept bandes de couleur, arc-en-ciel de sept arcs posé sur des nuages, nuages au sol.
+  - **Cosmique** (69) : plateau rond bordé de turquoise `#3EF2D0`, montants en cubes qui flottent (joints de lumière), comètes, constellation en arche, soleil.
+  - **Bonbon** (93, hors tableau) : sucres d'orge à crosse, tablette de chocolat, sucettes, bonbons gélifiés, disques en beignets.
+- Les quinze ont été contrôlées avec `verif_faces.luau` : aucune face visible superposée. Dans une crosse ou une ligne courbe, deux segments qui ne se suivent pas peuvent se recouvrir dans un coude : leur donner des épaisseurs qui diffèrent d'au moins 0,1.
 - **Contour noir** : un Highlight `Contour` par machine, sans remplissage (`FillTransparency` 1), noir opaque, `DepthMode` Occluded (caché derrière les murs). Son trait fait 1 à 2 pixels quelle que soit la distance : à 0,35 de transparence il ne se voyait presque plus, il reste discret à 0. Le même procédé peut servir pour d'autres modèles, dans la limite de 31 Highlight affichés à la fois.
 
 ## À définir
