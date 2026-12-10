@@ -120,6 +120,8 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 
 `AnnonceCapture` (en place, 2026-12-10, P2) : ScreenGui construit par le code chez chaque joueur (DisplayOrder 7, au-dessus de la révélation), un Frame `Bandeau` par annonce (vignette `Vue`, `Texte`) et le son `Annonce`. Événement `AnnonceCapture` (serveur → tous : userId, nom affiché, espèce, mutation, taille), envoyé par `Capture.attraper` quand `Capture.annoncee` dit oui ([[HUD]]).
 
+`SautAuto` (en place, 2026-12-10, P2, T-701) : ScreenGui construit par le contrôleur `SautAuto` (DisplayOrder 5), un TextButton `Auto` à droite sous `Animaux`, avec son `UIScale` `Echelle` et un rond `Voyant` (blanc allumé). Sans le passe, il propose l'achat ; il reste visible pendant le saut (liste `ECRANS_DU_SAUT` du contrôleur `Saut`).
+
 ## Attributs du joueur (posés par le serveur, lus par les écrans)
 
 | Attribut | Valeur | État |
@@ -136,7 +138,8 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | `VitesseSquat` | multiplicateur de la cadence des squats (2 pendant une pastille, 2,5 en feu), posé par `Squats` pendant le boost, retiré à la fin ; lu par `Squats`, `PoseSquat` et `PastilleSquat`, 1 s'il est absent | en place (T-302, 2026-12-10 ; événements `PastilleSquat`, `ToucherPastille`) |
 | `SeriePastille` | nombre de pastilles touchées de suite (0 après une ratée, absent hors de la machine), posé par `Squats` ; lu par `PastilleSquat` (« EN FEU ! » dès `Squat.SERIE_FEU`) | en place (T-302, 2026-12-10) |
 | `Enclos` | numéro de l'enclos du joueur | en place (T-305) |
-| `NiveauEnclos`, `PlacesEnclos` | nombres (niveau 1 à 7, places maximales) | en place (T-305) |
+| `NiveauEnclos`, `PlacesEnclos` | nombres (niveau 1 à 7, places maximales, + 10 avec le passe « Grand enclos ») | en place (T-305, T-701) |
+| `PassePieces`, `PasseSquats`, `PasseSautAuto`, `PasseChance`, `PasseGrandEnclos`, `PasseRepos` | booléens, posés par le service `Achats` d'après Roblox (`UserOwnsGamePassAsync`, puis à chaque achat), copie dans le profil (`passes`) ; lus avec `Passes.possede(player, cle)` (`Config/Passes`) | en place (T-701, 2026-12-10) |
 | `AnimauxEnclos` | nombre d'animaux dans l'enclos, posé par `Enclos` | en place (2026-12-05) |
 | `Chaussures` | identifiant de la paire portée (`Config/Chaussures`), posé par le service Chaussures ; lu par `Personnage` qui pose `Assets.Chaussures.<id>` aux deux pieds | en place (T-306) |
 | `BonusIndex` | nombre, + `Animaux.BONUS_INDEX` (0,02) par page de zone de l'index récupérée, posé par le service `Index` (événement `RecupererIndex`, page notée `pages["zone:N"]` dans le profil) ; lu par `Revenus` (argent) et `Squats` (sueur) | en place (2026-12-09) |
