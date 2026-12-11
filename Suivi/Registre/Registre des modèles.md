@@ -244,6 +244,31 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `BasketsComete` | `ReplicatedStorage.Assets.Chaussures.BasketsComete` | 24 | — | en jeu |
 | `BottesNebuleuse` | `ReplicatedStorage.Assets.Chaussures.BottesNebuleuse` | 27 | — | en jeu |
 | `ChaussuresSupernova` | `ReplicatedStorage.Assets.Chaussures.ChaussuresSupernova` | 29 | — | en jeu |
+| `Simple` | `ServerStorage.MachinesSquat.Simple` | 17 | — | en jeu (cages 1 à 3, Bois) |
+| `Fer` | `ServerStorage.MachinesSquat.Fer` | 64 | — | en jeu (cages 4 à 6, Fer) |
+| `Or` | `ServerStorage.MachinesSquat.Or` | 65 | — | en jeu (cages 7 à 9, Or) |
+| `Foret` | `ServerStorage.MachinesSquat.Foret` | 100 | — | en jeu (cages 10 à 12, Forêt) |
+| `Recif` | `ServerStorage.MachinesSquat.Recif` | 118 | — | en jeu (cages 13 à 15, Récif) |
+| `Glace` | `ServerStorage.MachinesSquat.Glace` | 65 | — | en jeu (cages 16 à 18, Glace) |
+| `Diamant` | `ServerStorage.MachinesSquat.Diamant` | 48 | — | en jeu (cages 19 à 21, Diamant) |
+| `Mecanique` | `ServerStorage.MachinesSquat.Mecanique` | 102 | — | en jeu (cages 22 à 24, Mécanique) |
+| `Rubis` | `ServerStorage.MachinesSquat.Rubis` | 54 | — | en jeu (cages 25 à 27, Rubis) |
+| `Sakura` | `ServerStorage.MachinesSquat.Sakura` | 61 | — | en jeu (cages 28 à 30, Sakura) |
+| `Emeraude` | `ServerStorage.MachinesSquat.Emeraude` | 54 | — | en jeu (cages 31 à 33, Émeraude) |
+| `Bonbon` | `ServerStorage.MachinesSquat.Bonbon` | 93 | — | en jeu (cages 34 à 36, Bonbon) |
+| `Saphir` | `ServerStorage.MachinesSquat.Saphir` | 58 | — | en jeu (cages 37 à 39, Saphir) |
+| `Obsidienne` | `ServerStorage.MachinesSquat.Obsidienne` | 55 | — | en jeu (cages 40 à 42, Obsidienne) |
+| `Lave` | `ServerStorage.MachinesSquat.Lave` | 65 | — | en jeu (cages 43 à 45, Lave) |
+| `Foudre` | `ServerStorage.MachinesSquat.Foudre` | 63 | — | en jeu (cages 46 à 48, Foudre) |
+| `Neon` | `ServerStorage.MachinesSquat.Neon` | 91 | — | en jeu (cages 49 à 51, Néon) |
+| `ArcEnCiel` | `ServerStorage.MachinesSquat.ArcEnCiel` | 109 | — | en jeu (cages 52 à 54, Arc-en-ciel) |
+| `Cosmique` | `ServerStorage.MachinesSquat.Cosmique` | 70 | — | en jeu (cages 55 à 57, Cosmique) |
+| `Galaxie` | `ServerStorage.MachinesSquat.Galaxie` | 55 | — | en jeu (cages 58 à 60, Galaxie) |
+| `Charge1` | `ReplicatedStorage.Assets.Charges.Charge1` | 17 | — | en jeu (2 disques, cran 1 de chaque machine) |
+| `Charge2` | `ReplicatedStorage.Assets.Charges.Charge2` | 29 | — | en jeu (4 disques, cran 2 de chaque machine) |
+| `Charge3` | `ReplicatedStorage.Assets.Charges.Charge3` | 41 | — | en jeu (6 disques, cran 3 de chaque machine) |
+
+Machines à squat et charges (T-409, P1, 2026-12-11, D-48) : vingt machines par `assets/plans/machines_squat.luau`, `_2` et `_3` (Parts de la barre comprises), une par trois niveaux de cage ; trois charges de disques gris foncé identiques par `assets/plans/charges_squat.luau`, posées sur la barre par le service `PostesSquat` ([[Contrats]]).
 
 Chaussures 16 à 30 (zones 6 à 10) construites le 2026-12-07 (P2) par `assets/plans/chaussures_16_30.luau`, d'après la planche « Chaussures des zones 6 à 10 » (https://claude.ai/artifact/QnvgwQWVUt7AZDgUySnpeJ).
 
