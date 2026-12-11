@@ -25,7 +25,7 @@ Squat.CROISSANCE_NIVEAU = 1.00579
 -- Cage à squat : 60 niveaux (un par sous-zone). Chaque niveau double la sueur par répétition.
 -- Prix du niveau c (c ≥ 2) : PRIX_CAGE_2 × CROISSANCE_PRIX_CAGE ^ (c − 2) × remise(c), arrondi à deux chiffres
 -- (T-610, 2026-12-10 : fin du couloir en 5 à 6 h, 25 premières minutes sans blocage).
--- La charge posée sur la barre change à chaque niveau, la cage elle-même tous les cinq niveaux (matiere).
+-- La charge posée sur la barre change à chaque niveau (Squat.charge), la machine tous les trois niveaux (matiere).
 Squat.MULTIPLICATEUR_CAGE = 2
 Squat.PRIX_CAGE_2 = 50
 Squat.CROISSANCE_PRIX_CAGE = 3
@@ -38,76 +38,102 @@ Squat.REPRISE = 18
 Squat.FIN_REMISE = 34
 
 Squat.CAGES = {
-	{ id = "BarreAVide", nom = "Barre à vide", matiere = "Bois" },
-	{ id = "Disques5", nom = "5 kg", matiere = "Bois" },
-	{ id = "Disques10", nom = "10 kg", matiere = "Bois" },
-	{ id = "Disques20", nom = "20 kg", matiere = "Bois" },
-	{ id = "Disques50", nom = "50 kg", matiere = "Bois" },
-	{ id = "Disques100", nom = "100 kg", matiere = "Fer" },
-	{ id = "Disques200", nom = "200 kg", matiere = "Fer" },
-	{ id = "PneuTracteur", nom = "Pneu de tracteur", matiere = "Fer" },
-	{ id = "Enclume", nom = "Enclume", matiere = "Fer" },
-	{ id = "CoffreFort", nom = "Coffre-fort", matiere = "Fer" },
-	{ id = "Piano", nom = "Piano", matiere = "Or" },
-	{ id = "Voiture", nom = "Voiture", matiere = "Or" },
-	{ id = "Elephant", nom = "Éléphant", matiere = "Or" },
-	{ id = "Camion", nom = "Camion", matiere = "Or" },
-	{ id = "Bus", nom = "Bus", matiere = "Or" },
-	{ id = "Baleine", nom = "Baleine", matiere = "Diamant" },
-	{ id = "Locomotive", nom = "Locomotive", matiere = "Diamant" },
-	{ id = "Avion", nom = "Avion", matiere = "Diamant" },
-	{ id = "Fusee", nom = "Fusée", matiere = "Diamant" },
-	{ id = "Paquebot", nom = "Paquebot", matiere = "Diamant" },
-	{ id = "Pyramide", nom = "Pyramide", matiere = "Rubis" },
-	{ id = "GratteCiel", nom = "Gratte-ciel", matiere = "Rubis" },
-	{ id = "Iceberg", nom = "Iceberg", matiere = "Rubis" },
-	{ id = "Montagne", nom = "Montagne", matiere = "Rubis" },
-	{ id = "Meteorite", nom = "Météorite", matiere = "Rubis" },
-	{ id = "GolemPierre", nom = "Golem de pierre", matiere = "Émeraude" },
-	{ id = "Dragon", nom = "Dragon", matiere = "Émeraude" },
-	{ id = "ChateauFort", nom = "Château fort", matiere = "Émeraude" },
-	{ id = "Kraken", nom = "Kraken", matiere = "Émeraude" },
-	{ id = "Volcan", nom = "Volcan", matiere = "Émeraude" },
-	{ id = "IleFlottante", nom = "Île flottante", matiere = "Saphir" },
-	{ id = "GateauGeant", nom = "Gâteau géant", matiere = "Saphir" },
-	{ id = "CristalGeant", nom = "Cristal géant", matiere = "Saphir" },
-	{ id = "NuageOrage", nom = "Nuage d'orage", matiere = "Saphir" },
-	{ id = "ArbreMonde", nom = "Arbre-monde", matiere = "Saphir" },
-	{ id = "TitanFer", nom = "Titan de fer", matiere = "Obsidienne" },
-	{ id = "ColosseLave", nom = "Colosse de lave", matiere = "Obsidienne" },
-	{ id = "Ville", nom = "Ville", matiere = "Obsidienne" },
-	{ id = "Glacier", nom = "Glacier", matiere = "Obsidienne" },
-	{ id = "Continent", nom = "Continent", matiere = "Obsidienne" },
-	{ id = "Satellite", nom = "Satellite", matiere = "Lave" },
-	{ id = "StationSpatiale", nom = "Station spatiale", matiere = "Lave" },
-	{ id = "Asteroide", nom = "Astéroïde", matiere = "Lave" },
-	{ id = "Comete", nom = "Comète", matiere = "Lave" },
-	{ id = "Lune", nom = "Lune", matiere = "Lave" },
-	{ id = "PlaneteRouge", nom = "Planète rouge", matiere = "Arc-en-ciel" },
-	{ id = "PlaneteAnneaux", nom = "Planète à anneaux", matiere = "Arc-en-ciel" },
-	{ id = "GeanteGazeuse", nom = "Géante gazeuse", matiere = "Arc-en-ciel" },
-	{ id = "NaineBlanche", nom = "Naine blanche", matiere = "Arc-en-ciel" },
-	{ id = "Soleil", nom = "Soleil", matiere = "Arc-en-ciel" },
-	{ id = "GeanteRouge", nom = "Géante rouge", matiere = "Cosmique" },
-	{ id = "EtoileNeutrons", nom = "Étoile à neutrons", matiere = "Cosmique" },
-	{ id = "Pulsar", nom = "Pulsar", matiere = "Cosmique" },
-	{ id = "AmasEtoiles", nom = "Amas d'étoiles", matiere = "Cosmique" },
-	{ id = "Nebuleuse", nom = "Nébuleuse", matiere = "Cosmique" },
-	{ id = "GalaxieSpirale", nom = "Galaxie spirale", matiere = "Galaxie" },
-	{ id = "Quasar", nom = "Quasar", matiere = "Galaxie" },
-	{ id = "TrouNoir", nom = "Trou noir", matiere = "Galaxie" },
-	{ id = "AmasGalaxies", nom = "Amas de galaxies", matiere = "Galaxie" },
-	{ id = "Univers", nom = "Univers", matiere = "Galaxie" },
+	{ id = "Simple1", nom = "Bois, 2 disques", matiere = "Bois" },
+	{ id = "Simple2", nom = "Bois, 4 disques", matiere = "Bois" },
+	{ id = "Simple3", nom = "Bois, 6 disques", matiere = "Bois" },
+	{ id = "Fer1", nom = "Fer, 2 disques", matiere = "Fer" },
+	{ id = "Fer2", nom = "Fer, 4 disques", matiere = "Fer" },
+	{ id = "Fer3", nom = "Fer, 6 disques", matiere = "Fer" },
+	{ id = "Or1", nom = "Or, 2 disques", matiere = "Or" },
+	{ id = "Or2", nom = "Or, 4 disques", matiere = "Or" },
+	{ id = "Or3", nom = "Or, 6 disques", matiere = "Or" },
+	{ id = "Foret1", nom = "Forêt, 2 disques", matiere = "Forêt" },
+	{ id = "Foret2", nom = "Forêt, 4 disques", matiere = "Forêt" },
+	{ id = "Foret3", nom = "Forêt, 6 disques", matiere = "Forêt" },
+	{ id = "Recif1", nom = "Récif, 2 disques", matiere = "Récif" },
+	{ id = "Recif2", nom = "Récif, 4 disques", matiere = "Récif" },
+	{ id = "Recif3", nom = "Récif, 6 disques", matiere = "Récif" },
+	{ id = "Glace1", nom = "Glace, 2 disques", matiere = "Glace" },
+	{ id = "Glace2", nom = "Glace, 4 disques", matiere = "Glace" },
+	{ id = "Glace3", nom = "Glace, 6 disques", matiere = "Glace" },
+	{ id = "Diamant1", nom = "Diamant, 2 disques", matiere = "Diamant" },
+	{ id = "Diamant2", nom = "Diamant, 4 disques", matiere = "Diamant" },
+	{ id = "Diamant3", nom = "Diamant, 6 disques", matiere = "Diamant" },
+	{ id = "Mecanique1", nom = "Mécanique, 2 disques", matiere = "Mécanique" },
+	{ id = "Mecanique2", nom = "Mécanique, 4 disques", matiere = "Mécanique" },
+	{ id = "Mecanique3", nom = "Mécanique, 6 disques", matiere = "Mécanique" },
+	{ id = "Rubis1", nom = "Rubis, 2 disques", matiere = "Rubis" },
+	{ id = "Rubis2", nom = "Rubis, 4 disques", matiere = "Rubis" },
+	{ id = "Rubis3", nom = "Rubis, 6 disques", matiere = "Rubis" },
+	{ id = "Sakura1", nom = "Sakura, 2 disques", matiere = "Sakura" },
+	{ id = "Sakura2", nom = "Sakura, 4 disques", matiere = "Sakura" },
+	{ id = "Sakura3", nom = "Sakura, 6 disques", matiere = "Sakura" },
+	{ id = "Emeraude1", nom = "Émeraude, 2 disques", matiere = "Émeraude" },
+	{ id = "Emeraude2", nom = "Émeraude, 4 disques", matiere = "Émeraude" },
+	{ id = "Emeraude3", nom = "Émeraude, 6 disques", matiere = "Émeraude" },
+	{ id = "Bonbon1", nom = "Bonbon, 2 disques", matiere = "Bonbon" },
+	{ id = "Bonbon2", nom = "Bonbon, 4 disques", matiere = "Bonbon" },
+	{ id = "Bonbon3", nom = "Bonbon, 6 disques", matiere = "Bonbon" },
+	{ id = "Saphir1", nom = "Saphir, 2 disques", matiere = "Saphir" },
+	{ id = "Saphir2", nom = "Saphir, 4 disques", matiere = "Saphir" },
+	{ id = "Saphir3", nom = "Saphir, 6 disques", matiere = "Saphir" },
+	{ id = "Obsidienne1", nom = "Obsidienne, 2 disques", matiere = "Obsidienne" },
+	{ id = "Obsidienne2", nom = "Obsidienne, 4 disques", matiere = "Obsidienne" },
+	{ id = "Obsidienne3", nom = "Obsidienne, 6 disques", matiere = "Obsidienne" },
+	{ id = "Lave1", nom = "Lave, 2 disques", matiere = "Lave" },
+	{ id = "Lave2", nom = "Lave, 4 disques", matiere = "Lave" },
+	{ id = "Lave3", nom = "Lave, 6 disques", matiere = "Lave" },
+	{ id = "Foudre1", nom = "Foudre, 2 disques", matiere = "Foudre" },
+	{ id = "Foudre2", nom = "Foudre, 4 disques", matiere = "Foudre" },
+	{ id = "Foudre3", nom = "Foudre, 6 disques", matiere = "Foudre" },
+	{ id = "Neon1", nom = "Néon, 2 disques", matiere = "Néon" },
+	{ id = "Neon2", nom = "Néon, 4 disques", matiere = "Néon" },
+	{ id = "Neon3", nom = "Néon, 6 disques", matiere = "Néon" },
+	{ id = "ArcEnCiel1", nom = "Arc-en-ciel, 2 disques", matiere = "Arc-en-ciel" },
+	{ id = "ArcEnCiel2", nom = "Arc-en-ciel, 4 disques", matiere = "Arc-en-ciel" },
+	{ id = "ArcEnCiel3", nom = "Arc-en-ciel, 6 disques", matiere = "Arc-en-ciel" },
+	{ id = "Cosmique1", nom = "Cosmique, 2 disques", matiere = "Cosmique" },
+	{ id = "Cosmique2", nom = "Cosmique, 4 disques", matiere = "Cosmique" },
+	{ id = "Cosmique3", nom = "Cosmique, 6 disques", matiere = "Cosmique" },
+	{ id = "Galaxie1", nom = "Galaxie, 2 disques", matiere = "Galaxie" },
+	{ id = "Galaxie2", nom = "Galaxie, 4 disques", matiere = "Galaxie" },
+	{ id = "Galaxie3", nom = "Galaxie, 6 disques", matiere = "Galaxie" },
 }
 
--- Machine posée au poste de squat selon le niveau de cage : MACHINES[k] pour les cages 5k − 4 à 5k (une par matière),
--- la dernière au-delà. Noms des modèles de ServerStorage.MachinesSquat.
--- shortcut: cinq modèles pour douze matières ; à remplacer par un modèle par matière (attribut Style) avec T-409.
-Squat.MACHINES = { "Simple", "Foret", "Recif", "Diamant", "Galaxie" }
+-- Machine posée au poste de squat : celle de la matière de la cage (CAGES[c].matiere), une matière tous les trois
+-- niveaux (vingt machines). Noms des modèles de ServerStorage.MachinesSquat.
+Squat.MACHINES = {
+	Bois = "Simple",
+	Fer = "Fer",
+	Or = "Or",
+	["Forêt"] = "Foret",
+	["Récif"] = "Recif",
+	Glace = "Glace",
+	Diamant = "Diamant",
+	["Mécanique"] = "Mecanique",
+	Rubis = "Rubis",
+	Sakura = "Sakura",
+	["Émeraude"] = "Emeraude",
+	Bonbon = "Bonbon",
+	Saphir = "Saphir",
+	Obsidienne = "Obsidienne",
+	Lave = "Lave",
+	Foudre = "Foudre",
+	["Néon"] = "Neon",
+	["Arc-en-ciel"] = "ArcEnCiel",
+	Cosmique = "Cosmique",
+	Galaxie = "Galaxie",
+}
 Squat.DELAI_ACHAT_CAGE = 0.5 -- secondes entre deux achats de cage d'un même joueur
 
 function Squat.machine(c: number): string
-	return Squat.MACHINES[math.clamp(math.ceil(c / 5), 1, #Squat.MACHINES)]
+	return Squat.MACHINES[Squat.CAGES[math.clamp(c, 1, #Squat.CAGES)].matiere]
+end
+
+-- Charge posée sur la barre (ReplicatedStorage.Assets.Charges) : Charge1, Charge2, Charge3 selon le niveau dans la
+-- machine (2, 4 puis 6 disques de chaque côté, D-48)
+function Squat.charge(c: number): string
+	return "Charge" .. ((math.clamp(c, 1, #Squat.CAGES) - 1) % 3 + 1)
 end
 
 -- Pastille (petit jeu de réflexe) : un cercle apparaît toutes les PASTILLE_MIN à PASTILLE_MAX secondes et reste

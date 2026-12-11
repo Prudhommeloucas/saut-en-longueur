@@ -10,7 +10,7 @@
 --   Lave       : colonnes de basalte hexagonales à veines de lave, rivières de lave, gouttes, braises.
 --   ArcEnCiel  : montants à bandes de couleur, arc-en-ciel de sept arcs posé sur des nuages.
 --   Cosmique   : plateau rond, montants de cubes qui flottent, comètes, constellation et soleil.
---   Bonbon     : (hors du tableau des cages) sucres d'orge à crosse, tablette de chocolat, sucettes, beignets.
+--   Bonbon     : sucres d'orge à crosse, tablette de chocolat, sucettes, beignets.
 -- Pas de faces superposées : toute pièce qui en touche une autre diffère d'au moins 0,05 stud (vérifié par
 -- verif_faces.luau).
 --
@@ -1184,16 +1184,16 @@ end
 
 ---------------------------------------------------------------- Construction (série 2)
 local MACHINES = {
-	{ nom = "Fer", style = "Fer", niveau = 6, f = fer, socle = 0.6 },
-	{ nom = "Or", style = "Or", niveau = 11, f = orCage, socle = 0.7 },
-	{ nom = "Rubis", style = "Rubis", niveau = 21, f = rubis, socle = 0.8 },
-	{ nom = "Emeraude", style = "Émeraude", niveau = 26, f = emeraude, socle = 0.6 },
-	{ nom = "Saphir", style = "Saphir", niveau = 31, f = saphir, socle = 0.92 },
-	{ nom = "Obsidienne", style = "Obsidienne", niveau = 36, f = obsidienne, socle = 0.6 },
-	{ nom = "Lave", style = "Lave", niveau = 41, f = lave, socle = 0.6 },
-	{ nom = "ArcEnCiel", style = "Arc-en-ciel", niveau = 46, f = arcEnCiel, socle = 0.6 },
-	{ nom = "Cosmique", style = "Cosmique", niveau = 51, f = cosmique, socle = 0.6 },
-	{ nom = "Bonbon", style = "Bonbon", f = bonbon, socle = 0.8 },
+	{ nom = "Fer", style = "Fer", niveau = 4, f = fer, socle = 0.6 },
+	{ nom = "Or", style = "Or", niveau = 7, f = orCage, socle = 0.7 },
+	{ nom = "Rubis", style = "Rubis", niveau = 25, f = rubis, socle = 0.8 },
+	{ nom = "Emeraude", style = "Émeraude", niveau = 31, f = emeraude, socle = 0.6 },
+	{ nom = "Saphir", style = "Saphir", niveau = 37, f = saphir, socle = 0.92 },
+	{ nom = "Obsidienne", style = "Obsidienne", niveau = 40, f = obsidienne, socle = 0.6 },
+	{ nom = "Lave", style = "Lave", niveau = 43, f = lave, socle = 0.6 },
+	{ nom = "ArcEnCiel", style = "Arc-en-ciel", niveau = 52, f = arcEnCiel, socle = 0.6 },
+	{ nom = "Cosmique", style = "Cosmique", niveau = 55, f = cosmique, socle = 0.6 },
+	{ nom = "Bonbon", style = "Bonbon", niveau = 34, f = bonbon, socle = 0.8 },
 }
 
 -- Le dossier garde les cinq premières machines (utilisées en jeu) : on ne remplace que celles de cette série.
@@ -1226,7 +1226,7 @@ for i, def in MACHINES do
 	end
 	local m = def.f(CFrame.new())
 	m:SetAttribute("Style", def.style)
-	m:SetAttribute("Niveau", def.niveau) -- pas de niveau pour Bonbon : hors du tableau des cages
+	m:SetAttribute("Niveau", def.niveau)
 	contour(m)
 	m.WorldPivot = CFrame.new()
 	m.Parent = dossier

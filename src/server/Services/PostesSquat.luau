@@ -4,7 +4,9 @@
 -- sol), tournée comme elle : le joueur regarde où regarde l'emprise (vers le couloir), barre parallèle à l'entrée de
 -- l'enclos. Le contrôleur client PoseSquat y fait faire les squats.
 --
--- La machine suit la cage du propriétaire de l'enclos : Squat.machine(NiveauCage). Sans propriétaire, « Simple ». Elle est reposée quand l'enclos change de propriétaire ou la cage de niveau.
+-- La machine suit la cage du propriétaire de l'enclos : Squat.machine(NiveauCage), avec sur sa barre la charge
+-- Squat.charge(NiveauCage) (Assets.Charges, à la place des disques du modèle). Sans propriétaire, « Simple » et la
+-- première charge. Elle est reposée quand l'enclos change de propriétaire ou la cage de niveau.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,6 +18,7 @@ local PostesSquat = {}
 
 local PROVISOIRES = { Base = true, Poteau = true, Barre = true } -- anciennes pièces provisoires, si elles restent
 local PAR_DEFAUT = "Simple"
+local GARDEES = { Axe = true, Manchon = true, Collier = true } -- pièces de la barre gardées sous la charge
 
 -- Cercle de tirets autour de la machine : à MARGE_CERCLE studs de son coin le plus éloigné, tirets de la taille de
 -- ceux des cabanes (TIRET de long pour PAS_TIRETS de cercle)
@@ -32,11 +35,34 @@ local function proprietaire(p: Poste): Player?
 	return if type(id) == "number" then Players:GetPlayerByUserId(id) else nil
 end
 
--- Nom de la machine pour ce poste, d'après la cage de son propriétaire
-local function machineVoulue(p: Poste): string
+-- Machine et charge pour ce poste, d'après la cage de son propriétaire
+local function machineVoulue(p: Poste): (string, string)
 	local joueur = proprietaire(p)
 	local niveau = joueur and joueur:GetAttribute("NiveauCage")
-	return if type(niveau) == "number" then SquatConfig.machine(niveau) else PAR_DEFAUT
+	if type(niveau) == "number" then
+		return SquatConfig.machine(niveau), SquatConfig.charge(niveau)
+	end
+	return PAR_DEFAUT, SquatConfig.charge(1)
+end
+
+-- Retire les disques du modèle et pose la charge sur l'axe, dans le Model « Barre » (elle suit la barre pendant les squats)
+local function charger(m: Model, nom: string)
+	local barre = m:FindFirstChild("Barre")
+	local charges = ReplicatedStorage:FindFirstChild("Assets")
+	local source = charges and charges:FindFirstChild("Charges")
+	source = source and source:FindFirstChild(nom)
+	if not (barre and barre:IsA("Model") and barre.PrimaryPart and source and source:IsA("Model")) then
+		warn("[PostesSquat] charge introuvable : ReplicatedStorage.Assets.Charges." .. nom)
+		return
+	end
+	for _, k in barre:GetChildren() do
+		if not GARDEES[k.Name] then
+			k:Destroy()
+		end
+	end
+	local c = source:Clone()
+	c:PivotTo(barre.PrimaryPart.CFrame)
+	c.Parent = barre
 end
 
 -- Cercle de tirets blancs lumineux au sol, tout autour de la machine
@@ -71,8 +97,8 @@ local function cercle(p: Poste, machine: Model)
 end
 
 local function poser(p: Poste)
-	local nom = machineVoulue(p)
-	if p.nom == nom then
+	local nom, charge = machineVoulue(p)
+	if p.nom == nom .. charge then
 		return
 	end
 	local modeles = ServerStorage:FindFirstChild("MachinesSquat")
@@ -88,11 +114,11 @@ local function poser(p: Poste)
 	local m = source:Clone()
 	m.Name = "Machine"
 	m:SetAttribute("Machine", nom)
-	-- Pivot de la machine : au sol, au centre, tourné vers −Z (là où regarde le joueur) : ici vers l'enclos
-	-- (pivot de la machine : au sol, au centre, tourné vers −Z, là où regarde le joueur)
+	-- pivot de la machine : au sol, au centre, tourné vers −Z, là où regarde le joueur
 	m:PivotTo(p.sol)
+	charger(m, charge)
 	m.Parent = p.modele
-	p.nom = nom
+	p.nom = nom .. charge
 	cercle(p, m)
 end
 

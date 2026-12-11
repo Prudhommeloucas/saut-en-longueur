@@ -24,77 +24,77 @@ L'unité de la barre est la **sueur** (icône : une goutte bleue ; en anglais *S
 
 Elle s'améliore en pièces, **sur place** : un panneau flotte au-dessus de la cage, avec le prix du niveau suivant et la sueur par répétition qu'il donne. Le toucher l'achète. **Chaque niveau double la sueur par répétition** du précédent.
 
-En jeu (2026-12-05, P1, demande de KHALDI) : contrôleur `CageSquat`, panneau au-dessus de sa seule machine (« Cage : 5 kg », « 2 💧 par squat », bouton vert avec le prix, gris s'il manque de l'argent, « MAX » au dernier niveau) ; le service `Squats` encaisse (`AmeliorerCage`), monte `NiveauCage`, confettis. En attendant les modèles de T-409, la machine change tous les cinq niveaux parmi les cinq déjà faits (`Squat.MACHINES`) : Simple (1 à 5), Forêt (6 à 10), Récif (11 à 15), Diamant (16 à 20), Galaxie (21 et plus).
+En jeu (2026-12-05, P1, demande de KHALDI) : contrôleur `CageSquat`, panneau au-dessus de sa seule machine (« Cage : Fer, 4 disques », « 2 💧 par squat », bouton vert avec le prix, gris s'il manque de l'argent, « MAX » au dernier niveau) ; le service `Squats` encaisse (`AmeliorerCage`), monte `NiveauCage`, confettis. La machine est celle de la matière de la cage (`Squat.MACHINES`) : vingt matières, une machine par matière, donc un changement **tous les trois niveaux** (D-48, 2026-12-11) : Simple (bois), Fer, Or, Forêt, Récif, Glace, Diamant, Mécanique, Rubis, Sakura, Émeraude, Bonbon, Saphir, Obsidienne, Lave, Foudre, Néon, Arc-en-ciel, Cosmique, Galaxie. Sur la barre, trois charges par machine : 2, 4 puis 6 disques gris foncé de chaque côté (`Squat.charge`, modèles `Assets.Charges.Charge1` à `Charge3`), posées par le service `PostesSquat` à la place des disques des modèles (T-409, 2026-12-11).
 
 Pour essayer (2026-12-07, demande de KHALDI) : en **Studio seulement**, un bouton rouge « FORCE +1000 » à gauche de l'écran (contrôleur `Triche`) ajoute 1 000 niveaux de squat à chaque clic (`Squat.TRICHE_NIVEAUX`, 500 studs de saut). Le serveur le refuse hors de Studio. Attention : en mode `reel` (`Config/Donnees`), ces niveaux sont sauvegardés dans son vrai profil.
 
-Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une nouvelle **charge** sur la barre, de plus en plus absurde, pour qu'on voie de loin qui est avancé ; tous les cinq niveaux, la **cage elle-même** change de matière (comme les clôtures de l'[[Enclos]]). Les seize charges de T-103 (P2, validées par Loucas) sont gardées dans leur ordre ; T-104 en a ajouté quatorze (Coffre-fort, Piano, Bus, Locomotive à Météorite) et T-106 trente-cinq : des créatures et des lieux de fantaisie pour les zones 11 à 20, puis l'espace jusqu'à l'Univers (Lune, Soleil, Nébuleuse et Trou noir reculés à 45, 50, 55 et 58, « Planète » remplacée).
+Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une **charge** plus lourde sur la barre ; tous les trois niveaux, la **machine elle-même** change de matière (D-48, 2026-12-11) : vingt machines, de plus en plus décorées, pour qu'on voie de loin qui est avancé. Chaque niveau s'appelle « matière, N disques » (« Glace, 4 disques »). Les anciennes charges de T-103, T-104 et T-106 (5 kg, Piano, Baleine… jusqu'à l'Univers) sont abandonnées : la barre ne porte que des disques.
 
 | Niveau | Charge | Sueur / rép. | Prix | Cage |
 | --- | --- | --- | --- | --- |
-| 1 | Barre à vide | 1 | départ | Bois |
-| 2 | 5 kg | 2 | 50 | Bois |
-| 3 | 10 kg | 4 | 200 | Bois |
-| 4 | 20 kg | 8 | 780 | Bois |
-| 5 | 50 kg | 16 | 3,1 K | Bois |
-| 6 | 100 kg | 32 | 12 K | Fer |
-| 7 | 200 kg | 64 | 48 K | Fer |
-| 8 | Pneu de tracteur | 128 | 190 K | Fer |
-| 9 | Enclume | 256 | 750 K | Fer |
-| 10 | Coffre-fort | 512 | 3 M | Fer |
-| 11 | Piano | 1,02 K | 12 M | Or |
-| 12 | Voiture | 2,05 K | 46 M | Or |
-| 13 | Éléphant | 4,1 K | 180 M | Or |
-| 14 | Camion | 8,19 K | 720 M | Or |
-| 15 | Bus | 16,4 K | 2,8 B | Or |
-| 16 | Baleine | 32,8 K | 11 B | Diamant |
-| 17 | Locomotive | 65,5 K | 44 B | Diamant |
-| 18 | Avion | 131 K | 180 B | Diamant |
-| 19 | Fusée | 262 K | 690 B | Diamant |
-| 20 | Paquebot | 524 K | 2,7 T | Diamant |
-| 21 | Pyramide | 1,05 M | 11 T | Rubis |
-| 22 | Gratte-ciel | 2,1 M | 43 T | Rubis |
-| 23 | Iceberg | 4,19 M | 170 T | Rubis |
-| 24 | Montagne | 8,39 M | 670 T | Rubis |
-| 25 | Météorite | 16,8 M | 2,6 Qa | Rubis |
-| 26 | Golem de pierre | 33,6 M | 10 Qa | Émeraude |
-| 27 | Dragon | 67,1 M | 41 Qa | Émeraude |
-| 28 | Château fort | 134 M | 160 Qa | Émeraude |
-| 29 | Kraken | 268 M | 640 Qa | Émeraude |
-| 30 | Volcan | 537 M | 2,5 Qi | Émeraude |
-| 31 | Île flottante | 1,07 B | 10 Qi | Saphir |
-| 32 | Gâteau géant | 2,15 B | 40 Qi | Saphir |
-| 33 | Cristal géant | 4,29 B | 160 Qi | Saphir |
-| 34 | Nuage d'orage | 8,59 B | 620 Qi | Saphir |
-| 35 | Arbre-monde | 17,2 B | 2,4 Sx | Saphir |
-| 36 | Titan de fer | 34,4 B | 9,6 Sx | Obsidienne |
-| 37 | Colosse de lave | 68,7 B | 38 Sx | Obsidienne |
-| 38 | Ville | 137 B | 150 Sx | Obsidienne |
-| 39 | Glacier | 275 B | 590 Sx | Obsidienne |
-| 40 | Continent | 550 B | 2,3 Sp | Obsidienne |
-| 41 | Satellite | 1,1 T | 9,3 Sp | Lave |
-| 42 | Station spatiale | 2,2 T | 37 Sp | Lave |
-| 43 | Astéroïde | 4,4 T | 140 Sp | Lave |
-| 44 | Comète | 8,8 T | 570 Sp | Lave |
-| 45 | Lune | 17,6 T | 2,3 Oc | Lave |
-| 46 | Planète rouge | 35,2 T | 8,9 Oc | Arc-en-ciel |
-| 47 | Planète à anneaux | 70,4 T | 35 Oc | Arc-en-ciel |
-| 48 | Géante gazeuse | 141 T | 140 Oc | Arc-en-ciel |
-| 49 | Naine blanche | 281 T | 550 Oc | Arc-en-ciel |
-| 50 | Soleil | 563 T | 2,2 No | Arc-en-ciel |
-| 51 | Géante rouge | 1,13 Qa | 8,6 No | Cosmique |
-| 52 | Étoile à neutrons | 2,25 Qa | 34 No | Cosmique |
-| 53 | Pulsar | 4,5 Qa | 130 No | Cosmique |
-| 54 | Amas d'étoiles | 9,01 Qa | 530 No | Cosmique |
-| 55 | Nébuleuse | 18 Qa | 2,1 Dc | Cosmique |
-| 56 | Galaxie spirale | 36 Qa | 8,2 Dc | Galaxie |
-| 57 | Quasar | 72,1 Qa | 32 Dc | Galaxie |
-| 58 | Trou noir | 144 Qa | 130 Dc | Galaxie |
-| 59 | Amas de galaxies | 288 Qa | 510 Dc | Galaxie |
-| 60 | Univers | 576 Qa | 2 Ud | Galaxie |
+| 1 | Bois, 2 disques | 1 | départ | Bois |
+| 2 | Bois, 4 disques | 2 | 50 | Bois |
+| 3 | Bois, 6 disques | 4 | 200 | Bois |
+| 4 | Fer, 2 disques | 8 | 780 | Fer |
+| 5 | Fer, 4 disques | 16 | 3,1 K | Fer |
+| 6 | Fer, 6 disques | 32 | 12 K | Fer |
+| 7 | Or, 2 disques | 64 | 48 K | Or |
+| 8 | Or, 4 disques | 128 | 190 K | Or |
+| 9 | Or, 6 disques | 256 | 750 K | Or |
+| 10 | Forêt, 2 disques | 512 | 3 M | Forêt |
+| 11 | Forêt, 4 disques | 1,02 K | 12 M | Forêt |
+| 12 | Forêt, 6 disques | 2,05 K | 46 M | Forêt |
+| 13 | Récif, 2 disques | 4,1 K | 180 M | Récif |
+| 14 | Récif, 4 disques | 8,19 K | 720 M | Récif |
+| 15 | Récif, 6 disques | 16,4 K | 2,8 B | Récif |
+| 16 | Glace, 2 disques | 32,8 K | 11 B | Glace |
+| 17 | Glace, 4 disques | 65,5 K | 44 B | Glace |
+| 18 | Glace, 6 disques | 131 K | 180 B | Glace |
+| 19 | Diamant, 2 disques | 262 K | 690 B | Diamant |
+| 20 | Diamant, 4 disques | 524 K | 2,7 T | Diamant |
+| 21 | Diamant, 6 disques | 1,05 M | 11 T | Diamant |
+| 22 | Mécanique, 2 disques | 2,1 M | 43 T | Mécanique |
+| 23 | Mécanique, 4 disques | 4,19 M | 170 T | Mécanique |
+| 24 | Mécanique, 6 disques | 8,39 M | 670 T | Mécanique |
+| 25 | Rubis, 2 disques | 16,8 M | 2,6 Qa | Rubis |
+| 26 | Rubis, 4 disques | 33,6 M | 10 Qa | Rubis |
+| 27 | Rubis, 6 disques | 67,1 M | 41 Qa | Rubis |
+| 28 | Sakura, 2 disques | 134 M | 160 Qa | Sakura |
+| 29 | Sakura, 4 disques | 268 M | 640 Qa | Sakura |
+| 30 | Sakura, 6 disques | 537 M | 2,5 Qi | Sakura |
+| 31 | Émeraude, 2 disques | 1,07 B | 10 Qi | Émeraude |
+| 32 | Émeraude, 4 disques | 2,15 B | 40 Qi | Émeraude |
+| 33 | Émeraude, 6 disques | 4,29 B | 160 Qi | Émeraude |
+| 34 | Bonbon, 2 disques | 8,59 B | 620 Qi | Bonbon |
+| 35 | Bonbon, 4 disques | 17,2 B | 2,4 Sx | Bonbon |
+| 36 | Bonbon, 6 disques | 34,4 B | 9,6 Sx | Bonbon |
+| 37 | Saphir, 2 disques | 68,7 B | 38 Sx | Saphir |
+| 38 | Saphir, 4 disques | 137 B | 150 Sx | Saphir |
+| 39 | Saphir, 6 disques | 275 B | 590 Sx | Saphir |
+| 40 | Obsidienne, 2 disques | 550 B | 2,3 Sp | Obsidienne |
+| 41 | Obsidienne, 4 disques | 1,1 T | 9,3 Sp | Obsidienne |
+| 42 | Obsidienne, 6 disques | 2,2 T | 37 Sp | Obsidienne |
+| 43 | Lave, 2 disques | 4,4 T | 140 Sp | Lave |
+| 44 | Lave, 4 disques | 8,8 T | 570 Sp | Lave |
+| 45 | Lave, 6 disques | 17,6 T | 2,3 Oc | Lave |
+| 46 | Foudre, 2 disques | 35,2 T | 8,9 Oc | Foudre |
+| 47 | Foudre, 4 disques | 70,4 T | 35 Oc | Foudre |
+| 48 | Foudre, 6 disques | 141 T | 140 Oc | Foudre |
+| 49 | Néon, 2 disques | 281 T | 550 Oc | Néon |
+| 50 | Néon, 4 disques | 563 T | 2,2 No | Néon |
+| 51 | Néon, 6 disques | 1,13 Qa | 8,6 No | Néon |
+| 52 | Arc-en-ciel, 2 disques | 2,25 Qa | 34 No | Arc-en-ciel |
+| 53 | Arc-en-ciel, 4 disques | 4,5 Qa | 130 No | Arc-en-ciel |
+| 54 | Arc-en-ciel, 6 disques | 9,01 Qa | 530 No | Arc-en-ciel |
+| 55 | Cosmique, 2 disques | 18 Qa | 2,1 Dc | Cosmique |
+| 56 | Cosmique, 4 disques | 36 Qa | 8,2 Dc | Cosmique |
+| 57 | Cosmique, 6 disques | 72,1 Qa | 32 Dc | Cosmique |
+| 58 | Galaxie, 2 disques | 144 Qa | 130 Dc | Galaxie |
+| 59 | Galaxie, 4 disques | 288 Qa | 510 Dc | Galaxie |
+| 60 | Galaxie, 6 disques | 576 Qa | 2 Ud | Galaxie |
 
 
-Prix : 50 × 3^(niveau − 2) × remise du début (`Squat.remise`, 2026-12-10, D-45) : 6, 18, 53, 160… ; prix pleins dès le niveau 34. Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES`). Modèles des charges et des cages : T-409.
+Prix : 50 × 3^(niveau − 2) × remise du début (`Squat.remise`, 2026-12-10, D-45) : 6, 18, 53, 160… ; prix pleins dès le niveau 34. Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES` : nom de la machine et rang de la charge, `Glace2`). Machines : [[Direction artistique]] ; modèles : [[Contrats]].
 
 ## Achats en Robux
 

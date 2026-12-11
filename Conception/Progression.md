@@ -64,66 +64,66 @@ Une ligne par sous-zone : le niveau de squat qui l'atteint, sa paire de chaussur
 
 | Sous-zone | Début (studs) | Niveau de squat | Paire (prix) | Cage (prix) |
 | --- | --- | --- | --- | --- |
-| 1-1 | 0 | 1 | Chaussons (offerte) | 1. Barre à vide (départ) |
-| 1-2 | 1 min 32 | 1 min 40 | 1 min 57 | 2. 5 kg (6) |
-| 1-3 | 2 min 42 | 2 min 55 | 3 min 30 | 3. 10 kg (18) |
-| 2-1 | 180 | 321 | Sandales (130) | 4. 20 kg (53) |
-| 2-2 | 240 | 441 | Bottes de cowboy (380) | 5. 50 kg (160) |
-| 2-3 | 300 | 561 | Babouches dorées (1,1 K) | 6. 100 kg (460) |
-| 3-1 | 360 | 681 | Après-ski (3,3 K) | 7. 200 kg (1,4 K) |
-| 3-2 | 420 | 801 | Raquettes (9,8 K) | 8. Pneu de tracteur (4,1 K) |
-| 3-3 | 480 | 921 | Patins à glace (29 K) | 9. Enclume (12 K) |
-| 4-1 | 540 | 1041 | Semelles de basalte (86 K) | 10. Coffre-fort (36 K) |
-| 4-2 | 600 | 1161 | Bottes de pompier (260 K) | 11. Piano (110 K) |
-| 4-3 | 660 | 1281 | Bottes magma (760 K) | 12. Voiture (320 K) |
-| 5-1 | 720 | 1401 | Sabots gland (2,3 M) | 13. Éléphant (940 K) |
-| 5-2 | 780 | 1521 | Chaussons renard (6,7 M) | 14. Camion (2,8 M) |
-| 5-3 | 840 | 1641 | Bottes de bûcheron (20 M) | 15. Bus (8,2 M) |
-| 6-1 | 900 | 1761 | Chaussures de safari (59 M) | 16. Baleine (24 M) |
-| 6-2 | 960 | 1881 | Sandales tressées (170 M) | 17. Locomotive (73 M) |
-| 6-3 | 1020 | 2001 | Bottes zèbre (520 M) | 18. Avion (220 M) |
-| 7-1 | 1080 | 2121 | Bottes d'explorateur (1,8 B) | 19. Fusée (750 M) |
-| 7-2 | 1140 | 2241 | Sandales feuille (6,2 B) | 20. Paquebot (2,6 B) |
-| 7-3 | 1200 | 2361 | Baskets toucan (21 B) | 21. Pyramide (8,9 B) |
-| 8-1 | 1260 | 2481 | Cuissardes de pêcheur (74 B) | 22. Gratte-ciel (31 B) |
-| 8-2 | 1320 | 2601 | Sabots nénuphar (260 B) | 23. Iceberg (110 B) |
-| 8-3 | 1380 | 2721 | Bottes crocodile (890 B) | 24. Montagne (370 B) |
-| 9-1 | 1440 | 2841 | Chaussures de randonnée (3,1 T) | 25. Météorite (1,3 T) |
-| 9-2 | 1500 | 2961 | Mocassins à franges (11 T) | 26. Golem de pierre (4,5 T) |
-| 9-3 | 1560 | 3081 | Bottes cactus (37 T) | 27. Dragon (15 T) |
-| 10-1 | 1620 | 3201 | Chaussons d'escalade (130 T) | 28. Château fort (54 T) |
-| 10-2 | 1680 | 3321 | Bottes d'alpinisme (450 T) | 29. Kraken (190 T) |
-| 10-3 | 1740 | 3441 | Bottes de glacier (1,5 Qa) | 30. Volcan (640 T) |
-| 11-1 | 1800 | 3561 | Chaussons cumulus (5,3 Qa) | 31. Île flottante (2,2 Qa) |
-| 11-2 | 1860 | 3681 | Bottes arc-en-ciel (19 Qa) | 32. Gâteau géant (7,7 Qa) |
-| 11-3 | 1920 | 3801 | Bottes montgolfière (64 Qa) | 33. Cristal géant (27 Qa) |
-| 12-1 | 1980 | 3921 | Tennis guimauve (220 Qa) | 34. Nuage d'orage (93 Qa) |
-| 12-2 | 2040 | 4041 | Bottes réglisse (670 Qa) | 35. Arbre-monde (280 Qa) |
-| 12-3 | 2100 | 4161 | Baskets sucre d'orge (2 Qi) | 36. Titan de fer (830 Qa) |
-| 13-1 | 2160 | 4281 | Sabots quartz (6 Qi) | 37. Colosse de lave (2,5 Qi) |
-| 13-2 | 2220 | 4401 | Baskets prisme (18 Qi) | 38. Ville (7,5 Qi) |
-| 13-3 | 2280 | 4521 | Bottes diamant (54 Qi) | 39. Glacier (23 Qi) |
-| 14-1 | 2340 | 4641 | Bottes de pluie (160 Qi) | 40. Continent (68 Qi) |
-| 14-2 | 2400 | 4761 | Baskets éclair (490 Qi) | 41. Satellite (200 Qi) |
-| 14-3 | 2460 | 4881 | Bottes tonnerre (1,5 Sx) | 42. Station spatiale (610 Qi) |
-| 15-1 | 2520 | 5001 | Sabots champignon (4,4 Sx) | 43. Astéroïde (1,8 Sx) |
-| 15-2 | 2580 | 5121 | Chaussons mousse (13 Sx) | 44. Comète (5,5 Sx) |
-| 15-3 | 2640 | 5241 | Bottes lucioles (39 Sx) | 45. Lune (16 Sx) |
-| 16-1 | 2700 | 5361 | Pantoufles royales (120 Sx) | 46. Planète rouge (49 Sx) |
-| 16-2 | 2760 | 5481 | Solerets de chevalier (350 Sx) | 47. Planète à anneaux (150 Sx) |
-| 16-3 | 2820 | 5601 | Bottes de sept lieues (1,1 Sp) | 48. Géante gazeuse (440 Sx) |
-| 17-1 | 2880 | 5721 | Sabots d'obsidienne (3,2 Sp) | 49. Naine blanche (1,3 Sp) |
-| 17-2 | 2940 | 5841 | Baskets de braise (9,6 Sp) | 50. Soleil (4 Sp) |
-| 17-3 | 3000 | 5961 | Bottes cornues (29 Sp) | 51. Géante rouge (12 Sp) |
-| 18-1 | 3060 | 6081 | Bottes lunaires (86 Sp) | 52. Étoile à neutrons (36 Sp) |
-| 18-2 | 3120 | 6201 | Bottes antigravité (260 Sp) | 53. Pulsar (110 Sp) |
-| 18-3 | 3180 | 6321 | Bottes-fusées (780 Sp) | 54. Amas d'étoiles (320 Sp) |
-| 19-1 | 3240 | 6441 | Bottes martiennes (2,3 Oc) | 55. Nébuleuse (970 Sp) |
-| 19-2 | 3300 | 6561 | Baskets à anneaux (7 Oc) | 56. Galaxie spirale (2,9 Oc) |
-| 19-3 | 3360 | 6681 | Bottes astéroïde (21 Oc) | 57. Quasar (8,7 Oc) |
-| 20-1 | 3420 | 6801 | Baskets comète (63 Oc) | 58. Trou noir (26 Oc) |
-| 20-2 | 3480 | 6921 | Bottes nébuleuse (190 Oc) | 59. Amas de galaxies (79 Oc) |
-| 20-3 | 3540 | 7041 | Chaussures supernova (570 Oc) | 60. Univers (240 Oc) |
+| 1-1 | 0 | 1 | Chaussons (offerte) | 1. Bois, 2 disques (départ) |
+| 1-2 | 1 min 32 | 1 min 40 | 1 min 57 | 2. Bois, 4 disques (6) |
+| 1-3 | 2 min 42 | 2 min 55 | 3 min 30 | 3. Bois, 6 disques (18) |
+| 2-1 | 180 | 321 | Sandales (130) | 4. Fer, 2 disques (53) |
+| 2-2 | 240 | 441 | Bottes de cowboy (380) | 5. Fer, 4 disques (160) |
+| 2-3 | 300 | 561 | Babouches dorées (1,1 K) | 6. Fer, 6 disques (460) |
+| 3-1 | 360 | 681 | Après-ski (3,3 K) | 7. Or, 2 disques (1,4 K) |
+| 3-2 | 420 | 801 | Raquettes (9,8 K) | 8. Or, 4 disques (4,1 K) |
+| 3-3 | 480 | 921 | Patins à glace (29 K) | 9. Or, 6 disques (12 K) |
+| 4-1 | 540 | 1041 | Semelles de basalte (86 K) | 10. Forêt, 2 disques (36 K) |
+| 4-2 | 600 | 1161 | Bottes de pompier (260 K) | 11. Forêt, 4 disques (110 K) |
+| 4-3 | 660 | 1281 | Bottes magma (760 K) | 12. Forêt, 6 disques (320 K) |
+| 5-1 | 720 | 1401 | Sabots gland (2,3 M) | 13. Récif, 2 disques (940 K) |
+| 5-2 | 780 | 1521 | Chaussons renard (6,7 M) | 14. Récif, 4 disques (2,8 M) |
+| 5-3 | 840 | 1641 | Bottes de bûcheron (20 M) | 15. Récif, 6 disques (8,2 M) |
+| 6-1 | 900 | 1761 | Chaussures de safari (59 M) | 16. Glace, 2 disques (24 M) |
+| 6-2 | 960 | 1881 | Sandales tressées (170 M) | 17. Glace, 4 disques (73 M) |
+| 6-3 | 1020 | 2001 | Bottes zèbre (520 M) | 18. Glace, 6 disques (220 M) |
+| 7-1 | 1080 | 2121 | Bottes d'explorateur (1,8 B) | 19. Diamant, 2 disques (750 M) |
+| 7-2 | 1140 | 2241 | Sandales feuille (6,2 B) | 20. Diamant, 4 disques (2,6 B) |
+| 7-3 | 1200 | 2361 | Baskets toucan (21 B) | 21. Diamant, 6 disques (8,9 B) |
+| 8-1 | 1260 | 2481 | Cuissardes de pêcheur (74 B) | 22. Mécanique, 2 disques (31 B) |
+| 8-2 | 1320 | 2601 | Sabots nénuphar (260 B) | 23. Mécanique, 4 disques (110 B) |
+| 8-3 | 1380 | 2721 | Bottes crocodile (890 B) | 24. Mécanique, 6 disques (370 B) |
+| 9-1 | 1440 | 2841 | Chaussures de randonnée (3,1 T) | 25. Rubis, 2 disques (1,3 T) |
+| 9-2 | 1500 | 2961 | Mocassins à franges (11 T) | 26. Rubis, 4 disques (4,5 T) |
+| 9-3 | 1560 | 3081 | Bottes cactus (37 T) | 27. Rubis, 6 disques (15 T) |
+| 10-1 | 1620 | 3201 | Chaussons d'escalade (130 T) | 28. Sakura, 2 disques (54 T) |
+| 10-2 | 1680 | 3321 | Bottes d'alpinisme (450 T) | 29. Sakura, 4 disques (190 T) |
+| 10-3 | 1740 | 3441 | Bottes de glacier (1,5 Qa) | 30. Sakura, 6 disques (640 T) |
+| 11-1 | 1800 | 3561 | Chaussons cumulus (5,3 Qa) | 31. Émeraude, 2 disques (2,2 Qa) |
+| 11-2 | 1860 | 3681 | Bottes arc-en-ciel (19 Qa) | 32. Émeraude, 4 disques (7,7 Qa) |
+| 11-3 | 1920 | 3801 | Bottes montgolfière (64 Qa) | 33. Émeraude, 6 disques (27 Qa) |
+| 12-1 | 1980 | 3921 | Tennis guimauve (220 Qa) | 34. Bonbon, 2 disques (93 Qa) |
+| 12-2 | 2040 | 4041 | Bottes réglisse (670 Qa) | 35. Bonbon, 4 disques (280 Qa) |
+| 12-3 | 2100 | 4161 | Baskets sucre d'orge (2 Qi) | 36. Bonbon, 6 disques (830 Qa) |
+| 13-1 | 2160 | 4281 | Sabots quartz (6 Qi) | 37. Saphir, 2 disques (2,5 Qi) |
+| 13-2 | 2220 | 4401 | Baskets prisme (18 Qi) | 38. Saphir, 4 disques (7,5 Qi) |
+| 13-3 | 2280 | 4521 | Bottes diamant (54 Qi) | 39. Saphir, 6 disques (23 Qi) |
+| 14-1 | 2340 | 4641 | Bottes de pluie (160 Qi) | 40. Obsidienne, 2 disques (68 Qi) |
+| 14-2 | 2400 | 4761 | Baskets éclair (490 Qi) | 41. Obsidienne, 4 disques (200 Qi) |
+| 14-3 | 2460 | 4881 | Bottes tonnerre (1,5 Sx) | 42. Obsidienne, 6 disques (610 Qi) |
+| 15-1 | 2520 | 5001 | Sabots champignon (4,4 Sx) | 43. Lave, 2 disques (1,8 Sx) |
+| 15-2 | 2580 | 5121 | Chaussons mousse (13 Sx) | 44. Lave, 4 disques (5,5 Sx) |
+| 15-3 | 2640 | 5241 | Bottes lucioles (39 Sx) | 45. Lave, 6 disques (16 Sx) |
+| 16-1 | 2700 | 5361 | Pantoufles royales (120 Sx) | 46. Foudre, 2 disques (49 Sx) |
+| 16-2 | 2760 | 5481 | Solerets de chevalier (350 Sx) | 47. Foudre, 4 disques (150 Sx) |
+| 16-3 | 2820 | 5601 | Bottes de sept lieues (1,1 Sp) | 48. Foudre, 6 disques (440 Sx) |
+| 17-1 | 2880 | 5721 | Sabots d'obsidienne (3,2 Sp) | 49. Néon, 2 disques (1,3 Sp) |
+| 17-2 | 2940 | 5841 | Baskets de braise (9,6 Sp) | 50. Néon, 4 disques (4 Sp) |
+| 17-3 | 3000 | 5961 | Bottes cornues (29 Sp) | 51. Néon, 6 disques (12 Sp) |
+| 18-1 | 3060 | 6081 | Bottes lunaires (86 Sp) | 52. Arc-en-ciel, 2 disques (36 Sp) |
+| 18-2 | 3120 | 6201 | Bottes antigravité (260 Sp) | 53. Arc-en-ciel, 4 disques (110 Sp) |
+| 18-3 | 3180 | 6321 | Bottes-fusées (780 Sp) | 54. Arc-en-ciel, 6 disques (320 Sp) |
+| 19-1 | 3240 | 6441 | Bottes martiennes (2,3 Oc) | 55. Cosmique, 2 disques (970 Sp) |
+| 19-2 | 3300 | 6561 | Baskets à anneaux (7 Oc) | 56. Cosmique, 4 disques (2,9 Oc) |
+| 19-3 | 3360 | 6681 | Bottes astéroïde (21 Oc) | 57. Cosmique, 6 disques (8,7 Oc) |
+| 20-1 | 3420 | 6801 | Baskets comète (63 Oc) | 58. Galaxie, 2 disques (26 Oc) |
+| 20-2 | 3480 | 6921 | Bottes nébuleuse (190 Oc) | 59. Galaxie, 4 disques (79 Oc) |
+| 20-3 | 3540 | 7041 | Chaussures supernova (570 Oc) | 60. Galaxie, 6 disques (240 Oc) |
 
 
 Enclos : un niveau toutes les deux ou trois sous-zones, table dans [[Enclos]]. Charges et matières des cages : [[Entraînement]].

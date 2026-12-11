@@ -22,13 +22,14 @@ ReplicatedStorage
     Animaux          un Model par espèce, nommé par son identifiant
     Chaussures       un Model par paire, nommé par son identifiant (Chaussons, Baskets…) : UNE chaussure,
                      clonée sur chaque pied ; PrimaryPart `Poignee`, attributs `Numero` et `Nom`
-    Charges          un Model par charge de squat
+    Charges          Charge1, Charge2, Charge3 : charges de la barre de squat (2, 4, 6 disques de chaque côté),
+                     PrimaryPart `Centre` sur l'axe de la barre, axe le long de X (assets/plans/charges_squat.luau)
     Effets           particules et effets prêts à cloner
     Animations       objets Animation nommés comme au Registre des animations (le code charge les identifiants de Config/Saut)
 ServerStorage
   Decor              modèles de référence du décor, un dossier par biome
   Clotures           styles de clôture d'enclos, un dossier par style
-  MachinesSquat      cages à squat (Simple, Diamant, Galaxie, Foret, Recif, Fer, Or, Rubis, Emeraude, Saphir, Obsidienne, Lave, ArcEnCiel, Cosmique, Bonbon)
+  MachinesSquat      cages à squat (Simple, Fer, Or, Foret, Recif, Glace, Diamant, Mecanique, Rubis, Sakura, Emeraude, Bonbon, Saphir, Obsidienne, Lave, Foudre, Neon, ArcEnCiel, Cosmique, Galaxie)
 StarterGui           un ScreenGui par écran
 SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
@@ -57,8 +58,8 @@ Construites par `assets/plans/clotures.luau` (2026-12-02). Lues en jeu par le mo
 
 Construites par `assets/plans/machines_squat.luau` (2026-12-04, échantillon de cinq, début de T-409). Le contrôleur `PoseSquat` les lit (sans les modifier) : toute Model dont un enfant est un Model `Barre` avec une PrimaryPart, et dont la PrimaryPart est le socle, est une machine à squat ; garder `Barre`, sa PrimaryPart (`Axe`), la PrimaryPart du socle et le pivot tourné vers −Z.
 
-- `ServerStorage.MachinesSquat.<Nom>` : `Simple`, `Diamant`, `Galaxie`, `Foret`, `Recif` (série 1), puis `Fer`, `Or`, `Rubis`, `Emeraude`, `Saphir`, `Obsidienne`, `Lave`, `ArcEnCiel`, `Cosmique`, `Bonbon` (série 2, `assets/plans/machines_squat_2.luau`, 2026-12-09), avec l'attribut `Style` (la matière de cage de [[Entraînement]], écrite comme dans `Squat.CAGES` : `Bois`, `Fer`, `Or`, `Diamant`, `Rubis`, `Émeraude`, `Saphir`, `Obsidienne`, `Lave`, `Arc-en-ciel`, `Cosmique`, `Galaxie` ; `Foret`, `Recif`, `Bonbon` : hors du tableau pour l'instant) et, pour les matières du tableau, `Niveau` (premier niveau de cage de cette matière : 1, 6, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56). PrimaryPart `Socle` ; pivot au sol, au centre, là où se tient le joueur, tourné vers −Z.
-- Un Model `Barre` dans chaque machine (PrimaryPart `Axe`, axe le long de X, à 4,7 au-dessus du dessus du socle) : barre et disques, pour que le code la pose sur les épaules du joueur pendant les squats (T-302).
+- `ServerStorage.MachinesSquat.<Nom>` : `Simple`, `Diamant`, `Galaxie`, `Foret`, `Recif` (série 1), `Fer`, `Or`, `Rubis`, `Emeraude`, `Saphir`, `Obsidienne`, `Lave`, `ArcEnCiel`, `Cosmique`, `Bonbon` (série 2, `assets/plans/machines_squat_2.luau`), `Glace`, `Mecanique`, `Sakura`, `Foudre`, `Neon` (série 3, `assets/plans/machines_squat_3.luau`, 2026-12-11), avec l'attribut `Style` (la matière de cage de [[Entraînement]], écrite comme dans `Squat.CAGES` : `Bois`, `Fer`, `Or`, `Forêt`, `Récif`, `Glace`, `Diamant`, `Mécanique`, `Rubis`, `Sakura`, `Émeraude`, `Bonbon`, `Saphir`, `Obsidienne`, `Lave`, `Foudre`, `Néon`, `Arc-en-ciel`, `Cosmique`, `Galaxie`) et `Niveau` (premier niveau de cage de cette matière : 1, 4, 7… 58, trois niveaux par machine, D-48). `Squat.MACHINES` donne le modèle de chaque matière. PrimaryPart `Socle` ; pivot au sol, au centre, là où se tient le joueur, tourné vers −Z.
+- Un Model `Barre` dans chaque machine (PrimaryPart `Axe`, axe le long de X, à 4,7 au-dessus du dessus du socle) : barre et disques, pour que le code la pose sur les épaules du joueur pendant les squats (T-302). En jeu, le service `PostesSquat` n'y garde que `Axe`, `Manchon` et `Collier` et y ajoute la charge du niveau (copie d'`Assets.Charges.<Squat.charge(NiveauCage)>`, pivot sur l'`Axe`).
 - Un Highlight `Contour` dans chaque machine : le fin contour noir. Roblox n'affiche que 31 Highlight à la fois : cinq postes de squat en prennent cinq.
 
 - `ServerStorage.AncienJeu` : l'ancien jeu rangé (T-007), à ne pas réutiliser sans le dire : `Mondes`, `Equipement` ([[Ancien jeu]]).

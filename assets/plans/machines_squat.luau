@@ -860,10 +860,10 @@ end
 ---------------------------------------------------------------- Construction
 local MACHINES = {
 	{ nom = "Simple", style = "Bois", niveau = 1, f = simple, socle = 0.5 },
-	{ nom = "Diamant", style = "Diamant", niveau = 16, f = diamant, socle = 0.6 },
-	{ nom = "Galaxie", style = "Galaxie", niveau = 56, f = galaxie, socle = 1.2 },
-	{ nom = "Foret", style = "Foret", f = foret, socle = 0.8 },
-	{ nom = "Recif", style = "Recif", f = recif, socle = 0.8 },
+	{ nom = "Diamant", style = "Diamant", niveau = 19, f = diamant, socle = 0.6 },
+	{ nom = "Galaxie", style = "Galaxie", niveau = 58, f = galaxie, socle = 1.2 },
+	{ nom = "Foret", style = "Forêt", niveau = 10, f = foret, socle = 0.8 },
+	{ nom = "Recif", style = "Récif", niveau = 13, f = recif, socle = 0.8 },
 }
 
 local dossier = ServerStorage:FindFirstChild("MachinesSquat")
@@ -890,7 +890,7 @@ local sol = part(
 for i, def in MACHINES do
 	local m = def.f(CFrame.new())
 	m:SetAttribute("Style", def.style)
-	m:SetAttribute("Niveau", def.niveau) -- pas de niveau pour Foret et Recif : matières hors du tableau
+	m:SetAttribute("Niveau", def.niveau)
 	contour(m)
 	m.WorldPivot = CFrame.new()
 	m.Parent = dossier
