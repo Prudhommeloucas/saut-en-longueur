@@ -229,7 +229,7 @@ ajouter("Mouton", 3, "PeuCommun", function(an)
 	dans(an, "Nez", T, 0, -0.3, 4.35, 1.4, 0.8, 0.3, c("#8C6E62"), { cube = true })
 	dans(an, "Bouche", T, 0, -2.1, 4.3, 0.3, 1, 0.3, c("#8C6E62"), { cube = true })
 	dans(an, "Toupet", T, 0, 2.35, -0.6, 5, 1.6, 4.2, laine)
-	dans(an, "Toupet2", T, 0, 2.9, 0.6, 3.4, 1.2, 2.2, ombre)
+	dans(an, "Toupet2", T, 0, 3.1, 0.6, 3.4, 1.2, 2.2, ombre) -- 3,1 et pas 2,9 : sinon sa face du dessus tombe dans le plan de celle de Toupet (faces superposées)
 	for _, s in { { "G", -1 }, { "D", 1 } } do
 		dans(
 			an,
@@ -268,7 +268,7 @@ ajouter("Cochon", 4, "PeuCommun", function(an)
 			6.8,
 			-5.6,
 			rose,
-			{ ep = 2.3, cuisse = 1.4, sabot = true, couleurPied = sabot }
+			{ ep = 2.3, cuisse = 1.35, sabot = true, couleurPied = sabot }
 		)
 	end
 	-- Queue en tire-bouchon
@@ -502,74 +502,80 @@ ajouter("Ane", 6, "Rare", function(an)
 	bloc(an, "FleurCoeur", H + v(2.3, 1.2, 1.8), 0.55, 0.55, 0.24, c("#FFDC5A"), { cube = true })
 end)
 
--- 7. Cheval (Épique) : crinière d'or tressée, tapis violet
+-- 7. Cheval (Épique), version badass (2026-12-11) : bai sombre musclé, jambes noires ferrées d'acier, plastron
+-- et chanfrein riveté à courte pointe, yeux rouges sous des sourcils froncés, crinière noire en mèches à bouts de braise.
+-- L'acier est en Plastic gris : en Metal, il renvoie le bleu du ciel.
 ajouter("Cheval", 7, "Epique", function(an)
-	local brun, museau, sabot = c("#B06A30"), c("#8A5124"), c("#462D1E")
-	local or_, tresse, violet = c("#FFD34D"), c("#E1AA28"), c("#8B3FD9")
-	bloc(an, "Corps", v(0, 23, 0), 8.4, 10.4, 22, brun)
-	bloc(an, "Poitrine", v(0, 23.3, 8.2), 8, 11.6, 8, brun)
-	bloc(an, "Croupe", v(0, 24, -8.6), 8.8, 10.6, 8.2, brun)
+	local robe, ombre, crin = c("#6B3A22"), c("#4A2716"), c("#1E1715")
+	local sabot, acier, rivet, braise = c("#1A1414"), c("#5E6168"), c("#B9BEC6"), c("#FF6A1A")
+	-- corps massif : poitrail profond, croupe haute, ventre plus sombre
+	bloc(an, "Corps", v(0, 21, 0), 9.4, 12, 21, robe)
+	bloc(an, "Poitrine", v(0, 20.6, 8.4), 9, 13, 8.4, robe)
+	bloc(an, "Croupe", v(0, 22.2, -8.6), 9.8, 12, 8.6, robe)
+	bloc(an, "Ventre", v(0, 15.4, 0), 8, 1.6, 16, ombre, { cube = true })
 	for _, s in { { "G", -1 }, { "D", 1 } } do
-		A.patteAv(an, "PatteAv" .. s[1], s[2] * 2.6, 22, 9, brun, { ep = 2.5, sabot = true, couleurPied = sabot })
+		A.patteAv(an, "PatteAv" .. s[1], s[2] * 2.9, 19, 9, robe, { ep = 3.1, sabot = true, couleurPied = sabot })
 		A.patteAr(
 			an,
 			"PatteAr" .. s[1],
-			s[2] * 2.7,
-			23,
+			s[2] * 3.0,
+			20.5,
 			-9,
-			brun,
-			{ ep = 2.7, cuisse = 1.55, sabot = true, couleurPied = sabot }
+			robe,
+			{ ep = 3.3, cuisse = 1.65, sabot = true, couleurPied = sabot }
 		)
-		-- balzanes claires au-dessus des sabots avant
-		bloc(an, "Balzane" .. s[1], v(s[2] * 2.6, 2.4, 9.1), 1.75, 1.6, 1.75, c("#F5E6CF"), { cube = true })
+		-- bas des jambes noirs (bai) et fers
+		bloc(an, "BasAv" .. s[1], v(s[2] * 2.9, 4.4, 9.1), 2.05, 5.2, 2.05, crin, { cube = true })
+		bloc(an, "BasAr" .. s[1], v(s[2] * 3.0, 4.4, -10.3), 2.1, 5.2, 2.1, crin, { cube = true })
+		bloc(an, "FerAv" .. s[1], v(s[2] * 2.9, 0.25, 9.25), 2.45, 0.5, 2.7, acier, { cube = true })
+		bloc(an, "FerAr" .. s[1], v(s[2] * 3.0, 0.25, -10.15), 2.5, 0.5, 2.8, acier, { cube = true })
 	end
-	-- Tapis de selle violet bordé d'or
-	bloc(an, "Tapis", v(0, 28.5, 1), 9, 0.7, 8, violet, { cube = true })
-	bloc(an, "TapisG", v(-4.55, 26.4, 1), 0.8, 4.2, 8, violet, { cube = true })
-	bloc(an, "TapisD", v(4.55, 26.4, 1), 0.8, 4.2, 8, violet, { cube = true })
-	bloc(an, "TapisBordG", v(-4.62, 24.3, 1), 0.9, 0.5, 8.3, or_, { cube = true, matiere = METAL })
-	bloc(an, "TapisBordD", v(4.62, 24.3, 1), 0.9, 0.5, 8.3, or_, { cube = true, matiere = METAL })
-	-- Cou long et arqué
-	chaine(an, "Cou", { v(0, 25.5, 9.4), v(0, 31.6, 13.4), v(0, 36, 15.4) }, { 6, 4.8, 4.2 }, { 8.6, 6.2, 5.2 }, brun)
-	local T = A.repere(v(0, 36.8, 17), -52)
-	dans(an, "Tete", T, 0, 0, 0, 4.4, 4.6, 5, brun)
-	dans(an, "Chanfrein", T, 0, -0.3, 4.4, 3.6, 3.8, 5.2, brun)
-	dans(an, "Museau", T, 0, -0.6, 7.5, 3.9, 4, 2.2, museau)
-	dans(an, "Liste", T, 0, 0.3, 3.2, 1, 3.4, 5.6, c("#F5E6CF"), { cube = true })
-	dans(an, "NarineG", T, -0.9, -0.1, 8.65, 0.5, 0.8, 0.12, sabot, { cube = true })
-	dans(an, "NarineD", T, 0.9, -0.1, 8.65, 0.5, 0.8, 0.12, sabot, { cube = true })
+	-- plastron riveté
+	bloc(an, "Plastron", v(0, 21.2, 12.75), 9.6, 9, 0.8, acier, { cube = true })
+	bloc(an, "PlastronHaut", v(0, 26.2, 12.2), 7.4, 1.6, 1.4, acier, { cube = true })
+	for i, x in { -3.4, 0, 3.4 } do
+		bloc(an, "Rivet" .. i, v(x, 23.6, 13.25), 0.7, 0.7, 0.3, rivet, { cube = true })
+	end
+	-- cou épais et arqué, tête basse
+	chaine(an, "Cou", { v(0, 23.5, 9.6), v(0, 29.4, 13.2), v(0, 33.4, 15.2) }, { 7, 5.6, 4.8 }, { 9.6, 7, 5.8 }, robe)
+	local T = A.repere(v(0, 34.2, 16.8), -50)
+	dans(an, "Tete", T, 0, 0, 0, 4.8, 5, 5.2, robe)
+	dans(an, "Chanfrein", T, 0, -0.3, 4.4, 4, 4.2, 5.2, robe)
+	dans(an, "Museau", T, 0, -0.6, 7.6, 4.2, 4.3, 2.4, c("#2A1A14"))
+	dans(an, "Machoire", T, 0, -1.9, 1.2, 4.4, 2.4, 3.6, ombre)
+	dans(an, "NarineG", T, -1.0, -0.2, 8.85, 0.6, 0.9, 0.12, NOIR, { cube = true })
+	dans(an, "NarineD", T, 1.0, -0.2, 8.85, 0.6, 0.9, 0.12, NOIR, { cube = true })
+	-- chanfrein d'acier et sa pointe
+	dans(an, "Masque", T, 0, 2.05, 3.8, 3.2, 0.5, 7.2, acier, { cube = true })
+	dans(an, "MasqueG", T, -2.1, 0.9, 3.4, 0.4, 2.0, 4.6, acier, { cube = true })
+	dans(an, "MasqueD", T, 2.1, 0.9, 3.4, 0.4, 2.0, 4.6, acier, { cube = true })
+	dans(an, "CornePointe", T, 0, 2.9, 1.6, 0.9, 1.6, 0.9, rivet, { cube = true, rot = rot(35) })
 	for _, s in { { "G", -1 }, { "D", 1 } } do
 		chaine(
 			an,
 			"Oreille" .. s[1],
-			{ p(T, s[2] * 1.3, 2.2, -1.8), p(T, s[2] * 1.6, 3.2, -4.2) },
-			{ 1.1, 0.7 },
-			{ 0.9, 0.6 },
-			brun
+			{ p(T, s[2] * 1.4, 2.3, -1.8), p(T, s[2] * 1.8, 3.6, -4.4) },
+			{ 1.2, 0.6 },
+			{ 1.0, 0.5 },
+			robe
 		)
+		-- sourcil froncé : plus bas vers le nez
+		dans(an, "Sourcil" .. s[1], T, s[2] * 2.35, 1.45, 1.0, 0.7, 0.55, 2.4, NOIR, { cube = true, rot = rot(-18) })
 	end
-	A.yeux(an, T, 2.2, 0.8, 1.2, 0.95)
-	-- Crinière d'or le long de la nuque, tresses sur le côté
-	local n = { v(0, 29.6, 7.6), v(0, 34.2, 11), v(0, 38.4, 13.6), p(T, 0, 2.6, -2.2) }
-	chaine(an, "Criniere", n, { 1.4, 1.5, 1.4, 1.2 }, { 2.4, 2.6, 2.2, 1.8 }, or_, { matiere = METAL })
-	for i = 1, 4 do
-		local a = n[1]:Lerp(n[3], (i - 0.5) / 4)
-		A.segment(
-			an,
-			"Tresse" .. i,
-			a + v(1.1, -0.2, 0.2),
-			a + v(1.3, -2.4, 0.8),
-			1.1,
-			1.1,
-			tresse,
-			{ matiere = METAL }
-		)
+	A.yeux(an, T, 2.45, 0.7, 1.2, 0.9, c("#FF2A14"))
+	-- crinière noire, mèches couchées vers l'arrière à bouts de braise
+	local n = { v(0, 27.4, 7.8), v(0, 32, 11.4), v(0, 36.2, 14.2), p(T, 0, 2.6, -2.4) }
+	chaine(an, "Criniere", n, { 1.6, 1.7, 1.6, 1.3 }, { 2.6, 2.8, 2.4, 2 }, crin)
+	for i = 1, 5 do
+		local a = n[1]:Lerp(n[3], (i - 0.5) / 5)
+		local b = a + v(0, 1.5, -3.0)
+		A.segment(an, "Meche" .. i, a, b, 1.4 - i * 0.06, 1.4 - i * 0.06, crin, { cube = true })
+		A.segment(an, "MecheBraise" .. i, b, b + v(0, 0.5, -1.1), 0.9, 0.9, braise, { matiere = NEON })
 	end
-	-- Queue d'or qui tombe en ondulant
-	local q = A.courbe(v(0, 27.6, -12.4), v(0, 27, -16), v(0, 18, -15), v(0, 12.5, -14), 4)
-	chaine(an, "Queue", q, { 1.6, 2.4, 2.4, 2.2, 1.6 }, { 1.6, 2.4, 2.4, 2.2, 1.6 }, or_, { matiere = METAL })
-	bloc(an, "QueueTresse1", v(0, 19.5, -15.2), 2.8, 0.7, 2.8, tresse, { matiere = METAL, cube = true })
-	bloc(an, "QueueTresse2", v(0, 16.5, -14.8), 2.7, 0.7, 2.7, tresse, { matiere = METAL, cube = true })
+	-- queue noire qui fouette, bout de braise
+	local q = A.courbe(v(0, 26.4, -12.8), v(0, 27.4, -17), v(0, 18, -17), v(0, 11, -15), 4)
+	chaine(an, "Queue", q, { 1.7, 2.6, 2.6, 2.3, 1.6 }, { 1.7, 2.6, 2.6, 2.3, 1.6 }, crin)
+	A.segment(an, "QueueBraise", q[5], q[5] + v(0, -2.4, 0.3), 1.4, 1.4, braise, { matiere = NEON })
 end)
 
 -- 8. Cerf (Légendaire) : bois d'or en fleurs

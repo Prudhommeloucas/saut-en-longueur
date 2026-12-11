@@ -29,6 +29,10 @@ A.HAUTEUR_RANG = { [1] = 2.5, [2] = 2.5, [3] = 5, [4] = 5, [5] = 7.5, [6] = 7.5,
 local ARRONDI_MIN = 0.28 -- plus petite dimension sous laquelle un bloc reste un cube
 local ARRONDI_DOUBLE = 0.5 -- au-dessus, une seconde marche (_R)
 local ARRONDI_PART = 0.22
+-- Écart entre deux faces parallèles proches, proportionnel à la hauteur de l'animal : 0,06 stud pour un animal
+-- de 10 studs (règle « au moins 0,05 » de Direction artistique), 0,025 au moins pour les petits. Un écart fixe de
+-- 0,06 faisait trop grossir les yeux et les pieds d'un lapin de 2,5 studs.
+local ECART_PAR_STUD, ECART_MIN = 0.006, 0.025 -- au-dessus de ECART_PLAN (0,02)
 
 function A.c(x)
 	if typeof(x) == "Color3" then
@@ -255,7 +259,12 @@ local function bloc(modele, nom, taille, cf, p)
 	part.CFrame = cf
 	part.Color = p.couleur
 	part.Material = p.matiere or Enum.Material.Plastic
+	-- studs sur toutes les faces, Inlet dessous, comme les briques classiques et le décor (2026-12-11)
 	part.TopSurface = Enum.SurfaceType.Studs
+	part.FrontSurface = Enum.SurfaceType.Studs
+	part.BackSurface = Enum.SurfaceType.Studs
+	part.LeftSurface = Enum.SurfaceType.Studs
+	part.RightSurface = Enum.SurfaceType.Studs
 	part.BottomSurface = Enum.SurfaceType.Inlet
 	part.Anchored = true
 	part.CanCollide = false
@@ -263,6 +272,259 @@ local function bloc(modele, nom, taille, cf, p)
 	part.CastShadow = math.max(taille.X, taille.Z) > 0.3
 	part.Parent = modele
 	return part
+end
+
+-- Faces superposées (z-fighting, même méthode que assets/plans/verif_faces.luau) : deux faces de blocs tournées
+-- du même côté, dans le même plan, qui se recouvrent. Avec des studs sur les côtés, elles clignotent.
+local ECART_PLAN, RECOUVREMENT = 0.02, 0.01
+
+local function faces(p)
+	local cf, s = p.CFrame, p.Size / 2
+	local R, U, L = cf.RightVector, cf.UpVector, -cf.LookVector
+	local t = {}
+	for _, a in { { R, s.X, U, s.Y, L, s.Z }, { U, s.Y, R, s.X, L, s.Z }, { L, s.Z, R, s.X, U, s.Y } } do
+		for _, sg in { 1, -1 } do
+			local n = a[1] * sg
+			table.insert(t, { n = n, c = cf.Position + n * a[2], u = a[3], hu = a[4], v = a[5], hv = a[6] })
+		end
+	end
+	return t
+end
+
+local function proj(f, ax)
+	local c = f.c:Dot(ax)
+	local r = math.abs(f.u:Dot(ax)) * f.hu + math.abs(f.v:Dot(ax)) * f.hv
+	return c - r, c + r
+end
+
+local function recouvre(a, b)
+	for _, ax in { a.u, a.v, b.u, b.v } do
+		local a0, a1 = proj(a, ax)
+		local b0, b1 = proj(b, ax)
+		if math.min(a1, b1) - math.max(a0, b0) < RECOUVREMENT then
+			return false
+		end
+	end
+	return true
+end
+
+-- Paires (part, normale) en conflit dans un modèle
+local function conflits(parts)
+	local liste = {}
+	local fs = {}
+	for i, p in parts do
+		fs[i] = faces(p)
+	end
+	for i = 1, #parts do
+		for j = i + 1, #parts do
+			for _, a in fs[i] do
+				for _, b in fs[j] do
+					if a.n:Dot(b.n) > 0.9999 and math.abs((b.c - a.c):Dot(a.n)) < ECART_PLAN and recouvre(a, b) then
+						table.insert(liste, { parts[i], parts[j], a.n })
+					end
+				end
+			end
+		end
+	end
+	return liste
+end
+A.conflits = conflits -- pour les vérifications à la main
+
+-- Sépare les faces superposées. Une « unité » = un bloc et ses blocs d'arrondi (_X, _Z, _R), qui bougent
+-- ensemble. Pour chaque paire d'unités en conflit, on essaie sur la plus petite puis sur l'autre : grandir le long
+-- de la normale, se décaler d'un côté ou de l'autre, grossir sur les 3 axes, rétrécir ; par pas croissants. On garde
+-- l'essai qui laisse le moins de conflits entre cette unité et TOUT le modèle (sinon on en crée ailleurs).
+-- Chaque unité a RETOUCHES_MAX essais au plus, pour qu'aucune ne gonfle à vue.
+local RETOUCHES_MAX, PASSES = 10, 12
+local PAS = { 1.25, 1.6, 2, 2.5, 3.2, 4, 5, 6.4, 8 } -- en multiples de ECART_PLAN
+
+local function conflit(fa, fb)
+	for _, a in fa do
+		for _, b in fb do
+			if a.n:Dot(b.n) > 0.9999 and math.abs((b.c - a.c):Dot(a.n)) < ECART_PLAN and recouvre(a, b) then
+				return a.n
+			end
+		end
+	end
+	return nil
+end
+
+local function axeDe(p, nrm)
+	local l = p.CFrame:VectorToObjectSpace(nrm)
+	return math.abs(l.X) > 0.99 and "X" or math.abs(l.Y) > 0.99 and "Y" or "Z"
+end
+
+local function separerFaces(m)
+	local parts, unites = {}, {}
+	for _, p in m:GetChildren() do
+		if p:IsA("Part") then
+			table.insert(parts, p)
+			local base = p.Name:gsub("_[XZR]$", "")
+			unites[base] = unites[base] or { parts = {}, volume = 0, n = 0 }
+			local u = unites[base]
+			table.insert(u.parts, p)
+			u.volume += p.Size.X * p.Size.Y * p.Size.Z
+		end
+	end
+	local uniteDe, fs = {}, {}
+	for _, u in unites do
+		for _, p in u.parts do
+			uniteDe[p] = u
+		end
+	end
+	for _, p in parts do
+		fs[p] = faces(p)
+	end
+	local function compte(u)
+		for _, p in u.parts do
+			fs[p] = faces(p)
+		end
+		local n = 0
+		for _, p in u.parts do
+			for _, q in parts do
+				if uniteDe[q] ~= u and conflit(fs[p], fs[q]) then
+					n += 1
+				end
+			end
+		end
+		return n
+	end
+	-- sorte : "g" grandir (ou rétrécir si d < 0) sur l'axe de la normale, "t" décaler, "u" grossir sur 3 axes
+	local function appliquer(u, nrm, sorte, d)
+		for _, p in u.parts do
+			if sorte == "t" then
+				p.CFrame += nrm * d
+			elseif sorte == "u" then
+				p.Size += Vector3.one * 2 * d
+			else
+				p.Size += Vector3.FromAxis(Enum.Axis[axeDe(p, nrm)]) * 2 * d
+			end
+		end
+	end
+	local function minAxe(u, nrm)
+		local mini = math.huge
+		for _, p in u.parts do
+			mini = math.min(mini, p.Size[axeDe(p, nrm)])
+		end
+		return mini
+	end
+	for _ = 1, PASSES do
+		local total = 0
+		for i = 1, #parts do
+			for j = i + 1, #parts do
+				local ua, ub = uniteDe[parts[i]], uniteDe[parts[j]]
+				local nrm = ua ~= ub and conflit(fs[parts[i]], fs[parts[j]])
+				if nrm then
+					total += 1
+					if ua.volume > ub.volume then
+						ua, ub = ub, ua
+					end
+					for _, u in { ua, ub } do
+						if u.n < RETOUCHES_MAX then
+							local meilleur, choix = compte(u), nil
+							for _, k in PAS do
+								local d = ECART_PLAN * k
+								local essais = { { "g", d }, { "t", d }, { "t", -d }, { "u", d } }
+								if minAxe(u, nrm) > 2 * d + 0.1 then
+									table.insert(essais, { "g", -d })
+								end
+								for _, e in essais do
+									appliquer(u, nrm, e[1], e[2])
+									local c = compte(u)
+									appliquer(u, nrm, e[1], -e[2])
+									if c < meilleur then
+										meilleur, choix = c, e
+									end
+									if c == 0 then
+										break
+									end
+								end
+								if meilleur == 0 then
+									break
+								end
+							end
+							compte(u)
+							if choix then
+								appliquer(u, nrm, choix[1], choix[2])
+								compte(u)
+								u.n += 1
+								break
+							end
+						end
+					end
+				end
+			end
+			if i % 20 == 0 then
+				task.wait()
+			end
+		end
+		if total == 0 then
+			return 0
+		end
+	end
+	local reste = 0
+	for _, c in conflits(parts) do
+		if uniteDe[c[1]] ~= uniteDe[c[2]] then
+			reste += 1
+		end
+	end
+	return reste
+end
+
+-- Faces superposées qu'on voit : on échantillonne la face, et un point juste devant qui n'est dans aucune autre
+-- pièce est visible. Un recouvrement enfoui dans le corps ne clignote pas : on le laisse.
+local function dedans(q, pt)
+	local l = q.CFrame:PointToObjectSpace(pt)
+	local h = q.Size / 2
+	return math.abs(l.X) < h.X and math.abs(l.Y) < h.Y and math.abs(l.Z) < h.Z
+end
+
+local function visibles(parts)
+	local res = {}
+	for _, c in conflits(parts) do
+		local a, b, n = c[1], c[2], c[3]
+		local s, l = a.Size / 2, a.CFrame:VectorToObjectSpace(n)
+		local vu = false
+		for i = 0, 7 do
+			for j = 0, 7 do
+				local u, w = -1 + i / 3.5, -1 + j / 3.5
+				local loc
+				if math.abs(l.X) > 0.99 then
+					loc = Vector3.new(s.X * math.sign(l.X), u * s.Y, w * s.Z)
+				elseif math.abs(l.Y) > 0.99 then
+					loc = Vector3.new(u * s.X, s.Y * math.sign(l.Y), w * s.Z)
+				else
+					loc = Vector3.new(u * s.X, w * s.Y, s.Z * math.sign(l.Z))
+				end
+				local pt = a.CFrame:PointToWorldSpace(loc * 0.999)
+				local lb, hb = b.CFrame:PointToObjectSpace(pt), b.Size / 2 + Vector3.one * ECART_PLAN
+				if math.abs(lb.X) <= hb.X and math.abs(lb.Y) <= hb.Y and math.abs(lb.Z) <= hb.Z then
+					local cache = false
+					for _, q in parts do
+						if q ~= a and q ~= b and dedans(q, pt + n * 0.03) then
+							cache = true
+							break
+						end
+					end
+					vu = vu or not cache
+				end
+			end
+		end
+		if vu then
+			table.insert(res, a.Name .. "/" .. b.Name)
+		end
+	end
+	return res
+end
+
+function A.visibles(m)
+	local parts = {}
+	for _, p in m:GetChildren() do
+		if p:IsA("Part") then
+			table.insert(parts, p)
+		end
+	end
+	return visibles(parts)
 end
 
 function A.construire(an, hauteur, attributs)
@@ -279,6 +541,7 @@ function A.construire(an, hauteur, attributs)
 		end
 	end
 	local k = hauteur / (maxY - minY)
+	local ecart = math.max(ECART_MIN, hauteur * ECART_PAR_STUD)
 	local m = Instance.new("Model")
 	m.Name = an.id
 	local corps
@@ -292,9 +555,11 @@ function A.construire(an, hauteur, attributs)
 			part = bloc(m, p.nom, t, cf, p)
 		else
 			local r = mini * ARRONDI_PART
+			-- faces de _X et _Z décalées d'un écart (taille - 2 écarts) : sinon ils partagent des plans de faces avec le bloc d'origine et entre
+			-- eux, et les studs de ces faces superposées clignotent
 			part = bloc(m, p.nom, Vector3.new(t.X - 2 * r, t.Y, t.Z - 2 * r), cf, p)
-			bloc(m, p.nom .. "_X", Vector3.new(t.X, t.Y - 2 * r, t.Z - 2 * r), cf, p)
-			bloc(m, p.nom .. "_Z", Vector3.new(t.X - 2 * r, t.Y - 2 * r, t.Z), cf, p)
+			bloc(m, p.nom .. "_X", Vector3.new(t.X, t.Y - 2 * r, t.Z - 2 * r - 2 * ecart), cf, p)
+			bloc(m, p.nom .. "_Z", Vector3.new(t.X - 2 * r - 2 * ecart, t.Y - 2 * r - 2 * ecart, t.Z), cf, p)
 			if mini >= ARRONDI_DOUBLE then
 				bloc(m, p.nom .. "_R", Vector3.new(t.X - r, t.Y - r, t.Z - r), cf, p)
 			end
@@ -304,6 +569,8 @@ function A.construire(an, hauteur, attributs)
 		end
 	end
 	assert(corps, an.id .. " : pas de bloc Corps")
+	separerFaces(m)
+	local reste = #A.visibles(m) -- faces superposées visibles restantes : doit valoir 0
 	m.PrimaryPart = corps
 	-- Pivot au sol sous le centre du corps : PivotTo pose l'animal sur ses pattes
 	corps.PivotOffset = corps.CFrame:Inverse() * CFrame.new(corps.Position.X, 0, corps.Position.Z)
@@ -311,7 +578,7 @@ function A.construire(an, hauteur, attributs)
 	for cle, val in attributs do
 		m:SetAttribute(cle, val)
 	end
-	return m
+	return m, reste
 end
 
 -- Construit une zone : animaux = { { id, rang, rarete, f = function(an) } } ; remplace les modèles de
@@ -323,13 +590,14 @@ function A.zone(zone, animaux, vers)
 	for _, d in animaux do
 		local an = A.nouveau(d.id)
 		d.f(an)
-		local m = A.construire(an, A.HAUTEUR_RANG[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
+		local m, reste = A.construire(an, A.HAUTEUR_RANG[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
 		local ancien = dossier:FindFirstChild(d.id)
 		if ancien then
 			ancien:Destroy()
 		end
 		m.Parent = dossier
-		table.insert(bilan, d.id .. "=" .. #m:GetChildren())
+		-- nombre de Parts, puis faces superposées visibles restantes (doit valoir 0)
+		table.insert(bilan, d.id .. "=" .. #m:GetChildren() .. (reste > 0 and (" (faces " .. reste .. ")") or ""))
 		task.wait()
 	end
 	return table.concat(bilan, ", ")

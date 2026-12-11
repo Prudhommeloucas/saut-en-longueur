@@ -4,15 +4,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 
 | Identifiant | Emplacement dans la place | Nombre de Parts | Planche ([[Claude Design]]) | État |
 | --- | --- | --- | --- | --- |
-| `Poussin` | `ReplicatedStorage.Assets.Animaux.Poussin` | 34 | Animaux de la zone 1 | en cours |
-| `Lapin` | `ReplicatedStorage.Assets.Animaux.Lapin` | 36 | Animaux de la zone 1 | en cours |
-| `Mouton` | `ReplicatedStorage.Assets.Animaux.Mouton` | 36 | Animaux de la zone 1 | en cours |
-| `Cochon` | `ReplicatedStorage.Assets.Animaux.Cochon` | 48 | Animaux de la zone 1 | en cours |
-| `Vache` | `ReplicatedStorage.Assets.Animaux.Vache` | 39 | Animaux de la zone 1 | en cours |
-| `Ane` | `ReplicatedStorage.Assets.Animaux.Ane` | 38 | Animaux de la zone 1 | en cours |
-| `Cheval` | `ReplicatedStorage.Assets.Animaux.Cheval` | 39 | Animaux de la zone 1 | en cours |
-| `Cerf` | `ReplicatedStorage.Assets.Animaux.Cerf` | 44 | Animaux de la zone 1 | en cours |
-| `LapinCornu` | `ReplicatedStorage.Assets.Animaux.LapinCornu` | 36 | Animaux de la zone 1 | en cours |
+| `Poussin` | `ReplicatedStorage.Assets.Animaux.Poussin` | 46 | Animaux de la zone 1 | en cours |
+| `Lapin` | `ReplicatedStorage.Assets.Animaux.Lapin` | 48 | Animaux de la zone 1 | en cours |
+| `Mouton` | `ReplicatedStorage.Assets.Animaux.Mouton` | 98 | Animaux de la zone 1 | en cours |
+| `Cochon` | `ReplicatedStorage.Assets.Animaux.Cochon` | 103 | Animaux de la zone 1 | en cours |
+| `Vache` | `ReplicatedStorage.Assets.Animaux.Vache` | 135 | Animaux de la zone 1 | en cours |
+| `Ane` | `ReplicatedStorage.Assets.Animaux.Ane` | 106 | Animaux de la zone 1 | en cours |
+| `Cheval` | `ReplicatedStorage.Assets.Animaux.Cheval` | 148 | Animaux de la zone 1 | en cours |
+| `Cerf` | `ReplicatedStorage.Assets.Animaux.Cerf` | 93 | Animaux de la zone 1 | en cours |
+| `LapinCornu` | `ReplicatedStorage.Assets.Animaux.LapinCornu` | 99 | Animaux de la zone 1 | en cours |
 | `Gerboise` | `ReplicatedStorage.Assets.Animaux.Gerboise` | 43 | Animaux de la zone 2 | en cours |
 | `Scorpion` | `ReplicatedStorage.Assets.Animaux.Scorpion` | 45 | Animaux de la zone 2 | en cours |
 | `Lezard` | `ReplicatedStorage.Assets.Animaux.Lezard` | 48 | Animaux de la zone 2 | en cours |
