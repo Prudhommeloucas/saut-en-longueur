@@ -977,7 +977,17 @@ local function cosmique(cf)
 	local TURQUOISE, ROSE, SOLEIL = "#3EF2D0", "#FF6FB5", "#FFB830"
 	local neon = { materiau = NEON, collision = false }
 	-- plateau rond, bord turquoise plus mince
-	local socle = disqueSol(m, "Socle", NUIT, 10.4, 0.6, cf * CFrame.new(0, 0.3, 0))
+	disqueSol(m, "Plateau", NUIT, 10.4, 0.6, cf * CFrame.new(0, 0.3, 0))
+	-- Socle de repère : bloc invisible de l'empreinte du plateau. Le code lit la PrimaryPart « Socle » dans son
+	-- propre repère (joueur au-dessus du socle, pivot) : un cylindre couché le fausse.
+	local socle = part(
+		m,
+		"Socle",
+		NUIT,
+		Vector3.new(10.4, 0.6, 10.4),
+		cf * CFrame.new(0, 0.3, 0),
+		{ transparence = 1, collision = false, ombre = false }
+	)
 	m.PrimaryPart = socle
 	disqueSol(m, "Bord", TURQUOISE, 10.7, 0.2, cf * CFrame.new(0, 0.3, 0), neon)
 	local base = cf * CFrame.new(0, 0.6, 0)
@@ -1228,7 +1238,8 @@ for i, def in MACHINES do
 	m:SetAttribute("Style", def.style)
 	m:SetAttribute("Niveau", def.niveau)
 	contour(m)
-	m.WorldPivot = CFrame.new()
+	-- pivot au sol, au centre, droit : avec une PrimaryPart, WorldPivot est ignoré (et le socle peut être un cylindre couché)
+	m.PrimaryPart.PivotOffset = m.PrimaryPart.CFrame:Inverse()
 	m.Parent = dossier
 	local copie = m:Clone()
 	local cf = CFrame.new(ORIGINE + Vector3.new((2 - i) * ECART, 0, 0))

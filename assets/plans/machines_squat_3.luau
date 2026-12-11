@@ -836,7 +836,8 @@ for i, def in MACHINES do
 	m:SetAttribute("Style", def.style)
 	m:SetAttribute("Niveau", def.niveau)
 	contour(m)
-	m.WorldPivot = CFrame.new()
+	-- pivot au sol, au centre, droit : avec une PrimaryPart, WorldPivot est ignoré (et le socle peut être un cylindre couché)
+	m.PrimaryPart.PivotOffset = m.PrimaryPart.CFrame:Inverse()
 	m.Parent = dossier
 	local copie = m:Clone()
 	local cf = CFrame.new(ORIGINE + Vector3.new((3 - i) * ECART, 0, 0))

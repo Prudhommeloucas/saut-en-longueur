@@ -892,7 +892,8 @@ for i, def in MACHINES do
 	m:SetAttribute("Style", def.style)
 	m:SetAttribute("Niveau", def.niveau)
 	contour(m)
-	m.WorldPivot = CFrame.new()
+	-- pivot au sol, au centre, droit : avec une PrimaryPart, WorldPivot est ignoré (et le socle peut être un cylindre couché)
+	m.PrimaryPart.PivotOffset = m.PrimaryPart.CFrame:Inverse()
 	m.Parent = dossier
 	local copie = m:Clone()
 	-- vue depuis -Z, +X est à gauche : la 1 à gauche, la 3 à droite
