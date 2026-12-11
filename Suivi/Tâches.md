@@ -56,7 +56,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-407 Animations du joueur (2026-12-10, P2 ; jauge, réception et squat posés par le code par P1, appel et vol en jeu, objets rangés)
 - [x] T-408 Mouvements des animaux (promenade dans l'enclos, P1, 2026-12-09 ; chute du ciel et saut de joie à l'arrivée, P2, 2026-12-10)
 - [ ] T-409 Charges et cages à squat (60 niveaux), clôtures des niveaux d'enclos manquants (charges et cages faites : vingt machines, trois charges, D-48, essayées en jeu et inscrites au registre, P1, 2026-12-11 ; reste les clôtures)
-- [ ] T-410 Finir les animaux : anatomie naturelle et cohérente des 180 animaux (commencée, P1, 2026-12-10 : constructeur commun `assets/plans/animaux/00_outils.luau` et zone 1 refaite dans `zone_01.luau`, essais dans `Workspace.VitrineAnatomie`, studs sur toutes les faces sans face superposée visible ; zone 1 validée par KHALDI et posée dans `Assets.Animaux` le 2026-12-12, anciens modèles dans `ServerStorage.AnimauxAvantT410` ; reste : zones 2 à 20, animaux sans socle)
+- [ ] T-410 Finir les animaux : anatomie naturelle et cohérente des 180 animaux (commencée, P1, 2026-12-10 : constructeur commun `assets/plans/animaux/00_outils.luau` et zone 1 refaite dans `zone_01.luau`, essais dans `Workspace.VitrineAnatomie`, studs sur toutes les faces sans face superposée visible ; zone 1 validée par KHALDI et posée dans `Assets.Animaux` le 2026-12-12, anciens modèles dans `ServerStorage.AnimauxAvantT410` ; zone 2 construite en vitrine le 2026-12-12 (`zone_02.luau`), à valider ; reste : zones 3 à 20, poses dans `Assets.Animaux`)
 
 ## Phase 5 — Interface
 
