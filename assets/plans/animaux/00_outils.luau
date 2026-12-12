@@ -571,31 +571,115 @@ function A.visibles(m)
 	return visibles(parts)
 end
 
--- Détails lisses (D-51, demande de KHALDI, 2026-12-12) : une pièce trop petite pour porter un stud entier (dimension
--- moyenne sous 1 stud : rayures, taches, griffes, dents, petites pattes…) et tous les yeux et reflets perdent leurs
--- studs, pour que les détails restent lisibles. Une pièce et ses blocs d'arrondi (_X, _Z, _R) forment une unité.
--- Sert aussi à repasser un modèle déjà posé.
-local LISSE_MAX = 1.0
-function A.lisser(m)
-	local unites = {}
-	for _, q in m:GetDescendants() do
-		if q:IsA("BasePart") then
-			local base = q.Name:gsub("_[XZR]$", "")
-			local u = unites[base] or { parts = {}, t = Vector3.zero }
-			unites[base] = u
-			table.insert(u.parts, q)
-			u.t = u.t:Max(q.Size)
+-- Détails lisses (D-51, demande de KHALDI, 2026-12-12) : les détails des animaux n'ont pas de studs, pour rester
+-- lisibles ; le corps (même fin : pattes, oreilles, cornes, queue, bec) et les objets gardent les leurs. Une pièce est
+-- un détail si son nom contient un des mots de A.DETAILS, sauf exception de l'animal (moins), ou commence par un nom
+-- ajouté pour lui (plus). Liste revue animal par animal sur les zones 1 à 9. Une pièce et ses blocs d'arrondi
+-- (_X, _Z, _R) forment une unité. Sert aussi à repasser un modèle déjà posé.
+A.DETAILS = {
+	"Oeil", "Reflet", "Iris", "Pupille", "Sourcil", "Cil", "Larme", "Joue", "Nez", "Narine", "Bouche", "Langue",
+	"Dent", "Croc", "Moustache", "Griffe", "Ongle", "Coussinet", "Raie", "Rayure", "Tache", "Bande", "Rosette",
+	"Etoile", "Coeur", "Verrue", "Int",
+}
+A.DETAILS_CAS = {
+	-- zone 1
+	Ane = { plus = { "Croix", "Fleur", "OreilleBout" } },
+	Cerf = { plus = { "Fleur", "Gorge", "QueueDessous" } },
+	Cheval = { plus = { "Rivet", "MecheBraise", "Bas", "Fer" } },
+	Cochon = { plus = { "BandanaPois" } },
+	Lapin = { plus = { "Fanes" } },
+	LapinCornu = { plus = { "Lune" } },
+	Mouton = { plus = { "Fleur" } },
+	Poussin = { moins = { "CoquilleDent" } },
+	Vache = { plus = { "ClocheBattant", "Trayon" } },
+	-- zone 2
+	Caracal = { plus = { "Medaille" } },
+	Dromadaire = { plus = { "Motif", "Bordure" } },
+	Lezard = { plus = { "Verre", "Pont", "Branche", "Eclat" } },
+	Scorpion = { moins = { "PinceDoigtInt" } },
+	SerpentASonnette = { plus = { "Losange" } },
+	Sphinx = { plus = { "Uraeus" } },
+	-- zone 3
+	LievreArctique = { plus = { "BonnetFlocon", "OreilleBout" } },
+	LoupBlanc = { plus = { "Pendentif" } },
+	Manchot = { plus = { "EcharpeFrange", "Visage" } },
+	Morse = { plus = { "Pli", "Point", "Lunette", "Verre" } },
+	Orque = { plus = { "CouronneGemme" } },
+	Phoque = { plus = { "BalleHaut" } },
+	RenardPolaire = { plus = { "Barrette" }, moins = { "TouffeJoue" } },
+	-- zone 4
+	BelierDeCendre = { plus = { "Braise" } },
+	CrabeDesBraises = { plus = { "Braise" } },
+	GolemDeLave = { plus = { "Fissure" } },
+	LionDeMagma = { plus = { "Goutte" } },
+	Phenix = { plus = { "Sourire", "Ecaille" } },
+	TortueVolcanique = { plus = { "Coulee" } },
+	-- zone 5
+	Blaireau = { plus = { "Graine", "OreilleBord" } },
+	CerfBlanc = { plus = { "Luciole" } },
+	Herisson = { plus = { "FeuilleNervure" } },
+	Lynx = { plus = { "Papillon" } },
+	OursBrun = { plus = { "Alveole", "Coulee" } },
+	RenardRoux = { plus = { "OreilleBout" } },
+	Sanglier = { plus = { "Boue" } },
+	-- zone 6
+	Elephant = { plus = { "Goutte", "PliTrompe" } },
+	ElephantBlanc = { plus = { "Fleur", "Pampille" } },
+	Gazelle = { plus = { "Masque", "Fleur" } },
+	Leopard = { plus = { "Fleur" } },
+	Rhinoceros = { plus = { "Pli" } },
+	Suricate = { plus = { "Lunette" } },
+	-- zone 7
+	Gorille = { plus = { "BambouNoeud" } },
+	GrenouilleDoree = { plus = { "Goutte" } },
+	Paresseux = { plus = { "Masque", "Fleur" } },
+	PerroquetAra = { plus = { "NoixPoint" } },
+	SingeCapucin = { plus = { "BananeBout" } },
+	Tapir = { plus = { "OreilleBord" } },
+	-- zone 8
+	CanardColvert = { plus = { "Miroir", "Lentille" } },
+	Castor = { plus = { "Ecaille" } },
+	Crapaud = { plus = { "ChampiPoint" } },
+	Libellule = { plus = { "Anneau" } },
+	TortueDesMarais = { plus = { "Point", "Petale" } },
+}
+
+local function commencePar(base, liste)
+	for _, n in liste or {} do
+		if base:sub(1, #n) == n then
+			return true
 		end
 	end
+	return false
+end
+
+function A.estDetail(id, base)
+	local cas = A.DETAILS_CAS[id] or {}
+	if commencePar(base, cas.plus) then
+		return true
+	end
+	if commencePar(base, cas.moins) then
+		return false
+	end
+	for _, mot in A.DETAILS do
+		if base:find(mot, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Applique la règle à tout le modèle : détails lisses, le reste à studs (Inlet dessous). Renvoie le nombre de pièces lisses.
+function A.lisser(m)
+	local id = m:GetAttribute("Espece") or m.Name
 	local n = 0
-	for base, u in unites do
-		local d = { u.t.X, u.t.Y, u.t.Z }
-		table.sort(d)
-		if d[2] < LISSE_MAX or base:match("^Oeil") or base:match("^Reflet") then
-			for _, q in u.parts do
-				for _, face in { "Top", "Bottom", "Front", "Back", "Left", "Right" } do
-					q[face .. "Surface"] = Enum.SurfaceType.Smooth
-				end
+	for _, q in m:GetDescendants() do
+		if q:IsA("BasePart") then
+			local lisse = A.estDetail(id, (q.Name:gsub("_[XZR]$", "")))
+			local s = lisse and Enum.SurfaceType.Smooth or Enum.SurfaceType.Studs
+			q.TopSurface, q.FrontSurface, q.BackSurface, q.LeftSurface, q.RightSurface = s, s, s, s, s
+			q.BottomSurface = lisse and Enum.SurfaceType.Smooth or Enum.SurfaceType.Inlet
+			if lisse then
 				n += 1
 			end
 		end
