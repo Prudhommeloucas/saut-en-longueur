@@ -707,6 +707,9 @@ A.DETAILS_CAS = {
 	AigleTempete = { plus = { "Eclair", "Plume" } },
 	DragonCerfVolant = { plus = { "Ruban", "Ecaille", "Baguette" } },
 	ColosseDeNuage = { plus = { "Rayon" } },
+	-- zone 12
+	EcureuilCaramel = { plus = { "Noisette" } },
+	DragonReglisse = { plus = { "AileBonbon", "QueueBonbon" } },
 }
 
 local function commencePar(base, liste)
