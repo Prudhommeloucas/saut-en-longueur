@@ -232,13 +232,39 @@ ajouter("Tigre", 8, "Mythique", function(an)
 	bloc(an, "Corps", v(0, 9.4, -0.4), 6.2, 5.4, 14.0, orange)
 	bloc(an, "Poitrine", v(0, 9.0, 5.4), 5.8, 6.0, 3.6, orange)
 	bloc(an, "Ventre", v(0, 6.65, 0), 5.0, 1.0, 11.0, blanc)
-	-- rayures noires sur les flancs et en travers du dos
-	for i = 1, 5 do
-		local f = 4.4 - i * 2.0
+	-- rayures : larges en haut, fines en bas, de longueurs et de pentes variées ; une sur deux fait le tour du dos
+	-- en suivant l'arrondi du corps (biseau de y 10,9 à 12,1 sur le côté)
+	local function bande(nom, a, b, larg, nrm)
+		A.segment(an, nom, a, b, larg, 0.2, noir, { cote = (b - a).Unit:Cross(nrm), rab = 0.1 })
+	end
+	-- { avant-arrière au dos, longueur, pliure du chevron, tour du dos ?, fourche ? }
+	local raies = {
+		{ 3.6, 2.2, 0.5 },
+		{ 2.3, 3.6, -0.6, true, true },
+		{ 1.2, 2.4, 0.5 },
+		{ -0.4, 4.0, -0.7, true, true },
+		{ -1.6, 2.6, 0.5 },
+		{ -3.0, 3.8, -0.6, true },
+		{ -4.6, 3.2, 0.6, true, true },
+		{ -5.8, 2.0, 0.4 },
+	}
+	for i, r in raies do
+		local f0, L, d = r[1], r[2], r[3]
 		for _, s in COTES do
-			bloc(an, "Raie" .. s[1] .. i, v(s[2] * 3.15, 10.0, f), 0.2, 3.6, 0.6, noir, { cube = true, rot = rot(15) })
+			local x, nx = s[2] * 3.15, Vector3.xAxis * s[2]
+			local haut, milieu, bas = v(x, 10.85, f0), v(x, 10.85 - L * 0.55, f0 + d), v(x, 10.85 - L, f0 + d * 0.2)
+			bande("Raie" .. s[1] .. i, haut, milieu, 0.8, nx)
+			bande("Raie" .. s[1] .. i .. "Bout", milieu, bas, 0.4, nx)
+			if r[5] then
+				bande("RaieFourche" .. s[1] .. i, milieu, milieu + v(0, -L * 0.3, -d * 1.2), 0.3, nx)
+			end
+			if r[4] then
+				bande("RaieBiseau" .. s[1] .. i, v(s[2] * 3.135, 10.935, f0), v(s[2] * 1.935, 12.135, f0), 0.8, Vector3.new(s[2], 1, 0).Unit)
+			end
 		end
-		bloc(an, "RaieDos" .. i, v(0, 12.15, f), 3.4, 0.2, 0.6, noir, { cube = true })
+		if r[4] then
+			bloc(an, "RaieDos" .. i, v(0, 12.15, f0), 3.9, 0.2, 0.8, noir, { cube = true })
+		end
 	end
 	for _, s in COTES do
 		A.patteAv(an, "PatteAv" .. s[1], s[2] * 2.0, 8.0, 5.2, orange, { ep = 1.8, couleurPied = blanc })
