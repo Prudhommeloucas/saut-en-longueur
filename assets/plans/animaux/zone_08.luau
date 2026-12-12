@@ -19,12 +19,12 @@ local function plat(an, nom, a, b, larg, ep, couleur, nrm)
 	A.segment(an, nom, a, b, larg, ep, couleur, { cote = (b - a).Unit:Cross(nrm) })
 end
 
--- Crocodile et alligator : C = couleurs (peau, ventre, ecaille, ombre, dent, oeil) ; o.ouvert = ouverture de la
--- mâchoire (degrés), o.tangage = tête levée, o.queue = côté où la queue revient (1 ou -1), o.museau = largeur.
+-- Crocodile et alligator : C = couleurs (peau, ventre, ecaille, ombre, dent, oeil) ; gueule fermée, dents qui
+-- dépassent sur les côtés, pattes courtes (demande de KHALDI) ; o.tangage = tête levée, o.queue = côté où la queue revient (1 ou -1), o.museau = largeur.
 -- Queue repliée en U le long du flanc : la hauteur du rang (D-49) se règle sur
 -- la hauteur du modèle, un crocodile à plat et queue tendue faisait 50 à 70 studs de long. Renvoie le repère de la tête.
 local function crocodilien(an, C, o)
-	local H = 0.4
+	local H = -1.0
 	bloc(an, "Corps", v(0, 4.0 + H, -0.4), 5.4, 2.6, 9.0, C.peau)
 	bloc(an, "Ventre", v(0, 2.75 + H, -0.4), 4.4, 0.4, 8.0, C.ventre)
 	for i = 0, 5 do
@@ -50,14 +50,13 @@ local function crocodilien(an, C, o)
 	local T = A.repere(v(0, 4.2 + H, 5.4), o.tangage or 0)
 	dans(an, "Crane", T, 0, 0, 0, 4.4, 2.2, 3.0, C.peau)
 	dans(an, "MachoireBas", T, 0, -0.6, 4.0, o.museau, 0.9, 5.4, C.peau)
-	dans(an, "Bouche", T, 0, -0.12, 3.8, o.museau - 0.6, 0.1, 4.4, c("#E88A8A"), { cube = true })
-	local J = A.repere(p(T, 0, 0.4, 1.0), (o.tangage or 0) + o.ouvert)
+	local J = A.repere(p(T, 0, 0.0, 1.0), o.tangage or 0)
 	dans(an, "MachoireHaut", J, 0, 0.3, 2.8, o.museau - 0.2, 0.9, 5.6, C.peau)
-	local xd = o.museau / 2 - 0.2
+	local xd = o.museau / 2
 	for i = 0, 4 do
 		for _, s in COTES do
 			dans(an, "DentHaut" .. s[1] .. i, J, s[2] * xd, -0.3, 1.0 + i * 1.0, 0.25, 0.4, 0.25, C.dent, { cube = true })
-			dans(an, "DentBas" .. s[1] .. i, T, s[2] * xd, 0.0, 2.6 + i * 1.0, 0.25, 0.4, 0.25, C.dent, { cube = true })
+			dans(an, "DentBas" .. s[1] .. i, T, s[2] * xd, 0.0, 2.4 + i * 1.0, 0.25, 0.4, 0.25, C.dent, { cube = true })
 		end
 	end
 	for _, s in COTES do
@@ -288,7 +287,7 @@ ajouter("Loutre", 7, "Epique", function(an)
 	A.yeux(an, T, 0.75, 0.35, 1.7, 0.45)
 end)
 
--- 8. Crocodile (Mythique) : gueule ouverte, un pluvier fait le ménage entre ses dents
+-- 8. Crocodile (Mythique) : le grand lézard vert du marais, gueule fermée et sourire plein de dents
 ajouter("Crocodile", 8, "Mythique", function(an)
 	local C = {
 		peau = c("#4A6A3A"),
@@ -298,17 +297,7 @@ ajouter("Crocodile", 8, "Mythique", function(an)
 		dent = c("#F2EEE0"),
 		oeil = c("#D8C040"),
 	}
-	local T = crocodilien(an, C, { ouvert = 35, queue = 1, museau = 2.6 })
-	local oiseau, oiseauF = c("#C8B89A"), c("#3A3A3A")
-	dans(an, "OiseauPattes", T, 0, 0.0, 5.6, 0.3, 0.3, 0.2, oiseauF, { cube = true })
-	dans(an, "Oiseau", T, 0, 0.55, 5.4, 0.8, 0.8, 1.3, oiseau)
-	dans(an, "OiseauTete", T, 0, 1.15, 5.9, 0.6, 0.6, 0.6, oiseau)
-	dans(an, "OiseauBec", T, 0, 1.1, 6.35, 0.15, 0.15, 0.4, oiseauF, { cube = true })
-	dans(an, "OiseauQueue", T, 0, 0.6, 4.6, 0.5, 0.2, 0.4, oiseauF, { cube = true })
-	for _, s in COTES do
-		dans(an, "OiseauAile" .. s[1], T, s[2] * 0.42, 0.6, 5.3, 0.1, 0.5, 1.0, oiseauF, { cube = true })
-		dans(an, "OiseauOeil" .. s[1], T, s[2] * 0.31, 1.2, 6.0, 0.06, 0.12, 0.12, NOIR, { cube = true })
-	end
+	crocodilien(an, C, { queue = 1, museau = 2.6 })
 end)
 
 -- 9. Alligator albinos (Secret) : la légende blanche du marais, couvert de lucioles
@@ -321,9 +310,9 @@ ajouter("AlligatorAlbinos", 0, "Secret", function(an)
 		dent = BLANC,
 		oeil = c("#E07A9A"),
 	}
-	local T, J = crocodilien(an, C, { ouvert = 10, tangage = 15, queue = -1, museau = 3.4 })
+	local T, J = crocodilien(an, C, { tangage = 15, queue = -1, museau = 3.4 })
 	local luciole, aile = c("#D8FF7A"), c("#FFFFFF")
-	local places = { v(0, 5.85, 2.4), v(0, 5.85, -1.2), v(0, 5.85, -4.2), p(T, 0, 1.25, -0.6), p(J, 0, 0.95, 3.6) }
+	local places = { v(0, 4.45, 2.4), v(0, 4.45, -1.2), v(0, 4.45, -4.2), p(T, 0, 1.25, -0.6), p(J, 0, 0.95, 3.6) }
 	for i, o in places do
 		bloc(an, "Luciole" .. i, o, 0.4, 0.4, 0.5, luciole, { cube = true })
 		bloc(an, "LucioleAile" .. i, o + v(0, 0.25, -0.05), 0.7, 0.1, 0.3, aile, { cube = true })
