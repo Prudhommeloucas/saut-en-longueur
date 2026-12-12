@@ -53,6 +53,7 @@ ajouter("Lagopede", 2, "Commun", function(an)
 	chaine(an, "Queue", { v(0, 3.6, -2.2), v(0, 2.6, -3.6) }, { 2.2, 2.0 }, { 0.5, 0.4 }, noir, { cote = Vector3.xAxis })
 	for _, s in COTES do
 		bloc(an, "Aile" .. s[1], v(s[2] * 1.85, 3.2, -0.4), 0.4, 2.4, 3.4, blanc)
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 1.85, 3.2, -0.4), 0, 0.4, 2.4, 3.4, { blanc, c("#E4E6E8") }, 2, 3, 3, c("#D0D2D4"))
 		bloc(an, "Patte" .. s[1], v(s[2] * 0.8, 1.0, 0.4), 1.0, 1.4, 1.0, blanc)
 		bloc(an, "Pied" .. s[1], v(s[2] * 0.8, 0.25, 0.8), 1.2, 0.5, 1.6, gris)
 	end
@@ -129,6 +130,7 @@ ajouter("GypaeteBarbu", 5, "Rare", function(an)
 	bloc(an, "Corps", v(0, 5.4, -0.4), 4.0, 5.4, 4.0, orange, { rot = rot(-15) })
 	for _, s in COTES do
 		bloc(an, "Aile" .. s[1], v(s[2] * 2.15, 5.4, -0.9), 0.5, 5.0, 4.0, aile, { rot = rot(-15) })
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 2.15, 5.4, -0.9), -15, 0.5, 5.0, 4.0, { c("#4A4A50"), aile, c("#2A2A2E") }, 3, 3)
 		chaine(an, "Remiges" .. s[1], { v(s[2] * 2.1, 3.2, -2.4), v(s[2] * 1.6, 0.6, -4.6) }, { 0.4, 0.4 }, { 1.6, 1.0 }, noir)
 		chaine(an, "Patte" .. s[1], { v(s[2] * 0.8, 3.0, 0.4), v(s[2] * 0.8, 0.3, 0.6) }, { 0.5, 0.5 }, { 0.5, 0.5 }, gris)
 		bloc(an, "Doigts" .. s[1], v(s[2] * 0.8, 0.2, 0.9), 0.8, 0.4, 1.4, gris, { cube = true })

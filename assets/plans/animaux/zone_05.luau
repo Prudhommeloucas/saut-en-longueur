@@ -169,6 +169,7 @@ ajouter("HibouGrandDuc", 5, "Rare", function(an)
 	for _, s in COTES do
 		-- aile repliée le long du flanc, plumes de bout qui dépassent derrière
 		bloc(an, "Aile" .. s[1], v(s[2] * 3.6, 6.4, -0.6), 1.2, 6.4, 5.0, fonce, { rot = rot(-8) })
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 3.6, 6.4, -0.6), -8, 1.2, 6.4, 5.0, { brun, c("#73513A"), fonce }, 3, 4)
 		for i = 1, 3 do
 			plat(an, "Remige" .. s[1] .. i, v(s[2] * 3.6, 3.6, -1.8 + i * 0.6), v(s[2] * 3.4, 1.8, -3.0 + i * 0.4), 0.9, 0.3, i % 2 == 0 and brun or fonce, Vector3.xAxis)
 		end

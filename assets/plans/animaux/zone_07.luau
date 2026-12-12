@@ -59,6 +59,7 @@ ajouter("Toucan", 2, "Commun", function(an)
 	chaine(an, "Queue", { v(0, 3.0, -1.6), v(0, 0.6, -3.4) }, { 2.0, 1.6 }, { 0.6, 0.5 }, noir, { cote = Vector3.xAxis })
 	for _, s in COTES do
 		bloc(an, "Aile" .. s[1], v(s[2] * 1.85, 4.6, -0.8), 0.4, 3.6, 2.8, noir, { rot = rot(-15) })
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 1.85, 4.6, -0.8), -15, 0.4, 3.6, 2.8, { c("#2E2C34"), noir }, 2, 3, 3, c("#141218"))
 		chaine(an, "Patte" .. s[1], { v(s[2] * 0.8, 2.6, 0), v(s[2] * 0.8, 0.3, 0.2) }, { 0.4, 0.4 }, { 0.4, 0.4 }, patte)
 		bloc(an, "Doigts" .. s[1], v(s[2] * 0.8, 0.2, 0.4), 0.6, 0.4, 1.0, patte, { cube = true })
 	end
@@ -114,6 +115,9 @@ ajouter("PerroquetAra", 4, "PeuCommun", function(an)
 		bloc(an, "AileHaut" .. s[1], v(s[2] * 1.80, 6.2, -0.3), 0.5, 1.6, 2.8, rouge)
 		bloc(an, "AileMilieu" .. s[1], v(s[2] * 1.88, 4.9, -0.6), 0.5, 1.2, 2.8, jaune)
 		bloc(an, "AileBas" .. s[1], v(s[2] * 1.96, 3.4, -1.0), 0.5, 2.0, 2.6, bleu)
+		A.plumesRepliees(an, "PlumeHaut" .. s[1], s[2], v(s[2] * 1.80, 6.2, -0.3), 0, 0.5, 1.6, 2.8, { c("#C82018") }, 1, 3)
+		A.plumesRepliees(an, "PlumeMilieu" .. s[1], s[2], v(s[2] * 1.88, 4.9, -0.6), 0, 0.5, 1.2, 2.8, { c("#F0C020") }, 1, 3)
+		A.plumesRepliees(an, "PlumeBas" .. s[1], s[2], v(s[2] * 1.96, 3.4, -1.0), 0, 0.5, 2.0, 2.6, { bleu, c("#1E58C0") }, 2, 3, 3, c("#1A4A9A"))
 		chaine(an, "Patte" .. s[1], { v(s[2] * 0.8, 3.4, 0.2), v(s[2] * 0.8, 0.4, 0.4) }, { 0.5, 0.5 }, { 0.5, 0.5 }, patte)
 		bloc(an, "Doigts" .. s[1], v(s[2] * 0.8, 0.25, 0.6), 0.7, 0.5, 1.2, patte, { cube = true })
 	end

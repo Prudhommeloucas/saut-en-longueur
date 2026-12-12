@@ -252,6 +252,48 @@ function A.yeux(an, R, x, y, f, t, couleur)
 	end
 end
 
+-- Plumes d'une aile repliée (D-53) : l'aile est le bloc (centre o, tangage, épaisseur ex, hauteur hy, longueur lf) du
+-- côté s. Rangées de plumes en tuiles sur sa face extérieure, plus épaisses en haut ; rangées et colonnes voisines
+-- décalées pour qu'aucune face ne se superpose. pointes : rémiges qui dépassent derrière, en bas.
+function A.plumesRepliees(an, nom, s, o, tangage, ex, hy, lf, couleurs, rangs, colonnes, pointes, couleurPointe)
+	-- écarts d'au moins 0,06 (plan) entre faces parallèles : ils restent au-dessus de ECART_PLAN une fois réduits
+	local R = CFrame.new(o) * A.rot(tangage)
+	local py, pf = (hy - 0.3) / (rangs + 0.15), (lf - 0.3) / (colonnes + 0.1)
+	for r = 1, rangs do
+		for k = 1, colonnes do
+			local e = 0.12 + (rangs - r) * 0.14 + (k % 2) * 0.08
+			local y = hy / 2 - 0.1 - py * 0.575 - (r - 1) * py - (k % 2) * 0.1
+			local f = lf / 2 - 0.1 - pf * 0.55 - (k - 1) * pf - (r % 2) * 0.1
+			A.dans(an, nom .. r .. k, R, s * (ex / 2 + e / 2 - 0.1), y, f, e, py * 1.15, pf * 1.1, couleurs[(r - 1) % #couleurs + 1], { cube = true })
+		end
+	end
+	local nx = R:VectorToWorldSpace(Vector3.xAxis)
+	for k = 1, pointes or 0 do
+		local x = s * (ex / 2 - 0.24)
+		local a = A.p(R, x, -hy * 0.15 - (k - 1) * hy * 0.1, -lf / 2 + lf * 0.2)
+		local b = A.p(R, x, -hy * 0.45 - (k - 1) * hy * 0.06, -lf / 2 - lf * 0.3 - (k - 1) * lf * 0.08)
+		A.segment(an, nom .. "Pointe" .. k, a, b, hy * 0.18, 0.04 + 0.12 * k, couleurPointe, { cote = (b - a).Unit:Cross(nx), cube = true })
+	end
+end
+
+-- Plumes d'une aile plate (D-53) : aile de a à b, largeur larg, plan de normale nrm ; n plumes accrochées à retrait du
+-- bord bas, penchées vers le bout de l'aile (incl). Grand retrait et plumes courtes : rangée de couvertures.
+function A.plumesAile(an, nom, a, b, larg, nrm, n, long, ep, couleurs, retrait, incl)
+	local dir = (b - a).Unit
+	local bas = dir:Cross(nrm).Unit
+	if bas.Y > 0 then
+		bas = -bas
+	end
+	local pas = (b - a).Magnitude / n
+	for i = 1, n do
+		local base = a + (b - a) * ((i - 0.5) / n) + bas * (larg / 2 - retrait)
+		local bout = base + (bas + dir * incl).Unit * long
+		A.segment(an, nom .. i, base, bout, pas * 1.15, ep * (i % 2 == 0 and 1.15 or 1), couleurs[(i - 1) % #couleurs + 1], {
+			cote = (bout - base).Unit:Cross(nrm),
+		})
+	end
+end
+
 -- Met en Parts : hauteur (studs) du modèle fini, attributs { Zone, Rang, Rarete }
 local function bloc(modele, nom, taille, cf, p)
 	local part = Instance.new("Part")
@@ -634,11 +676,11 @@ A.DETAILS_CAS = {
 	Gorille = { plus = { "BambouNoeud" } },
 	GrenouilleDoree = { plus = { "Goutte" } },
 	Paresseux = { plus = { "Masque", "Fleur" } },
-	PerroquetAra = { plus = { "NoixPoint" } },
+	PerroquetAra = { plus = { "NoixPoint", "Plume" } },
 	SingeCapucin = { plus = { "BananeBout" } },
 	Tapir = { plus = { "OreilleBord" } },
 	-- zone 8
-	CanardColvert = { plus = { "Miroir", "Lentille" } },
+	CanardColvert = { plus = { "Miroir", "Lentille", "Plume" } },
 	Castor = { plus = { "Ecaille" } },
 	Libellule = { plus = { "Anneau" } },
 	TortueDesMarais = { plus = { "Point", "Petale" } },
@@ -646,10 +688,18 @@ A.DETAILS_CAS = {
 	Marmotte = { plus = { "Edel" } },
 	Chamois = { plus = { "Flocon" } },
 	Bouquetin = { plus = { "CorneNoeud" } },
-	GypaeteBarbu = { plus = { "Masque", "Barbe" } },
+	GypaeteBarbu = { plus = { "Masque", "Barbe", "Plume" } },
 	LynxBoreal = { plus = { "Neige" } },
 	OursNoir = { plus = { "PommePinEcaille" } },
 	LoupArgente = { plus = { "Lune" } },
+	-- plumes aux ailes (D-53)
+	Poussin = { plus = { "Plume" } },
+	HibouGrandDuc = { plus = { "Plume" } },
+	Toucan = { plus = { "Plume" } },
+	Heron = { plus = { "Plume" } },
+	Vautour = { plus = { "Plume" } },
+	Lagopede = { plus = { "Plume" } },
+	AigleRoyalDore = { plus = { "Plume" } },
 	-- zone 11
 	Colombe = { plus = { "Olivier", "Plume" } },
 	HibouDuCiel = { plus = { "Plume" } },

@@ -168,6 +168,7 @@ ajouter("CanardColvert", 4, "PeuCommun", function(an)
 	bloc(an, "Poitrine", v(0, 4.2, 2.2), 3.4, 3.0, 2.0, poitrine)
 	for _, s in COTES do
 		bloc(an, "Aile" .. s[1], v(s[2] * 1.85, 4.6, -1.0), 0.4, 2.0, 4.4, dos)
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 1.85, 4.6, -1.0), 0, 0.4, 2.0, 4.4, { dos, c("#7A7060"), miroir }, 3, 4, 3, c("#4A4238"))
 		bloc(an, "Miroir" .. s[1], v(s[2] * 2.05, 4.2, -1.6), 0.15, 0.6, 1.2, miroir, { cube = true })
 		chaine(an, "Patte" .. s[1], { v(s[2] * 0.9, 2.8, 0), v(s[2] * 0.9, 0.3, 0.2) }, { 0.4, 0.4 }, { 0.4, 0.4 }, patte)
 		bloc(an, "Palme" .. s[1], v(s[2] * 0.9, 0.15, 0.8), 1.2, 0.3, 1.4, patte, { cube = true })
@@ -225,6 +226,7 @@ ajouter("Heron", 6, "Rare", function(an)
 	bloc(an, "Corps", v(0, 7.0, -0.4), 3.0, 3.2, 5.4, gris, { rot = rot(15) })
 	for _, s in COTES do
 		bloc(an, "Aile" .. s[1], v(s[2] * 1.6, 7.2, -0.8), 0.4, 2.6, 4.8, fonce, { rot = rot(15) })
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 1.6, 7.2, -0.8), 15, 0.4, 2.6, 4.8, { gris, fonce }, 2, 4)
 		bloc(an, "AileBout" .. s[1], v(s[2] * 1.7, 6.4, -3.0), 0.35, 0.8, 1.2, noir, { rot = rot(15) })
 		chaine(an, "Patte" .. s[1], { v(s[2] * 0.6, 5.8, 0), v(s[2] * 0.6, 3.2, -0.2), v(s[2] * 0.6, 0.4, 0.2) }, { 0.4, 0.35, 0.3 }, { 0.4, 0.35, 0.3 }, patte)
 		for i, a in { -30, 0, 30 } do

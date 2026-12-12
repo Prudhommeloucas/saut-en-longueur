@@ -97,6 +97,7 @@ ajouter("Poussin", 1, "Commun", function(an)
 	bloc(an, "QueuePlumes", v(0, 5, -3.6), 2.2, 1.4, 1.6, o, { rot = rot(35) })
 	for _, s in { { "G", -1 }, { "D", 1 } } do
 		bloc(an, "Aile" .. s[1], v(s[2] * 2.85, 4.7, -0.6), 0.9, 2.6, 3.6, o, { rot = rot(-18) })
+		A.plumesRepliees(an, "Plume" .. s[1], s[2], v(s[2] * 2.85, 4.7, -0.6), -18, 0.9, 2.6, 3.6, { j, o }, 2, 3)
 		bloc(an, "AilePointe" .. s[1], v(s[2] * 2.8, 4.1, -2.4), 0.7, 1.4, 1.6, o, { rot = rot(-30) })
 		chaine(
 			an,
