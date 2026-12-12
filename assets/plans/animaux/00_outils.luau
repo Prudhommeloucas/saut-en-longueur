@@ -710,6 +710,17 @@ A.DETAILS_CAS = {
 	-- zone 12
 	EcureuilCaramel = { plus = { "Noisette" } },
 	DragonReglisse = { plus = { "AileBonbon", "QueueBonbon" } },
+	GolemPieceMontee = { plus = { "Coulure", "Vermicelle", "Flamme", "Meche", "BougieBande", "CeriseQueue" } },
+	-- zone 13 : les cristaux sont lisses
+	TaupeDeQuartz = { plus = { "Cristal", "NezEtoile" } },
+	HerissonCristal = { plus = { "Cristal" } },
+	LezardAmethyste = { plus = { "Cristal" } },
+	TortueGeode = { plus = { "Cristal", "Geode" } },
+	ChauveSourisPrisme = { plus = { "Veine" } },
+	BelierAmethyste = { plus = { "Paillette" } },
+	CerfDeCristal = { plus = { "Cristal" } },
+	LionPrisme = { plus = { "Cristal" } },
+	HydreDeCristal = { plus = { "Cristal", "Geode" } },
 }
 
 local function commencePar(base, liste)

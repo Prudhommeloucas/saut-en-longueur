@@ -2,6 +2,7 @@
 -- Animaux de la zone 12 (Bonbons), anatomie naturelle, même style que zone_11.luau (T-410, 2026-12-12). Après
 -- 00_outils.luau. Remplace les modèles de la zone 12 dans ReplicatedStorage.Assets.Animaux (ou range-les dans
 -- _G.AnimVers). Pas de socle (D-47), pas de Neon (D-49), détails lisses (D-51), rien autour (D-52).
+-- Secret : Golem pièce montée (choix de Claude, D-55, à la place de l'Hippo glace).
 -- Rang 8 : Dragon réglisse (choix de KHALDI, à la place du Dragon chocolat), qui ne doit pas ressembler au Dragon de
 -- lave de la zone 4 : assis, trapu, ailes en roues de réglisse, queue enroulée au sol. Repère : x = côté, y = hauteur,
 -- f = avant. Idées de départ : assets/plans/animaux_z12.luau.
@@ -489,6 +490,63 @@ ajouter("DragonReglisse", 8, "Mythique", function(an)
 		dans(an, "Pupille" .. s[1], T, s[2] * 1.15, 0.45, 2.01, 0.6, 0.8, 0.1, A.NOIR, { cube = true })
 		dans(an, "Reflet" .. s[1], T, s[2] * 1.02, 0.66, 2.08, 0.22, 0.22, 0.06, A.BLANC, { cube = true })
 	end
+end)
+
+-- 9. Golem pièce montée (Secret, choix de Claude, D-55) : un géant en gâteau d'anniversaire. Jambes en piles de
+-- macarons, ventre en génoise rose nappée de glaçage qui coule, bras en gaufrettes roulées, poings de guimauve, tête en
+-- petit gâteau surmontée de trois bougies allumées et d'une cerise
+ajouter("GolemPieceMontee", 0, "Secret", function(an)
+	local choco, rose, creme, citron, gaufre, guimauve = c("#6A3A22"), c("#F6B8C8"), c("#FFF8F0"), c("#FFE8A0"), c("#E8C890"), c("#FFF0F4")
+	local macarons = { c("#FF9AC0"), c("#9AE8C0"), c("#FFE070") }
+	local vermicelles = { c("#FF4A6A"), c("#4AB8FF"), c("#FFD83A"), c("#6AD86A"), c("#B07AFF") }
+	for _, s in COTES do
+		for k = 1, 3 do
+			bloc(an, "Macaron" .. s[1] .. k, v(s[2] * 1.8, 0.45 + (k - 1) * 1.2, 0.2), 2.6, 0.9, 2.6, macarons[k])
+			if k < 3 then
+				bloc(an, "Garniture" .. s[1] .. k, v(s[2] * 1.8, 1.05 + (k - 1) * 1.2, 0.2), 2.3, 0.4, 2.3, creme)
+			end
+		end
+		-- bras en gaufrette roulée, poing de guimauve
+		chaine(an, "Bras" .. s[1], { v(s[2] * 3.6, 9.0, 0), v(s[2] * 4.9, 7.0, 0.6), v(s[2] * 4.7, 5.2, 1.4) }, { 1.3, 1.2, 1.1 }, { 1.3, 1.2, 1.1 }, gaufre)
+		bloc(an, "Main" .. s[1], v(s[2] * 4.7, 4.6, 1.6), 1.8, 1.8, 1.8, guimauve)
+	end
+	bloc(an, "Bassin", v(0, 4.0, 0), 5.6, 1.6, 4.4, choco)
+	bloc(an, "Corps", v(0, 6.6, 0), 7.0, 3.6, 5.6, rose)
+	bloc(an, "Glacage", v(0, 8.55, 0), 7.3, 0.3, 5.9, creme, { cube = true })
+	-- glaçage qui coule sur le devant et les côtés
+	for i, x in { -3.0, -1.8, -0.6, 0.6, 1.8, 3.0 } do
+		bloc(an, "Coulure" .. i, v(x, 8.1 - (i % 3) * 0.3, 2.85), 0.5, 0.9 + (i % 3) * 0.6, 0.2, creme, { cube = true })
+	end
+	for _, s in COTES do
+		for i, f in { -1.6, 0.2, 1.8 } do
+			bloc(an, "CoulureFlanc" .. s[1] .. i, v(s[2] * 3.55, 7.9 - (i % 2) * 0.4, f), 0.2, 1.2 + (i % 2) * 0.8, 0.5, creme, { cube = true })
+		end
+	end
+	for i, t in { { -2.6, -1.8 }, { -1.2, 1.6 }, { 0.4, -0.6 }, { 1.9, 1.9 }, { 2.8, -1.2 }, { -0.4, 2.2 }, { 1.2, -2.2 }, { -2.0, 0.4 } } do
+		bloc(an, "Vermicelle" .. i, v(t[1], 8.75, t[2]), 0.5, 0.12, 0.18, vermicelles[(i - 1) % #vermicelles + 1], { cube = true, rot = rot(0, i * 37) })
+	end
+	bloc(an, "Poitrine", v(0, 9.8, 0), 5.2, 2.2, 4.2, citron)
+	bloc(an, "Ruban", v(0, 9.6, 0), 5.4, 0.5, 4.4, rose, { cube = true })
+	local T = A.repere(v(0, 12.2, 0.2), 0)
+	dans(an, "Tete", T, 0, 0, 0, 3.6, 2.6, 3.2, c("#FFD0DC"))
+	dans(an, "GlacageTete", T, 0, 1.45, 0, 3.7, 0.3, 3.3, creme, { cube = true })
+	dans(an, "Bouche", T, 0, -0.6, 1.62, 1.4, 0.2, 0.1, choco, { cube = true })
+	for _, s in COTES do
+		dans(an, "Bouche" .. s[1], T, s[2] * 0.8, -0.45, 1.62, 0.4, 0.2, 0.1, choco, { cube = true, rot = rot(0, 0, s[2] * 30) })
+		dans(an, "CoulureTete" .. s[1], T, s[2] * 1.2, 0.95, 1.65, 0.45, 0.8, 0.12, creme, { cube = true })
+	end
+	A.yeux(an, T, 0.8, 0.2, 1.75, 0.6)
+	-- trois bougies rayées et leurs flammes, une cerise au milieu
+	for i, x in { -1.1, 0, 1.1 } do
+		local f = i == 2 and -0.8 or 0.5
+		dans(an, "Bougie" .. i, T, x, 2.4, f, 0.45, 1.8, 0.45, i == 2 and c("#7AC8FF") or c("#FF8AC0"))
+		dans(an, "BougieBande" .. i, T, x, 2.5, f, 0.5, 0.25, 0.5, creme, { cube = true })
+		dans(an, "Meche" .. i, T, x, 3.42, f, 0.1, 0.25, 0.1, choco, { cube = true })
+		dans(an, "Flamme" .. i, T, x, 3.85, f, 0.45, 0.45, 0.45, c("#FFB020"), { cube = true, rot = rot(0, 45, 45) })
+		dans(an, "FlammeCoeur" .. i, T, x, 4.2, f, 0.22, 0.4, 0.22, c("#FFE860"), { cube = true })
+	end
+	dans(an, "Cerise", T, 0, 2.05, 0.6, 0.9, 0.9, 0.9, c("#D8203A"))
+	dans(an, "CeriseQueue", T, 0.15, 2.75, 0.55, 0.12, 0.6, 0.12, c("#5A7A2A"), { cube = true, rot = rot(0, 0, -20) })
 end)
 
 if _G.AnimVers then
