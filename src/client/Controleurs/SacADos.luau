@@ -256,7 +256,7 @@ end
 
 function SacADos.demarrer()
 	local ecran = Interface.ecran("BarreSacADos")
-	local barre = ecran:WaitForChild("Barre")
+	local barre = ecran:WaitForChild("Barre") :: Frame
 	for i = 1, 10 do
 		local bouton = barre:WaitForChild("Case" .. i) :: ImageButton
 		local touche = bouton:FindFirstChild("Touche")
@@ -280,7 +280,19 @@ function SacADos.demarrer()
 			prendre(i)
 		end)
 	end
-	aide = etiquette(barre, "Aide", -0.75, 0.6, Color3.new(1, 1, 1))
+	-- L'aide est hors de la Barre : son UIListLayout la compterait comme une case et décalerait les autres
+	local cadreAide = Instance.new("Frame")
+	cadreAide.Name = "AideSac"
+	cadreAide.BackgroundTransparency = 1
+	cadreAide.AnchorPoint = barre.AnchorPoint
+	cadreAide.Position = barre.Position
+	cadreAide.Size = barre.Size
+	cadreAide.Parent = ecran
+	local echelle = Instance.new("UIScale")
+	echelle.Name = "Echelle"
+	echelle.Parent = cadreAide
+	Interface.suivreEchelle(echelle)
+	aide = etiquette(cadreAide, "Aide", -0.75, 0.6, Color3.new(1, 1, 1))
 	aide.Visible = false
 	cercle = Instance.new("CylinderHandleAdornment")
 	cercle.Name = "CerclePose"
