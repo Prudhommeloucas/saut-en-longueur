@@ -45,7 +45,7 @@ ajouter("Marmotte", 1, "Commun", function(an)
 	A.yeux(an, T, 1.0, 0.35, 1.5, 0.55)
 end)
 
--- 2. Lagopède (Commun) : plumage d'hiver tout blanc, des myrtilles dans la neige
+-- 2. Lagopède (Commun) : plumage d'hiver tout blanc, sourcils rouges
 ajouter("Lagopede", 2, "Commun", function(an)
 	local blanc, gris, noir, rouge = c("#F4F4F0"), c("#D0D0CC"), c("#22222A"), c("#E03A2A")
 	bloc(an, "Corps", v(0, 3.2, -0.2), 3.6, 3.2, 4.4, blanc)
@@ -63,11 +63,6 @@ ajouter("Lagopede", 2, "Commun", function(an)
 		dans(an, "Sourcil" .. s[1], T, s[2] * 1.05, 0.55, 0.5, 0.3, 0.3, 0.8, rouge, { cube = true })
 	end
 	A.yeux(an, T, 1.05, 0.1, 0.8, 0.4)
-	-- myrtilles sur une feuille, contre la patte gauche
-	bloc(an, "MyrtilleFeuille", v(-1.6, 0.1, 1.9), 1.4, 0.2, 1.0, c("#5A8A3A"), { cube = true })
-	for i, m in { { -1.8, 1.7, 0.6 }, { -1.3, 2.1, 0.55 }, { -2.0, 2.2, 0.5 } } do
-		bloc(an, "Myrtille" .. i, v(m[1], 0.45, m[2]), m[3], m[3], m[3], c("#3A4A9A"), { cube = true })
-	end
 end)
 
 -- 3. Chamois (Peu commun) : face blanche rayée de noir, un flocon sur la corne

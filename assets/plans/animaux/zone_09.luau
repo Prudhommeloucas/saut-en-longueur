@@ -95,9 +95,9 @@ ajouter("MonstreDeGila", 3, "PeuCommun", function(an)
 	A.yeux(an, T, 1.35, 0.4, 1.9, 0.45)
 end)
 
--- 4. Coyote (Peu commun) : un virevoltant roule contre sa patte
+-- 4. Coyote (Peu commun) : le chien sauvage du désert, grandes oreilles et queue touffue
 ajouter("Coyote", 4, "PeuCommun", function(an)
-	local fauve, clair, sombre, paille = c("#B89A72"), c("#E8DCC4"), c("#5A4A3A"), c("#B89060")
+	local fauve, clair, sombre = c("#B89A72"), c("#E8DCC4"), c("#5A4A3A")
 	bloc(an, "Corps", v(0, 7.0, -0.4), 3.6, 3.4, 8.0, fauve)
 	bloc(an, "Poitrine", v(0, 6.8, 3.2), 3.4, 4.0, 2.4, fauve)
 	bloc(an, "Plastron", v(0, 6.4, 4.5), 2.4, 2.8, 0.4, clair)
@@ -117,12 +117,6 @@ ajouter("Coyote", 4, "PeuCommun", function(an)
 		dans(an, "OreilleInt" .. s[1], T, s[2] * 0.9, 1.8, -0.18, 0.5, 1.2, 0.1, clair, { cube = true })
 	end
 	A.yeux(an, T, 0.9, 0.5, 1.4, 0.5)
-	-- virevoltant : une boule de brindilles sèches
-	local o = v(-2.85, 1.3, 3.5)
-	bloc(an, "Virevoltant", o, 2.6, 2.6, 2.6, paille)
-	for i, r in { { 0, 30, 45 }, { 45, 0, -30 }, { -30, 60, 0 }, { 60, -45, 20 } } do
-		bloc(an, "Brindille" .. i, o, 3.6, 0.3, 0.3, c("#8A6A40"), { cube = true, rot = rot(r[1], r[2], r[3]) })
-	end
 end)
 
 -- 5. Mouflon canadien (Rare) : grandes cornes enroulées, un brin d'herbe à la bouche
@@ -153,9 +147,9 @@ ajouter("MouflonCanadien", 5, "Rare", function(an)
 	A.segment(an, "Herbe", p(T, -1.2, -1.0, 2.45), p(T, 1.4, -0.9, 2.5), 0.25, 0.25, c("#8AA05A"))
 end)
 
--- 6. Vautour (Rare) : voûté, collerette blanche, un vieil os sous la patte
+-- 6. Vautour (Rare) : voûté, collerette blanche et tête nue
 ajouter("Vautour", 6, "Rare", function(an)
-	local plume, col, tete, bec, patte, os = c("#3A3230"), c("#E8E0D4"), c("#D07A6A"), c("#E8D8B0"), c("#B8AEA4"), c("#EEE6D2")
+	local plume, col, tete, bec, patte = c("#3A3230"), c("#E8E0D4"), c("#D07A6A"), c("#E8D8B0"), c("#B8AEA4")
 	bloc(an, "Corps", v(0, 5.6, -0.4), 4.4, 5.6, 4.4, plume, { rot = rot(-20) })
 	for _, s in COTES do
 		bloc(an, "Aile" .. s[1], v(s[2] * 2.35, 5.4, -0.8), 0.5, 5.0, 4.2, plume, { rot = rot(-20) })
@@ -170,15 +164,11 @@ ajouter("Vautour", 6, "Rare", function(an)
 	dans(an, "Tete", T, 0, 0, 0, 2.0, 1.8, 2.2, tete)
 	chaine(an, "Bec", { p(T, 0, 0, 1.0), p(T, 0, -0.1, 1.8), p(T, 0, -0.7, 2.2) }, { 0.8, 0.6, 0.4 }, { 1.0, 0.8, 0.4 }, bec)
 	A.yeux(an, T, 1.0, 0.3, 0.6, 0.45)
-	bloc(an, "Os", v(2.2, 0.25, 0.9), 2.0, 0.5, 0.5, os)
-	for i, f in { 0.72, 1.08 } do
-		bloc(an, "OsBout" .. i, v(3.25, 0.3, f), 0.5, 0.6, 0.4, os, { cube = true })
-	end
 end)
 
--- 7. Bison (Épique) : la tête basse, la bosse et la crinière, un nuage de poussière aux sabots
+-- 7. Bison (Épique) : la tête basse, la bosse et la crinière
 ajouter("Bison", 7, "Epique", function(an)
-	local robe, criniere, corne, sombre, poussiere = c("#6A4A32"), c("#3E2A1E"), c("#2A2422"), c("#2A2020"), c("#D8C4A0")
+	local robe, criniere, corne, sombre = c("#6A4A32"), c("#3E2A1E"), c("#2A2422"), c("#2A2020")
 	bloc(an, "Corps", v(0, 9.4, 1.0), 6.4, 6.2, 6.0, criniere)
 	bloc(an, "Croupe", v(0, 8.0, -3.0), 5.4, 5.0, 6.0, robe)
 	bloc(an, "Bosse", v(0, 12.2, 1.0), 5.0, 2.4, 4.6, criniere, { rot = rot(12) })
@@ -186,8 +176,6 @@ ajouter("Bison", 7, "Epique", function(an)
 		A.patteAv(an, "PatteAv" .. s[1], s[2] * 1.8, 6.4, 2.6, criniere, { ep = 1.8, sabot = true, couleurPied = sombre })
 		bloc(an, "Manchon" .. s[1], v(s[2] * 1.8, 5.0, 2.5), 2.2, 2.4, 2.4, criniere)
 		A.patteAr(an, "PatteAr" .. s[1], s[2] * 1.8, 6.6, -4.6, robe, { ep = 1.7, cuisse = 1.4, sabot = true, couleurPied = sombre })
-		bloc(an, "Poussiere" .. s[1], v(s[2] * 2.8, 0.6, -5.4), 1.4, 1.4, 1.4, poussiere)
-		bloc(an, "PoussiereHaut" .. s[1], v(s[2] * 3.4, 1.3, -6.0), 1.0, 1.0, 1.0, poussiere)
 	end
 	chaine(an, "Queue", { v(0, 9.6, -6.0), v(0, 7.0, -6.4) }, { 0.5, 0.5 }, { 0.5, 0.5 }, robe)
 	bloc(an, "QueueTouffe", v(0, 6.6, -6.4), 0.8, 1.2, 0.8, criniere)
@@ -201,10 +189,9 @@ ajouter("Bison", 7, "Epique", function(an)
 	A.yeux(an, T, 1.7, 0.2, 1.2, 0.5)
 end)
 
--- 8. Puma (Mythique) : à côté d'un cactus en fleur
+-- 8. Puma (Mythique) : le grand chat fauve des canyons
 ajouter("Puma", 8, "Mythique", function(an)
 	local fauve, clair, sombre, nez = c("#C49A64"), c("#F0E2C8"), c("#3A2A1E"), c("#C88A7A")
-	local cactus, fleur, coeur = c("#5A9A4A"), c("#F07AA8"), c("#FFD23A")
 	bloc(an, "Corps", v(0, 8.6, -0.4), 4.6, 4.2, 11.0, fauve)
 	bloc(an, "Poitrine", v(0, 8.4, 4.8), 4.2, 4.6, 2.4, fauve)
 	bloc(an, "Ventre", v(0, 6.45, 0), 3.6, 0.4, 9.0, clair)
@@ -226,13 +213,6 @@ ajouter("Puma", 8, "Mythique", function(an)
 		dans(an, "OreilleInt" .. s[1], T, s[2] * 1.4, 1.85, -0.35, 0.6, 0.5, 0.1, clair, { cube = true })
 	end
 	A.yeux(an, T, 1.1, 0.55, 1.9, 0.65)
-	-- cactus en fleur contre la patte avant droite
-	bloc(an, "Cactus", v(3.05, 2.2, 5.0), 1.6, 4.4, 1.6, cactus)
-	bloc(an, "CactusBras", v(4.2, 2.2, 5.0), 1.0, 0.8, 0.8, cactus)
-	bloc(an, "CactusBrasHaut", v(4.4, 3.2, 5.0), 0.8, 1.6, 0.8, cactus)
-	bloc(an, "Fleur", v(3.05, 4.55, 5.0), 1.2, 0.4, 1.2, fleur)
-	bloc(an, "FleurCoeur", v(3.05, 4.8, 5.0), 0.5, 0.2, 0.5, coeur, { cube = true })
-	bloc(an, "FleurBras", v(4.4, 4.15, 5.0), 0.9, 0.3, 0.9, fleur)
 end)
 
 -- 9. Aigle royal doré (Secret) : la légende dorée des falaises, ailes grandes ouvertes, couronne d'or

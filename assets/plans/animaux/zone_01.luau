@@ -89,7 +89,7 @@ local function lapinAssis(an, C)
 	return T
 end
 
--- 1. Poussin (Commun) : à peine sorti de sa coquille, qui traîne à côté de lui
+-- 1. Poussin (Commun) : à peine sorti de l'œuf (coquille posée au sol retirée : rien autour des animaux, ils sont animés)
 ajouter("Poussin", 1, "Commun", function(an)
 	local j, o, bec = c("#FFD84A"), c("#F2B92E"), c("#FF9A3C")
 	bloc(an, "Corps", v(0, 4.4, -0.2), 5.6, 5, 6.6, j, { rot = rot(14) })
@@ -127,18 +127,6 @@ ajouter("Poussin", 1, "Commun", function(an)
 	dans(an, "Duvet", T, 0, 2.15, -0.2, 0.5, 0.9, 0.5, j, { rot = rot(-15), cube = true })
 	dans(an, "Duvet2", T, 0.35, 2.05, -0.6, 0.4, 0.7, 0.4, o, { rot = rot(-25, 0, 20), cube = true })
 	A.yeux(an, T, 1.95, 0.45, 1.25, 0.8)
-	-- Coquille cassée, posée à côté (coupe en cubes, bord dentelé)
-	local cq, ombre = c("#FFF8E7"), c("#EBDCC3")
-	local O = v(-3.6, 0, -1.0)
-	bloc(an, "Coquille", O + v(0, 0.55, 0), 2.9, 1.1, 2.9, cq)
-	bloc(an, "CoquilleBordG", O + v(-1.55, 1.25, 0), 0.32, 1.5, 2.6, cq, { cube = true })
-	bloc(an, "CoquilleBordD", O + v(1.55, 1.05, 0), 0.32, 1.1, 2.6, cq, { cube = true })
-	bloc(an, "CoquilleBordAv", O + v(0, 1.15, 1.55), 2.6, 1.3, 0.32, cq, { cube = true })
-	bloc(an, "CoquilleBordAr", O + v(0, 1.4, -1.55), 2.6, 1.8, 0.32, cq, { cube = true })
-	bloc(an, "CoquilleDent1", O + v(-0.6, 2.45, -1.55), 0.7, 0.6, 0.3, cq, { cube = true })
-	bloc(an, "CoquilleDent2", O + v(-1.55, 2.15, 0.6), 0.3, 0.5, 0.7, cq, { cube = true })
-	bloc(an, "CoquilleTache", O + v(1.72, 0.9, -0.4), 0.06, 0.4, 0.5, ombre, { cube = true })
-	bloc(an, "CoquilleEclat", v(-3.0, 0.12, 0.6), 0.7, 0.24, 0.5, cq, { cube = true, rot = rot(0, 30) })
 end)
 
 -- 2. Lapin (Commun) : ne lâche jamais sa carotte

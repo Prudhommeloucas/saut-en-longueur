@@ -4,7 +4,7 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 
 | Identifiant | Emplacement dans la place | Nombre de Parts | Planche ([[Claude Design]]) | État |
 | --- | --- | --- | --- | --- |
-| `Poussin` | `ReplicatedStorage.Assets.Animaux.Poussin` | 53 | Animaux de la zone 1 | en cours |
+| `Poussin` | `ReplicatedStorage.Assets.Animaux.Poussin` | 42 | Animaux de la zone 1 | en cours |
 | `Lapin` | `ReplicatedStorage.Assets.Animaux.Lapin` | 48 | Animaux de la zone 1 | en cours |
 | `Mouton` | `ReplicatedStorage.Assets.Animaux.Mouton` | 98 | Animaux de la zone 1 | en cours |
 | `Cochon` | `ReplicatedStorage.Assets.Animaux.Cochon` | 103 | Animaux de la zone 1 | en cours |
@@ -68,7 +68,7 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Tigre` | `ReplicatedStorage.Assets.Animaux.Tigre` | 189 | Animaux de la zone 7 | en cours |
 | `JaguarNoir` | `ReplicatedStorage.Assets.Animaux.JaguarNoir` | 96 | Animaux de la zone 7 | en cours |
 | `Libellule` | `ReplicatedStorage.Assets.Animaux.Libellule` | 45 | Animaux de la zone 8 | en cours |
-| `Crapaud` | `ReplicatedStorage.Assets.Animaux.Crapaud` | 67 | Animaux de la zone 8 | en cours |
+| `Crapaud` | `ReplicatedStorage.Assets.Animaux.Crapaud` | 56 | Animaux de la zone 8 | en cours |
 | `TortueDesMarais` | `ReplicatedStorage.Assets.Animaux.TortueDesMarais` | 75 | Animaux de la zone 8 | en cours |
 | `CanardColvert` | `ReplicatedStorage.Assets.Animaux.CanardColvert` | 54 | Animaux de la zone 8 | en cours |
 | `Castor` | `ReplicatedStorage.Assets.Animaux.Castor` | 71 | Animaux de la zone 8 | en cours |
@@ -79,21 +79,21 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `ChienDePrairie` | `ReplicatedStorage.Assets.Animaux.ChienDePrairie` | 42 | Animaux de la zone 9 | en cours |
 | `LapinQueueBlanche` | `ReplicatedStorage.Assets.Animaux.LapinQueueBlanche` | 47 | Animaux de la zone 9 | en cours |
 | `MonstreDeGila` | `ReplicatedStorage.Assets.Animaux.MonstreDeGila` | 104 | Animaux de la zone 9 | en cours |
-| `Coyote` | `ReplicatedStorage.Assets.Animaux.Coyote` | 103 | Animaux de la zone 9 | en cours |
+| `Coyote` | `ReplicatedStorage.Assets.Animaux.Coyote` | 95 | Animaux de la zone 9 | en cours |
 | `MouflonCanadien` | `ReplicatedStorage.Assets.Animaux.MouflonCanadien` | 141 | Animaux de la zone 9 | en cours |
-| `Vautour` | `ReplicatedStorage.Assets.Animaux.Vautour` | 61 | Animaux de la zone 9 | en cours |
-| `Bison` | `ReplicatedStorage.Assets.Animaux.Bison` | 132 | Animaux de la zone 9 | en cours |
-| `Puma` | `ReplicatedStorage.Assets.Animaux.Puma` | 135 | Animaux de la zone 9 | en cours |
+| `Vautour` | `ReplicatedStorage.Assets.Animaux.Vautour` | 55 | Animaux de la zone 9 | en cours |
+| `Bison` | `ReplicatedStorage.Assets.Animaux.Bison` | 116 | Animaux de la zone 9 | en cours |
+| `Puma` | `ReplicatedStorage.Assets.Animaux.Puma` | 116 | Animaux de la zone 9 | en cours |
 | `AigleRoyalDore` | `ReplicatedStorage.Assets.Animaux.AigleRoyalDore` | 118 | Animaux de la zone 9 | en cours |
-| `Marmotte` | `ReplicatedStorage.Assets.Animaux.Marmotte` | 23 | Animaux de la zone 10 | en cours |
-| `Lagopede` | `ReplicatedStorage.Assets.Animaux.Lagopede` | 20 | Animaux de la zone 10 | en cours |
-| `Chamois` | `ReplicatedStorage.Assets.Animaux.Chamois` | 33 | Animaux de la zone 10 | en cours |
-| `Bouquetin` | `ReplicatedStorage.Assets.Animaux.Bouquetin` | 37 | Animaux de la zone 10 | en cours |
-| `GypaeteBarbu` | `ReplicatedStorage.Assets.Animaux.GypaeteBarbu` | 22 | Animaux de la zone 10 | en cours |
-| `LynxBoreal` | `ReplicatedStorage.Assets.Animaux.LynxBoreal` | 43 | Animaux de la zone 10 | en cours |
-| `OursNoir` | `ReplicatedStorage.Assets.Animaux.OursNoir` | 30 | Animaux de la zone 10 | en cours |
-| `LeopardDesNeiges` | `ReplicatedStorage.Assets.Animaux.LeopardDesNeiges` | 45 | Animaux de la zone 10 | en cours |
-| `LoupArgente` | `ReplicatedStorage.Assets.Animaux.LoupArgente` | 35 | Animaux de la zone 10 | en cours |
+| `Marmotte` | `ReplicatedStorage.Assets.Animaux.Marmotte` | 47 | Animaux de la zone 10 | en cours |
+| `Lagopede` | `ReplicatedStorage.Assets.Animaux.Lagopede` | 44 | Animaux de la zone 10 | en cours |
+| `Chamois` | `ReplicatedStorage.Assets.Animaux.Chamois` | 74 | Animaux de la zone 10 | en cours |
+| `Bouquetin` | `ReplicatedStorage.Assets.Animaux.Bouquetin` | 130 | Animaux de la zone 10 | en cours |
+| `GypaeteBarbu` | `ReplicatedStorage.Assets.Animaux.GypaeteBarbu` | 51 | Animaux de la zone 10 | en cours |
+| `LynxBoreal` | `ReplicatedStorage.Assets.Animaux.LynxBoreal` | 122 | Animaux de la zone 10 | en cours |
+| `OursNoir` | `ReplicatedStorage.Assets.Animaux.OursNoir` | 70 | Animaux de la zone 10 | en cours |
+| `LeopardDesNeiges` | `ReplicatedStorage.Assets.Animaux.LeopardDesNeiges` | 148 | Animaux de la zone 10 | en cours |
+| `LoupArgente` | `ReplicatedStorage.Assets.Animaux.LoupArgente` | 98 | Animaux de la zone 10 | en cours |
 | `Colombe` | `ReplicatedStorage.Assets.Animaux.Colombe` | 22 | Animaux de la zone 11 | en cours |
 | `AgneauNuage` | `ReplicatedStorage.Assets.Animaux.AgneauNuage` | 29 | Animaux de la zone 11 | en cours |
 | `PapillonCeleste` | `ReplicatedStorage.Assets.Animaux.PapillonCeleste` | 26 | Animaux de la zone 11 | en cours |

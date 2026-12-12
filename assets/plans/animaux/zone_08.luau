@@ -100,7 +100,7 @@ ajouter("Libellule", 1, "Commun", function(an)
 	end
 end)
 
--- 2. Crapaud (Commun) : verruqueux, assis contre son champignon
+-- 2. Crapaud (Commun) : verruqueux, bien assis
 ajouter("Crapaud", 2, "Commun", function(an)
 	local brun, fonce, ventre, verrue = c("#8A6A42"), c("#6A4E30"), c("#D8C8A0"), c("#A0804E")
 	local pied, chapeau = c("#F2EAD8"), c("#A0623A")
@@ -125,12 +125,6 @@ ajouter("Crapaud", 2, "Commun", function(an)
 		dans(an, "Bosse" .. s[1], T, s[2] * 1.5, 1.3, 0.4, 1.4, 1.0, 1.4, brun)
 	end
 	A.yeux(an, T, 1.5, 1.4, 1.2, 0.75)
-	-- champignon posé contre le pied gauche
-	bloc(an, "ChampiPied", v(-4.0, 1.2, 1.0), 0.9, 2.4, 0.9, pied)
-	bloc(an, "ChampiChapeau", v(-4.0, 2.7, 1.0), 2.8, 0.9, 2.8, chapeau)
-	for i, d in { { -0.7, -0.5 }, { 0.6, 0.6 }, { 0.5, -0.7 } } do
-		bloc(an, "ChampiPoint" .. i, v(-4.0 + d[1], 3.17, 1.0 + d[2]), 0.45, 0.15, 0.45, pied, { cube = true })
-	end
 end)
 
 -- 3. Tortue des marais (Peu commun) : un nénuphar en fleur sur la carapace

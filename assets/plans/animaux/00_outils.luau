@@ -576,6 +576,8 @@ end
 -- un détail si son nom contient un des mots de A.DETAILS, sauf exception de l'animal (moins), ou commence par un nom
 -- ajouté pour lui (plus). Liste revue animal par animal sur les zones 1 à 9. Une pièce et ses blocs d'arrondi
 -- (_X, _Z, _R) forment une unité. Sert aussi à repasser un modèle déjà posé.
+-- Rien autour des animaux (demande de KHALDI, 2026-12-12) : ils sont animés dans l'enclos, donc aucun objet posé au sol à
+-- côté d'eux ; seul ce qu'ils portent ou tiennent contre eux reste (collier, fleur à l'oreille, objet dans les pattes).
 A.DETAILS = {
 	"Oeil", "Reflet", "Iris", "Pupille", "Sourcil", "Cil", "Larme", "Joue", "Nez", "Narine", "Bouche", "Langue",
 	"Dent", "Croc", "Moustache", "Griffe", "Ongle", "Coussinet", "Raie", "Rayure", "Tache", "Bande", "Rosette",
@@ -590,7 +592,6 @@ A.DETAILS_CAS = {
 	Lapin = { plus = { "Fanes" } },
 	LapinCornu = { plus = { "Lune" } },
 	Mouton = { plus = { "Fleur" } },
-	Poussin = { moins = { "CoquilleDent" } },
 	Vache = { plus = { "ClocheBattant", "Trayon" } },
 	-- zone 2
 	Caracal = { plus = { "Medaille" } },
@@ -639,12 +640,10 @@ A.DETAILS_CAS = {
 	-- zone 8
 	CanardColvert = { plus = { "Miroir", "Lentille" } },
 	Castor = { plus = { "Ecaille" } },
-	Crapaud = { plus = { "ChampiPoint" } },
 	Libellule = { plus = { "Anneau" } },
 	TortueDesMarais = { plus = { "Point", "Petale" } },
 	-- zone 10
 	Marmotte = { plus = { "Edel" } },
-	Lagopede = { plus = { "Myrtille" } },
 	Chamois = { plus = { "Flocon" } },
 	Bouquetin = { plus = { "CorneNoeud" } },
 	GypaeteBarbu = { plus = { "Masque", "Barbe" } },
