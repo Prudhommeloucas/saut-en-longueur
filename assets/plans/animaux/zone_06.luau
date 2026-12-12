@@ -65,15 +65,15 @@ ajouter("Suricate", 1, "Commun", function(an)
 	bloc(an, "Corps", v(0, 5.2, 0), 3.0, 5.6, 2.8, sable)
 	bloc(an, "Ventre", v(0, 4.8, 1.2), 2.2, 4.4, 0.8, creme)
 	for _, s in COTES do
-		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.2, 2.2, -0.2), 1.2, 2.6, 2.2, sable)
+		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.2, 2.0, -0.2), 1.2, 3.0, 2.2, sable)
 		bloc(an, "Pied" .. s[1], v(s[2] * 1.2, 0.3, 0.6), 1.0, 0.6, 2.0, fonce)
 		chaine(an, "Bras" .. s[1], { v(s[2] * 1.1, 6.8, 1.0), v(s[2] * 0.7, 5.8, 2.0) }, { 0.6, 0.5 }, { 0.6, 0.5 }, sable)
 	end
 	-- scarabée vert brillant tenu contre le ventre
 	bloc(an, "Scarabee", v(0, 5.4, 2.1), 1.2, 0.9, 0.8, c("#2E8A5A"))
 	bloc(an, "ScarabeeTete", v(0, 6.0, 2.1), 0.6, 0.4, 0.5, c("#1E4A3A"), { cube = true })
-	chaine(an, "Queue", { v(0, 2.6, -1.4), v(0, 1.0, -3.2), v(0, 0.4, -5.0) }, { 0.9, 0.7, 0.4 }, { 0.9, 0.7, 0.4 }, sable)
-	bloc(an, "QueueBout", v(0, 0.3, -5.4), 0.4, 0.5, 0.6, fonce, { cube = true })
+	chaine(an, "Queue", { v(0, 2.6, -0.8), v(0, 1.0, -3.2), v(0, 0.4, -5.0) }, { 0.9, 0.7, 0.4 }, { 0.9, 0.7, 0.4 }, sable)
+	bloc(an, "QueueBout", v(0, 0.3, -5.2), 0.4, 0.5, 0.6, fonce, { cube = true })
 	chaine(an, "Cou", { v(0, 7.6, 0.2), v(0, 8.6, 0.4) }, { 2.0, 1.8 }, { 2.0, 1.8 }, sable)
 	local T = A.repere(v(0, 9.6, 0.6), -4)
 	dans(an, "Tete", T, 0, 0, 0, 2.6, 2.4, 2.4, sable)
@@ -161,8 +161,8 @@ ajouter("Zebre", 4, "PeuCommun", function(an)
 	bloc(an, "Corps", v(0, 9.6, -0.4), 5.4, 5.2, 11.0, blanc)
 	bloc(an, "Poitrine", v(0, 9.4, 4.4), 5.0, 5.6, 2.6, blanc)
 	-- rayures : bandes verticales sur le flanc, horizontales sur les pattes
-	for i = 1, 6 do
-		local f = 4.6 - i * 1.8
+	for i = 1, 5 do
+		local f = 4.4 - i * 1.8
 		for _, s in COTES do
 			bloc(an, "Rayure" .. s[1] .. i, v(s[2] * 2.75, 9.6, f), 0.2, 4.8, 0.7, noir, { cube = true, rot = rot(i <= 2 and 0 or -12) })
 		end
@@ -188,14 +188,14 @@ ajouter("Zebre", 4, "PeuCommun", function(an)
 	chaine(an, "Museau", { p(T, 0, -0.4, 1.4), p(T, 0, -0.8, 4.0) }, { 2.4, 2.0 }, { 2.2, 1.8 }, blanc)
 	dans(an, "Bout", T, 0, -0.9, 4.15, 2.0, 1.6, 0.6, noir)
 	for i = 1, 2 do
-		dans(an, "RayureTete" .. i, T, 0, 1.55, -0.6 + i * 1.0, 2.6, 0.15, 0.4, noir, { cube = true })
+		dans(an, "RayureTete" .. i, T, 0, 1.45, -0.8 + i * 0.9, 2.6, 0.15, 0.4, noir, { cube = true })
 	end
 	for _, s in COTES do
 		dans(an, "Oreille" .. s[1], T, s[2] * 1.0, 2.2, -0.6, 0.8, 1.8, 0.6, blanc, { rot = rot(0, 0, -s[2] * 12) })
 	end
 	A.yeux(an, T, 1.4, 0.5, 1.2, 0.65)
 	-- le pique-bœuf posé sur le dos
-	local o = v(0.8, 12.6, -1.6)
+	local o = v(0.8, 11.9, -1.6)
 	bloc(an, "OiseauCorps", o + v(0, 0.6, 0), 0.9, 0.9, 1.4, c("#7A5A3A"))
 	bloc(an, "OiseauTete", o + v(0, 1.2, 0.8), 0.7, 0.7, 0.7, c("#7A5A3A"))
 	bloc(an, "OiseauBec", o + v(0, 1.1, 1.3), 0.3, 0.3, 0.5, c("#FF4A2A"), { cube = true })
@@ -217,16 +217,16 @@ ajouter("Rhinoceros", 5, "Rare", function(an)
 		end
 	end
 	chaine(an, "Queue", { v(0, 10.0, -7.0), v(0, 7.6, -7.4) }, { 0.4, 0.3 }, { 0.4, 0.3 }, gris)
-	bloc(an, "QueueTouffe", v(0, 7.0, -7.4), 0.6, 0.8, 0.6, fonce, { cube = true })
+	bloc(an, "QueueTouffe", v(0, 7.4, -7.4), 0.6, 0.8, 0.6, fonce, { cube = true })
 	local T = A.repere(v(0, 8.6, 7.6), -12)
 	dans(an, "Tete", T, 0, 0, 0, 4.6, 4.4, 5.4, gris)
 	dans(an, "Museau", T, 0, -0.6, 3.6, 4.0, 3.6, 2.0, gris)
 	dans(an, "Levre", T, 0, -2.0, 4.4, 2.6, 1.0, 1.0, fonce)
 	-- deux cornes : la grande sur le nez, la petite derrière
-	chaine(an, "Corne", { p(T, 0, 1.6, 3.6), p(T, 0, 3.4, 4.4), p(T, 0, 5.4, 4.2) }, { 2.0, 1.4, 0.5 }, { 2.0, 1.4, 0.5 }, corne)
-	chaine(an, "Corne2", { p(T, 0, 2.2, 1.4), p(T, 0, 3.6, 1.4) }, { 1.4, 0.6 }, { 1.4, 0.6 }, corne)
+	chaine(an, "Corne", { p(T, 0, 0.8, 3.6), p(T, 0, 3.4, 4.4), p(T, 0, 5.4, 4.2) }, { 2.0, 1.4, 0.5 }, { 2.0, 1.4, 0.5 }, corne)
+	chaine(an, "Corne2", { p(T, 0, 1.6, 1.4), p(T, 0, 3.6, 1.4) }, { 1.4, 0.6 }, { 1.4, 0.6 }, corne)
 	for _, s in COTES do
-		chaine(an, "Oreille" .. s[1], { p(T, s[2] * 1.8, 2.0, -2.0), p(T, s[2] * 2.4, 3.8, -2.4) }, { 1.2, 0.8 }, { 0.6, 0.5 }, gris)
+		chaine(an, "Oreille" .. s[1], { p(T, s[2] * 1.8, 1.4, -2.0), p(T, s[2] * 2.4, 3.8, -2.4) }, { 1.2, 0.8 }, { 0.6, 0.5 }, gris)
 	end
 	A.yeux(an, T, 2.2, 0.6, 1.6, 0.6)
 	-- touffe d'herbe sèche au coin des lèvres
@@ -285,7 +285,7 @@ ajouter("Girafe", 7, "Epique", function(an)
 		A.patteAv(an, "PatteAv" .. s[1], s[2] * 1.7, 14.0, 3.0, fond, { ep = 1.2, pied = 1.0, couleurPied = fonce, sabot = true })
 		A.patteAr(an, "PatteAr" .. s[1], s[2] * 1.8, 13.6, -3.6, fond, { ep = 1.3, cuisse = 1.6, pied = 1.0, couleurPied = fonce, sabot = true })
 		-- taches en plaques sur le flanc
-		for i, t in { { 17.0, 2.4 }, { 15.0, 0.6 }, { 16.6, -1.4 }, { 14.4, -2.8 }, { 17.4, -3.4 } } do
+		for i, t in { { 17.0, 2.4 }, { 15.0, 0.6 }, { 16.6, -1.4 }, { 14.4, -2.8 }, { 16.0, -3.0 } } do
 			bloc(an, "Tache" .. s[1] .. i, v(s[2] * 2.85, t[1], t[2]), 0.2, 1.4, 1.6, tache, { cube = true, rot = rot(12) })
 		end
 	end
@@ -336,11 +336,13 @@ ajouter("Elephant", 8, "Mythique", function(an)
 	for i = 1, 3 do
 		bloc(an, "PliTrompe" .. i, tr[i + 1] + v(0, 0, 0.1), 2.6 - i * 0.3, 0.3, 2.6 - i * 0.3, C.ombre, { cube = true })
 	end
+	-- la douche : un jet relié au bout de la trompe, qui retombe en gerbe de gouttes collées les unes aux autres
 	local eau, eauC = c("#5AB8FF"), c("#BFE8FF")
-	for i = 1, 7 do
-		local a = math.rad(-60 + i * 15)
-		local o = bout + v(math.sin(a) * (1.0 + i * 0.3), 1.2 + (i % 3) * 0.6, -1.2 - i * 0.5)
-		bloc(an, "Goutte" .. i, o, 0.7, 1.0, 0.7, i % 2 == 0 and eau or eauC, { cube = true })
+	local jet = { bout, bout + v(0, 2.0, -0.8), bout + v(0, 2.8, -2.6) }
+	chaine(an, "Jet", jet, { 1.0, 0.9, 0.7 }, { 1.0, 0.9, 0.7 }, eauC)
+	for i = 1, 5 do
+		local a = math.rad(-90 + i * 30)
+		bloc(an, "Goutte" .. i, jet[3] + v(math.sin(a) * 0.7, -0.5 - (i % 2) * 0.4, -0.3), 0.8, 1.0, 0.8, i % 2 == 0 and eau or eauC, { cube = true })
 	end
 end)
 
