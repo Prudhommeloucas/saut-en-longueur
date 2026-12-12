@@ -518,6 +518,49 @@ local function visibles(parts)
 	return res
 end
 
+-- Pièces d'un modèle (placé dans Workspace) qui ne touchent pas le groupe de la plus grande pièce, à 0,05 stud
+-- près : une corne ou un pied décollé du corps. Demande de KHALDI (2026-12-12) : à vérifier avant chaque pose.
+function A.decolles(m)
+	local parts = {}
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			table.insert(parts, d)
+		end
+	end
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { m }
+	local sonde = Instance.new("Part")
+	sonde.Anchored, sonde.CanCollide, sonde.CanQuery = true, false, false
+	sonde.Parent = workspace
+	local voisins, grand = {}, parts[1]
+	for _, pt in parts do
+		sonde.Size = pt.Size + Vector3.new(0.1, 0.1, 0.1)
+		sonde.CFrame = pt.CFrame
+		voisins[pt] = workspace:GetPartsInPart(sonde, params)
+		if pt.Size.Magnitude > grand.Size.Magnitude then
+			grand = pt
+		end
+	end
+	sonde:Destroy()
+	local vu, file = { [grand] = true }, { grand }
+	while #file > 0 do
+		for _, q in voisins[table.remove(file)] do
+			if not vu[q] then
+				vu[q] = true
+				table.insert(file, q)
+			end
+		end
+	end
+	local seuls = {}
+	for _, pt in parts do
+		if not vu[pt] then
+			table.insert(seuls, pt.Name)
+		end
+	end
+	return seuls
+end
+
 function A.visibles(m)
 	local parts = {}
 	for _, p in m:GetChildren() do

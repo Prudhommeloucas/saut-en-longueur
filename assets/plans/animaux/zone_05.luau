@@ -35,7 +35,7 @@ ajouter("Ecureuil", 1, "Commun", function(an)
 	bloc(an, "Corps", v(0, 4.6, -0.2), 4.0, 5.4, 4.0, roux, { rot = rot(-10) })
 	bloc(an, "Ventre", v(0, 4.3, 1.5), 2.8, 3.8, 1.6, creme, { rot = rot(-10) })
 	for _, s in COTES do
-		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.9, 2.4, 0.2), 1.6, 3.0, 3.6, roux)
+		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.9, 2.2, 0.2), 1.6, 3.2, 3.6, roux)
 		bloc(an, "PiedAr" .. s[1], v(s[2] * 1.9, 0.35, 1.6), 1.2, 0.7, 2.8, fonce)
 		chaine(an, "Bras" .. s[1], { v(s[2] * 1.6, 6.4, 1.2), v(s[2] * 1.0, 5.0, 2.6) }, { 0.8, 0.7 }, { 0.8, 0.7 }, roux)
 	end
@@ -147,7 +147,7 @@ ajouter("RenardRoux", 4, "PeuCommun", function(an)
 		chaine(an, "OreilleInt" .. s[1], { p(T, s[2] * 1.7, 2.4, -0.3), p(T, s[2] * 2.0, 4.0, -0.65) }, { 1.6, 0.5 }, { 0.3, 0.3 }, rose)
 	end
 	-- brin de fougère derrière l'oreille gauche
-	local f0, f1 = p(T, -2.6, 1.8, -1.6), p(T, -4.2, 5.6, -2.6)
+	local f0, f1 = p(T, -2.2, 1.6, -1.4), p(T, -4.0, 5.6, -2.4)
 	chaine(an, "Fougere", { f0, f1 }, { 0.25, 0.2 }, { 0.25, 0.2 }, fougere)
 	for i = 1, 4 do
 		local o = f0:Lerp(f1, i / 5)
@@ -172,12 +172,12 @@ ajouter("HibouGrandDuc", 5, "Rare", function(an)
 		for i = 1, 3 do
 			plat(an, "Remige" .. s[1] .. i, v(s[2] * 3.6, 3.6, -1.8 + i * 0.6), v(s[2] * 3.4, 1.8, -3.0 + i * 0.4), 0.9, 0.3, i % 2 == 0 and brun or fonce, Vector3.xAxis)
 		end
-		bloc(an, "Patte" .. s[1], v(s[2] * 1.4, 1.4, 1.0), 1.4, 1.6, 1.4, creme)
+		bloc(an, "Patte" .. s[1], v(s[2] * 1.4, 1.4, 1.0), 1.4, 2.0, 1.4, creme)
 		for i = -1, 1 do
-			bloc(an, "Serre" .. s[1] .. (i + 2), v(s[2] * 1.4 + i * 0.55, 0.3, 2.0), 0.35, 0.6, 0.9, c("#3A3434"), { cube = true })
+			bloc(an, "Serre" .. s[1] .. (i + 2), v(s[2] * 1.4 + i * 0.55, 0.3, 1.6), 0.35, 0.6, 0.9, c("#3A3434"), { cube = true })
 		end
 	end
-	bloc(an, "Queue", v(0, 2.4, -3.4), 3.0, 2.2, 1.0, fonce, { rot = rot(-25) })
+	bloc(an, "Queue", v(0, 2.6, -3.0), 3.0, 2.2, 1.0, fonce, { rot = rot(-25) })
 	local T = A.repere(v(0, 12.6, 0.4), 0)
 	dans(an, "Tete", T, 0, 0, 0, 6.6, 5.0, 5.4, brun)
 	-- disque facial clair et grands yeux orange cerclés
@@ -240,7 +240,7 @@ ajouter("Lynx", 7, "Epique", function(an)
 	end
 	-- queue courte à bout noir
 	chaine(an, "Queue", { v(0, 11.6, -6.8), v(0, 11.0, -8.8) }, { 1.8, 1.6 }, { 1.8, 1.6 }, C.poil)
-	bloc(an, "QueueBout", v(0, 10.7, -9.6), 1.6, 1.6, 1.0, noir)
+	bloc(an, "QueueBout", v(0, 10.8, -9.1), 1.6, 1.6, 1.0, noir)
 	chaine(an, "Cou", { v(0, 11.0, 5.8), v(0, 13.0, 7.2) }, { 4.0, 3.6 }, { 3.8, 3.4 }, C.poil)
 	local T = A.repere(v(0, 14.8, 8.2), -4)
 	tete(an, T, C, 0.3)
@@ -279,12 +279,12 @@ ajouter("OursBrun", 8, "Mythique", function(an)
 		chaine(an, "Bras" .. s[1], { v(s[2] * 5.4, 15.2, 0.4), v(s[2] * 5.6, 11.6, 3.0), v(s[2] * 2.6, 11.0, 5.6) }, { 3.4, 3.0, 2.6 }, { 3.6, 3.2, 2.8 }, brun)
 	end
 	-- rayon de miel en alvéoles, une coulée de miel
-	bloc(an, "Rayon", v(0, 11.0, 6.4), 4.4, 3.6, 1.2, miel)
+	bloc(an, "Rayon", v(0, 11.0, 5.2), 4.4, 3.6, 1.4, miel)
 	for i = 0, 5 do
 		local x, y = (i % 3 - 1) * 1.3, 11.6 - math.floor(i / 3) * 1.3
-		bloc(an, "Alveole" .. i, v(x, y, 7.05), 0.8, 0.8, 0.15, mielF, { cube = true, rot = rot(0, 0, 30) })
+		bloc(an, "Alveole" .. i, v(x, y, 5.95), 0.8, 0.8, 0.15, mielF, { cube = true, rot = rot(0, 0, 30) })
 	end
-	bloc(an, "Coulee", v(1.0, 9.0, 6.6), 0.6, 1.6, 0.6, miel, { cube = true })
+	bloc(an, "Coulee", v(1.0, 9.0, 5.6), 0.6, 1.6, 0.6, miel, { cube = true })
 	local T = A.repere(v(0, 20.4, 1.2), -6)
 	dans(an, "Tete", T, 0, 0, 0, 7.0, 6.0, 6.0, brun)
 	dans(an, "Museau", T, 0, -1.2, 3.4, 3.6, 2.8, 2.4, clair)
@@ -298,7 +298,7 @@ ajouter("OursBrun", 8, "Mythique", function(an)
 	-- couronne de feuilles du roi de la forêt
 	for i = 0, 6 do
 		local a = math.rad(-90 + i * 30)
-		local o = p(T, math.sin(a) * 2.6, 3.4, math.cos(a) * -0.2 - 0.2 + math.cos(a) * 0.0)
+		local o = p(T, math.sin(a) * 2.6, 2.8, -0.2 - math.cos(a) * 0.2)
 		plat(an, "FeuilleCouronne" .. i, o, o + v(math.sin(a) * 0.6, 1.8, 0), 1.0, 0.2, i % 2 == 0 and feuille or c("#7AC050"), Vector3.zAxis)
 	end
 end)

@@ -95,7 +95,7 @@ ajouter("CrabeDesBraises", 2, "Commun", function(an)
 	end
 	local T = A.repere(v(0, 7.1, 3.7), 0)
 	A.yeux(an, T, 1.4, 0.05, 0.05, 0.8)
-	dans(an, "Bouche", T, 0, -4.2, 0.0, 1.6, 0.3, 0.3, c("#8A2018"), { cube = true })
+	dans(an, "Bouche", T, 0, -4.2, -0.4, 1.6, 0.3, 0.3, c("#8A2018"), { cube = true })
 end)
 
 -- 3. Chauve-souris (Peu commun) : sa petite lanterne de lave
@@ -135,7 +135,7 @@ ajouter("ChauveSouris", 3, "PeuCommun", function(an)
 	A.yeux(an, T, 1.0, 0.4, 1.75, 0.9)
 	-- petite lanterne de lave tenue au bout de l'aile droite
 	local L = v(3.2, 3.0, 1.6)
-	chaine(an, "Anse", { v(3.4, 6.2, 0.6), L + v(0, 1.4, 0) }, { 0.2, 0.2 }, { 0.2, 0.2 }, metal)
+	chaine(an, "Anse", { v(3.4, 6.0, -0.6), L + v(0, 1.4, 0) }, { 0.2, 0.2 }, { 0.2, 0.2 }, metal)
 	bloc(an, "Lanterne", L, 1.4, 1.8, 1.4, LAVE2)
 	bloc(an, "LanterneHaut", L + v(0, 1.1, 0), 1.6, 0.4, 1.6, metal, { cube = true })
 	bloc(an, "LanterneBas", L + v(0, -1.1, 0), 1.6, 0.4, 1.6, metal, { cube = true })
@@ -154,7 +154,7 @@ ajouter("BelierDeCendre", 4, "PeuCommun", function(an)
 		bloc(an, "Flanc" .. i, v(t[1], t[2], t[3]), 0.8, 2.4, 2.6, laineC, { cube = true })
 	end
 	-- braises dans la laine
-	bloc(an, "Braise1", v(-1.4, 11.85, 1.6), 0.6, 0.3, 0.6, LAVE, { cube = true })
+	bloc(an, "Braise1", v(-1.8, 11.6, 2.2), 0.6, 0.3, 0.6, LAVE, { cube = true })
 	bloc(an, "Braise2", v(1.8, 11.85, -2.2), 0.6, 0.3, 0.6, LAVE2, { cube = true })
 	for _, s in COTES do
 		A.patteAv(an, "PatteAv" .. s[1], s[2] * 2.4, 6.0, 4.0, visage, { ep = 1.4, pied = 0.9, couleurPied = sabot, sabot = true })
@@ -204,8 +204,8 @@ ajouter("TortueVolcanique", 5, "Rare", function(an)
 	bloc(an, "Cratere", v(0, 11.95, -0.4), 2.0, 0.2, 2.0, LAVE, { cube = true })
 	bloc(an, "Coulee1", v(1.2, 10.6, 1.0), 0.6, 2.4, 0.6, LAVE, { cube = true, rot = rot(0, 0, -25) })
 	bloc(an, "Coulee2", v(-1.3, 10.4, -1.7), 0.6, 2.0, 0.6, LAVE2, { cube = true, rot = rot(0, 0, 25) })
-	bloc(an, "Fumee", v(0.3, 13.2, -0.4), 1.6, 1.2, 1.6, c("#B8B0AC"))
-	bloc(an, "Fumee2", v(-0.4, 14.4, -0.8), 1.2, 1.0, 1.2, c("#D0CAC6"))
+	bloc(an, "Fumee", v(0.3, 12.6, -0.4), 1.6, 1.2, 1.6, c("#B8B0AC"))
+	bloc(an, "Fumee2", v(-0.4, 13.6, -0.8), 1.2, 1.0, 1.2, c("#D0CAC6"))
 	for _, s in COTES do
 		-- pattes trapues d'éléphant, un peu écartées
 		for _, l in { { "Av", 3.2 }, { "Ar", -3.4 } } do
@@ -213,7 +213,7 @@ ajouter("TortueVolcanique", 5, "Rare", function(an)
 			bloc(an, "Pied" .. l[1] .. s[1], v(s[2] * 4.3, 0.5, l[2] + 0.6), 2.6, 1.0, 2.8, peauF)
 		end
 	end
-	bloc(an, "Queue", v(0, 3.4, -6.4), 1.2, 1.0, 1.6, peau, { rot = rot(-20) })
+	bloc(an, "Queue", v(0, 3.4, -5.6), 1.2, 1.0, 1.6, peau, { rot = rot(-20) })
 	chaine(an, "Cou", { v(0, 4.4, 5.4), v(0, 6.0, 7.6) }, { 2.8, 2.4 }, { 2.6, 2.2 }, peau)
 	local T = A.repere(v(0, 6.8, 8.8), 6)
 	dans(an, "Tete", T, 0, 0, 0, 3.6, 3.0, 3.8, peau)
@@ -395,13 +395,13 @@ ajouter("DragonDeLave", 0, "Secret", function(an)
 	end
 	-- crête dorsale
 	for i = 1, 5 do
-		bloc(an, "Crete" .. i, v(0, 14.0, 4.8 - i * 2.4), 0.6, 1.8 - math.abs(i - 3) * 0.3, 1.4, corne, { rot = rot(-20), cube = true })
+		bloc(an, "Crete" .. i, v(0, 13.9, 5.4 - i * 2.4), 0.6, 1.8 - math.abs(i - 3) * 0.3, 1.4, corne, { rot = rot(-20), cube = true })
 	end
 	for _, s in COTES do
 		A.patteAv(an, "PatteAv" .. s[1], s[2] * 2.8, 8.6, 5.4, nuit, { ep = 2.2, couleurPied = nuitC })
 		A.patteAr(an, "PatteAr" .. s[1], s[2] * 3.0, 9.8, -5.4, nuit, { ep = 2.4, cuisse = 1.5, couleurPied = nuitC })
 		for i = 1, 2 do
-			bloc(an, "Griffe" .. s[1] .. i, v(s[2] * (2.4 + i * 0.8), 0.35, 7.0), 0.4, 0.7, 0.6, corne, { cube = true })
+			bloc(an, "Griffe" .. s[1] .. i, v(s[2] * (2.4 + i * 0.6), 0.35, 6.2), 0.4, 0.7, 0.6, corne, { cube = true })
 		end
 		-- grandes ailes déployées : bras jusqu'au poignet, quatre doigts en éventail, membrane entre chaque doigt
 		local epaule = v(s[2] * 3.6, 13.0, 1.6)
