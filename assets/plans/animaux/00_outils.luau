@@ -651,10 +651,11 @@ A.DETAILS_CAS = {
 	OursNoir = { plus = { "PommePinEcaille" } },
 	LoupArgente = { plus = { "Lune" } },
 	-- zone 11
-	Colombe = { plus = { "Olivier" } },
-	Pegase = { plus = { "AileBord" } },
-	AigleTempete = { plus = { "Eclair" } },
-	DragonCerfVolant = { plus = { "Ruban" } },
+	Colombe = { plus = { "Olivier", "Plume" } },
+	HibouDuCiel = { plus = { "Plume" } },
+	Pegase = { plus = { "AileBord", "Plume" } },
+	AigleTempete = { plus = { "Eclair", "Plume" } },
+	DragonCerfVolant = { plus = { "Ruban", "Ecaille", "Baguette" } },
 	ColosseDeNuage = { plus = { "Rayon" } },
 }
 
