@@ -3,7 +3,7 @@
 -- recoller alors les deux fichiers.
 --   _G.AnimVitrine(zone, ordre, ANIMAUX) : construit (ou remplace) les animaux dans Workspace.VitrineAnatomie.ZoneN,
 --     les aligne et renvoie le bilan : Parts, faces superposées visibles, pièces décollées, positions.
---   _G.AnimPoser(zone) : copie la vitrine validée dans ReplicatedStorage.Assets.Animaux (pivot à l'origine) et range
+--   _G.AnimPoser(zone, ids?) : copie la vitrine validée (ou seulement les ids donnés) dans ReplicatedStorage.Assets.Animaux (pivot à l'origine) et range
 --     les anciens modèles dans ServerStorage.AnimauxAvantT410.
 -- Rangée de la zone N : z = 7000 + 100 × N, y = 800, x à partir de 5999, animaux tournés vers -X ; une caméra du
 -- côté des z plus petits voit leur flanc droit.
@@ -69,13 +69,23 @@ _G.AnimVitrine = function(zone, ordre, ANIMAUX)
 	return res .. "\nvisibles: " .. table.concat(vis, " ; ") .. "\ndécollés: " .. table.concat(dec, " ; ") .. "\n" .. pos
 end
 
-_G.AnimPoser = function(zone)
+_G.AnimPoser = function(zone, ids)
+	local garder
+	if ids then
+		garder = {}
+		for _, id in ids do
+			garder[id] = true
+		end
+	end
 	local dest = game.ReplicatedStorage.Assets.Animaux
 	local sauve = game.ServerStorage:FindFirstChild("AnimauxAvantT410") or Instance.new("Folder")
 	sauve.Name = "AnimauxAvantT410"
 	sauve.Parent = game.ServerStorage
 	local out = {}
 	for _, m in workspace.VitrineAnatomie["Zone" .. zone]:GetChildren() do
+		if garder and not garder[m.Name] then
+			continue
+		end
 		local ancien = dest:FindFirstChild(m.Name)
 		if ancien then
 			-- on garde le tout premier modèle d'avant T-410, pas les versions intermédiaires

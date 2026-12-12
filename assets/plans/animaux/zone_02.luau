@@ -62,7 +62,7 @@ ajouter("Gerboise", 1, "Commun", function(an)
 		)
 	end
 	-- longue queue qui traîne et remonte, terminée par une houppe noir et blanc
-	local q = A.courbe(v(0, 3.6, -3.6), v(0, 0.6, -8), v(0, 0.6, -13), v(0, 3.2, -16), 4)
+	local q = A.courbe(v(0, 3.8, -2.6), v(0, 0.6, -8), v(0, 0.6, -13), v(0, 3.2, -16), 4)
 	chaine(an, "Queue", q, A.degrade(0.9, 0.5, 4), A.degrade(0.9, 0.5, 4), sable)
 	bloc(an, "Houppe", v(0, 3.6, -16.6), 1.3, 1.9, 1.6, sombre, { rot = rot(-30) })
 	bloc(an, "HouppeBout", v(0, 4.3, -17.2), 1.1, 1.1, 1.0, BLANC, { rot = rot(-30), cube = true })
@@ -167,7 +167,7 @@ ajouter("Lezard", 3, "PeuCommun", function(an)
 	bloc(an, "Corps", v(0, 2.8, 0), 4.4, 2.6, 9.0, peau)
 	bloc(an, "Ventre", v(0, 1.9, 0), 3.8, 1.0, 8.0, ventre)
 	for i = 1, 4 do
-		bloc(an, "Raie" .. i, v(0, 4.15, 3.2 - i * 2), 3.0, 0.3, 0.8, raie, { cube = true })
+		bloc(an, "Raie" .. i, v(0, 4.05, 3.4 - i * 1.9), 3.0, 0.3, 0.8, raie, { cube = true })
 	end
 	for _, s in COTES do
 		for _, l in { { "Av", 3.2, 1 }, { "Ar", -3.0, -1 } } do
@@ -220,12 +220,12 @@ ajouter("Lezard", 3, "PeuCommun", function(an)
 			an,
 			"Branche" .. s[1],
 			T,
-			s[2] * 1.72,
-			1.35,
-			-0.4,
+			s[2] * 1.6,
+			1.25,
+			-0.3,
 			0.15,
 			0.2,
-			2.2,
+			2.4,
 			c("#E8C04A"),
 			{ cube = true, matiere = METAL }
 		)
@@ -253,7 +253,7 @@ ajouter("Fennec", 4, "PeuCommun", function(an)
 	end
 	local q = A.courbe(v(0, 7.4, -4.2), v(0, 6.6, -7.6), v(0, 4.4, -9.2), v(0, 3.2, -11.4), 4)
 	chaine(an, "Queue", q, { 1.6, 2.4, 2.8, 2.6, 2.0 }, { 1.6, 2.4, 2.8, 2.6, 2.0 }, C.poil)
-	bloc(an, "QueueBout", v(0, 2.9, -12.4), 1.6, 1.6, 1.4, bout)
+	bloc(an, "QueueBout", v(0, 2.9, -11.9), 1.6, 1.6, 1.4, bout)
 	chaine(an, "Cou", { v(0, 7.6, 3.6), v(0, 9.0, 4.8) }, { 3.2, 2.8 }, { 3.0, 2.6 }, C.poil)
 	local T = A.repere(v(0, 10.6, 5.6), -6)
 	teteCarnivore(an, T, C)
@@ -367,16 +367,16 @@ ajouter("SerpentASonnette", 6, "Rare", function(an)
 		bloc(
 			an,
 			"Sonnette" .. i,
-			d + v(4.2, 2.4 + i * 0.85, 2.5),
+			d + v(4.0, 2.2 + i * 0.7, 2.4),
 			1.5 - i * 0.12,
-			0.7,
+			0.8,
 			1.5 - i * 0.12,
 			i % 2 == 0 and ventre or c("#D8C49A")
 		)
 	end
 	-- deux petites maracas de fête accrochées à la sonnette
-	bloc(an, "Maraca", d + v(4.2, 6.9, 2.5), 1.4, 1.4, 1.4, c("#FF5A4A"))
-	bloc(an, "MaracaRaie", d + v(4.2, 6.9, 2.5), 1.5, 0.35, 1.5, c("#FFD84A"), { cube = true })
+	bloc(an, "Maraca", d + v(4.0, 5.9, 2.4), 1.4, 1.4, 1.4, c("#FF5A4A"))
+	bloc(an, "MaracaRaie", d + v(4.0, 5.9, 2.4), 1.5, 0.35, 1.5, c("#FFD84A"), { cube = true })
 	local T = A.repere(pts[n] + v(0, 0.6, 1.2), 4)
 	dans(an, "Tete", T, 0, 0, 0, 3.6, 2.2, 4.0, ecaille)
 	dans(an, "Machoire", T, 0, -0.9, 0.6, 3.0, 0.8, 3.4, ventre)
@@ -389,7 +389,7 @@ ajouter("SerpentASonnette", 6, "Rare", function(an)
 			T,
 			s[2] * 0.2,
 			-0.95,
-			3.95,
+			3.8,
 			0.18,
 			0.12,
 			0.6,
@@ -481,7 +481,7 @@ ajouter("Caracal", 8, "Legendaire", function(an)
 	end
 	local q = A.courbe(v(0, 10.6, -6.6), v(0, 9.6, -9.0), v(0, 7.6, -10.0), v(0, 6.6, -11.4), 3)
 	chaine(an, "Queue", q, A.degrade(1.4, 1.2, 3), A.degrade(1.4, 1.2, 3), C.poil)
-	bloc(an, "QueueBout", v(0, 6.2, -12.0), 1.2, 1.2, 1.0, noir)
+	bloc(an, "QueueBout", v(0, 6.3, -11.7), 1.2, 1.2, 1.0, noir)
 	chaine(an, "Cou", { v(0, 10.4, 5.6), v(0, 12.4, 7.0) }, { 3.8, 3.4 }, { 3.6, 3.2 }, C.poil)
 	local T = A.repere(v(0, 14.0, 8.0), -4)
 	teteCarnivore(an, T, C)
@@ -500,7 +500,7 @@ ajouter("Caracal", 8, "Legendaire", function(an)
 			noir,
 			{ cube = true, rot = rot(0, 0, s[2] * 12) }
 		)
-		dans(an, "Sourcil" .. s[1], T, s[2] * 1.5, 1.45, 2.62, 1.0, 0.25, 0.25, noir, { cube = true })
+		dans(an, "Sourcil" .. s[1], T, s[2] * 1.5, 1.3, 2.55, 1.0, 0.25, 0.25, noir, { cube = true })
 		-- oreilles triangulaires dos noir, longs pinceaux noirs, pompons d'or au bout
 		local base, haut = p(T, s[2] * 1.7, 2.2, -0.8), p(T, s[2] * 2.2, 5.4, -1.2)
 		chaine(an, "Oreille" .. s[1], { base, haut }, { 2.4, 1.2 }, { 0.8, 0.6 }, noir)
@@ -526,7 +526,7 @@ ajouter("Caracal", 8, "Legendaire", function(an)
 	end
 	-- collier d'or d'un félin de légende
 	bloc(an, "Collier", v(0, 11.2, 6.0), 4.4, 0.8, 4.0, c("#E8B830"), { matiere = METAL, rot = rot(-30) })
-	bloc(an, "Medaille", v(0, 10.0, 8.1), 1.0, 1.0, 0.3, c("#FFC83A"), { matiere = NEON, cube = true })
+	bloc(an, "Medaille", v(0, 9.9, 7.75), 1.0, 1.0, 0.3, c("#FFC83A"), { matiere = NEON, cube = true })
 end)
 
 -- 9. Sphinx (Secret) : garde le secret des dunes
