@@ -642,6 +642,15 @@ A.DETAILS_CAS = {
 	Crapaud = { plus = { "ChampiPoint" } },
 	Libellule = { plus = { "Anneau" } },
 	TortueDesMarais = { plus = { "Point", "Petale" } },
+	-- zone 10
+	Marmotte = { plus = { "Edel" } },
+	Lagopede = { plus = { "Myrtille" } },
+	Chamois = { plus = { "Flocon" } },
+	Bouquetin = { plus = { "CorneNoeud" } },
+	GypaeteBarbu = { plus = { "Masque", "Barbe" } },
+	LynxBoreal = { plus = { "Neige" } },
+	OursNoir = { plus = { "PommePinEcaille" } },
+	LoupArgente = { plus = { "Lune" } },
 }
 
 local function commencePar(base, liste)
