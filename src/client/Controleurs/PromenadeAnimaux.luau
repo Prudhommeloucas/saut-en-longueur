@@ -3,7 +3,11 @@
 -- après l'avoir posé : sa place sauvegardée reste le point de départ.
 --   - Pause (respiration, coup d'œil de côté, parfois un cri), puis petit trajet en bonds vers un point libre du
 --     sol de l'enclos (penché en avant, dandinement), parfois deux bonds de joie sur place avec un tour complet.
---   - Les animaux ne se marchent pas dessus : une cible trop proche d'un autre est refusée, un trajet bloqué s'arrête.
+--   - Les animaux peuvent se traverser (les géants des dernières zones se chevauchent forcément). Un animal plus
+--     grand que l'enclos se promène quand même, au milieu du sol.
+--   - Gestuelle : les membres sont reconnus par leur nom (Patte…, Queue…, Aile…) et par leur place autour de la
+--     Tete, puis tournés autour de leur attache : pattes qui marchent en diagonale, tête qui regarde autour, renifle
+--     le sol ou suit le joueur proche, queue qui remue, ailes qui battent pendant la joie et la chute.
 --   - Tailles Géant et plus : poussière et onde (Assets.Effets.Tailles) à chaque retombée.
 --   - Arrivée (fin de T-408) : l'animal qu'on vient de poser (attribut Arrivee du serveur) tombe du ciel avec son ombre,
 --     s'écrase dans la poussière en criant, puis fait son saut de joie.
@@ -34,6 +38,13 @@ type Animal = {
 	offsets: { [BasePart]: CFrame }, -- place de chaque Part par rapport à l'origine
 	parts: { BasePart },
 	cframes: { CFrame },
+	gestes: { Geste },
+	membre: { Geste | false }, -- membre de chaque Part (même ordre que parts), false = corps
+	teteYaw: number,
+	tetePitch: number,
+	teteYawCible: number,
+	tetePitchCible: number,
+	teteProchain: number, -- moment du prochain coup de tête (temps de l'état pause)
 	sale: boolean, -- liste des Parts à refaire
 	y: number, -- hauteur du sol (pivot)
 	pos: Vector3, -- position au sol
@@ -60,10 +71,18 @@ type Animal = {
 	connexions: { RBXScriptConnection },
 }
 
+type Geste = {
+	sorte: "patte" | "tete" | "queue" | "aile",
+	pivot: Vector3, -- attache du membre, dans le repère de l'origine
+	signe: number, -- pattes : +1 / -1 selon la diagonale ; ailes : côté (-1 gauche, +1 droite)
+	avant: boolean, -- patte avant
+	boite: Boite, -- boîte du membre, dans le repère de l'origine
+	cf: CFrame, -- mouvement du membre à cette image
+}
+
 type Souvenir = { origine: Vector3, pos: Vector3, yaw: number, quand: number }
 
 local animaux: { [Model]: Animal } = {}
-local parEnclos: { [Model]: { [Model]: Animal } } = {}
 local memoire: { [string]: Souvenir } = {}
 local dernierCri: { [Model]: number } = {}
 
@@ -100,9 +119,220 @@ local function ajouterPart(a: Animal, p: Instance)
 	end
 end
 
+-- Mots des noms de pièces (premier mot du nom : « PatteAvG2 » -> « Patte »)
+local function ensemble(mots: string): { [string]: boolean }
+	local t = {}
+	for m in mots:gmatch("%a+") do
+		t[m] = true
+	end
+	return t
+end
+local MEMBRES = ensemble(
+	"Patte Pied Sabot Cuisse Main Serre Serres Griffe Griffes Ongle Jambe Bras Botte Chaussette Fer Genou Tibia Orteil Coussinet Hanche Palme Ergot Culotte Manchon Bas"
+)
+-- membres avant quand le nom ne dit pas Av / Ar (les autres sont des pattes arrière)
+local BRAS = ensemble("Main Bras")
+local AILES = ensemble("Aile Remige Remiges Plume Nageoire Membrane Elytre")
+local QUEUES = ensemble("Queue Caudale")
+local TETE = ensemble(
+	"Tete Museau Bec Nez Oeil Reflet Oreille Corne Bouche Machoire Machoires Groin Trompe Bois Andouiller Antenne Barbe Joue Joues Moustache Langue Dents Dent Croc Defense Narine Naseau Naseaux Sourcil Sourcils Iris Larme Front Visage Crane Menton Levre Bajoue Bajoues Cil Ossicone Huppe Aigrette Chanfrein Toupet Favori"
+)
+-- Pièces du tronc qui touchent la tête mais ne tournent pas avec elle
+local TRONC =
+	ensemble("Corps Cou Ventre Poitrine Poitrail Criniere Collier Collerette Echarpe Foulard Bandana Epaules Garrot")
+
+type Boite = { lo: Vector3, hi: Vector3 }
+
+-- Boîte de la Part dans le repère de l'origine
+local function boiteDe(cf: CFrame, s: Vector3): Boite
+	local x, y, z = cf.XVector, cf.YVector, cf.ZVector
+	local e = Vector3.new(
+		math.abs(x.X) * s.X + math.abs(y.X) * s.Y + math.abs(z.X) * s.Z,
+		math.abs(x.Y) * s.X + math.abs(y.Y) * s.Y + math.abs(z.Y) * s.Z,
+		math.abs(x.Z) * s.X + math.abs(y.Z) * s.Y + math.abs(z.Z) * s.Z
+	) / 2
+	return { lo = cf.Position - e, hi = cf.Position + e }
+end
+
+local function unir(b: Boite?, c: Boite): Boite
+	return if b then { lo = b.lo:Min(c.lo), hi = b.hi:Max(c.hi) } else c
+end
+
+local function dedans(p: Vector3, b: Boite, moins: Vector3, plus: Vector3): boolean
+	local lo, hi = b.lo - moins, b.hi + plus
+	return p.X >= lo.X and p.X <= hi.X and p.Y >= lo.Y and p.Y <= hi.Y and p.Z >= lo.Z and p.Z <= hi.Z
+end
+
+-- Range chaque Part dans un membre (ou le corps) et calcule l'attache de chaque membre. L'animal regarde vers -Z ;
+-- côté +1 = gauche (-X), -1 = droite.
+local function reconnaitre(a: Animal)
+	local parts, offsets = a.parts, a.offsets
+	local corps = Vector3.zero
+	local tete: Boite? = nil
+	local mots: { string } = {}
+	local boites: { Boite } = {}
+	for i, p in parts do
+		local nom = p.Name:gsub("_[XZR]$", ""):gsub("%d+$", "")
+		mots[i] = nom
+		boites[i] = boiteDe(offsets[p], p.Size)
+		if nom == "Corps" then
+			corps = offsets[p].Position
+		elseif nom == "Tete" then
+			tete = unir(tete, boites[i])
+		end
+	end
+	local membre: { [number]: Geste } = {}
+	local groupes: { [string]: Geste } = {}
+	local function ranger(i: number, cle: string, sorte: any, signe: number, avant: boolean)
+		local g = groupes[cle]
+		if g then
+			g.boite = unir(g.boite, boites[i])
+		else
+			g = {
+				sorte = sorte,
+				signe = signe,
+				avant = avant,
+				boite = boites[i],
+				pivot = Vector3.zero,
+				cf = CFrame.identity,
+			}
+			groupes[cle] = g
+		end
+		membre[i] = g
+	end
+	-- 1. D'après le nom : pattes Av / Ar, bras, queue, ailes. Les pattes au nom sans Av / Ar (« PatteG »,
+	-- « GenouD ») sont mises de côté.
+	local ambigus: { [number]: number } = {}
+	for i, p in parts do
+		local mot = mots[i]:match("^%u%l*") or ""
+		local reste = mots[i]:sub(#mot + 1)
+		local cote = if offsets[p].Position.X < corps.X then 1 else -1
+		if MEMBRES[mot] then
+			local pos = reste:match("^A[vr]")
+			local lettre = reste:sub(if pos then 3 else 1):gsub("^Pied", ""):match("^[GD]")
+			if lettre then
+				cote = if lettre == "G" then 1 else -1
+			end
+			if pos then
+				ranger(i, pos .. cote, "patte", if pos == "Av" then cote else -cote, pos == "Av")
+			elseif BRAS[mot] then
+				ranger(i, "Br" .. cote, "patte", cote, true)
+			else
+				ambigus[i] = cote
+			end
+		elseif QUEUES[mot] then
+			ranger(i, "queue", "queue", 0, false)
+		elseif AILES[mot] and reste:find("[GD]") and not reste:find("^Tete") then
+			ranger(i, "aile" .. cote, "aile", -cote, false)
+		end
+	end
+	-- 2. Tête : la Tete, les pièces de tête autour d'elle (par le nom) et les petites pièces collées à elle
+	if tete then
+		local t = tete.hi - tete.lo
+		local tMax = math.max(t.X, t.Y, t.Z)
+		for i, p in parts do
+			local mot = mots[i]:match("^%u%l*") or ""
+			if not membre[i] and not ambigus[i] and not TRONC[mot] then
+				local c = offsets[p].Position
+				local s = p.Size
+				if
+					(TETE[mot] and dedans(c, tete, t * 1.5, t * 1.5))
+					or (
+						math.max(s.X, s.Y, s.Z) <= tMax * 1.5
+						and dedans(
+							c,
+							tete,
+							Vector3.new(t.X * 0.5, t.Y * 0.3, t.Z),
+							Vector3.new(t.X * 0.5, t.Y * 0.8, t.Z * 0.3)
+						)
+					)
+				then
+					ranger(i, "tete", "tete", 0, false)
+				end
+			end
+		end
+	end
+	-- 3. Les petites pièces qui sont dans une patte ou la queue la suivent (rayures, pompons, genouillères)
+	for i, p in parts do
+		if not membre[i] and mots[i] ~= "Corps" then
+			local c = offsets[p].Position
+			local t = boites[i].hi - boites[i].lo
+			for _, g in groupes do
+				local gt = g.boite.hi - g.boite.lo
+				if
+					(g.sorte == "patte" or g.sorte == "queue")
+					and math.max(t.X, t.Y, t.Z) <= math.max(gt.X, gt.Y, gt.Z)
+					and dedans(c, g.boite, gt * 0.15, gt * 0.15)
+				then
+					membre[i] = g
+					ambigus[i] = nil
+					break
+				end
+			end
+		end
+	end
+	-- 4. Pattes au nom ambigu : jointes à la patte Av / Ar du même côté qu'elles chevauchent d'avant en arrière
+	-- (cuisse, hanche) ; les autres forment, de chaque côté, une patte par bloc continu d'avant en arrière. D'une
+	-- patte à la suivante, le pas s'inverse : marche en diagonale à quatre pattes, en trépied à six.
+	for i, cote in ambigus do
+		local b = boites[i]
+		local meilleur, recouvre = nil, 0
+		for _, pos in { "Av", "Ar" } do
+			local g = groupes[pos .. cote]
+			local r = if g then math.min(b.hi.Z, g.boite.hi.Z) - math.max(b.lo.Z, g.boite.lo.Z) else 0
+			if g and r > recouvre then
+				meilleur, recouvre = g, r
+			end
+		end
+		if meilleur then
+			membre[i] = meilleur
+			meilleur.boite = unir(meilleur.boite, b)
+			ambigus[i] = nil
+		end
+	end
+	for _, cote in { 1, -1 } do
+		local liste = {}
+		for i, c in ambigus do
+			if c == cote then
+				table.insert(liste, i)
+			end
+		end
+		table.sort(liste, function(x, y)
+			return boites[x].lo.Z < boites[y].lo.Z
+		end)
+		local k, fin = 0, -math.huge
+		for _, i in liste do
+			if boites[i].lo.Z > fin then
+				k += 1
+			end
+			fin = math.max(fin, boites[i].hi.Z)
+			ranger(i, "?" .. cote .. "_" .. k, "patte", cote * (-1) ^ k, false)
+		end
+	end
+	-- 5. Attaches : haut de chaque patte ; pour la tête, la queue et les ailes, le point de leur boîte le plus proche
+	-- du centre du Corps
+	table.clear(a.gestes)
+	for cle, g in groupes do
+		local b = if g.sorte == "tete" then tete :: Boite else g.boite
+		if g.sorte == "patte" then
+			g.pivot = Vector3.new((b.lo.X + b.hi.X) / 2, b.hi.Y, (b.lo.Z + b.hi.Z) / 2)
+			if cle:sub(1, 1) == "?" then
+				g.avant = g.pivot.Z < corps.Z
+			end
+		else
+			g.pivot = corps:Max(b.lo):Min(b.hi)
+		end
+		table.insert(a.gestes, g)
+	end
+	for i in parts do
+		a.membre[i] = membre[i] or false
+	end
+end
+
 local function refaireListe(a: Animal)
 	table.clear(a.parts)
 	table.clear(a.cframes)
+	table.clear(a.membre)
 	for p in a.offsets do
 		if p.Parent then
 			table.insert(a.parts, p)
@@ -110,6 +340,7 @@ local function refaireListe(a: Animal)
 			a.offsets[p] = nil
 		end
 	end
+	reconnaitre(a)
 	a.sale = false
 end
 
@@ -119,10 +350,6 @@ local function oublier(modele: Model)
 		return
 	end
 	animaux[modele] = nil
-	local liste = parEnclos[a.enclos]
-	if liste then
-		liste[modele] = nil
-	end
 	for _, c in a.connexions do
 		c:Disconnect()
 	end
@@ -148,6 +375,13 @@ local function inscrire(enclos: Model, modele: Instance)
 		offsets = {},
 		parts = {},
 		cframes = {},
+		gestes = {},
+		membre = {},
+		teteYaw = 0,
+		tetePitch = 0,
+		teteYawCible = 0,
+		tetePitchCible = 0,
+		teteProchain = 0,
 		sale = true,
 		y = origine.Position.Y,
 		pos = origine.Position,
@@ -244,8 +478,6 @@ local function inscrire(enclos: Model, modele: Instance)
 		end)
 	)
 	animaux[m] = a
-	parEnclos[enclos] = parEnclos[enclos] or {}
-	parEnclos[enclos][m] = a
 end
 
 local function suivreDossier(enclos: Model, dossier: Instance)
@@ -276,29 +508,15 @@ end
 
 ---------------------------------------------------------------- Comportement
 
-local function libre(a: Animal, p: Vector3): boolean
-	for _, b in parEnclos[a.enclos] or {} do
-		if b ~= a then
-			local mini = a.rayon + b.rayon + Config.ESPACE
-			if (p - b.pos).Magnitude < mini or (b.cible and (p - b.cible).Magnitude < mini) then
-				return false
-			end
-		end
-	end
-	return true
-end
-
--- Point libre du sol de l'enclos, à distance de trajet ; nil si l'enclos est trop petit pour l'animal
+-- Point du sol de l'enclos à distance de trajet (les animaux peuvent se traverser). Un animal plus grand que
+-- l'enclos se promène dans le milieu du sol.
 local function choisirCible(a: Animal): Vector3?
 	local sol = a.enclos:FindFirstChild("Sol")
 	if not (sol and sol:IsA("BasePart")) then
 		return nil
 	end
-	local mx = sol.Size.X / 2 - a.rayon - Config.MARGE_BORD
-	local mz = sol.Size.Z / 2 - a.rayon - Config.MARGE_BORD
-	if mx <= 0 or mz <= 0 then
-		return nil
-	end
+	local mx = math.max(sol.Size.X / 2 - a.rayon - Config.MARGE_BORD, sol.Size.X * Config.MILIEU)
+	local mz = math.max(sol.Size.Z / 2 - a.rayon - Config.MARGE_BORD, sol.Size.Z * Config.MILIEU)
 	local l = sol.CFrame:PointToObjectSpace(a.pos)
 	for _ = 1, 10 do
 		local angle = math.random() * math.pi * 2
@@ -307,7 +525,7 @@ local function choisirCible(a: Animal): Vector3?
 		local z = math.clamp(l.Z + math.sin(angle) * dist, -mz, mz)
 		local w = sol.CFrame:PointToWorldSpace(Vector3.new(x, 0, z))
 		local p = Vector3.new(w.X, a.y, w.Z)
-		if (p - a.pos).Magnitude >= Config.TRAJET_MIN * 0.5 and libre(a, p) then
+		if (p - a.pos).Magnitude >= Config.TRAJET_MIN * 0.5 then
 			return p
 		end
 	end
@@ -406,20 +624,7 @@ local function avancer(a: Animal, dt: number, oeil: Vector3): (number, number, n
 				-- Avance d'autant plus qu'il regarde vers sa cible (il tourne d'abord sur place)
 				local face = math.max(0, math.cos(ecartAngle(a.yaw, a.yawCible)))
 				local pas = math.min(reste, Config.VITESSE * a.racine * face * dt)
-				local suivant = a.pos + Vector3.new(d.X, 0, d.Z).Unit * pas
-				for _, b in parEnclos[a.enclos] or {} do
-					if b ~= a then
-						local mini = a.rayon + b.rayon
-						local nd = (suivant - b.pos).Magnitude
-						if nd < mini and nd < (a.pos - b.pos).Magnitude then
-							a.arret = true
-							break
-						end
-					end
-				end
-				if not a.arret then
-					a.pos = suivant
-				end
+				a.pos += Vector3.new(d.X, 0, d.Z).Unit * pas
 			end
 		end
 		local frac = a.bond % 1
@@ -494,14 +699,87 @@ local function avancer(a: Animal, dt: number, oeil: Vector3): (number, number, n
 	return h, tangage, roulis
 end
 
-local function placer(a: Animal, h: number, tangage: number, roulis: number)
+-- Coup de tête pendant la pause : regarder le joueur proche, renifler le sol ou regarder autour
+local function nouveauRegard(a: Animal, oeil: Vector3)
+	local d = oeil - a.pos
+	if d.Magnitude <= Config.REGARD_DISTANCE * a.racine and math.random() < Config.CHANCE_REGARD then
+		a.teteYawCible =
+			math.clamp(ecartAngle(a.yaw, yawVers(d)), -math.rad(Config.TETE_TOURNE), math.rad(Config.TETE_TOURNE))
+		a.tetePitchCible = math.rad(8)
+	elseif math.random() < Config.CHANCE_RENIFLE then
+		a.teteYawCible = math.rad(hasard(-15, 15))
+		a.tetePitchCible = -math.rad(Config.TETE_RENIFLE)
+	else
+		a.teteYawCible = math.rad(hasard(-Config.TETE_TOURNE, Config.TETE_TOURNE))
+		a.tetePitchCible = math.rad(hasard(-8, 10))
+	end
+	a.teteProchain = a.temps + hasard(Config.TETE_INTERVALLE_MIN, Config.TETE_INTERVALLE_MAX)
+end
+
+-- Mouvement de chaque membre à cette image (dans le repère de l'origine)
+local function bouger(a: Animal, dt: number, oeil: Vector3)
+	if #a.gestes == 0 then
+		return
+	end
+	local t = os.clock()
+	-- Étirement (0 à 1) : saut de joie et chute, pattes avant tendues devant, arrière derrière, ailes qui battent
+	local etire = 0
+	if a.etat == "joie" then
+		etire = math.sin(math.pi * ((a.temps / (a.duree / 2)) % 1))
+	elseif a.etat == "chute" then
+		etire = 1
+	end
+	local frac = a.bond % 1
+	-- Tête
+	if a.etat == "pause" then
+		if a.temps >= a.teteProchain then
+			nouveauRegard(a, oeil)
+		end
+	else
+		a.teteYawCible, a.tetePitchCible = 0, if a.etat == "chute" then math.rad(15) else 0
+		a.teteProchain = 0
+	end
+	local k = math.min(1, dt * Config.TETE_VITESSE)
+	a.teteYaw += (a.teteYawCible - a.teteYaw) * k
+	a.tetePitch += (a.tetePitchCible - a.tetePitch) * k
+	local hoche = math.rad(Config.TETE_HOCHE) * math.sin(2 * math.pi * frac) * a.elan
+	-- Queue : remue plus vite en marchant et dans la joie
+	local vite = (1 + a.elan + 2 * etire) / a.racine
+	local queue = math.rad(Config.QUEUE * (1 + etire))
+		* math.sin(t * 2 * math.pi * Config.QUEUE_VITESSE * vite + a.phase)
+	-- Ailes : battent pendant la joie et la chute, frémissent à chaque bond de la marche
+	local aile = math.rad(Config.AILES)
+		* (
+			etire * (0.5 + 0.5 * math.sin(t * 2 * math.pi * Config.AILES_VITESSE / a.racine))
+			+ 0.25 * a.elan * math.sin(math.pi * frac)
+		)
+	local pas = math.rad(Config.PATTES) * a.elan * math.sin(math.pi * a.bond)
+	local etirePattes = math.rad(Config.PATTES_ETIRE) * etire
+	for _, g in a.gestes do
+		local rot
+		if g.sorte == "patte" then
+			rot = CFrame.Angles(g.signe * pas + (if g.avant then etirePattes else -etirePattes), 0, 0)
+		elseif g.sorte == "tete" then
+			rot = CFrame.Angles(0, a.teteYaw, 0) * CFrame.Angles(a.tetePitch + hoche, 0, 0)
+		elseif g.sorte == "queue" then
+			rot = CFrame.Angles(0, queue, 0)
+		else
+			rot = CFrame.Angles(0, 0, g.signe * aile)
+		end
+		g.cf = CFrame.new(g.pivot) * rot * CFrame.new(-g.pivot)
+	end
+end
+
+local function placer(a: Animal, h: number, tangage: number, roulis: number, dt: number, oeil: Vector3)
 	if a.sale then
 		refaireListe(a)
 	end
+	bouger(a, dt, oeil)
 	local pose = CFrame.new(a.pos.X, a.y + h, a.pos.Z) * CFrame.Angles(0, a.yaw, 0) * CFrame.Angles(tangage, 0, roulis)
-	local cframes = a.cframes
+	local cframes, membre = a.cframes, a.membre
 	for i, p in a.parts do
-		cframes[i] = pose * a.offsets[p]
+		local g = membre[i]
+		cframes[i] = if g then pose * g.cf * a.offsets[p] else pose * a.offsets[p]
 	end
 	workspace:BulkMoveTo(a.parts, cframes, Enum.BulkMoveMode.FireCFrameChanged)
 end
@@ -547,7 +825,8 @@ function PromenadeAnimaux.demarrer()
 				if d2 <= proche2 or a.impair == image then
 					local pas = math.min(a.attente, 0.2)
 					a.attente = 0
-					placer(a, avancer(a, pas, oeil))
+					local h, tangage, roulis = avancer(a, pas, oeil)
+					placer(a, h, tangage, roulis, pas, oeil)
 				end
 			end
 		end

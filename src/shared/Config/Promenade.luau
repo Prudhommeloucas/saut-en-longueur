@@ -56,8 +56,34 @@ Promenade.CHUTE_TOUR = 180
 Promenade.CHUTE_PENCHE = 15
 Promenade.OMBRE_TRANSPARENCE = 0.45
 
--- Deux animaux ne s'approchent pas à moins de leurs deux rayons + ESPACE
-Promenade.ESPACE = 1
+-- Les animaux peuvent se traverser. Un animal plus grand que l'enclos se promène dans le milieu du sol :
+-- jusqu'à MILIEU × la largeur du sol de part et d'autre du centre
+Promenade.MILIEU = 0.15
+
+-- Gestuelle (membres reconnus par leur nom et leur place autour de la Tete, PromenadeAnimaux) :
+-- pattes : balancement en marche (degrés), et pattes tendues pendant la joie et la chute
+Promenade.PATTES = 28
+Promenade.PATTES_ETIRE = 25
+-- tête : pendant la pause, un coup de tête toutes les TETE_INTERVALLE_MIN à MAX s (regard de côté jusqu'à
+-- TETE_TOURNE degrés, ou nez au sol de TETE_RENIFLE degrés avec la chance CHANCE_RENIFLE) ; un joueur à moins de
+-- REGARD_DISTANCE studs (× racine de l'échelle) est regardé avec la chance CHANCE_REGARD. TETE_VITESSE : vivacité
+-- du mouvement. En marche, la tête hoche de TETE_HOCHE degrés à chaque bond.
+Promenade.TETE_INTERVALLE_MIN = 0.8
+Promenade.TETE_INTERVALLE_MAX = 2.5
+Promenade.TETE_TOURNE = 35
+Promenade.TETE_RENIFLE = 28
+Promenade.CHANCE_RENIFLE = 0.3
+Promenade.REGARD_DISTANCE = 30
+Promenade.CHANCE_REGARD = 0.5
+Promenade.TETE_VITESSE = 5
+Promenade.TETE_HOCHE = 6
+-- queue : remue de QUEUE degrés, QUEUE_VITESSE fois par seconde au repos (plus vite en marche, deux fois plus
+-- ample et rapide dans la joie)
+Promenade.QUEUE = 15
+Promenade.QUEUE_VITESSE = 0.7
+-- ailes et nageoires : battent de AILES degrés, AILES_VITESSE fois par seconde, pendant la joie et la chute
+Promenade.AILES = 40
+Promenade.AILES_VITESSE = 4
 
 -- Cris : un animal proche de la caméra (moins de CRI_DISTANCE) crie parfois pendant une pause ;
 -- au plus un cri toutes les CRI_INTERVALLE s par enclos (Util/Cri, Config/Cris)
