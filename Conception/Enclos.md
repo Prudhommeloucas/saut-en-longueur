@@ -13,7 +13,7 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 
 - Un animal attrapé ne va pas directement dans l'enclos : il va dans le **sac à dos**.
 - Les dix premiers animaux du sac à dos sont dans une barre en bas de l'écran (cases 1 à 0), avec leur revenu par seconde et leur mutation ([[HUD]]).
-- Le joueur **pose** un animal dans son enclos, ou le **vend**. Il choisit donc les animaux qui travaillent. En jeu (contrôleur `SacADos`) : clic sur une case (ou touche 1 à 0), un fantôme de l'animal suit la souris sur le sol de son enclos, un clic l'y pose à cet endroit ; recliquer la case ou Échap le relâche. Enclos plein : l'aide au-dessus de la barre le dit en rouge et le clic ne pose rien.
+- Le joueur **pose** un animal dans son enclos, ou le **vend**. Il choisit donc les animaux qui travaillent. En jeu (contrôleur `SacADos`) : clic sur une case (ou touche 1 à 0) : le personnage tient l'animal dans sa main droite (réduit à 3 studs, `Enclos.TENIR_TAILLE`, visible de tous) et un cercle blanc de la largeur de l'animal suit la souris sur le sol de son enclos ; un clic pose l'animal au centre du cercle. Recliquer la case, Échap ou une réapparition le relâche. Enclos plein : cercle rouge, l'aide au-dessus de la barre le dit en rouge et le clic ne pose rien (2026-12-12, P1, demande de KHALDI : remplace le fantôme de l'animal).
 - L'**écran Animaux** montre tout ce que le joueur possède (enclos puis sac à dos, avec la vue du modèle) ; « POSER » met l'animal à une place au hasard dans l'enclos, « RETIRER » le remet dans le sac à dos. « VENDRE » le vend ([[#Vente]]) ; « POSER LES MEILLEURS » reste à faire.
 - Seuls les animaux posés dans l'enclos rapportent.
 

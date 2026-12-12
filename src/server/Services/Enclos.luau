@@ -11,7 +11,8 @@
 --     cliqué) ou l'écran Animaux (au hasard), et l'en retire depuis l'écran Animaux : événement « RangerAnimal ».
 --     Les animaux de l'enclos sont posés habillés (Util/HabillageAnimal) dans un dossier « Animaux » du Model de
 --     l'enclos, à leur place (x, z dans le repère du sol à sa taille maximale), avec leur revenu au-dessus.
---     Chaque changement renvoie la liste au joueur (« AnimauxEtat »).
+--     Chaque changement renvoie la liste au joueur (« AnimauxEtat »). L'animal pris dans la barre est tenu dans la
+--     main du personnage, visible de tous (« TenirAnimal », Model « AnimalEnMain »).
 --   - Vente (T-305) : « VendreAnimal » vend un animal (sac à dos ou enclos), « VendreTout » tous les animaux, sac à dos et
 --     enclos, sauf les animaux gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. « GarderAnimal » pose ou ôte le
 --     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite » ; un animal
@@ -452,6 +453,53 @@ local function ranger(
 	envoyerEtat(player)
 end
 
+-- Met l'animal n du sac à dos dans la main droite du personnage (Model « AnimalEnMain »), réduit à
+-- Config.TENIR_TAILLE, tourné comme le joueur ; sans n valide : vide la main
+local function tenir(player: Player, n: unknown, espece: unknown, mutation: unknown, taille: unknown)
+	local perso = player.Character
+	local ancien = perso and perso:FindFirstChild("AnimalEnMain")
+	if ancien then
+		ancien:Destroy()
+	end
+	local data = Donnees.donnees(player)
+	local a = data and type(n) == "number" and data.animaux[n]
+	local main = perso and (perso:FindFirstChild("RightHand") or perso:FindFirstChild("Right Arm"))
+	local racine = perso and perso:FindFirstChild("HumanoidRootPart")
+	if not (a and not a.dansEnclos and estLeMeme(a, espece, mutation, taille) and main and racine) then
+		return
+	end
+	local m = Habillage.creer(a.espece, a.mutation, a.taille)
+	local corps = m and m:FindFirstChild("Corps")
+	if not (m and corps and corps:IsA("BasePart") and main:IsA("BasePart") and racine:IsA("BasePart")) then
+		return
+	end
+	local e = m:GetExtentsSize()
+	m:ScaleTo(m:GetScale() * Config.TENIR_TAILLE / math.max(e.X, e.Y, e.Z))
+	-- Centre de l'animal devant la main, l'arrière contre elle (l'animal regarde vers -Z, comme le joueur)
+	local centre, taille3 = m:GetBoundingBox()
+	m:PivotTo(
+		CFrame.new(main.Position)
+			* racine.CFrame.Rotation
+			* CFrame.new(0, 0, -taille3.Z / 2)
+			* centre:ToObjectSpace(m:GetPivot())
+	)
+	for _, p in m:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.Anchored = false
+			p.CanCollide = false
+			p.CanQuery = false
+			p.CanTouch = false
+			p.Massless = true
+			local w = Instance.new("WeldConstraint")
+			w.Part0 = p
+			w.Part1 = if p == corps then main else corps
+			w.Parent = p
+		end
+	end
+	m.Name = "AnimalEnMain"
+	m.Parent = perso
+end
+
 ---------------------------------------------------------------- Vente et cadenas
 
 -- Animal n du joueur, s'il est bien celui attendu (espèce, mutation, taille : la liste du client peut avoir une vente
@@ -641,6 +689,7 @@ function Enclos.demarrer()
 		Enclos.ameliorer(player)
 	end)
 	Remotes.RangerAnimal.OnServerEvent:Connect(ranger)
+	Remotes.TenirAnimal.OnServerEvent:Connect(tenir)
 	Remotes.VendreAnimal.OnServerEvent:Connect(vendre)
 	Remotes.VendreTout.OnServerEvent:Connect(vendreTout)
 	Remotes.GarderAnimal.OnServerEvent:Connect(garder)

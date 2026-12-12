@@ -4,8 +4,9 @@
 --     ici (SacADos.liste, SacADos.surChangement).
 --   - Les dix cases montrent les animaux du sac à dos, du plus récent au plus ancien : vue du modèle, revenu par
 --     seconde en haut, mutation en bas (étiquettes ajoutées ici, les cases du plan n'ont que la touche).
---   - Clic sur une case (ou touche 1 à 0) : l'animal est pris ; un fantôme suit la souris sur le sol de son enclos ;
---     un clic sur ce sol l'y pose (« RangerAnimal »). Recliquer la case, ou Échap, le relâche.
+--   - Clic sur une case (ou touche 1 à 0) : l'animal est pris et tenu dans la main du personnage (« TenirAnimal ») ;
+--     un cercle de sa largeur suit la souris sur le sol de son enclos (rouge si l'enclos est plein) ; un clic sur ce
+--     sol l'y pose (« RangerAnimal »). Recliquer la case, Échap ou une réapparition le relâche.
 --   - Vente et cadenas (T-305) : SacADos.vendre, SacADos.vendreTout, SacADos.garder ; à chaque vente faite
 --     (« VenteFaite ») : son de caisse et « +$… » qui monte depuis l'argent du HUD.
 local Players = game:GetService("Players")
@@ -68,7 +69,7 @@ local cases: { Case } = {}
 local dansCase: { [number]: Animal } = {} -- [numéro de case] = animal
 local ecouteurs: { () -> () } = {}
 local pris: Animal? = nil
-local fantome: Model? = nil
+local cercle: CylinderHandleAdornment -- anneau sous la souris : où l'animal pris sera posé
 local aide: TextLabel
 
 local function etiquette(parent: Instance, nom: string, y: number, h: number, couleur: Color3): TextLabel
@@ -123,11 +124,11 @@ local function plein(): boolean
 end
 
 local function relacher()
-	pris = nil
-	if fantome then
-		fantome:Destroy()
-		fantome = nil
+	if pris then
+		Remotes.TenirAnimal:FireServer()
 	end
+	pris = nil
+	cercle.Visible = false
 	aide.Visible = false
 	for _, c in cases do
 		if c.bord then
@@ -148,20 +149,18 @@ local function prendre(i: number)
 	if bord then
 		bord.Color = JAUNE
 	end
+	Remotes.TenirAnimal:FireServer(a.n, a.espece, a.mutation, a.taille)
+	-- Le modèle ne sert qu'à mesurer la place que l'animal prendra au sol, et à lire son nom
 	local m = Habillage.creer(a.espece, a.mutation, a.taille)
-	if m then
-		for _, d in m:GetDescendants() do
-			if d:IsA("BasePart") then
-				d.Transparency = 1 - (1 - d.Transparency) * 0.5
-				d.CanQuery = false
-			elseif d:IsA("ParticleEmitter") or d:IsA("BillboardGui") or d:IsA("Light") then
-				d:Destroy()
-			end
-		end
-		m.Name = "FantomeAnimal"
-		fantome = m
-	end
+	local e = if m then m:GetExtentsSize() else Vector3.new(4, 0, 4)
 	local nom = m and Habillage.nom(m) or a.espece
+	if m then
+		m:Destroy()
+	end
+	local rayon = math.max(e.X, e.Z) / 2
+	cercle.Radius = rayon
+	cercle.InnerRadius = math.max(rayon - 0.5, rayon * 0.85)
+	cercle.Color3 = if plein() then ROUGE else Color3.new(1, 1, 1)
 	aide.Text = if plein() then Textes.ENCLOS_PLEIN else string.format(Textes.SAC_POSER, nom)
 	aide.TextColor3 = if plein() then ROUGE else Color3.new(1, 1, 1)
 	aide.Visible = true
@@ -283,6 +282,14 @@ function SacADos.demarrer()
 	end
 	aide = etiquette(barre, "Aide", -0.75, 0.6, Color3.new(1, 1, 1))
 	aide.Visible = false
+	cercle = Instance.new("CylinderHandleAdornment")
+	cercle.Name = "CerclePose"
+	cercle.Adornee = workspace.Terrain -- repère du monde
+	cercle.Height = 0.15
+	cercle.Transparency = 0.15
+	cercle.Visible = false
+	cercle.Parent = workspace.Terrain
+	player.CharacterAdded:Connect(relacher)
 
 	Remotes.AnimauxEtat.OnClientEvent:Connect(function(liste)
 		local nouvelle = {}
@@ -329,17 +336,12 @@ function SacADos.demarrer()
 		end
 	end)
 
-	-- Le fantôme suit la souris, seulement au-dessus du sol de son enclos
+	-- Le cercle suit la souris, seulement au-dessus du sol de son enclos (couché : sa hauteur est sur l'axe Z)
 	RunService.RenderStepped:Connect(function()
-		if not fantome then
-			return
-		end
-		local point = pointSurSol()
+		local point = pris and pointSurSol()
+		cercle.Visible = point ~= nil
 		if point then
-			fantome:PivotTo(CFrame.new(point))
-			fantome.Parent = workspace
-		else
-			fantome.Parent = nil
+			cercle.CFrame = CFrame.new(point + Vector3.new(0, 0.1, 0)) * CFrame.Angles(math.pi / 2, 0, 0)
 		end
 	end)
 	-- Caché avec le HUD (mode saut) : on relâche

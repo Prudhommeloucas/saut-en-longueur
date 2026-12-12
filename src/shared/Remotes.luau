@@ -50,6 +50,9 @@ local EVENEMENTS = {
 	-- position: Vector3?) poser l'animal n dans son enclos (à cette position si elle est sur son sol, sinon au hasard)
 	-- ou le remettre dans le sac à dos ; si l'animal n n'est pas celui-là, le serveur renvoie la liste à jour
 	"RangerAnimal",
+	-- joueur → serveur : (n: number?, espece: string?, mutation: string?, taille: string?) tenir dans la main l'animal n
+	-- du sac à dos (visible de tous) ; n nil : main vide
+	"TenirAnimal",
 	-- joueur → serveur : (n: number, espece: string, mutation: string?, taille: string?) vendre l'animal n (refusé
 	-- s'il est gardé ; s'il n'est pas celui-là, le serveur renvoie la liste à jour) (T-305)
 	"VendreAnimal",

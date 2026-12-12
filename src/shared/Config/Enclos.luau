@@ -24,6 +24,7 @@ Enclos.PAS = 8 -- longueur maximale d'une travée de clôture (celle des modèle
 Enclos.PANNEAU_HAUTEUR = 18 -- hauteur du panneau flottant (avatar, pseudo, revenu) au-dessus de la Part « Panneau »
 Enclos.PANNEAU_LARGEUR = 12 -- largeur de ce panneau, en studs
 Enclos.DELAI_ACHAT = 0.5 -- secondes entre deux améliorations d'un même joueur
+Enclos.TENIR_TAILLE = 3 -- plus grande dimension (studs) de l'animal tenu dans la main, avant de le poser
 Enclos.MARGE_ANIMAUX = 6 -- studs gardés libres entre les animaux posés et le bord du sol (clôture)
 
 -- Revenus (service Revenus) : le revenu par seconde de l'enclos est versé toutes les REVENUS_INTERVALLE secondes.
