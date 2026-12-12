@@ -34,7 +34,7 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites e
 | 8 Marais | Libellule, Crapaud, Tortue des marais | Canard colvert, Castor | Héron, Loutre, Crocodile | Alligator albinos |
 | 9 Canyon | Chien de prairie, Lapin à queue blanche, Monstre de Gila | Coyote, Mouflon canadien | Vautour, Bison, Puma | Aigle royal doré |
 | 10 Montagne | Marmotte, Lagopède, Chamois | Bouquetin, Gypaète barbu | Lynx boréal, Ours noir, Léopard des neiges | Loup argenté |
-| 11 Nuages | Colombe, Agneau nuage, Papillon céleste | Hibou du ciel, Raie volante | Aigle tempête, Pégase, Griffon | Baleine des nuages |
+| 11 Nuages | Colombe, Agneau nuage, Papillon céleste | Hibou du ciel, Raie volante | Aigle tempête, Pégase, Dragon cerf-volant | Colosse de nuage |
 | 12 Bonbons | Ourson gélifié, Chaton guimauve, Escargot sucre d'orge | Grenouille réglisse, Poney sucette | Écureuil caramel, Licorne barbe à papa, Dragon chocolat | Hippo glace |
 | 13 Cristaux | Taupe de quartz, Hérisson cristal, Lézard améthyste | Tortue géode, Chauve-souris prisme | Bélier améthyste, Cerf de cristal, Panthère améthyste | Mammouth de cristal |
 | 14 Orage | Grenouille des flaques, Corbeau d'orage, Lapin tonnerre | Chat éclair, Renard foudre | Coq girouette, Tigre foudre, Lion de l'orage | Bison tonnerre |

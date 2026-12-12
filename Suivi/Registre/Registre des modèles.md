@@ -94,15 +94,15 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `OursNoir` | `ReplicatedStorage.Assets.Animaux.OursNoir` | 70 | Animaux de la zone 10 | en cours |
 | `LeopardDesNeiges` | `ReplicatedStorage.Assets.Animaux.LeopardDesNeiges` | 148 | Animaux de la zone 10 | en cours |
 | `LoupArgente` | `ReplicatedStorage.Assets.Animaux.LoupArgente` | 98 | Animaux de la zone 10 | en cours |
-| `Colombe` | `ReplicatedStorage.Assets.Animaux.Colombe` | 22 | Animaux de la zone 11 | en cours |
-| `AgneauNuage` | `ReplicatedStorage.Assets.Animaux.AgneauNuage` | 29 | Animaux de la zone 11 | en cours |
-| `PapillonCeleste` | `ReplicatedStorage.Assets.Animaux.PapillonCeleste` | 26 | Animaux de la zone 11 | en cours |
-| `HibouDuCiel` | `ReplicatedStorage.Assets.Animaux.HibouDuCiel` | 28 | Animaux de la zone 11 | en cours |
-| `RaieVolante` | `ReplicatedStorage.Assets.Animaux.RaieVolante` | 27 | Animaux de la zone 11 | en cours |
-| `AigleTempete` | `ReplicatedStorage.Assets.Animaux.AigleTempete` | 26 | Animaux de la zone 11 | en cours |
-| `Pegase` | `ReplicatedStorage.Assets.Animaux.Pegase` | 38 | Animaux de la zone 11 | en cours |
-| `Griffon` | `ReplicatedStorage.Assets.Animaux.Griffon` | 36 | Animaux de la zone 11 | en cours |
-| `BaleineDesNuages` | `ReplicatedStorage.Assets.Animaux.BaleineDesNuages` | 32 | Animaux de la zone 11 | en cours |
+| `Colombe` | `ReplicatedStorage.Assets.Animaux.Colombe` | 45 | Animaux de la zone 11 | en cours |
+| `AgneauNuage` | `ReplicatedStorage.Assets.Animaux.AgneauNuage` | 102 | Animaux de la zone 11 | en cours |
+| `PapillonCeleste` | `ReplicatedStorage.Assets.Animaux.PapillonCeleste` | 56 | Animaux de la zone 11 | en cours |
+| `HibouDuCiel` | `ReplicatedStorage.Assets.Animaux.HibouDuCiel` | 80 | Animaux de la zone 11 | en cours |
+| `RaieVolante` | `ReplicatedStorage.Assets.Animaux.RaieVolante` | 46 | Animaux de la zone 11 | en cours |
+| `AigleTempete` | `ReplicatedStorage.Assets.Animaux.AigleTempete` | 176 | Animaux de la zone 11 | en cours |
+| `Pegase` | `ReplicatedStorage.Assets.Animaux.Pegase` | 222 | Animaux de la zone 11 | en cours |
+| `DragonCerfVolant` | `ReplicatedStorage.Assets.Animaux.DragonCerfVolant` | 302 | Animaux de la zone 11 (remplace le Griffon, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `ColosseDeNuage` | `ReplicatedStorage.Assets.Animaux.ColosseDeNuage` | 196 | Animaux de la zone 11 (remplace la Baleine des nuages, rangée dans `ServerStorage.AnimauxAvantT410`) | en cours |
 | `OursonGelifie` | `ReplicatedStorage.Assets.Animaux.OursonGelifie` | 24 | Animaux de la zone 12 | en cours |
 | `ChatonGuimauve` | `ReplicatedStorage.Assets.Animaux.ChatonGuimauve` | 27 | Animaux de la zone 12 | en cours |
 | `EscargotSucreDOrge` | `ReplicatedStorage.Assets.Animaux.EscargotSucreDOrge` | 23 | Animaux de la zone 12 | en cours |

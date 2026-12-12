@@ -233,14 +233,14 @@ Cris.ESPECES = {
 	RaieVolante = { son = "rbxassetid://7971843171", volume = 0.6, vitesse = 1.4, duree = 2, couche = VENT }, -- Whale Song 3
 	AigleTempete = { son = "rbxassetid://133423182233493", volume = 0.7, couche = TONNERRE }, -- Eagle Screech 1 (Zelgraz)
 	Pegase = { son = "rbxassetid://609578817", volume = 0.7, couche = AILES }, -- horse_exterior_whinny_05
-	-- Cri d'aigle plus grave et rugissement de lion
-	Griffon = {
+	-- Cri d'aigle plus grave et rugissement (Dragon cerf-volant, ex-Griffon)
+	DragonCerfVolant = {
 		son = "rbxassetid://133423182233493",
 		volume = 0.7,
 		vitesse = 0.85,
 		couche = couche("rbxassetid://9116295546", 0.4, 1.1, 0.25),
 	},
-	BaleineDesNuages = { son = "rbxassetid://7971843171", volume = 0.8, vitesse = 0.8, duree = 2.2, couche = TINTEMENT },
+	ColosseDeNuage = { son = "rbxassetid://7971843171", volume = 0.8, vitesse = 0.8, duree = 2.2, couche = TINTEMENT },
 
 	-- Zone 12, Bonbons (2026-12-09) : boing
 	OursonGelifie = { son = "rbxassetid://911714442", volume = 0.6, vitesse = 1.6, couche = BOING }, -- l'ours brun, très aigu

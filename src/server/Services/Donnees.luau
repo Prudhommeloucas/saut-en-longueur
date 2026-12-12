@@ -44,6 +44,27 @@ MIGRATIONS[1] = function(data)
 	end
 end
 
+-- v2 → v3 (T-410, 2026-12-12) : deux créatures de la zone 11 remplacées (D-53), les animaux déjà attrapés suivent.
+local RENOMMEES = { Griffon = "DragonCerfVolant", BaleineDesNuages = "ColosseDeNuage" }
+MIGRATIONS[2] = function(data)
+	if type(data.animaux) == "table" then
+		for _, a in data.animaux do
+			if type(a) == "table" and RENOMMEES[a.espece] then
+				a.espece = RENOMMEES[a.espece]
+			end
+		end
+	end
+	local trouves = type(data.index) == "table" and data.index.trouves
+	if type(trouves) == "table" then
+		for ancien, nouveau in RENOMMEES do
+			if trouves[ancien] then
+				trouves[nouveau] = trouves[nouveau] or trouves[ancien]
+				trouves[ancien] = nil
+			end
+		end
+	end
+end
+
 local magasin: DataStore? = nil
 local profils: { [Player]: any } = {} -- [player] = profil chargé (la table sauvegardée)
 local sessions: { [Player]: string } = {} -- verrou posé par le chargement de ce joueur (absent en fictif)

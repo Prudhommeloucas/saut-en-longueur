@@ -174,7 +174,7 @@ Index.ZONES = {
 			"Raie volante",
 			"Aigle tempête",
 			"Pégase",
-			"Griffon",
+			"Dragon cerf-volant",
 		},
 	},
 	{

@@ -27,6 +27,7 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - Ajouter une clé à `Config/Donnees.MODELE` suffit : elle est remplie toute seule chez les anciens joueurs.
 - Renommer, déplacer ou convertir une donnée : monter `VERSION` et écrire la migration `MIGRATIONS[ancienne version]` dans le service.
 - Version 2 (T-309, 2026-12-10) : `MIGRATIONS[1]` retire les clés de l'ancien jeu (`stats`, `equipement`, `compagnons`, `gemmes`, `oeufsOuverts`, `index.chance`, pages d'index autres que « zone:N »). Essayée sur un vrai profil v1 : chargé, réécrit en v2, record, pièces et chaussures gardés.
+- Version 3 (T-410, 2026-12-12) : `MIGRATIONS[2]` renomme les espèces remplacées de la zone 11 (`Griffon` → `DragonCerfVolant`, `BaleineDesNuages` → `ColosseDeNuage`) dans `animaux` et `index.trouves`. Vérifiée sur des données fabriquées, pas sur un vrai profil.
 - Ne stocker que des nombres (finis), textes, booléens et tables à clés texte ou listes sans trous.
 
 ## Studio
