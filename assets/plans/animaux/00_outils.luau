@@ -650,6 +650,12 @@ A.DETAILS_CAS = {
 	LynxBoreal = { plus = { "Neige" } },
 	OursNoir = { plus = { "PommePinEcaille" } },
 	LoupArgente = { plus = { "Lune" } },
+	-- zone 11
+	Colombe = { plus = { "Olivier" } },
+	Pegase = { plus = { "AileBord" } },
+	AigleTempete = { plus = { "Eclair" } },
+	DragonCerfVolant = { plus = { "Ruban" } },
+	ColosseDeNuage = { plus = { "Rayon" } },
 }
 
 local function commencePar(base, liste)
