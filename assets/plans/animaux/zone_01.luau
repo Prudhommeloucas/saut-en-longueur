@@ -129,7 +129,7 @@ ajouter("Poussin", 1, "Commun", function(an)
 	A.yeux(an, T, 1.95, 0.45, 1.25, 0.8)
 	-- Coquille cassée, posée à côté (coupe en cubes, bord dentelé)
 	local cq, ombre = c("#FFF8E7"), c("#EBDCC3")
-	local O = v(-4.6, 0, -1.6)
+	local O = v(-3.6, 0, -1.0)
 	bloc(an, "Coquille", O + v(0, 0.55, 0), 2.9, 1.1, 2.9, cq)
 	bloc(an, "CoquilleBordG", O + v(-1.55, 1.25, 0), 0.32, 1.5, 2.6, cq, { cube = true })
 	bloc(an, "CoquilleBordD", O + v(1.55, 1.05, 0), 0.32, 1.1, 2.6, cq, { cube = true })
@@ -138,7 +138,7 @@ ajouter("Poussin", 1, "Commun", function(an)
 	bloc(an, "CoquilleDent1", O + v(-0.6, 2.45, -1.55), 0.7, 0.6, 0.3, cq, { cube = true })
 	bloc(an, "CoquilleDent2", O + v(-1.55, 2.15, 0.6), 0.3, 0.5, 0.7, cq, { cube = true })
 	bloc(an, "CoquilleTache", O + v(1.72, 0.9, -0.4), 0.06, 0.4, 0.5, ombre, { cube = true })
-	bloc(an, "CoquilleEclat", v(-2.8, 0.12, 0.9), 0.7, 0.24, 0.5, cq, { cube = true, rot = rot(0, 30) })
+	bloc(an, "CoquilleEclat", v(-3.0, 0.12, 0.6), 0.7, 0.24, 0.5, cq, { cube = true, rot = rot(0, 30) })
 end)
 
 -- 2. Lapin (Commun) : ne lâche jamais sa carotte
@@ -347,7 +347,7 @@ ajouter("Vache", 5, "Rare", function(an)
 		bloc(an, "Trayon" .. i, v(q[1] * 1.1, 10.9, -5.2 + q[2] * 1.1), 0.5, 1, 0.5, rose, { cube = true })
 	end
 	-- Queue fine et son toupet
-	local q = A.courbe(v(0, 25, -12.2), v(0, 25.6, -14), v(0, 18, -13.8), v(0, 11, -13.4), 4)
+	local q = A.courbe(v(0, 23, -12.0), v(0, 24.6, -14), v(0, 18, -13.8), v(0, 11, -13.4), 4)
 	chaine(an, "Queue", q, { 1, 0.9, 0.8, 0.7, 0.6 }, { 1, 0.9, 0.8, 0.7, 0.6 }, blanc)
 	bloc(an, "QueueToupet", v(0, 10, -13.4), 1.5, 2.6, 1.5, noir)
 	-- Cou, fanon, tête
@@ -700,7 +700,7 @@ ajouter("LapinCornu", 0, "Secret", function(an)
 		{ -4.45, 5, -4 },
 		{ 4.45, 3.4, -5.6 },
 		{ -3.95, 9.4, 0.6 },
-		{ 0, 12.2, -3.4 },
+		{ 0, 11.6, -2.6 },
 		{ 1.6, 11.6, 0.2 },
 		{ -2.2, 6.6, -8.4 },
 	}

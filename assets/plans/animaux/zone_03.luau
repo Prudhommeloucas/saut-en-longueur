@@ -50,7 +50,7 @@ ajouter("Manchot", 1, "Commun", function(an)
 			{ cote = Vector3.xAxis }
 		)
 		-- pieds palmés orange posés devant
-		bloc(an, "Pied" .. s[1], v(s[2] * 1.3, 0.4, 1.4), 1.8, 0.8, 2.8, orange)
+		bloc(an, "Pied" .. s[1], v(s[2] * 1.3, 0.8, 1.4), 1.8, 1.6, 2.8, orange)
 	end
 	chaine(an, "Queue", { v(0, 2.0, -2.2), v(0, 0.8, -3.6) }, { 2.0, 1.2 }, { 0.6, 0.5 }, noir, { cote = Vector3.xAxis })
 	local T = A.repere(v(0, 11.0, 0.4), 4)
@@ -122,7 +122,7 @@ ajouter("Phoque", 2, "Commun", function(an)
 	end
 	A.yeux(an, T, 1.55, 0.6, 1.4, 1.2)
 	-- balle de plage rouge, blanche et bleue en équilibre sur le nez
-	local B = A.repere(p(T, 0, 2.4, 3.0), 0)
+	local B = A.repere(p(T, 0, 0.4, 3.0), 0)
 	dans(an, "Balle", B, 0, 1.4, 0, 2.8, 2.8, 2.8, rouge)
 	dans(an, "BalleRaie", B, 0, 1.4, 0, 2.9, 2.9, 0.8, BLANC, { cube = true })
 	dans(an, "BalleRaie2", B, 0, 1.4, 0, 0.8, 2.9, 2.9, c("#4FA3FF"), { cube = true })
@@ -198,7 +198,7 @@ ajouter("RenardPolaire", 4, "PeuCommun", function(an)
 	-- grosse queue touffue qui s'enroule sur le côté
 	local q = A.courbe(v(0, 7.2, -4.4), v(1.0, 6.6, -9.0), v(4.6, 3.6, -9.6), v(5.6, 2.2, -5.0), 5)
 	chaine(an, "Queue", q, { 2.0, 3.2, 3.8, 3.8, 3.2, 2.4 }, { 2.0, 3.0, 3.4, 3.4, 3.0, 2.2 }, C.poil)
-	bloc(an, "QueueBout", v(5.6, 2.0, -3.6), 2.2, 2.0, 1.6, ombre)
+	bloc(an, "QueueBout", v(5.6, 2.0, -4.6), 2.2, 2.0, 1.6, ombre)
 	chaine(an, "Cou", { v(0, 7.4, 3.8), v(0, 8.8, 5.0) }, { 3.4, 3.0 }, { 3.2, 2.8 }, C.poil)
 	local T = A.repere(v(0, 10.4, 5.8), -4)
 	teteCanide(an, T, C, 0.5)
@@ -209,8 +209,8 @@ ajouter("RenardPolaire", 4, "PeuCommun", function(an)
 		dans(an, "TouffeJoue" .. s[1], T, s[2] * 3.2, -1.4, 0.0, 0.8, 1.6, 1.8, C.poil, { rot = rot(0, 0, s[2] * 25) })
 	end
 	-- barrette flocon cyan sur l'oreille droite
-	flocon(an, "Barrette", T, 2.6, 2.6, 0.3, 1.5, cyan)
-	dans(an, "BarretteCoeur", T, 2.6, 2.6, 0.45, 0.45, 0.45, 0.2, BLANC, { matiere = NEON, cube = true })
+	flocon(an, "Barrette", T, 2.0, 2.7, -0.4, 1.5, cyan)
+	dans(an, "BarretteCoeur", T, 2.0, 2.7, -0.25, 0.45, 0.45, 0.2, BLANC, { matiere = NEON, cube = true })
 end)
 
 -- 5. Morse (Rare) : moustache de grand-père
@@ -235,7 +235,7 @@ ajouter("Morse", 5, "Rare", function(an)
 			fonce,
 			{ cote = Vector3.zAxis }
 		)
-		bloc(an, "NageoireAr" .. s[1], v(s[2] * 2.2, 0.5, -11.0), 3.0, 1.0, 3.4, fonce, { rot = rot(0, s[2] * 35) })
+		bloc(an, "NageoireAr" .. s[1], v(s[2] * 2.0, 1.0, -10.0), 3.0, 1.0, 3.4, fonce, { rot = rot(0, s[2] * 35) })
 	end
 	local T = A.repere(v(0, 12.0, 6.6), -6)
 	dans(an, "Tete", T, 0, 0, 0, 7.4, 5.8, 5.6, brun)
@@ -258,15 +258,15 @@ ajouter("Morse", 5, "Rare", function(an)
 		)
 		dans(an, "Sourcil" .. s[1], T, s[2] * 1.6, 1.85, 2.85, 1.8, 0.5, 0.4, moust, { cube = true, rot = rot(0, 0, -s[2] * 12) })
 	end
-	dans(an, "Nez", T, 0, -0.5, 4.45, 2.0, 0.8, 0.4, c("#5A3A2A"), { cube = true })
+	dans(an, "Nez", T, 0, -0.8, 4.4, 2.0, 0.8, 0.4, c("#5A3A2A"), { cube = true })
 	A.yeux(an, T, 1.6, 1.15, 2.95, 0.85)
 	-- petites lunettes rondes dorées sur le bout du nez
 	local or_ = c("#E8C04A")
 	for _, s in COTES do
-		dans(an, "Lunette" .. s[1], T, s[2] * 1.6, 0.1, 3.0, 1.5, 0.9, 0.15, or_, { cube = true, matiere = METAL })
-		dans(an, "Verre" .. s[1], T, s[2] * 1.6, 0.1, 3.05, 1.1, 0.55, 0.12, c("#CFEFFF"), { cube = true, matiere = NEON })
+		dans(an, "Lunette" .. s[1], T, s[2] * 1.6, 0.1, 2.85, 1.5, 0.9, 0.15, or_, { cube = true, matiere = METAL })
+		dans(an, "Verre" .. s[1], T, s[2] * 1.6, 0.1, 2.9, 1.1, 0.55, 0.12, c("#CFEFFF"), { cube = true, matiere = NEON })
 	end
-	dans(an, "LunettePont", T, 0, 0.25, 3.0, 1.8, 0.2, 0.15, or_, { cube = true, matiere = METAL })
+	dans(an, "LunettePont", T, 0, 0.25, 2.85, 1.8, 0.2, 0.15, or_, { cube = true, matiere = METAL })
 end)
 
 -- 6. Loup blanc (Rare) : pendentif lune autour du cou
@@ -306,8 +306,8 @@ ajouter("LoupBlanc", 6, "Rare", function(an)
 	end
 	-- collier fin et pendentif en croissant de lune qui luit
 	bloc(an, "Collier", v(0, 12.6, 7.4), 4.6, 0.5, 3.6, c("#4F6A8F"), { rot = rot(-35) })
-	bloc(an, "Pendentif", v(0, 10.6, 9.3), 1.6, 1.8, 0.4, lune, { matiere = NEON, cube = true })
-	bloc(an, "PendentifCreux", v(0.45, 10.9, 9.4), 1.0, 1.4, 0.45, C.ventre, { cube = true })
+	bloc(an, "Pendentif", v(0, 10.7, 8.85), 1.6, 1.8, 0.4, lune, { matiere = NEON, cube = true })
+	bloc(an, "PendentifCreux", v(0.45, 11.0, 8.95), 1.0, 1.4, 0.45, C.ventre, { cube = true })
 end)
 
 -- 7. Ours polaire (Épique) : jamais sans son chocolat chaud
@@ -321,13 +321,13 @@ ajouter("OursPolaire", 7, "Epique", function(an)
 	for _, s in COTES do
 		-- jambes allongées devant, plantes de pied vers l'avant
 		chaine(an, "Jambe" .. s[1], { v(s[2] * 3.4, 3.0, 1.0), v(s[2] * 3.6, 2.2, 6.0) }, { 4.0, 3.4 }, { 4.2, 3.6 }, blanc)
-		bloc(an, "Pied" .. s[1], v(s[2] * 3.6, 2.6, 7.6), 3.4, 4.4, 1.6, blanc)
-		bloc(an, "Coussinet" .. s[1], v(s[2] * 3.6, 2.4, 8.45), 2.2, 2.2, 0.3, nez, { cube = true })
+		bloc(an, "Pied" .. s[1], v(s[2] * 3.6, 2.6, 6.6), 3.4, 4.4, 1.6, blanc)
+		bloc(an, "Coussinet" .. s[1], v(s[2] * 3.6, 2.4, 7.45), 2.2, 2.2, 0.3, nez, { cube = true })
 		for i = 1, 3 do
 			bloc(
 				an,
 				"Griffe" .. s[1] .. i,
-				v(s[2] * (2.6 + i * 0.5), 4.4, 8.45),
+				v(s[2] * (2.6 + i * 0.5), 4.4, 7.45),
 				0.4,
 				0.6,
 				0.3,
@@ -389,7 +389,7 @@ ajouter("Orque", 8, "Mythique", function(an)
 	local q = A.courbe(v(0, 5.0, -5.0), v(0, 4.0, -10.0), v(0, 5.0, -14.0), v(0, 9.0, -16.0), 5)
 	chaine(an, "Queue", q, A.degrade(8.0, 2.4, 5), A.degrade(7.0, 2.0, 5), noir)
 	for _, s in COTES do
-		bloc(an, "NageoireQueue" .. s[1], v(s[2] * 2.6, 10.2, -16.4), 5.0, 0.8, 2.8, noir, { rot = rot(-30, s[2] * 20, s[2] * 10) })
+		bloc(an, "NageoireQueue" .. s[1], v(s[2] * 2.6, 9.4, -16.0), 5.0, 0.8, 2.8, noir, { rot = rot(-30, s[2] * 20, s[2] * 10) })
 		-- grandes nageoires pectorales arrondies, posées au sol
 		bloc(an, "Nageoire" .. s[1], v(s[2] * 6.0, 1.0, 4.0), 5.0, 0.9, 4.0, noir, { rot = rot(0, s[2] * 30, -s[2] * 10) })
 		-- tache blanche derrière l'œil et sur le flanc
@@ -403,7 +403,7 @@ ajouter("Orque", 8, "Mythique", function(an)
 	A.yeux(an, T, 3.05, 1.2, 0.6, 1.0)
 	dans(an, "Sourire", T, 0, -1.4, 2.2, 4.4, 0.3, 1.6, gris, { cube = true })
 	-- couronne de glace sur le front, pointes et gemmes qui luisent
-	local K = A.repere(v(0, 9.6, 7.0), -8)
+	local K = A.repere(v(0, 8.6, 7.0), -8)
 	dans(an, "Couronne", K, 0, 0, 0, 5.0, 1.2, 4.0, glace, { cube = true })
 	for i = -2, 2 do
 		local h = 2.4 - math.abs(i) * 0.5
@@ -424,7 +424,7 @@ ajouter("Yeti", 0, "Secret", function(an)
 		chaine(an, "Jambe" .. s[1], { v(s[2] * 3.0, 8.0, 0), v(s[2] * 3.2, 4.0, 0.8), v(s[2] * 3.2, 1.6, 0.4) }, { 4.0, 3.4, 3.0 }, { 4.2, 3.6, 3.2 }, indigo)
 		bloc(an, "Pied" .. s[1], v(s[2] * 3.2, 0.8, 1.4), 3.6, 1.6, 5.2, indigoC)
 		for i = 1, 2 do
-			bloc(an, "Griffe" .. s[1] .. i, v(s[2] * (2.4 + i * 1.4), 0.5, 4.2), 0.6, 0.5, 0.8, cyanC, { cube = true })
+			bloc(an, "Griffe" .. s[1] .. i, v(s[2] * (2.2 + i * 1.2), 0.5, 4.2), 0.6, 0.5, 0.8, cyanC, { cube = true })
 		end
 		-- longs bras qui pendent jusqu'aux genoux
 		chaine(
@@ -437,7 +437,7 @@ ajouter("Yeti", 0, "Secret", function(an)
 		)
 		bloc(an, "Main" .. s[1], v(s[2] * 7.4, 5.0, 2.4), 3.0, 2.8, 3.0, visage)
 	end
-	local T = A.repere(v(0, 21.4, 0.6), -4)
+	local T = A.repere(v(0, 21.0, 0.6), -4)
 	dans(an, "Tete", T, 0, 0, 0, 7.2, 6.0, 6.4, indigo)
 	dans(an, "Toupet", T, 0, 3.4, 0.2, 4.4, 1.6, 4.4, indigoC)
 	dans(an, "Visage", T, 0, -0.6, 2.6, 5.4, 4.0, 1.6, visage)
@@ -465,8 +465,8 @@ ajouter("Yeti", 0, "Secret", function(an)
 		{ -2.4, 8.4, 4.22 },
 		{ 5.52, 13.0, -1.0 },
 		{ -5.52, 10.4, 1.4 },
-		{ 2.0, 18.22, -2.0 },
-		{ -3.0, 18.22, 1.6 },
+		{ 5.0, 18.22, -2.0 },
+		{ -5.0, 18.22, 1.6 },
 	}
 	for i, e in etoiles do
 		bloc(an, "Etoile" .. i, v(e[1], e[2], e[3]), 0.7, 0.7, 0.7, i % 3 == 0 and violet or cyan, {
