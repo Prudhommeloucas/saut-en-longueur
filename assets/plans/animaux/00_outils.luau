@@ -571,6 +571,38 @@ function A.visibles(m)
 	return visibles(parts)
 end
 
+-- Détails lisses (D-51, demande de KHALDI, 2026-12-12) : une pièce trop petite pour porter un stud entier (dimension
+-- moyenne sous 1 stud : rayures, taches, griffes, dents, petites pattes…) et tous les yeux et reflets perdent leurs
+-- studs, pour que les détails restent lisibles. Une pièce et ses blocs d'arrondi (_X, _Z, _R) forment une unité.
+-- Sert aussi à repasser un modèle déjà posé.
+local LISSE_MAX = 1.0
+function A.lisser(m)
+	local unites = {}
+	for _, q in m:GetDescendants() do
+		if q:IsA("BasePart") then
+			local base = q.Name:gsub("_[XZR]$", "")
+			local u = unites[base] or { parts = {}, t = Vector3.zero }
+			unites[base] = u
+			table.insert(u.parts, q)
+			u.t = u.t:Max(q.Size)
+		end
+	end
+	local n = 0
+	for base, u in unites do
+		local d = { u.t.X, u.t.Y, u.t.Z }
+		table.sort(d)
+		if d[2] < LISSE_MAX or base:match("^Oeil") or base:match("^Reflet") then
+			for _, q in u.parts do
+				for _, face in { "Top", "Bottom", "Front", "Back", "Left", "Right" } do
+					q[face .. "Surface"] = Enum.SurfaceType.Smooth
+				end
+				n += 1
+			end
+		end
+	end
+	return n
+end
+
 function A.construire(an, hauteur, attributs)
 	local minY, maxY = math.huge, -math.huge
 	for _, p in an.pieces do
@@ -614,6 +646,7 @@ function A.construire(an, hauteur, attributs)
 	end
 	assert(corps, an.id .. " : pas de bloc Corps")
 	separerFaces(m)
+	A.lisser(m)
 	local reste = #A.visibles(m) -- faces superposées visibles restantes : doit valoir 0
 	m.PrimaryPart = corps
 	-- Pivot au sol sous le centre du corps : PivotTo pose l'animal sur ses pattes
