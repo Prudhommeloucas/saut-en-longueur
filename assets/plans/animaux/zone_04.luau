@@ -292,50 +292,100 @@ ajouter("GolemDeLave", 7, "Epique", function(an)
 	A.yeux(an, T, 1.3, 0.2, 2.65, 0.9, JAUNE)
 end)
 
+-- Plume plate de a à b (monde), à plat dans le plan de normale nrm : largeur dans ce plan, épaisseur ep le long de nrm
+local function plume(an, nom, a, b, larg, ep, couleur, nrm)
+	A.segment(an, nom, a, b, larg, ep, couleur, { cote = (b - a).Unit:Cross(nrm) })
+end
+
+-- Aile en éventail de plumes (côté s) : bras de l'épaule e au poignet w puis à la pointe t ; n plumes du bras vers
+-- la pointe, de « vers le bas et dehors » à « vers le haut et dehors » ; un rang de couvertures plus courtes devant.
+local function aileDePlumes(an, nom, s, e, w, t, n, longueur, couleurs, couverture)
+	chaine(an, nom, { e, w, t }, { 2.4, 1.8, 1.0 }, { 1.0, 0.8, 0.6 }, couleurs[1])
+	for k = 0, n - 1 do
+		local u = k / (n - 1)
+		local racine = u < 0.5 and e:Lerp(w, u * 2) or w:Lerp(t, (u - 0.5) * 2)
+		local ang = math.rad(-40 + 105 * u)
+		local dir = v(s * math.cos(ang), math.sin(ang), -0.35).Unit
+		local L = longueur * (0.75 + 0.45 * u)
+		plume(an, nom .. "Plume" .. k, racine, racine + dir * L, 1.5, 0.35, couleurs[(k % #couleurs) + 1], Vector3.zAxis)
+		plume(an, nom .. "Bout" .. k, racine + dir * (L - 0.2), racine + dir * (L + 1.0), 1.0, 0.3, couleurs[#couleurs], Vector3.zAxis)
+		if k % 2 == 0 then
+			plume(an, nom .. "Couv" .. k, racine + v(0, 0, 0.35), racine + v(0, 0, 0.35) + dir * L * 0.5, 1.7, 0.3, couverture, Vector3.zAxis)
+		end
+	end
+end
+
 -- 8. Phénix (Mythique) : renaît de ses cendres en souriant
 ajouter("Phenix", 8, "Mythique", function(an)
 	local rouge, orange, ambre, pale, patte = c("#FF5A2A"), c("#FF7A2A"), c("#FFB03A"), c("#FFE58A"), c("#C8401A")
-	-- oiseau debout, corps penché, ailes levées
+	-- oiseau debout, corps penché, plumage en écailles sur la poitrine
 	bloc(an, "Corps", v(0, 10.0, 0), 5.6, 6.4, 8.0, rouge, { rot = rot(30) })
 	bloc(an, "Ventre", v(0, 9.4, 1.6), 4.4, 5.0, 4.0, ambre, { rot = rot(30) })
+	for i = 1, 3 do
+		for j = -1, 1 do
+			bloc(an, "Ecaille" .. i .. (j + 2), v(j * 1.3, 12.2 - i * 1.4, 3.6 - i * 0.7), 1.4, 1.0, 0.5, i % 2 == 0 and pale or ambre, {
+				rot = rot(30, 0, j * 8),
+				cube = true,
+			})
+		end
+	end
+	-- collerette de plumes au bas du cou
+	for i = 0, 5 do
+		local a = i / 5 * math.pi
+		local o = v(math.cos(a) * 2.2, 13.0, 2.0 - math.sin(a) * 0.4)
+		plume(an, "Collerette" .. i, o, o + v(math.cos(a) * 1.4, -1.8, 0.8), 1.2, 0.3, i % 2 == 0 and orange or ambre, Vector3.zAxis)
+	end
 	for _, s in COTES do
-		-- pattes d'oiseau : cuisse, genou en arrière, tarse fin, doigts
 		chaine(an, "Patte" .. s[1], { v(s[2] * 1.4, 7.6, -0.4), v(s[2] * 1.5, 4.4, -1.4), v(s[2] * 1.5, 0.6, 0.0) }, { 1.6, 0.7, 0.6 }, { 1.6, 0.7, 0.6 }, patte)
 		for i = -1, 1 do
 			bloc(an, "Doigt" .. s[1] .. (i + 2), v(s[2] * 1.5 + i * 0.6, 0.25, 0.9), 0.4, 0.5, 2.0, patte, { cube = true, rot = rot(0, -i * 25) })
 		end
-		-- aile levée en trois rangs de plumes, du rouge au jaune
-		local e = v(s[2] * 2.6, 12.0, 0.4)
-		chaine(an, "Aile" .. s[1], { e, v(s[2] * 6.4, 15.0, -0.8), v(s[2] * 9.6, 18.6, -2.2) }, { 2.4, 1.8, 1.2 }, { 1.0, 0.8, 0.6 }, orange)
-		for i = 1, 4 do
-			local base = e + (v(s[2] * 9.6, 18.6, -2.2) - e) * (i / 4.4)
-			chaine(an, "Plume" .. s[1] .. i, { base, base + v(s[2] * 1.0, -4.2 + i * 0.4, -0.8) }, { 1.6, 1.0 }, { 0.4, 0.3 }, i % 2 == 0 and ambre or rouge, {
-				cote = Vector3.zAxis,
-			})
-		end
-		chaine(an, "PlumeBout" .. s[1], { v(s[2] * 9.6, 18.6, -2.2), v(s[2] * 11.0, 20.4, -2.8) }, { 1.0, 0.5 }, { 0.4, 0.3 }, pale)
+		-- plumes de cuisse
+		plume(an, "Culotte" .. s[1], v(s[2] * 1.8, 9.0, -0.6), v(s[2] * 2.0, 6.6, -1.4), 2.0, 0.5, orange, Vector3.xAxis)
+		-- aile levée en éventail, du rouge au jaune
+		aileDePlumes(
+			an,
+			"Aile" .. s[1],
+			s[2],
+			v(s[2] * 2.6, 12.4, 0.4),
+			v(s[2] * 6.0, 15.6, -0.6),
+			v(s[2] * 8.6, 19.4, -1.6),
+			9,
+			6.0,
+			{ rouge, orange, ambre, pale },
+			ambre
+		)
 	end
-	-- longue traîne de plumes qui ondule derrière
-	for i, d in { { 0, rouge }, { -1.4, orange }, { 1.4, orange } } do
-		local q = A.courbe(v(d[1], 8.4, -3.6), v(d[1] * 1.6, 5.6, -8.0), v(d[1] * 2.2, 4.0, -12.0), v(d[1] * 2.4, 6.0, -15.0), 5)
-		chaine(an, "Traine" .. i, q, A.degrade(1.6, 1.0, 5), A.degrade(0.6, 0.4, 5), d[2], { cote = Vector3.xAxis })
-		bloc(an, "TraineBout" .. i, q[#q] + v(0, 0.6, -0.4), 1.6, 1.6, 1.0, pale)
+	-- traîne de cinq grandes plumes en éventail, bout clair
+	for i = -2, 2 do
+		local dy = (i % 2) * 0.3 -- plumes voisines décalées : pas de faces superposées
+		local q = A.courbe(
+			v(i * 0.6, 8.4 + dy, -3.6),
+			v(i * 1.4, 5.6 + dy, -8.0),
+			v(i * 2.4, 4.4 + dy, -12.0),
+			v(i * 3.0, 5.6 - math.abs(i) * 0.6 + dy, -15.0),
+			5
+		)
+		chaine(an, "Traine" .. (i + 3), q, A.degrade(1.4 - (i % 2) * 0.15, 2.0 - (i % 2) * 0.2, 5), A.degrade(0.5, 0.4, 5), i % 2 == 0 and rouge or orange, { cote = Vector3.xAxis })
+		bloc(an, "TraineBout" .. (i + 3), q[#q] + v(0, 0.2, -0.6), 2.2, 0.5, 1.8, pale, { cube = true })
+		bloc(an, "TraineOeil" .. (i + 3), q[#q] + v(0, 0.5, -0.6), 1.0, 0.2, 0.9, rouge, { cube = true })
 	end
 	chaine(an, "Cou", { v(0, 12.6, 2.4), v(0, 15.2, 3.2) }, { 3.0, 2.6 }, { 3.0, 2.6 }, rouge)
 	local T = A.repere(v(0, 16.6, 3.6), 0)
 	dans(an, "Tete", T, 0, 0, 0, 3.6, 3.4, 3.8, rouge)
 	chaine(an, "Bec", { p(T, 0, -0.2, 1.8), p(T, 0, -0.9, 3.6) }, { 1.2, 0.4 }, { 1.0, 0.4 }, ambre)
 	dans(an, "Sourire", T, 0, -0.9, 1.9, 1.6, 0.2, 0.3, c("#8A2018"), { cube = true })
-	-- huppe de flammes
-	for i = -1, 1 do
-		chaine(an, "Huppe" .. (i + 2), { p(T, i * 0.8, 1.4, -0.4), p(T, i * 1.4, 4.4 - math.abs(i) * 0.8, -1.6) }, { 0.9, 0.4 }, { 0.6, 0.3 }, i == 0 and JAUNE or ambre)
+	-- huppe de cinq plumes de feu
+	for i = -2, 2 do
+		local a, b = p(T, i * 0.5, 1.4, -0.4), p(T, i * 1.2, 4.6 - math.abs(i) * 0.7, -1.8)
+		plume(an, "Huppe" .. (i + 3), a, b, 0.9, 0.3, i == 0 and JAUNE or (i % 2 == 0 and orange or ambre), Vector3.zAxis)
 	end
 	A.yeux(an, T, 1.5, 0.4, 1.4, 0.85)
 end)
 
 -- 9. Dragon de lave (Secret) : né d'une étoile tombée dans le volcan
 ajouter("DragonDeLave", 0, "Secret", function(an)
-	local nuit, nuitC, aileC, corne = c("#24182E"), c("#2E2040"), c("#3A2648"), c("#FFB03A")
+	local nuit, nuitC, aileC, aileL, corne = c("#24182E"), c("#2E2040"), c("#3A2648"), c("#5A3060"), c("#FFB03A")
 	local cyan, cyanC = c("#6EE7FF"), c("#BFF6FF")
 	bloc(an, "Corps", v(0, 10.0, -0.6), 8.0, 7.0, 14.0, nuit)
 	bloc(an, "Poitrine", v(0, 9.8, 5.2), 7.2, 7.6, 4.4, nuit)
@@ -353,16 +403,36 @@ ajouter("DragonDeLave", 0, "Secret", function(an)
 		for i = 1, 2 do
 			bloc(an, "Griffe" .. s[1] .. i, v(s[2] * (2.4 + i * 0.8), 0.35, 7.0), 0.4, 0.7, 0.6, corne, { cube = true })
 		end
-		-- ailes repliées en éventail au-dessus du dos
-		local epaule = v(s[2] * 3.6, 13.0, 2.4)
-		local coude = v(s[2] * 7.4, 18.0, -0.4)
-		chaine(an, "AileBras" .. s[1], { epaule, coude }, { 1.2, 1.0 }, { 1.2, 1.0 }, nuitC)
-		for i, d in { { 11.0, 15.0, -3.0 }, { 10.4, 10.6, -5.4 }, { 7.6, 8.6, -7.6 } } do
-			local bout = v(s[2] * d[1], d[2], d[3])
-			chaine(an, "AileDoigt" .. s[1] .. i, { coude, bout }, { 0.5, 0.35 }, { 0.5, 0.35 }, corne)
+		-- grandes ailes déployées : bras jusqu'au poignet, quatre doigts en éventail, membrane entre chaque doigt
+		local epaule = v(s[2] * 3.6, 13.0, 1.6)
+		local poignet = v(s[2] * 9.0, 20.0, -0.6)
+		chaine(an, "AileBras" .. s[1], { epaule, (epaule + poignet) / 2 + v(0, 0.6, 0), poignet }, { 1.6, 1.3, 1.0 }, { 1.6, 1.3, 1.0 }, nuitC)
+		bloc(an, "AileGriffe" .. s[1], poignet + v(0, 0.9, 0.4), 0.6, 1.4, 0.6, corne, { cube = true, rot = rot(20) })
+		local bouts = {
+			v(s[2] * 17.0, 18.6, -2.4),
+			v(s[2] * 16.4, 12.6, -4.6),
+			v(s[2] * 13.0, 8.6, -6.6),
+			v(s[2] * 8.4, 8.0, -7.6),
+		}
+		for i, b in bouts do
+			chaine(an, "AileDoigt" .. s[1] .. i, { poignet, (poignet + b) / 2, b }, { 0.7, 0.55, 0.35 }, { 0.7, 0.55, 0.35 }, corne)
 		end
-		bloc(an, "AileToile" .. s[1], v(s[2] * 7.0, 13.6, -3.0), 0.4, 7.0, 7.4, aileC, { rot = rot(-20, 0, s[2] * 30), cube = true })
-		bloc(an, "AileToile2" .. s[1], v(s[2] * 8.6, 14.6, -2.4), 0.3, 4.6, 5.0, aileC, { rot = rot(-35, 0, s[2] * 45), cube = true })
+		-- membranes : un éventail par paire de doigts (étroit au poignet, large au bord), la dernière jusqu'au flanc
+		local bords = { bouts[1], bouts[2], bouts[3], bouts[4], epaule + v(0, -2.4, -4.4) }
+		for i = 1, 4 do
+			local a, b = bords[i], bords[i + 1]
+			local m = (a + b) / 2
+			local larg = (a - b).Magnitude
+			local nrm = (a - poignet):Cross(b - poignet).Unit
+			local base = poignet + (m - poignet) * 0.08
+			local mil = poignet + (m - poignet) * 0.55
+			local cote = (a - b).Unit
+			A.segment(an, "AileToile" .. s[1] .. i, base, mil, larg * 0.32, 0.3, i % 2 == 0 and aileL or aileC, { cote = cote, cube = true })
+			A.segment(an, "AileToileBord" .. s[1] .. i, mil - (m - poignet).Unit * 0.3, m - (m - poignet).Unit * 0.4, larg * 0.78, 0.26, i % 2 == 0 and aileL or aileC, {
+				cote = cote,
+				cube = true,
+			})
+		end
 	end
 	local q = A.courbe(v(0, 10.4, -7.4), v(0, 8.0, -12.0), v(4.0, 3.0, -14.0), v(7.0, 1.6, -10.0), 6)
 	chaine(an, "Queue", q, A.degrade(3.6, 1.0, 6), A.degrade(3.4, 0.9, 6), nuit)
