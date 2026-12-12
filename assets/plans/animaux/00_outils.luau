@@ -17,13 +17,14 @@
 local A = {}
 _G.Anim = A
 
-A.NEON = Enum.Material.Neon
+-- Plus de Neon sur les animaux (D-49, demande de KHALDI, 2026-12-12) : les pièces « NEON » restent des cubes, en Plastic
+A.NEON = Enum.Material.Plastic
 A.METAL = Enum.Material.Metal
 A.NOIR = Color3.fromRGB(27, 27, 34)
 A.BLANC = Color3.fromRGB(255, 255, 255)
 
--- Hauteur du modèle en studs selon le rang (D-38) ; la zone et la taille tirée multiplient ensuite.
-A.HAUTEUR_RANG = { [1] = 2.5, [2] = 2.5, [3] = 5, [4] = 5, [5] = 7.5, [6] = 7.5, [7] = 10, [8] = 10, [0] = 12 }
+-- Hauteur du modèle en studs selon le rang (D-49, remplace D-38) ; la zone et la taille tirée multiplient ensuite.
+A.HAUTEUR_RANG = { [1] = 4, [2] = 5, [3] = 6.5, [4] = 8, [5] = 10, [6] = 12, [7] = 14, [8] = 16, [0] = 20 }
 
 -- Arrondi en escalier (D-44) : appliqué après la mise à l'échelle, en studs
 local ARRONDI_MIN = 0.28 -- plus petite dimension sous laquelle un bloc reste un cube
