@@ -1,19 +1,37 @@
--- Achats en Robux (T-701 ; repris du service de l'ancien jeu, branche ancien-achats). Ici, les passes (Config/Passes) :
--- vérifiés auprès de Roblox à l'arrivée du joueur et à chaque achat, posés en attribut « Passe<cle> » (vrai s'il le
--- possède), et gardés en copie dans le profil (passes[cle] = true) au cas où Roblox ne répond pas.
--- Les produits (achats répétables, reçus notés et confirmés après sauvegarde) viendront à T-702.
+-- Achats en Robux (T-701, T-702 ; repris du service de l'ancien jeu, branche ancien-achats).
+-- Passes (Config/Passes) : vérifiés auprès de Roblox à l'arrivée du joueur et à chaque achat, posés en attribut
+-- « Passe<cle> » (vrai s'il le possède), et gardés en copie dans le profil (passes[cle] = true) au cas où Roblox ne
+-- répond pas.
+-- Produits (Config/Produits) : livrés uniquement ici, dans MarketplaceService.ProcessReceipt. Chaque reçu livré est
+-- noté dans le profil de l'acheteur (recus[PurchaseId]) pour ne jamais livrer deux fois, et n'est confirmé à Roblox
+-- (PurchaseGranted) qu'après une sauvegarde réussie ; sinon Roblox le représentera plus tard.
+-- Attributs posés : SautsChanceux (réserve, sur le joueur), TiragesPayantsInterdits (PolicyService, sur le joueur),
+-- ChanceServeur, ChanceServeurFin, ChanceServeurNom (sur Workspace, lus par Produits.chanceServeur).
+-- Cadeau : l'acheteur choisit d'abord le destinataire et le produit (événement ChoisirCadeau, réponse CadeauChoisi) ;
+-- le reçu qui suit, s'il est de ce produit et arrive dans les Produits.CADEAU_DELAI s, est livré au destinataire.
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
+local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local Passes = require(Config:WaitForChild("Passes"))
+local Produits = require(Config:WaitForChild("Produits"))
+local Squat = require(Config:WaitForChild("Squat"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
+local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Donnees = require(script.Parent.Donnees)
+local Squats = require(script.Parent.Squats)
 
 local Achats = {}
+
+type Cadeau = { pour: number, cle: string, heure: number }
+local cadeaux: { [Player]: Cadeau } = {} -- destinataire choisi par chaque acheteur
+
+---------------------------------------------------------------- Passes
 
 local function poserPasse(player: Player, cle: string, possede: boolean)
 	player:SetAttribute(Passes.attribut(cle), possede)
@@ -57,9 +75,197 @@ local function surPasseAchete(player: Player, id: number, achete: boolean)
 	end
 end
 
+---------------------------------------------------------------- Règles par pays
+
+-- Tirages payants interdits pour ce joueur ? Si Roblox ne répond pas, on les interdit (prudence).
+local function verifierPolitique(player: Player)
+	local ok, infos = pcall(function()
+		return PolicyService:GetPolicyInfoForPlayerAsync(player)
+	end)
+	if player.Parent ~= Players then
+		return
+	end
+	local interdits = not ok or (type(infos) == "table" and infos.ArePaidRandomItemsRestricted == true)
+	player:SetAttribute("TiragesPayantsInterdits", interdits)
+end
+
+local function vendable(player: Player, p: Produits.Produit): boolean
+	return not (Produits.TIRAGE[p.genre] and player:GetAttribute("TiragesPayantsInterdits") ~= false)
+end
+
+---------------------------------------------------------------- Livraison
+
+local function publierSauts(player: Player)
+	local d = Donnees.donnees(player)
+	player:SetAttribute("SautsChanceux", d and d.sautsChanceux or 0)
+end
+
+-- Chance du serveur : le multiplicateur en cours devient le plus grand des deux, la durée s'ajoute au temps restant
+local function chanceServeur(acheteur: Player, multiplicateur: number)
+	local maintenant = Workspace:GetServerTimeNow()
+	local enCours = Produits.chanceServeur()
+	local fin = Workspace:GetAttribute("ChanceServeurFin")
+	local reste = if enCours > 1 and type(fin) == "number" then math.max(fin - maintenant, 0) else 0
+	Workspace:SetAttribute("ChanceServeur", math.max(enCours, multiplicateur))
+	Workspace:SetAttribute(
+		"ChanceServeurFin",
+		maintenant + math.min(reste + Produits.CHANCE_SERVEUR_DUREE, Produits.CHANCE_SERVEUR_MAX)
+	)
+	Workspace:SetAttribute("ChanceServeurNom", acheteur.DisplayName)
+	Remotes.Notif:FireAllClients(string.format(Textes.CHANCE_SERVEUR_ANNONCE, acheteur.DisplayName, multiplicateur))
+end
+
+-- Donne le contenu du produit à `pour` ; rend le texte de ce qui a été donné (pour les messages)
+local function livrer(acheteur: Player, pour: Player, p: Produits.Produit): string
+	local d = Donnees.donnees(pour)
+	if p.genre == "sauts" then
+		d.sautsChanceux = (d.sautsChanceux or 0) + (p.sauts or 0)
+		publierSauts(pour)
+		return string.format(Textes.PRODUIT_SAUTS, p.sauts or 0)
+	elseif p.genre == "argent" then
+		local revenu = pour:GetAttribute("RevenuParSeconde")
+		local montant = Produits.argent(
+			p.secondes or 0,
+			if type(revenu) == "number" then revenu else 0,
+			pour:GetAttribute("Chaussures") :: string?
+		)
+		local ls = pour:FindFirstChild("leaderstats")
+		local argent = ls and ls:FindFirstChild("Argent") :: NumberValue?
+		if argent then
+			argent.Value += montant
+		end
+		return string.format(Textes.PRODUIT_ARGENT, Nombres.abreger(montant))
+	elseif p.genre == "sueur" then
+		local avant = d.squat.niveau
+		Squats.ajouterSueur(pour, Produits.sueur(p.secondes or 0, d.squat.cage))
+		return string.format(
+			Textes.PRODUIT_PUISSANCE,
+			Nombres.abreger((d.squat.niveau - avant) * Squat.PUISSANCE_PAR_NIVEAU)
+		)
+	end
+	chanceServeur(acheteur, p.multiplicateur or 1)
+	return string.format(Textes.PRODUIT_CHANCE_SERVEUR, p.multiplicateur or 1)
+end
+
+-- Garde les Produits.RECUS_GARDES reçus les plus récents
+local function noterRecu(d: any, recu: string)
+	d.recus[recu] = os.time()
+	local liste = {}
+	for r, t in d.recus do
+		table.insert(liste, { r = r, t = t })
+	end
+	if #liste > Produits.RECUS_GARDES then
+		table.sort(liste, function(a, b)
+			return a.t > b.t
+		end)
+		for i = Produits.RECUS_GARDES + 1, #liste do
+			d.recus[liste[i].r] = nil
+		end
+	end
+end
+
+-- Destinataire du cadeau choisi par l'acheteur pour ce produit, s'il est encore valable
+local function destinataire(acheteur: Player, cle: string, p: Produits.Produit): Player?
+	local c = cadeaux[acheteur]
+	if not c or c.cle ~= cle or os.clock() - c.heure > Produits.CADEAU_DELAI then
+		return nil
+	end
+	cadeaux[acheteur] = nil
+	local pour = Players:GetPlayerByUserId(c.pour)
+	if pour and pour ~= acheteur and Donnees.estCharge(pour) and vendable(pour, p) then
+		return pour
+	end
+	return nil
+end
+
+local function traiterRecu(infos): Enum.ProductPurchaseDecision
+	local acheteur = Players:GetPlayerByUserId(infos.PlayerId)
+	local d = acheteur and Donnees.donnees(acheteur)
+	if not (acheteur and d) then
+		-- Joueur parti ou pas encore chargé : Roblox représentera le reçu à son prochain passage
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local recu = tostring(infos.PurchaseId)
+	if d.recus[recu] then
+		-- Déjà livré : il ne manque que la sauvegarde
+		return if Donnees.sauvegarderAsync(acheteur)
+			then Enum.ProductPurchaseDecision.PurchaseGranted
+			else Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local cle, p = Produits.de(infos.ProductId)
+	if not (cle and p) then
+		warn(`[Achats] produit inconnu {infos.ProductId} acheté par {acheteur.Name}, reçu {recu}`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local pour = (Produits.OFFRABLE[p.genre] and destinataire(acheteur, cle, p)) or acheteur
+	local ok, quoi = pcall(livrer, acheteur, pour, p)
+	if not ok then
+		warn(`[Achats] livraison de {cle} à {pour.Name} échouée (reçu {recu}) : {quoi}`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	noterRecu(d, recu)
+	if pour ~= acheteur then
+		-- Le destinataire d'abord : si sa sauvegarde échoue, le reçu reste à confirmer et sera repris plus haut
+		task.spawn(Donnees.sauvegarderAsync, pour)
+		Remotes.Notif:FireClient(pour, string.format(Textes.CADEAU_RECU, acheteur.DisplayName, quoi))
+		Remotes.Notif:FireClient(acheteur, string.format(Textes.CADEAU_ENVOYE, pour.DisplayName, quoi))
+	elseif p.genre ~= "serveur" then
+		Remotes.Notif:FireClient(acheteur, string.format(Textes.ACHAT_PRODUIT, quoi))
+	end
+	if Donnees.sauvegarderAsync(acheteur) then
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+	return Enum.ProductPurchaseDecision.NotProcessedYet
+end
+
+---------------------------------------------------------------- Cadeau
+
+local function surChoixCadeau(acheteur: Player, userId: unknown, cle: unknown)
+	local p = type(cle) == "string" and Produits.LISTE[cle]
+	local pour = type(userId) == "number" and Players:GetPlayerByUserId(userId)
+	if not (p and Produits.OFFRABLE[p.genre]) then
+		cadeaux[acheteur] = nil
+		Remotes.CadeauChoisi:FireClient(acheteur, false, Textes.CADEAU_PAS_OFFRABLE)
+		return
+	end
+	if not (pour and pour ~= acheteur and Donnees.estCharge(pour) and vendable(pour, p)) then
+		cadeaux[acheteur] = nil
+		Remotes.CadeauChoisi:FireClient(acheteur, false, Textes.CADEAU_IMPOSSIBLE)
+		return
+	end
+	cadeaux[acheteur] = { pour = pour.UserId, cle = cle :: string, heure = os.clock() }
+	Remotes.CadeauChoisi:FireClient(acheteur, true, pour.DisplayName)
+end
+
+-- Saut chanceux activé ou non (il faut des sauts en réserve, et les tirages payants permis)
+local function surActiverSaut(player: Player, actif: unknown)
+	local d = Donnees.donnees(player)
+	local permis = d ~= nil and (d.sautsChanceux or 0) > 0 and player:GetAttribute("TiragesPayantsInterdits") == false
+	player:SetAttribute("SautChanceuxActif", actif == true and permis)
+end
+
+---------------------------------------------------------------- Interface
+
+-- Vrai si ce produit peut être proposé à ce joueur (règles par pays, produit déjà créé sur Roblox)
+function Achats.vendable(player: Player, cle: string): boolean
+	local p = Produits.LISTE[cle]
+	return p ~= nil and p.id ~= 0 and vendable(player, p)
+end
+
 function Achats.demarrer()
 	Donnees.auChargement(verifierPasses)
+	Donnees.auChargement(publierSauts)
+	Players.PlayerAdded:Connect(verifierPolitique)
+	for _, player in Players:GetPlayers() do
+		task.spawn(verifierPolitique, player)
+	end
+	Players.PlayerRemoving:Connect(function(player)
+		cadeaux[player] = nil
+	end)
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(surPasseAchete)
+	MarketplaceService.ProcessReceipt = traiterRecu
+	Remotes.ChoisirCadeau.OnServerEvent:Connect(surChoixCadeau)
+	Remotes.ActiverSautChanceux.OnServerEvent:Connect(surActiverSaut)
 end
 
 return Achats

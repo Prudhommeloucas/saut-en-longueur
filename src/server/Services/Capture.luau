@@ -14,6 +14,7 @@ local ChaussuresConfig = require(Config:WaitForChild("Chaussures"))
 local Mutations = require(Config:WaitForChild("Mutations"))
 local Tailles = require(Config:WaitForChild("Tailles"))
 local Passes = require(Config:WaitForChild("Passes"))
+local Produits = require(Config:WaitForChild("Produits"))
 local Donnees = require(script.Parent.Donnees)
 local Index = require(script.Parent.Index)
 local Remotes = require(Shared:WaitForChild("Remotes"))
@@ -142,12 +143,26 @@ function Capture.attraper(player: Player, sousZone: BasePart?, paire: number): {
 		return nil
 	end
 	local n = (d.captures or 0) + 1 -- captures du joueur depuis toujours (profil : captures)
-	local chance = if Passes.possede(player, "Chance") then Passes.CHANCE else 1
+	local chance = (if Passes.possede(player, "Chance") then Passes.CHANCE else 1) * Produits.chanceServeur()
+	-- saut chanceux (T-702) : un de la réserve par saut tant que le joueur l'a activé
+	local chanceux = player:GetAttribute("SautChanceuxActif") == true
+		and (d.sautsChanceux or 0) > 0
+		and AnimauxConfig.DEBUT[n] == nil -- pas sur une capture scénarisée du début
+	if chanceux then
+		chance *= Produits.SAUT_CHANCEUX
+	end
 	local a = Capture.tirer(zone, sous, paire, rnd, AnimauxConfig.DEBUT[n], chance)
 	if not a then
 		return nil
 	end
 	d.captures = n
+	if chanceux then
+		d.sautsChanceux -= 1
+		player:SetAttribute("SautsChanceux", d.sautsChanceux)
+		if d.sautsChanceux <= 0 then
+			player:SetAttribute("SautChanceuxActif", false)
+		end
+	end
 	local nouveau = d.index.trouves[a.espece] == nil
 	-- l'index retient chaque variante attrapée : trouves[espece]["mutation:taille"] = true
 	local connu = not Index.enregistrer(player, a.espece, (a.mutation or "Aucune") .. ":" .. (a.taille or "Normale"))

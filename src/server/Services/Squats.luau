@@ -67,12 +67,22 @@ local function repetition(player: Player)
 		return
 	end
 	local bonus = player:GetAttribute("BonusIndex") -- pages d'index récupérées (service Index)
-	s.sueur += SquatConfig.sueurRepetition(s.cage) * (1 + (if type(bonus) == "number" then bonus else 0)) * (if Passes.possede(
-			player,
-			"Squats"
-		)
-		then Passes.SQUATS
-		else 1)
+	Squats.ajouterSueur(
+		player,
+		SquatConfig.sueurRepetition(s.cage)
+			* (1 + (if type(bonus) == "number" then bonus else 0))
+			* (if Passes.possede(player, "Squats") then Passes.SQUATS else 1)
+	)
+end
+
+-- Ajoute `sueur` au joueur (répétition, lot de puissance en Robux) ; la barre pleine fait monter le niveau
+function Squats.ajouterSueur(player: Player, sueur: number)
+	local data = Donnees.donnees(player)
+	local s = data and data.squat
+	if not s or sueur ~= sueur or sueur <= 0 then
+		return
+	end
+	s.sueur += sueur
 	local besoin = SquatConfig.sueurNiveau(s.niveau)
 	while s.sueur >= besoin do
 		s.sueur -= besoin

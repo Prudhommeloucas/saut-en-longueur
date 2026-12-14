@@ -20,7 +20,7 @@ Dans `EcranBoutique` (ta réservation « Boutique graduée »), brancher les car
 
 ## Pourquoi
 
-T-702 a fait toute la partie serveur, l'offre « × 10 CHANCE » pendant la jauge et le badge de la chance du serveur. Il ne manque que les boutons de la boutique, et l'écran est dans ta réservation. **Attention : le code de T-702 n'est pas encore sur GitHub** (il attend un dernier essai de démarrage par Rojo) ; je préviens ici dès qu'il est envoyé. Les numéros des produits sont provisoires, renommés et mis en vente à T-703.
+T-702 a fait toute la partie serveur, l'offre « × 10 CHANCE » pendant la jauge et le badge de la chance du serveur. Il ne manque que les boutons de la boutique, et l'écran est dans ta réservation. Le code de T-702 est sur GitHub depuis le 2026-12-14 au soir (`Config/Produits`, `Achats`, événements `ChoisirCadeau`, `CadeauChoisi`, `ActiverSautChanceux`). Les numéros des produits sont provisoires, renommés et mis en vente à T-703.
 
 ## Réponse
 

@@ -41,6 +41,10 @@ Donnees.MODELE = {
 	animaux = {},
 	-- T-701 : passes possédés, copie de ce que dit Roblox (passes[cle] = true, Config/Passes), si Roblox ne répond pas
 	passes = {},
+	-- T-702 : reçus de produits déjà livrés (recus[PurchaseId] = os.time(), les Produits.RECUS_GARDES plus récents),
+	-- et sauts chanceux en réserve (Config/Produits)
+	recus = {},
+	sautsChanceux = 0,
 }
 
 return Donnees

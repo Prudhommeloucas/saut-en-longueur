@@ -72,6 +72,14 @@ local EVENEMENTS = {
 	-- serveur → joueurs : (userId: number, nom: string, espece: string, mutation: string?, taille: string?) un joueur
 	-- vient d'attraper un animal assez rare pour être annoncé à tout le serveur (Config/Annonce, contrôleur AnnonceCapture)
 	"AnnonceCapture",
+	-- joueur → serveur : (userId: number?, cle: string?) offrir le produit `cle` (Config/Produits) à ce joueur du serveur ;
+	-- à faire juste avant PromptProductPurchase (T-702). userId nil : plus de cadeau en attente
+	"ChoisirCadeau",
+	-- serveur → joueur : (ok: boolean, texte: string) réponse à ChoisirCadeau : ok, texte = nom du destinataire (lancer
+	-- l'achat) ; refusé, texte = la raison à afficher
+	"CadeauChoisi",
+	-- joueur → serveur : (actif: boolean) dépenser un saut chanceux de la réserve à chaque saut, ou plus (T-702)
+	"ActiverSautChanceux",
 	-- joueur → serveur : () bouton de test « Force » : + Squat.TRICHE_NIVEAUX niveaux de squat (en Studio seulement)
 	"TricheForce",
 }

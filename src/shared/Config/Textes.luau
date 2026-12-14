@@ -80,6 +80,22 @@ return {
 	BOUTIQUE_PASSES = "Passes",
 	ACHAT_PASSE = "Merci ! Passe « %s » activé",
 	SAUT_AUTO = "Auto",
+	-- Produits en Robux (service Achats, T-702)
+	ACHAT_PRODUIT = "Merci ! %s",
+	PRODUIT_SAUTS = "+%d sauts chanceux",
+	PRODUIT_ARGENT = "+$%s",
+	PRODUIT_PUISSANCE = "+%s Puissance",
+	PRODUIT_CHANCE_SERVEUR = "Chance × %d pour tout le serveur",
+	CHANCE_SERVEUR_ANNONCE = "%s offre la chance × %d à tout le serveur !",
+	CHANCE_SERVEUR = "Chance du serveur × %d", -- badge, suivi du temps restant
+	CADEAU_RECU = "%s t'offre un cadeau : %s",
+	CADEAU_ENVOYE = "Cadeau envoyé à %s : %s",
+	CADEAU_IMPOSSIBLE = "Ce joueur ne peut pas recevoir ce cadeau",
+	CADEAU_PAS_OFFRABLE = "Cet achat ne s'offre pas",
+	-- Saut chanceux (contrôleur SautChanceux)
+	SAUT_CHANCEUX = "× %d CHANCE",
+	SAUT_CHANCEUX_RESERVE = "%d en réserve",
+	SAUT_CHANCEUX_ACTIF = "ACTIVÉ",
 	-- valeur d'un lot, au-dessus de son prix
 	BOUTIQUE_VALEUR_ARGENT = "+$%s",
 	BOUTIQUE_VALEUR_PUISSANCE = "+%s Puissance",
