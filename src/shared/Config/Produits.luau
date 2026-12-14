@@ -9,6 +9,7 @@
 --   serveur : chance × `multiplicateur` pour tout le serveur pendant CHANCE_SERVEUR_DUREE
 local Squat = require(script.Parent:WaitForChild("Squat"))
 local Chaussures = require(script.Parent:WaitForChild("Chaussures"))
+local Passes = require(script.Parent:WaitForChild("Passes"))
 
 local Produits = {}
 
@@ -104,6 +105,31 @@ function Produits.chanceServeur(): number
 		return math.max(m, 1)
 	end
 	return 1
+end
+
+-- Bonus des chances de mutation et de taille de ce joueur, comme le service Capture le calcule : chaussures portées
+-- (attribut Chaussures) × passe Chance × 2 × chance du serveur, × SAUT_CHANCEUX si `chanceux`
+function Produits.bonus(player: Player, chanceux: boolean): number
+	local portee = player:GetAttribute("Chaussures")
+	local numero = Chaussures.NUMERO[if type(portee) == "string" then portee else Chaussures.DEPART] or 1
+	local b = Chaussures.bonus(numero)
+		* (if Passes.possede(player, "Chance") then Passes.CHANCE else 1)
+		* Produits.chanceServeur()
+	return if chanceux then b * Produits.SAUT_CHANCEUX else b
+end
+
+-- Chances affichées (règle des tirages payants, Monétisation) : chance de chaque entrée de `liste`
+-- (Mutations.LISTE ou Tailles.LISTE) avec ce bonus, exactement comme le tirage (de la plus rare à la plus commune,
+-- total plafonné à 1), dans l'ordre de la liste ; puis la chance de n'en avoir aucune
+function Produits.chances(liste: { { id: string, nom: string, chance: number } }, bonus: number): ({ number }, number)
+	local reste = 1
+	local t = {}
+	for i = #liste, 1, -1 do
+		local c = math.min(liste[i].chance * bonus, reste)
+		t[i] = c
+		reste -= c
+	end
+	return t, math.max(reste, 0)
 end
 
 -- Prix de la prochaine paire de chaussures après la paire portée (la dernière si le joueur les a toutes)

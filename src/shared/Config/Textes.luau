@@ -96,6 +96,15 @@ return {
 	SAUT_CHANCEUX = "× %d CHANCE",
 	SAUT_CHANCEUX_RESERVE = "%d en réserve",
 	SAUT_CHANCEUX_ACTIF = "ACTIVÉ",
+	SAUT_CHANCEUX_ACHETER = "Acheter \u{E002} %d",
+	-- panneau des chances du saut chanceux (règle des tirages payants)
+	CHANCES_TITRE = "Chances",
+	CHANCES_ENTETE = "sans → × %d",
+	CHANCES_LIGNE = "%s → %s",
+	CHANCES_MUTATION = "Mutation",
+	CHANCES_AUCUNE = "Aucune",
+	CHANCES_TAILLE = "Taille",
+	CHANCES_MINI = "< 0,01 %",
 	-- valeur d'un lot, au-dessus de son prix
 	BOUTIQUE_VALEUR_ARGENT = "+$%s",
 	BOUTIQUE_VALEUR_PUISSANCE = "+%s Puissance",
