@@ -54,12 +54,12 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | `squat_rep` | Effort court à chaque répétition, discret. En jeu (T-406) : `Sons.SquatRep`, petit pop à hauteur un peu variée, joué par `Audio` quand l'attribut `Sueur` monte sans changement de niveau |
 | `squat_bonus` | Pop quand on touche la pastille. Choisi (T-406) : `Sons.SquatBonus` ; la pastille (T-302) le jouera par `Audio.jouer("SquatBonus")` |
 | `niveau` | Montée de trois notes. En jeu (T-406) : `Sons.Niveau` quand `NiveauSquat` monte |
-| `pieces` | Pièces qui tombent (revenus, vente) |
+| `pieces` | Pièces qui tombent (revenus, vente). En jeu (2026-12-14, P2) : Coin Collect, gardé par Loucas, quand on récupère les revenus hors ligne (« Bon retour ! ») ; il ne jouait rien jusque-là, `Audio` ne le chargeait pas |
 | `achat` | Caisse enregistreuse. En jeu pour la cage (T-406) : `Sons.AchatCage` quand `NiveauCage` monte |
-| `vente` | Pièces versées |
-| `enclos_arrivee` | Petit impact et cri de l'animal |
-| `enclos_amelioration` | Coups de marteau puis petite fanfare, quand l'enclos monte de niveau. Provisoire : le son du record (`Sons.Amelioration`, T-305) |
-| `chance_serveur` | Carillon, au début et à la fin |
+| `vente` | Pièces versées. En jeu (2026-12-14, P2) : RBLX UI Purchase, choisi par Loucas parmi quatre, à `VenteFaite` (`SacADos`), à la place de la caisse de la cage |
+| `enclos_arrivee` | Petit impact et cri de l'animal. En jeu (2026-12-14, P2) : cartoon plop, choisi par Loucas parmi quatre, puis le cri de l'espèce 0,15 s après (`Cri.jouer`), quand le serveur confirme une pose demandée par le joueur (`SacADos.ranger`, un animal de plus dans l'enclos) ; pas à la capture. Pas encore entendu en partie avec un vrai animal |
+| `enclos_amelioration` | Coups de marteau puis petite fanfare, quand l'enclos monte de niveau. En jeu (2026-12-14, P2) : UpgradeBought, choisi par Loucas parmi cinq (le son du record était provisoire), `Audio.jouer("Amelioration")` depuis `Enclos` |
+| `chance_serveur` | Carillon, au début et à la fin. En jeu (2026-12-14, P2) : Magic Glows 1 (ProSoundEffects), choisi par Loucas parmi quatre, joué par `SautChanceux` quand la chance commence ou monte, plus grave à la fin ; rien pour une chance déjà en cours à l'arrivée |
 
 ## Interface
 

@@ -22,6 +22,8 @@ local Tailles = require(Config:WaitForChild("Tailles"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Audio = require(script.Parent:WaitForChild("Audio"))
+local Sons = require(Config:WaitForChild("Sons"))
 
 local player = Players.LocalPlayer
 
@@ -153,8 +155,23 @@ local function duree(s: number): string
 	return string.format("%d:%02d", s // 60, s % 60)
 end
 
+-- Carillon de la chance du serveur : quand elle commence ou monte, et plus grave quand elle finit (pas au premier
+-- passage : une chance déjà en cours à l'arrivée du joueur ne sonne pas)
+local chanceAvant: number? = nil
+local function carillon(m: number)
+	if chanceAvant and m ~= chanceAvant then
+		if m > chanceAvant then
+			Audio.jouer("ChanceServeur", Sons.CHANCE_VITESSE_DEBUT)
+		elseif m <= 1 then
+			Audio.jouer("ChanceServeur", Sons.CHANCE_VITESSE_FIN)
+		end
+	end
+	chanceAvant = m
+end
+
 local function majBadge()
 	local m = Produits.chanceServeur()
+	carillon(m)
 	local fin = Workspace:GetAttribute("ChanceServeurFin")
 	badge.Visible = m > 1 and type(fin) == "number"
 	if badge.Visible then

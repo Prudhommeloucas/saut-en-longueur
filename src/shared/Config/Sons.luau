@@ -1,9 +1,9 @@
 -- Identifiants des sons (voir le registre des sons).
 return {
 	Atterrissage = "rbxassetid://9118767941",
-	Pieces = "rbxassetid://135483737426662",
+	Pieces = "rbxassetid://135483737426662", -- Coin Collect (G00byBBQSauce) : pièces récupérées (« Bon retour ! »), stand de chaussures
 	Record = "rbxassetid://9067124098",
-	Amelioration = "rbxassetid://9067124098", -- amélioration d'enclos (T-305) : provisoire, le son du record
+	Amelioration = "rbxassetid://80736831159506", -- UpgradeBought (Teriyaki's Games), amélioration d'enclos (choisi par Loucas, 2026-12-14)
 	-- Cinématique du saut (Sons et musique.md) : sons gratuits du Creator Store, candidats
 	SautCharge = "rbxassetid://130114397986399", -- Charging Power Up Sound Effect (MrGrumpycat19)
 	SautImpulsion = "rbxassetid://9114036511", -- Deep Impacts 7 (ProSoundEffects), aussi à l'atterrissage
@@ -30,6 +30,11 @@ return {
 	RetourSpawn = "rbxassetid://113381279319015", -- 279-S_appear (2Exclusive_Cory), téléportation au spawn (Audio)
 	SquatBonus = "rbxassetid://119697580657161", -- Bubble Pop Hitsound (Randommiked), pastille du squat (Audio.jouer)
 	Annonce = "rbxassetid://1846126524", -- Fanfare Announcement (APM), annonce au serveur (AnnonceCapture) : à valider à l'écoute
+
+	-- Progression (choisis à l'écoute par Loucas le 2026-12-14, Creator Store, gratuits), joués par Audio.jouer
+	Vente = "rbxassetid://10066947742", -- RBLX UI Purchase (Roblox), animal vendu (SacADos)
+	EnclosArrivee = "rbxassetid://18145114696", -- cartoon plop sound (sup3rthe), animal posé dans l'enclos, avant son cri
+	ChanceServeur = "rbxassetid://9116394545", -- Magic Glows Soft Clusters Of Chiming Hits 1 (ProSoundEffects), carillon
 
 	-- Révélation de la capture (T-405, Sons et musique.md) : Creator Store, gratuits, choisis par Claude pour Loucas le
 	-- 2026-12-10 (à valider à l'écoute). Chaque son : id, volume, vitesse (hauteur), duree (secondes gardées) et, au
@@ -98,6 +103,11 @@ return {
 		AnneauRafale = 0.8,
 		RetourSpawn = 0.5,
 		SquatBonus = 0.6,
+		Pieces = 0.7,
+		Vente = 0.6,
+		EnclosArrivee = 0.6,
+		ChanceServeur = 0.6,
+		Amelioration = 0.7,
 	},
 	-- Rafale de l'anneau : de plus en plus aiguë dans une série (hauteur de base + PAS par anneau, plafonnée)
 	RAFALE_VITESSE = 1,
@@ -107,6 +117,13 @@ return {
 	RETOUR_SEUIL = 150,
 	-- … et seulement si le personnage arrive à moins de RETOUR_RAYON studs du point de retour (RetourSpawn)
 	RETOUR_RAYON = 30,
+	-- Arrivée d'un animal posé dans l'enclos : cri de l'espèce joué ARRIVEE_CRI_DECALAGE secondes après le plop ;
+	-- la pose doit être confirmée par le serveur dans les ARRIVEE_DELAI secondes
+	ARRIVEE_CRI_DECALAGE = 0.15,
+	ARRIVEE_DELAI = 3,
+	-- Carillon de la chance du serveur : hauteur au début (ou quand elle monte) et à la fin
+	CHANCE_VITESSE_DEBUT = 1,
+	CHANCE_VITESSE_FIN = 0.8,
 	-- Hauteur (PlaybackSpeed) du son de la jauge : curseur en bas, puis en haut
 	JAUGE_VITESSE_BAS = 0.7,
 	JAUGE_VITESSE_HAUT = 1.5,

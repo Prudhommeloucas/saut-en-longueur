@@ -2,7 +2,8 @@
 -- Les sons du squat suivent les attributs que le service Squats publie sur le joueur, sans toucher à son code :
 -- Sueur qui monte (même niveau) = une répétition ; NiveauSquat qui monte = un niveau gagné ; NiveauCage qui monte =
 -- une cage achetée. La première valeur reçue (chargement du profil) ne joue rien.
--- Aussi : souffle du retour au spawn (téléportation du personnage) ; Audio.jouer("SquatBonus") pour la pastille.
+-- Aussi : souffle du retour au spawn (téléportation du personnage) ; Audio.jouer(nom) pour les autres sons de Config/Sons
+-- (pastille, pièces, vente, arrivée dans l'enclos, chance du serveur, amélioration d'enclos).
 local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,15 +17,8 @@ local player = Players.LocalPlayer
 
 local Audio = {}
 
-local sonPieces: Sound
 local sonsUi: { [string]: Sound } = {}
 local sonsJeu: { [string]: Sound } = {}
-
-function Audio.pieces()
-	if sonPieces then
-		sonPieces:Play()
-	end
-end
 
 -- Son d'interface : « Survol », « Clic », « Ouvrir », « Fermer », « Erreur » ou « Notification »
 function Audio.ui(nom: string)
@@ -125,13 +119,20 @@ function Audio.demarrer()
 		table.insert(aCharger, s)
 	end
 
-	sonPieces = Instance.new("Sound")
-	sonPieces.Name = "SonPieces"
-	sonPieces.SoundId = Sons.Pieces
-	sonPieces.Volume = 0.7
-	sonPieces.Parent = SoundService
-
-	for _, nom in { "SquatRep", "Niveau", "AchatCage", "SquatBonus", "RetourSpawn" } do
+	for _, nom in
+		{
+			"SquatRep",
+			"Niveau",
+			"AchatCage",
+			"SquatBonus",
+			"RetourSpawn",
+			"Pieces",
+			"Vente",
+			"EnclosArrivee",
+			"ChanceServeur",
+			"Amelioration",
+		}
+	do
 		local s = Instance.new("Sound")
 		s.Name = "Son" .. nom
 		s.SoundId = Sons[nom]

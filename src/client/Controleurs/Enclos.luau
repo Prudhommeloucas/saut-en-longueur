@@ -7,12 +7,11 @@
 --   - Un son quand son enclos monte de niveau.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local SoundService = game:GetService("SoundService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
-local Sons = require(Shared:WaitForChild("Config"):WaitForChild("Sons"))
+local Audio = require(script.Parent:WaitForChild("Audio"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
@@ -156,16 +155,11 @@ end
 function Controleur.demarrer()
 	Map.surChaque("Enclos", panneau)
 
-	local son = Instance.new("Sound")
-	son.Name = "SonAmeliorationEnclos"
-	son.SoundId = Sons.Amelioration
-	son.Volume = 0.8
-	son.Parent = SoundService
 	local niveau = joueur:GetAttribute("NiveauEnclos")
 	joueur:GetAttributeChangedSignal("NiveauEnclos"):Connect(function()
 		local nouveau = joueur:GetAttribute("NiveauEnclos")
 		if type(niveau) == "number" and type(nouveau) == "number" and nouveau > niveau then
-			son:Play()
+			Audio.jouer("Amelioration")
 		end
 		niveau = nouveau
 	end)

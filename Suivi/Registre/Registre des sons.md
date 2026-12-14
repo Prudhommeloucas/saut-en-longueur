@@ -4,7 +4,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 
 | Identifiant | Asset | Volume | Source et licence | État |
 | --- | --- | --- | --- | --- |
-| `pieces` | `135483737426662` | À régler | Creator Store, Coin Collect, gratuit | candidat (en jeu dans l'ancien jeu) |
+| `pieces` | `135483737426662` | 0,7 | Creator Store, Coin Collect (G00byBBQSauce), gratuit | en jeu (gardé par Loucas, 2026-12-14) : revenus hors ligne récupérés, stand de chaussures |
 | `revelation_fanfare` | `9067124098` | À régler | Creator Store, victory fanfare sfx+, gratuit | retiré de la révélation (T-405, 2026-12-10) : remplacé par les signatures de rareté ; reste le son du record |
 | `ui_survol` | `10066931761` | 0,25 | Creator Store, RBLX UI Hover 01 (Roblox), gratuit | en jeu (gardé par Loucas, 2026-12-14) |
 | `ui_clic` | `10128760939` | 0,5 | Creator Store, RBLX UI Select 01 (Roblox), gratuit | en jeu (gardé par Loucas, 2026-12-14) |
@@ -263,3 +263,7 @@ Choisis par Claude pour Loucas d'après le nom, la durée et l'auteur (à valide
 | `mutation_galaxie` | `1841354575` | 0,6 | Deep Gaia Soft breath impact (APM), coupé à 2,5 s | en jeu |
 | `taille_rare` | `9113222322` | 0,5 / 0,7 / 0,9 | Avalanche Rumble 8 (ProSoundEffects), coupé à 2,5 s ; Géant, Colossal (0,9), Titan (0,8) | en jeu |
 | `annonce_serveur` | `1846126524` | 0,6 | Fanfare Announcement (APM), choisie par Loucas à l'écoute (2026-12-10) | en jeu |
+| `vente` | `10066947742` | 0,6 | Creator Store, RBLX UI Purchase (Roblox), gratuit | en jeu (choisi à l'écoute par Loucas parmi quatre, 2026-12-14) : animal vendu |
+| `enclos_arrivee` | `18145114696` | 0,6 | Creator Store, cartoon plop sound (sup3rthe), gratuit | en jeu (choisi à l'écoute par Loucas parmi quatre, 2026-12-14) : animal posé dans l'enclos, suivi de son cri |
+| `chance_serveur` | `9116394545` | 0,6 | Creator Store, Magic Glows Soft Clusters Of Chiming Hits 1 (ProSoundEffects), gratuit | en jeu (choisi à l'écoute par Loucas parmi quatre, 2026-12-14) : début (hauteur 1) et fin (0,8) de la chance du serveur |
+| `enclos_amelioration` | `80736831159506` | 0,7 | Creator Store, UpgradeBought.mp3 (Teriyaki's Games), gratuit | en jeu (choisi à l'écoute par Loucas parmi cinq, 2026-12-14) : enclos amélioré, à la place du son du record |

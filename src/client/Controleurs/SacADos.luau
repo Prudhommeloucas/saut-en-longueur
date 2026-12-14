@@ -23,6 +23,8 @@ local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
+local Sons = require(Shared:WaitForChild("Config"):WaitForChild("Sons"))
+local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
 
 local player = Players.LocalPlayer
 
@@ -68,6 +70,19 @@ type Case = {
 local cases: { Case } = {}
 local dansCase: { [number]: Animal } = {} -- [numéro de case] = animal
 local ecouteurs: { () -> () } = {}
+-- Dernière pose dans l'enclos demandée au serveur, pour le son de l'arrivée quand il la confirme
+local poseDemandee: { espece: string, quand: number }? = nil
+
+-- Nombre d'animaux de la liste posés dans l'enclos
+local function nombreDansEnclos(liste: { Animal }): number
+	local n = 0
+	for _, a in liste do
+		if a.dansEnclos then
+			n += 1
+		end
+	end
+	return n
+end
 local pris: Animal? = nil
 local cercle: CylinderHandleAdornment -- anneau sous la souris : où l'animal pris sera posé
 local aide: TextLabel
@@ -204,6 +219,7 @@ end
 
 -- Demande au serveur de poser (dansEnclos = true) ou de retirer l'animal
 function SacADos.ranger(a: Animal, dansEnclos: boolean, position: Vector3?)
+	poseDemandee = if dansEnclos then { espece = a.espece, quand = os.clock() } else nil
 	Remotes.RangerAnimal:FireServer(a.n, a.espece, a.mutation, a.taille, dansEnclos, position)
 end
 
@@ -309,6 +325,17 @@ function SacADos.demarrer()
 			a.n = i
 			nouvelle[i] = a
 		end
+		-- Pose demandée et confirmée (un animal de plus dans l'enclos) : plop puis cri de l'espèce
+		local pose = poseDemandee
+		if
+			pose
+			and os.clock() - pose.quand < Sons.ARRIVEE_DELAI
+			and nombreDansEnclos(nouvelle) > nombreDansEnclos(SacADos.liste)
+		then
+			poseDemandee = nil
+			Audio.jouer("EnclosArrivee")
+			task.delay(Sons.ARRIVEE_CRI_DECALAGE, Cri.jouer, pose.espece)
+		end
 		SacADos.liste = nouvelle
 		remplirCases()
 		for _, fn in ecouteurs do
@@ -317,7 +344,7 @@ function SacADos.demarrer()
 	end)
 
 	Remotes.VenteFaite.OnClientEvent:Connect(function(montant: number)
-		Audio.jouer("AchatCage")
+		Audio.jouer("Vente")
 		gain(montant)
 	end)
 
