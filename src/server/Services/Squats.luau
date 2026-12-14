@@ -113,7 +113,8 @@ local function ameliorerCage(player: Player)
 	if pieces.Value < prix then
 		Remotes.Notif:FireClient(
 			player,
-			string.format(Textes.OBJET_MANQUE, Nombres.abreger(prix - pieces.Value), suivante.nom)
+			string.format(Textes.OBJET_MANQUE, Nombres.abreger(prix - pieces.Value), suivante.nom),
+			"erreur"
 		)
 		return
 	end

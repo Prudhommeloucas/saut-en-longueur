@@ -16,7 +16,7 @@ local EVENEMENTS = {
 	"SautCapture",
 	-- joueur → serveur : (puissance: number) puissance choisie au panneau ; au maximum ou plus : toujours le maximum
 	"ChoisirPuissance",
-	-- serveur → joueur : (message: string)
+	-- serveur → joueur : (message: string, genre: "erreur"?) ; affiché par le contrôleur Notifications
 	"Notif",
 	-- serveur → joueur : (index: { trouves, pages })
 	"IndexEtat",

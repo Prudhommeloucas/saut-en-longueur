@@ -11,11 +11,14 @@ return {
 	VolVent = "rbxassetid://5113213873", -- wind_loop_02 (WOOFER137), en boucle
 	VolPassage = "rbxassetid://127183292018512", -- whoosh! (LEV10_LEV20), à la descente
 	Jetpack = "rbxasset://sounds/action_falling.ogg",
-	-- Interface (HUD.md) : sons Roblox gratuits du Creator Store, provisoires
+	-- Interface (HUD.md) : sons Roblox gratuits du Creator Store, gardés par Loucas le 2026-12-14
 	UiSurvol = "rbxassetid://10066931761", -- RBLX UI Hover 01
 	UiClic = "rbxassetid://10128760939", -- RBLX UI Select 01
 	UiOuvrir = "rbxassetid://10128766965", -- RBLX UI Swipe
 	UiFermer = "rbxassetid://10066914500", -- RBLX UI Back
+	-- Messages du serveur (contrôleur Notifications, T-406) : choisis à l'écoute par Loucas le 2026-12-14
+	UiErreur = "rbxassetid://117724084168887", -- error_buzzer_gentle (GladGhost6), refus
+	UiNotification = "rbxassetid://120772108672568", -- W18_Notification_Ding (Iampopo1701), information
 	-- Squat et jauge du saut (T-406, Sons et musique.md) : Creator Store, gratuits
 	SquatRep = "rbxassetid://106984966606682", -- Cartoon Pop (Daily Sounds), à chaque répétition
 	Niveau = "rbxassetid://127199850989931", -- sfx celeste Level Up (eldani2056), niveau de squat gagné
@@ -79,6 +82,12 @@ return {
 		criDecalage = 0.25,
 	},
 
+	-- Volumes des sons d'interface (Audio.ui)
+	VOLUMES_UI = { Survol = 0.25, Clic = 0.5, Ouvrir = 0.4, Fermer = 0.4, Erreur = 0.5, Notification = 0.5 },
+	-- Bandeaux des messages du serveur : durée affichée (s), nombre à la fois, hauteur du premier (pixels)
+	NOTIF_DUREE = 3.5,
+	NOTIF_MAX = 3,
+	NOTIF_HAUT = 120,
 	-- Volumes de ces sons
 	VOLUMES = {
 		SquatRep = 0.35,

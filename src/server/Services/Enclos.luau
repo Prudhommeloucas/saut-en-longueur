@@ -353,7 +353,7 @@ local function attribuer(player: Player)
 			return
 		end
 	end
-	Remotes.Notif:FireClient(player, Textes.ENCLOS_AUCUN)
+	Remotes.Notif:FireClient(player, Textes.ENCLOS_AUCUN, "erreur")
 end
 
 local function liberer(player: Player)
@@ -374,7 +374,7 @@ function Enclos.ameliorer(player: Player)
 	local f = parJoueur[player]
 	local data = Donnees.donnees(player)
 	if not (f and data) then
-		Remotes.Notif:FireClient(player, Textes.ENCLOS_PAS_A_TOI)
+		Remotes.Notif:FireClient(player, Textes.ENCLOS_PAS_A_TOI, "erreur")
 		return
 	end
 	local maintenant = os.clock()
@@ -385,7 +385,7 @@ function Enclos.ameliorer(player: Player)
 	local niveau = niveauDe(player)
 	local suivant = Config.NIVEAUX[niveau + 1]
 	if not suivant then
-		Remotes.Notif:FireClient(player, Textes.ENCLOS_DEJA_MAX)
+		Remotes.Notif:FireClient(player, Textes.ENCLOS_DEJA_MAX, "erreur")
 		return
 	end
 	local ls = player:FindFirstChild("leaderstats")
@@ -395,7 +395,7 @@ function Enclos.ameliorer(player: Player)
 	end
 	if pieces.Value < suivant.prix then
 		local manque = Nombres.abreger(suivant.prix - pieces.Value)
-		Remotes.Notif:FireClient(player, string.format(Textes.OBJET_MANQUE, manque, suivant.nom))
+		Remotes.Notif:FireClient(player, string.format(Textes.OBJET_MANQUE, manque, suivant.nom), "erreur")
 		return
 	end
 	pieces.Value -= suivant.prix
@@ -439,7 +439,7 @@ local function ranger(
 	dernierRangement[player] = maintenant
 	if dansEnclos then
 		if (player:GetAttribute("AnimauxEnclos") or 0) >= Enclos.places(player) then
-			Remotes.Notif:FireClient(player, Textes.ENCLOS_PLEIN)
+			Remotes.Notif:FireClient(player, Textes.ENCLOS_PLEIN, "erreur")
 			return
 		end
 		a.x, a.z = nil, nil

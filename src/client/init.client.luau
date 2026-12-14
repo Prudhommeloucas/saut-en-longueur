@@ -20,8 +20,9 @@ local ORDRE = {
 	"PoseCharge", -- pose de puissance de la charge, aussi sur les autres joueurs pendant leur charge
 	"Revelation", -- révélation de l'animal attrapé, jouée par Saut entre l'atterrissage et le retour
 	"AnnonceCapture", -- bandeau en haut quand un joueur du serveur attrape un secret ou un Titan
+	"Notifications", -- messages du serveur en petits bandeaux, avec le son d'erreur ou de notification
 	"SautAuto", -- bouton Auto du passe « Saut automatique » (lu par Saut)
-	"SautChanceux", -- offre « × 100 chance » pendant la jauge, badge de la chance du serveur (T-702)
+	"SautChanceux", -- offre « × 10 chance » pendant la jauge, badge de la chance du serveur (T-702)
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
 	"PoseSquat", -- mouvement du joueur à la machine à squat, barre sur les épaules (aussi chez les autres)
 	"HudSquat", -- barre de progression du squat (niveau, sueur), à la place du sac à dos pendant les squats

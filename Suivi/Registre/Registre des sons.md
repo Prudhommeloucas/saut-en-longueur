@@ -6,10 +6,12 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | --- | --- | --- | --- | --- |
 | `pieces` | `135483737426662` | À régler | Creator Store, Coin Collect, gratuit | candidat (en jeu dans l'ancien jeu) |
 | `revelation_fanfare` | `9067124098` | À régler | Creator Store, victory fanfare sfx+, gratuit | retiré de la révélation (T-405, 2026-12-10) : remplacé par les signatures de rareté ; reste le son du record |
-| `ui_survol` | `10066931761` | 0,25 | Creator Store, RBLX UI Hover 01 (Roblox), gratuit | en jeu (provisoire) |
-| `ui_clic` | `10128760939` | 0,5 | Creator Store, RBLX UI Select 01 (Roblox), gratuit | en jeu (provisoire) |
-| `ui_ouvrir` | `10128766965` | 0,4 | Creator Store, RBLX UI Swipe (Roblox), gratuit | en jeu (provisoire) |
-| `ui_fermer` | `10066914500` | 0,4 | Creator Store, RBLX UI Back (Roblox), gratuit | en jeu (provisoire) |
+| `ui_survol` | `10066931761` | 0,25 | Creator Store, RBLX UI Hover 01 (Roblox), gratuit | en jeu (gardé par Loucas, 2026-12-14) |
+| `ui_clic` | `10128760939` | 0,5 | Creator Store, RBLX UI Select 01 (Roblox), gratuit | en jeu (gardé par Loucas, 2026-12-14) |
+| `ui_ouvrir` | `10128766965` | 0,4 | Creator Store, RBLX UI Swipe (Roblox), gratuit | en jeu (gardé par Loucas, 2026-12-14) |
+| `ui_fermer` | `10066914500` | 0,4 | Creator Store, RBLX UI Back (Roblox), gratuit | en jeu (gardé par Loucas, 2026-12-14) |
+| `ui_erreur` | `117724084168887` | 0,5 | Creator Store, error_buzzer_gentle (GladGhost6), gratuit | en jeu (choisi à l'écoute par Loucas parmi quatre, 2026-12-14) : message de refus du serveur (contrôleur `Notifications`) |
+| `ui_notification` | `120772108672568` | 0,5 | Creator Store, W18_Notification_Ding (Iampopo1701), gratuit | en jeu (choisi à l'écoute par Loucas parmi quatre, 2026-12-14) : message d'information du serveur (contrôleur `Notifications`) |
 | `atterrissage` | `9118767941` | À régler | Creator Store, Sand Impacts 3 (ProSoundEffects), gratuit | candidat (ancien `reception_sable`, fait pour du sable) |
 | `saut_elan` | `130114397986399` | 0,7 | Creator Store, Charging Power Up Sound Effect (MrGrumpycat19), gratuit | en jeu (candidat, joué sur ses 2,3 dernières secondes) |
 | `saut_appel` | `9114036511` | 1,2 | Creator Store, Deep Impacts 7 (ProSoundEffects), gratuit | en jeu (candidat ; aussi à l'atterrissage, plus grave) |

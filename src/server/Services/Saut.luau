@@ -132,7 +132,7 @@ local function surLancer(player: Player)
 			end
 			Remotes.SautCapture:FireClient(player, capture, finale)
 			if not capture then
-				Remotes.Notif:FireClient(player, Textes.CAPTURE_RATEE)
+				Remotes.Notif:FireClient(player, Textes.CAPTURE_RATEE, "erreur")
 			end
 		end
 		-- Le joueur revient seul au spawn après le fondu ; filet : s'il est encore dans le couloir sans avoir relancé,

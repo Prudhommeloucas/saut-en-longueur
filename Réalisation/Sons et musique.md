@@ -65,6 +65,8 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 
 `ui_clic`, `ui_survol`, `ui_ouvrir`, `ui_fermer`, `ui_erreur`, `ui_notification`. Très courts, discrets, de la même famille sonore.
 
+En jeu (T-406, 2026-12-14) : survol, clic, ouverture et fermeture sont les sons d'interface de Roblox, joués par `Interface` (boutons animés, `Interface.ouvrir`, `Interface.fermer`) et gardés par Loucas. `ui_erreur` (buzzer doux) et `ui_notification` (ding court), choisis à l'écoute parmi quatre, accompagnent les messages du serveur : `Remotes.Notif(message, genre)`, genre `"erreur"` pour un refus (argent manquant, enclos plein, paire précédente à acheter, rien à attraper). Le contrôleur `Notifications` les affiche en bandeaux en haut de l'écran (rouge pour un refus), trois au plus, 3,5 s, visibles aussi pendant le saut ; un même message répété relance son bandeau. Volumes et réglages : `Config/Sons` (`VOLUMES_UI`, `NOTIF_*`).
+
 ## Musique et ambiances
 
 | Identifiant | Usage |

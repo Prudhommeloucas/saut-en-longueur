@@ -18,7 +18,6 @@ local Audio = {}
 
 local sonPieces: Sound
 local sonsUi: { [string]: Sound } = {}
-local VOLUMES_UI = { Survol = 0.25, Clic = 0.5, Ouvrir = 0.4, Fermer = 0.4 }
 local sonsJeu: { [string]: Sound } = {}
 
 function Audio.pieces()
@@ -27,7 +26,7 @@ function Audio.pieces()
 	end
 end
 
--- Son d'interface : « Survol », « Clic », « Ouvrir » ou « Fermer »
+-- Son d'interface : « Survol », « Clic », « Ouvrir », « Fermer », « Erreur » ou « Notification »
 function Audio.ui(nom: string)
 	local s = sonsUi[nom]
 	if s then
@@ -116,7 +115,7 @@ end
 
 function Audio.demarrer()
 	local aCharger = {}
-	for nom, volume in VOLUMES_UI do
+	for nom, volume in Sons.VOLUMES_UI do
 		local s = Instance.new("Sound")
 		s.Name = "SonUi" .. nom
 		s.SoundId = Sons["Ui" .. nom]

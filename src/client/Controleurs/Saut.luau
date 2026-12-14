@@ -42,7 +42,14 @@ local player = Players.LocalPlayer
 
 -- Pendant le saut, seuls les écrans du saut restent : les autres écrans du joueur et l'interface de Roblox (chat, liste
 -- des joueurs…) sont masqués, puis rendus tels qu'ils étaient
-local ECRANS_DU_SAUT = { HudSaut = true, CinemaSaut = true, FonduSaut = true, EcranRevelation = true, SautAuto = true }
+local ECRANS_DU_SAUT = {
+	HudSaut = true,
+	CinemaSaut = true,
+	FonduSaut = true,
+	EcranRevelation = true,
+	SautAuto = true,
+	Notifications = true,
+}
 local masques: { ScreenGui } = {}
 local interfaceRoblox: { [Enum.CoreGuiType]: boolean }? = nil
 

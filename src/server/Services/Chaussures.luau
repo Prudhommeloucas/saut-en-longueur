@@ -25,8 +25,8 @@ local Chaussures = {}
 
 local derniereDemande: { [Player]: number } = {}
 
-local function notif(player: Player, message: string)
-	Remotes.Notif:FireClient(player, message)
+local function notif(player: Player, message: string, genre: string?)
+	Remotes.Notif:FireClient(player, message, genre)
 end
 
 -- Données de chaussures du joueur, remises en état si besoin (paire de départ possédée, paire portée valide)
@@ -105,13 +105,13 @@ function Chaussures.acheter(player: Player, id: unknown)
 		return
 	end
 	if not aSonStand(player) then
-		notif(player, Textes.CHAUSSURES_LOIN)
+		notif(player, Textes.CHAUSSURES_LOIN, "erreur")
 		return
 	end
 	local numero = Config.NUMERO[paire.id]
 	local precedente = Config.PAIRES[numero - 1]
 	if Config.DANS_L_ORDRE and precedente and not c.possede[precedente.id] then
-		notif(player, string.format(Textes.CHAUSSURES_AVANT, precedente.nom))
+		notif(player, string.format(Textes.CHAUSSURES_AVANT, precedente.nom), "erreur")
 		return
 	end
 	local ls = player:FindFirstChild("leaderstats")
@@ -120,7 +120,11 @@ function Chaussures.acheter(player: Player, id: unknown)
 		return
 	end
 	if pieces.Value < paire.prix then
-		notif(player, string.format(Textes.OBJET_MANQUE, Nombres.abreger(paire.prix - pieces.Value), paire.nom))
+		notif(
+			player,
+			string.format(Textes.OBJET_MANQUE, Nombres.abreger(paire.prix - pieces.Value), paire.nom),
+			"erreur"
+		)
 		return
 	end
 	pieces.Value -= paire.prix
