@@ -5,12 +5,13 @@
 -- dans l'enclos ou le remet dans le sac à dos. « VENDRE » vend l'animal (deuxième clic « SÛR ? » s'il est rare : dans
 -- l'enclos, secret ou muté) ; le cadenas de la vignette le garde (il ne se vend plus). EcranVente reprend ces cartes
 -- (EcranAnimaux.cartes, EcranAnimaux.brancherVente).
--- shortcut: « POSER LES MEILLEURS » n'envoie rien encore.
+-- « POSER LES MEILLEURS » garde dans l'enclos les animaux qui rapportent le plus (échange avec le sac à dos au besoin).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
+local EnclosConfig = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Index = require(Shared:WaitForChild("Config"):WaitForChild("Index"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
@@ -233,6 +234,45 @@ function EcranAnimaux.cartes(sacSeul: boolean?): { Animal }
 	return cartes
 end
 
+-- « POSER LES MEILLEURS » : l'enclos garde les animaux qui rapportent le plus. On retire d'abord ceux de l'enclos qui
+-- n'en font pas partie, puis on pose les meilleurs du sac à dos, une demande toutes les POSE_ECART secondes (le
+-- serveur en refuse deux trop rapprochées). Une nouvelle pression pendant ce temps est ignorée.
+local enPose = false
+local function poserMeilleurs()
+	if enPose then
+		return
+	end
+	local tous = table.clone(SacADos.liste)
+	table.sort(tous, function(x, y)
+		return x.revenu > y.revenu
+	end)
+	local places = nombre("PlacesEnclos")
+	local retirer, poser = {}, {}
+	for i, a in tous do
+		local garder = i <= places
+		if a.dansEnclos and not garder then
+			table.insert(retirer, a)
+		elseif garder and not a.dansEnclos then
+			table.insert(poser, a)
+		end
+	end
+	if #retirer + #poser == 0 then
+		return
+	end
+	enPose = true
+	task.spawn(function()
+		for _, a in retirer do
+			SacADos.ranger(a, false)
+			task.wait(EnclosConfig.POSE_ECART)
+		end
+		for _, a in poser do
+			SacADos.ranger(a, true)
+			task.wait(EnclosConfig.POSE_ECART)
+		end
+		enPose = false
+	end)
+end
+
 local function depuisServeur()
 	EcranAnimaux.remplir(EcranAnimaux.cartes())
 end
@@ -271,6 +311,8 @@ function EcranAnimaux.demarrer()
 		end
 	end);
 	(bandeau:WaitForChild("Fermer") :: GuiButton).Activated:Connect(fermer)
+	local boutonMeilleurs = cadre:WaitForChild("PoserMeilleurs") :: GuiButton
+	boutonMeilleurs.Activated:Connect(poserMeilleurs)
 
 	player:GetAttributeChangedSignal("PlacesEnclos"):Connect(majCompteurs)
 	player:GetAttributeChangedSignal("AnimauxEnclos"):Connect(majCompteurs)

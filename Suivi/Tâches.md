@@ -41,7 +41,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [x] T-304 Capture (2026-12-09, P1 ; tirage par le serveur fait le 2026-12-05 avec les chaussures, vérifié sur 100 000 tirages par cas)
 - [x] T-305 Enclos (2026-12-09, P1 ; niveaux, clôtures, panneau d'amélioration et attribution le 2026-12-02 ; sac à dos, pose et retrait le 2026-12-05 ; vente, cadenas, revenus versés et hors ligne le 2026-12-09 ; « Poser les meilleurs » pas fait)
 - [x] T-306 Boutique (partie chaussures faite, P1, 2026-12-02 : achat et port au stand ; charges = niveaux de cage, achat fait dans T-302, P1, 2026-12-05 ; places d'enclos par l'amélioration de l'enclos, T-305 ; vérifiée et close, P2, 2026-12-14)
-- [ ] T-307 Écrans provisoires
+- [x] T-307 Écrans provisoires (2026-12-14, P2 ; boucle complète jouée dans la copie par l’interface seule : squat, saut automatique, capture et révélation, pose, revenus, vente, index, boutique ; « Poser les meilleurs » branché)
 - [ ] T-308 Simulation et réglage
 - [x] T-309 Retrait du code hérité et sauvegarde version 2 (2026-12-10, P2 ; ancien monde et assets encore dans la place, sans code)
 

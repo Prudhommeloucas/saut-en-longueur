@@ -31,6 +31,9 @@ Enclos.MARGE_ANIMAUX = 6 -- studs gardés libres entre les animaux posés et le 
 -- Hors ligne : rien n'est versé ni montré pour une absence plus courte que HORS_LIGNE_MIN secondes ; l'écran
 -- « Bon retour » s'ouvre HORS_LIGNE_DELAI secondes après l'arrivée. Plafond d'absence : Config/Animaux.
 Enclos.REVENUS_INTERVALLE = 1
+-- « POSER LES MEILLEURS » (écran Animaux) : écart entre deux demandes de pose ou de retrait (s), au-dessus du délai
+-- du serveur entre deux rangements (0,2 s)
+Enclos.POSE_ECART = 0.25
 Enclos.HORS_LIGNE_MIN = 60
 Enclos.HORS_LIGNE_DELAI = 2
 
