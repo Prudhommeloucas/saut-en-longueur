@@ -21,6 +21,7 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - `Donnees.estCharge(player)`, `Donnees.auChargement(fn)`.
 - `Donnees.sauvegarderAsync(player)` : sauvegarde tout de suite et renvoie vrai si c'est écrit. À appeler après un achat en Robux, avant de le confirmer ([[Monétisation]]).
 - Pièces, record : passer par la leaderstat ou l'attribut, le service les recopie dans le profil.
+- Produits (T-702) : `recus[PurchaseId] = os.time()` garde les reçus déjà livrés (`Produits.RECUS_GARDES` plus récents), pour ne jamais livrer deux fois ; `sautsChanceux` compte les sauts chanceux en réserve (publié dans l'attribut `SautsChanceux`). Le reçu n'est confirmé à Roblox qu'après une sauvegarde réussie (service `Achats`, [[Monétisation]]).
 
 ## Changer la forme des données
 

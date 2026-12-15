@@ -91,8 +91,8 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 ## Phase 7 — Monétisation
 
 - [ ] T-701 Passes (service `Achats` et effets des six passes faits, bouton Auto du saut automatique, P2, 2026-12-10 ; reste : bouton « Acheter » de la boutique (P1), passes à renommer et mettre en vente à T-703)
-- [ ] T-702 Produits (avec le bouton « CADEAU ! » de la boutique : offrir un produit à un joueur du serveur, Monétisation)
-- [ ] T-703 Creator Hub — Humain
+- [x] T-702 Produits (avec le bouton « CADEAU ! » de la boutique : offrir un produit à un joueur du serveur, Monétisation) (2026-12-15, P2 ; serveur, offre « × 10 CHANCE », chances affichées et badge de la chance du serveur faits ; reste : boutons de la boutique et « CADEAU ! » (P1, demande du 2026-12-14), Monétisation et Contrats après la réservation de P1, vrai achat et cadeau de bout en bout à T-703)
+- [ ] T-703 Creator Hub — Humain (une fois les produits en vente : essayer un vrai achat de test et un cadeau à deux joueurs, reprise de T-702)
 
 ## Phase 8 — Lancement
 
