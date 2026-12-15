@@ -17,7 +17,7 @@ Les squats remplacent la barre de traction des références. Ils donnent la puis
 L'unité de la barre est la **sueur** (icône : une goutte bleue ; en anglais *Sweat*). Chaque répétition en donne ; la barre pleine fait monter le **niveau de squat**.
 
 - **Chaque niveau donne + 1 de puissance**, quel que soit le niveau. Puissance = 40 + niveau − 1 ; 1 point de puissance = 0,5 stud de saut ([[Saut]], T-106). C'est le nombre affiché dans le HUD à côté de l'icône de puissance.
-- **Chaque niveau demande 0,579 % de sueur de plus** que le précédent (2^(1/120) : × 2 par sous-zone, autant que la cage suivante, D-43) : 6 pour le niveau 1, 11 au niveau 100, 1,9 K au niveau 1 000, 198 M au niveau 3 000, 20 T au niveau 5 000, 2,1 Qi au niveau 7 000.
+- **Chaque niveau demande 0,579 % de sueur de plus** que le précédent (2^(1/120) : × 2 par sous-zone, autant que la cage suivante, D-43) : 4,5 pour le niveau 1, 8 au niveau 100, 1,4 K au niveau 1 000, 150 M au niveau 3 000, 15 T au niveau 5 000, 1,6 Qi au niveau 7 000 (D-58, T-308 : 6 pour le niveau 1 avant).
 - Une sous-zone fait 60 studs : il faut 120 niveaux pour passer à la suivante, 7 041 pour atteindre la dernière (20-3). Le détail et les raisons sont dans [[Progression]].
 
 ## La cage à squat
@@ -94,7 +94,7 @@ Soixante niveaux, un par sous-zone (T-106, D-35). À chaque niveau, une **charge
 | 60 | Galaxie, 6 disques | 576 Qa | 2 Ud | Galaxie |
 
 
-Prix : 50 × 3^(niveau − 2) × remise du début (`Squat.remise`, 2026-12-10, D-45) : 6, 18, 53, 160… ; prix pleins dès le niveau 34. Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES` : nom de la machine et rang de la charge, `Glace2`). Machines : [[Direction artistique]] ; modèles : [[Contrats]].
+Prix : 50 × 2,95^(niveau − 2) × remise du début (`Squat.remise`, 2026-12-10, D-45 ; × 2,95 au lieu de × 3 depuis le 2026-12-15, D-58) : 6, 17, 51, 150… ; prix pleins dès le niveau 34. Tout est dans `src/shared/Config/Squat.luau` (identifiants dans `Squat.CAGES` : nom de la machine et rang de la charge, `Glace2`). Machines : [[Direction artistique]] ; modèles : [[Contrats]].
 
 ## Achats en Robux
 

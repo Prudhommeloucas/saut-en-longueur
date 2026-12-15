@@ -68,6 +68,7 @@ function Map.atterrissage(distance: number): (Vector3?, BasePart?)
 	end
 	local x = aire.Position.X + aire.Size.X / 2 + distance
 	local cible, derniere, finDerniere = nil, nil, -math.huge
+	local proche, ecartProche = nil, math.huge
 	for _, sz in Map.tous("SousZone") do
 		if sz:IsA("BasePart") then
 			local debut, fin = sz.Position.X - sz.Size.X / 2, sz.Position.X + sz.Size.X / 2
@@ -77,13 +78,24 @@ function Map.atterrissage(distance: number): (Vector3?, BasePart?)
 			if fin > finDerniere then
 				derniere, finDerniere = sz, fin
 			end
+			local ecart = math.max(debut - x, x - fin, 0)
+			if ecart < ecartProche then
+				proche, ecartProche = sz, ecart
+			end
 		end
 	end
 	if not cible then
 		if not derniere then
 			return nil, nil
 		end
-		cible, x = derniere, math.min(x, finDerniere - 2)
+		if x >= finDerniere then
+			-- au-delà du bout du couloir : au bout de la dernière sous-zone
+			cible, x = derniere, finDerniere - 2
+		else
+			-- dans un trou entre deux sous-zones (T-308 : un trou de 2 studs avant 3-3 donnait des animaux de 20-3) :
+			-- la sous-zone la plus proche
+			cible = proche
+		end
 	end
 	return Vector3.new(x, cible.Position.Y + cible.Size.Y / 2, aire.Position.Z), cible
 end

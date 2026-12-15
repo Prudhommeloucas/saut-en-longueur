@@ -60,11 +60,11 @@ Les Postes 2 et 3 installent Rokit et l'extension Rojo à la tâche T-003, puisq
 
 | Outil | Rôle |
 | --- | --- |
-| `outils/equilibrage/simulation.luau` | Joueur automatique, lancé dans Studio ([[Économie]]) |
-| `outils/equilibrage/tableur.py` | Classeur `.xlsx` et courbe de progression à partir de la simulation |
+| `outils/equilibrage/progression.luau` | Modèle de tout le jeu et de son rythme, lancé dans Studio ([[Progression]], [[Économie]]) |
+| `outils/equilibrage/joueur_auto.luau` | Joueur automatique qui joue la vraie partie dans une partie de test, pour mesurer le rythme réel (T-308, [[Économie]]) |
 | `outils/blender/lanceur_blender.py` | Lance un script Python avec le Python de Blender, sans fenêtre, et écrit les erreurs dans un journal |
 
-Ces outils viennent de l'ancien jeu : ils lisent encore l'ancienne configuration et seront adaptés à T-104 et T-308.
+Les outils de l'ancien jeu (`simulation.luau`, `tableur.py`) ont été retirés à T-308.
 
 ### Interface
 

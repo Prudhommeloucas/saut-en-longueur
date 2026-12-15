@@ -10,43 +10,50 @@
 -- Nouveau à T-610 (2026-12-10) : prix en × 3 par niveau (au lieu de × 3,95) pour finir le couloir en 5 à 6 h, et remise
 -- du début (REMISE_*) pour des 25 premières minutes sans blocage ; la durée d'un saut peut compter la marche (MARCHE).
 -- Depuis T-610, c'est ce modèle qui fait foi : progression.py garde les réglages du 2026-12-09.
+-- T-308 (2026-12-15) : durée d'un saut (SAUT_BASE) et temps utile (GESTION) mesurés en jeu avec le joueur automatique
+-- (joueur_auto.luau, profil « bot » ici) ; sueur et prix réglés d'après eux (D-58).
 
-local MODE = "rythme"
-local GRAINES = 4
+-- Réglages d'un essai sans toucher au fichier (T-308) : _G.PROGRESSION_REGLAGES = { MODE = "debut", PROFIL_DEBUT = "bot",
+-- SAUT_BASE = 16, NIVEAUX_ENCLOS = 7, ... } avant de lancer le modèle (clé = nom d'une valeur réglable plus bas)
+local R = _G.PROGRESSION_REGLAGES or {} -- selene: allow(global_usage)
+local MODE = R.MODE or "rythme"
+local GRAINES = R.GRAINES or 4
 
 -- Map
-local SOUS_ZONES = 60
-local LARGEUR_SZ = 60
+local SOUS_ZONES = R.SOUS_ZONES or 60
+local LARGEUR_SZ = R.LARGEUR_SZ or 60
 
 -- Puissance et niveaux (Config/Squat)
-local PUISSANCE_DEPART = 40
-local STUDS_PAR_PUISSANCE = 0.5
-local SUEUR_NIVEAU_1 = 6
-local CROISSANCE_NIVEAU = 1.00579
+local PUISSANCE_DEPART = R.PUISSANCE_DEPART or 40
+local STUDS_PAR_PUISSANCE = R.STUDS_PAR_PUISSANCE or 0.5
+local SUEUR_NIVEAU_1 = R.SUEUR_NIVEAU_1 or 4.5 -- T-308 (D-58), avant 6
+local CROISSANCE_NIVEAU = R.CROISSANCE_NIVEAU or 1.00579
 
 -- Cage (Config/Squat)
-local REPS_PAR_S = 2
-local CAGES = 60
-local MULT_CAGE = 2
-local PRIX_CAGE_2 = 50
-local CROISSANCE_PRIX_CAGE = 3
+local REPS_PAR_S = R.REPS_PAR_S or 2
+local CAGES = R.CAGES or 60
+local MULT_CAGE = R.MULT_CAGE or 2
+local PRIX_CAGE_2 = R.PRIX_CAGE_2 or 50
+local CROISSANCE_PRIX_CAGE = R.CROISSANCE_PRIX_CAGE or 2.95 -- T-308 (D-58), avant 3
 
 -- Remise du début (Config/Squat.remise) : prix du niveau n × REMISE_DEPART au niveau 2, × REMISE au niveau REPRISE,
 -- entre les deux en progression géométrique, puis la remise s'efface jusqu'à FIN_REMISE (prix pleins). L'enclos a ses
 -- propres bornes (REPRISE_ENCLOS, FIN_REMISE_ENCLOS). REMISE_DEPART = REMISE = 1 : pas de remise.
-local REMISE_DEPART = 0.12
-local REMISE = 0.1
-local REPRISE = 18
-local FIN_REMISE = 34
-local REPRISE_ENCLOS = 8
-local FIN_REMISE_ENCLOS = 15
+local REMISE_DEPART = R.REMISE_DEPART or 0.12
+local REMISE = R.REMISE or 0.1
+local REPRISE = R.REPRISE or 18
+local FIN_REMISE = R.FIN_REMISE or 34
+local REPRISE_ENCLOS = R.REPRISE_ENCLOS or 8
+local FIN_REMISE_ENCLOS = R.FIN_REMISE_ENCLOS or 15
 
 -- Pastille : moyenne du multiplicateur de répétitions sur le temps de squat
-local QTE = { actif = 1.55, occasionnel = 1.25, afk = 1.0 }
+-- « bot » : le joueur automatique de joueur_auto.luau (T-308), toutes les pastilles touchées, aucun anneau ; réel :
+-- une pastille toutes les 4 à 6 s, × 2 pendant 2,5 s puis × 2,5 après dix de suite (Config/Squat), soit ≈ 1,75
+local QTE = { actif = 1.55, occasionnel = 1.25, afk = 1.0, bot = 1.75 }
 
 -- Animaux
-local REVENU_1 = 1
-local CROISSANCE_SZ = 2.45
+local REVENU_1 = R.REVENU_1 or 1
+local CROISSANCE_SZ = R.CROISSANCE_SZ or 2.45
 local RANGS = {
 	{ { 1, 0.75 }, { 2, 0.20 }, { 5, 0.05 } },
 	{ { 1, 0.80 }, { 3, 0.20 } },
@@ -69,7 +76,7 @@ local TAILLES = {
 	{ "Colossal", 8, 0.0015 },
 	{ "Titan", 20, 0.0002 },
 }
-local VENTE = 20
+local VENTE = R.VENTE or 20
 local DEBUT = {
 	[1] = { rang = 1 },
 	[2] = { rang = 2 },
@@ -82,24 +89,29 @@ local DEBUT = {
 }
 
 -- Chaussures
-local PRIX_PAIRE_2 = 120
-local CROISSANCE_PRIX_PAIRE = 3
-local CHANCE_PAIRE = 0.15 -- D-46 (2026-12-10), avant 0,75
+local PRIX_PAIRE_2 = R.PRIX_PAIRE_2 or 120
+local CROISSANCE_PRIX_PAIRE = R.CROISSANCE_PRIX_PAIRE or 2.95 -- T-308 (D-58), avant 3
+local CHANCE_PAIRE = R.CHANCE_PAIRE or 0.15 -- D-46 (2026-12-10), avant 0,75
 
 -- Enclos
 local PLACES_ENCLOS =
 	{ 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60 }
-local PRIX_ENCLOS_2 = 80
+-- Niveaux d'enclos achetables (le jeu n'en a que 7 tant que T-409 n'a pas fait les clôtures suivantes)
+local NIVEAUX_ENCLOS = R.NIVEAUX_ENCLOS or #PLACES_ENCLOS
+local PRIX_ENCLOS_2 = R.PRIX_ENCLOS_2 or 80
 local CROISSANCE_PRIX_ENCLOS = 3 ^ 2.35
 
--- Saut : 10 % du temps à gérer (poser, vendre, acheter) ; la marche de l'enclos à l'aire de saut et retour compte
+-- Saut : 25 % du temps à gérer (poser, vendre, acheter ; 10 % avant la mesure de T-308) ; la marche de l'enclos à l'aire de saut et retour compte
 -- dans chaque saut : MARCHE studs à VITESSE_MARCHE (Config/Personnage).
-local ANNEAU_BONUS = 0.02
-local ANNEAUX = { actif = 3, occasionnel = 2, afk = 1 }
-local PART_SAUT = { actif = 0.40, occasionnel = 0.30, afk = 0.12 }
-local GESTION = 0.90
-local MARCHE = 0 -- studs aller-retour par saut (0 : comme progression.py, la marche est dans la durée de base)
-local VITESSE_MARCHE = 24
+local ANNEAU_BONUS = R.ANNEAU_BONUS or 0.02
+local ANNEAUX = { actif = 3, occasionnel = 2, afk = 1, bot = 0 }
+local PART_SAUT = { actif = 0.40, occasionnel = 0.30, afk = 0.12, bot = 0.40 }
+-- Durée d'un saut, du départ vers l'aire au retour à la machine : SAUT_BASE + min(3,5, distance / 300) + 0,6 par anneau
+local SAUT_BASE = R.SAUT_BASE or 15.7 -- mesuré en jeu par le joueur automatique (T-308) ; 10,5 avant
+local PROFIL_DEBUT = R.PROFIL_DEBUT or "actif" -- joueur suivi par le mode "debut"
+local GESTION = R.GESTION or 0.75 -- part du temps utile, calée sur le joueur automatique (T-308) ; 0,9 avant
+local MARCHE = R.MARCHE or 0 -- studs aller-retour par saut (0 : comme progression.py, la marche est dans la durée de base)
+local VITESSE_MARCHE = R.VITESSE_MARCHE or 24
 
 local function joli(x)
 	if x < 100 then
@@ -144,7 +156,7 @@ local function revenuEspece(s, rang)
 end
 
 local function dureeSaut(d, anneaux)
-	return 10.5 + math.min(3.5, d / 300) + 0.6 * anneaux + MARCHE / VITESSE_MARCHE
+	return SAUT_BASE + math.min(3.5, d / 300) + 0.6 * anneaux + MARCHE / VITESSE_MARCHE
 end
 
 local function zs(s)
@@ -301,7 +313,7 @@ function Joueur:acheter()
 		if self.cage < CAGES and prixCage(self.cage + 1) < prix then
 			prix, quoi = prixCage(self.cage + 1), "cage"
 		end
-		if self.enclos < #PLACES_ENCLOS and prixEnclos(self.enclos + 1) < prix then
+		if self.enclos < NIVEAUX_ENCLOS and prixEnclos(self.enclos + 1) < prix then
 			prix, quoi = prixEnclos(self.enclos + 1), "enclos"
 		end
 		if not quoi or prix > self.pieces then
@@ -374,16 +386,16 @@ local function sortie(x)
 end
 
 if MODE == "rythme" then
-	local profils = { "actif", "occasionnel", "afk" }
+	local profils = R.PROFILS or { "actif", "occasionnel", "afk" }
 	local parties = {}
 	for _, p in profils do
 		parties[p] = {}
 		for g = 1, GRAINES do
-			table.insert(parties[p], Joueur.new(p, g):jouer(1000 * 3600))
+			table.insert(parties[p], Joueur.new(p, g):jouer(R.DUREE or 1000 * 3600))
 			task.wait()
 		end
 	end
-	sortie("arrivée en | actif | occasionnel | afk")
+	sortie("arrivée en | " .. table.concat(profils, " | "))
 	local cibles = { 2, 3 }
 	for s = 4, SOUS_ZONES, 3 do
 		table.insert(cibles, s)
@@ -401,17 +413,18 @@ if MODE == "rythme" then
 		end
 		sortie(zs(s) .. " | " .. table.concat(cases, " | "))
 	end
-	local j = parties.actif[1]
+	local j = parties[profils[1]][1]
 	sortie(
 		string.format(
-			"actif : plus longue attente entre deux achats %s (15 min), %s (25 min), %s (1 h)",
+			"%s : plus longue attente entre deux achats %s (15 min), %s (25 min), %s (1 h)",
+			profils[1],
 			hms(j.attentes[900] or 0),
 			hms(j.attentes[1500] or 0),
 			hms(j.attentes[3600] or 0)
 		)
 	)
 elseif MODE == "debut" then
-	local j = Joueur.new("actif", 1, true):jouer(1500)
+	local j = Joueur.new(PROFIL_DEBUT, 1, true):jouer(1500)
 	for _, l in j.journal do
 		sortie(l)
 	end

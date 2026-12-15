@@ -18,17 +18,19 @@ Squat.TRICHE_NIVEAUX = 1000
 
 -- Sueur à remplir pour passer du niveau n au niveau n + 1 : SUEUR_NIVEAU_1 × CROISSANCE_NIVEAU ^ (n − 1)
 -- (chaque niveau demande 0,579 % de sueur de plus que le précédent : 2^(1/120), une sous-zone de 120 niveaux demande
--- deux fois plus de sueur que la précédente, autant que la cage suivante en donne ; équilibrage du 2026-12-09)
-Squat.SUEUR_NIVEAU_1 = 6
+-- deux fois plus de sueur que la précédente, autant que la cage suivante en donne ; équilibrage du 2026-12-09).
+-- 4,5 au lieu de 6 depuis T-308 (2026-12-15, D-58) : en jeu réel, le squat allait moins vite que prévu.
+Squat.SUEUR_NIVEAU_1 = 4.5
 Squat.CROISSANCE_NIVEAU = 1.00579
 
 -- Cage à squat : 60 niveaux (un par sous-zone). Chaque niveau double la sueur par répétition.
 -- Prix du niveau c (c ≥ 2) : PRIX_CAGE_2 × CROISSANCE_PRIX_CAGE ^ (c − 2) × remise(c), arrondi à deux chiffres
--- (T-610, 2026-12-10 : fin du couloir en 5 à 6 h, 25 premières minutes sans blocage).
+-- (T-610, 2026-12-10 : fin du couloir en 5 à 6 h, 25 premières minutes sans blocage ; × 2,95 au lieu de × 3 depuis
+-- T-308, 2026-12-15, D-58, mesuré avec un joueur automatique).
 -- La charge posée sur la barre change à chaque niveau (Squat.charge), la machine tous les trois niveaux (matiere).
 Squat.MULTIPLICATEUR_CAGE = 2
 Squat.PRIX_CAGE_2 = 50
-Squat.CROISSANCE_PRIX_CAGE = 3
+Squat.CROISSANCE_PRIX_CAGE = 2.95
 -- Remise du début (T-610) sur les prix de la cage et des chaussures (et de l'enclos, avec ses propres bornes) :
 -- × REMISE_DEPART au niveau 2, × REMISE au niveau REPRISE (fin de la zone 6, vers 25 min de jeu), entre les deux en
 -- progression géométrique ; puis la remise s'efface jusqu'au niveau FIN_REMISE (zone 12), où les prix sont pleins.
