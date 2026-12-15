@@ -211,7 +211,11 @@ function Squats.demarrer()
 		while true do
 			local dt = task.wait(0.1)
 			for _, player in Players:GetPlayers() do
-				if Donnees.estCharge(player) and surSaMachine(player) then
+				local dessus = Donnees.estCharge(player) and surSaMachine(player)
+				if (player:GetAttribute("SurMachine") == true) ~= dessus then
+					player:SetAttribute("SurMachine", if dessus then true else nil) -- lu par le guide (T-801)
+				end
+				if dessus then
 					suivrePastille(player)
 					local vitesse = player:GetAttribute("VitesseSquat")
 					local intervalle = SquatConfig.INTERVALLE / (if type(vitesse) == "number" then vitesse else 1)

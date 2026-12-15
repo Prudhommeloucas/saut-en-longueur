@@ -238,6 +238,11 @@ function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?, source: GuiObject
 	end
 end
 
+-- Vrai si un écran de menu est ouvert (le guide cache alors sa consigne, T-801)
+function Interface.menuOuvert(): boolean
+	return ouvert ~= nil
+end
+
 function Interface.fermer(ecran: ScreenGui)
 	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(ecran) then
 		GuiService.SelectedObject = nil

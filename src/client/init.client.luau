@@ -21,6 +21,7 @@ local ORDRE = {
 	"Revelation", -- révélation de l'animal attrapé, jouée par Saut entre l'atterrissage et le retour
 	"AnnonceCapture", -- bandeau en haut quand un joueur du serveur attrape un secret ou un Titan
 	"Notifications", -- messages du serveur en petits bandeaux, avec le son d'erreur ou de notification
+	"Guide", -- premières minutes guidées : consigne en haut, chevrons et flèche vers la cible (T-801)
 	"SautAuto", -- bouton Auto du passe « Saut automatique » (lu par Saut)
 	"SautChanceux", -- offre « × 10 chance » pendant la jauge, badge de la chance du serveur (T-702)
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn

@@ -1,6 +1,6 @@
 # Premières minutes
 
-Ce que voit un joueur neuf, du spawn au troisième achat, et comment on le guide. Plan de T-801 (P2, 2026-12-15), à coder une fois les écrans finis (T-502). Voir [[Boucles de gameplay]], [[Progression]] (rythme des 25 premières minutes), [[Saut]], [[Entraînement]], [[Enclos]] et [[HUD]].
+Ce que voit un joueur neuf, du spawn au troisième achat, et comment on le guide. Plan et code de T-801 (P2, 2026-12-15), voir « En jeu ». Voir [[Boucles de gameplay]], [[Progression]] (rythme des 25 premières minutes), [[Saut]], [[Entraînement]], [[Enclos]] et [[HUD]].
 
 ## Principes
 
@@ -38,13 +38,13 @@ Après le guide, trois **rappels** d'une ligne seulement, une fois chacun, sans 
 - **Téléphone** : mêmes consignes, « Touche » au lieu de « Clique » ; la bulle ne cache ni la jauge ni le joystick.
 - Pas de bouton « Passer » : le guide ne bloque rien, il suffit de jouer.
 
-## Réalisation (pour le code, plus tard)
+## En jeu (T-801, P2, 2026-12-15)
 
-- Étape sauvegardée dans le profil : `guide = 0` dans `Config/Donnees.MODELE` (0 : pas commencé ; 1 à 9 : étape en cours ; 10 : fini). Un profil existant qui a déjà `squat.niveau > 1` ou une paire achetée reçoit `guide = 10` à la migration : les anciens joueurs ne voient rien.
-- Le **serveur** fait avancer l'étape (il voit déjà les captures, les achats, la machine, l'enclos) et la pose en attribut `EtapeGuide` sur le joueur ; le **client** (contrôleur `Guide`) n'affiche que la flèche et la bulle de l'étape. Aucune étape ne donne d'argent : rien à tricher.
-- Textes dans `Config/Textes` (traduits à T-802), réglages (seuils, délais, couleurs) dans un `Config/Guide`.
-- Mesure : chaque étape franchie envoie une étape d'entonnoir (`AnalyticsService:LogOnboardingFunnelStepEvent`) : c'est l'« entonnoir des premières minutes » de [[Lancement]] (moins de 15 % de perte par étape).
-- Essai : un compte neuf (profil effacé dans le magasin de test, ou mode fictif de la copie) doit aller jusqu'à l'étape 9 sans aide ; puis la même partie jouée à la main pour le ressenti ([[Progression]], fin de page).
+- **Profil** : `guide` (0 pas commencé, 1 à 9 étape en cours, 10 fini). Au chargement, un profil à 0 qui a déjà joué (captures, animaux, squats, cage ou paire) passe à 10 : les anciens joueurs ne voient rien. Pas de migration (une clé ajoutée suffit).
+- **Service `Guide`** (serveur) : toutes les 0,5 s, il passe les étapes faites (plusieurs d'un coup si le joueur a pris de l'avance) d'après le profil et les attributs (`EnSaut`, `AnimauxEnclos`, `SurMachine` posé par `Squats`, `SeriePastille`, `NiveauEnclos`) ; il pose `EtapeGuide` et `GuidePret` (étapes 7 à 9 : vrai seulement quand le joueur a de quoi payer). L'étape 6 (pastille) passe aussi si le joueur descend de la machine ou y reste 15 s. Chaque étape franchie part à l'entonnoir d'AnalyticsService (`LogOnboardingFunnelStepEvent`, nom = clé de l'étape).
+- **Contrôleur `Guide`** (client, écran « Guide » construit par code, pas dans les écrans de P3) : bulle en haut au centre, « ✓ » vert et son `JaugeParfait` à chaque étape, « Bravo » et son `Niveau` à la fin ; chevrons jaunes animés (Beam, texture `guide_chevron`) des pieds du joueur à la cible, effacés à moins de 10 studs ; grosse flèche « ▼ » qui rebondit au-dessus de la cible (BillboardGui). Rien pendant un saut (le jeu cache alors tous les écrans) ni quand un menu est ouvert (`Interface.menuOuvert`).
+- Réglages dans `Config/Guide`, textes `GUIDE_*` dans `Config/Textes`.
+- **Essai** (copie de P2, mode fictif) : étapes 1 à 5 en jouant, 5 à 10 avec un profil commencé à l'étape 5 et de l'argent donné ; entonnoir reçu, aucune erreur. **Reste** : une partie jouée à la main avec un compte neuf pour le ressenti ; habiller la bulle avec les icônes quand les écrans de P3 seront finis ; les trois rappels (animal doré, sac plein, nouvelle zone) ne sont pas faits ; pendant le squat, la bulle chevauche un peu le panneau de la cage (caméra fixe).
 
 ## À décider en équipe
 

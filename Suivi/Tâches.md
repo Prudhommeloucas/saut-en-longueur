@@ -96,7 +96,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 ## Phase 8 — Lancement
 
-- [ ] T-801 Premières minutes (plan écrit dans [[Premières minutes]], P2, 2026-12-15 ; reste le code, après T-502)
+- [ ] T-801 Premières minutes (plan et code en jeu, P2, 2026-12-15 : neuf étapes, flèches, entonnoir, voir [[Premières minutes]] ; reste : partie à la main avec un compte neuf, bulle habillée après T-502, les trois rappels)
 - [ ] T-802 Traduction
 - [ ] T-803 Vitrine
 - [ ] T-804 Liste de contrôle et bêta

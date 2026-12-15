@@ -123,4 +123,16 @@ return {
 	DUREE_J = "%d j %d h",
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
+	-- Premières minutes guidées (T-801, Config/Guide) : une consigne par étape
+	GUIDE_AIRE = "Cours vers l'aire de saut !",
+	GUIDE_SAUT = "",
+	GUIDE_POSER = "Clique sur ton animal en bas, puis dans ton enclos pour l'y poser !",
+	GUIDE_POSER_TACTILE = "Touche ton animal en bas, puis ton enclos pour l'y poser !",
+	GUIDE_RESSAUTER = "Ressaute pour attraper d'autres animaux !",
+	GUIDE_MACHINE = "Entraîne-toi sur ta machine pour sauter plus loin !",
+	GUIDE_PASTILLE = "Touche le cercle bleu : squats x2 !",
+	GUIDE_CAGE = "Améliore ta cage : 2 fois plus de sueur !",
+	GUIDE_CHAUSSURES = "De meilleures chaussures = des animaux plus rares !",
+	GUIDE_ENCLOS = "Agrandis ton enclos pour garder plus d'animaux !",
+	GUIDE_BRAVO = "Bravo ! Saute toujours plus loin !",
 }
