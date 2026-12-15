@@ -58,6 +58,7 @@ Pendant les 25 premières minutes, jamais plus de 1 min 15 sans achat ; pendant 
 
 - Les nombres montent très haut (revenus de 10²² dollars par seconde en fin de jeu, prix jusqu'à 10²⁹) : affichage abrégé partout, avec un seul module de formatage (`src/shared/Util/Nombres.luau`) et les abréviations anglaises dans toutes les langues (D-30) : K, M, B, T (10¹²), Qa (10¹⁵), Qi (10¹⁸), Sx (10²¹), Sp (10²⁴), Oc (10²⁷). Dollars en NumberValue (D-28).
 - Les classements ordonnés de Roblox n'acceptent que des entiers : stocker un logarithme pour les très grandes valeurs. En jeu (T-504) : record en centimètres (`Nombres.cleDistance`), revenu en log10(1 + revenu) × 10⁹ (`Nombres.cleGrand`), voir [[Sauvegarde]].
+- **Vérifié le 2026-12-15** (P2, suite de T-308) : un profil avec 1,8 × 10²⁹ pièces, 10³⁶ et 10³⁰⁰ ressort du vrai DataStore identique au chiffre près (JSON en double précision) ; affichage : 63 Oc, 1 Ud (10³⁶), 1 Vg (10⁶³), puis aa, ab… L'infini s'affiche « ∞ » (il faisait planter `Nombres.abreger`) ; il ne doit jamais être sauvegardé : le DataStore l'écrit comme un objet `{t = "numeric", v = "inf"}` et non comme un nombre.
 
 ## À surveiller
 

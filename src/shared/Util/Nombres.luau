@@ -54,6 +54,9 @@ function Nombres.abreger(n: number, decimales: number?): string
 	end
 	local signe = if n < 0 then "-" else ""
 	n = math.abs(n)
+	if n == math.huge then -- au-delà de 1,8 × 10^308 : plus de rang à calculer (string.char plantait)
+		return signe .. "∞"
+	end
 	if n < 1000 then
 		return signe .. decimal(math.floor(n * 10 + 0.5) / 10, if n < 100 then 1 else 0)
 	end

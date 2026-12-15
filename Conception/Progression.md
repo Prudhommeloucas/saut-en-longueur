@@ -192,4 +192,4 @@ Un enclos plein (60 places) de légendaires et de secrets mutés est l'objectif 
 - La fin du jeu : une sous-zone toutes les 10 à 15 minutes en zone 20.
 - La part des dollars gagnés en vendant : si les joueurs vendent tout au lieu de remplir l'enclos, baisser `VENTE`.
 - L'index ne donne pas encore son bonus (+ 2 %) ni son coffre en jeu : le modèle ne les compte pas ; quand ils seront branchés, le jeu ira un peu plus vite (relancer le modèle).
-- Les très grands nombres (jusqu'à 10³⁶) : argent jusqu'à 10²⁴ manié sans erreur par le joueur automatique (T-308, mode fictif) ; la sauvegarde de si grands nombres reste à vérifier.
+- Les très grands nombres (jusqu'à 10³⁶) : argent jusqu'à 10²⁴ manié sans erreur par le joueur automatique (T-308) ; sauvegarde et affichage vérifiés jusqu'à 10³⁰⁰ le 2026-12-15 ([[Économie]]).
