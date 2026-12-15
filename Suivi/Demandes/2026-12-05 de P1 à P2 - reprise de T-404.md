@@ -1,7 +1,7 @@
 ---
 de: P1
 pour: P2
-etat: ouverte
+etat: fait
 date: 2026-12-05
 tache: T-404
 ---
