@@ -24,9 +24,12 @@ Entrer sur l'aire de saut → toucher au bon moment de la jauge → sauter → a
 
 ## Premières minutes
 
-1. Apparition au spawn, devant son enclos vide. Une flèche montre l'aire de saut.
-2. Premier saut avec la jauge expliquée en une ligne : premier animal, toujours un commun de la sous-zone 1.
-3. Retour au spawn : une flèche montre comment poser l'animal du sac à dos dans l'enclos. Il rapporte aussitôt.
-4. Une flèche montre le poste de squat, puis le stand de chaussures quand le joueur a de quoi acheter la deuxième paire.
+Le déroulé détaillé (neuf étapes, flèches, bulles, sauvegarde de l'étape) est dans [[Premières minutes]] (T-801). En bref :
+
+
+1. Apparition au spawn : une flèche montre l'aire de saut, et le premier geste est un saut.
+2. Premier saut, premier animal (toujours un commun de la sous-zone 1).
+3. Retour au spawn : on le pose dans l'enclos, il rapporte aussitôt ; puis un deuxième saut.
+4. La machine de squat, la cage 5 kg, les Baskets, puis l'enclos Bois II, chacun montré par une flèche quand le joueur peut l'acheter. Ensuite, plus de guide.
 
 Règle de confort : pendant la première heure, le joueur ne reste jamais plus de 5 minutes sans pouvoir acheter ou débloquer quelque chose.
