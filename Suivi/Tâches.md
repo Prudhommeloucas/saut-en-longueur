@@ -60,7 +60,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 
 ## Phase 5 — Interface
 
-- [ ] T-501 Style et maquettes
+- [x] T-501 Style et maquettes (2026-12-15, P3 ; style Jackpot, D-57 : 13 écrans en téléphone, HUD, Vente et Chaussures en tablette, PC et console, planche Claude Design ; écrans à refaire à T-502)
 - [ ] T-502 Écrans dans Studio (HUD principal, barre du sac à dos, réglage de la puissance, écran des animaux, index, boutique et vente faits, P1, 2026-12-03)
 - [ ] T-503 Icônes (six icônes du HUD principal faites, P1, 2026-12-03)
 - [x] T-504 Classements (2026-12-10, P2)

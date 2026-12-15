@@ -1,6 +1,19 @@
 # HUD
 
-Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspiration/`. **Couleurs, icônes, polices et illustrations** : les nôtres, faites par nous, à définir avec les maquettes [[Claude Design]] (T-501). On ne reprend aucune image des références ([[Images]]). Les noms des écrans dans Studio sont dans [[Contrats]].
+Les écrans du jeu. **Positions et formes** : inspirées des captures de `inspiration/`. **Couleurs, icônes, polices et illustrations** : les nôtres, faites par nous, fixées par le style Jackpot ci-dessous (T-501, D-57). On ne reprend aucune image des références ([[Images]]). Les noms des écrans dans Studio sont dans [[Contrats]].
+
+## Style Jackpot (T-501, 2026-12-15, P3, validé par l'équipe)
+
+Maquettes : planche Claude Design [Go For It! — pistes de style des écrans](https://claude.ai/artifact/Ex1QPvZ2AVYcapkvszxvfc) (pistes A à E, puis les 13 écrans en téléphone 844 × 390, et HUD, Vente et Chaussures en tablette, PC et console). Les écrans actuels (P1) sont à refaire dans ce style à T-502.
+
+- **Idée** : tycoon brillant, fait pour donner envie de cliquer ; tout met l'argent en avant.
+- **Police** : Gotham Black (Montserrat 900) en italique et en capitales, contour sombre `07122B` sur les textes clairs.
+- **Couleurs** : fenêtres bleu nuit en dégradé `1F3A80` → `14275A`, contour `07122B`, liseré intérieur or `FFC21A` ; argent et achats en vert billet (`5EF08E` pour les chiffres, boutons `1FB65A`) ; puissance en or ; vente et fermeture en rose-rouge `FF3B5C`. Couleur du bandeau par fenêtre : Animaux vert, Vente rose, Chaussures et Hors ligne bleu `2E7CF6`, Index violet `8B4DF0`, Boutique orange `FF8A1F`, Puissance rose. Raretés inchangées (`Config/Index.RARETES`).
+- **Formes** : boutons et bandeaux en dégradé « bonbon » (clair en haut, foncé en bas) avec un reflet blanc sur la moitié haute, une **rangée de studs** en haut (rappel de la map) et une ombre sombre de 3 à 4 px dessous ; coins arrondis 10 à 18 px.
+- **Icônes** : celles du jeu en 3D brillante, `assets/images/icones/hud/` (livre, boutique, renard, bras, billets, trèfle, coffre, cadeau, globe, enclos) ; le Robux en hexagone blanc dans les boutons d'achat. Lots de la boutique : tas d'icônes en dôme qui grossit avec le lot, rayons qui tournent derrière.
+- **Mouvement** : boutons du menu qui flottent doucement, reflet qui balaie la Boutique et les gros boutons, pastille rouge qui bat sur un bouton qui a du nouveau (« 3 » sur Animaux), « +$ » qui s'envolent, bouton d'action principal qui luit en vert (« Vendre tout », « Poser les meilleurs », « Super ! »), cases du sac qui luisent à la couleur de la rareté.
+- **Chaussures** : onglets de zones en haut pour sauter à un monde, grosses flèches gauche et droite, points de page (corrige le défilement vers la droite).
+- **Tailles** : l'échelle actuelle reste (`Interface`, 844 × 390, de × 0,5 à × 1,5) ; boutons collés aux bords, fenêtres centrées. **Console** : cadre doré qui clignote autour de l'élément choisi, touches de la manette à côté des boutons (LB/RB pour changer de menu ou de zone, X pour Animaux), barre d'aide A choisir, B retour, Y sauter.
 
 ## Disposition de l'écran de jeu
 
