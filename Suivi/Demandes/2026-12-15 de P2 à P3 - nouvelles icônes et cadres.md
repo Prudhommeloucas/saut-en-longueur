@@ -18,9 +18,11 @@ Pour info, et à brancher dans tes écrans Jackpot (T-502) quand ça t'arrange :
 | `hud_fermer` (croix rouge) | `rbxassetid://75157268131487` |
 | `hud_valider` (coche verte) | `rbxassetid://99765229470223` |
 | `hud_verrou` (cadenas doré) | `rbxassetid://72835678347072` |
+| `hud_vendre` (étiquette à $) | `rbxassetid://113518508125210` |
+| `hud_portee` (flèche vers un drapeau) | `rbxassetid://129568656812547` |
 | `cadre_Commun` à `cadre_Secret` (256 × 256, dans l'ordre de `Config/Index.RARETES`) | voir [[Registre des images]] |
 
-Six autres suivront (vendre, portée, sueur, argent × 2, squats × 2, chance du serveur). Dis-moi s'il t'en faut d'autres pour tes écrans : je les ajoute à la liste.
+Ajoutées le soir même : vendre et portée. Quatre autres suivront (sueur, argent × 2, squats × 2, chance du serveur). Dis-moi s'il t'en faut d'autres pour tes écrans : je les ajoute à la liste.
 
 ## Pourquoi
 
