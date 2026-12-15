@@ -270,6 +270,8 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 
 Machines à squat et charges (T-409, P1, 2026-12-11, D-48) : vingt machines par `assets/plans/machines_squat.luau`, `_2` et `_3` (Parts de la barre comprises), une par trois niveaux de cage ; trois charges de disques gris foncé identiques par `assets/plans/charges_squat.luau`, posées sur la barre par le service `PostesSquat` ([[Contrats]]).
 
+Clôtures des niveaux d'enclos 8 à 26 (T-409, P2, 2026-12-15) : dix-neuf styles de plus dans `ServerStorage.Clotures` (Émeraude à Infini, en jeu), construits avec les cinq premiers par `assets/plans/clotures.luau` ; pas d'identifiant d'asset (modèles gardés dans la place). Une clôture complète d'enclos (60 × 52) fait environ 100 Parts en Bois, 200 en Diamant, 600 en Infini.
+
 Chaussures 16 à 30 (zones 6 à 10) construites le 2026-12-07 (P2) par `assets/plans/chaussures_16_30.luau`, d'après la planche « Chaussures des zones 6 à 10 » (https://claude.ai/artifact/QnvgwQWVUt7AZDgUySnpeJ).
 
 Chaussures 31 à 60 (zones 11 à 20) construites le 2026-12-07 (P2) par `assets/plans/chaussures_31_60.luau`, d'après la planche « Chaussures des zones 11 à 20 » (https://claude.ai/artifact/PncyrAhb5ymR8XnF4ys5Di).

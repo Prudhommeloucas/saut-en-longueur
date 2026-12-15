@@ -51,7 +51,7 @@ Pendant les 25 premières minutes, jamais plus de 1 min 15 sans achat ; pendant 
 
 - `outils/equilibrage/progression.luau` (T-610, recalé à T-308) : modèle de tout le jeu, avec joueurs automatiques, lancé dans Studio (execute_luau, contexte Edit). Il donne les tables de [[Progression]] ; on le relance après chaque changement d'une valeur de `Config`. Ses durées (un saut ≈ 15,7 s, 75 % du temps utile) viennent de la mesure de T-308. `progression.py` (T-104 à 2026-12-09) n'est plus tenu à jour.
 - `outils/equilibrage/joueur_auto.luau` (T-308) : joueur automatique qui joue la **vraie** partie dans une partie de test de la copie personnelle (mode fictif), par les mêmes événements réseau que l'interface : squat et pastilles, sauts par le bouton Auto, enclos rempli des meilleurs animaux, achat le moins cher. Il relève chaque achat, chaque nouvelle sous-zone, chaque capture et toute hausse d'argent anormale. Mode d'emploi en tête du fichier. C'est lui qui a montré que le jeu allait 40 % moins vite que le modèle, et qui a trouvé le trou entre les sous-zones 3-2 et 3-3 ([[Saut]]).
-- Pour comparer le modèle au bot : profil `bot` du modèle (aucun anneau, toutes les pastilles), avec `NIVEAUX_ENCLOS = 7` tant que T-409 n'a pas ajouté les niveaux suivants.
+- Pour comparer le modèle au bot : profil `bot` du modèle (aucun anneau, toutes les pastilles) (les mesures de T-308 ont été faites avec `NIVEAUX_ENCLOS = 7` : les 26 niveaux sont en jeu depuis T-409).
 - Les outils de l'ancien jeu (`simulation.luau`, `tableur.py`) sont retirés à T-308 : le joueur automatique les remplace.
 
 ## Grands nombres

@@ -7,6 +7,12 @@
 --   3 Or      : doré, chapeau clair et quelques paillettes ;
 --   4 Diamant : poteaux blanc nacré, lisses en cristal bleu, chapeau en diamant lumineux et paillettes ;
 --   5 Rubis   : poteaux grenat, lisses en cristal rouge, chapeau d'or et rubis lumineux, paillettes.
+-- Dix-neuf styles de plus pour les niveaux d'enclos 8 à 26 (T-409, 2026-12-15), d'Émeraude à Infini, sur le même
+-- modèle. Ils ajoutent, selon le style : un filet lumineux en Neon sur chaque lisse (filet, filet2 pour la lisse du
+-- haut), une autre couleur pour la lisse du haut (lisse2), des lisses en bandes de couleurs (bandes), une gemme en
+-- étoile (double) ou en perle (boule), et des paillettes le long des lisses (eclatsLisse).
+-- Toute Part nommée « Lisse » s'allonge quand une travée est resserrée (src/server/Clotures.luau) : les bandes et
+-- les filets s'appellent donc aussi « Lisse ».
 -- Studs sur toutes les faces (Direction artistique). Poteaux et lisses bloquent le joueur ; les chapeaux non.
 -- Pas de PointLight : les gemmes brillent par leur cœur en Neon (rien de plus à calculer).
 -- Cristal en Plastic un peu transparent, pas en Glass : le matériau Glass n'affiche pas les studs.
@@ -55,6 +61,228 @@ C.styles = {
 		gemme = "#FF2A55",
 		eclat = "#FF6A88",
 	},
+	-- T-409 : niveaux d'enclos 8 à 26
+	{
+		nom = "Emeraude",
+		niveau = 6,
+		poteau = "#0F5A3A",
+		lisse = "#1ED67A",
+		verre = true,
+		chapeau = "#F5C232",
+		gemme = "#2BFF8A",
+		eclat = "#9CFFC8",
+	},
+	{
+		nom = "Saphir",
+		niveau = 7,
+		poteau = "#16245E",
+		lisse = "#2F6BFF",
+		verre = true,
+		chapeau = "#D8DEE8",
+		gemme = "#3D7BFF",
+		eclat = "#A9C4FF",
+	},
+	{
+		nom = "Amethyste",
+		niveau = 8,
+		poteau = "#3A1A5C",
+		lisse = "#A050FF",
+		verre = true,
+		chapeau = "#F5C232",
+		gemme = "#B266FF",
+		eclat = "#E0C2FF",
+	},
+	{
+		nom = "Obsidienne",
+		niveau = 9,
+		poteau = "#15121C",
+		lisse = "#2B2633",
+		filet = "#9B5CFF",
+		chapeau = "#3A3445",
+		gemme = "#7A3CFF",
+		eclat = "#B58CFF",
+	},
+	{
+		nom = "Platine",
+		niveau = 10,
+		poteau = "#D9DDE3",
+		lisse = "#EEF1F5",
+		lisse2 = "#C9D0DA",
+		chapeau = "#B8C0CA",
+		gemme = "#FFFFFF",
+		double = true,
+		eclat = "#FFFFFF",
+	},
+	{
+		nom = "Lave",
+		niveau = 11,
+		poteau = "#2A1A14",
+		lisse = "#FF5A00",
+		filet = "#FFC400",
+		chapeau = "#3A2A22",
+		gemme = "#FF7A1A",
+		eclat = "#FFB347",
+		eclatsLisse = 0.25,
+	},
+	{
+		nom = "ArcEnCiel",
+		niveau = 12,
+		poteau = "#FFFFFF",
+		lisse = "#FF3B3B",
+		bandes = { "#FF3B3B", "#FF9A1F", "#FFE11F", "#3BD94A", "#2FA8FF", "#9B5CFF" },
+		chapeau = "#FFFFFF",
+		gemme = "#FF66CC",
+		eclat = { "#FF3B3B", "#FFE11F", "#2FA8FF", "#9B5CFF" },
+	},
+	{
+		nom = "Cosmique",
+		niveau = 13,
+		poteau = "#1B1040",
+		lisse = "#6A3CFF",
+		verre = true,
+		filet = "#FF4FD8",
+		chapeau = "#2A1A5E",
+		gemme = "#FF4FD8",
+		eclat = "#C79BFF",
+		eclatsLisse = 0.25,
+	},
+	{
+		nom = "Galaxie",
+		niveau = 14,
+		poteau = "#0B0B2A",
+		lisse = "#3A1C8C",
+		bandes = { "#3A1C8C", "#1F3FA8", "#7A2CA8" },
+		verre = true,
+		filet = "#FFFFFF",
+		chapeau = "#F5C232",
+		gemme = "#9A7CFF",
+		double = true,
+		eclat = { "#FFFFFF", "#C79BFF" },
+		eclatsLisse = 0.3,
+	},
+	{
+		nom = "Glace",
+		niveau = 15,
+		poteau = "#BFE9FF",
+		lisse = "#8FE3FF",
+		verre = true,
+		chapeau = "#FFFFFF",
+		gemme = "#C8F6FF",
+		double = true,
+		eclat = "#E6FBFF",
+		eclatsLisse = 0.3,
+	},
+	{
+		nom = "Corail",
+		niveau = 16,
+		poteau = "#FF7F6A",
+		lisse = "#FFB2A0",
+		lisse2 = "#FF5C7A",
+		chapeau = "#FFE6D6",
+		gemme = "#FFF4EC",
+		boule = true,
+		eclat = "#FFD0D8",
+	},
+	{
+		nom = "Ambre",
+		niveau = 17,
+		poteau = "#7A3E0A",
+		lisse = "#FFA51F",
+		verre = true,
+		filet = "#FFE08A",
+		chapeau = "#F5C232",
+		gemme = "#FFB23D",
+		eclat = "#FFD58A",
+	},
+	{
+		nom = "Topaze",
+		niveau = 18,
+		poteau = "#5A3A10",
+		lisse = "#FFD21F",
+		verre = true,
+		filet = "#FFF7C2",
+		chapeau = "#FFFFFF",
+		gemme = "#FFE14D",
+		double = true,
+		eclat = "#FFF3A6",
+	},
+	{
+		nom = "Perle",
+		niveau = 19,
+		poteau = "#F4EEE6",
+		lisse = "#FFFFFF",
+		lisse2 = "#EADCF2",
+		chapeau = "#E8D9C8",
+		gemme = "#FFF8F0",
+		boule = true,
+		eclat = { "#FFFFFF", "#F5D6FF" },
+		eclatsLisse = 0.2,
+	},
+	{
+		nom = "Onyx",
+		niveau = 20,
+		poteau = "#0A0A0A",
+		lisse = "#1C1C1C",
+		filet = "#F5C232",
+		chapeau = "#F5C232",
+		gemme = "#F5C232",
+		double = true,
+		eclat = "#FFE680",
+	},
+	{
+		nom = "Neon",
+		niveau = 21,
+		poteau = "#111122",
+		lisse = "#1A1A33",
+		filet = "#00FFC8",
+		filet2 = "#FF2BD6",
+		chapeau = "#222244",
+		gemme = "#00FFC8",
+		double = true,
+		eclat = { "#00FFC8", "#FF2BD6" },
+		eclatsLisse = 0.3,
+	},
+	{
+		nom = "Aurore",
+		niveau = 22,
+		poteau = "#0E2A3A",
+		lisse = "#2BFFB0",
+		bandes = { "#2BFFB0", "#2BD9FF", "#9B5CFF", "#FF4FD8" },
+		verre = true,
+		filet = "#E6FFF8",
+		chapeau = "#FFFFFF",
+		gemme = "#7CFFD9",
+		double = true,
+		eclat = { "#2BFFB0", "#9B5CFF", "#FF4FD8" },
+		eclatsLisse = 0.35,
+	},
+	{
+		nom = "Stellaire",
+		niveau = 23,
+		poteau = "#0C0C24",
+		lisse = "#2A2A80",
+		verre = true,
+		filet = "#FFF3A6",
+		chapeau = "#F5C232",
+		gemme = "#FFF3A6",
+		double = true,
+		eclat = { "#FFFFFF", "#FFF3A6" },
+		eclatsLisse = 0.45,
+	},
+	{
+		nom = "Infini",
+		niveau = 24,
+		poteau = "#FFFFFF",
+		lisse = "#FF9AA8",
+		bandes = { "#FF9AA8", "#FFD39A", "#FFF59A", "#A8FFB0", "#9AD8FF", "#C9A8FF" },
+		verre = true,
+		filet = "#FFFFFF",
+		chapeau = "#F5C232",
+		gemme = "#FFFFFF",
+		double = true,
+		eclat = { "#FF9AA8", "#FFF59A", "#9AD8FF", "#C9A8FF" },
+		eclatsLisse = 0.5,
+	},
 }
 C.parNom = {}
 for _, s in C.styles do
@@ -102,7 +330,18 @@ local function eclats(p, couleur, debit)
 	local e = Instance.new("ParticleEmitter")
 	e.Name = "Eclats"
 	e.Texture = ETINCELLE
-	e.Color = ColorSequence.new(hex(couleur))
+	if type(couleur) == "table" then
+		local k = {}
+		for i, c in couleur do
+			table.insert(k, ColorSequenceKeypoint.new((i - 1) / math.max(1, #couleur - 1), hex(c)))
+		end
+		if #k == 1 then
+			table.insert(k, ColorSequenceKeypoint.new(1, k[1].Value))
+		end
+		e.Color = ColorSequence.new(k)
+	else
+		e.Color = ColorSequence.new(hex(couleur))
+	end
 	e.LightEmission = 1
 	e.LightInfluence = 0
 	e.Rate = debit
@@ -121,30 +360,42 @@ end
 ---------------------------------------------------------------- Poteau
 -- base : CFrame au sol, au centre du poteau, X le long de la clôture
 function C.poteau(m, s, base)
-	local n = s.niveau
 	cube(m, base, POTEAU, HAUT_POTEAU, POTEAU, 0, 0, 0, s.poteau, { nom = "Poteau", solide = true })
-	if n == 1 then
+	if not s.chapeau then
 		return
 	end
 	local chapeau = cube(m, base, POTEAU + 0.3, 0.3, POTEAU + 0.3, 0, HAUT_POTEAU, 0, s.chapeau, { nom = "Chapeau" })
-	if n == 3 then
-		eclats(chapeau, s.eclat, 0.6)
-	elseif n >= 4 then
-		-- Gemme posée sur une pointe, cœur en Neon
-		local cf = base * CFrame.new(0, HAUT_POTEAU + 0.3 + 0.65, 0) * CFrame.Angles(math.rad(45), 0, math.rad(35.264))
-		local g = cube(m, CFrame.new(), 0.75, 0.75, 0.75, 0, 0, 0, s.gemme, {
-			nom = "Gemme",
-			transp = 0.2,
-		})
+	if not s.gemme then
+		if s.eclat then
+			eclats(chapeau, s.eclat, 0.6)
+		end
+		return
+	end
+	local centre = base * CFrame.new(0, HAUT_POTEAU + 0.3 + 0.65, 0)
+	local coeurCouleur = hex(s.gemme):Lerp(BLANC, 0.3)
+	local g
+	if s.boule then
+		-- Perle posée sur le chapeau
+		g = cube(m, CFrame.new(), 0.9, 0.9, 0.9, 0, 0, 0, s.gemme, { nom = "Gemme" })
+		g.Shape = Enum.PartType.Ball
+		g.CFrame = base * CFrame.new(0, HAUT_POTEAU + 0.3 + 0.45, 0)
+	else
+		-- Gemme posée sur une pointe, cœur en Neon ; « double » : une seconde gemme tournée, en étoile
+		local cf = centre * CFrame.Angles(math.rad(45), 0, math.rad(35.264))
+		g = cube(m, CFrame.new(), 0.75, 0.75, 0.75, 0, 0, 0, s.gemme, { nom = "Gemme", transp = 0.2 })
 		g.CFrame = cf
-		local coeur = cube(m, CFrame.new(), 0.4, 0.4, 0.4, 0, 0, 0, hex(s.gemme):Lerp(BLANC, 0.3), {
+		if s.double then
+			local g2 = cube(m, CFrame.new(), 0.75, 0.75, 0.75, 0, 0, 0, s.gemme, { nom = "Gemme", transp = 0.2 })
+			g2.CFrame = centre * CFrame.Angles(0, math.rad(45), 0) * CFrame.Angles(math.rad(45), 0, math.rad(35.264))
+		end
+		local coeur = cube(m, CFrame.new(), 0.4, 0.4, 0.4, 0, 0, 0, coeurCouleur, {
 			nom = "Coeur",
 			mat = Enum.Material.Neon,
 			ombre = false,
 		})
 		coeur.CFrame = cf
-		eclats(g, s.eclat, 1)
 	end
+	eclats(g, s.eclat, 1)
 end
 
 ---------------------------------------------------------------- Travée
@@ -155,8 +406,38 @@ function C.travee(m, s, base, L)
 		o.transp = 0.1 -- Plastic : le verre n'affiche pas les studs
 	end
 	-- Les lisses vont de poteau à poteau (elles entrent un peu dans les poteaux, sans trou aux angles)
-	for _, y in LISSES do
-		cube(m, base, L, LISSE_H, LISSE_E, L / 2, y, 0, s.lisse, o)
+	for i, y in LISSES do
+		local couleur = (i == #LISSES and s.lisse2) or s.lisse
+		if s.bandes then
+			-- Bandes de couleurs le long de la lisse (décalées d'une lisse à l'autre)
+			local nb = #s.bandes
+			for k = 1, nb do
+				local c = s.bandes[(k + i - 2) % nb + 1]
+				cube(m, base, L / nb, LISSE_H, LISSE_E, L * (k - 0.5) / nb, y, 0, c, o)
+			end
+		else
+			local lisse = cube(m, base, L, LISSE_H, LISSE_E, L / 2, y, 0, couleur, o)
+			if s.eclatsLisse and i == #LISSES then
+				eclats(lisse, s.eclat, s.eclatsLisse)
+			end
+		end
+		local filet = (i == #LISSES and s.filet2) or s.filet
+		if filet then
+			-- Filet lumineux sur le dessus de la lisse
+			cube(m, base, L, 0.12, LISSE_E * 0.5, L / 2, y + LISSE_H, 0, filet, {
+				nom = "Lisse",
+				mat = Enum.Material.Neon,
+				ombre = false,
+			})
+		end
+	end
+	if s.bandes and s.eclatsLisse then
+		local porteur = cube(m, base, L, 0.2, 0.2, L / 2, LISSES[#LISSES], 0, s.lisse, {
+			nom = "Lisse",
+			transp = 1,
+			ombre = false,
+		})
+		eclats(porteur, s.eclat, s.eclatsLisse)
 	end
 end
 
@@ -224,7 +505,8 @@ vitrine.Name = "VitrineClotures"
 vitrine.Parent = workspace
 local parts = {}
 for i, s in C.styles do
-	local x0, z0, y = ORIGINE.X + (i - 1) * ECART, ORIGINE.Z, ORIGINE.Y
+	-- Six par rangée
+	local x0, z0, y = ORIGINE.X + ((i - 1) % 6) * ECART, ORIGINE.Z + math.floor((i - 1) / 6) * ECART, ORIGINE.Y
 	local sol = Instance.new("Part")
 	sol.Name = "Sol"
 	sol.Anchored = true

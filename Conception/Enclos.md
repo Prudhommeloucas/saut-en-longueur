@@ -26,39 +26,39 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 ## Places et niveaux
 
 - Un enclos a un nombre maximal d'animaux, fixé par son **niveau** ([[Décisions]], D-19 et D-24). Le HUD affiche les places occupées (« 6 / 10 »).
-- Vingt-six niveaux (sept en jeu), + 2 places à chaque amélioration. Seul le fond de l'enclos recule : l'entrée ne bouge pas.
+- Vingt-six niveaux (tous en jeu depuis T-409, 2026-12-15), + 2 places à chaque amélioration. Seul le fond de l'enclos recule : l'entrée ne bouge pas.
 
 | Niveau | Places | Profondeur (studs) | Clôture | Prix (dollars) |
 | --- | --- | --- | --- | --- |
 | Bois I | 10 | 36 | Bois | départ |
-| Bois II | 12 | 40 | Bois | 80 |
-| Bois III | 14 | 44 | Bois | 2 K |
-| Fer | 16 | 50 | Fer | 51 K |
-| Or | 18 | 60 (maximum) | Or | 1,3 M |
-| Diamant | 20 | 60 | Diamant | 32 M |
-| Rubis | 22 | 60 | Rubis | 810 M |
-| *Émeraude* | 24 | 60 | Émeraude | 20 B |
-| *Saphir* | 26 | 60 | Saphir | 520 B |
-| *Améthyste* | 28 | 60 | Améthyste | 13 T |
-| *Obsidienne* | 30 | 60 | Obsidienne | 330 T |
-| *Platine* | 32 | 60 | Platine | 8,3 Qa |
-| *Lave* | 34 | 60 | Lave | 210 Qa |
-| *Arc-en-ciel* | 36 | 60 | Arc-en-ciel | 5,2 Qi |
-| *Cosmique* | 38 | 60 | Cosmique | 130 Qi |
-| *Galaxie* | 40 | 60 | Galaxie | 3,3 Sx |
-| *Glace* | 42 | 60 | Glace | 84 Sx |
-| *Corail* | 44 | 60 | Corail | 2,1 Sp |
-| *Ambre* | 46 | 60 | Ambre | 53 Sp |
-| *Topaze* | 48 | 60 | Topaze | 1,3 Oc |
-| *Perle* | 50 | 60 | Perle | 34 Oc |
-| *Onyx* | 52 | 60 | Onyx | 850 Oc |
-| *Néon* | 54 | 60 | Néon | 22 No |
-| *Aurore* | 56 | 60 | Aurore | 540 No |
-| *Stellaire* | 58 | 60 | Stellaire | 14 Dc |
-| *Infini* | 60 | 60 | Infini | 340 Dc |
+| Bois II | 12 | 40 | Bois | 10 |
+| Bois III | 14 | 44 | Bois | 120 |
+| Fer | 16 | 50 | Fer | 1,6 K |
+| Or | 18 | 60 (maximum) | Or | 20 K |
+| Diamant | 20 | 60 | Diamant | 260 K |
+| Rubis | 22 | 60 | Rubis | 3,3 M |
+| Émeraude | 24 | 60 | Émeraude | 42 M |
+| Saphir | 26 | 60 | Saphir | 780 M |
+| Améthyste | 28 | 60 | Améthyste | 14 B |
+| Obsidienne | 30 | 60 | Obsidienne | 260 B |
+| Platine | 32 | 60 | Platine | 4,8 T |
+| Lave | 34 | 60 | Lave | 88 T |
+| Arc-en-ciel | 36 | 60 | Arc-en-ciel | 1,6 Qa |
+| Cosmique | 38 | 60 | Cosmique | 30 Qa |
+| Galaxie | 40 | 60 | Galaxie | 390 Qa |
+| Glace | 42 | 60 | Glace | 5,1 Qi |
+| Corail | 44 | 60 | Corail | 68 Qi |
+| Ambre | 46 | 60 | Ambre | 900 Qi |
+| Topaze | 48 | 60 | Topaze | 12 Sx |
+| Perle | 50 | 60 | Perle | 160 Sx |
+| Onyx | 52 | 60 | Onyx | 2,1 Sp |
+| Néon | 54 | 60 | Néon | 27 Sp |
+| Aurore | 56 | 60 | Aurore | 360 Sp |
+| Stellaire | 58 | 60 | Stellaire | 4,7 Oc |
+| Infini | 60 | 60 | Infini | 63 Oc |
 
 - Largeur fixe de 52. Prix refaits le 2026-12-10 (D-45, T-610) : 80 × 13,2^(niveau − 2) × remise du début (Bois II 10, Bois III 120, Fer 1 600, Or 20 000, Diamant 260 000, Rubis 3,3 M), un niveau toutes les deux ou trois sous-zones ([[Progression]]) ; tout est dans `src/shared/Config/Enclos.luau`.
-- **Vingt-six niveaux** (T-104 puis T-106, D-35) : les dix-neuf derniers (en italique) sont prévus pour aller jusqu'à la zone 20 et s'ajouteront à `Config/Enclos` avec leur clôture (`ServerStorage.Clotures.<style>`) ; en attendant, Rubis reste le maximum en jeu.
+- **Vingt-six niveaux** (T-104 puis T-106, D-35) : les dix-neuf derniers, d'Émeraude à Infini, sont en jeu depuis T-409 (P2, 2026-12-15) avec leur clôture (`ServerStorage.Clotures.<style>`, [[Direction artistique]]) ; achetés un à un en partie de test jusqu'à 60 places, puis « MAX ». Une clôture Infini fait environ 600 Parts autour d'un enclos de 60 × 52.
 - **Amélioration sur place** : un petit panneau en bois à studs, devant l'enclos à gauche de l'entrée, montre en blanc « animaux dans l'enclos > places après l'amélioration » (« 6 > 12 ») et un bouton vert cliquable avec le prix. Seul le propriétaire peut acheter ; l'achat donne des confettis, un son et la nouvelle clôture. Au maximum : « 6 / 22 » et un bouton gris « MAX ».
 - Un enclos libre montre le niveau Bois I et un panneau en bois vide. Le niveau est sauvegardé avec le joueur et le suit quel que soit l'enclos qu'il reçoit.
 

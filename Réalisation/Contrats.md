@@ -51,8 +51,8 @@ Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel
 
 Construites par `assets/plans/clotures.luau` (2026-12-02). Lues en jeu par le module serveur `Clotures` (T-305), qui pose la clôture de chaque enclos selon son niveau.
 
-- `ServerStorage.Clotures.<Style>` : `Bois`, `Fer`, `Or`, `Diamant`, `Rubis`, avec l'attribut `Niveau` (1 à 5). Chaque dossier contient un Model `Poteau` (pivot au sol, au centre) et un Model `Travee` (8 studs, pivot au sol au centre du poteau de départ, le long de +X, sans poteaux).
-- Une clôture posée en jeu est un Model `Cloture`, enfant du Model de l'enclos, avec les attributs `Style` et `Niveau` (niveau du style, 1 à 5). Poteaux et lisses bloquent le joueur ; chapeaux et gemmes non. Une travée plus courte que 8 est resserrée : ses Parts `Lisse` raccourcissent, les autres glissent le long de X.
+- `ServerStorage.Clotures.<Style>` : `Bois`, `Fer`, `Or`, `Diamant`, `Rubis`, puis (T-409, 2026-12-15) `Emeraude`, `Saphir`, `Amethyste`, `Obsidienne`, `Platine`, `Lave`, `ArcEnCiel`, `Cosmique`, `Galaxie`, `Glace`, `Corail`, `Ambre`, `Topaze`, `Perle`, `Onyx`, `Neon`, `Aurore`, `Stellaire`, `Infini`, avec l'attribut `Niveau` (1 à 24). Le nom du style est le champ `style` de `Config/Enclos.NIVEAUX`. Chaque dossier contient un Model `Poteau` (pivot au sol, au centre) et un Model `Travee` (8 studs, pivot au sol au centre du poteau de départ, le long de +X, sans poteaux).
+- Une clôture posée en jeu est un Model `Cloture`, enfant du Model de l'enclos, avec les attributs `Style` et `Niveau` (niveau du style, 1 à 24). Poteaux et lisses bloquent le joueur ; chapeaux, gemmes et filets lumineux non. Une travée plus courte que 8 est resserrée : toutes ses Parts `Lisse` raccourcissent (bandes de couleurs et filets compris, d'où leur nom), les autres glissent le long de X.
 
 ## Machines à squat (`MachinesSquat`)
 

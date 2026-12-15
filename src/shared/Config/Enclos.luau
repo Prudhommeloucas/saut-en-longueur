@@ -5,8 +5,7 @@
 -- longueur : profondeur de l'enclos (studs), comptée depuis l'entrée ; l'enclos de la map fait 60 au plus.
 -- prix : pièces pour passer à ce niveau depuis le précédent : 80 × 13,2 ^ (niveau − 2) × Squat.remise(niveau, 8, 15)
 -- (T-610, 2026-12-10, Conception/Progression.md ; 13,2 = 3 ^ 2,35, un niveau toutes les deux à trois sous-zones).
--- Dix-neuf niveaux de plus sont prévus (Émeraude à Infini, 24 à 60 places, T-106) : ils s'ajouteront ici avec
--- leur clôture (T-409).
+-- Niveaux 8 à 26 (Émeraude à Infini, 24 à 60 places, T-106) ajoutés à T-409 (2026-12-15) avec leur clôture.
 local Enclos = {}
 
 Enclos.NIVEAUX = {
@@ -17,6 +16,25 @@ Enclos.NIVEAUX = {
 	{ nom = "Or", style = "Or", places = 18, longueur = 60, prix = 20000 },
 	{ nom = "Diamant", style = "Diamant", places = 20, longueur = 60, prix = 260000 },
 	{ nom = "Rubis", style = "Rubis", places = 22, longueur = 60, prix = 3.3e6 },
+	{ nom = "Émeraude", style = "Emeraude", places = 24, longueur = 60, prix = 4.2e7 },
+	{ nom = "Saphir", style = "Saphir", places = 26, longueur = 60, prix = 7.8e8 },
+	{ nom = "Améthyste", style = "Amethyste", places = 28, longueur = 60, prix = 1.4e10 },
+	{ nom = "Obsidienne", style = "Obsidienne", places = 30, longueur = 60, prix = 2.6e11 },
+	{ nom = "Platine", style = "Platine", places = 32, longueur = 60, prix = 4.8e12 },
+	{ nom = "Lave", style = "Lave", places = 34, longueur = 60, prix = 8.8e13 },
+	{ nom = "Arc-en-ciel", style = "ArcEnCiel", places = 36, longueur = 60, prix = 1.6e15 },
+	{ nom = "Cosmique", style = "Cosmique", places = 38, longueur = 60, prix = 3e16 },
+	{ nom = "Galaxie", style = "Galaxie", places = 40, longueur = 60, prix = 3.9e17 },
+	{ nom = "Glace", style = "Glace", places = 42, longueur = 60, prix = 5.1e18 },
+	{ nom = "Corail", style = "Corail", places = 44, longueur = 60, prix = 6.8e19 },
+	{ nom = "Ambre", style = "Ambre", places = 46, longueur = 60, prix = 9e20 },
+	{ nom = "Topaze", style = "Topaze", places = 48, longueur = 60, prix = 1.2e22 },
+	{ nom = "Perle", style = "Perle", places = 50, longueur = 60, prix = 1.6e23 },
+	{ nom = "Onyx", style = "Onyx", places = 52, longueur = 60, prix = 2.1e24 },
+	{ nom = "Néon", style = "Neon", places = 54, longueur = 60, prix = 2.7e25 },
+	{ nom = "Aurore", style = "Aurore", places = 56, longueur = 60, prix = 3.6e26 },
+	{ nom = "Stellaire", style = "Stellaire", places = 58, longueur = 60, prix = 4.7e27 },
+	{ nom = "Infini", style = "Infini", places = 60, longueur = 60, prix = 6.3e28 },
 }
 
 Enclos.PORTE = 12 -- largeur de l'entrée, au milieu du côté avant
