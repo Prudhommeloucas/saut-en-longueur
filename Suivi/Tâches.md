@@ -105,3 +105,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 ## Hors plan
 
 - [x] H-001 Suivi d'équipe (2026-12-16, P1 ; outils/equipe, D-59)
+- [x] H-002 Boutique graduée 3 (2026-12-16, P1 ; reste : boutons d'achat et « CADEAU ! », demandes de P2 du 2026-12-10 et du 2026-12-14)
