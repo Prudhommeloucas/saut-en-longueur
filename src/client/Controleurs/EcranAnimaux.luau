@@ -52,17 +52,26 @@ local GRIS_RARETE = Color3.fromHex("#9AA4B2")
 local GRIS_BOUTON = Color3.fromHex("#5A606B")
 local CONFIRMATION = 2.5 -- s pendant lesquelles « SÛR ? » attend le deuxième clic
 
--- Bouton à deux temps : le premier clic affiche « SÛR ? » (si confirmer), le second appelle action
+-- Bouton à deux temps : le premier clic affiche « SÛR ? » (si confirmer), le second appelle action.
+-- Un bouton bonbon (fond blanc et dégradé) passe à l'orange pendant « SÛR ? », comme sur la planche Jackpot.
 function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: boolean, action: () -> ())
 	local libelle = texte.Text
 	local arme = false
 	local jeton = 0
+	local degrade = bouton:FindFirstChildOfClass("UIGradient")
+	local couleurs = degrade and degrade.Color
+	local function orange(oui: boolean)
+		if degrade and couleurs and bouton.BackgroundColor3 == Style.BLANC then
+			degrade.Color = if oui then Style.sequence(Style.COULEURS.orange) else couleurs
+		end
+	end
 	bouton.Activated:Connect(function()
 		jeton += 1
 		if confirmer and not arme then
 			arme = true
 			libelle = texte.Text
 			texte.Text = Textes.VENTE_SUR
+			orange(true)
 			local moi = jeton
 			task.delay(CONFIRMATION, function()
 				if jeton == moi then
@@ -70,6 +79,7 @@ function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: 
 					if texte.Text == Textes.VENTE_SUR then
 						texte.Text = libelle
 					end
+					orange(false)
 				end
 			end)
 			return
@@ -77,9 +87,35 @@ function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: 
 		if texte.Text == Textes.VENTE_SUR then
 			texte.Text = libelle
 		end
+		orange(false)
 		arme = false
 		action()
 	end)
+end
+
+-- Carte teintée de la rareté à gauche, vignette en dégradé blanc → rareté, halo de la rareté (Animaux et Vente)
+function EcranAnimaux.teinter(c: Frame, couleur: Color3?)
+	local teinte = c:FindFirstChild("Teinte")
+	local col = couleur or GRIS_RARETE
+	if teinte and teinte:IsA("UIGradient") then
+		teinte.Color = ColorSequence.new(col, Style.BLANC)
+	end
+	local vignette = c:FindFirstChild("Vignette") :: Frame
+	local degrade = vignette:FindFirstChild("Degrade")
+	if degrade and degrade:IsA("UIGradient") then
+		degrade.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Style.BLANC),
+			ColorSequenceKeypoint.new(0.15, col:Lerp(Style.BLANC, 0.55)),
+			ColorSequenceKeypoint.new(1, col),
+		})
+	else
+		vignette.BackgroundColor3 = col
+	end
+	local halo = c:FindFirstChild("Halo")
+	local trait = halo and halo:FindFirstChildOfClass("UIStroke")
+	if trait then
+		trait.Color = col
+	end
 end
 
 -- Cadenas fermé (rond or) ou ouvert (rond gris, anse levée) ; dessin sombre
@@ -161,27 +197,7 @@ local function carte(a: Animal, ordre: number)
 	c.Name = "Carte"
 	c.LayoutOrder = ordre
 	c.Visible = true
-	local couleur = a.couleur or GRIS_RARETE
-	-- carte teintée de la rareté à gauche, vignette en dégradé blanc → rareté, halo de la rareté
-	local teinte = c:FindFirstChild("Teinte")
-	if teinte and teinte:IsA("UIGradient") then
-		teinte.Color = ColorSequence.new(couleur, Style.BLANC)
-	end
-	local degrade = c.Vignette:FindFirstChild("Degrade")
-	if degrade and degrade:IsA("UIGradient") then
-		degrade.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Style.BLANC),
-			ColorSequenceKeypoint.new(0.15, couleur:Lerp(Style.BLANC, 0.55)),
-			ColorSequenceKeypoint.new(1, couleur),
-		})
-	else
-		c.Vignette.BackgroundColor3 = couleur
-	end
-	local halo = c:FindFirstChild("Halo")
-	local trait = halo and halo:FindFirstChildOfClass("UIStroke")
-	if trait then
-		trait.Color = couleur
-	end
+	EcranAnimaux.teinter(c, a.couleur)
 	c.Nom.Text = a.nom
 	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3

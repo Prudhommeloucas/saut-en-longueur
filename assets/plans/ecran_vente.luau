@@ -1,79 +1,28 @@
--- Écran de vente (2026-12-03, P1) : construit le ScreenGui EcranVente dans StarterGui.
--- À lancer dans Studio par le MCP (execute_luau, mode Edit) ; remplace l'écran s'il existe.
--- Disposition d'après inspiration/Capture d'écran 2026-12-01 172837.png : fenêtre centrée, bandeau rouge et croix,
--- encadré « VALEUR DU SAC À DOS » avec le bouton vert « Vendre tout (n) », liste à défiler des animaux : ceux de
--- l'enclos (TitreEnclos, 2026-12-09) puis ceux du sac (TitreSac). Lancer ensuite cadenas_cartes.luau.
--- Cadre et polices du HUD principal. Les cartes sont clonées par le contrôleur EcranVente depuis ModeleCarte ;
--- leur vue « Vignette.Vue » reste vide tant que les modèles des animaux ne sont pas finis.
+-- Écran de vente, style de la maquette « 7 · Vente » de la planche Jackpot (T-502, 2026-12-16, P3 ; d'abord P1,
+-- 2026-12-03). Construit le ScreenGui EcranVente dans StarterGui ; remplace l'écran s'il existe.
+-- À lancer dans Studio par le MCP (execute_luau, mode Edit) : se sert du module Style du client.
+-- Fenêtre bleu nuit de 500 × 356 au centre, bandeau rose « VENDRE DES ANIMAUX » et croix ; encadré sombre avec la
+-- valeur de ce que « Vendre tout » vendrait et le gros bouton vert « VENDRE TOUT (n) » qui luit ; liste à défiler des
+-- animaux : ceux de l'enclos (TitreEnclos) puis ceux du sac (TitreSac). Cartes clonées par le contrôleur EcranVente
+-- depuis ModeleCarte : teinte de la rareté, vignette en dégradé avec halo et cadenas rond, mutation, nom, revenu ;
+-- prix vert et bouton rose « VENDRE » à droite. Le cadenas est construit ici (ne plus lancer cadenas_cartes.luau).
+-- La fenêtre garde le nom FenetreJackpot : Lumiere n'y ajoute pas son voile.
 local StarterGui = game:GetService("StarterGui")
+local StarterPlayer = game:GetService("StarterPlayer")
+
+local Style = require(StarterPlayer.StarterPlayerScripts.Client.Style)
+local nouveau, coins, contour, texte = Style.nouveau, Style.coins, Style.contour, Style.texte
+local BLANC, ENCRE = Style.BLANC, Style.ENCRE
 
 local ICONE_ARGENT = "rbxassetid://136840655316678"
-local FOND = Color3.fromHex("2C2F36")
-local FOND_SOMBRE = Color3.fromHex("1E2026")
-local BORD = Color3.fromHex("111111")
-local BORD_CLAIR = Color3.fromHex("4A4F59")
-local BLANC = Color3.new(1, 1, 1)
-local GRIS = Color3.fromHex("9AA4B2")
-local VERT = Color3.fromHex("7CFC5A")
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
+local TAILLE = Vector2.new(500, 356)
+local HAUT = 53 + 12 -- haut du corps de la fenêtre
+local GRIS_RARETE = Color3.fromHex("9AA4B2")
 
-local function nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
-	local o = Instance.new(classe)
-	for k, v in props do
-		o[k] = v
-	end
-	o.Parent = parent
-	return o
-end
-
-local function coins(parent: Instance, rayon: number)
-	nouveau("UICorner", { CornerRadius = UDim.new(0, rayon) }, parent)
-end
-
-local function contour(parent: Instance, couleur: Color3, epaisseur: number)
-	nouveau("UIStroke", {
-		Color = couleur,
-		Thickness = epaisseur,
-		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-	}, parent)
-end
-
-local function texte(nom: string, couleur: Color3, taille: number, props: { [string]: any }, parent: Instance)
-	local t = nouveau("TextLabel", {
-		Name = nom,
-		BackgroundTransparency = 1,
-		FontFace = POLICE,
-		TextColor3 = couleur,
-		TextSize = taille,
-		Text = "",
-	}, parent)
-	for k, v in props do
-		t[k] = v
-	end
-	nouveau("UIStroke", { Color = BORD, Thickness = 2 }, t)
-	return t
-end
-
-local function bouton(
-	nom: string,
-	couleurs: { string },
-	props: { [string]: any },
-	libelle: string,
-	taille: number,
-	parent
-)
-	local b = nouveau("ImageButton", { Name = nom, BackgroundColor3 = BLANC }, parent)
-	for k, v in props do
-		b[k] = v
-	end
-	coins(b, 9)
-	contour(b, BORD, 2.5)
-	nouveau("UIGradient", {
-		Rotation = 90,
-		Color = ColorSequence.new(Color3.fromHex(couleurs[1]), Color3.fromHex(couleurs[2])),
-	}, b)
-	texte("Texte", BLANC, taille, { Size = UDim2.fromScale(1, 1), Text = libelle }, b)
-	return b
+-- Marque un objet pour que Lumiere ne lui ajoute ni reflet ni voile
+local function habille(o: Instance)
+	nouveau("Folder", { Name = "Reflet" }, o)
+	nouveau("Folder", { Name = "Teinte" }, o)
 end
 
 local ancien = StarterGui:FindFirstChild("EcranVente")
@@ -84,174 +33,231 @@ local gui = nouveau("ScreenGui", {
 	Name = "EcranVente",
 	Enabled = false,
 	ResetOnSpawn = false,
+	IgnoreGuiInset = true,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	DisplayOrder = 2,
 }, StarterGui)
 
-local groupe = nouveau("Frame", {
-	Name = "Groupe",
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(470, 336),
-	BackgroundTransparency = 1,
-}, gui)
-nouveau("UIScale", { Name = "Echelle" }, groupe)
-
-local cadre = nouveau("Frame", {
-	Name = "Cadre",
+-- Voile sombre plus fort sur les bords
+local voile = nouveau("Frame", {
+	Name = "Voile",
 	Size = UDim2.fromScale(1, 1),
-	BackgroundColor3 = FOND,
-	Active = true,
-}, groupe)
-coins(cadre, 16)
-contour(cadre, BORD, 3)
-
--- Bandeau rouge : coins arrondis en haut seulement
-local bandeau = nouveau("Frame", {
-	Name = "Bandeau",
-	Size = UDim2.new(1, 0, 0, 44),
-	BackgroundColor3 = Color3.fromHex("E5383E"),
-}, cadre)
-coins(bandeau, 16)
-nouveau("Frame", {
-	Name = "Bas",
-	AnchorPoint = Vector2.new(0, 1),
-	Position = UDim2.fromScale(0, 1),
-	Size = UDim2.new(1, 0, 0, 16),
-	BackgroundColor3 = Color3.fromHex("E5383E"),
+	BackgroundColor3 = ENCRE,
+	BackgroundTransparency = 0.45,
 	BorderSizePixel = 0,
-}, bandeau)
-texte("Titre", BLANC, 26, {
-	Position = UDim2.fromOffset(14, 0),
-	Size = UDim2.new(1, -60, 1, 0),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "Vendre des animaux",
-	ZIndex = 2,
-}, bandeau)
-local fermer = bouton("Fermer", { "FF6B6B", "C9252B" }, {
-	AnchorPoint = Vector2.new(1, 0.5),
-	Position = UDim2.new(1, -8, 0.5, 0),
-	Size = UDim2.fromOffset(32, 32),
-	ZIndex = 3,
-}, "X", 20, bandeau)
-fermer.Texte.ZIndex = 3
+	ZIndex = 0,
+}, gui)
+voile.Active = false
 
--- Valeur du sac à dos et « Vendre tout »
+local f = Style.fenetre(gui, TAILLE, "rose", "Vendre des animaux")
+local cadre = f.fenetre
+nouveau("Folder", { Name = "Teinte" }, cadre)
+nouveau("Folder", { Name = "Bord" }, cadre)
+f.titre.Size = UDim2.new(1, -80, 1, -10)
+
+-- Encadré : icône, « Valeur de tes animaux », montant vert ; « VENDRE TOUT (n) » à droite
 local valeur = nouveau("Frame", {
 	Name = "Valeur",
-	Position = UDim2.fromOffset(10, 52),
-	Size = UDim2.new(1, -20, 0, 62),
-	BackgroundColor3 = FOND_SOMBRE,
+	Position = UDim2.fromOffset(14, HAUT),
+	Size = UDim2.new(1, -28, 0, 60),
+	BackgroundColor3 = ENCRE,
+	BackgroundTransparency = 0.45,
+	ZIndex = 2,
 }, cadre)
 coins(valeur, 12)
-contour(valeur, BORD, 2.5)
-local titreValeur = texte("Titre", GRIS, 14, {
-	Position = UDim2.fromOffset(12, 6),
-	Size = UDim2.fromOffset(200, 18),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "VALEUR DU SAC À DOS",
-}, valeur)
-titreValeur.UIStroke.Enabled = false
+habille(valeur)
 nouveau("ImageLabel", {
 	Name = "Icone",
-	Position = UDim2.fromOffset(8, 24),
-	Size = UDim2.fromOffset(34, 34),
+	AnchorPoint = Vector2.new(0, 0.5),
+	Position = UDim2.new(0, 12, 0.5, 0),
+	Size = UDim2.fromOffset(44, 44),
 	BackgroundTransparency = 1,
 	Image = ICONE_ARGENT,
+	ZIndex = 3,
 }, valeur)
-texte("Montant", VERT, 26, {
-	Position = UDim2.fromOffset(44, 26),
-	Size = UDim2.fromOffset(170, 30),
+texte("Titre", Style.GRIS_TEXTE, 10, {
+	Position = UDim2.fromOffset(66, 11),
+	Size = UDim2.fromOffset(170, 13),
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "Valeur de tes animaux",
+	ZIndex = 3,
+}, valeur).UIStroke.Enabled =
+	false
+texte("Montant", Style.ARGENT, 26, {
+	Position = UDim2.fromOffset(66, 25),
+	Size = UDim2.fromOffset(170, 26),
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Text = "$0",
+	ZIndex = 3,
 }, valeur)
-bouton("VendreTout", { "7CFC5A", "2DB84A" }, {
+local tout, _, libelleTout = Style.bouton("VendreTout", "vert", {
 	AnchorPoint = Vector2.new(1, 0.5),
-	Position = UDim2.new(1, -10, 0.5, 0),
-	Size = UDim2.fromOffset(196, 44),
-}, "Vendre tout (0)", 22, valeur)
+	Position = UDim2.new(1, -12, 0.5, 0),
+	Size = UDim2.fromOffset(196, 40),
+	ZIndex = 3,
+}, 17, valeur)
+libelleTout.Text = "VENDRE TOUT (0)"
+libelleTout.ZIndex = 5
+tout:FindFirstChildOfClass("UICorner").CornerRadius = UDim.new(0, 12)
+tout:FindFirstChildOfClass("UIStroke").Thickness = 3
 
--- Liste à défiler : titre du sac, cartes clonées, message quand le sac est vide
+-- Liste à défiler : titres, cartes clonées, message quand il n'y a aucun animal
+local yListe = HAUT + 60 + 7
 local liste = nouveau("ScrollingFrame", {
 	Name = "Liste",
-	Position = UDim2.fromOffset(10, 122),
-	Size = UDim2.new(1, -14, 1, -130),
+	Position = UDim2.fromOffset(14, yListe),
+	Size = UDim2.new(1, -20, 1, -(yListe + 10)),
 	BackgroundTransparency = 1,
 	BorderSizePixel = 0,
-	ScrollBarThickness = 6,
-	ScrollBarImageColor3 = BORD_CLAIR,
+	ScrollBarThickness = 4,
+	ScrollBarImageColor3 = Color3.fromHex("3A4F86"),
 	ScrollingDirection = Enum.ScrollingDirection.Y,
 	AutomaticCanvasSize = Enum.AutomaticSize.Y,
 	CanvasSize = UDim2.new(),
+	ZIndex = 2,
 }, cadre)
-nouveau("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }, liste)
+nouveau("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 7) }, liste)
 nouveau("UIPadding", {
 	PaddingTop = UDim.new(0, 2),
 	PaddingBottom = UDim.new(0, 6),
-	PaddingLeft = UDim.new(0, 3),
-	PaddingRight = UDim.new(0, 12),
+	PaddingLeft = UDim.new(0, 2),
+	PaddingRight = UDim.new(0, 8),
 }, liste)
-texte("TitreEnclos", BLANC, 18, {
-	LayoutOrder = 0,
-	Size = UDim2.new(1, 0, 0, 24),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "Dans ton enclos 0/6",
-}, liste)
-texte("TitreSac", BLANC, 18, {
-	LayoutOrder = 1000,
-	Size = UDim2.new(1, 0, 0, 24),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "Sac à dos 0",
-}, liste)
-local vide = texte("Vide", GRIS, 16, {
+local function titreSection(nom: string, ordre: number, libelle: string)
+	texte(nom, Style.GRIS_TEXTE, 12, {
+		LayoutOrder = ordre,
+		Size = UDim2.new(1, 0, 0, 14),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = libelle,
+	}, liste).UIStroke.Enabled =
+		false
+end
+titreSection("TitreEnclos", 0, "Dans ton enclos 0/3")
+titreSection("TitreSac", 1000, "Sac à dos 0")
+texte("Vide", Style.GRIS_TEXTE, 13, {
 	LayoutOrder = 5000,
 	Size = UDim2.new(1, 0, 0, 40),
 	TextWrapped = true,
+	FontFace = Style.POLICE_TEXTE,
 	Text = "Tu n'as aucun animal. Saute et attrapes-en !",
-}, liste)
-vide.UIStroke.Enabled = false
+}, liste).UIStroke.Enabled =
+	false
 
--- Modèle de carte (caché) : vignette vide, mutation, nom, taille, revenu ; prix et bouton à droite
+-- Modèle de carte (caché)
 local carte = nouveau("Frame", {
 	Name = "ModeleCarte",
 	Visible = false,
-	Size = UDim2.new(1, 0, 0, 88),
-	BackgroundColor3 = FOND_SOMBRE,
+	Size = UDim2.new(1, 0, 0, 66),
+	BackgroundColor3 = BLANC,
+	ZIndex = 3,
 }, cadre)
 coins(carte, 12)
-contour(carte, BORD, 2.5)
+contour(carte, ENCRE, 2)
+habille(carte)
+nouveau("UIGradient", {
+	Name = "Teinte",
+	Color = ColorSequence.new(GRIS_RARETE, BLANC),
+	Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.74),
+		NumberSequenceKeypoint.new(0.45, 0.94),
+		NumberSequenceKeypoint.new(1, 0.94),
+	}),
+}, carte)
+local halo = nouveau("Frame", {
+	Name = "Halo",
+	Position = UDim2.fromOffset(8, 8),
+	Size = UDim2.fromOffset(50, 50),
+	BackgroundTransparency = 1,
+	ZIndex = 3,
+}, carte)
+coins(halo, 12)
+nouveau("UIStroke", { Color = GRIS_RARETE, Thickness = 6, Transparency = 0.6 }, halo)
 local vignette = nouveau("Frame", {
 	Name = "Vignette",
 	Position = UDim2.fromOffset(8, 8),
-	Size = UDim2.fromOffset(72, 72),
-	BackgroundColor3 = Color3.fromHex("FF6FA8"),
+	Size = UDim2.fromOffset(50, 50),
+	BackgroundColor3 = BLANC,
+	ZIndex = 4,
 }, carte)
 coins(vignette, 10)
-contour(vignette, BORD, 2)
-nouveau("ViewportFrame", { Name = "Vue", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, vignette)
-local function ligne(nom: string, couleur: Color3, taille: number, y: number, h: number, libelle: string)
-	texte(nom, couleur, taille, {
-		Position = UDim2.fromOffset(88, y),
-		Size = UDim2.new(1, -230, 0, h),
+contour(vignette, ENCRE, 2)
+habille(vignette)
+nouveau("UIGradient", { Name = "Degrade", Rotation = 90, Color = ColorSequence.new(BLANC, GRIS_RARETE) }, vignette)
+nouveau("ViewportFrame", {
+	Name = "Vue",
+	Size = UDim2.fromScale(1, 1),
+	BackgroundTransparency = 1,
+	Ambient = Color3.fromRGB(200, 200, 200),
+	LightDirection = Vector3.new(-1, -1, -1),
+	ZIndex = 5,
+}, vignette)
+-- Cadenas rond en haut à gauche de la vignette (le contrôleur EcranAnimaux le colore)
+local cadenas = nouveau("ImageButton", {
+	Name = "Cadenas",
+	Position = UDim2.fromOffset(-6, -6),
+	Size = UDim2.fromOffset(20, 20),
+	BackgroundColor3 = Color3.fromHex("8590A6"),
+	AutoButtonColor = false,
+	ZIndex = 7,
+}, vignette)
+coins(cadenas, 10)
+contour(cadenas, ENCRE, 2)
+habille(cadenas)
+local anse = nouveau("Frame", {
+	Name = "Anse",
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.fromScale(0.5, 0.56),
+	Size = UDim2.fromOffset(7, 7),
+	BackgroundTransparency = 1,
+	ZIndex = 7,
+}, cadenas)
+coins(anse, 4)
+nouveau("UIStroke", { Color = ENCRE, Thickness = 1.8 }, anse)
+local corps = nouveau("Frame", {
+	Name = "Corps",
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.fromScale(0.5, 0.44),
+	Size = UDim2.fromOffset(10, 7),
+	BackgroundColor3 = ENCRE,
+	ZIndex = 8,
+}, cadenas)
+coins(corps, 2)
+habille(corps)
+
+local function ligne(nom: string, couleur: Color3, taille: number, y: number, police: Font)
+	local t = texte(nom, couleur, taille, {
+		Position = UDim2.fromOffset(68, y),
+		Size = UDim2.new(1, -68 - 100, 0, taille + 3),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Text = libelle,
+		FontFace = police,
+		ZIndex = 4,
 	}, carte)
+	t.UIStroke.Enabled = false
+	return t
 end
-ligne("Mutation", Color3.fromHex("7CE0FF"), 13, 6, 16, "CRISTAL")
-ligne("Nom", Color3.fromHex("FF6FA8"), 20, 21, 24, "Animal")
-ligne("Taille", BLANC, 13, 45, 16, "GRAND")
-ligne("Revenu", VERT, 16, 62, 20, "$1/s")
-texte("Prix", VERT, 22, {
-	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, -10, 0, 8),
-	Size = UDim2.fromOffset(126, 28),
-	Text = "$20",
-}, carte)
-bouton("Vendre", { "FF5A5F", "C9252B" }, {
-	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, -10, 0, 40),
-	Size = UDim2.fromOffset(126, 38),
-}, "VENDRE", 22, carte)
+ligne("Mutation", Style.GRIS_TEXTE, 10, 8, Style.POLICE).Text = "DORÉ"
+ligne("Nom", BLANC, 16, 21, Style.POLICE).Text = "Animal"
+ligne("Revenu", Style.ARGENT, 11, 42, Style.POLICE_TEXTE).Text = "$1/s"
+ligne("Taille", BLANC, 10, 0, Style.POLICE).Visible = false -- gardée pour le contrôleur, absente de la maquette
 
-return "EcranVente construit"
+-- À droite : prix vert, bouton « VENDRE »
+texte("Prix", Style.ARGENT, 16, {
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -10, 0, 6),
+	Size = UDim2.fromOffset(90, 20),
+	TextXAlignment = Enum.TextXAlignment.Right,
+	Text = "$20",
+	ZIndex = 4,
+}, carte)
+local vendre, _, libelleVendre = Style.bouton("Vendre", "rose", {
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -10, 0, 30),
+	Size = UDim2.fromOffset(86, 28),
+	ZIndex = 4,
+}, 14, carte)
+libelleVendre.Text = "VENDRE"
+libelleVendre.ZIndex = 6
+vendre:FindFirstChildOfClass("UIStroke").Thickness = 2
+
+return "EcranVente construit (maquette 7 de la planche Jackpot)"

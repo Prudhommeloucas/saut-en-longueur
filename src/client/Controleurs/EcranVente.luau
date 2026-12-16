@@ -1,6 +1,8 @@
 -- EcranVente : le menu du marchand, au stand de vente (HUD.md, Enclos.md). L'écran est construit dans StarterGui
 -- (assets/plans/ecran_vente.luau). S'ouvre en marchant sur l'anneau du stand (tag StandVente) et se ferme en le
 -- quittant, à la croix ou en mode saut. Cartes clonées depuis ModeleCarte, avec la vue du modèle.
+-- Style de la maquette « 7 · Vente » de la planche Jackpot (T-502) : cartes teintées de la rareté comme l'écran
+-- Animaux, prix vert et bouton rose, « VENDRE TOUT » vert qui luit et que balaie un reflet ; « SÛR ? » en orange.
 -- Liste : tous les animaux du joueur (contrôleur SacADos, mise à jour à chaque envoi du serveur), ceux de l'enclos
 -- d'abord (titre TitreEnclos, caché s'il n'y en a pas), puis le sac à dos (TitreSac), chacun du plus cher au moins cher.
 -- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente ; « SÛR ? » pour un animal de
@@ -17,6 +19,7 @@ local Textes = require(Config:WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local EcranAnimaux = require(script.Parent.EcranAnimaux)
 local SacADos = require(script.Parent.SacADos)
 local EffetsVente = require(script.Parent.EffetsVente)
@@ -42,10 +45,8 @@ local function carte(a: EcranAnimaux.Animal, ordre: number)
 	c.Name = "Carte"
 	c.LayoutOrder = ordre
 	c.Visible = true
-	local couleur = a.couleur or modele.Nom.TextColor3
-	c.Vignette.BackgroundColor3 = couleur
+	EcranAnimaux.teinter(c, a.couleur)
 	c.Nom.Text = a.nom
-	c.Nom.TextColor3 = couleur
 	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3
 	c.Taille.Text = if a.taille then string.upper(a.taille) else ""
@@ -110,7 +111,7 @@ function EcranVente.remplir(tous: { EcranAnimaux.Animal })
 		end
 	end
 	cadre.Valeur.Montant.Text = "$" .. Nombres.abreger(total)
-	cadre.Valeur.VendreTout.Texte.Text = string.format(Textes.VENTE_TOUT, aVendre)
+	cadre.Valeur.VendreTout.Texte.Text = Style.majuscules(string.format(Textes.VENTE_TOUT, aVendre))
 	local titre = titreEnclos()
 	titre.Text = string.format(Textes.ANIMAUX_ENCLOS, enclos, nombre("PlacesEnclos"))
 	titre.Visible = enclos > 0
@@ -137,7 +138,7 @@ function EcranVente.demarrer()
 	gui = Interface.ecran("EcranVente")
 	local groupe = gui:WaitForChild("Groupe")
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
-	cadre = groupe:WaitForChild("Cadre") :: Frame
+	cadre = groupe:WaitForChild("FenetreJackpot") :: Frame
 	cadre:WaitForChild("ModeleCarte")
 	liste = cadre:WaitForChild("Liste") :: ScrollingFrame
 	EcranVente.remplir(EcranAnimaux.cartes())
@@ -146,6 +147,8 @@ function EcranVente.demarrer()
 	end)
 	cadre.Valeur.Titre.Text = Textes.VENTE_VALEUR
 	local tout = cadre.Valeur.VendreTout
+	Style.luire(tout)
+	Style.balayer(tout)
 	EcranAnimaux.boutonSur(tout, tout.Texte, true, function()
 		if aVendre == 0 then
 			return

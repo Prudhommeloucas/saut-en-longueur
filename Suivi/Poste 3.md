@@ -19,3 +19,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-16 — T-502 (en cours) : HUD, sac et Chaussures « à l'identique de la planche » posés dans la place partagée (scripts copiés par le MCP, tailles identiques au dépôt ; plan `hud_principal.luau` lancé) ; partie de test sans erreur nouvelle.
 - 2026-12-16 — T-502 (en cours) : écrans Animaux et Index refaits à l'identique des maquettes 6 et 9 de la planche (plans et contrôleurs ; `Style.balayer` ajouté) ; essayés dans la copie avec des animaux et un index factices, sans erreur nouvelle.
 - 2026-12-16 — T-502 : écrans Animaux et Index posés dans la place partagée (scripts identiques au dépôt, plans relancés) ; essayés avec une vraie sauvegarde, sans erreur nouvelle.
+- 2026-12-16 — T-502 (en cours) : écran Vente refait à l'identique de la maquette 7 (plan, contrôleur ; teinte des cartes partagée avec Animaux, « SÛR ? » en orange) ; essayé dans la copie avec des animaux factices.
