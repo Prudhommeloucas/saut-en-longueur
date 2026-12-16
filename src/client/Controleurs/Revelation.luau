@@ -105,7 +105,7 @@ local echelleTitre: UIScale
 local sousTitre: TextLabel
 local annonce: Frame
 local assombri: CanvasGroup
-local passerBouton: TextButton
+local passerBouton: GuiButton
 
 local passe = false -- le joueur a demandé à passer
 local enCours = false
@@ -798,7 +798,7 @@ function Revelation.demarrer()
 	local groupe = gui:WaitForChild("Groupe") :: Frame
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
 	carte = groupe:WaitForChild("Carte") :: Frame
-	passerBouton = groupe:WaitForChild("Passer") :: TextButton
+	passerBouton = groupe:WaitForChild("Passer") :: GuiButton
 	titre = gui:WaitForChild("Titre") :: TextLabel
 	echelleTitre = titre:WaitForChild("Echelle") :: UIScale
 	annonce = gui:WaitForChild("Annonce") :: Frame

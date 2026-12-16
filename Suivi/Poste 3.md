@@ -22,3 +22,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-16 — T-502 (en cours) : écran Vente refait à l'identique de la maquette 7 (plan, contrôleur ; teinte des cartes partagée avec Animaux, « SÛR ? » en orange) ; essayé dans la copie avec des animaux factices.
 - 2026-12-16 — T-502 (en cours) : écran Hors ligne refait à l'identique de la maquette 11 (pluie de pièces, rayons, battement du montant) ; essayé dans la copie avec un retour factice.
 - 2026-12-16 — T-502 (en cours) : panneau Puissance refait à l'identique de la maquette 5 ; essayé dans la copie (ouverture par Regler, valeur, pastille de zone).
+- 2026-12-16 — T-502 (en cours) : écran Révélation habillé comme la maquette 12 (police Jackpot, « 1 sur N », carte et « PASSER ») ; essayé dans la copie par un vrai saut, sans erreur.

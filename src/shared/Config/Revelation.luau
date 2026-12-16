@@ -31,7 +31,7 @@ Revelation.CHANCE_MUTATION = {
 }
 Revelation.CHANCE_TAILLE = { Grand = 2, Enorme = 8, Geant = 40, Colossal = 500, Titan = 10000 }
 -- shortcut: texte gardé ici (Config/Textes est réservé par une autre tâche) ; le déplacer dans Textes ensuite
-Revelation.TEXTE_CHANCE = "1 in %s"
+Revelation.TEXTE_CHANCE = "1 sur %s" -- « 1 sur 40 000 », comme sur la planche Jackpot (T-502)
 
 -- Durée du compteur (s) : COMPTE_MIN + COMPTE_DECADE par puissance de 10 de N, au plus COMPTE_MAX. Il s'emballe puis
 -- ralentit en approchant de N (FREIN : plus c'est grand, plus la fin rampe)
