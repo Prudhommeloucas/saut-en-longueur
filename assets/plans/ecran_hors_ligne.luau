@@ -1,77 +1,25 @@
--- Écran du retour (T-305, 2026-12-09, P1) : construit le ScreenGui EcranHorsLigne dans StarterGui.
--- À lancer dans Studio par le MCP (execute_luau, mode Edit) ; remplace l'écran s'il existe.
--- Fenêtre centrée dans le style de l'écran de vente (cadre sombre, contour noir, polices du HUD) : bandeau bleu
--- « Bon retour ! » et croix, durée de l'absence, « Tes animaux ont rapporté », montant vert avec l'icône d'argent,
--- plafond en petit (caché si l'absence n'a pas été coupée), bouton vert « SUPER ! ». Rempli par le contrôleur HorsLigne.
+-- Écran du retour, style de la maquette « 11 · Hors ligne » de la planche Jackpot (T-502, 2026-12-16, P3 ; d'abord
+-- P1, T-305, 2026-12-09). Construit le ScreenGui EcranHorsLigne dans StarterGui ; remplace l'écran s'il existe.
+-- À lancer dans Studio par le MCP (execute_luau, mode Edit) : se sert du module Style du client.
+-- Voile sombre, pluie de pièces d'or (Pluie), rayons dorés qui tournent derrière la fenêtre (Rayons), fenêtre de 360
+-- au bandeau bleu « BON RETOUR ! » : durée de l'absence (la durée en blanc), encadré « TES ANIMAUX ONT RAPPORTÉ »
+-- avec l'icône d'argent et le montant vert qui bat, plafond en or (caché si l'absence n'a pas été coupée), gros
+-- bouton vert « SUPER ! » qui luit. Rempli et animé par le contrôleur HorsLigne.
 local StarterGui = game:GetService("StarterGui")
+local StarterPlayer = game:GetService("StarterPlayer")
+
+local Style = require(StarterPlayer.StarterPlayerScripts.Client.Style)
+local nouveau, coins, contour, texte = Style.nouveau, Style.coins, Style.contour, Style.texte
+local BLANC, ENCRE = Style.BLANC, Style.ENCRE
 
 local ICONE_ARGENT = "rbxassetid://136840655316678"
-local FOND = Color3.fromHex("2C2F36")
-local FOND_SOMBRE = Color3.fromHex("1E2026")
-local BORD = Color3.fromHex("111111")
-local BLANC = Color3.new(1, 1, 1)
-local GRIS = Color3.fromHex("9AA4B2")
-local VERT = Color3.fromHex("7CFC5A")
-local BLEU = Color3.fromHex("2F8CFF")
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
+local TAILLE = Vector2.new(360, 272)
+local PIECES = 8 -- pièces qui tombent en même temps
+local RAYONS = 7 -- barres de lumière (deux rayons chacune)
 
-local function nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
-	local o = Instance.new(classe)
-	for k, v in props do
-		o[k] = v
-	end
-	o.Parent = parent
-	return o
-end
-
-local function coins(parent: Instance, rayon: number)
-	nouveau("UICorner", { CornerRadius = UDim.new(0, rayon) }, parent)
-end
-
-local function contour(parent: Instance, couleur: Color3, epaisseur: number)
-	nouveau("UIStroke", {
-		Color = couleur,
-		Thickness = epaisseur,
-		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-	}, parent)
-end
-
-local function texte(nom: string, couleur: Color3, taille: number, props: { [string]: any }, parent: Instance)
-	local t = nouveau("TextLabel", {
-		Name = nom,
-		BackgroundTransparency = 1,
-		FontFace = POLICE,
-		TextColor3 = couleur,
-		TextSize = taille,
-		Text = "",
-	}, parent)
-	for k, v in props do
-		t[k] = v
-	end
-	nouveau("UIStroke", { Color = BORD, Thickness = 2 }, t)
-	return t
-end
-
-local function bouton(
-	nom: string,
-	couleurs: { string },
-	props: { [string]: any },
-	libelle: string,
-	taille: number,
-	parent
-)
-	local b = nouveau("ImageButton", { Name = nom, BackgroundColor3 = BLANC }, parent)
-	for k, v in props do
-		b[k] = v
-	end
-	coins(b, 9)
-	contour(b, BORD, 2.5)
-	nouveau("UIGradient", {
-		Rotation = 90,
-		Color = ColorSequence.new(Color3.fromHex(couleurs[1]), Color3.fromHex(couleurs[2])),
-	}, b)
-	texte("Texte", BLANC, taille, { Size = UDim2.fromScale(1, 1), Text = libelle }, b)
-	return b
+local function habille(o: Instance)
+	nouveau("Folder", { Name = "Reflet" }, o)
+	nouveau("Folder", { Name = "Teinte" }, o)
 end
 
 local ancien = StarterGui:FindFirstChild("EcranHorsLigne")
@@ -82,119 +30,175 @@ local gui = nouveau("ScreenGui", {
 	Name = "EcranHorsLigne",
 	Enabled = false,
 	ResetOnSpawn = false,
+	IgnoreGuiInset = true,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	DisplayOrder = 3,
 }, StarterGui)
 
-local groupe = nouveau("Frame", {
-	Name = "Groupe",
+local voile = nouveau("Frame", {
+	Name = "Voile",
+	Size = UDim2.fromScale(1, 1),
+	BackgroundColor3 = ENCRE,
+	BackgroundTransparency = 0.45,
+	BorderSizePixel = 0,
+	ZIndex = 0,
+}, gui)
+voile.Active = false
+
+-- Pluie de pièces : posées en haut, le contrôleur les fait tomber en tournant
+local pluie = nouveau("Frame", {
+	Name = "Pluie",
+	Size = UDim2.fromScale(1, 1),
+	BackgroundTransparency = 1,
+	ZIndex = 0,
+}, gui)
+for i = 1, PIECES do
+	local p = nouveau("Frame", {
+		Name = "Piece",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new((i - 0.5) / PIECES, 0, 0, 0),
+		Size = UDim2.fromOffset(28, 28),
+		BackgroundColor3 = BLANC,
+		ZIndex = 0,
+	}, pluie)
+	coins(p, 14)
+	contour(p, ENCRE, 2)
+	habille(p)
+	nouveau("UIGradient", {
+		Rotation = 50,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromHex("FFF3B0")),
+			ColorSequenceKeypoint.new(0.55, Color3.fromHex("FFC21A")),
+			ColorSequenceKeypoint.new(1, Color3.fromHex("E59A00")),
+		}),
+	}, p)
+end
+
+local f = Style.fenetre(gui, TAILLE, "bleu", "Bon retour !")
+local cadre = f.fenetre
+nouveau("Folder", { Name = "Teinte" }, cadre)
+nouveau("Folder", { Name = "Bord" }, cadre)
+f.titre.Size = UDim2.new(1, -80, 1, -10)
+
+-- Rayons dorés derrière la fenêtre : un CanvasGroup qui tourne (le contrôleur le fait tourner)
+local rayons = nouveau("CanvasGroup", {
+	Name = "Rayons",
 	AnchorPoint = Vector2.new(0.5, 0.5),
 	Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(360, 262),
+	Size = UDim2.fromOffset(560, 560),
 	BackgroundTransparency = 1,
-}, gui)
-nouveau("UIScale", { Name = "Echelle" }, groupe)
+	ZIndex = 0,
+}, f.groupe)
+cadre.ZIndex = 1
+for i = 0, RAYONS - 1 do
+	local r = nouveau("Frame", {
+		Name = "Rayon",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.new(1, 0, 0, 34),
+		Rotation = i * 180 / RAYONS,
+		BackgroundColor3 = Color3.fromHex("FFE27A"),
+		BorderSizePixel = 0,
+	}, rayons)
+	nouveau("UIGradient", {
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.22, 0.85),
+			NumberSequenceKeypoint.new(0.5, 0.35),
+			NumberSequenceKeypoint.new(0.78, 0.85),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+	}, r)
+end
 
-local cadre = nouveau("Frame", {
-	Name = "Cadre",
-	Size = UDim2.fromScale(1, 1),
-	BackgroundColor3 = FOND,
-	Active = true,
-}, groupe)
-coins(cadre, 16)
-contour(cadre, BORD, 3)
-
--- Bandeau bleu : coins arrondis en haut seulement
-local bandeau = nouveau("Frame", {
-	Name = "Bandeau",
-	Size = UDim2.new(1, 0, 0, 44),
-	BackgroundColor3 = BLEU,
-}, cadre)
-coins(bandeau, 16)
-nouveau("Frame", {
-	Name = "Bas",
-	AnchorPoint = Vector2.new(0, 1),
-	Position = UDim2.fromScale(0, 1),
-	Size = UDim2.new(1, 0, 0, 16),
-	BackgroundColor3 = BLEU,
-	BorderSizePixel = 0,
-}, bandeau)
-texte("Titre", BLANC, 26, {
-	Position = UDim2.fromOffset(14, 0),
-	Size = UDim2.new(1, -60, 1, 0),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "Bon retour !",
-	ZIndex = 2,
-}, bandeau)
-local fermer = bouton("Fermer", { "FF6B6B", "C9252B" }, {
-	AnchorPoint = Vector2.new(1, 0.5),
-	Position = UDim2.new(1, -8, 0.5, 0),
-	Size = UDim2.fromOffset(32, 32),
+-- Corps : absence, encadré du gain, bouton
+local y = 53 + 14
+local absence = texte("Absence", Style.GRIS_TEXTE, 14, {
+	Position = UDim2.fromOffset(0, y),
+	Size = UDim2.new(1, 0, 0, 18),
+	FontFace = Style.POLICE_TEXTE,
+	RichText = true,
+	Text = 'Tu étais absent <font color="#FFFFFF">2 h 05</font>',
 	ZIndex = 3,
-}, "X", 20, bandeau)
-fermer.Texte.ZIndex = 3
-
-local absence = texte("Absence", GRIS, 16, {
-	Position = UDim2.fromOffset(0, 52),
-	Size = UDim2.new(1, 0, 0, 20),
-	Text = "Tu étais absent 2 h 00",
 }, cadre)
 absence.UIStroke.Enabled = false
 
--- Encadré du gain
+y += 18 + 10
 local gain = nouveau("Frame", {
 	Name = "Gain",
-	Position = UDim2.fromOffset(14, 78),
-	Size = UDim2.new(1, -28, 0, 96),
-	BackgroundColor3 = FOND_SOMBRE,
+	Position = UDim2.fromOffset(16, y),
+	Size = UDim2.new(1, -32, 0, 105),
+	BackgroundColor3 = ENCRE,
+	BackgroundTransparency = 0.45,
+	ZIndex = 2,
 }, cadre)
 coins(gain, 12)
-contour(gain, BORD, 2.5)
-texte("Titre", BLANC, 20, {
-	Position = UDim2.fromOffset(0, 8),
-	Size = UDim2.new(1, 0, 0, 24),
-	Text = "Tes animaux ont rapporté",
-}, gain)
--- Icône et montant centrés ensemble
+habille(gain)
+texte("Titre", Style.GRIS_TEXTE, 11, {
+	Position = UDim2.fromOffset(0, 10),
+	Size = UDim2.new(1, 0, 0, 14),
+	Text = "TES ANIMAUX ONT RAPPORTÉ",
+	ZIndex = 3,
+}, gain).UIStroke.Enabled =
+	false
+-- Icône et montant centrés ensemble ; le montant bat (UIScale « Battement » sur son cadre)
 local ligne = nouveau("Frame", {
 	Name = "Ligne",
 	AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0, 36),
-	Size = UDim2.fromOffset(0, 48),
+	Position = UDim2.new(0.5, 0, 0, 28),
+	Size = UDim2.fromOffset(0, 49),
 	AutomaticSize = Enum.AutomaticSize.X,
 	BackgroundTransparency = 1,
+	ZIndex = 3,
 }, gain)
 nouveau("UIListLayout", {
 	FillDirection = Enum.FillDirection.Horizontal,
 	VerticalAlignment = Enum.VerticalAlignment.Center,
-	Padding = UDim.new(0, 6),
+	Padding = UDim.new(0, 8),
 	SortOrder = Enum.SortOrder.LayoutOrder,
 }, ligne)
 nouveau("ImageLabel", {
 	Name = "Icone",
 	LayoutOrder = 1,
-	Size = UDim2.fromOffset(42, 42),
+	Size = UDim2.fromOffset(49, 49),
 	BackgroundTransparency = 1,
 	Image = ICONE_ARGENT,
+	ZIndex = 3,
 }, ligne)
-texte("Montant", VERT, 40, {
+local bat = nouveau("Frame", {
+	Name = "Bat",
 	LayoutOrder = 2,
-	Size = UDim2.fromOffset(0, 48),
+	Size = UDim2.fromOffset(0, 49),
+	AutomaticSize = Enum.AutomaticSize.X,
+	BackgroundTransparency = 1,
+	ZIndex = 3,
+}, ligne)
+nouveau("UIScale", { Name = "Battement" }, bat)
+texte("Montant", Style.ARGENT, 38, {
+	Size = UDim2.fromOffset(0, 49),
 	AutomaticSize = Enum.AutomaticSize.X,
 	Text = "+$0",
-}, ligne)
-
-local plafond = texte("Plafond", GRIS, 14, {
-	Position = UDim2.fromOffset(0, 180),
-	Size = UDim2.new(1, 0, 0, 18),
+	ZIndex = 3,
+}, bat)
+texte("Plafond", Style.OR, 11, {
+	Position = UDim2.fromOffset(0, 81),
+	Size = UDim2.new(1, 0, 0, 14),
+	FontFace = Style.POLICE_TEXTE,
 	Text = "Gains limités à 2 h d'absence",
-}, cadre)
-plafond.UIStroke.Enabled = false
+	ZIndex = 3,
+}, gain).UIStroke.Enabled =
+	false
 
-bouton("Recuperer", { "7CFC5A", "2DB84A" }, {
-	AnchorPoint = Vector2.new(0.5, 1),
-	Position = UDim2.new(0.5, 0, 1, -12),
-	Size = UDim2.fromOffset(196, 46),
-}, "SUPER !", 24, cadre)
+y += 105 + 10
+local recuperer, _, libelle = Style.bouton("Recuperer", "vert", {
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, y),
+	Size = UDim2.new(0.7, 0, 0, 46),
+	ZIndex = 3,
+}, 20, cadre)
+libelle.Text = "SUPER !"
+libelle.ZIndex = 5
+recuperer:FindFirstChildOfClass("UICorner").CornerRadius = UDim.new(0, 12)
+recuperer:FindFirstChildOfClass("UIStroke").Thickness = 3
 
-print("[Plan] EcranHorsLigne construit")
+return "EcranHorsLigne construit (maquette 11 de la planche Jackpot)"
