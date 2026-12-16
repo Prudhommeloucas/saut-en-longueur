@@ -1,53 +1,22 @@
--- Panneau de réglage de la puissance (2026-12-03, P1) : construit le ScreenGui PanneauPuissance dans StarterGui.
--- À lancer dans Studio par le MCP (execute_luau, mode Edit) ; remplace l'écran s'il existe.
--- Cadre du HUD principal (hud_principal.luau) ; barre reprise de la jauge du mode saut (contrôleur JaugeSaut) :
--- pilule au dégradé rouge → vert, contour noir, traits noirs, curseur blanc. S'ouvre par le bouton Regler du HUD,
--- juste au-dessus des valeurs en bas à gauche. Contrôleur PanneauPuissance.
+-- Panneau de réglage de la puissance, style de la maquette « 5 · Puissance » de la planche Jackpot (T-502,
+-- 2026-12-16, P3 ; d'abord P1, 2026-12-03). Construit le ScreenGui PanneauPuissance dans StarterGui ; remplace
+-- l'écran s'il existe. À lancer dans Studio par le MCP (execute_luau, mode Edit) : se sert du module Style du client.
+-- Fenêtre de 330 en bas à gauche, juste au-dessus des valeurs du HUD, bandeau rose « PUISSANCE DE SAUT » et croix ;
+-- valeur choisie en rose et maximum en blanc, bouton vert « MAX » ; barre épaisse au dégradé rouge → jaune → vert
+-- avec son reflet et un curseur blanc lumineux ; encadré « Atterrissage dans : » et pastille de la sous-zone.
+-- S'ouvre par le bouton Regler du HUD. Contrôleur PanneauPuissance.
 local StarterGui = game:GetService("StarterGui")
+local StarterPlayer = game:GetService("StarterPlayer")
 
-local FOND = Color3.fromHex("2C2F36")
-local BORD = Color3.fromHex("111111")
-local BORD_CLAIR = Color3.fromHex("4A4F59")
-local BLANC = Color3.new(1, 1, 1)
-local OR = Color3.fromHex("FFC83D")
-local ROUGE = Color3.fromHex("FF5A5F")
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
+local Style = require(StarterPlayer.StarterPlayerScripts.Client.Style)
+local nouveau, coins, contour, texte = Style.nouveau, Style.coins, Style.contour, Style.texte
+local BLANC, ENCRE = Style.BLANC, Style.ENCRE
 
-local function nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
-	local o = Instance.new(classe)
-	for k, v in props do
-		o[k] = v
-	end
-	o.Parent = parent
-	return o
-end
+local TAILLE = Vector2.new(330, 190)
 
-local function coins(parent: Instance, rayon: UDim)
-	nouveau("UICorner", { CornerRadius = rayon }, parent)
-end
-
-local function contour(parent: Instance, couleur: Color3, epaisseur: number)
-	nouveau("UIStroke", {
-		Color = couleur,
-		Thickness = epaisseur,
-		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-	}, parent)
-end
-
-local function texte(classe: string, nom: string, couleur: Color3, taille: number, props: { [string]: any }, parent)
-	local t = nouveau(classe, {
-		Name = nom,
-		BackgroundTransparency = 1,
-		FontFace = POLICE,
-		TextColor3 = couleur,
-		TextSize = taille,
-		Text = "",
-	}, parent)
-	for k, v in props do
-		t[k] = v
-	end
-	nouveau("UIStroke", { Color = BORD, Thickness = 2.5 }, t)
-	return t
+local function habille(o: Instance)
+	nouveau("Folder", { Name = "Reflet" }, o)
+	nouveau("Folder", { Name = "Teinte" }, o)
 end
 
 local ancien = StarterGui:FindFirstChild("PanneauPuissance")
@@ -62,118 +31,140 @@ local gui = nouveau("ScreenGui", {
 	DisplayOrder = 1,
 }, StarterGui)
 
--- Groupe de hauteur nulle posé comme Valeurs du HUD : le cadre est placé au-dessus, en points mis à l'échelle
-local groupe = nouveau("Frame", {
-	Name = "Groupe",
-	AnchorPoint = Vector2.new(0, 1),
-	Position = UDim2.new(0, 10, 1, -6),
-	Size = UDim2.fromOffset(290, 0),
-	BackgroundTransparency = 1,
-}, gui)
-nouveau("UIScale", { Name = "Echelle" }, groupe)
+local f = Style.fenetre(gui, TAILLE, "rose", "Puissance de saut")
+-- Posée en bas à gauche, au-dessus des valeurs du HUD (en points mis à l'échelle)
+f.groupe.AnchorPoint = Vector2.new(0, 1)
+f.groupe.Position = UDim2.new(0, 14, 1, -142)
+local cadre = f.fenetre
+nouveau("Folder", { Name = "Teinte" }, cadre)
+nouveau("Folder", { Name = "Bord" }, cadre)
+f.titre.TextSize = 20
+f.titre.Size = UDim2.new(1, -80, 1, -10)
 
-local cadre = nouveau("Frame", {
-	Name = "Cadre",
-	AnchorPoint = Vector2.new(0, 1),
-	Position = UDim2.fromOffset(0, -90),
-	Size = UDim2.fromOffset(290, 124),
-	BackgroundColor3 = FOND,
-	Active = true,
-}, groupe)
-coins(cadre, UDim.new(0, 14))
-contour(cadre, BORD, 3)
-local lisere = nouveau("Frame", {
-	Name = "Lisere",
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.new(1, -5, 1, -5),
-	BackgroundTransparency = 1,
-}, cadre)
-coins(lisere, UDim.new(0, 12))
-contour(lisere, BORD_CLAIR, 2)
-
-texte("TextLabel", "Titre", BLANC, 20, {
-	Position = UDim2.fromOffset(12, 6),
-	Size = UDim2.fromOffset(230, 26),
+local y = 53 + 12
+-- Valeur choisie (rose) / maximum (blanc), en texte riche
+texte("Valeur", Color3.fromHex("FF5A7A"), 30, {
+	Position = UDim2.fromOffset(14, y),
+	Size = UDim2.new(1, -110, 0, 32),
 	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "Puissance de saut",
-}, cadre)
-texte("TextLabel", "Valeur", ROUGE, 24, {
-	Position = UDim2.fromOffset(12, 30),
-	Size = UDim2.fromOffset(266, 28),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "20 / 20",
-}, cadre)
-
--- Bouton plein à contour noir, texte à contour sombre (deux UIStroke : un par objet)
-local function bouton(nom: string, couleur: Color3, props: { [string]: any }, libelle: string, taille: number)
-	local b = nouveau("ImageButton", { Name = nom, BackgroundColor3 = couleur }, cadre)
-	for k, v in props do
-		b[k] = v
-	end
-	coins(b, UDim.new(0, 8))
-	contour(b, BORD, 2.5)
-	texte("TextLabel", "Texte", BLANC, taille, { Size = UDim2.fromScale(1, 1), Text = libelle }, b)
-	return b
-end
-
--- Croix rouge, à cheval sur le coin comme les fenêtres
-bouton("Fermer", Color3.fromHex("E5484D"), {
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.new(1, -6, 0, 6),
-	Size = UDim2.fromOffset(30, 30),
+	RichText = true,
+	Text = '40 <font size="20" color="#FFFFFF">/ 59</font>',
 	ZIndex = 3,
-}, "X", 20)
+}, cadre)
+local max, _, libelleMax = Style.bouton("Max", "vert", {
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -14, 0, y + 2),
+	Size = UDim2.fromOffset(64, 28),
+	ZIndex = 3,
+}, 16, cadre)
+libelleMax.Text = "MAX"
+libelleMax.ZIndex = 5
+max:FindFirstChildOfClass("UIStroke").Thickness = 2
 
--- Barre : pilule au dégradé de la jauge, du rouge (minimum) au vert (maximum)
+-- Barre : pilule épaisse au dégradé rouge → jaune → vert, reflet en haut, curseur blanc lumineux
+y += 32 + 14
 local barre = nouveau("Frame", {
 	Name = "Barre",
-	Position = UDim2.fromOffset(16, 66),
-	Size = UDim2.fromOffset(196, 22),
+	Position = UDim2.fromOffset(14, y),
+	Size = UDim2.new(1, -28, 0, 30),
 	BackgroundColor3 = BLANC,
 	Active = true,
+	ZIndex = 3,
 }, cadre)
-coins(barre, UDim.new(1, 0))
-contour(barre, BORD, 3)
+coins(barre, 15)
+contour(barre, ENCRE, 3)
+habille(barre)
 nouveau("UIGradient", {
 	Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(235, 60, 60)),
-		ColorSequenceKeypoint.new(0.25, Color3.fromRGB(250, 150, 60)),
-		ColorSequenceKeypoint.new(0.55, Color3.fromRGB(240, 230, 80)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 230, 90)),
+		ColorSequenceKeypoint.new(0, Color3.fromHex("FF3B5C")),
+		ColorSequenceKeypoint.new(0.5, Color3.fromHex("FFE24A")),
+		ColorSequenceKeypoint.new(1, Color3.fromHex("5EF08E")),
 	}),
 }, barre)
-for i = 1, 4 do
-	nouveau("Frame", {
-		Name = "Trait",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(i / 5, 0),
-		Size = UDim2.new(0, 3, 1, 0),
-		BackgroundColor3 = Color3.new(0, 0, 0),
-		BorderSizePixel = 0,
-	}, barre)
-end
+local brillant = nouveau("Frame", {
+	Name = "Brillant",
+	Position = UDim2.fromOffset(4, 2),
+	Size = UDim2.new(1, -8, 0.4, 0),
+	BackgroundColor3 = BLANC,
+	BackgroundTransparency = 0.55,
+	BorderSizePixel = 0,
+	ZIndex = 4,
+}, barre)
+coins(brillant, 10)
 local curseur = nouveau("Frame", {
 	Name = "Curseur",
 	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(1, 0.5),
-	Size = UDim2.fromOffset(14, 34),
+	Position = UDim2.fromScale(0.66, 0.5),
+	Size = UDim2.fromOffset(22, 42),
 	BackgroundColor3 = BLANC,
-	ZIndex = 2,
+	ZIndex = 6,
 }, barre)
-coins(curseur, UDim.new(1, 0))
-contour(curseur, BORD, 3)
+coins(curseur, 9)
+contour(curseur, ENCRE, 3)
+habille(curseur)
+nouveau("UIGradient", { Rotation = 90, Color = ColorSequence.new(BLANC, Color3.fromHex("DDE3F0")) }, curseur)
+-- Lueur blanche autour du curseur (box-shadow de la planche)
+local lueur = nouveau("Frame", {
+	Name = "Lueur",
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.new(1, 10, 1, 10),
+	BackgroundTransparency = 1,
+	ZIndex = 5,
+}, curseur)
+coins(lueur, 13)
+nouveau("UIStroke", { Color = BLANC, Thickness = 5, Transparency = 0.55 }, lueur)
 
-bouton("Max", Color3.fromHex("3DCB6C"), {
-	Position = UDim2.fromOffset(224, 62),
-	Size = UDim2.fromOffset(54, 30),
-}, "MAX", 18)
-
-texte("TextLabel", "Arrivee", OR, 17, {
-	Position = UDim2.fromOffset(12, 94),
-	Size = UDim2.fromOffset(266, 24),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Text = "Atterrissage : zone 1-1",
+-- Encadré : « Atterrissage dans : » et pastille de la sous-zone
+y += 30 + 14
+local arrivee = nouveau("Frame", {
+	Name = "Arrivee",
+	Position = UDim2.fromOffset(14, y),
+	Size = UDim2.new(1, -28, 0, 32),
+	BackgroundColor3 = ENCRE,
+	BackgroundTransparency = 0.45,
+	ZIndex = 3,
 }, cadre)
+coins(arrivee, 10)
+habille(arrivee)
+local contenu = nouveau("Frame", {
+	Name = "Contenu",
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(0, 22),
+	AutomaticSize = Enum.AutomaticSize.X,
+	BackgroundTransparency = 1,
+	ZIndex = 3,
+}, arrivee)
+nouveau("UIListLayout", {
+	FillDirection = Enum.FillDirection.Horizontal,
+	VerticalAlignment = Enum.VerticalAlignment.Center,
+	SortOrder = Enum.SortOrder.LayoutOrder,
+	Padding = UDim.new(0, 8),
+}, contenu)
+texte("Texte", Style.GRIS_TEXTE, 12, {
+	LayoutOrder = 1,
+	Size = UDim2.fromOffset(0, 22),
+	AutomaticSize = Enum.AutomaticSize.X,
+	FontFace = Style.POLICE_TEXTE,
+	Text = "Atterrissage dans :",
+	ZIndex = 4,
+}, contenu).UIStroke.Enabled =
+	false
+local zone = nouveau("TextLabel", {
+	Name = "Zone",
+	LayoutOrder = 2,
+	Size = UDim2.fromOffset(0, 20),
+	AutomaticSize = Enum.AutomaticSize.X,
+	BackgroundColor3 = ENCRE,
+	FontFace = Style.POLICE,
+	TextColor3 = Color3.fromHex("2EC4B6"),
+	TextSize = 14,
+	Text = "DÉSERT 2",
+	ZIndex = 4,
+}, contenu)
+coins(zone, 7)
+habille(zone)
+nouveau("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, zone)
 
-return "PanneauPuissance construit"
+return "PanneauPuissance construit (maquette 5 de la planche Jackpot)"

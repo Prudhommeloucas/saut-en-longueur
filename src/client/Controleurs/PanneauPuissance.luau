@@ -2,6 +2,8 @@
 -- (assets/plans/panneau_puissance.luau). S'ouvre et se ferme par le bouton Regler du HUD, se ferme par la croix et
 -- quand le HUD est caché (mode saut). Curseur du minimum au maximum, bouton MAX, sous-zone d'atterrissage en direct ;
 -- la valeur part au serveur (ChoisirPuissance) au lâcher. C'est le seul réglage qui change la distance ([[Saut]]).
+-- Style de la maquette « 5 · Puissance » de la planche Jackpot (T-502) : valeur en rose et maximum en blanc, curseur
+-- blanc lumineux, pastille de la sous-zone d'atterrissage (« DÉSERT 2 »).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -10,11 +12,13 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local SautConfig = require(Config:WaitForChild("Saut"))
 local Squat = require(Config:WaitForChild("Squat"))
+local IndexConfig = require(Config:WaitForChild("Index"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 local MIN = Squat.PUISSANCE_DEPART
@@ -36,15 +40,20 @@ local function afficher(v: number)
 	valeur = v
 	local max = maximum()
 	curseur.Position = UDim2.fromScale(if max > MIN then (v - MIN) / (max - MIN) else 1, 0.5)
-	lblValeur.Text = string.format(Textes.PUISSANCE_REGLAGE, Nombres.abreger(v), Nombres.abreger(max))
+	-- « 40 / 59 » : la valeur en rose, « / 59 » plus petit et en blanc
+	local texte = string.format(Textes.PUISSANCE_REGLAGE, Nombres.abreger(v), Nombres.abreger(max))
+	local coupe = string.find(texte, "/", 1, true)
+	lblValeur.Text = if coupe
+		then string.sub(texte, 1, coupe - 1) .. '<font size="20" color="#FFFFFF">' .. string.sub(texte, coupe) .. "</font>"
+		else texte
+	-- pastille : nom de la zone et numéro de la sous-zone (« DÉSERT 2 »)
 	local _, sz = Map.atterrissage(Squat.distance(v))
-	lblArrivee.Text = if sz
-		then string.format(
-			Textes.PUISSANCE_ATTERRISSAGE,
-			sz:GetAttribute("Zone") or 0,
-			sz:GetAttribute("SousZone") or 0
-		)
-		else Textes.PUISSANCE_ATTERRISSAGE_INCONNU
+	local z = sz and sz:GetAttribute("Zone")
+	local zone = type(z) == "number" and IndexConfig.ZONES[z]
+	lblArrivee.Text = if sz and zone
+		then string.format("%s %d", Style.majuscules(zone.nom), sz:GetAttribute("SousZone") or 0)
+		elseif sz then string.format("%d-%d", z or 0, sz:GetAttribute("SousZone") or 0)
+		else "?"
 end
 
 local function majDepuisServeur()
@@ -71,9 +80,9 @@ function Panneau.demarrer()
 	gui = Interface.ecran("PanneauPuissance")
 	local groupe = gui:WaitForChild("Groupe")
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
-	local cadre = groupe:WaitForChild("Cadre")
+	local cadre = groupe:WaitForChild("FenetreJackpot")
 	lblValeur = cadre:WaitForChild("Valeur") :: TextLabel
-	lblArrivee = cadre:WaitForChild("Arrivee") :: TextLabel
+	lblArrivee = cadre:WaitForChild("Arrivee"):WaitForChild("Contenu"):WaitForChild("Zone") :: TextLabel
 	barre = cadre:WaitForChild("Barre") :: Frame
 	curseur = barre:WaitForChild("Curseur") :: Frame
 
@@ -92,7 +101,7 @@ function Panneau.demarrer()
 			fermer()
 		end
 	end);
-	(cadre:WaitForChild("Fermer") :: GuiButton).Activated:Connect(fermer);
+	(cadre:WaitForChild("Bandeau"):WaitForChild("Fermer") :: GuiButton).Activated:Connect(fermer);
 	(cadre:WaitForChild("Max") :: GuiButton).Activated:Connect(function()
 		afficher(maximum())
 		Remotes.ChoisirPuissance:FireServer(maximum())
