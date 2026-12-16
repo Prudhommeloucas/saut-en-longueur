@@ -5,9 +5,32 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git pull --rebase --autostash",
-            "timeout": 60,
-            "statusMessage": "Synchronisation avec GitHub..."
+            "command": "bash \"$CLAUDE_PROJECT_DIR/outils/equipe/hook.sh\" session",
+            "timeout": 90,
+            "statusMessage": "Synchronisation avec GitHub et suivi de l'équipe..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/outils/equipe/hook.sh\" message",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|mcp__.*[Rr]oblox.*__(execute_luau|multi_edit)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/outils/equipe/hook.sh\" outil",
+            "timeout": 30
           }
         ]
       }

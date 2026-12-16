@@ -1,8 +1,8 @@
 # Tâches
 
-La liste commune à cocher. N'importe qui prend n'importe quelle tâche, après l'avoir réservée dans `Suivi/En cours/` ([[Travailler à plusieurs]]). Le détail (dépendances, condition de fin) est dans [[Déroulé du développement]].
+La liste commune : ce qui est fait (coché), ce qui reste, et à qui c'est assigné. N'importe qui prend n'importe quelle tâche, après l'avoir réservée dans `Suivi/En cours/` ([[Travailler à plusieurs]]). Le détail (dépendances, condition de fin) est dans [[Déroulé du développement]].
 
-Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne de sa tâche, pour éviter les conflits.
+Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biomes (2026-12-03, P1)`, `- [ ] T-802 Traduction (assignée : P3 par P1, 2026-12-16)`. À la main : garder ce format, ne modifier que la ligne de sa tâche, et laisser « Hors plan » à la fin.
 
 ## Phase 0 — Réorganisation
 
@@ -101,3 +101,7 @@ Pour cocher : `- [x] T-101 Biomes (2026-12-03, P1)`. On ne modifie que la ligne 
 - [ ] T-803 Vitrine
 - [ ] T-804 Liste de contrôle et bêta
 - [ ] T-805 Ouverture — Humain
+
+## Hors plan
+
+- [x] H-001 Suivi d'équipe (2026-12-16, P1 ; outils/equipe, D-59)

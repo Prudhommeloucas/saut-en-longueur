@@ -19,3 +19,6 @@
 *.lua text eol=lf
 *.json text eol=lf
 *.toml text eol=lf
+
+# Scripts bash : fins de ligne Unix, sinon bash refuse de les lancer
+*.sh text eol=lf

@@ -17,28 +17,55 @@ La place n'est pas dans git : elle vit chez Roblox, qui garde l'historique de se
 
 Il n'y a pas de domaine par personne : la réservation remplace le partage par métier. Elle dit qui fait quoi en ce moment et sur quels fichiers et objets.
 
-### Réserver
+### Où voir quoi
 
-1. Choisir une tâche non cochée dans [[Tâches]], dont les dépendances sont faites ([[Déroulé du développement]]) et qui n'a pas de fichier dans `Suivi/En cours/`.
-2. Copier [[Modèle de réservation]] dans `Suivi/En cours/T-105.md`. Y écrire ce que la tâche va toucher : dossiers ou fichiers du dépôt (`src/server/Services/Saut.luau`), objets de Studio (`Workspace.Mondes.Monde1.Piste`, `StarterGui.HudSaut`).
-3. Envoyer aussitôt : `git commit -m "[P2] T-105 réservée"`, `git pull --rebase --autostash`, `git push`.
-4. Si le pull fait apparaître le même fichier, quelqu'un a été plus rapide : retirer sa réservation et en prendre une autre.
+| Question | Où |
+| --- | --- |
+| Qui fait quoi, là, maintenant ? | `Suivi/En cours/` : un fichier par tâche réservée |
+| Que reste-t-il, et à qui est-ce assigné ? | [[Tâches]], lignes non cochées |
+| Qu'est-ce qui a été fait, quand, par qui ? | [[Tâches]], lignes cochées ; le détail dans les journaux |
+| Tout d'un coup | « qui fait quoi ? » à Claude (skill `suivi-equipe`), ou [[Tableau de bord]] dans Obsidian |
 
-Une réservation par personne à la fois, sauf petite tâche liée. Si la liste de ce qu'on touche change en cours de route, mettre le fichier à jour et l'envoyer.
+### Le parcours d'une tâche
 
-### Pendant la tâche
+1. **À faire** : une ligne non cochée de [[Tâches]]. `T-…` vient du [[Déroulé du développement]] ; `H-…` est un travail hors plan (correctif, retouche, demande), créé par « ajoute une tâche pour… ».
+2. **Assignée** (facultatif) : « donne T-802 à Mathieu ». La ligne porte `(assignée : P3 par P1, date)`, et Mathieu le voit au début de sa prochaine session. N'importe qui assigne à n'importe qui ; une assignation se refuse.
+3. **En cours** : « je prends T-802 ». Claude vérifie que personne ne la fait, écrit `Suivi/En cours/T-802.md` ([[Modèle de réservation]]) avec les fichiers et objets touchés, et l'envoie. Si deux personnes prennent la même tâche au même instant, la seconde est prévenue et rien n'est réservé pour elle.
+4. **En pause** : changer `etat` dans la réservation (`en pause`, `en attente`) et dire pourquoi. Elle reste protégée.
+5. **Terminée** : « on clôt T-802 ». Ligne cochée avec date et poste, réservation supprimée.
 
-- Ce qui est listé dans la réservation d'un autre se lit, mais ne se modifie pas. Besoin d'y toucher : s'entendre avec son auteur (demande, message), ou attendre la fin de sa tâche.
-- Une réservation sans nouvelle depuis une semaine peut être reprise, après avoir prévenu son auteur.
+Une réservation `en cours` par personne, sauf petite tâche liée. Si la liste de ce qu'on touche change, mettre le fichier à jour et l'envoyer.
 
-### Finir
+### Les avertissements
 
-Cocher la tâche dans [[Tâches]], supprimer la réservation, envoyer (voir `CLAUDE.md`).
+Ils viennent de `outils/equipe/` (script et hooks de Claude Code, branchés dans `.claude/settings.json`) et se fondent sur la dernière version de GitHub, vérifiée au plus toutes les cinq minutes.
+
+| Quand | Ce qui se passe |
+| --- | --- |
+| On cite le numéro d'une tâche prise, assignée à un autre ou déjà faite | Un message s'affiche : qui, dans quel état, dernière activité |
+| On demande, avec d'autres mots, un travail qui ressemble à celui d'un autre | Claude compare avec le tableau et prévient |
+| On prend une tâche prise ou assignée, ou qui touche les mêmes fichiers | Refus ; `-Force` seulement après s'être mis d'accord |
+| Claude va modifier un fichier réservé par un autre | Claude Code demande confirmation |
+| Claude va lancer du code Studio qui cite un objet réservé par un autre | Claude est prévenu, et demande avant de modifier |
+| Un autre prend ou libère une tâche pendant la session | Annoncé au message suivant |
+
+On s'est mis d'accord pour toucher au même fichier : l'ajouter aussi à sa propre réservation, la question ne revient plus.
+
+Ce qui n'est pas couvert : les modifications faites à la main dans Studio ou dans un éditeur, et un travail réservé mais jamais envoyé. `equipe.ps1 verifier`, lancé à la fin de chaque tâche, rattrape les fichiers.
+
+### Pour que les avertissements soient justes
+
+Dans « Ce que la tâche touche », chaque fichier ou objet est entre accents graves : c'est ce que lisent les hooks. `src/client/Controleurs/` réserve tout le dossier ; `src/client/Controleurs/` (`Vente`, `Index`) n'en réserve que deux fichiers.
+
+### Besoin de ce qu'un autre a réservé
+
+- S'entendre avec son auteur (demande, message), ou attendre la fin de sa tâche.
+- « SANS NOUVELLE » dans le tableau : rien d'envoyé depuis une semaine. La tâche peut être reprise après avoir prévenu son auteur (`prendre … -Force` : ses notes sont gardées).
 
 ## Git, en pratique
 
 - Une seule branche, `master`. Les tâches réservées découpent assez le travail, et c'est plus simple pour tout le monde.
-- **Début de session** : `git pull --rebase --autostash` (Claude le fait, voir `CLAUDE.md`).
+- **Début de session** : `git pull --rebase --autostash` (un hook le fait).
 - **Fin de chaque tâche** : valider et envoyer tout de suite. Des envois petits et fréquents rendent les conflits rares.
 - Messages de commit : `[P2] T-105 tribunes modulaires`, `[P2] T-105 réservée`.
 - Si un conflit apparaît malgré tout, Claude l'explique et le règle, avec l'équipier concerné s'il touche à son travail ; on ne force jamais un envoi.
@@ -68,7 +95,7 @@ Comme on ne synchronise que depuis la dernière version de GitHub, la place part
 
 ### Fichiers communs à tous les systèmes
 
-`Remotes.luau`, `init.server.luau`, `init.client.luau` et `Config/Textes` sont touchés par presque toutes les tâches de code. Ils ne se réservent pas : on y fait des ajouts courts, sur des lignes à soi, et on les envoie vite. Git fusionne seul des ajouts sur des lignes différentes.
+`Remotes.luau`, `init.server.luau`, `init.client.luau`, `Config/Textes`, [[Contrats]] et les notes de `Suivi/` sont touchés par presque toutes les tâches. Ils ne se réservent pas, même cités dans une réservation (liste `$Communs` de `outils/equipe/equipe.ps1`) : on y fait des ajouts courts, sur des lignes à soi, et on les envoie vite. Git fusionne seul des ajouts sur des lignes différentes.
 
 ## Team Create, en pratique
 

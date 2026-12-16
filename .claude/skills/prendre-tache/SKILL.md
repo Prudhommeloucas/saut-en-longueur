@@ -1,61 +1,31 @@
 ---
 name: prendre-tache
-description: Réserve une tâche du projet (T-xxx ou travail hors plan) avant de commencer à la modifier. À utiliser quand l'équipier choisit une tâche, dit « je prends T-105 », « on fait T-207 », ou avant la première modification d'une tâche non encore réservée.
+description: Réserve une tâche du projet (T-xxx, H-xxx ou travail hors plan) avant de commencer à la modifier, et prévient si un autre la fait déjà. À utiliser quand l'équipier choisit une tâche, dit « je prends T-105 », « on fait T-207 », ou avant la première modification d'un travail non encore réservé.
 ---
 
 # Prendre une tâche
 
-Applique la règle « Réserver avant de commencer » de `CLAUDE.md` et de la note `Équipe/Travailler à plusieurs.md`. Réponds en français.
+Applique « Réserver avant de commencer » de `CLAUDE.md`. Réponds en français.
 
-## Étapes
-
-1. **Dépôt à jour.** `git pull --rebase --autostash`, puis `git status -sb` : `master` ne doit pas être en retard. En cas d'échec, s'arrêter et l'expliquer.
-2. **Poste.** Lire `CLAUDE.local.md` : numéro du poste (`P1`, `P2`, `P3`) et prénom. S'il manque, dérouler `Équipe/Première session.md` d'abord.
-3. **La tâche existe et n'est pas faite.** La chercher dans `Suivi/Tâches.md` (`- [ ] T-105 …`). Cochée : le dire et proposer autre chose. Travail hors plan (correctif, prototype) : passer à l'étape 6 avec un nom court, par exemple `Correctif caméra - P2`.
-4. **Elle est libre.** Aucun fichier `Suivi/En cours/T-105.md`. S'il existe, la tâche est prise : dire par qui (champ `qui`) et proposer d'autres tâches.
-5. **Ses dépendances sont faites.** Lire sa ligne dans le tableau de `Déroulé du développement.md` (colonne « Dépend de ») et vérifier que chaque tâche citée est cochée dans `Suivi/Tâches.md`. Une dépendance partielle (« T-207 pour les rendus ») limite la réservation à la partie possible : l'écrire dans la réservation.
-6. **Ce qu'elle touche.** Lire seulement les notes liées à la tâche (liens `[[…]]` de sa ligne), puis lister les fichiers du dépôt et les objets de Studio qu'elle va modifier. Vérifier qu'aucune autre réservation de `Suivi/En cours/` n'annonce les mêmes ; sinon proposer une demande (skill `demande`).
-7. **Écrire la réservation** dans `Suivi/En cours/T-105.md`, d'après `Suivi/Modèle de réservation.md` :
-
-   ```markdown
-   ---
-   qui: P2
-   prenom: Loucas
-   etat: en cours
-   debut: AAAA-MM-JJ
-   tache: T-105
-   ---
-
-   # T-105
-
-   ## Tâche
-
-   T-105 <intitulé exact de Tâches.md>
-
-   ## Ce que la tâche touche
-
-   - Dépôt : `chemins/…`
-   - Studio : `Workspace.…`, `StarterGui.…` (ou « rien »)
-
-   ## Notes
-
-   Ce qui est prévu, ce qui est laissé de côté.
-   ```
-
-8. **Envoyer tout de suite**, seulement ce fichier :
+1. **Numéro.** La tâche est dans `Suivi/Tâches.md` (`T-…` du plan, `H-…` hors plan). Travail qui n'y est pas, même un petit correctif : le créer d'abord (`ajouter "Titre court"`, skill `assigner-tache`).
+2. **Même travail ?** Comparer le sens de la demande avec les travaux en cours et assignés (tableau du début de session, ou `etat`). Si un autre fait la même chose sous un autre nom, **prévenir l'équipier et attendre sa réponse**.
+3. **Ce qu'elle touche.** Lire seulement les notes liées à la tâche, puis lister les fichiers du dépôt et les objets de Studio qu'elle va modifier. Être précis : un dossier entier (`src/client/Controleurs/`) bloque tout le monde.
+4. **Réserver** :
 
    ```bash
-   git add "Suivi/En cours/T-105.md"
-   git commit -m "[P2] T-105 réservée"
-   git pull --rebase --autostash
-   git push
+   powershell -NoProfile -ExecutionPolicy Bypass -File outils/equipe/equipe.ps1 prendre T-105 \
+     -Touche "src/client/Controleurs/Vente.luau; assets/plans/ecran_vente.luau" \
+     -Studio "StarterGui.EcranVente" -Notes "Ce qui est prévu, ce qui est laissé de côté."
    ```
 
-   Si le pull fait apparaître une réservation du même nom venue d'un autre poste, la tâche vient d'être prise : retirer la sienne (`git rm`, commit, push) et proposer une autre tâche.
-9. Annoncer en une phrase que la tâche est réservée, puis commencer.
+   Séparer par des `;`. Ajouter `-Signature "<ligne d'attribution demandée par la session>"` s'il y en a une. Le script se met à jour, vérifie, écrit `Suivi/En cours/T-105.md` et l'envoie.
+5. **Lire la réponse.**
+   - « réservée et envoyée » : l'annoncer en une phrase, avec les remarques du script (dépendances, travaux proches), puis commencer.
+   - **« ATTENTION », code 2 : rien n'est réservé.** Dire à l'équipier qui fait quoi, et lui proposer : une autre tâche, une demande à la personne (skill `demande`), ou attendre. `-Force` seulement s'il répond qu'ils se sont mis d'accord.
+   - Autre échec : l'expliquer, ne pas commencer.
 
-## Règles
+## Pendant la tâche
 
-- Une réservation par personne à la fois, sauf petite tâche liée.
-- Si la liste de ce que touche la tâche change en route, mettre le fichier à jour et l'envoyer.
-- Les fichiers communs (`Remotes.luau`, `init.server.luau`, `init.client.luau`, `Config/Textes`) ne se réservent pas.
+- Un fichier ou un objet en plus : l'ajouter à « Ce que la tâche touche », entre accents graves, et envoyer la réservation.
+- Pause : `etat: en pause` (ou `en attente`, avec la raison dans les notes), puis envoyer.
+- Une seule réservation `en cours` par personne, sauf petite tâche liée.

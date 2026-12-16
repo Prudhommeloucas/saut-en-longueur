@@ -2,14 +2,20 @@
 
 Vue d'ensemble de l'avancement : tâches réservées, demandes ouvertes, idées, liste des tâches. Le plan est dans [[Déroulé du développement]], les choix dans [[Décisions]].
 
-## Phase en cours
+## En un coup d'œil
 
-Phases 0 à 2 faites (sauf T-007, ranger l'ancien jeu). En cours depuis le 2026-12-02 : phase 3 (cœur du jeu : sauvegarde faite, enclos et boutique en partie), phase 4 (modèles et effets faits) et phase 6 (décors des zones 2 à 10, animaux des zones 2 à 4).
+Dans Claude : « qui fait quoi ? ». Les listes ci-dessous sont celles du coffre, à jour du dernier `git pull`.
 
-## Tâches en cours (réservées)
+## En cours (réservées, en pause comprises)
 
 ```query
-path:"Suivi/En cours" "etat: en cours"
+path:"Suivi/En cours" "etat:"
+```
+
+## Assignées
+
+```query
+path:"Suivi/Tâches" "assignée : P"
 ```
 
 ## Demandes ouvertes

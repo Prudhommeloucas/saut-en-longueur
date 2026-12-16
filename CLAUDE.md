@@ -8,17 +8,22 @@ Le jeu : le joueur s'entraîne au squat, saute le plus loin possible dans un lon
 
 ## Début de session (dans cet ordre)
 
-1. **Mettre le dépôt à jour.** `git pull --rebase --autostash`, puis `git status -sb` : `master` ne doit pas être en retard sur `origin/master`. Conflit ou rebase en cours : le régler ou le signaler avant toute autre action.
+1. **Lire le suivi de l'équipe.** Un hook met le dépôt à jour et affiche « Suivi de l'équipe » : en cours, assigné, à faire, terminé, demandes. S'il manque, skill `debut-session`. S'il annonce un échec de `git pull`, le régler ou le signaler avant toute autre action.
 2. **Identifier le poste.** Lire `CLAUDE.local.md` (non partagé) : numéro du poste et prénom. **S'il n'existe pas, dérouler `Équipe/Première session.md`**, puis reprendre ici.
-3. **Voir ce qui est en cours.** Lister `Suivi/En cours/` : chaque fichier est une tâche réservée, avec ce qu'elle touche. Ne pas modifier ces fichiers ni ces objets de Studio.
-4. **Trouver la tâche.** Lire [[Projet]], puis la fin du journal du poste (`Suivi/Poste N.md`). Si le poste a une réservation, la reprendre. Sinon, proposer deux ou trois tâches de [[Tâches]] non cochées, non réservées et dont les dépendances sont faites ([[Déroulé du développement]]). L'utilisateur choisit. Ne lire ensuite que les notes liées à la tâche.
-5. **Regarder les demandes.** Dans `Suivi/Demandes/`, les notes avec `pour: P<poste>` ou `pour: tous` et `etat: ouverte` : les signaler avant de commencer.
+3. **Trouver la tâche.** Lire [[Projet]], puis la fin du journal du poste (`Suivi/Poste N.md`). Dans l'ordre : la réservation en cours du poste, ce qui lui est assigné, sinon deux ou trois tâches « À faire » non assignées et dont les dépendances sont faites ([[Déroulé du développement]]). L'utilisateur choisit. Ne lire ensuite que les notes liées à la tâche.
+4. **Signaler les demandes** ouvertes du tableau avant de commencer.
 
-Les skills `debut-session`, `prendre-tache`, `fin-tache`, `demande` et `sync-place` font ces gestes ([[Outils]]).
+Les skills `debut-session`, `suivi-equipe`, `prendre-tache`, `assigner-tache`, `fin-tache`, `demande` et `sync-place` font ces gestes ([[Outils]]).
+
+## Prévenir avant de faire deux fois la même chose
+
+Dès qu'une demande de l'utilisateur ressemble à un travail **en cours chez un autre, assigné à un autre ou déjà fait**, même dit avec d'autres mots : le lui dire (qui, quelle tâche, depuis quand), proposer une autre tâche ou une demande à la personne, et **attendre sa réponse**. Ne pas le décider à sa place.
+
+Des hooks (`outils/equipe/`) le rappellent : numéro de tâche cité, fichier réservé par un autre sur le point d'être modifié, réservation apparue en cours de session. Un avertissement se transmet à l'utilisateur, il ne se contourne pas (ni par un script, ni par `-Force`) sans son accord.
 
 ## Réserver avant de commencer
 
-Avant la première modification d'une tâche : copier [[Modèle de réservation]] dans `Suivi/En cours/T-105.md` (qui, depuis quand, ce que la tâche touche), puis l'envoyer aussitôt (`git commit -m "[P1] T-105 réservée"`, `git pull --rebase --autostash`, `git push`). Si le pull montre que le fichier existe déjà, la tâche vient d'être prise : en choisir une autre.
+Avant la première modification, même pour un petit correctif : skill `prendre-tache`. Il réserve la tâche dans `Suivi/En cours/` et l'envoie aussitôt. Un travail absent de [[Tâches]] y est d'abord ajouté (`H-…`, skill `assigner-tache`). Ne pas modifier les fichiers ni les objets de Studio réservés par un autre.
 
 ## Règles du jeu et de la fabrication
 
@@ -48,8 +53,10 @@ Les notes sont un cadre de départ, pas un cahier des charges ([[Liberté de cr�
 
 ## Fin de tâche
 
-1. Cocher la tâche dans [[Tâches]] avec la date et le poste, et ajouter une ligne au journal du poste.
-2. Mettre à jour les notes et les registres concernés.
-3. Supprimer sa réservation dans `Suivi/En cours/`.
-4. Partager : `git add -A`, `git commit -m "[P1] T-105 résumé court"`, `git pull --rebase --autostash`, `git push`. Ces commits et ces envois de fin de tâche sont autorisés d'avance par l'équipe.
+Skill `fin-tache` :
+
+1. Vérifier qu'aucun fichier modifié n'est réservé par un autre (`equipe.ps1 verifier`).
+2. Cocher la tâche et libérer sa réservation (`equipe.ps1 terminer`), ajouter une ligne au journal du poste.
+3. Mettre à jour les notes et les registres concernés.
+4. Partager aussitôt, seulement les fichiers de la tâche : `git add <fichiers>`, `git commit -m "[P1] T-105 résumé court"`, `git pull --rebase --autostash`, `git push`. Ces commits et ces envois, comme ceux des réservations et des assignations, sont autorisés d'avance par l'équipe.
 5. Si du code a changé : synchroniser la place partagée (skill `sync-place`).

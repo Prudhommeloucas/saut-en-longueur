@@ -115,15 +115,19 @@ Rangés dans `.claude/skills/<nom>/SKILL.md` et partagés par git, ils donnent l
 
 | Skill | Ce qu'il fait | État |
 | --- | --- | --- |
-| `debut-session` | Met le dépôt à jour, lit le poste, les réservations en cours et les demandes, propose des tâches libres | fait (2026-12-01) |
-| `prendre-tache` | Vérifie qu'une tâche est libre et ses dépendances faites, crée la réservation et l'envoie aussitôt | fait (2026-12-01) |
-| `fin-tache` | Coche [[Tâches]], met à jour journal, notes et registres, supprime la réservation, envoie sur GitHub, synchronise la place si du code a changé | fait (2026-12-01) |
+| `debut-session` | Lit le tableau de l'équipe et le poste, propose la tâche en cours, les tâches assignées ou des tâches libres | fait (2026-12-01, revu 2026-12-16) |
+| `suivi-equipe` | Dit qui fait quoi, ce qui est fait, ce qui reste | fait (2026-12-16) |
+| `prendre-tache` | Vérifie que la tâche et ses fichiers sont libres, prévient sinon, crée la réservation et l'envoie | fait (2026-12-01, revu 2026-12-16) |
+| `assigner-tache` | Assigne une tâche, la rend libre, ou crée une tâche hors plan | fait (2026-12-16) |
+| `fin-tache` | Vérifie les réservations des autres, coche [[Tâches]], met à jour journal, notes et registres, libère la tâche, envoie sur GitHub, synchronise la place si du code a changé | fait (2026-12-01, revu 2026-12-16) |
 | `sync-place` | Vérifie que le dépôt est à jour et propre, puis guide la synchronisation Rojo de la place partagée | fait (2026-12-01) |
 | `demande` | Crée une demande à un autre poste ou à tous, au bon format, ou y répond | fait (2026-12-01) |
 | `modele-3d` | Déroule la chaîne Blender → export → import → registre, avec ses vérifications |
 | `ecran-hud` | Construit un écran selon [[HUD]] et [[Contrats]], avec captures sur trois tailles |
 | `son` | Cherche trois candidats, teste, inscrit le son retenu |
 | `test-jeu` | Lance une partie par le MCP, lit la sortie, déroule la liste de contrôle de la tâche |
+
+Derrière ces skills, `outils/equipe/equipe.ps1` fait les vérifications et les envois, et des hooks affichent les avertissements ([[Travailler à plusieurs]]).
 
 ## Limites à connaître
 

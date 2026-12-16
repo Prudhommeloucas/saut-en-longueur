@@ -8,7 +8,7 @@ tache: T-000
 
 # Modèle de réservation
 
-Copier cette note dans `Suivi/En cours/`, la nommer par la tâche (`T-105.md`, ou `Correctif caméra - P2.md` pour un travail hors plan), passer `etat` à `en cours`, puis l'envoyer aussitôt sur GitHub. La supprimer à la fin de la tâche. Voir [[Travailler à plusieurs]].
+« Je prends T-105 » suffit : Claude vérifie, écrit et envoie la réservation (skill `prendre-tache`). À la main : copier cette note dans `Suivi/En cours/`, la nommer par la tâche (`T-105.md`, `H-012.md`), passer `etat` à `en cours` (ensuite `en pause` ou `en attente` si besoin), puis l'envoyer aussitôt. La supprimer à la fin. Voir [[Travailler à plusieurs]].
 
 ## Tâche
 
@@ -16,7 +16,7 @@ Numéro et intitulé, tels que dans [[Tâches]].
 
 ## Ce que la tâche touche
 
-Les autres ne modifient pas ce qui est listé ici tant que la réservation existe.
+Les autres ne modifient pas ce qui est listé ici tant que la réservation existe, et Claude les prévient s'ils essaient. Mettre chaque nom entre accents graves : c'est ce que lisent les hooks.
 
 - Dépôt : `src/server/Services/Saut.luau`, `assets/modeles/tribune/`
 - Studio : `Workspace.Mondes.Monde1.Piste`, `StarterGui.HudSaut`

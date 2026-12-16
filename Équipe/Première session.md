@@ -93,7 +93,7 @@ Dans le journal du poste :
 
 ### 8. Compte rendu
 
-Terminer par un tableau court : chaque vérification, son résultat, et ce que l'utilisateur doit encore faire lui-même. Puis expliquer en deux phrases comment on travaille (on réserve une tâche dans `Suivi/En cours/`, tout le monde peut coder), et proposer trois tâches libres de [[Tâches]] dont les dépendances sont faites, en tenant compte de ses envies.
+Terminer par un tableau court : chaque vérification, son résultat, et ce que l'utilisateur doit encore faire lui-même. Puis expliquer en deux phrases comment on travaille (on réserve une tâche avant de commencer, Claude prévient si un autre la fait déjà, tout le monde peut coder), signaler ce qui lui est assigné, et proposer trois tâches libres de [[Tâches]] dont les dépendances sont faites, en tenant compte de ses envies.
 
 ## Sessions suivantes
 

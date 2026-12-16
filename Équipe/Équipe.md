@@ -1,6 +1,6 @@
 # Équipe
 
-Une personne par poste (trois postes prévus : P1 et P2 sont occupés, P3 est libre), aucun domaine réservé. Chacun peut prendre n'importe quelle tâche : code, map, modèles, écrans, sons, images. On travaille en même temps sans se gêner grâce à la réservation des tâches ([[Travailler à plusieurs]]). Le plan est dans [[Déroulé du développement]], la liste à cocher dans [[Tâches]].
+Une personne par poste (trois postes), aucun domaine réservé. Chacun peut prendre n'importe quelle tâche : code, map, modèles, écrans, sons, images. On travaille en même temps sans se gêner grâce à la réservation des tâches ([[Travailler à plusieurs]]). Le plan est dans [[Déroulé du développement]], la liste à cocher dans [[Tâches]].
 
 ## Les postes
 
@@ -9,8 +9,8 @@ Un poste, c'est une personne et sa machine. Son numéro sert à signer les commi
 | Poste | Qui | Outil | Journal |
 | --- | --- | --- | --- |
 | Poste 1 | KHALDI (chef de projet) | Claude Code dans un terminal | [[Poste 1]] |
-| Poste 2 | Voir la ligne « Titulaire » du journal | Claude Code dans Claude Desktop | [[Poste 2]] |
-| Poste 3 | Voir la ligne « Titulaire » du journal | Claude Code dans Claude Desktop | [[Poste 3]] |
+| Poste 2 | Loucas | Claude Code dans Claude Desktop | [[Poste 2]] |
+| Poste 3 | Mathieu | Claude Code dans Claude Desktop | [[Poste 3]] |
 
 Le prénom de chacun s'inscrit dans son journal à la [[Première session]], pas ici : chacun n'écrit ainsi que dans son propre journal.
 
@@ -32,6 +32,7 @@ Chacun peut écrire dans son journal, ligne « Envies », ce qu'il préfère fai
 ## Ce que tout le monde fait
 
 - Réserver sa tâche avant de commencer, la libérer à la fin.
+- Regarder ce qui lui est assigné ; le refuser franchement plutôt que le laisser dormir.
 - Jouer au jeu chaque semaine et noter ce qui ne va pas (une demande `à tous` ou une tâche de correctif par problème).
 - Participer aux décisions de conception : une question ouverte dans [[Décisions]] se tranche à trois.
 - Tenir son journal à jour à chaque fin de tâche.
@@ -46,5 +47,5 @@ Le détail est dans [[Liberté de création]].
 
 ## Rythme conseillé
 
-- Un point de dix minutes au début de chaque séance commune : ce que chacun a fini, ce qu'il réserve ensuite, ce qu'il attend d'un autre.
+- Un point de dix minutes au début de chaque séance commune, avec le tableau (« qui fait quoi ? ») : ce que chacun a fini, ce qu'il attend d'un autre, puis on s'assigne la suite.
 - Une séance de jeu à trois à la fin de chaque phase, avant de passer à la suivante.

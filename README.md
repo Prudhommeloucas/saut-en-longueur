@@ -24,7 +24,7 @@ Claude vérifie alors les logiciels, te demande ton prénom, t'attribue un numé
 
 - Ouvrir le dossier dans Obsidian (« Ouvrir un dossier comme coffre ») et commencer par la note `Projet`.
 - Le plan complet est dans `Déroulé du développement`, la liste à cocher dans `Suivi/Tâches`, l'avancement dans `Tableau de bord`.
-- Les règles pour travailler à plusieurs (réserver sa tâche avant de commencer) sont dans `Équipe/Travailler à plusieurs`.
+- Les règles pour travailler à plusieurs sont dans `Équipe/Travailler à plusieurs`. En pratique, on le dit à Claude : « qui fait quoi ? », « je prends T-802 », « donne T-803 à Mathieu », « ajoute une tâche pour corriger la caméra », « on clôt T-802 ». Il prévient si quelqu'un est déjà dessus.
 
 ## En cas de problème
 

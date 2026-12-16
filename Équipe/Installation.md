@@ -27,30 +27,15 @@ La première fois, Claude fait ces vérifications de lui-même en suivant [[Prem
 8. Inscrire son prénom sur la ligne « Titulaire » de son journal, et ses envies sur la ligne « Envies ».
 9. **Outils de code** (tout le monde code) : voir la partie suivante.
 
-## Mise à jour automatique au début de session
+## Hooks de l'équipe
 
-`CLAUDE.md` demande à Claude de lancer `git pull --rebase --autostash` avant toute chose. Pour que ce soit fait même si Claude l'oublie, chaque poste peut ajouter un déclencheur dans le fichier `.claude/settings.json` du projet :
+`.claude/settings.json` (partagé) branche trois hooks de Claude Code sur `outils/equipe/hook.sh` : mise à jour du dépôt et tableau de l'équipe au début de la session, avertissements quand on cite une tâche ou qu'on modifie un fichier déjà pris ([[Travailler à plusieurs]]).
 
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "git pull --rebase --autostash",
-            "timeout": 60,
-            "statusMessage": "Synchronisation avec GitHub..."
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-Créé et envoyé par le Poste 1 le 2026-12-01 : il s'applique aux trois postes (Claude Code demande une confirmation à la première ouverture).
+- Rien à installer : Git Bash (fourni avec git) et Windows PowerShell suffisent.
+- À la première ouverture, Claude Code peut demander d'approuver ces hooks : accepter, puis ouvrir une nouvelle session.
+- Vérifier : une nouvelle session, « qui fait quoi ? ». Claude doit répondre sans rien relancer.
+- Essai complet sur un faux dépôt, sans rien envoyer : `bash outils/equipe/test.sh` (deux à trois minutes). À lancer après toute modification de `outils/equipe/`.
+- Les petits fichiers de `.git/equipe/` sont un cache : on peut les supprimer.
 
 ## Outils de code, pour tout le monde
 
