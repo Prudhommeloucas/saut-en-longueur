@@ -372,6 +372,7 @@ function SacADos.demarrer()
 			task.spawn(fn)
 		end
 	end)
+	Remotes.DemanderAnimaux:FireServer()
 
 	Remotes.VenteFaite.OnClientEvent:Connect(function(montant: number)
 		Audio.jouer("Vente")

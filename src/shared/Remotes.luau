@@ -46,6 +46,9 @@ local EVENEMENTS = {
 	-- animaux, dans l'ordre du profil (la position dans la liste, vérifiée par espèce, mutation et taille, sert
 	-- d'identifiant à RangerAnimal, VendreAnimal, GarderAnimal ; prix : prix de vente)
 	"AnimauxEtat",
+	-- joueur → serveur : () renvoyer AnimauxEtat : la liste envoyée à l'arrivée a pu partir avant que le sac à dos
+	-- l'écoute (un événement en attente ne va qu'au premier écouteur, ici le HUD)
+	"DemanderAnimaux",
 	-- joueur → serveur : (n: number, espece: string, mutation: string?, taille: string?, dansEnclos: boolean,
 	-- position: Vector3?) poser l'animal n dans son enclos (à cette position si elle est sur son sol, sinon au hasard)
 	-- ou le remettre dans le sac à dos ; si l'animal n n'est pas celui-là, le serveur renvoie la liste à jour

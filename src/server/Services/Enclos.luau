@@ -66,6 +66,7 @@ local dernierRangement: { [Player]: number } = {}
 local DELAI_RANGEMENT = 0.2 -- s entre deux poses ou retraits d'un même joueur
 local derniereVente: { [Player]: number } = {}
 local DELAI_VENTE = 0.15 -- s entre deux ventes (ou deux cadenas) d'un même joueur
+local derniereDemande: { [Player]: number } = {}
 
 local function niveauDe(player: Player?): number
 	local data = player and Donnees.donnees(player)
@@ -394,6 +395,7 @@ local function liberer(player: Player)
 	dernierAchat[player] = nil
 	dernierRangement[player] = nil
 	derniereVente[player] = nil
+	derniereDemande[player] = nil
 	if f then
 		f.proprietaire = nil
 		appliquer(f)
@@ -725,6 +727,14 @@ function Enclos.demarrer()
 	Remotes.VendreAnimal.OnServerEvent:Connect(vendre)
 	Remotes.VendreTout.OnServerEvent:Connect(vendreTout)
 	Remotes.GarderAnimal.OnServerEvent:Connect(garder)
+	-- Liste renvoyée au sac à dos qui la demande (une fois par seconde au plus)
+	Remotes.DemanderAnimaux.OnServerEvent:Connect(function(player)
+		local maintenant = os.clock()
+		if maintenant - (derniereDemande[player] or 0) >= 1 then
+			derniereDemande[player] = maintenant
+			envoyerEtat(player)
+		end
+	end)
 end
 
 return Enclos
