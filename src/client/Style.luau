@@ -265,6 +265,44 @@ function Style.luire(o: GuiObject, couleur: Color3?)
 	return f
 end
 
+-- Reflet blanc en biais qui traverse l'objet (« shine » de la planche : un passage toutes les 2,8 s)
+function Style.balayer(o: GuiObject): Frame
+	local f = nouveau("Frame", {
+		Name = "Balayage", -- nom ignoré par Lumiere
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Style.BLANC,
+		BorderSizePixel = 0,
+		ZIndex = o.ZIndex,
+	}, o)
+	local coin = o:FindFirstChildOfClass("UICorner")
+	if coin then
+		coin:Clone().Parent = f
+	end
+	local g = nouveau("UIGradient", {
+		Rotation = 20,
+		Offset = Vector2.new(-1, 0),
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.42, 1),
+			NumberSequenceKeypoint.new(0.5, 0.3),
+			NumberSequenceKeypoint.new(0.58, 1),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+	}, f)
+	local TweenService = game:GetService("TweenService")
+	task.spawn(function()
+		while f.Parent do
+			task.wait(1.54)
+			g.Offset = Vector2.new(-1, 0)
+			local t =
+				TweenService:Create(g, TweenInfo.new(1.26, Enum.EasingStyle.Sine), { Offset = Vector2.new(1.1, 0) })
+			t:Play()
+			t.Completed:Wait()
+		end
+	end)
+	return f
+end
+
 -- Chevron (flèche) en deux barres : sens -1 vers la gauche, 1 vers la droite
 function Style.chevron(parent: GuiObject, sens: number, couleur: Color3): Frame
 	local c = nouveau("Frame", {

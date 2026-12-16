@@ -6,6 +6,8 @@
 -- l'enclos, secret ou muté) ; le cadenas de la vignette le garde (il ne se vend plus). EcranVente reprend ces cartes
 -- (EcranAnimaux.cartes, EcranAnimaux.brancherVente).
 -- « POSER LES MEILLEURS » garde dans l'enclos les animaux qui rapportent le plus (échange avec le sac à dos au besoin).
+-- Style de la maquette « 6 · Animaux » de la planche Jackpot (T-502) : carte teintée de la couleur de la rareté,
+-- vignette en dégradé avec halo, « POSER » et le gros bouton qui luisent, reflet qui balaie le gros bouton.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -16,6 +18,7 @@ local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Index = require(Shared:WaitForChild("Config"):WaitForChild("Index"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local SacADos = require(script.Parent:WaitForChild("SacADos"))
 local EffetsVente = require(script.Parent:WaitForChild("EffetsVente"))
 
@@ -43,8 +46,9 @@ local modele: Frame
 local lblCompteur: TextLabel, lblEnclos: TextLabel, lblSac: TextLabel, lblVide: TextLabel
 local animaux: { Animal } = {}
 
-local OR = Color3.fromHex("#FFC83D")
-local GRIS = Color3.fromHex("#9AA4B2")
+local OR = Style.OR
+local GRIS = Color3.fromHex("#8590A6")
+local GRIS_RARETE = Color3.fromHex("#9AA4B2")
 local GRIS_BOUTON = Color3.fromHex("#5A606B")
 local CONFIRMATION = 2.5 -- s pendant lesquelles « SÛR ? » attend le deuxième clic
 
@@ -78,22 +82,14 @@ function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: 
 	end)
 end
 
--- Cadenas fermé (or) ou ouvert (gris, anse levée)
+-- Cadenas fermé (rond or) ou ouvert (rond gris, anse levée) ; dessin sombre
 local function dessinerCadenas(cadenas: GuiObject, garde: boolean)
-	local couleur = if garde then OR else GRIS
 	local anse = cadenas:FindFirstChild("Anse") :: Frame?
-	local corps = cadenas:FindFirstChild("Corps") :: Frame?
 	if anse then
-		local trait = anse:FindFirstChildOfClass("UIStroke")
-		if trait then
-			trait.Color = couleur
-		end
 		anse.Position = if garde then UDim2.fromScale(0.5, 0.56) else UDim2.fromScale(0.62, 0.46)
 	end
-	if corps then
-		corps.BackgroundColor3 = couleur
-	end
-	cadenas.BackgroundTransparency = if garde then 0.1 else 0.45
+	cadenas.BackgroundColor3 = if garde then OR else GRIS
+	cadenas.BackgroundTransparency = 0
 end
 
 -- Bouton « VENDRE » et cadenas d'une carte (écran Animaux et écran de vente)
@@ -119,10 +115,14 @@ function EcranAnimaux.brancherVente(c: Frame, a: Animal)
 	if a.garde then
 		texte.Text = Textes.ANIMAUX_GARDE
 		vendre.AutoButtonColor = false
-		vendre.BackgroundColor3 = GRIS_BOUTON
 		local degrade = vendre:FindFirstChildOfClass("UIGradient")
-		if degrade then
-			degrade.Enabled = false
+		if degrade and vendre.BackgroundColor3 == Style.BLANC then
+			degrade.Color = Style.sequence(Style.COULEURS.gris) -- bouton bonbon gris (style Jackpot)
+		else
+			vendre.BackgroundColor3 = GRIS_BOUTON
+			if degrade then
+				degrade.Enabled = false
+			end
 		end
 		return
 	end
@@ -161,10 +161,28 @@ local function carte(a: Animal, ordre: number)
 	c.Name = "Carte"
 	c.LayoutOrder = ordre
 	c.Visible = true
-	local couleur = a.couleur or modele.Nom.TextColor3
-	c.Vignette.BackgroundColor3 = couleur
+	local couleur = a.couleur or GRIS_RARETE
+	-- carte teintée de la rareté à gauche, vignette en dégradé blanc → rareté, halo de la rareté
+	local teinte = c:FindFirstChild("Teinte")
+	if teinte and teinte:IsA("UIGradient") then
+		teinte.Color = ColorSequence.new(couleur, Style.BLANC)
+	end
+	local degrade = c.Vignette:FindFirstChild("Degrade")
+	if degrade and degrade:IsA("UIGradient") then
+		degrade.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Style.BLANC),
+			ColorSequenceKeypoint.new(0.15, couleur:Lerp(Style.BLANC, 0.55)),
+			ColorSequenceKeypoint.new(1, couleur),
+		})
+	else
+		c.Vignette.BackgroundColor3 = couleur
+	end
+	local halo = c:FindFirstChild("Halo")
+	local trait = halo and halo:FindFirstChildOfClass("UIStroke")
+	if trait then
+		trait.Color = couleur
+	end
 	c.Nom.Text = a.nom
-	c.Nom.TextColor3 = couleur
 	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
@@ -182,6 +200,9 @@ local function carte(a: Animal, ordre: number)
 		end)
 	end
 	c.Parent = liste
+	if not a.dansEnclos then
+		Style.luire(c.Ranger) -- « POSER » luit, comme sur la planche
+	end
 end
 
 -- Remplace la liste affichée ; enclos d'abord, puis sac à dos, chacun du meilleur revenu au plus petit
@@ -285,7 +306,7 @@ function EcranAnimaux.demarrer()
 	gui = Interface.ecran("EcranAnimaux")
 	local groupe = gui:WaitForChild("Groupe")
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
-	local cadre = groupe:WaitForChild("Cadre")
+	local cadre = groupe:WaitForChild("FenetreJackpot")
 	local bandeau = cadre:WaitForChild("Bandeau")
 	liste = cadre:WaitForChild("Liste") :: ScrollingFrame
 	modele = cadre:WaitForChild("ModeleCarte") :: Frame
@@ -313,6 +334,8 @@ function EcranAnimaux.demarrer()
 	(bandeau:WaitForChild("Fermer") :: GuiButton).Activated:Connect(fermer)
 	local boutonMeilleurs = cadre:WaitForChild("PoserMeilleurs") :: GuiButton
 	boutonMeilleurs.Activated:Connect(poserMeilleurs)
+	Style.luire(boutonMeilleurs)
+	Style.balayer(boutonMeilleurs)
 
 	player:GetAttributeChangedSignal("PlacesEnclos"):Connect(majCompteurs)
 	player:GetAttributeChangedSignal("AnimauxEnclos"):Connect(majCompteurs)
