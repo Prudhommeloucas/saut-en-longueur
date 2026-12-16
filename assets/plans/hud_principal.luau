@@ -16,9 +16,17 @@ local ICONES = {
 	Index = "rbxassetid://91365432894043",
 	Boutique = "rbxassetid://108481953996603",
 	Animaux = "rbxassetid://74024445208670",
-	Puissance = "rbxassetid://126766074706453",
+	Puissance = "rbxassetid://92615896778042", -- hud_force_v2 (bras en autocollant, 2026-12-16)
 	Regler = "rbxassetid://104715961788510", -- hud_reglages (3D, T-503)
-	Argent = "rbxassetid://136840655316678",
+	Argent = "rbxassetid://112275876993455", -- hud_argent_v2 (liasse et pièces en autocollant, 2026-12-16)
+}
+
+-- Tuiles dessinées (2026-12-16, choisies par Mathieu) : carré coloré, icône et nom dans une seule image ; elles
+-- remplacent le fond, l'icône et le nom construits ici (gardés invisibles : le code lit encore ces noms)
+local TUILES = {
+	Index = "rbxassetid://86111278230018",
+	Boutique = "rbxassetid://103333942448786",
+	Animaux = "rbxassetid://134920283330597",
 }
 
 local function hex(h: string): Color3
@@ -207,6 +215,15 @@ local function boutonMenu(nom: string, couleur: string, x: number, y: number, li
 		Image = ICONES[nom],
 		ZIndex = 4,
 	}, b)
+	if TUILES[nom] then
+		-- la tuile (96 × 96, nom compris) couvre le bouton et son nom déborde dessous comme l'ancien libellé
+		bas.Visible = false
+		fond.Visible = false
+		local icone = b:FindFirstChild("Icone") :: ImageLabel
+		icone.Image = TUILES[nom]
+		icone.Size = UDim2.fromOffset(96, 96)
+		icone.Position = UDim2.new(0.5, 0, 0.5, 7)
+	end
 	return b, fond
 end
 
@@ -216,6 +233,7 @@ local function libelle(b: GuiObject, texteLibelle: string, couleur: Color3)
 		Position = UDim2.new(0.5, 0, 1, 11),
 		Size = UDim2.new(1, 40, 0, 18),
 		Text = texteLibelle,
+		Visible = TUILES[b.Name] == nil, -- le nom est dans la tuile
 	}, b)
 end
 

@@ -35,7 +35,8 @@ local ORDRE = {
 	"Enclos", -- panneau d'amélioration : invite du seul propriétaire, son de l'amélioration
 	"Chaussures", -- stand de chaussures : visible du seul propriétaire, écran d'achat sur l'anneau
 	"EffetsChaussures", -- effet à la course sous les chaussures de chaque joueur
-	"Triche", -- bouton de test « Force » (en Studio seulement)
+	-- "Triche", -- bouton de test « FORCE +1000 » (Studio seulement) : retiré le 2026-12-16 à la demande de Mathieu
+	-- (il couvrait la Boutique) ; remettre cette ligne pour le retrouver
 }
 
 for _, nom in ORDRE do
