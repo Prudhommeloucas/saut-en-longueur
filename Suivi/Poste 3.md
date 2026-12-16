@@ -24,3 +24,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-16 — T-502 (en cours) : panneau Puissance refait à l'identique de la maquette 5 ; essayé dans la copie (ouverture par Regler, valeur, pastille de zone).
 - 2026-12-16 — T-502 (en cours) : écran Révélation habillé comme la maquette 12 (police Jackpot, « 1 sur N », carte et « PASSER ») ; essayé dans la copie par un vrai saut, sans erreur.
 - 2026-12-16 — T-502 (en cours) : jauge du saut, HUD du squat (barre, ARRÊTER, badge de série) et HUD du vol (distance, bannière de zone) habillés comme les maquettes 2, 4 et 3 ; essayés dans la copie (squat réel, vrai saut, bannière affichée), sans erreur.
+- 2026-12-16 — T-502 (en cours) : annonce au serveur habillée comme la maquette 13 ; essayée dans la copie (annonce envoyée du serveur), sans erreur.

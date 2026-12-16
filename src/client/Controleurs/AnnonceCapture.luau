@@ -2,6 +2,9 @@
 -- Config/Annonce, envoyé par le service Capture), avec l'animal en vignette et une fanfare courte (Config/Sons.Annonce).
 -- Effets visuels.md (« Animal secret ou Titan : annonce à tout le serveur »), Sons et musique.md (`annonce_serveur`).
 -- Le joueur qui attrape voit sa propre annonce après sa révélation. Les annonces se suivent, une à la fois.
+-- Style de la maquette « 13 · Annonce » de la planche Jackpot (T-502) : bandeau bleu nuit au contour aux couleurs de la
+-- rareté qui tourne, reflet qui balaie, vignette dans une case violette lumineuse, « ANNONCE DU SERVEUR » en or,
+-- animal en majuscules à sa couleur, étoile qui scintille en haut à droite.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
@@ -17,13 +20,12 @@ local Index = require(Config:WaitForChild("Index"))
 local RevConfig = require(Config:WaitForChild("Revelation"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
-local FOND = Color3.fromHex("1B1B2F")
-local OR = Color3.fromHex("FFD54A")
-local HAUT_VISIBLE = UDim2.new(0.5, 0, 0, 10)
+local OR = Style.OR
+local HAUT_VISIBLE = UDim2.new(0.5, 0, 0, 12)
 local HAUT_CACHE = UDim2.new(0.5, 0, 0, -110)
 
 local Controleur = {}
@@ -90,17 +92,16 @@ local function montrer(a: Annonce)
 		Name = "Bandeau",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = HAUT_CACHE,
-		Size = UDim2.fromOffset(0, 72),
+		Size = UDim2.fromOffset(0, 76),
 		AutomaticSize = Enum.AutomaticSize.X,
-		BackgroundColor3 = FOND,
-		BackgroundTransparency = 0.08,
+		BackgroundColor3 = Style.BLANC,
+		ClipsDescendants = true,
 	}, ecran)
-	nouveau("UICorner", { CornerRadius = UDim.new(0, 14) }, bandeau)
-	local contour = nouveau("UIStroke", {
-		Color = Color3.new(1, 1, 1),
-		Thickness = 3.5,
-		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-	}, bandeau)
+	nouveau("Folder", { Name = "Reflet" }, bandeau) -- Lumiere n'y touche pas
+	nouveau("Folder", { Name = "Teinte" }, bandeau)
+	Style.coins(bandeau, 16)
+	Style.degrade(bandeau, { Style.NUIT_HAUT, Style.NUIT_BAS })
+	local contour = Style.contour(bandeau, Color3.fromHex("3FE0FF"), 4)
 	local degrade
 	if #couleurs > 1 then
 		local points = {}
@@ -109,52 +110,134 @@ local function montrer(a: Annonce)
 		end
 		degrade = nouveau("UIGradient", { Color = ColorSequence.new(points) }, contour)
 	else
-		contour.Color = couleurs[1]
+		-- une seule couleur : contour à sa couleur, avec un éclat blanc qui tourne
+		degrade = nouveau("UIGradient", {
+			Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, couleurs[1]),
+				ColorSequenceKeypoint.new(0.45, couleurs[1]),
+				ColorSequenceKeypoint.new(0.5, Style.BLANC),
+				ColorSequenceKeypoint.new(0.55, couleurs[1]),
+				ColorSequenceKeypoint.new(1, couleurs[1]),
+			}),
+		}, contour)
 	end
-	nouveau("UIPadding", {
-		PaddingLeft = UDim.new(0, 8),
-		PaddingRight = UDim.new(0, 22),
+	local echelle = nouveau("UIScale", { Name = "Echelle" }, bandeau)
+	Interface.suivreEchelle(echelle)
+	Style.balayer(bandeau)
+
+	local contenu = nouveau("Frame", {
+		Name = "Contenu",
+		Size = UDim2.fromOffset(0, 76),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundTransparency = 1,
+		ZIndex = 2,
 	}, bandeau)
+	nouveau("UIPadding", {
+		PaddingLeft = UDim.new(0, 10),
+		PaddingRight = UDim.new(0, 34),
+	}, contenu)
 	nouveau("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
 		VerticalAlignment = Enum.VerticalAlignment.Center,
-		Padding = UDim.new(0, 10),
+		Padding = UDim.new(0, 12),
 		SortOrder = Enum.SortOrder.LayoutOrder,
-	}, bandeau)
-	local echelle = nouveau("UIScale", { Name = "Echelle" }, bandeau)
-	Interface.suivreEchelle(echelle)
+	}, contenu)
 
-	-- Vignette : l'animal, habillé de sa mutation
+	-- Vignette : l'animal, habillé de sa mutation, dans une case violette lumineuse
+	local caseVue = nouveau("Frame", {
+		Name = "Case",
+		LayoutOrder = 1,
+		Size = UDim2.fromOffset(58, 58),
+		BackgroundColor3 = Style.BLANC,
+		ZIndex = 2,
+	}, contenu)
+	Style.coins(caseVue, 12)
+	Style.contour(caseVue, Style.ENCRE, 2)
+	nouveau("UIGradient", {
+		Rotation = 90,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromHex("C9A6FF")),
+			ColorSequenceKeypoint.new(0.45, Color3.fromHex("9B5CFF")),
+			ColorSequenceKeypoint.new(1, Color3.fromHex("1B1B2F")),
+		}),
+	}, caseVue)
 	local vue = nouveau("ViewportFrame", {
 		Name = "Vue",
-		LayoutOrder = 1,
-		Size = UDim2.fromOffset(68, 68),
+		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = 1,
 		Ambient = Color3.fromRGB(200, 200, 200),
 		LightColor = Color3.new(1, 1, 1),
-	}, bandeau)
+		ZIndex = 3,
+	}, caseVue)
 	local modele = Habillage.creer(a.espece, a.mutation, nil)
 	if modele then
 		Interface.vue(vue, modele, 0.75)
 	end
 
+	local colonne = nouveau("Frame", {
+		Name = "Colonne",
+		LayoutOrder = 2,
+		Size = UDim2.fromOffset(0, 58),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundTransparency = 1,
+		ZIndex = 2,
+	}, contenu)
+	nouveau("UIListLayout", {
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+		Padding = UDim.new(0, 2),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, colonne)
+	Style.texte("Titre", OR, 12, {
+		LayoutOrder = 1,
+		Size = UDim2.fromOffset(0, 14),
+		AutomaticSize = Enum.AutomaticSize.X,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = "ANNONCE DU SERVEUR",
+	}, colonne)
 	local texte = nouveau("TextLabel", {
 		Name = "Texte",
 		LayoutOrder = 2,
-		Size = UDim2.fromOffset(0, 56),
+		Size = UDim2.fromOffset(0, 28),
 		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundTransparency = 1,
-		FontFace = POLICE,
-		TextSize = 24,
-		TextColor3 = Color3.new(1, 1, 1),
+		FontFace = Style.POLICE_TEXTE,
+		TextSize = 18,
+		TextColor3 = Style.BLANC,
+		TextXAlignment = Enum.TextXAlignment.Left,
 		RichText = true,
+		ZIndex = 3,
 		Text = string.format(
 			Textes.ANNONCE_CAPTURE,
-			string.format('<font color="#%s">%s</font>', hex(OR), a.nom),
-			string.format('<font color="#%s">%s</font>', hex(couleurNom), table.concat(mots, " "))
+			string.format("<b>%s</b>", a.nom),
+			string.format(
+				'<font family="rbxasset://fonts/families/GothamSSm.json" weight="heavy" size="21" color="#%s"><i>%s</i></font>',
+				hex(couleurNom),
+				Style.majuscules(table.concat(mots, " "))
+			)
 		),
+	}, colonne)
+	nouveau("UIStroke", { Thickness = 2, Color = Style.ENCRE }, texte)
+
+	-- Étoile qui scintille en haut à droite
+	local etoile = nouveau("Frame", {
+		Name = "Etoile",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(1, -16, 0, 16),
+		Size = UDim2.fromOffset(12, 12),
+		Rotation = 45,
+		BackgroundColor3 = Color3.fromHex("FFF3B0"),
+		ZIndex = 3,
 	}, bandeau)
-	nouveau("UIStroke", { Thickness = 2, Color = Color3.new(0, 0, 0) }, texte)
+	Style.coins(etoile, 2)
+	nouveau("UIStroke", { Color = OR, Thickness = 1.5 }, etoile)
+	local scintille = nouveau("UIScale", { Name = "Scintille" }, etoile)
+	TweenService
+		:Create(
+			scintille,
+			TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+			{ Scale = 0.5 }
+		)
+		:Play()
 
 	-- Entrée, attente, sortie ; le contour du secret tourne pendant ce temps
 	son.TimePosition = 0
@@ -166,9 +249,7 @@ local function montrer(a: Annonce)
 		:Play()
 	local debut = os.clock()
 	while os.clock() - debut < AnnonceConfig.DUREE - AnnonceConfig.ENTREE do
-		if degrade then
-			degrade.Rotation = (os.clock() - debut) * 120 % 360
-		end
+		degrade.Rotation = (os.clock() - debut) * 240 % 360
 		task.wait()
 	end
 	local sortie = TweenService:Create(
