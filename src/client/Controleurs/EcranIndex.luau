@@ -1,7 +1,7 @@
 -- EcranIndex : l'index des animaux, une ligne par zone (HUD.md, Animaux.md). L'écran est construit dans StarterGui
 -- (assets/plans/ecran_index.luau) ; ce contrôleur clone une ligne par zone de Config/Index, montre le détail de la
 -- case choisie et la récompense de sa zone, et passe d'un onglet à l'autre. S'ouvre et se ferme par le bouton Index
--- du HUD, se ferme par la croix et en mode saut. Images des biomes vides pour l'instant.
+-- du HUD, se ferme par la croix et en mode saut. Case du monde : son illustration (VIGNETTES).
 -- Animaux trouvés : « IndexEtat » du service Index (espèces des modèles d'Assets.Animaux, attributs Zone et Rang).
 -- Vue de chaque case : le modèle, en silhouette noire tant qu'il n'est pas trouvé ; posées à l'affichage de la ligne.
 -- « RÉCUPÉRER » (page complète) envoie « RecupererIndex » ; une page récupérée affiche « RÉCUPÉRÉ ».
@@ -20,6 +20,31 @@ local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local TAILLE_ECRAN = 0.85 -- part de la taille de conception : la fenêtre (800 × 370) remplissait presque l'écran
+
+-- Illustrations des mondes, dans l'ordre des zones de Config/Index (assets/images/interface/index_zones/,
+-- Registre des images) ; sans illustration, la case garde le ciel et le damier de la couleur de la zone
+local VIGNETTES = {
+	"rbxassetid://96542086527962",
+	"rbxassetid://116361941008929",
+	"rbxassetid://119016813311516",
+	"rbxassetid://91596746028867",
+	"rbxassetid://106818457892915",
+	"rbxassetid://74761980678149",
+	"rbxassetid://95165865187078",
+	"rbxassetid://79881201392482",
+	"rbxassetid://81399029160262",
+	"rbxassetid://101424928875520",
+	"rbxassetid://107834133934124",
+	"rbxassetid://122386033600924",
+	"rbxassetid://87050488300642",
+	"rbxassetid://115284259228179",
+	"rbxassetid://73046148045504",
+	"rbxassetid://140027439351211",
+	"rbxassetid://128046351587492",
+	"rbxassetid://109188236310158",
+	"rbxassetid://126112318453363",
+	"rbxassetid://75301660512722",
+}
 
 local CASES = 8
 local CASE_VIDE = Color3.fromHex("0B1638")
@@ -173,6 +198,11 @@ local function construire()
 			if carreau:IsA("Frame") then
 				carreau.BackgroundColor3 = sol:Lerp(BLANC, 0.25)
 			end
+		end
+		local image = l.Biome:FindFirstChild("Image") :: ImageLabel?
+		if image and VIGNETTES[z] then
+			image.Image = VIGNETTES[z]
+			l.Biome.Sol.Visible = false
 		end
 		l.Biome.Nom.Text = Style.majuscules(zone.nom)
 		for rang = 1, CASES do

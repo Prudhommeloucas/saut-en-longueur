@@ -8,7 +8,7 @@
 -- du client (StarterPlayerScripts.Client.Style).
 -- Noms lus par le contrôleur EcranIndex : Groupe.Echelle, Groupe.FenetreJackpot (Bandeau.Fermer, OngletZones,
 -- OngletLimites, PageZones.Liste, PageLimites, Debloque.Texte, Detail avec Vignette.Vue, Nom et Rarete, Recompense
--- avec Nom et Bonus, Recuperer, ModeleZone). Ligne : Biome (Sol, Nom, Pourcent), Grille.Case1…8 (Degrade, Vue, Nom,
+-- avec Nom et Bonus, Recuperer, ModeleZone). Ligne : Biome (Sol, Image, Ombre, Nom, Pourcent), Grille.Case1…8 (Degrade, Vue, Nom,
 -- Rarete), Barre (Rempli, Texte), Coffre.
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")
@@ -373,6 +373,29 @@ for colonne = 0, 7 do
 		end
 	end
 end
+-- Illustration du monde (posée par EcranIndex, liste VIGNETTES) par-dessus le ciel et le damier,
+-- qui restent si elle manque ; ombre en bas pour lire le nom et le pourcentage
+nouveau("ImageLabel", {
+	Name = "Image",
+	Size = UDim2.fromScale(1, 1),
+	BackgroundTransparency = 1,
+	ScaleType = Enum.ScaleType.Crop,
+	Image = "",
+	ZIndex = 4,
+}, biome)
+local ombre = nouveau("Frame", {
+	Name = "Ombre",
+	AnchorPoint = Vector2.new(0, 1),
+	Position = UDim2.fromScale(0, 1),
+	Size = UDim2.fromScale(1, 0.55),
+	BackgroundColor3 = Color3.fromHex("07122B"),
+	BorderSizePixel = 0,
+	ZIndex = 5,
+}, biome)
+nouveau("UIGradient", {
+	Rotation = 90,
+	Transparency = NumberSequence.new(1, 0.25),
+}, ombre)
 texte("Nom", BLANC, 13, {
 	Position = UDim2.fromOffset(6, 0),
 	Size = UDim2.new(1, -10, 1, -18),
@@ -380,7 +403,7 @@ texte("Nom", BLANC, 13, {
 	TextYAlignment = Enum.TextYAlignment.Bottom,
 	TextScaled = true,
 	Text = "Zone",
-	ZIndex = 4,
+	ZIndex = 6,
 }, biome)
 nouveau("UITextSizeConstraint", { MaxTextSize = 13 }, biome.Nom)
 texte("Pourcent", Style.OR, 11, {
@@ -389,7 +412,7 @@ texte("Pourcent", Style.OR, 11, {
 	Size = UDim2.new(1, -10, 0, 14),
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Text = "0 %",
-	ZIndex = 4,
+	ZIndex = 6,
 }, biome)
 
 -- Grille de huit animaux (34 de haut, 4 d'écart)
