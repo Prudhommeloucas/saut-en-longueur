@@ -55,13 +55,15 @@ type Fiche = {
 	proprietaire: Player?,
 	style: string?,
 	longueur: number?,
+	modeles: { [any]: Model }?, -- modèle posé de chaque animal (table de data.animaux) de modelesDe
+	modelesDe: Player?,
 }
 
 local fiches: { Fiche } = {} -- par numéro croissant
 local parJoueur: { [Player]: Fiche } = {}
 local dernierAchat: { [Player]: number } = {}
 local dernierRangement: { [Player]: number } = {}
-local DELAI_RANGEMENT = 0.2 -- s entre deux poses ou retraits d'un même joueur (chaque pose refait l'enclos)
+local DELAI_RANGEMENT = 0.2 -- s entre deux poses ou retraits d'un même joueur
 local derniereVente: { [Player]: number } = {}
 local DELAI_VENTE = 0.15 -- s entre deux ventes (ou deux cadenas) d'un même joueur
 
@@ -240,22 +242,42 @@ end
 -- Animaux de l'enclos du propriétaire, chacun à sa place (tirée au hasard la première fois) ; compte et revenu
 -- arrivee : numéro (dans data.animaux) de l'animal qu'on vient de poser : il reçoit l'attribut Arrivee (heure du serveur),
 -- et chaque joueur le fait tomber du ciel (PromenadeAnimaux, T-408)
-local function poserAnimaux(f: Fiche, arrivee: number?)
-	local ancien = f.modele:FindFirstChild("Animaux")
-	if ancien then
-		ancien:Destroy()
-	end
+-- Les animaux déjà posés gardent leur modèle (on ne fait qu'ajouter et retirer ceux qui changent) : refaire tout
+-- l'enclos à chaque pose faisait recréer et renvoyer à chaque joueur des milliers de pièces, et « POSER LES MEILLEURS »
+-- le refaisait une fois par animal (à-coups, 2026-12-16). refaire : tout reconstruire (attribution, amélioration).
+local function poserAnimaux(f: Fiche, arrivee: number?, refaire: boolean?)
 	local player = f.proprietaire
 	local data = player and Donnees.donnees(player)
+	local dossier = f.modele:FindFirstChild("Animaux")
+	if refaire or not (player and data) or f.modelesDe ~= player or not f.modeles then
+		if dossier then
+			dossier:Destroy()
+		end
+		dossier = nil
+		f.modeles = {}
+		f.modelesDe = player
+	end
 	if not (player and data) then
 		return
 	end
-	local dossier = Instance.new("Folder")
-	dossier.Name = "Animaux"
+	local modeles = f.modeles :: { [any]: Model }
+	local neuf = dossier == nil
+	if not dossier then
+		dossier = Instance.new("Folder")
+		dossier.Name = "Animaux"
+	end
+	local poses: { [any]: boolean } = {}
 	local nombre, revenu = 0, 0
 	local dessus = f.solCF * CFrame.new(0, f.sol.Size.Y / 2, 0)
 	for i, a in data.animaux do
-		if a.dansEnclos then
+		local deja = modeles[a]
+		if a.dansEnclos and deja and deja.Parent == dossier then
+			-- déjà dans l'enclos : il garde son modèle, seule sa place dans data.animaux peut avoir changé
+			nombre += 1
+			revenu += Capture.revenu(a)
+			deja:SetAttribute("Numero", i)
+			poses[a] = true
+		elseif a.dansEnclos then
 			nombre += 1
 			local r = Capture.revenu(a)
 			revenu += r
@@ -279,10 +301,20 @@ local function poserAnimaux(f: Fiche, arrivee: number?)
 				end
 				etiquette(m, r)
 				m.Parent = dossier
+				modeles[a] = m
+				poses[a] = true
 			end
 		end
 	end
-	dossier.Parent = f.modele
+	for a, m in modeles do
+		if not poses[a] then
+			m:Destroy()
+			modeles[a] = nil
+		end
+	end
+	if neuf then
+		(dossier :: Folder).Parent = f.modele
+	end
 	player:SetAttribute("AnimauxEnclos", nombre)
 	player:SetAttribute("RevenuParSeconde", revenu)
 end
@@ -291,7 +323,7 @@ local function appliquer(f: Fiche)
 	local player = f.proprietaire
 	local niveau = niveauDe(player)
 	construire(f, niveau)
-	poserAnimaux(f)
+	poserAnimaux(f, nil, true)
 	afficherFlottant(f)
 	f.modele:SetAttribute("Proprietaire", if player then player.UserId else nil)
 	f.modele:SetAttribute("Niveau", niveau)

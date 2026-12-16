@@ -47,6 +47,96 @@ local lblCompteur: TextLabel, lblEnclos: TextLabel, lblSac: TextLabel, lblVide: 
 local animaux: { Animal } = {}
 
 local OR = Style.OR
+local RAFRAICHIR_ECART = 0.15 -- s : plusieurs listes du serveur rapprochées (« POSER LES MEILLEURS ») = une seule mise à jour
+
+-- Cartes gardées d'une liste à l'autre : une carte reste à l'animal de même espèce, mutation et taille (son modèle 3D
+-- compris) et n'est que remise à jour. Recréer chaque carte et son modèle à chaque liste du serveur figeait le jeu à
+-- chaque pose et à chaque capture (2026-12-16).
+local function cleCarte(a: any): string
+	local s = a.source
+	if not s then
+		return "?" .. tostring(a.nom)
+	end
+	return tostring(s.espece) .. "|" .. tostring(s.mutation or "") .. "|" .. tostring(s.taille or "")
+end
+
+-- Pose dans la vignette de la carte c le modèle de l'animal source
+function EcranAnimaux.vignette(c: Frame, source: any?)
+	local vignette = c:FindFirstChild("Vignette")
+	local vue = vignette and vignette:FindFirstChild("Vue")
+	if not (source and vue and vue:IsA("ViewportFrame")) then
+		return
+	end
+	local m = Habillage.creer(source.espece, source.mutation, source.taille)
+	if m then
+		Interface.vue(vue, m, 0.9)
+	end
+end
+
+-- Met la liste l aux animaux tous : chaque carte déjà là pour le même animal est reprise, les autres sont créées
+-- (creer, puis la vignette) ou détruites ; maj(carte, animal, i) remet ensuite chaque carte à jour
+function EcranAnimaux.cartesDe(
+	l: Instance,
+	tous: { Animal },
+	creer: (Animal) -> Frame,
+	maj: (Frame, Animal, number) -> ()
+)
+	local libres: { [string]: { Frame } } = {}
+	for _, c in l:GetChildren() do
+		local cle = c:GetAttribute("Cle")
+		if c.Name == "Carte" and c:IsA("Frame") and type(cle) == "string" then
+			libres[cle] = libres[cle] or {}
+			table.insert(libres[cle], c)
+		elseif c.Name == "Carte" then
+			c:Destroy()
+		end
+	end
+	for i, a in tous do
+		local cle = cleCarte(a)
+		local pile = libres[cle]
+		local c = pile and table.remove(pile, 1)
+		if not c then
+			c = creer(a)
+			c.Name = "Carte"
+			c.Visible = true
+			c:SetAttribute("Cle", cle)
+			EcranAnimaux.vignette(c, a.source)
+			c.Parent = l
+		end
+		maj(c :: Frame, a, i)
+	end
+	for _, pile in libres do
+		for _, c in pile do
+			c:Destroy()
+		end
+	end
+end
+
+-- Appelle remplir à chaque nouvelle liste du serveur, mais seulement si l'écran est ouvert (une fois pour plusieurs
+-- listes rapprochées) ; écran fermé, à sa prochaine ouverture
+function EcranAnimaux.suivre(ecran: ScreenGui, remplir: () -> ())
+	local sale, prevu = false, false
+	SacADos.surChangement(function()
+		sale = true
+		if ecran.Enabled and not prevu then
+			prevu = true
+			task.delay(RAFRAICHIR_ECART, function()
+				prevu = false
+				if sale and ecran.Enabled then
+					sale = false
+					remplir()
+				end
+			end)
+		end
+	end)
+	ecran:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if ecran.Enabled and sale then
+			sale = false
+			remplir()
+		end
+	end)
+	remplir()
+end
 local GRIS = Color3.fromHex("#8590A6")
 local GRIS_RARETE = Color3.fromHex("#9AA4B2")
 local GRIS_BOUTON = Color3.fromHex("#5A606B")
@@ -54,7 +144,14 @@ local CONFIRMATION = 2.5 -- s pendant lesquelles « SÛR ? » attend le deuxièm
 
 -- Bouton à deux temps : le premier clic affiche « SÛR ? » (si confirmer), le second appelle action.
 -- Un bouton bonbon (fond blanc et dégradé) passe à l'orange pendant « SÛR ? », comme sur la planche Jackpot.
-function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: boolean, action: () -> ())
+-- confirmer peut être une fonction (lue à chaque clic) ; bloque(), s'il est donné et vrai, rend le bouton inerte.
+function EcranAnimaux.boutonSur(
+	bouton: GuiButton,
+	texte: TextLabel,
+	confirmer: boolean | () -> boolean,
+	action: () -> (),
+	bloque: (() -> boolean)?
+)
 	local libelle = texte.Text
 	local arme = false
 	local jeton = 0
@@ -66,8 +163,12 @@ function EcranAnimaux.boutonSur(bouton: GuiButton, texte: TextLabel, confirmer: 
 		end
 	end
 	bouton.Activated:Connect(function()
+		if bloque and bloque() then
+			return
+		end
 		jeton += 1
-		if confirmer and not arme then
+		local demander = if type(confirmer) == "function" then confirmer() else confirmer
+		if demander and not arme then
 			arme = true
 			libelle = texte.Text
 			texte.Text = Textes.VENTE_SUR
@@ -128,30 +229,38 @@ local function dessinerCadenas(cadenas: GuiObject, garde: boolean)
 	cadenas.BackgroundTransparency = 0
 end
 
--- Bouton « VENDRE » et cadenas d'une carte (écran Animaux et écran de vente)
-function EcranAnimaux.brancherVente(c: Frame, a: Animal)
-	local source = a.source
+-- Bouton « VENDRE » et cadenas d'une carte (écran Animaux et écran de vente). Branchés une fois par carte : une carte
+-- reprise pour la liste suivante n'est que redessinée, et ses boutons visent l'animal qu'elle montre (venteDe).
+local venteDe: { [Frame]: Animal } = setmetatable({}, { __mode = "k" }) :: any
+local apparence: { [Frame]: { fond: Color3, degrade: ColorSequence?, actif: boolean? } } = setmetatable(
+	{},
+	{ __mode = "k" }
+) :: any
+
+local function dessinerVente(c: Frame, a: Animal)
 	local vendre = c:FindFirstChild("Vendre") :: GuiButton?
 	local texte = vendre and vendre:FindFirstChild("Texte") :: TextLabel?
 	local cadenas = c.Vignette:FindFirstChild("Cadenas") :: GuiButton?
 	if cadenas then
 		dessinerCadenas(cadenas, a.garde)
-		cadenas.Visible = source ~= nil
+		cadenas.Visible = a.source ~= nil
 	end
-	if not (source and vendre and texte) then
+	local vu = apparence[c]
+	if not (a.source and vendre and texte and vu) then
 		return
 	end
-	if cadenas then
-		cadenas.Activated:Connect(function()
-			a.garde = not a.garde
-			dessinerCadenas(cadenas, a.garde)
-			SacADos.garder(source, a.garde)
-		end)
+	local degrade = vendre:FindFirstChildOfClass("UIGradient")
+	if texte.Text == Textes.VENTE_SUR and not a.garde then
+		return -- « SÛR ? » en attente du deuxième clic : on ne le coupe pas
+	end
+	vendre.BackgroundColor3 = vu.fond
+	if degrade then
+		degrade.Color = vu.degrade or degrade.Color
+		degrade.Enabled = vu.actif ~= false
 	end
 	if a.garde then
 		texte.Text = Textes.ANIMAUX_GARDE
 		vendre.AutoButtonColor = false
-		local degrade = vendre:FindFirstChildOfClass("UIGradient")
 		if degrade and vendre.BackgroundColor3 == Style.BLANC then
 			degrade.Color = Style.sequence(Style.COULEURS.gris) -- bouton bonbon gris (style Jackpot)
 		else
@@ -160,13 +269,52 @@ function EcranAnimaux.brancherVente(c: Frame, a: Animal)
 				degrade.Enabled = false
 			end
 		end
-		return
+	else
+		texte.Text = Textes.ANIMAUX_VENDRE
+		vendre.AutoButtonColor = true
 	end
-	texte.Text = Textes.ANIMAUX_VENDRE
-	EcranAnimaux.boutonSur(vendre, texte, a.rare, function()
-		EffetsVente.tampon(c)
-		SacADos.vendre(source)
-	end)
+end
+
+function EcranAnimaux.brancherVente(c: Frame, a: Animal)
+	local premiere = venteDe[c] == nil
+	venteDe[c] = a
+	local vendre = c:FindFirstChild("Vendre") :: GuiButton?
+	local texte = vendre and vendre:FindFirstChild("Texte") :: TextLabel?
+	if premiere and vendre and texte then
+		local degrade = vendre:FindFirstChildOfClass("UIGradient")
+		apparence[c] = {
+			fond = vendre.BackgroundColor3,
+			degrade = degrade and degrade.Color,
+			actif = degrade and degrade.Enabled,
+		}
+		local cadenas = c.Vignette:FindFirstChild("Cadenas") :: GuiButton?
+		if cadenas then
+			cadenas.Activated:Connect(function()
+				local x = venteDe[c]
+				if not (x and x.source) then
+					return
+				end
+				x.garde = not x.garde
+				dessinerVente(c, x)
+				SacADos.garder(x.source, x.garde)
+			end)
+		end
+		EcranAnimaux.boutonSur(vendre, texte, function()
+			local x = venteDe[c]
+			return x ~= nil and x.rare == true
+		end, function()
+			local x = venteDe[c]
+			if not (x and x.source) or x.garde then
+				return
+			end
+			EffetsVente.tampon(c)
+			SacADos.vendre(x.source)
+		end, function()
+			local x = venteDe[c]
+			return x == nil or x.garde == true or x.source == nil
+		end)
+	end
+	dessinerVente(c, a)
 end
 
 local function nombre(attr: string): number
@@ -192,33 +340,34 @@ local function majCompteurs()
 	lblVide.Visible = #animaux == 0
 end
 
-local function carte(a: Animal, ordre: number)
+local rangerDe: { [Frame]: Animal } = setmetatable({}, { __mode = "k" }) :: any
+
+local function creerCarte(_a: Animal): Frame
 	local c = modele:Clone()
-	c.Name = "Carte"
-	c.LayoutOrder = ordre
-	c.Visible = true
+	c.Ranger.Activated:Connect(function()
+		local x = rangerDe[c]
+		if x and x.source then
+			SacADos.ranger(x.source, not x.dansEnclos)
+		end
+	end)
+	Style.luire(c.Ranger) -- « POSER » luit, comme sur la planche (luisance cachée pour « RETIRER »)
+	return c
+end
+
+local function majCarte(c: Frame, a: Animal, i: number)
+	rangerDe[c] = a
+	c.LayoutOrder = if a.dansEnclos then 1 + i else 1000 + i
 	EcranAnimaux.teinter(c, a.couleur)
 	c.Nom.Text = a.nom
 	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Ranger.Texte.Text = if a.dansEnclos then Textes.ANIMAUX_RETIRER else Textes.ANIMAUX_POSER
+	local luisance = c:FindFirstChild("Luisance") :: GuiObject?
+	if luisance then
+		luisance.Visible = c.Ranger.Visible and not a.dansEnclos
+	end
 	EcranAnimaux.brancherVente(c, a)
-	local source = a.source
-	if source then
-		local m = Habillage.creer(source.espece, source.mutation, source.taille)
-		local vue = c.Vignette:FindFirstChild("Vue")
-		if m and vue and vue:IsA("ViewportFrame") then
-			Interface.vue(vue, m, 0.9)
-		end
-		c.Ranger.Activated:Connect(function()
-			SacADos.ranger(source, not a.dansEnclos)
-		end)
-	end
-	c.Parent = liste
-	if not a.dansEnclos then
-		Style.luire(c.Ranger) -- « POSER » luit, comme sur la planche
-	end
 end
 
 -- Remplace la liste affichée ; enclos d'abord, puis sac à dos, chacun du meilleur revenu au plus petit
@@ -227,14 +376,7 @@ function EcranAnimaux.remplir(nouveaux: { Animal })
 	table.sort(animaux, function(x, y)
 		return x.revenu > y.revenu
 	end)
-	for _, c in liste:GetChildren() do
-		if c.Name == "Carte" then
-			c:Destroy()
-		end
-	end
-	for i, a in animaux do
-		carte(a, if a.dansEnclos then 1 + i else 1000 + i)
-	end
+	EcranAnimaux.cartesDe(liste, animaux, creerCarte, majCarte)
 	majCompteurs()
 end
 
@@ -355,8 +497,7 @@ function EcranAnimaux.demarrer()
 
 	player:GetAttributeChangedSignal("PlacesEnclos"):Connect(majCompteurs)
 	player:GetAttributeChangedSignal("AnimauxEnclos"):Connect(majCompteurs)
-	SacADos.surChangement(depuisServeur)
-	depuisServeur()
+	EcranAnimaux.suivre(gui, depuisServeur)
 end
 
 return EcranAnimaux

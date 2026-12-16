@@ -17,7 +17,6 @@ local Config = Shared:WaitForChild("Config")
 local AnimauxConfig = require(Config:WaitForChild("Animaux"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
-local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local EcranAnimaux = require(script.Parent.EcranAnimaux)
@@ -39,12 +38,13 @@ local function prix(a: EcranAnimaux.Animal): number
 	return a.prix or a.revenu * AnimauxConfig.VENTE
 end
 
-local function carte(a: EcranAnimaux.Animal, ordre: number)
+local function creerCarte(_a: EcranAnimaux.Animal): Frame
+	return cadre.ModeleCarte:Clone()
+end
+
+local function majCarte(c: Frame, a: EcranAnimaux.Animal, i: number)
 	local modele = cadre.ModeleCarte
-	local c = modele:Clone()
-	c.Name = "Carte"
-	c.LayoutOrder = ordre
-	c.Visible = true
+	c.LayoutOrder = if a.dansEnclos then i else 1000 + i
 	EcranAnimaux.teinter(c, a.couleur)
 	c.Nom.Text = a.nom
 	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
@@ -54,15 +54,6 @@ local function carte(a: EcranAnimaux.Animal, ordre: number)
 	c.Prix.Text = "$" .. Nombres.abreger(prix(a))
 	c:SetAttribute("DansEnclos", a.dansEnclos)
 	EcranAnimaux.brancherVente(c, a)
-	local source = a.source
-	if source then
-		local m = Habillage.creer(source.espece, source.mutation, source.taille)
-		local vue = c.Vignette:FindFirstChild("Vue")
-		if m and vue and vue:IsA("ViewportFrame") then
-			Interface.vue(vue, m, 0.9)
-		end
-	end
-	c.Parent = liste
 end
 
 -- Titre de la partie « enclos » : créé sur le modèle de TitreSac s'il manque à l'écran de Studio
@@ -89,21 +80,15 @@ function EcranVente.remplir(tous: { EcranAnimaux.Animal })
 	table.sort(animaux, function(x, y)
 		return x.revenu > y.revenu
 	end)
-	for _, c in liste:GetChildren() do
-		if c.Name == "Carte" then
-			c:Destroy()
-		end
-	end
+	EcranAnimaux.cartesDe(liste, animaux, creerCarte, majCarte)
 	local total = 0
 	local enclos, sac = 0, 0
 	aVendre = 0
-	for i, a in animaux do
+	for _, a in animaux do
 		if a.dansEnclos then
 			enclos += 1
-			carte(a, i)
 		else
 			sac += 1
-			carte(a, 1000 + i)
 		end
 		if not a.garde then
 			total += prix(a)
@@ -141,8 +126,7 @@ function EcranVente.demarrer()
 	cadre = groupe:WaitForChild("FenetreJackpot") :: Frame
 	cadre:WaitForChild("ModeleCarte")
 	liste = cadre:WaitForChild("Liste") :: ScrollingFrame
-	EcranVente.remplir(EcranAnimaux.cartes())
-	SacADos.surChangement(function()
+	EcranAnimaux.suivre(gui, function()
 		EcranVente.remplir(EcranAnimaux.cartes())
 	end)
 	cadre.Valeur.Titre.Text = Textes.VENTE_VALEUR
