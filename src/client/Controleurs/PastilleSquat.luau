@@ -15,11 +15,14 @@ local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
-local BORD = Color3.fromHex("111111")
+-- Style de la maquette « 4 · Squat » de la planche Jackpot (T-502) : police et contours Jackpot, badge rond de la
+-- série (« SÉRIE N » orange au-dessus, temps restant en or dessous)
+local POLICE = Style.POLICE
+local BORD = Style.ENCRE
 local BLANC = Color3.new(1, 1, 1)
 local BLEU = { Color3.fromHex("7CEBFF"), Color3.fromHex("27B4FF"), Color3.fromHex("1677F0") } -- comme la barre
 local FEU = { Color3.fromHex("FFE066"), Color3.fromHex("FF8A1F"), Color3.fromHex("E8341C") }
@@ -98,48 +101,56 @@ function PastilleSquat.demarrer()
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}, player:WaitForChild("PlayerGui"))
 
-	-- Badge du boost, à droite de la barre du squat (même groupe que HudSquat : 430 × 38 en bas au centre)
+	-- Badge du boost, à droite de la barre du squat (même groupe que HudSquat : 440 × 32 en bas au centre)
 	local groupe = nouveau("Frame", {
 		Name = "Groupe",
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -8),
-		Size = UDim2.fromOffset(430, 38),
+		Position = UDim2.new(0.5, 0, 1, -14),
+		Size = UDim2.fromOffset(440, 32),
 		BackgroundTransparency = 1,
 	}, gui)
 	Interface.suivreEchelle(nouveau("UIScale", { Name = "Echelle" }, groupe))
 	local badge = nouveau("Frame", {
 		Name = "Boost",
-		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(1, 10, 0.5, 0),
-		Size = UDim2.fromOffset(120, 38),
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.new(1, 16, 1, -10),
+		Size = UDim2.fromOffset(62, 62),
 		BackgroundColor3 = BLANC,
 		Visible = false,
 	}, groupe)
 	nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, badge)
-	nouveau("UIStroke", { Color = BORD, Thickness = 2.5 }, badge)
+	nouveau("UIStroke", { Color = BORD, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, badge)
+	local lisereBadge = nouveau("Frame", {
+		Name = "Lisere",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.new(1, -4, 1, -4),
+		BackgroundTransparency = 1,
+	}, badge)
+	nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, lisereBadge)
+	nouveau("UIStroke", { Color = Style.OR, Thickness = 2 }, lisereBadge)
 	local degradeBadge = degrade(BLEU, badge)
-	local lblBoost = texte("Texte", 20, { Size = UDim2.new(1, 0, 1, -8), Text = "x2" }, badge)
+	local lblBoost = texte("Texte", 20, { Size = UDim2.fromScale(1, 1), Text = "x2" }, badge)
 	local piste = nouveau("Frame", {
 		Name = "Temps",
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -5),
-		Size = UDim2.new(1, -24, 0, 4),
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 1, 5),
+		Size = UDim2.new(1, 0, 0, 8),
 		BackgroundColor3 = BORD,
-		BackgroundTransparency = 0.5,
 		BorderSizePixel = 0,
 	}, badge)
 	nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, piste)
 	local reste = nouveau("Frame", {
 		Name = "Reste",
 		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = BLANC,
+		BackgroundColor3 = Style.OR,
 		BorderSizePixel = 0,
 	}, piste)
 	nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, reste)
-	local lblSerie = texte("Serie", 15, {
+	local lblSerie = texte("Serie", 13, {
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 0, -2),
-		Size = UDim2.new(1, 20, 0, 18),
+		Size = UDim2.new(1, 40, 0, 16),
 		Text = "",
 	}, badge)
 
@@ -157,8 +168,10 @@ function PastilleSquat.demarrer()
 		degradeBadge:Destroy()
 		degradeBadge = degrade(if enFeu then FEU else BLEU, badge)
 		lblBoost.Text = string.format(Textes.PASTILLE_BADGE, (string.gsub(tostring(vitesse), "%.", ",")))
-		lblSerie.Text = if enFeu then Textes.PASTILLE_FEU else string.format(Textes.PASTILLE_SERIE, serie)
-		lblSerie.TextColor3 = if enFeu then FEU[2] else BLANC
+		lblSerie.Text = if enFeu
+			then Textes.PASTILLE_FEU
+			else Style.majuscules(string.format(Textes.PASTILLE_SERIE, serie))
+		lblSerie.TextColor3 = if enFeu then FEU[2] else Color3.fromHex("FF8A1F")
 		-- Le boost repart de zéro à chaque pastille touchée : la jauge de temps se remplit et se vide en BOOST_DUREE
 		if tempsBoost then
 			tempsBoost:Cancel()

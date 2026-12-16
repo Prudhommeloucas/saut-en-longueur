@@ -4,6 +4,8 @@
 -- Monde : charge (anneau, étincelles, cubes qui lévitent), onde de choc, cubes projetés, poussière, courants d'air.
 -- Sons : charge, impulsion, souffle, vent en boucle qui suit la vitesse.
 -- Tout ce qui est créé ici est local et retiré par CinemaSaut.toutArreter.
+-- Style de la maquette « 3 · Vol » de la planche Jackpot (T-502) : police et contours Jackpot, distance dorée qui bat
+-- sous une étiquette « DISTANCE », bannière de zone au dégradé de la zone, liseré doré, « ZONE N » en or.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -15,13 +17,13 @@ local Debris = game:GetService("Debris")
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local Sons = require(Config:WaitForChild("Sons"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 
 local HAUT = Vector3.yAxis
-local OR = Color3.fromRGB(255, 205, 80)
+local OR = Style.OR
 local BLANC = Color3.new(1, 1, 1)
-local POLICE = Enum.Font.FredokaOne
 local NB_LIGNES = 30
 
 local CinemaSaut = {}
@@ -35,6 +37,8 @@ local compteur: TextLabel
 local sousTitre: TextLabel
 local banniere: Frame
 local banniereTexte: TextLabel
+local banniereDegrade: UIGradient
+local etiquette: Frame
 local viseur: Frame
 local boostTexte: TextLabel
 local consigne: TextLabel
@@ -96,14 +100,15 @@ end
 local function texte(parent: Instance, taille: number): TextLabel
 	local t = Instance.new("TextLabel")
 	t.BackgroundTransparency = 1
-	t.Font = POLICE
+	t.FontFace = Style.POLICE
 	t.TextSize = taille
 	t.TextColor3 = BLANC
 	t.AnchorPoint = Vector2.new(0.5, 0.5)
 	t.Size = UDim2.fromOffset(600, taille + 10)
 	local trait = Instance.new("UIStroke")
-	trait.Thickness = math.max(2, taille / 14)
-	trait.Color = Color3.fromRGB(20, 20, 30)
+	trait.Thickness = math.max(2, taille / 11)
+	trait.Color = Style.ENCRE
+	trait.LineJoinMode = Enum.LineJoinMode.Round
 	trait.Parent = t
 	t.Parent = parent
 	return t
@@ -175,7 +180,42 @@ local function construire()
 	compteur = texte(textes, 44)
 	compteur.Name = "Compteur"
 	compteur.Position = UDim2.fromOffset(422, 70)
+	compteur.TextColor3 = OR
 	compteur.ZIndex = 6
+	-- la distance bat doucement pendant le vol (UIScale, pour ne pas gêner le rebond qui joue sur TextSize)
+	local battement = Instance.new("UIScale")
+	battement.Name = "Battement"
+	battement.Parent = compteur
+	TweenService:Create(
+		battement,
+		TweenInfo.new(0.3, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+		{ Scale = 1.08 }
+	):Play()
+	-- étiquette « DISTANCE » au-dessus du compteur
+	etiquette = Style.nouveau("Frame", {
+		Name = "Etiquette",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromOffset(422, 46),
+		Size = UDim2.fromOffset(0, 16),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundColor3 = Style.ENCRE,
+		BackgroundTransparency = 0.4,
+		Visible = false,
+		ZIndex = 6,
+	}, textes)
+	Style.coins(etiquette, 8)
+	Style.nouveau("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, etiquette)
+	Style.nouveau("TextLabel", {
+		Name = "Texte",
+		Size = UDim2.fromScale(0, 1),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundTransparency = 1,
+		FontFace = Style.POLICE,
+		TextColor3 = BLANC,
+		TextSize = 11,
+		Text = "DISTANCE",
+		ZIndex = 6,
+	}, etiquette)
 	sousTitre = texte(textes, 26)
 	sousTitre.Name = "SousTitre"
 	sousTitre.Position = UDim2.fromOffset(422, 108)
@@ -187,22 +227,30 @@ local function construire()
 	banniere.Name = "Banniere"
 	banniere.AnchorPoint = Vector2.new(0.5, 0.5)
 	banniere.Position = UDim2.fromOffset(422, 300)
-	banniere.Size = UDim2.fromOffset(300, 40)
-	banniere.BackgroundColor3 = OR
+	banniere.Size = UDim2.fromOffset(360, 54)
+	banniere.BackgroundColor3 = BLANC
 	banniere.Visible = false
 	banniere.ZIndex = 6
 	banniere.Parent = textes
-	local coin = Instance.new("UICorner")
-	coin.CornerRadius = UDim.new(0.5, 0)
-	coin.Parent = banniere
-	local bord = Instance.new("UIStroke")
-	bord.Thickness = 3
-	bord.Color = Color3.fromRGB(20, 20, 30)
-	bord.Parent = banniere
-	banniereTexte = texte(banniere, 26)
+	Style.coins(banniere, 14)
+	Style.contour(banniere, Style.ENCRE, 3)
+	banniereDegrade = Style.degrade(banniere, Style.COULEURS.bleu)
+	local lisere = Style.nouveau("Frame", {
+		Name = "Lisere",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.new(1, -4, 1, -4),
+		BackgroundTransparency = 1,
+		ZIndex = 7,
+	}, banniere)
+	Style.coins(lisere, 12)
+	Style.nouveau("UIStroke", { Color = OR, Thickness = 2 }, lisere)
+	Style.reflet(banniere, 0.5, 0.4)
+	banniereTexte = texte(banniere, 32)
 	banniereTexte.Position = UDim2.fromScale(0.5, 0.5)
 	banniereTexte.Size = UDim2.fromScale(1, 1)
-	banniereTexte.ZIndex = 7
+	banniereTexte.RichText = true
+	banniereTexte.ZIndex = 8
 
 	-- Anneaux du vol (D-40) : « BOOST ! » au passage d'un anneau, consigne au décollage
 	boostTexte = texte(textes, 58)
@@ -309,6 +357,7 @@ end
 -- Compteur de distance en haut de l'écran (nil : le cacher)
 function CinemaSaut.compteur(valeur: string?)
 	compteur.Visible = valeur ~= nil
+	etiquette.Visible = valeur ~= nil
 	if valeur then
 		compteur.Text = valeur
 	end
@@ -322,6 +371,7 @@ end
 
 -- Résultat à l'atterrissage : le compteur grossit, en or, avec la sous-zone dessous
 function CinemaSaut.resultat(valeur: string, sous: string?, teinte: Color3?)
+	etiquette.Visible = false
 	compteur.Visible = true
 	compteur.Text = valeur
 	compteur.TextColor3 = OR
@@ -356,13 +406,15 @@ local numeroBanniere = 0
 function CinemaSaut.banniere(titre: string, teinte: Color3)
 	numeroBanniere += 1
 	local n = numeroBanniere
-	banniereTexte.Text = titre
-	banniere.BackgroundColor3 = teinte
-	banniere.Size = UDim2.fromOffset(math.max(260, #titre * 17), 40)
+	-- « ZONE 2 · DÉSERT » : « ZONE 2 » petit et doré, le nom en grand et en blanc
+	local avant, apres = string.match(titre, "^(.-)%s*·%s*(.+)$")
+	banniereTexte.Text = if avant then '<font size="18" color="#FFC21A">' .. avant .. "</font>  " .. apres else titre
+	banniereDegrade.Color = Style.sequence({ teinte:Lerp(BLANC, 0.35), teinte, teinte:Lerp(Color3.new(), 0.3) })
+	banniere.Size = UDim2.fromOffset(math.max(320, #titre * 16), 54)
 	banniere.Position = UDim2.fromOffset(-300, 300)
-	banniere.Rotation = -4
+	banniere.Rotation = -8
 	banniere.Visible = true
-	tween(banniere, 0.35, { Position = UDim2.fromOffset(422, 300), Rotation = 0 }, Enum.EasingStyle.Back)
+	tween(banniere, 0.35, { Position = UDim2.fromOffset(422, 300), Rotation = -3 }, Enum.EasingStyle.Back)
 	task.delay(1.3, function()
 		if n == numeroBanniere then
 			tween(banniere, 0.3, { Position = UDim2.fromOffset(1150, 300), Rotation = 4 }, nil, Enum.EasingDirection.In)
@@ -836,7 +888,7 @@ function CinemaSaut.toutArreter()
 	bandeBas.Position = UDim2.fromScale(0, 1)
 	flashCadre.BackgroundTransparency = 1
 	compteur.Visible = false
-	compteur.TextColor3 = BLANC
+	compteur.TextColor3 = OR
 	compteur.TextSize = 44
 	compteur.Position = UDim2.fromOffset(422, 70)
 	sousTitre.Visible = false

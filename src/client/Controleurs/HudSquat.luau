@@ -13,14 +13,16 @@ local SquatConfig = require(Shared:WaitForChild("Config"):WaitForChild("Squat"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local PoseSquat = require(script.Parent:WaitForChild("PoseSquat"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 
-local BAS = UDim2.new(0.5, 0, 1, -8) -- position du groupe (plan)
+local BAS = UDim2.new(0.5, 0, 1, -14) -- position du groupe (plan)
 local CACHE = UDim2.new(0.5, 0, 1, 80) -- sous le bord de l'écran
-local ROUGE = Color3.fromHex("FF5A5F") -- couleur de la puissance dans le HUD
-local OR = Color3.fromHex("FFC83D")
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
+-- Style de la maquette « 4 · Squat » de la planche Jackpot (T-502) : « NIVEAU N ! » doré, « +1 PUISSANCE » vert
+local VERT = Style.ARGENT
+local OR = Style.OR
+local POLICE = Style.POLICE
 
 local function tween(objet: Instance, duree: number, style: Enum.EasingStyle, props): Tween
 	local t = TweenService:Create(objet, TweenInfo.new(duree, style, Enum.EasingDirection.Out), props)
@@ -44,7 +46,7 @@ local function finDeNiveau(groupe: Frame, barre: Frame, lblNiveau: TextLabel, ni
 	tween(eclat, 0.45, Enum.EasingStyle.Quad, { BackgroundTransparency = 1 }).Completed:Once(function()
 		eclat:Destroy()
 	end)
-	for i, ligne in { { "Niveau " .. Nombres.abreger(niveau) .. " !", OR, 26 }, { "+1 Puissance", ROUGE, 20 } } do
+	for i, ligne in { { "NIVEAU " .. Nombres.abreger(niveau) .. " !", OR, 26 }, { "+1 PUISSANCE", VERT, 16 } } do
 		local t = Instance.new("TextLabel")
 		t.Name = "Envol"
 		t.AnchorPoint = Vector2.new(0.5, 1)
@@ -57,7 +59,7 @@ local function finDeNiveau(groupe: Frame, barre: Frame, lblNiveau: TextLabel, ni
 		t.TextSize = ligne[3]
 		t.ZIndex = 7
 		local contour = Instance.new("UIStroke")
-		contour.Color = Color3.fromHex("111111")
+		contour.Color = Style.ENCRE
 		contour.Thickness = 2.5
 		contour.Parent = t
 		local echelle = Instance.new("UIScale")
@@ -99,7 +101,7 @@ function HudSquat.demarrer()
 		local niveau = player:GetAttribute("NiveauSquat") or 1
 		local sueur = player:GetAttribute("Sueur") or 0
 		local besoin = SquatConfig.sueurNiveau(niveau)
-		lblNiveau.Text = "Niveau " .. Nombres.abreger(niveau)
+		lblNiveau.Text = "NIVEAU " .. Nombres.abreger(niveau)
 		lblSueur.Text = Nombres.abreger(math.floor(sueur)) .. " / " .. Nombres.abreger(math.ceil(besoin))
 		cible = math.clamp(sueur / besoin, 0, 1)
 		local gagne = niveauAffiche ~= nil and niveau > niveauAffiche
