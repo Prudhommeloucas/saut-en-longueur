@@ -58,6 +58,42 @@ local function jouerSon(support: BasePart, id: string, volume: number)
 	son:Play()
 end
 
+-- Fait charger chez le joueur le couloir devant lui pendant la charge et le vol, puis l'atterrissage : le vol va
+-- plus vite que le streaming, qui figeait le jeu (« PauseOutsideLoadedArea ») le temps de charger les sous-zones
+local function chargerDevant(
+	player: Player,
+	char: Model,
+	e: Vol,
+	depart: Vector3,
+	arrivees: { Vector3 },
+	distance: number
+)
+	local loin = arrivees[#arrivees]
+	local direction = Vector3.new(loin.X - depart.X, 0, loin.Z - depart.Z)
+	if direction.Magnitude < 1 then
+		return
+	end
+	local longueur = direction.Magnitude
+	direction = direction.Unit
+	local vitesse = distance / SautConfig.dureeVol(distance)
+	local avance = math.max(vitesse * SautConfig.CHARGEMENT_AVANCE, SautConfig.CHARGEMENT_AVANCE_MIN)
+	local function demander(point: Vector3)
+		pcall(player.RequestStreamAroundAsync, player, point, 1)
+	end
+	task.spawn(function()
+		demander(depart + direction * math.min(avance, longueur))
+		demander(arrivees[1])
+		while enSaut[player] == e and not e.atterri and player.Parent do
+			local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if root then
+				local fait = math.clamp((root.Position - depart):Dot(direction) + avance, 0, longueur + 200)
+				demander(depart + direction * fait)
+			end
+			task.wait(SautConfig.CHARGEMENT_PAS)
+		end
+	end)
+end
+
 local function surLancer(player: Player)
 	if enSaut[player] or not Donnees.estCharge(player) then
 		return
@@ -98,6 +134,7 @@ local function surLancer(player: Player)
 		table.insert(arrivees, Map.atterrissage(SautConfig.distanceAvecAnneaux(distance, n)) or arrivee)
 	end
 	Remotes.SautDepart:FireClient(player, arrivee, distance, anneaux, arrivees)
+	chargerDevant(player, char, e, aire.Position, arrivees, distance)
 
 	task.spawn(function()
 		task.wait(charge)
@@ -190,12 +227,34 @@ local function surChoix(player: Player, valeur: unknown)
 	)
 end
 
+-- Envoie au joueur le couloir pas à pas, jusqu'à son atterrissage le plus loin possible (Config/Saut, PRECHARGE_*) :
+-- chargé peu à peu au spawn plutôt que d'un coup pendant le vol
+local function prechargerCouloir(player: Player)
+	local fait = 0 -- distance depuis l'aire jusqu'où le couloir a été demandé
+	while player.Parent do
+		local aire = Map.premier("AireSaut") :: BasePart?
+		if aire and player.Character and not enSaut[player] and Donnees.estCharge(player) then
+			local cible = SautConfig.distanceAvecAnneaux(Saut.distanceDe(player), SautConfig.ANNEAUX_MAX)
+				+ SautConfig.PRECHARGE_MARGE
+			if fait < cible then
+				fait = math.min(fait + SautConfig.PRECHARGE_PAS, cible)
+				local x = aire.Position.X + aire.Size.X / 2 + fait
+				pcall(player.RequestStreamAroundAsync, player, Vector3.new(x, aire.Position.Y, aire.Position.Z), 2)
+				task.wait(SautConfig.PRECHARGE_PAUSE)
+				continue
+			end
+		end
+		task.wait(1)
+	end
+end
+
 local function surJoueur(player: Player)
 	local function majMax()
 		player:SetAttribute("PuissanceMax", puissanceMax(player))
 	end
 	majMax()
 	player:GetAttributeChangedSignal("NiveauSquat"):Connect(majMax)
+	task.spawn(prechargerCouloir, player)
 end
 
 -- Surveillance du couloir : un joueur au-delà de la ligne de départ sans être en saut (tombé à pied, apparu là,

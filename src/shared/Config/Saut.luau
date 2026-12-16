@@ -57,6 +57,19 @@ Saut.CUBES_IMPACT = 22 -- cubes du sol projetés à l'atterrissage (au plus, sel
 Saut.FONDU = 0.4 -- s du fondu au noir, puis autant pour revenir
 Saut.ATTENTE_CAPTURE = 2 -- s au plus où le joueur attend en plus le tirage de l'animal, fait par le serveur à l'atterrissage
 Saut.MARGE_SERVEUR = 3 -- s après la fin prévue : si le joueur n'est pas revenu, le serveur le ramène
+-- Chargement du couloir devant le joueur pendant le vol (streaming) : sans lui, le vol va plus vite que le chargement
+-- et le jeu se fige le temps que les sous-zones arrivent. Le serveur demande la zone située AVANCE secondes de vol
+-- devant le joueur (et au moins AVANCE_MIN studs), toutes les PAS secondes, puis celle de l'atterrissage.
+Saut.CHARGEMENT_AVANCE = 1.2
+Saut.CHARGEMENT_AVANCE_MIN = 400
+Saut.CHARGEMENT_PAS = 0.2
+-- Préchargement du couloir (streaming) : tant que le joueur n'est pas en vol, le serveur lui envoie le couloir pas à
+-- pas (PRECHARGE_PAS studs, une demande toutes les PRECHARGE_PAUSE s) jusqu'à son atterrissage le plus loin possible
+-- (tous les anneaux) plus PRECHARGE_MARGE. Avec Workspace.StreamOutBehavior = LowMemory, le joueur le garde : le vol
+-- ne reçoit plus d'un coup des milliers de pièces (ce qui figeait l'image).
+Saut.PRECHARGE_PAS = 100
+Saut.PRECHARGE_PAUSE = 0.15
+Saut.PRECHARGE_MARGE = 600
 Saut.SURVEILLANCE_COULOIR = 1 -- s entre deux contrôles : un joueur dans le couloir hors d'un saut est ramené au spawn
 Saut.MARGE_AIRE = 6 -- studs autour de l'aire de saut où le serveur accepte un lancer
 

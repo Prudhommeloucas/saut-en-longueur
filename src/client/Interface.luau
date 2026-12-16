@@ -15,7 +15,7 @@ local player = Players.LocalPlayer
 local Interface = {}
 
 local menus = {} -- ScreenGui de menu ouverts par Interface.ouvrir
-local echelles = {} -- UIScale à tenir à jour
+local echelles: { [UIScale]: number } = {} -- UIScale à tenir à jour, avec leur facteur
 local echelleActuelle = 1 -- échelle actuelle des écrans
 local ouvert: ScreenGui? = nil -- menu ouvert
 local enFermeture: { [ScreenGui]: {} } = {} -- menus en train de se refermer (jeton de l'animation)
@@ -41,14 +41,15 @@ local function majEchelles()
 	end
 	local taille = camera.ViewportSize
 	echelleActuelle = math.clamp(math.min(taille.X / LARGEUR, taille.Y / HAUTEUR), 0.5, ECHELLE_MAX)
-	for _, e in echelles do
-		e.Scale = echelleActuelle
+	for e, facteur in echelles do
+		e.Scale = echelleActuelle * facteur
 	end
 end
 
--- Inscrit un UIScale (« Echelle ») pour qu'il suive la taille de l'écran
-function Interface.suivreEchelle(echelle: UIScale)
-	table.insert(echelles, echelle)
+-- Inscrit un UIScale (« Echelle ») pour qu'il suive la taille de l'écran (facteur : plus petit ou plus grand que
+-- la taille de conception, 1 par défaut)
+function Interface.suivreEchelle(echelle: UIScale, facteur: number?)
+	echelles[echelle] = facteur or 1
 	majEchelles()
 end
 
@@ -211,6 +212,11 @@ local function echelleDe(ecran: ScreenGui): UIScale?
 	return ecran:FindFirstChild("Echelle", true) :: UIScale?
 end
 
+-- Taille normale d'un UIScale suivi : l'échelle de l'écran fois son facteur
+local function pleine(e: UIScale): number
+	return echelleActuelle * (echelles[e] or 1)
+end
+
 -- Ouvre un écran de menu et ferme les autres ; cible : élément sélectionné à la manette ; source : bouton du HUD
 -- qui l'ouvre (il reste en place quand le reste du HUD glisse au bord)
 function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?, source: GuiObject?)
@@ -228,8 +234,8 @@ function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?, source: GuiObject
 	ecran.Enabled = true
 	local e = echelleDe(ecran)
 	if e then
-		e.Scale = echelleActuelle * 0.6
-		tween(e, 0.35, BACK, OUT, { Scale = echelleActuelle })
+		e.Scale = pleine(e) * 0.6
+		tween(e, 0.35, BACK, OUT, { Scale = pleine(e) })
 	end
 	Audio.ui("Ouvrir")
 	glisser(source)
@@ -264,12 +270,12 @@ function Interface.fermer(ecran: ScreenGui)
 			enFermeture[ecran] = nil
 			ecran.Enabled = false
 			if e then
-				e.Scale = echelleActuelle
+				e.Scale = pleine(e)
 			end
 		end
 	end
 	if e then
-		tween(e, 0.15, BACK, IN, { Scale = echelleActuelle * 0.6 }).Completed:Connect(fin)
+		tween(e, 0.15, BACK, IN, { Scale = pleine(e) * 0.6 }).Completed:Connect(fin)
 	else
 		fin()
 	end

@@ -19,6 +19,8 @@ local Textes = require(Config:WaitForChild("Textes"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
+local TAILLE_ECRAN = 0.85 -- part de la taille de conception : la fenêtre (800 × 370) remplissait presque l'écran
+
 local CASES = 8
 local CASE_VIDE = Color3.fromHex("0B1638")
 local BORD_VIDE = Color3.fromHex("2A3A6A")
@@ -209,7 +211,7 @@ end
 function EcranIndex.demarrer()
 	gui = Interface.ecran("EcranIndex")
 	local groupe = gui:WaitForChild("Groupe")
-	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
+	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale, TAILLE_ECRAN)
 	cadre = groupe:WaitForChild("FenetreJackpot") :: Frame
 	cadre:WaitForChild("ModeleZone")
 	for _, m in ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animaux"):GetChildren() do

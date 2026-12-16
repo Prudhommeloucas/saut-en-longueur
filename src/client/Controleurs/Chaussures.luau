@@ -44,6 +44,9 @@ type Carte = {
 	cadre: Frame,
 	vue: ViewportFrame,
 	modele: Model?,
+	camera: Camera?,
+	centre: Vector3?,
+	recul: Vector3?,
 	bouton: ImageButton,
 	degrade: UIGradient,
 	libelle: TextLabel,
@@ -175,8 +178,13 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 	}, cadre)
 	local source = modeles:FindFirstChild(paire.id)
 	local modele = if source and source:IsA("Model") then source:Clone() else nil
+	-- La caméra tourne autour du modèle immobile : bouger la caméra d'un ViewportFrame est bien plus fluide
+	-- que bouger ses pièces (le moteur ne refait pas le rendu des pièces déplacées à chaque image)
+	local camera, centre, recul
 	if modele then
-		Interface.vue(vue, modele, 0.95)
+		camera = Interface.vue(vue, modele, 0.95)
+		centre = modele:GetBoundingBox().Position
+		recul = camera.CFrame.Position - centre
 	end
 
 	texte("Nom", BLANC, 14, {
@@ -236,6 +244,9 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 		cadre = cadre,
 		vue = vue,
 		modele = modele,
+		camera = camera,
+		centre = centre,
+		recul = recul,
 		bouton = b,
 		degrade = degrade,
 		libelle = libelle,
@@ -645,8 +656,10 @@ function Controleur.demarrer()
 		local flotte = -2 + 2 * math.cos(t * math.pi) -- 4 points en 2 s, comme la planche
 		for _, carte in cartes do
 			if carte.page == page then
-				if carte.modele then
-					carte.modele:PivotTo(CFrame.Angles(0, angle, 0))
+				if carte.camera then
+					local centre = carte.centre :: Vector3
+					carte.camera.CFrame =
+						CFrame.lookAt(centre + CFrame.Angles(0, -angle, 0) * (carte.recul :: Vector3), centre)
 				end
 				carte.vue.Position = UDim2.fromOffset(8, 6 + flotte)
 			end
