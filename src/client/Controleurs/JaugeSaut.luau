@@ -108,6 +108,17 @@ local function construire()
 	}, barre)
 	nouveau("UICorner", { CornerRadius = UDim.new(1, 0) }, brillant)
 	nouveau("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.45, 1) }, brillant)
+	-- Quatre traits noirs en travers de la jauge, comme la première jauge (retour de Mathieu, 2026-12-16)
+	for i = 1, 4 do
+		nouveau("Frame", {
+			Name = "Barre",
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.fromScale(0, i / 5),
+			Size = UDim2.new(1, 0, 0, 4),
+			BackgroundColor3 = Color3.new(0, 0, 0),
+			BorderSizePixel = 0,
+		}, barre)
+	end
 	-- Zone « Parfait » en haut, sous un trait pointillé
 	local pointilles = nouveau("Frame", {
 		Name = "Parfait",

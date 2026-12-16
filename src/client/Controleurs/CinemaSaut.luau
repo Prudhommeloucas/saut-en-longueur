@@ -41,6 +41,7 @@ local banniereDegrade: UIGradient
 local etiquette: Frame
 local viseur: Frame
 local boostTexte: TextLabel
+local BOOST_DEPART = UDim2.fromOffset(690, 170) -- « BOOST ! » à droite du joueur (points de la maquette, 844 × 390)
 local consigne: TextLabel
 
 local intensiteLignes = 0
@@ -255,7 +256,7 @@ local function construire()
 	-- Anneaux du vol (D-40) : « BOOST ! » au passage d'un anneau, consigne au décollage
 	boostTexte = texte(textes, 58)
 	boostTexte.Name = "Boost"
-	boostTexte.Position = UDim2.fromOffset(422, 175)
+	boostTexte.Position = BOOST_DEPART
 	boostTexte.Visible = false
 	boostTexte.ZIndex = 7
 	consigne = texte(textes, 28)
@@ -432,7 +433,8 @@ function CinemaSaut.viseur(position: Vector2?, teinte: Color3?)
 	end
 end
 
--- « BOOST ! » qui jaillit, grossit puis s'envole en s'effaçant ; force de 1 (premier anneau) à plus (série)
+-- « BOOST ! » qui jaillit, grossit puis s'envole en s'effaçant ; force de 1 (premier anneau) à plus (série).
+-- À droite, plus petit : au milieu de l'écran, il cachait le joueur et les anneaux (retour de Mathieu, 2026-12-16).
 local numeroBoost = 0
 function CinemaSaut.boost(titre: string, teinte: Color3, force: number)
 	numeroBoost += 1
@@ -440,7 +442,7 @@ function CinemaSaut.boost(titre: string, teinte: Color3, force: number)
 	boostTexte.Text = titre
 	boostTexte.TextColor3 = teinte:Lerp(BLANC, 0.25)
 	boostTexte.TextTransparency = 0
-	boostTexte.Position = UDim2.fromOffset(422, 185)
+	boostTexte.Position = BOOST_DEPART
 	boostTexte.Rotation = (math.random() - 0.5) * 16
 	boostTexte.TextSize = 20
 	boostTexte.Visible = true
@@ -448,12 +450,12 @@ function CinemaSaut.boost(titre: string, teinte: Color3, force: number)
 	if trait then
 		trait.Transparency = 0
 	end
-	tween(boostTexte, 0.3, { TextSize = 58 + 10 * math.min(force - 1, 4), Rotation = 0 }, Enum.EasingStyle.Back)
+	tween(boostTexte, 0.3, { TextSize = 34 + 5 * math.min(force - 1, 4), Rotation = 0 }, Enum.EasingStyle.Back)
 	task.delay(0.55, function()
 		if n ~= numeroBoost then
 			return
 		end
-		tween(boostTexte, 0.4, { Position = UDim2.fromOffset(422, 135), TextTransparency = 1 })
+		tween(boostTexte, 0.4, { Position = BOOST_DEPART - UDim2.fromOffset(0, 40), TextTransparency = 1 })
 		if trait then
 			tween(trait, 0.4, { Transparency = 1 })
 		end
