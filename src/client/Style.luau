@@ -20,17 +20,29 @@ Style.OR = hex("FFC21A")
 Style.ARGENT = hex("5EF08E") -- chiffres d'argent
 Style.GRIS_TEXTE = hex("C9D3EA")
 
--- Dégradés « bonbon » : clair en haut, foncé en bas
+-- Dégradés « bonbon » de la planche Jackpot : clair en haut, franc à 55 %, foncé en bas
 Style.COULEURS = {
-	vert = { hex("5EF08E"), hex("1FB65A") },
-	or_ = { hex("FFE07A"), hex("FFB020") },
-	bleu = { hex("6AA8FF"), hex("2E7CF6") },
-	rose = { hex("FF7A93"), hex("FF3B5C") },
-	violet = { hex("C08BFF"), hex("8B4DF0") },
-	orange = { hex("FFB35C"), hex("FF8A1F") },
-	gris = { hex("8C96AC"), hex("566079") },
-	blanc = { hex("FFFFFF"), hex("DDE3F0") },
+	vert = { hex("6BE89A"), hex("1FB65A"), hex("128A42") },
+	or_ = { hex("FFE58A"), hex("FFC21A"), hex("E59A00") },
+	bleu = { hex("6AA8FF"), hex("2E7CF6"), hex("1A55C2") },
+	rose = { hex("FF8FA2"), hex("FF3B5C"), hex("D61F44") },
+	violet = { hex("C08BFF"), hex("8B4DF0"), hex("6427C9") },
+	orange = { hex("FFB36B"), hex("FF8A1F"), hex("E0650A") },
+	gris = { hex("B8C0D0"), hex("8590A6"), hex("667086") },
+	blanc = { hex("FFFFFF"), hex("EEF1F8"), hex("DDE3F0") },
 }
+
+-- Suite de couleurs d'un dégradé : deux teintes (haut, bas) ou trois (haut, 55 %, bas)
+function Style.sequence(couleurs: { Color3 }): ColorSequence
+	if #couleurs >= 3 then
+		return ColorSequence.new({
+			ColorSequenceKeypoint.new(0, couleurs[1]),
+			ColorSequenceKeypoint.new(0.55, couleurs[2]),
+			ColorSequenceKeypoint.new(1, couleurs[3]),
+		})
+	end
+	return ColorSequence.new(couleurs[1], couleurs[2])
+end
 
 -- Majuscules, lettres accentuées comprises (string.upper ne les change pas)
 local ACCENTS = {
@@ -87,7 +99,7 @@ function Style.degrade(o: GuiObject, couleurs: { Color3 }): UIGradient
 	if not g then
 		g = nouveau("UIGradient", { Rotation = 90 }, o)
 	end
-	g.Color = ColorSequence.new(couleurs[1], couleurs[2]);
+	g.Color = Style.sequence(couleurs);
 	(g :: UIGradient).Rotation = 90
 	return g :: UIGradient
 end
@@ -209,6 +221,76 @@ function Style.fermer(parent: Instance): ImageButton
 	return b
 end
 
+-- Lueur qui pulse autour d'un bouton (« luit » de la planche : halo vert de 18 px, cycle de 1,6 s). Un cadre
+-- « Luisance » derrière l'objet, à sa place, dont le contour s'épaissit et s'éclaire ; il suit sa visibilité.
+local luisances: { [UIStroke]: boolean } = {}
+local boucleLueur = false
+function Style.luire(o: GuiObject, couleur: Color3?)
+	local f = nouveau("Frame", {
+		Name = "Luisance",
+		AnchorPoint = o.AnchorPoint,
+		Position = o.Position,
+		Size = o.Size,
+		BackgroundTransparency = 1,
+		ZIndex = math.max(o.ZIndex - 1, 1),
+		Visible = o.Visible,
+	}, o.Parent)
+	local coin = o:FindFirstChildOfClass("UICorner")
+	if coin then
+		coin:Clone().Parent = f
+	end
+	local trait = nouveau("UIStroke", {
+		Color = couleur or Style.ARGENT,
+		Thickness = 2,
+		Transparency = 1,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, f)
+	o:GetPropertyChangedSignal("Visible"):Connect(function()
+		f.Visible = o.Visible
+	end)
+	luisances[trait] = true
+	trait.Destroying:Connect(function()
+		luisances[trait] = nil
+	end)
+	if not boucleLueur then
+		boucleLueur = true
+		game:GetService("RunService").RenderStepped:Connect(function()
+			local k = 0.5 - 0.5 * math.cos(os.clock() * math.pi * 2 / 1.6)
+			for t in luisances do
+				t.Thickness = 2 + 7 * k
+				t.Transparency = 1 - 0.75 * k
+			end
+		end)
+	end
+	return f
+end
+
+-- Chevron (flèche) en deux barres : sens -1 vers la gauche, 1 vers la droite
+function Style.chevron(parent: GuiObject, sens: number, couleur: Color3): Frame
+	local c = nouveau("Frame", {
+		Name = "Chevron",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, sens * 2, 0.5, 0),
+		Size = UDim2.fromOffset(12, 18),
+		BackgroundTransparency = 1,
+		ZIndex = parent.ZIndex + 2,
+	}, parent)
+	for _, haut in { true, false } do
+		local b = nouveau("Frame", {
+			Name = "Barre",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, if haut then 0.28 else 0.72),
+			Size = UDim2.fromOffset(4, 12),
+			Rotation = (if haut then -45 else 45) * sens,
+			BackgroundColor3 = couleur,
+			BorderSizePixel = 0,
+			ZIndex = parent.ZIndex + 2,
+		}, c)
+		Style.coins(b, 2)
+	end
+	return c
+end
+
 export type Fenetre = {
 	groupe: Frame,
 	fenetre: Frame,
@@ -263,10 +345,8 @@ function Style.fenetre(ecran: ScreenGui, taille: Vector2, couleur: string, titre
 		BorderSizePixel = 0,
 		ZIndex = 2,
 	}, bandeau)
-	Style.degrade(
-		bas,
-		{ Style.COULEURS[couleur][1]:Lerp(Style.COULEURS[couleur][2], 0.64), Style.COULEURS[couleur][2] }
-	)
+	local c = Style.COULEURS[couleur]
+	Style.degrade(bas, { c[2], c[#c] })
 	nouveau("Frame", {
 		Name = "Trait",
 		Position = UDim2.fromScale(0, 1),

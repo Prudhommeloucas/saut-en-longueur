@@ -3,7 +3,9 @@
 --   - Garde la liste de tous les animaux du joueur, envoyée par le serveur (« AnimauxEtat ») ; l'écran Animaux la lit
 --     ici (SacADos.liste, SacADos.surChangement).
 --   - Les dix cases montrent les animaux du sac à dos, du plus récent au plus ancien : vue du modèle, revenu par
---     seconde en haut, mutation en bas (étiquettes ajoutées ici, les cases du plan n'ont que la touche).
+--     seconde en haut, mutation en bas (étiquettes ajoutées ici, les cases du plan n'ont que la touche et la
+--     « Lueur ») ; style de la maquette 1 de la planche Jackpot (T-502) : revenu en vert, lueur intérieure de la
+--     couleur de la rareté, case de l'animal tenu plus haute et cerclée d'or.
 --   - Clic sur une case (ou touche 1 à 0) : l'animal est pris et tenu dans la main du personnage (« TenirAnimal ») ;
 --     un cercle de sa largeur suit la souris sur le sol de son enclos (rouge si l'enclos est plein) ; un clic sur ce
 --     sol l'y pose (« RangerAnimal »). Recliquer la case, Échap ou une réapparition le relâche.
@@ -25,6 +27,7 @@ local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
 local Sons = require(Shared:WaitForChild("Config"):WaitForChild("Sons"))
 local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
+local IndexConfig = require(Shared:WaitForChild("Config"):WaitForChild("Index"))
 
 local player = Players.LocalPlayer
 
@@ -42,8 +45,11 @@ export type Animal = {
 local SacADos = {}
 SacADos.liste = {} :: { Animal }
 
-local POLICE = Enum.Font.FredokaOne
-local JAUNE = Color3.fromHex("#FFE14D")
+local POLICE = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Heavy, Enum.FontStyle.Italic)
+local JAUNE = Color3.fromHex("#FFC21A") -- or du style Jackpot
+local ARGENT = Color3.fromHex("#5EF08E")
+local ENCRE = Color3.fromHex("#07122B")
+local CASE = Vector2.new(46, 50) -- taille d'une case ; celle de l'animal tenu fait 56 de haut
 local ROUGE = Color3.fromHex("#FF5A5A")
 local TOUCHES = {
 	Enum.KeyCode.One,
@@ -65,6 +71,7 @@ type Case = {
 	mutation: TextLabel,
 	cle: string?,
 	bord: UIStroke?,
+	lueur: Frame?,
 }
 
 local cases: { Case } = {}
@@ -93,10 +100,11 @@ local function etiquette(parent: Instance, nom: string, y: number, h: number, co
 	t.BackgroundTransparency = 1
 	t.Position = UDim2.fromScale(0, y)
 	t.Size = UDim2.fromScale(1, h)
-	t.Font = POLICE
+	t.FontFace = POLICE
 	t.TextScaled = true
 	t.TextColor3 = couleur
 	t.TextStrokeTransparency = 0
+	t.TextStrokeColor3 = ENCRE
 	t.ZIndex = 3
 	t.Text = ""
 	t.Parent = parent
@@ -147,8 +155,9 @@ local function relacher()
 	aide.Visible = false
 	for _, c in cases do
 		if c.bord then
-			c.bord.Color = Color3.new(0, 0, 0)
+			c.bord.Color = ENCRE
 		end
+		c.bouton.Size = UDim2.fromOffset(CASE.X, CASE.Y)
 	end
 end
 
@@ -164,6 +173,7 @@ local function prendre(i: number)
 	if bord then
 		bord.Color = JAUNE
 	end
+	cases[i].bouton.Size = UDim2.fromOffset(CASE.X, CASE.Y + 6)
 	Remotes.TenirAnimal:FireServer(a.n, a.espece, a.mutation, a.taille)
 	-- Le modèle ne sert qu'à mesurer la place que l'animal prendra au sol, et à lire son nom
 	local m = Habillage.creer(a.espece, a.mutation, a.taille)
@@ -179,6 +189,17 @@ local function prendre(i: number)
 	aide.Text = if plein() then Textes.ENCLOS_PLEIN else string.format(Textes.SAC_POSER, nom)
 	aide.TextColor3 = if plein() then ROUGE else Color3.new(1, 1, 1)
 	aide.Visible = true
+end
+
+-- Couleur de la rareté d'une espèce (attributs Zone et Rang de son modèle, comme l'écran Animaux)
+local function couleurRarete(espece: string): Color3?
+	local m = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animaux"):FindFirstChild(espece)
+	local zone, rang = m and m:GetAttribute("Zone"), m and m:GetAttribute("Rang")
+	local rarete = if rang == 0
+		then IndexConfig.RARETES[#IndexConfig.RARETES]
+		elseif type(zone) == "number" and type(rang) == "number" then IndexConfig.rarete(zone, rang)
+		else nil
+	return rarete and Color3.fromHex(rarete.couleur)
 end
 
 local function remplirCases()
@@ -203,6 +224,14 @@ local function remplirCases()
 			end
 		end
 		c.revenu.Text = if a then string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu)) else ""
+		if c.lueur then
+			local couleur = a and couleurRarete(a.espece)
+			c.lueur.Visible = couleur ~= nil
+			local trait = c.lueur:FindFirstChildOfClass("UIStroke")
+			if couleur and trait then
+				trait.Color = couleur
+			end
+		end
 		local mut = a and Habillage.mutation(a.mutation)
 		c.mutation.Text = if mut then mut.nom else ""
 		c.mutation.TextColor3 = if mut then Habillage.couleurMutation(a.mutation) else Color3.new(1, 1, 1)
@@ -288,9 +317,10 @@ function SacADos.demarrer()
 		cases[i] = {
 			bouton = bouton,
 			vue = vue,
-			revenu = etiquette(bouton, "Revenu", 0.02, 0.26, JAUNE),
+			revenu = etiquette(bouton, "Revenu", 0.04, 0.2, ARGENT),
 			mutation = etiquette(bouton, "Mutation", 0.74, 0.22, Color3.new(1, 1, 1)),
 			bord = bouton:FindFirstChildOfClass("UIStroke"),
+			lueur = bouton:FindFirstChild("Lueur") :: Frame?,
 		}
 		bouton.Activated:Connect(function()
 			prendre(i)

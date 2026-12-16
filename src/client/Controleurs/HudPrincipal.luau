@@ -2,9 +2,10 @@
 -- StarterGui (assets/plans/hud_principal.luau) ; ce contrôleur met à jour la puissance et l'argent, et cache le HUD
 -- pendant le mode saut. Regler, Index, Boutique et Animaux ouvrent chacun un écran, géré par son propre contrôleur
 -- (PanneauPuissance, EcranIndex, EcranBoutique, EcranAnimaux).
--- Animations du style Jackpot (T-502, HUD.md) : icônes des boutons de menu qui flottent, reflet qui balaie la
--- Boutique, « +$ » qui s'envolent de l'argent quand il monte, pastille rouge qui bat sur Animaux tant que des
--- animaux nouveaux n'ont pas été vus (remise à zéro à l'ouverture de l'écran Animaux).
+-- Animations de la maquette « 1 · HUD principal » (planche Jackpot, T-502, HUD.md) : boutons de menu qui flottent
+-- (4 points, 2,4 s, décalés de 0,4 s), rayons dorés qui tournent derrière la Boutique (un tour en 9 s), reflet qui la
+-- balaie (toutes les 2,8 s), étincelle qui scintille, pastille rouge qui bat sur Animaux (animaux nouveaux depuis
+-- la dernière ouverture de l'écran Animaux), « +$ » qui montent de l'argent, revenu par seconde sous l'argent.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -15,6 +16,7 @@ local SautConfig = require(Shared:WaitForChild("Config"):WaitForChild("Saut"))
 local Squat = require(Shared:WaitForChild("Config"):WaitForChild("Squat"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
+local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 
 local player = Players.LocalPlayer
@@ -35,32 +37,35 @@ local function tween(o: Instance, duree: number, props: { [string]: any }, style
 	return t
 end
 
--- Icônes des boutons de menu qui flottent doucement, chacune à son rythme
+-- Boutons de menu qui flottent : tous leurs enfants montent et descendent ensemble (le bouton reste à sa place,
+-- Interface et auBord le déplacent et le font grossir)
 local function flotter(boutons: { GuiObject })
-	local icones = {}
+	local enfants = {}
 	for i, b in boutons do
-		local icone = b:FindFirstChild("Icone")
-		if icone and icone:IsA("GuiObject") then
-			table.insert(icones, { icone = icone, place = icone.Position, phase = i * 1.7 })
+		for _, e in b:GetChildren() do
+			if e:IsA("GuiObject") then
+				table.insert(enfants, { objet = e, place = e.Position, decalage = (i - 1) * 0.4 })
+			end
 		end
 	end
 	RunService.RenderStepped:Connect(function()
 		local t = os.clock()
-		for _, e in icones do
-			e.icone.Position = e.place + UDim2.fromOffset(0, 2.5 * math.sin(t * 2.2 + e.phase))
+		for _, e in enfants do
+			local y = -2 + 2 * math.cos((t - e.decalage) * math.pi * 2 / 2.4)
+			e.objet.Position = e.place + UDim2.fromOffset(0, y)
 		end
 	end)
 end
 
--- Reflet blanc en biais qui traverse le bouton toutes les quelques secondes
-local function balayer(b: GuiObject, periode: number)
+-- Reflet blanc en biais qui traverse le fond du bouton toutes les 2,8 s
+local function balayer(fond: GuiObject)
 	local f = Instance.new("Frame")
 	f.Name = "Balayage" -- nom ignoré par Lumiere
 	f.Size = UDim2.fromScale(1, 1)
 	f.BackgroundColor3 = Color3.new(1, 1, 1)
 	f.BorderSizePixel = 0
-	f.ZIndex = 3
-	local coin = b:FindFirstChildOfClass("UICorner")
+	f.ZIndex = fond.ZIndex
+	local coin = fond:FindFirstChildOfClass("UICorner")
 	if coin then
 		coin:Clone().Parent = f
 	end
@@ -68,24 +73,60 @@ local function balayer(b: GuiObject, periode: number)
 	g.Rotation = 20
 	g.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(0.4, 1),
-		NumberSequenceKeypoint.new(0.5, 0.35),
-		NumberSequenceKeypoint.new(0.6, 1),
+		NumberSequenceKeypoint.new(0.42, 1),
+		NumberSequenceKeypoint.new(0.5, 0.25),
+		NumberSequenceKeypoint.new(0.58, 1),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	g.Offset = Vector2.new(-1, 0)
 	g.Parent = f
-	f.Parent = b
+	f.Parent = fond
 	task.spawn(function()
 		while f.Parent do
+			task.wait(1.54)
 			g.Offset = Vector2.new(-1, 0)
-			tween(g, 0.9, { Offset = Vector2.new(1, 0) }, Enum.EasingStyle.Sine).Completed:Wait()
-			task.wait(periode)
+			tween(g, 1.26, { Offset = Vector2.new(1.1, 0) }, Enum.EasingStyle.Sine).Completed:Wait()
 		end
 	end)
 end
 
--- « +$ » vert qui s'envole au-dessus de l'argent
+-- Rayons qui tournent (un tour en 9 s) et étincelle qui scintille (1,6 s)
+local function rayonsEtEtincelle(gauche: Instance)
+	local rayons = gauche:FindFirstChild("Rayons")
+	local etincelle = gauche:FindFirstChild("Etincelle")
+	local barres = {}
+	if rayons then
+		for _, r in rayons:GetChildren() do
+			if r:IsA("GuiObject") then
+				table.insert(barres, { objet = r, angle = r.Rotation })
+			end
+		end
+	end
+	local scintille = etincelle and etincelle:FindFirstChild("Scintille") :: UIScale?
+	local branches = {}
+	if etincelle then
+		for _, b in etincelle:GetChildren() do
+			if b:IsA("GuiObject") then
+				table.insert(branches, b)
+			end
+		end
+	end
+	RunService.RenderStepped:Connect(function()
+		local t = os.clock()
+		for _, b in barres do
+			b.objet.Rotation = b.angle + t * 40
+		end
+		local k = 0.5 - 0.5 * math.cos(t * math.pi * 2 / 1.6) -- 0 → 1 → 0
+		if scintille then
+			scintille.Scale = 0.6 + 0.4 * k
+		end
+		for _, b in branches do
+			b.BackgroundTransparency = 0.8 - 0.8 * k
+		end
+	end)
+end
+
+-- « +$ » vert qui monte au-dessus de l'argent (de 10 sous le départ à 40 au-dessus, en 1,8 s)
 local function envol(hud: ScreenGui, depuis: GuiObject, gain: number, echelle: number)
 	local t = Instance.new("TextLabel")
 	t.Name = "Envol"
@@ -95,43 +136,52 @@ local function envol(hud: ScreenGui, depuis: GuiObject, gain: number, echelle: n
 	t.Size = UDim2.new()
 	t.FontFace = POLICE
 	t.TextColor3 = ARGENT
-	t.TextSize = 24 * echelle
+	t.TextSize = 20 * echelle
 	t.Text = "+$" .. Nombres.abreger(gain)
+	t.TextTransparency = 1
 	t.ZIndex = 10
 	local trait = Instance.new("UIStroke")
 	trait.Color = ENCRE
-	trait.Thickness = 2.5 * echelle
+	trait.Thickness = 1.6 * echelle
+	trait.Transparency = 1
 	trait.Parent = t
-	local x = depuis.AbsolutePosition.X + math.random(-6, 18) * echelle
-	local y = depuis.AbsolutePosition.Y - 4 * echelle
-	t.Position = UDim2.fromOffset(x, y)
+	-- à droite du montant, comme sur la planche (il ne passe pas sur la puissance)
+	local x = depuis.AbsolutePosition.X + depuis.AbsoluteSize.X + (24 + math.random(-6, 6)) * echelle
+	local y = depuis.AbsolutePosition.Y
+	t.Position = UDim2.fromOffset(x, y + 10 * echelle)
 	t.Parent = hud
-	tween(t, 1.1, { Position = UDim2.fromOffset(x + 10 * echelle, y - 70 * echelle) })
-	task.delay(0.5, function()
-		tween(t, 0.6, { TextTransparency = 1 })
-		tween(trait, 0.6, { Transparency = 1 })
+	tween(t, 1.8, { Position = UDim2.fromOffset(x, y - 40 * echelle) }, Enum.EasingStyle.Quad)
+	tween(t, 0.36, { TextTransparency = 0 })
+	tween(trait, 0.36, { Transparency = 0 })
+	task.delay(0.36, function()
+		tween(t, 1.44, { TextTransparency = 1 }, Enum.EasingStyle.Linear)
+		tween(trait, 1.44, { Transparency = 1 }, Enum.EasingStyle.Linear)
 	end)
-	task.delay(1.2, t.Destroy, t)
+	task.delay(1.85, t.Destroy, t)
 end
 
--- Pastille rouge en haut à droite d'un bouton : nombre de nouveautés, qui bat
+-- Pastille rouge en haut à gauche du bouton (24 de haut, 9 hors du bouton) : nombre de nouveautés, qui bat
 local function pastille(b: GuiObject): (number) -> ()
 	local p = Instance.new("Frame")
 	p.Name = "Pastille"
-	p.AnchorPoint = Vector2.new(0.5, 0.5)
-	p.Position = UDim2.new(1, -10, 0, 8) -- reste dans l'écran : le bouton est collé au bord droit
-	p.Size = UDim2.fromOffset(26, 26)
-	p.BackgroundColor3 = ROUGE
+	p.Position = UDim2.fromOffset(-9, -9)
+	p.Size = UDim2.fromOffset(24, 24)
+	p.AutomaticSize = Enum.AutomaticSize.X
+	p.BackgroundColor3 = Color3.new(1, 1, 1)
 	p.ZIndex = 6
 	p.Visible = false
 	local coin = Instance.new("UICorner")
-	coin.CornerRadius = UDim.new(1, 0)
+	coin.CornerRadius = UDim.new(0, 12)
 	coin.Parent = p
 	local trait = Instance.new("UIStroke")
 	trait.Color = ENCRE
-	trait.Thickness = 2.5
+	trait.Thickness = 2
 	trait.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	trait.Parent = p
+	local degrade = Instance.new("UIGradient")
+	degrade.Rotation = 60
+	degrade.Color = ColorSequence.new(Color3.fromHex("FF8FA2"), ROUGE)
+	degrade.Parent = p
 	local reflet = Instance.new("Folder")
 	reflet.Name = "Reflet" -- Lumiere n'en ajoute pas
 	reflet.Parent = p
@@ -141,20 +191,21 @@ local function pastille(b: GuiObject): (number) -> ()
 	local t = Instance.new("TextLabel")
 	t.Name = "Texte"
 	t.BackgroundTransparency = 1
-	t.Size = UDim2.fromScale(1, 1)
+	t.AutomaticSize = Enum.AutomaticSize.X
+	t.Size = UDim2.new(0, 24, 1, 0)
 	t.FontFace = POLICE
 	t.TextColor3 = Color3.new(1, 1, 1)
-	t.TextSize = 15
+	t.TextSize = 13
 	t.ZIndex = 7
 	t.Parent = p
 	local ombre = Instance.new("UIStroke")
 	ombre.Color = ENCRE
-	ombre.Thickness = 1.5
+	ombre.Thickness = 1.2
 	ombre.Parent = t
 	p.Parent = b
 	RunService.RenderStepped:Connect(function()
 		if p.Visible then
-			battement.Scale = 1 + 0.12 * math.max(0, math.sin(os.clock() * 6))
+			battement.Scale = 1.075 - 0.075 * math.cos(os.clock() * math.pi * 2)
 		end
 	end)
 	return function(n: number)
@@ -195,14 +246,16 @@ function HudPrincipal.demarrer()
 	do
 		Interface.auBord(objet :: GuiObject)
 	end
+	local index = gauche:WaitForChild("Index") :: GuiObject
 	local boutique = gauche:WaitForChild("Boutique") :: GuiObject
 	local animaux = hud:WaitForChild("Droite"):WaitForChild("Animaux") :: GuiObject
-	flotter({ gauche:WaitForChild("Index") :: GuiObject, boutique, animaux })
-	balayer(boutique, 3)
+	balayer(boutique:WaitForChild("Fond") :: GuiObject)
+	rayonsEtEtincelle(gauche)
+	local majPastille = pastille(animaux)
+	flotter({ index, boutique, animaux })
 
 	-- Animaux nouveaux depuis la dernière ouverture de l'écran Animaux
 	local nouveaux, connus = 0, nil :: number?
-	local majPastille = pastille(animaux)
 	Remotes.AnimauxEtat.OnClientEvent:Connect(function(liste)
 		if type(liste) ~= "table" then
 			return
@@ -226,6 +279,16 @@ function HudPrincipal.demarrer()
 
 	local lblPuissance = valeurs:WaitForChild("Puissance"):WaitForChild("Valeur") :: TextLabel
 	local lblArgent = valeurs:WaitForChild("Argent"):WaitForChild("Valeur") :: TextLabel
+	local lblRevenu = valeurs:WaitForChild("Revenu"):WaitForChild("Etiquette"):WaitForChild("Valeur") :: TextLabel
+
+	-- Revenu par seconde de l'enclos (attribut posé par le service Enclos)
+	local function majRevenu()
+		local r = player:GetAttribute("RevenuParSeconde")
+		lblRevenu.Text = "+"
+			.. string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(if type(r) == "number" then r else 0))
+	end
+	player:GetAttributeChangedSignal("RevenuParSeconde"):Connect(majRevenu)
+	majRevenu()
 
 	-- Puissance du prochain saut : celle choisie au panneau, sinon le maximum
 	local function majPuissance()
