@@ -1,16 +1,19 @@
--- Chaussures (T-306, partie chaussures) : côté joueur.
+-- Chaussures (T-306, partie chaussures ; écran refait en style Jackpot à T-502, D-57) : côté joueur.
 --   - Les stands de chaussures des autres enclos sont retirés de la vue (D-22) : le joueur ne voit que le sien.
 --   - Marcher sur l'anneau de son stand ouvre l'écran « EcranChaussures » ; en sortir le ferme. La croix le ferme
 --     aussi, et il ne se rouvre qu'après être sorti de l'anneau.
---   - L'écran, construit par le code dans le style des autres fenêtres (EcranVente : fond sombre, bandeau coloré,
---     croix rouge), est une rangée qui défile vers la droite de groupes de trois paires (Config/Chaussures, une zone par groupe), chaque
---     groupe sur un fond de la couleur de sa zone (Config/Index). Carte : modèle qui tourne, nom, rareté, bonus de
---     mutation et de taille (D-41), et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
+--   - L'écran (Style.fenetre, bandeau bleu) montre une zone à la fois : ses trois paires (Config/Chaussures) sur un
+--     fond de la couleur de la zone (Config/Index). On change de zone par les onglets numérotés du haut, les deux
+--     grosses flèches, ou LB/RB (Q/E au clavier). Il s'ouvre sur la zone de la prochaine paire à acheter.
+--     Carte : modèle qui tourne, nom, rareté, bonus de mutation et de taille (D-41), et un bouton : prix (acheter),
+--     « PORTER », « PORTÉE » ou « VERROUILLÉ ».
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
+local ContextActionService = game:GetService("ContextActionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Chaussures"))
@@ -20,27 +23,17 @@ local Sons = require(Shared:WaitForChild("Config"):WaitForChild("Sons"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local joueur = Players.LocalPlayer
 local modeles = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Chaussures")
 
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
-local BLANC = Color3.new(1, 1, 1)
-local FOND = Color3.fromHex("2C2F36")
-local FOND_SOMBRE = Color3.fromHex("1E2026")
-local FOND_VUE = Color3.fromHex("3A3F4A")
-local BORD = Color3.fromHex("111111")
-local BORD_CLAIR = Color3.fromHex("4A4F59")
-local GRIS = Color3.fromHex("9AA4B2")
-local VERT = Color3.fromHex("7CFC5A")
-local BLEU = Color3.fromHex("3AA9EE")
+local nouveau, coins, contour, texte = Style.nouveau, Style.coins, Style.contour, Style.texte
+local BLANC = Style.BLANC
 local PAR_GROUPE = 3
-local BOUTONS = { -- dégradé du bouton, du haut vers le bas
-	acheter = { "7CFC5A", "2DB84A" },
-	porter = { "5AB8FF", "2F7FE0" },
-	portee = { "B0B6BE", "6B7280" },
-	verrou = { "6B7078", "3A3D44" },
-}
+local NB_ZONES = math.ceil(#Config.PAIRES / PAR_GROUPE)
+local TAILLE = Vector2.new(820, 370)
+local BOUTONS = { acheter = "vert", porter = "bleu", portee = "gris", verrou = "gris" } -- couleur du bouton (Style)
 
 local Controleur = {}
 
@@ -56,8 +49,15 @@ type Carte = {
 	libelle: TextLabel,
 	bord: UIStroke,
 	couleur: Color3,
+	page: number,
 }
 local cartes: { [string]: Carte } = {}
+local pages: { Frame } = {} -- une page par zone
+local onglets: { ImageButton } = {}
+local barreOnglets: ScrollingFrame
+local flecheG: ImageButton
+local flecheD: ImageButton
+local page = 1 -- zone affichée
 
 ---------------------------------------------------------------- Stands visibles du seul propriétaire
 
@@ -95,68 +95,6 @@ end
 
 ---------------------------------------------------------------- Écran
 
-local function nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
-	local o = Instance.new(classe)
-	for k, v in props do
-		o[k] = v
-	end
-	o.Parent = parent
-	return o
-end
-
-local function coins(parent: Instance, rayon: number)
-	nouveau("UICorner", { CornerRadius = UDim.new(0, rayon) }, parent)
-end
-
-local function contour(parent: Instance, couleur: Color3, epaisseur: number): UIStroke
-	return nouveau("UIStroke", {
-		Color = couleur,
-		Thickness = epaisseur,
-		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-	}, parent)
-end
-
--- Texte en lettres épaisses à contour sombre, comme les autres écrans
-local function texte(
-	nom: string,
-	couleur: Color3,
-	taille: number,
-	props: { [string]: any },
-	parent: Instance
-): TextLabel
-	local t = nouveau("TextLabel", {
-		Name = nom,
-		BackgroundTransparency = 1,
-		FontFace = POLICE,
-		TextColor3 = couleur,
-		TextSize = taille,
-		Text = "",
-	}, parent)
-	for k, v in props do
-		t[k] = v
-	end
-	nouveau("UIStroke", { Color = BORD, Thickness = 2 }, t)
-	return t
-end
-
--- Bouton arrondi en dégradé, avec son libellé « Texte »
-local function bouton(nom: string, couleurs: { string }, props: { [string]: any }, taille: number, parent: Instance)
-	local b = nouveau("ImageButton", { Name = nom, BackgroundColor3 = BLANC, AutoButtonColor = false }, parent)
-	for k, v in props do
-		b[k] = v
-	end
-	coins(b, 9)
-	contour(b, BORD, 2.5)
-	local degrade = nouveau("UIGradient", {
-		Rotation = 90,
-		Color = ColorSequence.new(Color3.fromHex(couleurs[1]), Color3.fromHex(couleurs[2])),
-	}, b)
-	local libelle = texte("Texte", BLANC, taille, { Size = UDim2.fromScale(1, 1), TextScaled = true }, b)
-	nouveau("UITextSizeConstraint", { MaxTextSize = taille }, libelle)
-	nouveau("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }, libelle)
-	return b, degrade, libelle
-end
-
 local function majCarte(id: string)
 	local carte = cartes[id]
 	local numero = Config.NUMERO[id]
@@ -176,12 +114,14 @@ local function majCarte(id: string)
 		style, libelle = "acheter", string.format(Textes.CHAUSSURES_PIECES, Nombres.abreger(paire.prix))
 	end
 	carte.libelle.Text = libelle
-	local c = BOUTONS[style]
-	carte.degrade.Color = ColorSequence.new(Color3.fromHex(c[1]), Color3.fromHex(c[2]))
-	-- paire portée : contour blanc ; sinon celui de sa rareté
-	carte.bord.Color = if style == "portee" then BLANC else carte.couleur
-	-- Paire verrouillée : modèle en silhouette sombre
-	carte.vue.ImageColor3 = if verrou then Color3.fromRGB(35, 35, 45) else BLANC
+	local c = Style.COULEURS[BOUTONS[style]]
+	carte.degrade.Color = ColorSequence.new(c[1], c[2])
+	-- paire portée : contour doré ; sinon celui de sa rareté
+	carte.bord.Color = if style == "portee" then Style.OR else carte.couleur
+	carte.bord.Thickness = if style == "portee" then 4 else 3
+	-- Paire verrouillée : modèle en silhouette noire sur le halo de sa rareté
+	carte.vue.ImageColor3 = if verrou then Color3.new() else BLANC
+	carte.vue.ImageTransparency = if verrou then 0.25 else 0
 end
 
 local function majCartes()
@@ -190,59 +130,92 @@ local function majCartes()
 	end
 end
 
-local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number)
+local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number, g: number)
 	local couleur = Color3.fromHex(Config.COULEURS_RARETE[paire.rarete] or "#9AA4B2")
 	local cadre = nouveau("Frame", {
 		Name = paire.id,
 		LayoutOrder = numero,
-		Size = UDim2.fromOffset(138, 166),
-		BackgroundColor3 = FOND_SOMBRE,
+		Size = UDim2.fromOffset(196, 212),
+		ZIndex = 2,
 	}, rangee)
-	coins(cadre, 10)
-	local bord = contour(cadre, couleur, 2.5)
+	coins(cadre, 12)
+	local bord = contour(cadre, couleur, 3)
+	Style.degrade(cadre, { Style.NUIT_HAUT, Style.NUIT_BAS })
+	nouveau("Frame", { Name = "Reflet", BackgroundTransparency = 1, Size = UDim2.new() }, cadre)
 
+	-- halo de la rareté derrière le modèle
+	local halo = nouveau("Frame", {
+		Name = "Halo",
+		Position = UDim2.fromOffset(8, 8),
+		Size = UDim2.fromOffset(180, 88),
+		BackgroundColor3 = couleur,
+		ZIndex = 2,
+	}, cadre)
+	coins(halo, 10)
+	nouveau("UIGradient", {
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.45),
+			NumberSequenceKeypoint.new(0.6, 0.85),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Rotation = 90,
+	}, halo)
 	local vue = nouveau("ViewportFrame", {
 		Name = "Modele",
-		Position = UDim2.fromOffset(6, 6),
-		Size = UDim2.fromOffset(126, 70),
-		BackgroundColor3 = FOND_VUE,
+		Position = UDim2.fromOffset(8, 8),
+		Size = UDim2.fromOffset(180, 88),
+		BackgroundTransparency = 1,
 		Ambient = Color3.fromRGB(170, 170, 170),
 		LightColor = BLANC,
 		LightDirection = Vector3.new(-0.4, -1, -0.6),
+		ZIndex = 3,
 	}, cadre)
-	coins(vue, 8)
 	local source = modeles:FindFirstChild(paire.id)
 	local modele = if source and source:IsA("Model") then source:Clone() else nil
 	if modele then
 		Interface.vue(vue, modele, 0.95)
 	end
 
-	texte("Nom", BLANC, 15, {
-		Position = UDim2.fromOffset(4, 78),
-		Size = UDim2.fromOffset(130, 20),
+	texte("Nom", BLANC, 16, {
+		Position = UDim2.fromOffset(6, 98),
+		Size = UDim2.fromOffset(184, 20),
 		TextScaled = true,
-		Text = paire.nom,
+		Text = Style.majuscules(paire.nom),
 	}, cadre)
-	texte("Rarete", couleur, 13, {
-		Position = UDim2.fromOffset(4, 98),
-		Size = UDim2.fromOffset(130, 16),
-		Text = paire.rarete,
+	-- pastille de la rareté
+	local rar = nouveau("TextLabel", {
+		Name = "Rarete",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromOffset(98, 121),
+		Size = UDim2.fromOffset(0, 16),
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundColor3 = couleur,
+		FontFace = Style.POLICE,
+		TextColor3 = Style.ENCRE,
+		TextSize = 11,
+		Text = Style.majuscules(paire.rarete),
+		ZIndex = 3,
 	}, cadre)
+	coins(rar, 6)
+	nouveau("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7) }, rar)
 	-- Bonus de la paire sur les chances de mutation et de taille (D-41)
 	local bonus = Config.bonus(numero)
-	local lblBonus = texte("Bonus", GRIS, 12, {
-		Position = UDim2.fromOffset(4, 114),
-		Size = UDim2.fromOffset(130, 14),
+	local lblBonus = texte("Bonus", Style.GRIS_TEXTE, 12, {
+		Position = UDim2.fromOffset(6, 140),
+		Size = UDim2.fromOffset(184, 16),
+		FontFace = Style.POLICE_TEXTE,
 		Text = if bonus <= 1
 			then Textes.CHAUSSURES_SANS_BONUS
 			else string.format(Textes.CHAUSSURES_BONUS, (string.gsub(string.format("%.2f", bonus), "%.", ","))),
 	}, cadre)
 	lblBonus.UIStroke.Enabled = false
 
-	local b, degrade, libelle = bouton("Bouton", BOUTONS.acheter, {
-		Position = UDim2.fromOffset(8, 130),
-		Size = UDim2.fromOffset(122, 30),
-	}, 18, cadre)
+	local b, degrade, libelle = Style.bouton("Bouton", "vert", {
+		Position = UDim2.fromOffset(10, 164),
+		Size = UDim2.fromOffset(176, 38),
+		ZIndex = 3,
+	}, 20, cadre)
+	libelle.ZIndex = 4
 	b.Activated:Connect(function()
 		if etat.porte == paire.id then
 			return
@@ -262,39 +235,114 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number)
 		libelle = libelle,
 		bord = bord,
 		couleur = couleur,
+		page = g,
 	}
 end
 
--- Groupe de trois paires (une zone) sur un fond de la couleur de la zone
-local function nouveauGroupe(liste: ScrollingFrame, g: number): Frame
+-- Page d'une zone : ses trois paires sur un fond de la couleur de la zone
+local function nouvellePage(zoneVue: Frame, g: number): Frame
 	local zone = IndexConfig.ZONES[g]
+	local couleur = if zone then Color3.fromHex(zone.couleur) else Style.NUIT_CLAIR
 	local fond = nouveau("Frame", {
-		Name = "Groupe" .. g,
-		LayoutOrder = g,
-		Size = UDim2.fromOffset(442, 206),
-		BackgroundColor3 = if zone then Color3.fromHex(zone.couleur) else BORD_CLAIR,
-	}, liste)
-	coins(fond, 12)
-	contour(fond, BORD, 2.5)
-	texte("Titre", BLANC, 16, {
-		Position = UDim2.fromOffset(10, 3),
-		Size = UDim2.new(1, -20, 0, 22),
+		Name = "Zone" .. g,
+		Size = UDim2.fromScale(1, 1),
+		Visible = false,
+		ZIndex = 2,
+	}, zoneVue)
+	coins(fond, 14)
+	contour(fond, Style.ENCRE, 2.5)
+	Style.degrade(fond, { couleur:Lerp(BLANC, 0.15), couleur:Lerp(Color3.new(), 0.35) })
+	Style.reflet(fond, 0.25, 0.3)
+	texte("Titre", BLANC, 18, {
+		Position = UDim2.fromOffset(12, 4),
+		Size = UDim2.new(1, -24, 0, 24),
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Text = string.format(Textes.CHAUSSURES_GROUPE, g, if zone then zone.nom else ""),
+		Text = Style.majuscules(string.format(Textes.CHAUSSURES_GROUPE, g, if zone then zone.nom else "")),
 	}, fond)
 	local rangee = nouveau("Frame", {
 		Name = "Rangee",
-		Position = UDim2.fromOffset(0, 28),
-		Size = UDim2.new(1, 0, 0, 166),
+		Position = UDim2.fromOffset(0, 32),
+		Size = UDim2.new(1, 0, 1, -38),
 		BackgroundTransparency = 1,
+		ZIndex = 2,
 	}, fond)
 	nouveau("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0, 6),
+		Padding = UDim.new(0, 14),
 	}, rangee)
+	pages[g] = fond
 	return rangee
+end
+
+local function majOnglets()
+	for g, o in onglets do
+		local actif = g == page
+		local trait = o:FindFirstChildOfClass("UIStroke") :: UIStroke
+		trait.Color = if actif then Style.OR else Style.ENCRE
+		trait.Thickness = if actif then 3 else 2
+		o.Size = if actif then UDim2.fromOffset(38, 32) else UDim2.fromOffset(32, 28)
+	end
+	-- garder l'onglet actif à l'écran
+	local o = onglets[page]
+	if o and barreOnglets then
+		local x = o.AbsolutePosition.X - barreOnglets.AbsolutePosition.X + barreOnglets.CanvasPosition.X
+		local largeur = barreOnglets.AbsoluteSize.X
+		local cible = math.clamp(x - largeur / 2, 0, math.max(barreOnglets.AbsoluteCanvasSize.X - largeur, 0))
+		barreOnglets.CanvasPosition = Vector2.new(cible, 0)
+	end
+	flecheG.Visible = page > 1
+	flecheD.Visible = page < NB_ZONES
+end
+
+-- Montre la zone g ; sens : -1 ou 1 pour glisser depuis le côté, 0 sans animation
+local function allerA(g: number, sens: number)
+	g = math.clamp(g, 1, NB_ZONES)
+	if pages[page] then
+		pages[page].Visible = false
+	end
+	page = g
+	local p = pages[g]
+	p.Visible = true
+	if sens ~= 0 then
+		p.Position = UDim2.fromOffset(60 * sens, 0)
+		TweenService:Create(p, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Position = UDim2.fromOffset(0, 0),
+		}):Play()
+	else
+		p.Position = UDim2.fromOffset(0, 0)
+	end
+	majOnglets()
+end
+
+-- Zone de la prochaine paire à acheter (ou de la paire portée si tout est acheté)
+local function pageUtile(): number
+	for numero, paire in Config.PAIRES do
+		if not etat.possede[paire.id] then
+			return (numero - 1) // PAR_GROUPE + 1
+		end
+	end
+	local n = Config.NUMERO[etat.porte] or 1
+	return (n - 1) // PAR_GROUPE + 1
+end
+
+local function fleche(nom: string, texteFleche: string, x: number, ancre: number, parent: Instance): ImageButton
+	local b = Style.bouton(nom, "or_", {
+		AnchorPoint = Vector2.new(ancre, 0.5),
+		Position = UDim2.fromScale(x, 0.5),
+		Size = UDim2.fromOffset(46, 46),
+		ZIndex = 4,
+	}, 26, parent)
+	local coin = b:FindFirstChildOfClass("UICorner") :: UICorner
+	coin.CornerRadius = UDim.new(0, 23)
+	local reflet = b:FindFirstChild("Reflet") :: Frame
+	local coinReflet = reflet:FindFirstChildOfClass("UICorner") :: UICorner
+	coinReflet.CornerRadius = UDim.new(0, 20)
+	b.Texte.Text = texteFleche
+	b.Texte.ZIndex = 5
+	return b
 end
 
 local function construire()
@@ -303,94 +351,102 @@ local function construire()
 		ResetOnSpawn = false,
 		Enabled = false,
 		DisplayOrder = 5,
+		IgnoreGuiInset = true, -- centrée sur tout l'écran : elle tient en hauteur sur un écran large
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	})
-	local groupe = nouveau("Frame", {
-		Name = "Groupe",
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromOffset(640, 286),
-		BackgroundTransparency = 1,
-	}, ecran)
-	Interface.suivreEchelle(nouveau("UIScale", { Name = "Echelle" }, groupe))
-
-	local cadre = nouveau("Frame", {
-		Name = "Cadre",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = FOND,
-		Active = true,
-	}, groupe)
-	coins(cadre, 16)
-	contour(cadre, BORD, 3)
-
-	-- Bandeau bleu : coins arrondis en haut seulement
-	local bandeau =
-		nouveau("Frame", { Name = "Bandeau", Size = UDim2.new(1, 0, 0, 44), BackgroundColor3 = BLEU }, cadre)
-	coins(bandeau, 16)
-	nouveau("Frame", {
-		Name = "Bas",
-		AnchorPoint = Vector2.new(0, 1),
-		Position = UDim2.fromScale(0, 1),
-		Size = UDim2.new(1, 0, 0, 16),
-		BackgroundColor3 = BLEU,
-		BorderSizePixel = 0,
-	}, bandeau)
-	texte("Titre", BLANC, 26, {
-		Position = UDim2.fromOffset(14, 0),
-		Size = UDim2.new(0.5, 0, 1, 0),
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Text = Textes.CHAUSSURES_TITRE,
-		ZIndex = 2,
-	}, bandeau)
-	lblPieces = texte("Pieces", VERT, 22, {
+	local f = Style.fenetre(ecran, TAILLE, "bleu", Textes.CHAUSSURES_TITRE)
+	Interface.suivreEchelle(f.echelle)
+	lblPieces = texte("Pieces", Style.ARGENT, 22, {
 		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.new(1, -50, 0, 0),
-		Size = UDim2.new(0.5, -50, 1, 0),
+		Position = UDim2.new(1, -56, 0, 10),
+		Size = UDim2.new(0.5, -56, 1, -10),
 		TextXAlignment = Enum.TextXAlignment.Right,
-		ZIndex = 2,
-	}, bandeau)
-	local fermer = bouton("Fermer", { "FF6B6B", "C9252B" }, {
-		AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.new(1, -8, 0.5, 0),
-		Size = UDim2.fromOffset(32, 32),
-		ZIndex = 3,
-	}, 20, bandeau)
-	fermer.Texte.Text = "X"
-	fermer.Texte.ZIndex = 3
+	}, f.bandeau)
 
-	local liste = nouveau("ScrollingFrame", {
-		Name = "Liste",
-		Position = UDim2.fromOffset(10, 52),
-		Size = UDim2.new(1, -20, 1, -58),
+	-- Onglets des zones
+	barreOnglets = nouveau("ScrollingFrame", {
+		Name = "Onglets",
+		Position = UDim2.fromOffset(14, 6),
+		Size = UDim2.new(1, -28, 0, 38),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		ScrollBarThickness = 6,
-		ScrollBarImageColor3 = BORD_CLAIR,
+		ScrollBarThickness = 0,
 		ScrollingDirection = Enum.ScrollingDirection.X,
 		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		CanvasSize = UDim2.new(),
-	}, cadre)
+		ZIndex = 2,
+	}, f.corps)
 	nouveau("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0, 10),
-	}, liste)
-	nouveau("UIPadding", {
-		PaddingTop = UDim.new(0, 3),
-		PaddingBottom = UDim.new(0, 10),
-		PaddingLeft = UDim.new(0, 3),
-		PaddingRight = UDim.new(0, 3),
-	}, liste)
+		Padding = UDim.new(0, 5),
+	}, barreOnglets)
+	nouveau("UIPadding", { PaddingLeft = UDim.new(0, 3), PaddingRight = UDim.new(0, 3) }, barreOnglets)
+
+	-- Zone affichée, entre les deux flèches
+	local zoneVue = nouveau("Frame", {
+		Name = "Page",
+		Position = UDim2.fromOffset(70, 48),
+		Size = UDim2.new(1, -140, 1, -58),
+		BackgroundTransparency = 1,
+		ZIndex = 2,
+	}, f.corps)
+	flecheG = fleche("Precedente", "<", 0, 0, f.corps)
+	flecheG.Position = UDim2.fromOffset(14, 48 + (TAILLE.Y - 53 - 58) / 2)
+	flecheD = fleche("Suivante", ">", 1, 1, f.corps)
+	flecheD.Position = UDim2.new(1, -14, 0, 48 + (TAILLE.Y - 53 - 58) / 2)
+	flecheG.Activated:Connect(function()
+		allerA(page - 1, -1)
+	end)
+	flecheD.Activated:Connect(function()
+		allerA(page + 1, 1)
+	end)
 
 	local rangee: Frame
 	for numero, paire in Config.PAIRES do
+		local g = (numero - 1) // PAR_GROUPE + 1
 		if (numero - 1) % PAR_GROUPE == 0 then
-			rangee = nouveauGroupe(liste, (numero - 1) // PAR_GROUPE + 1)
+			rangee = nouvellePage(zoneVue, g)
+			local zone = IndexConfig.ZONES[g]
+			local o = nouveau("ImageButton", {
+				Name = "Onglet" .. g,
+				LayoutOrder = g,
+				Size = UDim2.fromOffset(32, 28),
+				AutoButtonColor = false,
+				ZIndex = 3,
+			}, barreOnglets)
+			coins(o, 9)
+			contour(o, Style.ENCRE, 2)
+			local c = if zone then Color3.fromHex(zone.couleur) else Style.NUIT_CLAIR
+			Style.degrade(o, { c:Lerp(BLANC, 0.2), c:Lerp(Color3.new(), 0.3) })
+			Style.reflet(o, 0.45, 0.45)
+			texte("Texte", BLANC, 15, { Size = UDim2.fromScale(1, 1), Text = tostring(g), ZIndex = 4 }, o)
+			o.Activated:Connect(function()
+				if g ~= page then
+					allerA(g, if g > page then 1 else -1)
+				end
+			end)
+			onglets[g] = o
 		end
-		nouvelleCarte(rangee, paire, numero)
+		nouvelleCarte(rangee, paire, numero, g)
 	end
 	ecran.Parent = joueur:WaitForChild("PlayerGui")
-	return fermer
+	return f.fermer
+end
+
+-- Manette et clavier : LB/RB ou Q/E changent de zone, écran ouvert seulement
+local ACTION_ZONES = "ChaussuresZones"
+local function changerZone(_, etatEntree: Enum.UserInputState, entree: InputObject)
+	if etatEntree ~= Enum.UserInputState.Begin then
+		return Enum.ContextActionResult.Pass
+	end
+	local sens = if entree.KeyCode == Enum.KeyCode.ButtonL1 or entree.KeyCode == Enum.KeyCode.Q then -1 else 1
+	if page + sens >= 1 and page + sens <= NB_ZONES then
+		allerA(page + sens, sens)
+	end
+	return Enum.ContextActionResult.Sink
 end
 
 local function majPieces()
@@ -408,7 +464,9 @@ local function ouvrir()
 	majPieces()
 	majCartes()
 	Remotes.DemanderChaussures:FireServer()
-	Interface.ouvrir(ecran)
+	allerA(pageUtile(), 0)
+	local premiere = Config.PAIRES[(page - 1) * PAR_GROUPE + 1]
+	Interface.ouvrir(ecran, premiere and cartes[premiere.id] and cartes[premiere.id].bouton)
 end
 
 local function surAnneau(): boolean
@@ -425,6 +483,23 @@ end
 
 function Controleur.demarrer()
 	local fermer = construire()
+	allerA(1, 0)
+	-- LB/RB et Q/E liés seulement pendant que l'écran est affiché
+	ecran:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if ecran.Enabled then
+			ContextActionService:BindAction(
+				ACTION_ZONES,
+				changerZone,
+				false,
+				Enum.KeyCode.ButtonL1,
+				Enum.KeyCode.ButtonR1,
+				Enum.KeyCode.Q,
+				Enum.KeyCode.E
+			)
+		else
+			ContextActionService:UnbindAction(ACTION_ZONES)
+		end
+	end)
 	fermer.Activated:Connect(function()
 		Interface.fermer(ecran)
 		fermeSurAnneau = ouvertParAnneau
@@ -480,7 +555,7 @@ function Controleur.demarrer()
 		end
 		local angle = os.clock() * 0.9
 		for _, carte in cartes do
-			if carte.modele then
+			if carte.modele and carte.page == page then
 				carte.modele:PivotTo(CFrame.Angles(0, angle, 0))
 			end
 		end
