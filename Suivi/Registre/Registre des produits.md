@@ -4,7 +4,9 @@ Passes et produits créés sur le Creator Hub, dans l'expérience du groupe OGC 
 
 Les 11 passes et 15 produits ci-dessous ont été créés le 2026-12-01 pour l'ancien jeu (Loucas, avec Claude), **tous hors vente**. Roblox ne supprime pas un passe : on les **renomme** pour le nouveau jeu (nom, description, icône) au lieu d'en créer d'autres (T-703, [[Décisions]] D-14). Le prix se saisit à la mise en vente, en coupant la **tarification gérée**, qui changerait les prix toute seule.
 
-## Passes
+Les noms, descriptions FR et EN et icônes 512 de chaque passe et produit, prêts à coller à T-703 : `assets/images/vitrine/creator_hub/textes.md` (H-016, 2026-12-17).
+
+
 
 | N° Roblox | Ancien nom | Nouveau passe proposé | Prix (Robux) | État |
 | --- | --- | --- | --- | --- |
