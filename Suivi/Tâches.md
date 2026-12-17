@@ -112,3 +112,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-006 Lueur de départ limitée à l'aire de saut (2026-12-17, P3 ; posée dans la place partagée, version 450)
 - [x] H-007 Lueur de départ encore plus basse (2026-12-17, P3 ; posée dans la place partagée, version 451)
 - [x] H-008 Lueur de départ à 3 studs (2026-12-17, P3 ; posée dans la place partagée, version 452)
+- [ ] H-009 Lueur de départ un peu plus haute, moins dense, sur la ligne (assignée : P3 par P3, 2026-12-17)
