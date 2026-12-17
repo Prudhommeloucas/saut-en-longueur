@@ -18,8 +18,8 @@ local aire = Spawn:WaitForChild("AireSaut")
 
 local BLANC = Color3.new(1, 1, 1)
 local Z_MIN, Z_MAX = aire.Position.Z - aire.Size.Z / 2, aire.Position.Z + aire.Size.Z / 2 -- largeur de l'aire
-local BAS = aire.Position.Y + aire.Size.Y / 2 -- sol du spawn
-local HAUTEUR = 4.5
+local BAS = aire.Position.Y + aire.Size.Y / 2 - 0.3 -- un peu sous le sol du spawn : la bande part bien du sol
+local HAUTEUR = 6
 local X = aire.Position.X - aire.Size.X / 2 -- pile sur le bord de l'aire de saut, côté spawn
 
 local ancien = Spawn:FindFirstChild("LigneDepart")
