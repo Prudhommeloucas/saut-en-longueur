@@ -294,6 +294,185 @@ function A.plumesAile(an, nom, a, b, larg, nrm, n, long, ep, couleurs, retrait, 
 	end
 end
 
+-- Aides des zones 14 à 20 (T-410, 2026-12-17) ------------------------------------------------------------------
+
+-- Plaque de a à b (monde) dans le plan de normale nrm
+function A.plat(an, nom, a, b, larg, ep, couleur, nrm)
+	A.segment(an, nom, a, b, larg, ep, couleur, { cote = (b - a).Unit:Cross(nrm), cube = true })
+end
+
+-- Ligne brisée de plaques par les points pts (monde), dans le plan de normale nrm ; largeur dégressive si larg2
+function A.zigzag(an, nom, pts, larg, ep, couleur, nrm, larg2)
+	for i = 1, #pts - 1 do
+		local l = larg + ((larg2 or larg) - larg) * (i - 1) / math.max(1, #pts - 2)
+		local d = (pts[i + 1] - pts[i]).Unit * l * 0.25
+		A.plat(an, nom .. i, pts[i] - d, pts[i + 1] + d, l, ep * (i % 2 == 0 and 1.35 or 1), couleur, nrm)
+	end
+end
+
+-- Éclair sur un flanc (côté s, à la distance x de l'axe), centré en (y, f), de demi-hauteur t
+function A.eclair(an, nom, s, x, y, f, t, couleur)
+	local pts = {}
+	for _, q in { { 0.4, 1 }, { -0.3, 0.08 }, { 0.3, -0.05 }, { -0.3, -1 } } do
+		table.insert(pts, v(s * x, y + q[2] * t, f + q[1] * t))
+	end
+	A.zigzag(an, nom, pts, t * 0.34, t * 0.2, couleur, Vector3.xAxis, t * 0.2)
+end
+
+-- Étoile posée en o sur une face de normale nrm : losange seul (simple) ou quatre branches
+function A.etoile(an, nom, o, nrm, t, couleur, simple)
+	local ref = math.abs(nrm.Y) > 0.9 and Vector3.zAxis or Vector3.yAxis
+	local h = (ref - nrm * nrm:Dot(ref)).Unit
+	local l = h:Cross(nrm)
+	local d = (h + l).Unit
+	local k = simple and 0.35 or 0.26
+	A.plat(an, nom, o - d * t * k, o + d * t * k, t * k * 2, t * 0.3, couleur, nrm)
+	if not simple then
+		A.plat(an, nom .. "V", o - h * t * 0.62, o + h * t * 0.62, t * 0.24, t * 0.2, couleur, nrm)
+		A.plat(an, nom .. "H", o - l * t * 0.62, o + l * t * 0.62, t * 0.24, t * 0.25, couleur, nrm)
+	end
+end
+
+-- Flamme : trois blocs de plus en plus fins et clairs, la pointe remonte
+function A.flamme(an, nom, base, dir, long, larg, couleurs)
+	local d = dir.Unit
+	local d2 = (d + Vector3.yAxis * 0.5).Unit
+	local m = base + d * long * 0.45
+	local n = m + d2 * long * 0.33
+	A.segment(an, nom, base - d * larg * 0.3, m, larg, larg, couleurs[1], { cube = true })
+	A.segment(an, nom .. "Milieu", m - d * larg * 0.25, n, larg * 0.7, larg * 0.7, couleurs[2], { cube = true })
+	A.segment(an, nom .. "Pointe", n - d2 * larg * 0.2, n + d2 * long * 0.25, larg * 0.38, larg * 0.38, couleurs[3], { cube = true })
+end
+
+-- Oreille pointue sur la tête T, côté s = { "G", -1 } : couleur, intérieur et bout facultatifs
+function A.oreille(an, s, T, x, y, f, haut, larg, couleur, int, bout)
+	local base = A.p(T, s[2] * x, y, f)
+	local sommet = A.p(T, s[2] * (x + haut * 0.16), y + haut, f - haut * 0.1)
+	A.chaine(an, "Oreille" .. s[1], { base, (base + sommet) / 2, sommet }, { larg, larg * 0.65, larg * 0.22 }, { larg * 0.36, larg * 0.3, larg * 0.22 }, couleur)
+	if int then
+		local a = A.p(T, s[2] * x, y + haut * 0.12, f + larg * 0.17)
+		local b = A.p(T, s[2] * (x + haut * 0.1), y + haut * 0.66, f - haut * 0.06 + larg * 0.14)
+		A.chaine(an, "OreilleInt" .. s[1], { a, b }, { larg * 0.6, larg * 0.25 }, { larg * 0.12, larg * 0.1 }, int)
+	end
+	if bout then
+		local d = (sommet - base).Unit
+		A.segment(an, "OreilleBout" .. s[1], sommet - d * haut * 0.26, sommet + d * haut * 0.06, larg * 0.48, larg * 0.36, bout, { cube = true })
+	end
+end
+
+-- Aile repliée d'oiseau (D-53) : le bloc de l'aile et ses rangées de plumes
+function A.aileRepliee(an, s, o, tangage, ex, hy, lf, couleur, couleurs, rangs, colonnes, pointes, couleurPointe)
+	A.bloc(an, "Aile" .. s[1], o, ex, hy, lf, couleur, { rot = A.rot(tangage) })
+	A.plumesRepliees(an, "Plume" .. s[1], s[2], o, tangage, ex, hy, lf, couleurs, rangs, colonnes, pointes, couleurPointe)
+end
+
+-- Aile de chauve-souris ou de dragon : bras jusqu'au poignet, doigts vers les bouts (monde, du haut vers le bas),
+-- toiles en éventail entre les doigts et jusqu'à l'attache au corps
+function A.aileMembrane(an, s, epaule, poignet, bouts, attache, ep, bras, doigt, toiles)
+	A.chaine(an, "AileBras" .. s[1], { epaule, poignet }, { ep * 1.3, ep }, { ep * 1.3, ep }, bras)
+	for i, b in bouts do
+		A.chaine(an, "AileDoigt" .. s[1] .. i, { poignet, b }, { ep * 0.65, ep * 0.35 }, { ep * 0.65, ep * 0.35 }, doigt)
+	end
+	local bords = table.clone(bouts)
+	table.insert(bords, attache)
+	for i = 1, #bords - 1 do
+		local a, b = bords[i], bords[i + 1]
+		local m, larg, cote = (a + b) / 2, (a - b).Magnitude, (a - b).Unit
+		local d = (m - poignet).Unit
+		local base, mil = poignet + (m - poignet) * 0.08, poignet + (m - poignet) * 0.55
+		local col = toiles[(i - 1) % #toiles + 1]
+		local e = ep * (0.26 + (i % 2) * 0.08)
+		A.segment(an, "AileToile" .. s[1] .. i, base, mil, larg * 0.34, e * 1.25, col, { cote = cote, cube = true })
+		A.segment(an, "AileToileBord" .. s[1] .. i, mil - d * ep, m - d * ep * 0.6, larg * 0.78, e, col, { cote = cote, cube = true })
+	end
+end
+
+-- Aile d'oiseau ouverte (D-53) : bras de l'épaule au poignet, n grandes plumes en éventail de dir0 (près du corps) à dir1
+-- (bout de l'aile), longueurs long0 à long1, et une rangée de couvertures ; tout est dans le plan de normale nrm
+function A.aileOuverte(an, s, epaule, poignet, nrm, n, dir0, dir1, long0, long1, larg, ep, bras, couleurs, couv)
+	nrm = nrm.Unit
+	A.segment(an, "AileBras" .. s[1], epaule, poignet, larg * 0.95, ep * 5.5, bras, { cote = (poignet - epaule).Unit:Cross(nrm), rab = larg * 0.2 })
+	for i = 1, n do
+		local t = (i - 1) / (n - 1)
+		local base = epaule:Lerp(poignet, 0.08 + 0.92 * t)
+		local d = dir0:Lerp(dir1, t).Unit
+		local l = long0 + (long1 - long0) * t
+		local k = i % 3
+		A.plat(an, "Plume" .. s[1] .. i, base, base + d * l, larg, ep * (1 + k * 0.4), couleurs[(i - 1) % #couleurs + 1], nrm)
+		A.plat(an, "PlumeC" .. s[1] .. i, base, base + d * l * 0.5, larg * 1.05, ep * (2.4 + k * 0.4), couv[(i - 1) % #couv + 1], nrm)
+	end
+end
+
+-- Anneau plat de planète dans le plan de normale nrm : n plaques tangentes au cercle de rayon r, largeur larg
+function A.anneau(an, nom, centre, nrm, r, larg, ep, n, couleurs)
+	nrm = nrm.Unit
+	local ref = math.abs(nrm.Y) < 0.9 and Vector3.yAxis or Vector3.xAxis
+	local a = nrm:Cross(ref).Unit
+	local b = nrm:Cross(a).Unit
+	local demi = (r + larg / 2) * math.tan(math.pi / n)
+	for i = 1, n do
+		local th = (i - 0.5) / n * 2 * math.pi
+		local d, t = a * math.cos(th) + b * math.sin(th), b * math.cos(th) - a * math.sin(th)
+		local o = centre + d * r
+		A.plat(an, nom .. i, o - t * demi, o + t * demi, larg, ep * (1 + (i % 2) * 0.3), couleurs[(i - 1) % #couleurs + 1], nrm)
+	end
+end
+
+-- Cristal (zone 13) : prisme tourné d'un huitième de tour et sa pointe, blocs simples
+function A.cristal(an, nom, base, dir, long, larg, couleur, pointe)
+	dir = dir.Unit
+	local ref = math.abs(dir.Y) < 0.9 and Vector3.yAxis or Vector3.xAxis
+	local x = dir:Cross(ref).Unit
+	local cote = (x + dir:Cross(x)).Unit
+	local bout = base + dir * long
+	A.segment(an, nom, base, bout, larg, larg, couleur, { cote = cote, cube = true })
+	A.segment(an, nom .. "Pointe", bout - dir * larg * 0.25, bout + dir * larg * 0.9, larg * 0.55, larg * 0.55, pointe or couleur, { cote = cote, cube = true })
+end
+
+-- Spirale (corne, coquille) dans le plan (ua, ub), du rayon r0 au rayon r1 ; blocs simples (zone 13)
+local GL = { 1, 1.13, 1.06 }
+function A.spirale(an, nom, centre, ua, ub, r0, r1, tours, n, larg, ep, couleurs)
+	local nrm = ua:Cross(ub).Unit
+	local pts = {}
+	for i = 0, n do
+		local t = i / n
+		local th = t * tours * 2 * math.pi
+		local r = r0 + (r1 - r0) * t
+		table.insert(pts, centre + ua * (r * math.cos(th)) + ub * (r * math.sin(th)))
+	end
+	for i = 1, n do
+		local a, b = pts[i], pts[i + 1]
+		local d = (b - a).Unit
+		local k = 1 - 0.45 * (i - 1) / n
+		A.segment(an, nom .. i, a - d * ep * k * 0.3, b + d * ep * k * 0.3, larg * k * GL[i % 3 + 1], ep * k * GL[(i + 1) % 3 + 1], couleurs[(i - 1) % #couleurs + 1], {
+			cote = nrm,
+			cube = true,
+		})
+	end
+	return pts
+end
+
+-- Grenouille ou crapaud assis ; C = { peau, sombre, ventre, bouche, iris }. Renvoie le repère de la tête.
+function A.batracien(an, C)
+	A.bloc(an, "Corps", v(0, 2.3, -0.5), 4.2, 2.6, 4.4, C.peau, { rot = A.rot(14) })
+	A.bloc(an, "Ventre", v(0, 1.9, 1.5), 3.2, 2.0, 1.2, C.ventre)
+	local T = A.repere(v(0, 3.6, 1.7), 4)
+	A.dans(an, "Tete", T, 0, 0, 0, 4.4, 1.9, 2.9, C.peau)
+	A.dans(an, "Gorge", T, 0, -0.95, 0.1, 3.7, 0.7, 2.5, C.ventre)
+	A.dans(an, "Bouche", T, 0, -0.5, 1.46, 3.6, 0.16, 0.12, C.bouche, { cube = true })
+	for _, s in { { "G", -1 }, { "D", 1 } } do
+		A.dans(an, "Bosse" .. s[1], T, s[2] * 1.35, 1.15, 0.3, 1.5, 1.4, 1.5, C.peau)
+		A.dans(an, "Iris" .. s[1], T, s[2] * 1.35, 1.2, 1.08, 1.1, 1.0, 0.16, C.iris, { cube = true })
+		A.dans(an, "Pupille" .. s[1], T, s[2] * 1.35, 1.2, 1.18, 0.75, 0.6, 0.14, A.NOIR, { cube = true })
+		A.dans(an, "Reflet" .. s[1], T, s[2] * 1.18, 1.36, 1.27, 0.24, 0.24, 0.08, A.BLANC, { cube = true })
+		A.chaine(an, "Bras" .. s[1], { v(s[2] * 1.5, 2.0, 1.0), v(s[2] * 2.2, 1.2, 1.5), v(s[2] * 2.0, 0.3, 2.2) }, { 0.9, 0.8, 0.7 }, { 0.9, 0.8, 0.7 }, C.peau)
+		A.bloc(an, "Main" .. s[1], v(s[2] * 2.0, 0.17, 2.6), 1.4, 0.34, 1.2, C.sombre)
+		A.bloc(an, "Cuisse" .. s[1], v(s[2] * 2.3, 1.5, -1.5), 1.4, 2.0, 3.0, C.peau, { rot = A.rot(-18) })
+		A.bloc(an, "Pied" .. s[1], v(s[2] * 2.7, 0.2, 0.1), 1.3, 0.4, 3.0, C.sombre)
+	end
+	return T
+end
+
 -- Met en Parts : hauteur (studs) du modèle fini, attributs { Zone, Rang, Rarete }
 local function bloc(modele, nom, taille, cf, p)
 	local part = Instance.new("Part")
@@ -623,7 +802,7 @@ end
 A.DETAILS = {
 	"Oeil", "Reflet", "Iris", "Pupille", "Sourcil", "Cil", "Larme", "Joue", "Nez", "Narine", "Bouche", "Langue",
 	"Dent", "Croc", "Moustache", "Griffe", "Ongle", "Coussinet", "Raie", "Rayure", "Tache", "Bande", "Rosette",
-	"Etoile", "Coeur", "Verrue", "Int",
+	"Etoile", "Coeur", "Verrue", "Int", "Eclair", "Lueur", "Fissure", "Cristal",
 }
 A.DETAILS_CAS = {
 	-- zone 1
@@ -721,6 +900,55 @@ A.DETAILS_CAS = {
 	CerfDeCristal = { plus = { "Cristal" } },
 	LionPrisme = { plus = { "Cristal" } },
 	HydreDeCristal = { plus = { "Cristal", "Geode" } },
+	-- zone 14
+	CorbeauDOrage = { plus = { "Plume" } },
+	CoqGirouette = { plus = { "Plume", "Girouette" } },
+	KirinDOrage = { plus = { "Ecaille" } },
+	ManticoreDOrage = { plus = { "AileDoigt" } },
+	-- zone 15
+	SourisDesMousses = { plus = { "ChampiPoint" } },
+	LucioleGeante = { plus = { "Aile" } },
+	CrapaudChampignon = { plus = { "ChampiPoint" } },
+	RatonLanterne = { plus = { "Masque", "Vitre" } },
+	BicheDeMousse = { plus = { "ChampiPoint", "Petale" } },
+	PaonTurquoise = { plus = { "Plume", "Ocelle" } },
+	ElanDesRacines = { plus = { "ChampiPoint" } },
+	RenardNeufQueues = { plus = { "Marque", "QueueBout" } },
+	TortueArbreMonde = { plus = { "Fruit", "ChampiPoint" } },
+	-- zone 16
+	PigeonMessager = { plus = { "Plume", "Ruban", "Cire" } },
+	LapinEcuyer = { plus = { "Rivet", "Fente" } },
+	ChevreDesRemparts = { plus = { "Bord" } },
+	FauconRoyal = { plus = { "Plume", "Bord" } },
+	OursPorteBanniere = { plus = { "Embleme", "Plante" } },
+	SanglierCuirasse = { plus = { "Rivet" } },
+	ChevalDeJoute = { plus = { "Bord", "Ecu" } },
+	AigleADeuxTetes = { plus = { "Plume", "Joyau", "Ecu" } },
+	MammouthCitadelle = { plus = { "Fenetre", "Porte", "Bord", "Motif" } },
+	-- zone 17
+	LoupDesEnfers = { plus = { "Flamme" } },
+	RatDesCendres = { plus = { "Flamme" } },
+	TaureauDeLave = { plus = { "Flamme" } },
+	Cerbere = { plus = { "Flamme", "Pointe" } },
+	BehemothDeLave = { plus = { "Flamme" } },
+	-- zone 18
+	ChienDeLEspace = { plus = { "Ecran", "Drapeau", "Bouton" } },
+	GrueLunaire = { plus = { "Plume" } },
+	ChatDeLEclipse = { plus = { "Couronne", "Lune" } },
+	MeduseDeLune = { plus = { "Ruban" } },
+	-- zone 19
+	EscargotPlanete = { plus = { "Anneau" } },
+	TatouComete = { plus = { "Trainee" } },
+	FlamantDeVenus = { plus = { "Plume" } },
+	LemurienDesAnneaux = { plus = { "Anneau", "Masque" } },
+	HippocampeDeNeptune = { plus = { "Anneau", "Nageoire", "Bulle" } },
+	PieuvreDeSaturne = { plus = { "Anneau", "Ventouse" } },
+	-- zone 20
+	CoccinelleConstellation = { plus = { "Trait" } },
+	ManchotNebuleuse = { plus = { "Nebuleuse" } },
+	CygneDeLaVoieLactee = { plus = { "Plume", "Lait" } },
+	CapricorneStellaire = { plus = { "Ecaille", "Nageoire", "Trait" } },
+	DragonGalaxie = { plus = { "Ecaille", "Galaxie", "AileDoigt", "Planete" } },
 }
 
 local function commencePar(base, liste)
