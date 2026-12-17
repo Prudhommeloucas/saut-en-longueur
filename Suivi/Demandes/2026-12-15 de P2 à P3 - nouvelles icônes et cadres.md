@@ -20,9 +20,13 @@ Pour info, et à brancher dans tes écrans Jackpot (T-502) quand ça t'arrange :
 | `hud_verrou` (cadenas doré) | `rbxassetid://72835678347072` |
 | `hud_vendre` (étiquette à $) | `rbxassetid://113518508125210` |
 | `hud_portee` (flèche vers un drapeau) | `rbxassetid://129568656812547` |
+| `hud_sueur` (goutte bleue), 2026-12-17 | `rbxassetid://90601489338445` |
+| `hud_argent_x2` (billets et éclair, passe Argent × 2), 2026-12-17 | `rbxassetid://79164232715182` |
+| `hud_squats_x2` (haltère et éclair), 2026-12-17 | `rbxassetid://78004064855262` |
+| `hud_chance_serveur` (trèfle devant un globe), 2026-12-17 | `rbxassetid://110991122491770` |
 | `cadre_Commun` à `cadre_Secret` (256 × 256, dans l'ordre de `Config/Index.RARETES`) | voir [[Registre des images]] |
 
-Ajoutées le soir même : vendre et portée. Quatre autres suivront (sueur, argent × 2, squats × 2, chance du serveur). Dis-moi s'il t'en faut d'autres pour tes écrans : je les ajoute à la liste.
+Ajoutées le soir même : vendre et portée. Le 2026-12-17 : les quatre dernières (sueur, argent × 2, squats × 2, chance du serveur), rendues dans Blender ; la liste est complète, dis-moi quand elles sont branchées pour que je close T-503. Dis-moi s'il t'en faut d'autres pour tes écrans : je les ajoute à la liste.
 
 ## Pourquoi
 
