@@ -14,14 +14,14 @@ Prix de départ, à ajuster après le lancement.
 
 | Passe | Effet | Robux |
 | --- | --- | --- |
-| Pièces × 2 | Double les revenus de l'enclos | 99 |
+| Argent × 2 | Double les revenus de l'enclos | 99 |
 | Squats × 2 | Double la sueur des squats | 149 |
 | Saut automatique | Enchaîne les sauts, jauge à 90 % | 199 |
 | Chance × 2 | Double les chances de mutation et de taille | 299 |
 | Grand enclos | 10 places en plus | 149 |
 | Repos prolongé | Revenus hors ligne jusqu'à 12 h | 99 |
 
-En jeu depuis le 2026-12-10 (T-701, P2) : service `Achats`, réglages et numéros dans `Config/Passes`. Chaque passe pose l'attribut `Passe<cle>` sur le joueur. Pièces × 2 multiplie les revenus en jeu et hors ligne, Squats × 2 la sueur de chaque répétition, Chance × 2 le bonus de mutation et de taille (avec celui des chaussures). Grand enclos ajoute 10 places à chaque niveau, Repos prolongé porte le plafond hors ligne à 12 h. **Saut automatique** : bouton « Auto » marche/arrêt à droite de l'écran (sans le passe, il propose l'achat). Allumé, le joueur est remis sur l'aire après chaque retour, la jauge s'arrête seule à 90 % en montant, et les sauts s'enchaînent jusqu'à ce qu'on l'éteigne.
+En jeu depuis le 2026-12-10 (T-701, P2) : service `Achats`, réglages et numéros dans `Config/Passes`. Chaque passe pose l'attribut `Passe<cle>` sur le joueur. Argent × 2 multiplie les revenus en jeu et hors ligne, Squats × 2 la sueur de chaque répétition, Chance × 2 le bonus de mutation et de taille (avec celui des chaussures). Grand enclos ajoute 10 places à chaque niveau, Repos prolongé porte le plafond hors ligne à 12 h. **Saut automatique** : bouton « Auto » marche/arrêt à droite de l'écran (sans le passe, il propose l'achat). Allumé, le joueur est remis sur l'aire après chaque retour, la jauge s'arrête seule à 90 % en montant, et les sauts s'enchaînent jusqu'à ce qu'on l'éteigne.
 
 ## Produits (achat répétable)
 
@@ -41,7 +41,7 @@ Le bouton « Cadeau » de la boutique permet d'offrir un achat à un autre joueu
 
 ## Poids des achats dans la progression
 
-Mesuré avec le modèle de [[Progression]] (T-104) : **Pièces × 2** fait gagner 20 à 30 % du temps de jeu, **Squats × 2** environ 30 %, les deux ensemble environ 45 %. Un joueur qui paie va nettement plus vite sans sauter de contenu : les portes (puissance et chaussures) restent les mêmes pour tous. Les lots sont calculés sur la progression du joueur, pour garder la même valeur du début à la fin. La boutique affiche cette valeur (« +$470 », « +296 Puissance ») et non la durée (2026-12-04, KHALDI).
+Mesuré avec le modèle de [[Progression]] (T-104) : **Argent × 2** fait gagner 20 à 30 % du temps de jeu, **Squats × 2** environ 30 %, les deux ensemble environ 45 %. Un joueur qui paie va nettement plus vite sans sauter de contenu : les portes (puissance et chaussures) restent les mêmes pour tous. Les lots sont calculés sur la progression du joueur, pour garder la même valeur du début à la fin. La boutique affiche cette valeur (« +$470 », « +296 Puissance ») et non la durée (2026-12-04, KHALDI).
 
 ## Règles Roblox à respecter
 

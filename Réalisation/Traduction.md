@@ -21,5 +21,5 @@ Enclos *plot*, places *slots*, sac à dos *backpack*, aire de saut *runway*, pui
 - Code : `Config/Textes` lu par un traducteur (`LocalizationService:GetTranslatorForPlayerAsync`, `FormatByKey`) plutôt que `string.format` ; le serveur envoie des clés et des valeurs, pas des phrases (messages `Notif`, annonces). Les noms passent par le même traducteur.
 - **Ordre des mots** : « Cerf Galaxie Titan » (annonce, révélation, cartes) se dit « Titan Galaxy Deer » en anglais ; l'assemblage du nom de l'animal doit suivre la langue.
 - Les écrans de P3 : vérifier que les textes écrits en dur sont bien remplacés (traduction automatique des `TextLabel` ou clé dans le plan).
-- Incohérence à trancher : le même passe s'appelle « Pièces × 2 » dans `Config/Passes` et « Argent × 2 » dans `Config/Boutique` (les deux sont dans le tableau).
+- Nom du passe des revenus : **Argent × 2** partout (D-61) ; `Config/Passes` changé en local, part avec le prochain envoi de code.
 - Relecture : vocabulaire et noms douteux validés par Loucas (2026-12-17) ; les traductions directes (animaux courants, chaussures, cages) n'ont pas été relues ligne à ligne. T-802 close après le branchement.

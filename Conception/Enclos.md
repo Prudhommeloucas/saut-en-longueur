@@ -22,7 +22,7 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 
 - Chaque animal de l'enclos rapporte son revenu par seconde ([[Animaux]]). Les pièces s'ajoutent automatiquement, sans bouton à toucher.
 - **Hors ligne** : au retour, le joueur reçoit les revenus de son absence, dans la limite de 2 heures (12 heures avec le passe « Repos prolongé », [[Monétisation]]) ; valeurs dans `Config/Animaux`.
-- En jeu depuis le 2026-12-09 (P1, service `Revenus`) : versement toutes les secondes (`Enclos.REVENUS_INTERVALLE`), les centimes gardés d'une seconde à l'autre. Hors ligne : absence = maintenant − dernière sauvegarde du profil, rien sous 60 s (`Enclos.HORS_LIGNE_MIN`) ; pièces versées par le serveur dès l'arrivée, puis écran « Bon retour ! » (durée, montant, plafond s'il a coupé, bouton « SUPER ! », [[HUD]]). Pas encore : passe « Repos prolongé » et « Pièces × 2 » (T-701), bonus de pièces de l'index.
+- En jeu depuis le 2026-12-09 (P1, service `Revenus`) : versement toutes les secondes (`Enclos.REVENUS_INTERVALLE`), les centimes gardés d'une seconde à l'autre. Hors ligne : absence = maintenant − dernière sauvegarde du profil, rien sous 60 s (`Enclos.HORS_LIGNE_MIN`) ; pièces versées par le serveur dès l'arrivée, puis écran « Bon retour ! » (durée, montant, plafond s'il a coupé, bouton « SUPER ! », [[HUD]]). Pas encore : passe « Repos prolongé » et « Argent × 2 » (T-701), bonus de pièces de l'index.
 
 ## Places et niveaux
 

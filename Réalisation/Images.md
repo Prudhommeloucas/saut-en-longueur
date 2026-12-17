@@ -24,7 +24,7 @@ Les sources vont dans `assets/images/`.
 | Valeurs | Pièce, niveau de squat, portée |
 | Menus | Animaux, index, boutique, Robux, réglages |
 | Actions | Fermer, valider, verrou, vendre |
-| Boosts | Pièces × 2, squats × 2, chance, chance du serveur |
+| Boosts | Argent × 2, squats × 2, chance, chance du serveur |
 | Raretés | Un cadre de couleur par rareté pour les cases d'animaux |
 | Passes | Une icône par passe ([[Monétisation]]), 512 × 512 |
 

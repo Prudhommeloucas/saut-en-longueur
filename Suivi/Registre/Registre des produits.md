@@ -8,7 +8,7 @@ Les 11 passes et 15 produits ci-dessous ont été créés le 2026-12-01 pour l'a
 
 | N° Roblox | Ancien nom | Nouveau passe proposé | Prix (Robux) | État |
 | --- | --- | --- | --- | --- |
-| 2105614556 | Pièces × 2 | Pièces × 2 | 99 | créé, à renommer |
+| 2105614556 | Pièces × 2 | Argent × 2 (D-61) | 99 | créé, à renommer |
 | 2107150527 | Entraînement × 2 | Squats × 2 | 149 | créé, à renommer |
 | 2105722542 | Saut automatique | Saut automatique | 199 | créé, à renommer |
 | 2105794579 | Chance aux œufs × 2 | Chance × 2 | 299 | créé, à renommer |

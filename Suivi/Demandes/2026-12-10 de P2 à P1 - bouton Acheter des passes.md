@@ -20,3 +20,5 @@ C'est le dernier morceau de T-701 ; le service livre le passe dès la fin de l'a
 
 ## Réponse
 
+
+- P2 (Loucas), 2026-12-17 : le passe garde le nom de la boutique, **Argent × 2** (D-61) ; `Config/Passes` suivra au prochain envoi de code de P2.
