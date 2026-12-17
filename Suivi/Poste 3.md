@@ -36,3 +36,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-17 — H-006 terminée : la bande blanche de la ligne de départ ne déborde plus (largeur de l'aire de saut seulement, 80 studs) et est plus basse (11 studs au lieu de 18). Posée dans la place partagée (version 450).
 - 2026-12-17 — H-007 terminée : bande blanche de la ligne de départ encore baissée (6 studs au lieu de 11). Posée dans la place partagée (version 451).
 - 2026-12-17 — H-008 terminée : bande blanche de la ligne de départ à 3 studs de haut (au lieu de 6). Posée dans la place partagée (version 452).
+- 2026-12-17 — H-009 terminée : bande blanche de la ligne de départ à 4,5 studs, moins dense (transparence 0,5 au sol au lieu de 0,2), posée pile sur le bord de l'aire de saut (x = 150). Posée dans la place partagée (version 453).
