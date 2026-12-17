@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-12-10
 tache: hors plan (suite de T-007)
 ---
@@ -18,3 +18,4 @@ Team Create : le déplacement se voit tout de suite chez tous.
 
 ## Réponse
 
+- P2, 2026-12-17 : close. Simple information, rien à répondre.

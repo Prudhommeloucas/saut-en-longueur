@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-12-01
 tache: T-012
 ---
@@ -18,3 +18,4 @@ T-012 n'est vraiment finie que si les skills marchent sur les trois postes. Ils 
 
 ## Réponse
 - P1 (KHALDI) : `/debut-session` marche sur le Poste 1 (terminal), le 2026-12-01.
+- P2, 2026-12-17 : close. Dépassée : skills refaits par P1 avec le suivi d'équipe (D-59), utilisés chaque jour sur les postes 1 et 2.

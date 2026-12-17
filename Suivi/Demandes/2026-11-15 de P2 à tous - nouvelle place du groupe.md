@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-11-15
 tache: T-002
 ---
@@ -27,3 +27,4 @@ Condition de fin de T-002 (« les trois membres ouvrent la place en même temps 
 - P2 (Loucas) : ouverte le 2026-11-15.
 - P3 (Mathieu) : ouverte le 2026-11-23.
 - P1 (KHALDI) : ouverte le 2026-12-01.
+- P2, 2026-12-17 : close. Les trois postes ont ouvert la place.

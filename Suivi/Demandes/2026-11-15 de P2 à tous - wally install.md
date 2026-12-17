@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: tous
-etat: ouverte
+etat: fait
 date: 2026-11-15
 tache: T-006
 ---
@@ -20,3 +20,4 @@ T-006 : `default.project.json` envoie `ServerPackages/` dans `ServerStorage.Serv
 
 - P2 (Loucas) : fait le 2026-11-15.
 - P1 (KHALDI) : fait le 2026-12-01 (PC fixe).
+- P2, 2026-12-17 : close. P3 n'a pas répondu ici, mais fait tourner le jeu par Rojo depuis (T-502), ce qui demande ServerPackages.
