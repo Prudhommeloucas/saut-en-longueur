@@ -114,4 +114,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-008 Lueur de départ à 3 studs (2026-12-17, P3 ; posée dans la place partagée, version 452)
 - [x] H-009 Lueur de départ un peu plus haute, moins dense, sur la ligne (2026-12-17, P3 ; posée dans la place partagée, version 453)
 - [x] H-010 Lueur de départ collée au sol, un peu plus grande (2026-12-17, P3 ; posée dans la place partagée, version 454)
-- [ ] H-011 Ciel de coucher de soleil (assignée : P3 par P3, 2026-12-17)
+- [x] H-011 Ciel de coucher de soleil (2026-12-17, P3 ; posé dans la place partagée, version 458)

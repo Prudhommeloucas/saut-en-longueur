@@ -23,3 +23,4 @@ Une image par ligne, dès qu'elle est publiée. Voir [[Images]].
 | Icônes des passes et produits (26, 512 × 512) | sur le Creator Hub | `assets/images/vitrine/` (script `source/vitrine.sh`) | envoyées avec les anciens noms, à refaire au renommage (T-703) |
 
 États : `dessinée`, `à importer`, `importée`, `validée`. Les icônes et les cadres viennent de l'ancien jeu (T-211 et T-306 de Loucas, [[Ancien jeu]]). Leur style suivra celui des écrans (T-501).
+| `ciel` Lf, Rt, Bk, Ft, Up, Dn (1024 × 1024, Dn 64 × 64 uni) et `soleil` (512 × 512) | `rbxassetid://84259859294457`, `115959471192974`, `133807645981463`, `118154714299807`, `104116086402316`, `102870563013707` ; soleil `108089681319213` (envoyés par P3 le 2026-12-17, H-011) | `assets/images/ciel/` (`generer_ciel.py`, `generer_soleil.py`) | importés, dans `Lighting.Sky` (plan `assets/plans/ciel.luau`) |
