@@ -11,6 +11,9 @@
 --   Sommet   : haut de l'étage du haut (20 de large). Surtout des arbres.
 --   Mur      : éléments « mur » (lianes, cascade) accrochés au bord de la corniche, côté couloir.
 -- Les murs sont lus sur la map (rien n'est codé en dur pour une zone).
+-- Zones de plus en plus grandes (H-018) : les réglages valent pour la zone 1 (couloir de 80). Ailleurs, les distances
+-- au sol suivent la largeur de la zone ; la taille des modèles et la corniche suivent sa racine carrée (map.luau), ce
+-- qui garde le même nombre de modèles et la même densité.
 -- Chaque modèle porte l'attribut Emplacement (Sol, Corniche, Sommet, Mur).
 
 local D = _G.Decor
@@ -19,6 +22,7 @@ local map = workspace.Map
 local ServerStorage = game:GetService("ServerStorage")
 
 -- Réglages du décor (pas de l'équilibrage du jeu : seulement la quantité, la place et la taille du décor)
+local LARGEUR_ZONE_1 = 80
 local R = {
 	parZone = 66, -- modèles par zone, murs et sol compris
 	partSol = 2 / 3,
@@ -222,16 +226,26 @@ local function decorerZone(ctx, biome, murs, sol)
 	local quotaMurs = math.floor(R.parZone * (1 - R.partSol) / nb + 0.5)
 	local quotaSol = math.floor(R.parZone * R.partSol / nb + 0.5)
 	local M, S = R.murs, R.sol
-	local l0, l1 = sol.l0 + R.marge, sol.l1 - R.marge
+	local taille = sol.largeur / LARGEUR_ZONE_1
+	local relief = math.sqrt(taille)
+	local marge = R.marge * relief
+	-- Place le long d'un mur : en X pour les côtés ; en Z pour le mur du fond, hors du milieu (atterrissages)
+	local function lelong(b)
+		if b.axe == "X" then
+			local d = E(r, marge, S.bande * taille)
+			return r:NextNumber() < 0.5 and sol.z0 + d or sol.z1 - d
+		end
+		return E(r, sol.l0 + marge, sol.l1 - marge)
+	end
 	-- Murs d'abord (les cascades débordent sur le sol), puis le sol
 	for _, b in liste do
 		local c, s = b.corniche, b.sommet
 		local reste = quotaMurs
 		if parmi(r, biome.decors, estMur) then
 			remplir(ctx, M.mur, function()
-				local p = point(b, b.face, E(r, l0, l1), c.y)
-				local mur = { mur = true, ctx = { hauteur = c.y - sol.y } }
-				return parmi(r, biome.decors, estMur), CFrame.lookAt(p, p + b.normale), 1, "Mur", mur
+				local p = point(b, b.face, lelong(b), c.y)
+				local mur = { mur = true, ctx = { hauteur = (c.y - sol.y) / taille } }
+				return parmi(r, biome.decors, estMur), CFrame.lookAt(p, p + b.normale), taille, "Mur", mur
 			end)
 			reste -= M.mur
 		end
@@ -239,41 +253,47 @@ local function decorerZone(ctx, biome, murs, sol)
 		local nDecor = math.floor(reste * M.partCornicheDecor + 0.5)
 		local nSommet = reste - nArbres - nDecor
 		remplir(ctx, nArbres, function()
-			local a = b.fondCorniche + b.sens * (M.fondArbres + E(r, -1, 1))
-			local p = point(b, a, E(r, c.l0 + R.marge, c.l1 - R.marge), c.y)
-			return parmi(r, biome.arbres), CFrame.new(p) * lacet(r), E(r, table.unpack(M.echelleArbres)), "Corniche"
+			local a = b.fondCorniche + b.sens * relief * (M.fondArbres + E(r, -1, 1))
+			local p = point(b, a, E(r, c.l0 + marge, c.l1 - marge), c.y)
+			return parmi(r, biome.arbres),
+				CFrame.new(p) * lacet(r),
+				relief * E(r, table.unpack(M.echelleArbres)),
+				"Corniche"
 		end)
 		remplir(ctx, nDecor, function()
-			local a = b.fondCorniche + b.sens * (M.devant + E(r, -1.5, 1.5))
-			local p = point(b, a, E(r, c.l0 + R.marge, c.l1 - R.marge), c.y)
+			local a = b.fondCorniche + b.sens * relief * (M.devant + E(r, -1.5, 1.5))
+			local p = point(b, a, E(r, c.l0 + marge, c.l1 - marge), c.y)
 			return parmi(r, biome.decors, sansMur),
 				CFrame.new(p) * lacet(r),
-				E(r, table.unpack(M.echelleDecor)),
+				relief * E(r, table.unpack(M.echelleDecor)),
 				"Corniche"
 		end)
 		remplir(ctx, nSommet, function()
-			local p = point(b, s.a + E(r, -2, 2), E(r, s.l0 + R.marge, s.l1 - R.marge), s.y)
+			local p = point(b, s.a + relief * E(r, -2, 2), E(r, s.l0 + marge, s.l1 - marge), s.y)
 			if r:NextNumber() < 0.75 then
-				return parmi(r, biome.arbres), CFrame.new(p) * lacet(r), E(r, table.unpack(M.echelleSommet)), "Sommet"
+				return parmi(r, biome.arbres),
+					CFrame.new(p) * lacet(r),
+					relief * E(r, table.unpack(M.echelleSommet)),
+					"Sommet"
 			end
-			return parmi(r, biome.decors, grand), CFrame.new(p) * lacet(r), M.echelleSommet[1], "Sommet"
+			return parmi(r, biome.decors, grand), CFrame.new(p) * lacet(r), relief * M.echelleSommet[1], "Sommet"
 		end)
 	end
 	for _, b in liste do
 		remplir(ctx, quotaSol, function()
-			local l = E(r, l0, l1)
+			local l = lelong(b)
 			if r:NextNumber() < S.partArbres then
-				local p = point(b, b.face + b.sens * E(r, table.unpack(S.distanceArbres)), l, sol.y)
+				local p = point(b, b.face + b.sens * taille * E(r, table.unpack(S.distanceArbres)), l, sol.y)
 				return parmi(r, biome.arbres),
 					CFrame.new(p) * lacet(r),
-					E(r, table.unpack(S.echelleArbres)),
+					relief * E(r, table.unpack(S.echelleArbres)),
 					"Sol",
 					{ sol = true }
 			end
-			local p = point(b, b.face + b.sens * E(r, table.unpack(S.distanceDecor)), l, sol.y)
+			local p = point(b, b.face + b.sens * taille * E(r, table.unpack(S.distanceDecor)), l, sol.y)
 			return parmi(r, biome.decors, sansMur),
 				CFrame.new(p) * lacet(r),
-				E(r, table.unpack(S.echelleDecor)),
+				relief * E(r, table.unpack(S.echelleDecor)),
 				"Sol",
 				{ sol = true }
 		end)
@@ -298,11 +318,13 @@ for i, zone in zones do
 	local biome = D.biomes[zone:GetAttribute("Biome")]
 	if biome then
 		local y, x0, x1 = -math.huge, math.huge, -math.huge
+		local z0, z1 = math.huge, -math.huge
 		for _, p in zone.Sol:GetChildren() do
 			if p:IsA("BasePart") then
 				local a0, a1 = aabb(p)
 				y = math.max(y, a1.Y)
 				x0, x1 = math.min(x0, a0.X), math.max(x1, a1.X)
+				z0, z1 = math.min(z0, a0.Z), math.max(z1, a1.Z)
 			end
 		end
 		local ancien = zone:FindFirstChild("Decor")
@@ -312,7 +334,7 @@ for i, zone in zones do
 		local dossier = Instance.new("Folder")
 		dossier.Name = "Decor"
 		local ctx = { r = Random.new(1000 + i), dossier = dossier, occupes = {}, n = {} }
-		decorerZone(ctx, biome, zone.Murs, { y = y, l0 = x0, l1 = x1 })
+		decorerZone(ctx, biome, zone.Murs, { y = y, l0 = x0, l1 = x1, z0 = z0, z1 = z1, largeur = z1 - z0 })
 		dossier.Parent = zone
 		local n = 0
 		for k, v in ctx.n do

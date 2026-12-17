@@ -44,6 +44,10 @@
 -- Spawn moins profond (2026-12-09, demande de KHALDI) : le mur du fond (ouest) avance de 30 vers l'aire de saut
 -- (X_FOND) ; enclos, postes de squat et stands de chaussures avancent d'autant, le point d'apparition et le
 -- retour passent à 15 de l'aire de saut ; ils deviennent invisibles (plus de plaque blanche). Couloir inchangé.
+--
+-- Zones de plus en plus grandes (2026-12-17, H-018, demande de KHALDI) : largeur du couloir et hauteur des murs
+-- × 1 en zone 1 à × AGRANDISSEMENT en zone 20, par paliers égaux. Longueur inchangée : distances et progression aussi.
+-- Relancer ensuite le décor (decor/99_placement.luau), qui lit la taille de chaque zone sur la map.
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -62,8 +66,9 @@ local X_FOND = 30 -- mur du fond du spawn (ouest) : le spawn va de X_FOND à L_S
 local W_SPAWN = 300 -- largeur du spawn (en Z, le long des enclos)
 local AIRE = 10 -- longueur de l'aire de saut, entre le bord du spawn (X = L_SPAWN) et le couloir
 local X_COULOIR = L_SPAWN + AIRE -- début du couloir
-local LARGEUR = 80 -- largeur du couloir
-local Z_COULOIR = (W_SPAWN - LARGEUR) / 2 -- bord -Z du sol du couloir (couloir centré sur le spawn)
+local LARGEUR = 80 -- largeur du couloir en zone 1
+local AGRANDISSEMENT = 4 -- largeur et hauteur de la dernière zone, par rapport à la première
+local Z_COULOIR = (W_SPAWN - LARGEUR) / 2 -- bord -Z du sol du couloir en zone 1 (couloir centré sur le spawn)
 
 -- Enclos : cinq côte à côte le long de Z
 local ENCLOS_X, ENCLOS_Z = 60, 52 -- taille d'un enclos
@@ -76,7 +81,7 @@ local MARCHE = 2 -- chaque zone est 2 studs plus bas que la précédente
 local EPAISSEUR_SOL = 4 -- sous le sol, la dalle descend encore d'une marche pour cacher le vide
 
 local Y_SPAWN = 22 -- dessus du sol du spawn
-local H_ETAGE = 45 -- hauteur de chaque étage de mur, comptée depuis le sol de la zone (y = 0 pour la zone 1)
+local H_ETAGE = 45 -- hauteur de chaque étage de mur en zone 1, comptée depuis le sol de la zone (y = 0 pour la zone 1)
 -- Murs du spawn : mêmes hauteurs absolues que ceux de la zone 1 (étage à 45, sommet à 90), pour se raccorder
 local MUR = 20 -- épaisseur d'un étage de mur
 local RECUL = 24 -- recul de l'étage du haut (corniche entre les deux étages)
@@ -255,18 +260,20 @@ end
 -- Un étage de mur avec son herbe et ses coulures.
 -- axe "X" : le mur longe X de a0 à a1 ; axe "Z" : il longe Z.
 -- p = position de la face côté jeu (sur l'autre axe), s = sens vers l'extérieur (+1 ou -1).
-local function etage(parent, nom, axe, a0, a1, p, s, epaisseur, yBas, yHaut, cMur, cSommet, cMurB, cSommetB)
+-- relief : échelle de l'herbe et de ses coulures (1 en zone 1).
+local function etage(parent, nom, axe, a0, a1, p, s, epaisseur, yBas, yHaut, relief, cMur, cSommet, cMurB, cSommetB)
+	local hHerbe = HERBE * relief
 	local function cadre(q0, q1, ya, yb, couleur, n)
 		if axe == "X" then
 			return boite(parent, n, a0, a1, ya, yb, q0, q1, couleur)
 		end
 		return boite(parent, n, q0, q1, ya, yb, a0, a1, couleur)
 	end
-	local corps = cadre(p, p + s * epaisseur, yBas, yHaut - HERBE, cMur, nom)
+	local corps = cadre(p, p + s * epaisseur, yBas, yHaut - hHerbe, cMur, nom)
 	studs(corps, true)
 	damier(corps, cMurB or nuance(cMur, -0.12), FACES_COTES)
 
-	local herbe = cadre(p - s * DEBORD, p + s * epaisseur, yHaut - HERBE, yHaut, cSommet, nom .. "Herbe")
+	local herbe = cadre(p - s * DEBORD, p + s * epaisseur, yHaut - hHerbe, yHaut, cSommet, nom .. "Herbe")
 	studs(herbe, true)
 	damier(herbe, cSommetB or nuance(cSommet, 0.1), { Enum.NormalId.Top })
 	studsTexture(herbe, FACES_COTES)
@@ -275,9 +282,9 @@ local function etage(parent, nom, axe, a0, a1, p, s, epaisseur, yBas, yHaut, cMu
 	local k = 0
 	for a = a0, a1 - 4, 4 do
 		k += 1
-		local l = COULURES[(k - 1) % #COULURES + 1]
+		local l = COULURES[(k - 1) % #COULURES + 1] * relief
 		if l > 0 then
-			local yb = yHaut - HERBE
+			local yb = yHaut - hHerbe
 			local coulure
 			if axe == "X" then
 				coulure = boite(parent, nom .. "Coulure", a, a + 4, yb - l, yb, p - s * DEBORD, p, cSommet)
@@ -291,10 +298,12 @@ end
 
 -- Mur en deux étages : en bas, pleine épaisseur de yBas à yEtage (étendue a0 → a1) ; en haut, reculé de RECUL
 -- vers l'extérieur, de yEtage à yHaut (étendue b0 → b1, pour fermer les angles avec les murs voisins).
--- c = { mur, sommet, mur B, sommet B }
-local function mur(parent, nom, axe, a0, a1, b0, b1, p, s, yBas, yEtage, yHaut, c)
-	etage(parent, nom .. "Bas", axe, a0, a1, p, s, MUR + RECUL, yBas, yEtage, c[1], c[2], c[3], c[4])
-	etage(parent, nom .. "Haut", axe, b0, b1, p + s * RECUL, s, MUR, yEtage, yHaut, c[1], c[2], c[3], c[4])
+-- c = { mur, sommet, mur B, sommet B } ; relief (1 par défaut) : échelle de l'épaisseur, du recul et de l'herbe
+local function mur(parent, nom, axe, a0, a1, b0, b1, p, s, yBas, yEtage, yHaut, c, relief)
+	local f = relief or 1
+	local recul, ep = RECUL * f, MUR * f
+	etage(parent, nom .. "Bas", axe, a0, a1, p, s, ep + recul, yBas, yEtage, f, c[1], c[2], c[3], c[4])
+	etage(parent, nom .. "Haut", axe, b0, b1, p + s * recul, s, ep, yEtage, yHaut, f, c[1], c[2], c[3], c[4])
 end
 
 -- Couleurs d'un biome : sol A, sol B, mur, sommet, mur B (ou nil), sommet B (ou nil)
@@ -480,17 +489,23 @@ for n = premiere, derniere do
 	local murs = dossier(zone, "Murs")
 	local y = -MARCHE * (n - 1) -- dessus du sol de toute la zone
 	local yBas = y - EPAISSEUR_SOL - MARCHE
+	-- Taille de la zone : largeur et étages × k ; épaisseurs, corniche et herbe × racine de k, comme le décor
+	local taille = 1 + (AGRANDISSEMENT - 1) * (n - 1) / (NB_ZONES - 1)
+	local relief = math.sqrt(taille)
+	local largeur = 2 * math.round(LARGEUR * taille / 2)
+	local zCouloir = (W_SPAWN - largeur) / 2
+	local hEtage = math.round(H_ETAGE * taille)
 
 	for k = 1, 3 do
 		local xs = x0 + SOUS_ZONE * (k - 1)
 		local t = (k == 1) and 0.08 or ((k == 3) and -0.08 or 0)
 
-		bloc(sol, "Bande", xs, Z_COULOIR, BANDE, LARGEUR, yBas, y - yBas, SABLE_BLANC)
+		bloc(sol, "Bande", xs, zCouloir, BANDE, largeur, yBas, y - yBas, SABLE_BLANC)
 		local dalle =
-			bloc(sol, "Dalle" .. k, xs + BANDE, Z_COULOIR, SOUS_ZONE - BANDE, LARGEUR, yBas, y - yBas, nuance(cA, t))
+			bloc(sol, "Dalle" .. k, xs + BANDE, zCouloir, SOUS_ZONE - BANDE, largeur, yBas, y - yBas, nuance(cA, t))
 		damier(dalle, nuance(cB, t), { Enum.NormalId.Top })
 
-		local sz = bloc(zone, "SousZone" .. k, xs, Z_COULOIR, SOUS_ZONE, LARGEUR, y, 2, BLANC)
+		local sz = bloc(zone, "SousZone" .. k, xs, zCouloir, SOUS_ZONE, largeur, y, 2, BLANC)
 		sz.Transparency = 1
 		sz.CanCollide = false
 		sz.CastShadow = false
@@ -499,19 +514,19 @@ for n = premiere, derniere do
 
 	-- Un mur de chaque côté par zone. Zone 1 : il part du bord du spawn (x = L_SPAWN) pour s'y raccorder.
 	-- Dernière zone : l'étage du haut se prolonge jusqu'à celui du mur du fond.
-	local e = MUR + RECUL
+	local e = (MUR + RECUL) * relief
 	local c = { cM, cS, cMB, cSB }
 	local a0 = (n == 1) and L_SPAWN or x0
 	local b0 = (n == 1) and (L_SPAWN + RECUL) or x0
 	local a1 = x0 + ZONE
-	local b1 = (n == NB_ZONES) and (x0 + ZONE + RECUL) or a1
-	mur(murs, "MurGauche", "X", a0, a1, b0, b1, Z_COULOIR, -1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
-	mur(murs, "MurDroit", "X", a0, a1, b0, b1, Z_COULOIR + LARGEUR, 1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
+	local b1 = (n == NB_ZONES) and (x0 + ZONE + RECUL * relief) or a1
+	mur(murs, "MurGauche", "X", a0, a1, b0, b1, zCouloir, -1, yBas, y + hEtage, y + 2 * hEtage, c, relief)
+	mur(murs, "MurDroit", "X", a0, a1, b0, b1, zCouloir + largeur, 1, yBas, y + hEtage, y + 2 * hEtage, c, relief)
 
 	if n == NB_ZONES then
 		local xf = x0 + ZONE
-		local z0, z1 = Z_COULOIR - e, Z_COULOIR + LARGEUR + e
-		mur(murs, "MurFond", "Z", z0, z1, z0, z1, xf, 1, yBas, y + H_ETAGE, y + 2 * H_ETAGE, c)
+		local z0, z1 = zCouloir - e, zCouloir + largeur + e
+		mur(murs, "MurFond", "Z", z0, z1, z0, z1, xf, 1, yBas, y + hEtage, y + 2 * hEtage, c, relief)
 	end
 
 	zone.Parent = couloir

@@ -39,7 +39,8 @@ Un sol d'une autre couleur à l'entrée du couloir. Le joueur qui y entre voit a
 ## Le couloir
 
 - Une longue ligne droite entre deux grands murs, qui part de l'aire de saut. On le voit depuis le spawn, de plus en plus loin. Le joueur ne le parcourt jamais à pied : il y vole puis revient au spawn.
-- Il est découpé en **zones**, une par biome, de même longueur, à fixer avec le plan (de l'ordre de 150 à 200 studs).
+- Il est découpé en **zones**, une par biome, de même longueur (180 studs).
+- **Zones de plus en plus grandes** (D-63) : la largeur du couloir et la hauteur des murs augmentent de zone en zone, par paliers égaux, de × 1 (zone 1 : 80 de large, murs de 90) à × 4 (zone 20 : 320 de large, murs de 360). La longueur ne change pas, donc les distances, les records et la progression non plus. Le décor grandit avec (× 2 en zone 20), avec le même nombre de modèles.
 - Chaque zone est découpée en **trois sous-zones de même taille** (60 studs chacune, D-22) : 3, 2 et 3 animaux. La sous-zone 1 donne les animaux les moins rares de la zone, la sous-zone 3 les plus rares ([[Animaux]]).
 - Le sol change de teinte d'une sous-zone à l'autre, et un panneau au début de chacune indique son numéro.
 - Les animaux de chaque sous-zone se promènent sur place, en décor, pour donner envie d'y aller.
