@@ -123,3 +123,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [ ] H-017 Animaux des enclos plus vivants : queue souple, ailes, oreilles et autres mouvements
 - [x] H-018 Zones du couloir de plus en plus grandes (largeur et hauteur, × 4 en zone 20) (2026-12-17, P1)
 - [x] H-019 Trajectoire du saut plus basse (2026-12-17, P1)
+- [ ] H-020 Zones du couloir plus longues et moins larges (suite de H-018)
