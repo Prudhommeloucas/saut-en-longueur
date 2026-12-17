@@ -109,3 +109,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [ ] H-003 Brancher les boutons d'achat et CADEAU ! de la Boutique (mode d'emploi : demandes de P2 à P1 du 2026-12-10 et du 2026-12-14) (assignée : P3 par P1, 2026-12-16)
 - [x] H-004 Lueur rose sur la ligne de départ (2026-12-17, P3 ; posée dans la place partagée, version 448)
 - [x] H-005 Lueur de départ blanche et droite, devant l'aire de saut (2026-12-17, P3 ; posée dans la place partagée, version 449)
+- [ ] H-006 Lueur de départ limitée à l'aire de saut (assignée : P3 par P3, 2026-12-17)
