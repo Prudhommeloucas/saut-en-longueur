@@ -32,8 +32,8 @@ Les captures garanties sont dans `Config/Animaux.DEBUT` (n° de capture du joueu
 
 ## L'échelle (D-28, D-35)
 
-- **20 zones, 60 sous-zones** de 60 studs : le couloir fait 3 600 studs (T-204).
-- **Plus de 7 000 niveaux de squat** : 1 point de puissance = 0,5 stud, donc 120 niveaux par sous-zone ; la sous-zone 20-3 demande le niveau 7 041.
+- **20 zones, 60 sous-zones** de 60 m : le couloir fait 3 600 m (T-204). Ces mètres sont ceux du saut ; sur la map, les sous-zones s'allongent (D-64, [[Map]]), sans effet sur l'équilibrage.
+- **Plus de 7 000 niveaux de squat** : 1 point de puissance = 0,5 m, donc 120 niveaux par sous-zone ; la sous-zone 20-3 demande le niveau 7 041.
 - **60 niveaux de cage à squat**, **60 paires de chaussures**, **26 niveaux d'enclos** (10 à 60 places).
 - Les nombres vont jusqu'à 10³⁶ (prix des dernières paires et cages) : dollars en NumberValue (D-28) ; le jeu abrège en K, M, Md puis aa, ab… (`Util/Nombres`), les notes en K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc, Ud.
 
@@ -56,7 +56,7 @@ Les captures garanties sont dans `Config/Animaux.DEBUT` (n° de capture du joueu
 | Vente | 20 × revenu par seconde | `Animaux.VENTE` |
 | Premières captures | garanties aux captures 1, 2, 3, 5, 7, 10, 14, 20 | `Animaux.DEBUT` |
 
-Pourquoi 0,5 stud par point : 7 000 niveaux dans un couloir de 3 600 studs, sans allonger les sous-zones ni le vol. Les niveaux restent fréquents : plusieurs par seconde au début, quelques secondes en zone 5, quelques minutes à la fin.
+Pourquoi 0,5 m par point : 7 000 niveaux dans un couloir de 3 600 m, sans allonger les sous-zones ni le vol. Les niveaux restent fréquents : plusieurs par seconde au début, quelques secondes en zone 5, quelques minutes à la fin.
 
 ## Table de la progression
 

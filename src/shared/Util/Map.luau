@@ -3,6 +3,8 @@
 -- Côté joueur, le streaming peut décharger une Part lointaine : on garde alors la dernière valeur connue.
 local CollectionService = game:GetService("CollectionService")
 
+local Squat = require(script.Parent.Parent:WaitForChild("Config"):WaitForChild("Squat"))
+
 local Map = {}
 
 local MONDE_PAR_DEFAUT = 1
@@ -58,45 +60,31 @@ local function memoriser(cle: string, valeur: any?): any?
 end
 
 -- Saut (T-303) -------------------------------------------------------------
--- Point au sol où atterrit un saut de « distance » studs depuis la ligne de départ (bord +X de l'aire de saut),
--- dans l'axe de l'aire, sur la sous-zone qu'il touche (au-delà de la dernière : au bout de celle-ci).
--- Renvoie aussi la Part de la sous-zone (attributs Zone et SousZone). nil si l'aire n'est pas chargée.
+-- Point au sol où atterrit un saut de « distance » mètres, dans l'axe de l'aire de saut, et la Part de la sous-zone
+-- touchée (attributs Zone et SousZone). Chaque sous-zone compte METRES_SOUS_ZONE mètres, étirés sur sa longueur ; au-delà
+-- de la dernière : au bout de celle-ci. Sous-zone absente (streaming) : la plus proche. nil si l'aire n'est pas chargée.
 function Map.atterrissage(distance: number): (Vector3?, BasePart?)
 	local aire = Map.premier("AireSaut") :: BasePart?
 	if not aire then
 		return nil, nil
 	end
-	local x = aire.Position.X + aire.Size.X / 2 + distance
-	local cible, derniere, finDerniere = nil, nil, -math.huge
-	local proche, ecartProche = nil, math.huge
+	local rang = math.floor(distance / Squat.METRES_SOUS_ZONE) -- 0 : première sous-zone du couloir
+	local cible: BasePart?, rangCible, ecartCible = nil, 0, math.huge
 	for _, sz in Map.tous("SousZone") do
-		if sz:IsA("BasePart") then
-			local debut, fin = sz.Position.X - sz.Size.X / 2, sz.Position.X + sz.Size.X / 2
-			if x >= debut and x < fin then
-				cible = sz
-			end
-			if fin > finDerniere then
-				derniere, finDerniere = sz, fin
-			end
-			local ecart = math.max(debut - x, x - fin, 0)
-			if ecart < ecartProche then
-				proche, ecartProche = sz, ecart
+		local zone, sous = sz:GetAttribute("Zone"), sz:GetAttribute("SousZone")
+		if sz:IsA("BasePart") and type(zone) == "number" and type(sous) == "number" then
+			local r = 3 * (zone - 1) + sous - 1
+			if math.abs(r - rang) < ecartCible then
+				cible, rangCible, ecartCible = sz, r, math.abs(r - rang)
 			end
 		end
 	end
 	if not cible then
-		if not derniere then
-			return nil, nil
-		end
-		if x >= finDerniere then
-			-- au-delà du bout du couloir : au bout de la dernière sous-zone
-			cible, x = derniere, finDerniere - 2
-		else
-			-- dans un trou entre deux sous-zones (T-308 : un trou de 2 studs avant 3-3 donnait des animaux de 20-3) :
-			-- la sous-zone la plus proche
-			cible = proche
-		end
+		return nil, nil
 	end
+	-- au plus à 2 studs du bout, pour rester sur la sous-zone
+	local part = math.clamp(distance / Squat.METRES_SOUS_ZONE - rangCible, 0, 1)
+	local x = cible.Position.X - cible.Size.X / 2 + math.min(part * cible.Size.X, cible.Size.X - 2)
 	return Vector3.new(x, cible.Position.Y + cible.Size.Y / 2, aire.Position.Z), cible
 end
 

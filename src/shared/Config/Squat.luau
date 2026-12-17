@@ -7,11 +7,12 @@ local Squat = {}
 Squat.INTERVALLE = 0.5
 
 -- Puissance : PUISSANCE_DEPART au niveau 1, puis + PUISSANCE_PAR_NIVEAU à chaque niveau, quel que soit le niveau.
--- 1 point de puissance = STUDS_PAR_PUISSANCE stud de saut : une sous-zone (60 studs) demande 120 niveaux, la dernière
+-- 1 point de puissance = STUDS_PAR_PUISSANCE mètre de saut : une sous-zone (60 m) demande 120 niveaux, la dernière
 -- (20-3) le niveau 7 041.
 Squat.PUISSANCE_DEPART = 40
 Squat.PUISSANCE_PAR_NIVEAU = 1
 Squat.STUDS_PAR_PUISSANCE = 0.5
+Squat.METRES_SOUS_ZONE = 60 -- 1 m = 1 stud en zone 1, plus ensuite : les sous-zones s'allongent (H-020)
 
 -- Bouton de test « Force » (en Studio seulement, contrôleur Triche) : niveaux de squat donnés à chaque clic
 Squat.TRICHE_NIVEAUX = 1000
@@ -168,7 +169,8 @@ function Squat.puissance(n: number): number
 	return Squat.PUISSANCE_DEPART + Squat.PUISSANCE_PAR_NIVEAU * (n - 1)
 end
 
--- Distance du saut (studs) pour une puissance donnée
+-- Distance du saut (mètres) pour une puissance donnée. Une sous-zone vaut toujours METRES_SOUS_ZONE mètres, même si
+-- elle est plus longue en studs sur la map (Util/Map.atterrissage) : agrandir une zone ne change pas la progression.
 function Squat.distance(puissance: number): number
 	return puissance * Squat.STUDS_PAR_PUISSANCE
 end

@@ -38,7 +38,7 @@ local function puissanceMax(player: Player): number
 	return Squat.puissance(if type(niveau) == "number" then niveau else 1)
 end
 
--- Distance du prochain saut, en studs
+-- Distance du prochain saut, en mètres (Squat.distance)
 function Saut.distanceDe(player: Player): number
 	return Squat.distance(
 		SautConfig.puissanceUtilisee(
@@ -75,7 +75,7 @@ local function chargerDevant(
 	end
 	local longueur = direction.Magnitude
 	direction = direction.Unit
-	local vitesse = distance / SautConfig.dureeVol(distance)
+	local vitesse = longueur / SautConfig.dureeVol(distance)
 	local avance = math.max(vitesse * SautConfig.CHARGEMENT_AVANCE, SautConfig.CHARGEMENT_AVANCE_MIN)
 	local function demander(point: Vector3)
 		pcall(player.RequestStreamAroundAsync, player, point, 1)
@@ -154,7 +154,7 @@ local function surLancer(player: Player)
 		local echelle = math.clamp(finale / 200, EffetsConfig.SABLE_ECHELLE_MIN, EffetsConfig.SABLE_ECHELLE_MAX)
 		jouerSon(Effets.jouer("Sable", point or arrivee, echelle), Sons.Atterrissage, 1.5)
 		if player.Parent then
-			-- Record : 1 stud = 1 m, comme l'affiche le client (Nombres.distance(distance) sans conversion)
+			-- Record en mètres, comme l'affiche le client (Nombres.distance(distance) sans conversion)
 			if finale > (player:GetAttribute("Record") or 0) then
 				player:SetAttribute("Record", finale)
 				local ls = player:FindFirstChild("leaderstats")
@@ -230,15 +230,17 @@ end
 -- Envoie au joueur le couloir pas à pas, jusqu'à son atterrissage le plus loin possible (Config/Saut, PRECHARGE_*) :
 -- chargé peu à peu au spawn plutôt que d'un coup pendant le vol
 local function prechargerCouloir(player: Player)
-	local fait = 0 -- distance depuis l'aire jusqu'où le couloir a été demandé
+	local fait = 0 -- studs depuis l'aire jusqu'où le couloir a été demandé
 	while player.Parent do
 		local aire = Map.premier("AireSaut") :: BasePart?
 		if aire and player.Character and not enSaut[player] and Donnees.estCharge(player) then
-			local cible = SautConfig.distanceAvecAnneaux(Saut.distanceDe(player), SautConfig.ANNEAUX_MAX)
-				+ SautConfig.PRECHARGE_MARGE
+			local ligne = aire.Position.X + aire.Size.X / 2
+			local loin =
+				Map.atterrissage(SautConfig.distanceAvecAnneaux(Saut.distanceDe(player), SautConfig.ANNEAUX_MAX))
+			local cible = if loin then loin.X - ligne + SautConfig.PRECHARGE_MARGE else 0
 			if fait < cible then
 				fait = math.min(fait + SautConfig.PRECHARGE_PAS, cible)
-				local x = aire.Position.X + aire.Size.X / 2 + fait
+				local x = ligne + fait
 				pcall(player.RequestStreamAroundAsync, player, Vector3.new(x, aire.Position.Y, aire.Position.Z), 2)
 				task.wait(SautConfig.PRECHARGE_PAUSE)
 				continue

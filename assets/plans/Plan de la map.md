@@ -27,21 +27,24 @@ Relevé de la planche Claude Design « Plan de la map — Lance-toi ! » (https:
 
 | Nom | Tag | Position X, Z | Taille X × Z | Hauteur | Attributs |
 | --- | --- | --- | --- | --- | --- |
-| Marche de la zone N (N = 1 à 20) | — | 160 + 180 × (N − 1), 110 | 180 × 80 | dessus à Y = −2 × (N − 1), épaisseur 6 (4 + une marche) | une marche par zone, trois dalles |
+| Marche de la zone N (N = 1 à 20) | — | début de la zone N (tableau plus bas), 110 | 180 × 80 | dessus à Y = −2 × (N − 1), épaisseur 6 (4 + une marche) | une marche par zone, trois dalles |
 | `Bande` | — | début de chaque marche | 2 × 80 | comme la marche | blanc sablé `#f3ead6` |
 | `Dalle1` à `Dalle3` | — | après la bande | 58 × 80 | comme la marche | damier du biome |
-| `ZoneN.SousZoneK` | `SousZone` | 160 + 180 × (N − 1) + 60 × (K − 1), 110 | 60 × 80 | du dessus de la marche à + 2 | `Zone` = N, `SousZone` = K ; invisible, sans collision |
+| `ZoneN.SousZoneK` | `SousZone` | début de la zone N + sous-zone × (K − 1), 110 | 60 × 80 | du dessus de la marche à + 2 | `Zone` = N, `SousZone` = K ; invisible, sans collision |
 | `MurGauche`, `MurDroit` (un par zone) | — | Z 110 vers −Z et Z 190 vers +Z, le long de la zone ; zone 1 dès X 150 | voir Murs | étage à 45, sommet à 90 au-dessus de la marche | couleurs du biome |
-| `MurFond` | — | X 3760 → 3848 | 88 × 496 | en deux étages, 360 au-dessus de la dernière marche (Y = −38) | ferme le couloir |
+| `MurFond` | — | X 9160 → 9248 | 88 × 336 | en deux étages, 360 au-dessus de la dernière marche (Y = −38) | ferme le couloir |
 
-**Zones de plus en plus grandes** (H-018, D-63, 2026-12-17) : les tailles en travers et les hauteurs des tableaux sont celles de la zone 1. En zone N, taille = 1 + 3 × (N − 1) / 19 (constante `AGRANDISSEMENT` de `map.luau`) : la largeur et la hauteur des étages sont multipliées par cette taille ; l'épaisseur des murs, la corniche, l'herbe et les modèles du décor par sa racine carrée. Le couloir reste centré sur Z 150.
+**Zones de plus en plus grandes** (H-018 puis H-020, D-64, 2026-12-17) : les tailles des tableaux sont celles de la zone 1. En zone N, taille = 1 + 3 × (N − 1) / 19 (constante `AGRANDISSEMENT` de `map.luau`) : la longueur des sous-zones (arrondie à 4) et la hauteur des étages sont multipliées par cette taille ; la largeur, l'épaisseur des murs, la corniche, l'herbe et les modèles du décor par sa racine carrée. Le couloir reste centré sur Z 150.
 
 | Zone | 1 | 5 | 10 | 15 | 20 |
 | --- | --- | --- | --- | --- | --- |
-| Largeur | 80 | 130 | 194 | 256 | 320 |
+| Début (X) | 160 | 1048 | 2800 | 5260 | 8440 |
+| Longueur | 180 | 288 | 432 | 576 | 720 |
+| Sous-zone | 60 | 96 | 144 | 192 | 240 |
+| Largeur | 80 | 102 | 124 | 144 | 160 |
 | Hauteur des murs | 90 | 146 | 218 | 288 | 360 |
 
-Vingt zones de 180 studs (3 600 au total ; zones 11 à 20 ajoutées à T-204, biomes de D-39), trois sous-zones égales de 60 ; une marche de 2 par zone, la dernière à Y = −38. Le couloir commence en X 160, juste après l'aire de saut (constante `AIRE`), et il est centré sur la largeur du spawn. Biomes et couleurs dans [[Map]].
+Vingt zones (9 000 studs au total, jusqu'à X 9160 ; zones 11 à 20 ajoutées à T-204, biomes de D-39), trois sous-zones égales par zone, qui valent chacune 60 m de saut ; une marche de 2 par zone, la dernière à Y = −38. Le couloir commence en X 160, juste après l'aire de saut (constante `AIRE`), et il est centré sur la largeur du spawn. Biomes et couleurs dans [[Map]].
 
 ## Murs
 

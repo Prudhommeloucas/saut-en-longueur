@@ -11,9 +11,9 @@
 --   Sommet   : haut de l'étage du haut (20 de large). Surtout des arbres.
 --   Mur      : éléments « mur » (lianes, cascade) accrochés au bord de la corniche, côté couloir.
 -- Les murs sont lus sur la map (rien n'est codé en dur pour une zone).
--- Zones de plus en plus grandes (H-018) : les réglages valent pour la zone 1 (couloir de 80). Ailleurs, les distances
--- au sol suivent la largeur de la zone ; la taille des modèles et la corniche suivent sa racine carrée (map.luau), ce
--- qui garde le même nombre de modèles et la même densité.
+-- Zones de plus en plus grandes (H-018, H-020) : les réglages valent pour la zone 1 (couloir de 80). Ailleurs, les
+-- distances en travers et la taille des modèles suivent la largeur de la zone (relief), la hauteur des éléments de mur
+-- son carré, comme les murs (map.luau).
 -- Chaque modèle porte l'attribut Emplacement (Sol, Corniche, Sommet, Mur).
 
 local D = _G.Decor
@@ -226,13 +226,13 @@ local function decorerZone(ctx, biome, murs, sol)
 	local quotaMurs = math.floor(R.parZone * (1 - R.partSol) / nb + 0.5)
 	local quotaSol = math.floor(R.parZone * R.partSol / nb + 0.5)
 	local M, S = R.murs, R.sol
-	local taille = sol.largeur / LARGEUR_ZONE_1
-	local relief = math.sqrt(taille)
+	local relief = sol.largeur / LARGEUR_ZONE_1
+	local taille = relief * relief
 	local marge = R.marge * relief
 	-- Place le long d'un mur : en X pour les côtés ; en Z pour le mur du fond, hors du milieu (atterrissages)
 	local function lelong(b)
 		if b.axe == "X" then
-			local d = E(r, marge, S.bande * taille)
+			local d = E(r, marge, S.bande * relief)
 			return r:NextNumber() < 0.5 and sol.z0 + d or sol.z1 - d
 		end
 		return E(r, sol.l0 + marge, sol.l1 - marge)
@@ -283,14 +283,14 @@ local function decorerZone(ctx, biome, murs, sol)
 		remplir(ctx, quotaSol, function()
 			local l = lelong(b)
 			if r:NextNumber() < S.partArbres then
-				local p = point(b, b.face + b.sens * taille * E(r, table.unpack(S.distanceArbres)), l, sol.y)
+				local p = point(b, b.face + b.sens * relief * E(r, table.unpack(S.distanceArbres)), l, sol.y)
 				return parmi(r, biome.arbres),
 					CFrame.new(p) * lacet(r),
 					relief * E(r, table.unpack(S.echelleArbres)),
 					"Sol",
 					{ sol = true }
 			end
-			local p = point(b, b.face + b.sens * taille * E(r, table.unpack(S.distanceDecor)), l, sol.y)
+			local p = point(b, b.face + b.sens * relief * E(r, table.unpack(S.distanceDecor)), l, sol.y)
 			return parmi(r, biome.decors, sansMur),
 				CFrame.new(p) * lacet(r),
 				relief * E(r, table.unpack(S.echelleDecor)),

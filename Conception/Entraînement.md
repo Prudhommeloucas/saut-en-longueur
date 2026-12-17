@@ -18,7 +18,7 @@ L'unité de la barre est la **sueur** (icône : une goutte bleue ; en anglais *S
 
 - **Chaque niveau donne + 1 de puissance**, quel que soit le niveau. Puissance = 40 + niveau − 1 ; 1 point de puissance = 0,5 stud de saut ([[Saut]], T-106). C'est le nombre affiché dans le HUD à côté de l'icône de puissance.
 - **Chaque niveau demande 0,579 % de sueur de plus** que le précédent (2^(1/120) : × 2 par sous-zone, autant que la cage suivante, D-43) : 4,5 pour le niveau 1, 8 au niveau 100, 1,4 K au niveau 1 000, 150 M au niveau 3 000, 15 T au niveau 5 000, 1,6 Qi au niveau 7 000 (D-58, T-308 : 6 pour le niveau 1 avant).
-- Une sous-zone fait 60 studs : il faut 120 niveaux pour passer à la suivante, 7 041 pour atteindre la dernière (20-3). Le détail et les raisons sont dans [[Progression]].
+- Une sous-zone vaut 60 m de saut : il faut 120 niveaux pour passer à la suivante, 7 041 pour atteindre la dernière (20-3). Le détail et les raisons sont dans [[Progression]].
 
 ## La cage à squat
 
