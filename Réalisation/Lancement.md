@@ -19,6 +19,8 @@ Le jeu vit dans l'expérience de l'ancien jeu, mise en place le 2026-11-15 par L
 
 ## Avant d'ouvrir au public
 
+Le résumé ci-dessous ; la liste détaillée, avec la manière de vérifier chaque point, est dans [[Liste de contrôle]] (T-804).
+
 - [ ] Sauvegarde testée : jouer, quitter, revenir, retrouver ses animaux. Tester aussi une coupure pendant un achat.
 - [ ] Revenus hors ligne vérifiés après une vraie absence.
 - [ ] Partie complète avec un compte neuf, sur téléphone, jusqu'à la zone 2.

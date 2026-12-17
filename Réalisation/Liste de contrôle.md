@@ -1,0 +1,87 @@
+# Liste de contrôle
+
+À cocher avant la bêta fermée, puis avant l'ouverture publique (T-804, T-805). Chaque ligne dit **comment** vérifier. On coche avec la date et le poste : `- [x] … (2026-12-20, P2)`. Un point raté devient une tâche `H-…` et se recoche après correction. Voir [[Lancement]] pour l'ouverture en deux temps et les mesures.
+
+Écrite le 2026-12-17 (P2), avant la fin de T-410, T-502, T-701 et T-801 à T-803 : à relire quand elles seront finies.
+
+## 0. Avant de commencer
+
+- [ ] Toutes les tâches des phases 3 à 8 cochées sauf T-804 et T-805 ([[Tâches]]), aucune réservation ouverte.
+- [ ] La place partagée est synchronisée avec `master` (skill `sync-place`), et le jeu est **publié** (Fichier → Publier sur Roblox).
+- [ ] Sortie de Studio sans erreur rouge pendant une partie de 10 minutes (serveur et client).
+- [ ] Selene et StyLua sans erreur sur `src/`.
+
+## 1. Sauvegarde ([[Sauvegarde]])
+
+Dans le **jeu publié**, pas dans Studio.
+
+- [ ] Compte neuf : jouer 5 minutes, quitter, revenir : sueur, niveau, chaussures, animaux et enclos retrouvés.
+- [ ] Quitter pendant un saut et pendant la révélation : rien de perdu, pas d'animal en double.
+- [ ] Changer de serveur tout de suite après avoir quitté : le verrou de session laisse entrer après l'attente, rien n'est écrasé.
+- [ ] Revenus hors ligne : partir 10 minutes, revenir, la somme correspond à 10 minutes de revenus. Avec Repos prolongé, le plafond passe de 2 h à 12 h.
+- [ ] `Donnees.MODE_STUDIO` : décider si Studio écrit encore dans le vrai magasin pendant la bêta. Les profils de test de l'équipe peuvent rester, rien d'autre ne les distingue.
+- [ ] Classements : le magasin de Studio porte bien son suffixe et ne se mélange pas avec celui du jeu.
+
+## 2. Boucle de jeu
+
+- [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2.
+- [ ] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone.
+- [ ] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio.
+- [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5.
+- [ ] Vente d'un animal, achat de chaussures, montée de niveau d'enclos et de cage : prix déduit, effet visible, sauvegardé.
+- [ ] Une annonce de secret ou de Titan à tout le serveur s'affiche chez les autres joueurs.
+
+## 3. Achats ([[Monétisation]], [[Registre des produits]])
+
+Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
+
+- [ ] Les six passes sont renommés, avec leur icône et leur prix, et sont en vente ; la tarification gérée est coupée. Les textes et les icônes sont dans `assets/images/vitrine/creator_hub/` (H-016).
+- [ ] Les 16 produits sont en vente. Chance du serveur × 16 est créé et son numéro est reporté dans `Config/Produits` et dans le registre.
+- [ ] Chaque passe : acheter, puis vérifier l'effet (argent × 2, sueur × 2, bouton Auto, chance × 2, +10 places, plafond hors ligne 12 h). Quitter et revenir : le passe est toujours actif.
+- [ ] Chaque famille de produits : acheter une fois, vérifier la livraison et le message. Saut chanceux : la réserve baisse d'un saut à chaque saut.
+- [ ] Cadeau à un autre joueur du serveur : il reçoit le produit et le message.
+- [ ] Coupure pendant un achat (quitter juste après avoir payé) : le produit est livré au retour, une seule fois.
+- [ ] Les boutons « Acheter » et « CADEAU ! » de la boutique ouvrent la bonne fenêtre d'achat (H-003).
+
+## 4. Règles de Roblox
+
+- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat.
+- [ ] Un compte d'un pays qui interdit les tirages payants ne les voit pas (attribut `TiragesPayantsInterdits` posé par `PolicyService`). On le vérifie en forçant l'attribut à vrai en Studio.
+- [ ] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis.
+- [ ] Aucun texte, nom ni image repris des jeux de [[Référence]] ([[Décisions]]).
+- [ ] Les filtres de texte s'appliquent partout où un joueur peut écrire : pour l'instant nulle part, à revérifier si un champ de texte est ajouté.
+
+## 5. Vitrine ([[Images]])
+
+- [ ] Icône, trois miniatures, titre et description en français et en anglais mis en ligne (`assets/images/vitrine/jeu/`, T-803).
+- [ ] Nom public de l'expérience, à la place de « saut en longueur ».
+- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités.
+
+## 6. Traduction ([[Traduction]])
+
+- [ ] La table `assets/traduction/textes.csv` est importée dans le Creator Hub, l'anglais relu.
+- [ ] Partie complète avec Studio réglé en anglais : aucun texte français qui dépasse, pas de bouton coupé.
+- [ ] Les majuscules accentuées s'affichent bien (`Style.majuscules`, demande à P3 du 2026-12-17).
+
+## 7. Appareils et performance
+
+- [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone).
+- [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox.
+- [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran.
+- [ ] Mémoire du client sous 1,5 Go sur téléphone après 30 minutes (Console du développeur → Mémoire).
+
+## 8. Sons
+
+- [ ] Musique, ambiance de chaque zone, sons du saut, de la capture et de la révélation audibles dans le jeu publié : tous les sons appartiennent au groupe OGC Studio ([[Sons et musique]], [[Registre des sons]]).
+- [ ] Réglages : couper la musique et les sons marche, et le choix est gardé.
+
+## 9. Mesures ([[Lancement]])
+
+- [ ] L'entonnoir des premières minutes apparaît dans Creator Hub → Analytique après une partie de test (`LogOnboardingFunnelStepEvent`).
+- [ ] Les achats apparaissent dans l'analytique des revenus.
+
+## 10. Bêta fermée
+
+- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours.
+- [ ] Une à deux semaines ; à la fin : blocages corrigés, équilibrage de la première heure revu, rétention à 1 jour notée.
+- [ ] Une mise à jour prête pour la semaine qui suit l'ouverture publique (T-805).
