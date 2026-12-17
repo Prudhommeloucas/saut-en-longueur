@@ -521,6 +521,8 @@ local function voler(
 			SautConfig.ANNEAU_SURSAUT_MIN,
 			SautConfig.ANNEAU_SURSAUT_MAX
 		)
+		-- Sous le plafond : sans lui, les sursauts s'additionnent et le joueur passe au-dessus des murs
+		gain = math.min(gain, math.max(SautConfig.VOL_PLAFOND - (ici.Y - solEn(ici.X)), 0))
 		arc = {
 			t0 = t,
 			T = arc.t0 + arc.T - t + SautConfig.ANNEAU_TEMPS,

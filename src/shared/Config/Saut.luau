@@ -19,7 +19,10 @@ Saut.VOL_VITESSE = 300 -- studs/s
 Saut.VOL_DUREE_MAX = 5.5
 Saut.VOL_HAUTEUR = 0.3 -- hauteur de l'arc au-dessus de la ligne droite = part de la distance, bornée :
 Saut.VOL_HAUTEUR_MIN = 12
-Saut.VOL_HAUTEUR_MAX = 120
+Saut.VOL_HAUTEUR_MAX = 40
+-- Les sursauts des anneaux ne visent pas plus haut que VOL_PLAFOND studs au-dessus du sol (H-019). Le joueur peut le
+-- dépasser un peu ; les murs de la zone 1 font 90 studs.
+Saut.VOL_PLAFOND = 60
 Saut.DUREE_RECEPTION = 1.2 -- s pour se relever de la réception amortie (pose PoseCharge), pendant l'attente au sol
 Saut.ATTENTE_ATTERRISSAGE = 1.4 -- s au sol (réception et caméra qui tourne) avant la révélation de l'animal (T-404)
 
@@ -40,7 +43,7 @@ Saut.ANNEAU_ECART = 0.75 -- part de l'écart maximal du joueur (ecartCote, ecart
 Saut.ANNEAU_TOLERANCE = 1 -- studs ajoutés au rayon de l'anneau pour compter un passage (le corps a une largeur)
 Saut.ANNEAU_SURSAUT = 0.06 -- part de la distance dont le joueur remonte après un anneau, bornée :
 Saut.ANNEAU_SURSAUT_MIN = 4
-Saut.ANNEAU_SURSAUT_MAX = 40
+Saut.ANNEAU_SURSAUT_MAX = 12 -- moins près du plafond (VOL_PLAFOND)
 -- Teinte de chaque anneau (tourbillon de vent), dans l'ordre : viseur, flash et « BOOST ! » la prennent
 Saut.ANNEAU_COULEURS = { "#eaf6ff", "#e4f5e0", "#f6efdd", "#e6eefc", "#eef8f0" }
 Saut.DIRECTION_SOUPLESSE = 7 -- vitesse (1/s) à laquelle le joueur rejoint le pointeur
