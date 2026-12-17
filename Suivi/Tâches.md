@@ -118,3 +118,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-012 Soleil plus doux, rayons apaisés, ciel plus visible (2026-12-17, P3 ; posé dans la place partagée, version 459)
 - [x] H-013 Ciel bleu jusqu'à l'horizon, rayons visibles, moins d'orange (2026-12-17, P3 ; posé dans la place partagée, version 460)
 - [x] H-014 Ciel au plus près de la capture : soleil sur l'horizon, grands rayons (2026-12-17, P3 ; posé dans la place partagée, version 461)
+- [ ] H-015 Fond du ciel : image de Mathieu (assignée : P3 par P3, 2026-12-17)
