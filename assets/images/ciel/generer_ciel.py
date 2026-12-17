@@ -18,7 +18,7 @@ from PIL import Image
 TAILLE = 1024
 ICI = os.path.dirname(os.path.abspath(__file__))
 
-ALTITUDE_SOLEIL = math.radians(13)  # au-dessus des murs du couloir vu du spawn ; même direction que le soleil de Lighting (plan ciel.luau)
+ALTITUDE_SOLEIL = math.radians(9)  # au-dessus des murs du couloir vu du spawn ; même direction que le soleil de Lighting (plan ciel.luau)
 AZIMUT_SOLEIL = math.radians(13)  # un peu à gauche du couloir vu du spawn (vers -Z)
 SOLEIL = np.array([
     math.cos(ALTITUDE_SOLEIL) * math.cos(AZIMUT_SOLEIL),
@@ -32,13 +32,13 @@ def hexa(c):
     return np.array([int(c[i : i + 2], 16) / 255 for i in (0, 2, 4)])
 
 
-ZENITH = hexa("#3182CC")
-BLEU = hexa("#4E9FDA")
-PALE = hexa("#9CCBEA")
-PECHE_SOLEIL = hexa("#FFD3A6")
-OR_HORIZON = hexa("#FFB070")
-PECHE_OPPOSE = hexa("#F8C9B8")
-ROSE_HORIZON = hexa("#F6AE98")
+ZENITH = hexa("#3B8ED2")
+BLEU = hexa("#5BA6DC")
+PALE = hexa("#A8D0EC")
+PECHE_SOLEIL = hexa("#FFCB94")
+OR_HORIZON = hexa("#FFA35E")
+PECHE_OPPOSE = hexa("#FBC0A6")
+ROSE_HORIZON = hexa("#F79A7C")
 SOL = hexa("#F3C2AE")
 
 
@@ -99,13 +99,13 @@ def ciel(d):
 
     e = np.degrees(elev)
     c = horizon.copy()
-    t1 = lisse(0, 3, e)[..., None]
+    t1 = lisse(0, 5, e)[..., None]
     c = c * (1 - t1) + peche * t1
-    t2 = lisse(2, 7, e)[..., None]
+    t2 = lisse(3, 12, e)[..., None]
     c = c * (1 - t2) + PALE * t2
-    t3 = lisse(5, 16, e)[..., None]
+    t3 = lisse(9, 24, e)[..., None]
     c = c * (1 - t3) + BLEU * t3
-    t4 = lisse(16, 90, e)[..., None]
+    t4 = lisse(24, 90, e)[..., None]
     c = c * (1 - t4) + ZENITH * t4
 
     # sous l'horizon : brume orangée (caché par la map presque partout)
@@ -118,7 +118,7 @@ def ciel(d):
     halo_large = np.exp(-((ang / 45) ** 2))[..., None]
     halo = np.exp(-((ang / 16) ** 2))[..., None]
     coeur = np.exp(-((ang / 8) ** 2))[..., None]
-    c = c + hexa("#FFA868") * 0.18 * halo_large + hexa("#FFC890") * 0.22 * halo + hexa("#FFD27A") * 0.3 * coeur
+    c = c + hexa("#FFA868") * 0.25 * halo_large + hexa("#FFD0A0") * 0.3 * halo + hexa("#FFE6B0") * 0.4 * coeur
     disque = lisse(7.2, 6.6, ang)[..., None]  # gros soleil bien rond, bord net
     # le disque lui-même est le soleil de Lighting (Soleil.png, generer_soleil.py), qui brille davantage
     c = c * (1 - disque * 0.6) + hexa("#FFE7B0") * disque * 0.6
@@ -126,14 +126,18 @@ def ciel(d):
     # rayons : éventail au-dessus du soleil
     # angle polaire autour du soleil, dans le repère (Z, Y) vu depuis le spawn
     rel = d - cosang[..., None] * SOLEIL
-    hautS = np.array([-math.sin(ALTITUDE_SOLEIL), math.cos(ALTITUDE_SOLEIL), 0.0])
-    polaire = np.arctan2(rel[..., 2], np.einsum("...k,k->...", rel, hautS))
-    # rayons larges et doux, couleur crème rosée, mélangés au ciel (pas ajoutés) : on voit le bleu entre eux
-    stries = valeur(GRILLES[0], polaire * 6 + 100, np.zeros_like(polaire) + 3.3)
-    stries = lisse(0.25, 0.9, stries)
-    rayons = stries * np.exp(-((ang / 85) ** 2)) * lisse(8, 18, ang) * lisse(-1, 4, e) * lisse(75, 45, e)
-    a_rayons = (0.6 * rayons)[..., None]
-    c = c * (1 - a_rayons) + hexa("#FFF1E2") * a_rayons
+    droiteS = np.cross(SOLEIL, np.array([0.0, 1.0, 0.0]))
+    droiteS = droiteS / np.linalg.norm(droiteS)
+    hautS = np.cross(droiteS, SOLEIL)
+    polaire = np.arctan2(np.einsum("...k,k->...", rel, droiteS), np.einsum("...k,k->...", rel, hautS))
+    # grand éventail de rayons au-dessus du soleil, jusqu'en haut du ciel : crème près du soleil, rosé plus loin,
+    # bien visibles mais doux (bord fondu), avec du bleu entre eux
+    stries = valeur(GRILLES[0], polaire * 7 + 100, np.zeros_like(polaire) + 3.3)
+    stries = lisse(0.3, 0.8, stries)
+    eventail = lisse(1.3, 0.75, np.abs(polaire))  # vers le haut seulement
+    rayons = stries * eventail * np.exp(-((ang / 75) ** 2)) * lisse(3, 10, ang) * lisse(110, 70, ang) * lisse(-1, 3, e)
+    teinte = hexa("#FFF4E0") * (1 - lisse(10, 60, ang)[..., None]) + hexa("#FFE0D6") * lisse(10, 60, ang)[..., None]
+    c = c + teinte * (0.5 * rayons)[..., None]
 
     # nuages : plan au-dessus, fbm, entre 3 et 40 degrés
     hauteur = np.maximum(y, 0.03)
