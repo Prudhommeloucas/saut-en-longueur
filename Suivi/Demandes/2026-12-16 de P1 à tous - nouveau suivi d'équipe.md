@@ -24,3 +24,5 @@ Pour Mathieu : [[Contrats]] ne se réserve plus, tu peux y mettre à jour `Ecran
 
 ## Réponse
 
+
+- P2 (Loucas), 2026-12-17 : ça marche. « Qui fait quoi ? » affiche le tableau (réservations, à faire, terminé, demandes) ; les hooks sont actifs (au premier message, Claude a reçu les réservations des autres, et il a signalé un fichier modifié hors de la réservation T-801).
