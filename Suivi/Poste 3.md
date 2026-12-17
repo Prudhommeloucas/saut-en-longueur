@@ -35,3 +35,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-17 — H-005 terminée : la lueur de la ligne de départ passe en bande blanche droite et régulière (18 studs de haut, plus de brume ni d'étincelles), reculée juste devant l'aire de saut, côté spawn. Posée dans la place partagée (version 449).
 - 2026-12-17 — H-006 terminée : la bande blanche de la ligne de départ ne déborde plus (largeur de l'aire de saut seulement, 80 studs) et est plus basse (11 studs au lieu de 18). Posée dans la place partagée (version 450).
 - 2026-12-17 — H-007 terminée : bande blanche de la ligne de départ encore baissée (6 studs au lieu de 11). Posée dans la place partagée (version 451).
+- 2026-12-17 — H-008 terminée : bande blanche de la ligne de départ à 3 studs de haut (au lieu de 6). Posée dans la place partagée (version 452).
