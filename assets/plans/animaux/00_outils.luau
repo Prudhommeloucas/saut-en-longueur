@@ -325,11 +325,11 @@ function A.etoile(an, nom, o, nrm, t, couleur, simple)
 	local h = (ref - nrm * nrm:Dot(ref)).Unit
 	local l = h:Cross(nrm)
 	local d = (h + l).Unit
-	local k = simple and 0.35 or 0.26
+	local k = simple and 0.35 or 0.38
 	A.plat(an, nom, o - d * t * k, o + d * t * k, t * k * 2, t * 0.3, couleur, nrm)
 	if not simple then
-		A.plat(an, nom .. "V", o - h * t * 0.62, o + h * t * 0.62, t * 0.24, t * 0.2, couleur, nrm)
-		A.plat(an, nom .. "H", o - l * t * 0.62, o + l * t * 0.62, t * 0.24, t * 0.25, couleur, nrm)
+		A.plat(an, nom .. "V", o - h * t * 0.68, o + h * t * 0.68, t * 0.17, t * 0.2, couleur, nrm)
+		A.plat(an, nom .. "H", o - l * t * 0.68, o + l * t * 0.68, t * 0.17, t * 0.25, couleur, nrm)
 	end
 end
 
@@ -415,6 +415,15 @@ function A.anneau(an, nom, centre, nrm, r, larg, ep, n, couleurs)
 		local d, t = a * math.cos(th) + b * math.sin(th), b * math.cos(th) - a * math.sin(th)
 		local o = centre + d * r
 		A.plat(an, nom .. i, o - t * demi, o + t * demi, larg, ep * (1 + (i % 2) * 0.3), couleurs[(i - 1) % #couleurs + 1], nrm)
+	end
+end
+
+-- Yeux colorés (mêmes repères que A.yeux) avec pupille et reflet ; fente = pupille étroite (chat, reptile)
+function A.regard(an, R, x, y, f, t, couleur, fente)
+	A.yeux(an, R, x, y, f, t, couleur)
+	for _, s in { { "G", -1 }, { "D", 1 } } do
+		A.dans(an, "Pupille" .. s[1], R, s[2] * (x + t * 0.31), y, f - t * 0.42, t * 0.16, t * (fente and 0.85 or 0.62), t * (fente and 0.26 or 0.56), A.NOIR, { cube = true })
+		A.dans(an, "Reflet" .. s[1], R, s[2] * (x + t * 0.4), y + t * 0.18, f - t * 0.3, t * 0.12, t * 0.22, t * 0.22, A.BLANC, { cube = true })
 	end
 end
 
