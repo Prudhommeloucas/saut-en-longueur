@@ -23,8 +23,9 @@ A.METAL = Enum.Material.Metal
 A.NOIR = Color3.fromRGB(27, 27, 34)
 A.BLANC = Color3.fromRGB(255, 255, 255)
 
--- Hauteur du modèle en studs selon le rang (D-49, remplace D-38) ; la zone et la taille tirée multiplient ensuite.
-A.HAUTEUR_RANG = { [1] = 4, [2] = 5, [3] = 6.5, [4] = 8, [5] = 10, [6] = 12, [7] = 14, [8] = 16, [0] = 20 }
+-- Hauteur du modèle en studs selon le rang (D-60, remplace D-49 ; × 10 du premier au secret) ; la zone et la taille
+-- tirée multiplient ensuite.
+A.HAUTEUR_RANG = { [1] = 3, [2] = 4, [3] = 5.5, [4] = 7.5, [5] = 10, [6] = 13, [7] = 17, [8] = 22, [0] = 30 }
 
 -- Arrondi en escalier (D-44) : appliqué après la mise à l'échelle, en studs
 local ARRONDI_MIN = 0.28 -- plus petite dimension sous laquelle un bloc reste un cube

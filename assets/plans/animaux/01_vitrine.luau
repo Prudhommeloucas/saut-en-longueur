@@ -5,6 +5,8 @@
 --     les aligne et renvoie le bilan : Parts, faces superposées visibles, pièces décollées, positions.
 --   _G.AnimPoser(zone, ids?) : copie la vitrine validée (ou seulement les ids donnés) dans ReplicatedStorage.Assets.Animaux (pivot à l'origine) et range
 --     les anciens modèles dans ServerStorage.AnimauxAvantT410.
+--   _G.AnimRetailler(zones) : met les modèles posés (Assets.Animaux) de ces zones à la hauteur de leur rang
+--     (A.HAUTEUR_RANG), sans les reconstruire ; sans effet s'ils y sont déjà.
 -- Rangée de la zone N : z = 7000 + 100 × N, y = 800, x à partir de 5999, animaux tournés vers -X ; une caméra du
 -- côté des z plus petits voit leur flanc droit.
 
@@ -101,6 +103,38 @@ _G.AnimPoser = function(zone, ids)
 		table.insert(out, string.format("%s=%d", copie.Name, #copie:GetChildren()))
 	end
 	return table.concat(out, ", ") .. " | sauvegarde=" .. #sauve:GetChildren()
+end
+
+-- À la main et pas par ScaleTo, qui changerait l'échelle de référence lue par le jeu (HabillageAnimal.echelle)
+_G.AnimRetailler = function(zones)
+	local out = {}
+	for _, m in game.ReplicatedStorage.Assets.Animaux:GetChildren() do
+		local but = A.HAUTEUR_RANG[m:GetAttribute("Rang")]
+		if not (but and table.find(zones, m:GetAttribute("Zone"))) then
+			continue
+		end
+		local pivot = m:GetPivot()
+		local bas, haut = math.huge, -math.huge
+		local parts = {}
+		for _, p in m:GetDescendants() do
+			if p:IsA("BasePart") then
+				local cf, t = pivot:ToObjectSpace(p.CFrame), p.Size / 2
+				local e = math.abs(cf.XVector.Y) * t.X + math.abs(cf.YVector.Y) * t.Y + math.abs(cf.ZVector.Y) * t.Z
+				bas, haut = math.min(bas, cf.Y - e), math.max(haut, cf.Y + e)
+				parts[p] = cf
+			end
+		end
+		local k = but / (haut - bas)
+		if math.abs(k - 1) > 0.03 then
+			for p, cf in parts do
+				p.Size *= k
+				p.PivotOffset = p.PivotOffset.Rotation + p.PivotOffset.Position * k
+				p.CFrame = pivot * (cf.Rotation + cf.Position * k)
+			end
+			table.insert(out, string.format("%s ×%.2f", m.Name, k))
+		end
+	end
+	return #out .. " modèles : " .. table.concat(out, ", ")
 end
 
 return "vitrine prête"
