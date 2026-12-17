@@ -118,7 +118,7 @@ def ciel(d):
     halo_large = np.exp(-((ang / 45) ** 2))[..., None]
     halo = np.exp(-((ang / 16) ** 2))[..., None]
     coeur = np.exp(-((ang / 8) ** 2))[..., None]
-    c = c + hexa("#FFB060") * 0.3 * halo_large + hexa("#FFC27A") * 0.3 * halo + hexa("#FFC45C") * 0.35 * coeur
+    c = c + hexa("#FFA868") * 0.18 * halo_large + hexa("#FFC890") * 0.22 * halo + hexa("#FFD27A") * 0.3 * coeur
     disque = lisse(7.2, 6.6, ang)[..., None]  # gros soleil bien rond, bord net
     # le disque lui-même est le soleil de Lighting (Soleil.png, generer_soleil.py), qui brille davantage
     c = c * (1 - disque * 0.6) + hexa("#FFE7B0") * disque * 0.6
@@ -128,10 +128,12 @@ def ciel(d):
     rel = d - cosang[..., None] * SOLEIL
     hautS = np.array([-math.sin(ALTITUDE_SOLEIL), math.cos(ALTITUDE_SOLEIL), 0.0])
     polaire = np.arctan2(rel[..., 2], np.einsum("...k,k->...", rel, hautS))
-    stries = valeur(GRILLES[0], polaire * 8 + 100, np.zeros_like(polaire) + 3.3)
-    stries = lisse(0.3, 0.85, stries)
-    rayons = stries * np.exp(-((ang / 55) ** 2)) * lisse(9, 17, ang) * lisse(-2, 5, e) * lisse(55, 30, e)
-    c = c + hexa("#FFF0D6") * (0.3 * rayons)[..., None]
+    # rayons larges et doux, couleur crème rosée, mélangés au ciel (pas ajoutés) : on voit le bleu entre eux
+    stries = valeur(GRILLES[0], polaire * 5 + 100, np.zeros_like(polaire) + 3.3)
+    stries = lisse(0.2, 1.0, stries)
+    rayons = stries * np.exp(-((ang / 60) ** 2)) * lisse(8, 20, ang) * lisse(-2, 5, e) * lisse(60, 35, e)
+    a_rayons = (0.42 * rayons)[..., None]
+    c = c * (1 - a_rayons) + hexa("#FFE6CC") * a_rayons
 
     # nuages : plan au-dessus, fbm, entre 3 et 40 degrés
     hauteur = np.maximum(y, 0.03)

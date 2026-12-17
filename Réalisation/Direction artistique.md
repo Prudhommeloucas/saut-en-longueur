@@ -57,7 +57,7 @@ Les murs sont un peu plus chauds que le calcul : Studio rend les bruns plus somb
 
 Damier et studs en texture : la texture `Damier` (second ton) garde une transparence de 0,02, invisible, et les `Studs` sont au `ZIndex` 2. Une texture tout à fait opaque est dessinée à part, par-dessus les studs quel que soit leur `ZIndex` : les cases claires perdaient leurs plots (constaté et corrigé le 2026-12-02).
 
-Ciel (H-011, 2026-12-17, P3) : coucher de soleil dessiné par nous, bleu franc en haut, bande pêche et orange sur l'horizon, petits nuages blancs, gros soleil rond blanc doré bas et un peu à gauche du couloir vu du spawn, rayons en éventail. Faces et soleil dans `assets/images/ciel/` (scripts `generer_ciel.py`, `generer_soleil.py`), réglages de `Lighting` dans `assets/plans/ciel.luau`. La lumière vient du soleil dessiné (matin, ClockTime 6,88) : les murs sont un peu plus chauds.
+Ciel (H-011, 2026-12-17, P3) : coucher de soleil dessiné par nous, bleu franc en haut, bande pêche et orange sur l'horizon, petits nuages blancs, gros soleil blanc doré à bord fondu, comme une boule de lumière, bas et un peu à gauche du couloir vu du spawn, rayons larges et doux couleur crème qui laissent voir le bleu (H-012). Faces et soleil dans `assets/images/ciel/` (scripts `generer_ciel.py`, `generer_soleil.py`), réglages de `Lighting` dans `assets/plans/ciel.luau`. La lumière vient du soleil dessiné (matin, ClockTime 6,88) : les murs sont un peu plus chauds.
 
 Relevés non appliqués : clôture bleue d'un enclos `#10C2FB` / `#A4EFFE`, sable du couloir `#D5AE61` (la bande reste blanc sablé, D-23).
 
