@@ -137,9 +137,10 @@ local QUEUES = ensemble("Queue Caudale")
 local TETE = ensemble(
 	"Tete Museau Bec Nez Oeil Reflet Oreille Corne Bouche Machoire Machoires Groin Trompe Bois Andouiller Antenne Barbe Joue Joues Moustache Langue Dents Dent Croc Defense Narine Naseau Naseaux Sourcil Sourcils Iris Larme Front Visage Crane Menton Levre Bajoue Bajoues Cil Ossicone Huppe Aigrette Chanfrein Toupet Favori"
 )
--- Pièces du tronc qui touchent la tête mais ne tournent pas avec elle
-local TRONC =
-	ensemble("Corps Cou Ventre Poitrine Poitrail Criniere Collier Collerette Echarpe Foulard Bandana Epaules Garrot")
+-- Pièces du tronc qui touchent la tête, une patte ou la queue mais ne bougent pas avec elles
+local TRONC = ensemble(
+	"Corps Cou Ventre Poitrine Poitrail Criniere Collier Collerette Echarpe Foulard Bandana Epaules Garrot Croupe"
+)
 
 type Boite = { lo: Vector3, hi: Vector3 }
 
@@ -254,7 +255,7 @@ local function reconnaitre(a: Animal)
 	end
 	-- 3. Les petites pièces qui sont dans une patte ou la queue la suivent (rayures, pompons, genouillères)
 	for i, p in parts do
-		if not membre[i] and mots[i] ~= "Corps" then
+		if not membre[i] and not TRONC[mots[i]:match("^%u%l*") or ""] then
 			local c = offsets[p].Position
 			local t = boites[i].hi - boites[i].lo
 			for _, g in groupes do

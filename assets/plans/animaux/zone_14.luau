@@ -1,356 +1,360 @@
 --!nocheck
--- Animaux de la zone 14 (Orage), anatomie naturelle, même style que zone_13.luau (T-410, 2026-12-17). Après
--- 00_outils.luau. Remplace les modèles de la zone 14 dans ReplicatedStorage.Assets.Animaux (ou range-les dans
--- _G.AnimVers). Pas de socle (D-47), pas de Neon (D-49), détails lisses (D-51), rien autour (D-52), plumes (D-53).
--- Rangs 8 et 0 choisis par Claude (D-55) : Kirin d'orage (à la place du Lion de l'orage) et Manticore d'orage (à la
--- place du Bison tonnerre). Repère : x = côté, y = hauteur, f = avant.
--- Idées de départ des rangs 1 à 7 : assets/plans/animaux_z14.luau.
+-- Animaux de la zone 14 (Orage), anatomie naturelle (T-410). Modèles redessinés un par un le 2026-12-17 : l'orage se lit dans
+-- la silhouette (oreilles, queue, crinière), plus aucun éclair collé sur les flancs. Après 00_outils.luau. Remplace les 9
+-- modèles de la zone 14 dans ReplicatedStorage.Assets.Animaux (ou range-les dans _G.AnimVers). Pas de socle (D-47), pas de
+-- Neon (D-49). Rangs 8 et 0 choisis par Claude (D-55) : Kirin d'orage et Manticore d'orage.
+-- Repère : x = côté, y = hauteur, f = avant.
 
 local A = _G.Anim
 local v, p, bloc, dans, chaine, rot = A.v, A.p, A.bloc, A.dans, A.chaine, A.rot
 local c = A.c
+local CUBE, NOIR = A.CUBE, A.NOIR
 local COTES = { { "G", -1 }, { "D", 1 } }
-
-local OR, OR2, ARDOISE, NUAGE, NUAGE2 = c("#FFE040"), c("#FFB820"), c("#5A6478"), c("#4A5064"), c("#343A4C")
+local X, Z = Vector3.xAxis, Vector3.zAxis
+local OR, OR2, BLANC = c("#FFDC3A"), c("#FFB020"), c("#F4F6FC")
 
 local ANIMAUX = {}
 local function ajouter(id, rang, rarete, f)
 	table.insert(ANIMAUX, { id = id, rang = rang, rarete = rarete, f = f })
 end
 
--- 1. Grenouille des flaques (Commun) : bleu ardoise, yeux d'or, un éclair sur chaque cuisse
+-- 1. Grenouille des flaques (Commun) : une feuille de nénuphar en guise de chapeau de pluie
 ajouter("GrenouilleDesFlaques", 1, "Commun", function(an)
-	A.batracien(an, { peau = c("#3E78A8"), sombre = c("#2A567E"), ventre = c("#D0E4F4"), bouche = c("#1E3248"), iris = OR })
+	local C = { peau = c("#3F9BE0"), sombre = c("#2A72B8"), ventre = c("#E6F3FB"), bouche = c("#1C3A5A"), iris = OR }
+	local T = A.batracien(an, C)
+	local feuille, nerf = c("#5CC24A"), c("#8EE070")
+	local F = T * CFrame.new(v(0, 1.75, -0.85)) * rot(14)
+	A.disque(an, "TeteFeuille", F, 1.75, 0.45, feuille)
+	dans(an, "TeteFeuilleInt", F, 0, 0.3, 0, 0.3, 0.2, 2.7, nerf, CUBE)
+	dans(an, "TeteFeuilleInt2", F, 0, 0.3, 0.1, 2.7, 0.16, 0.3, nerf, CUBE)
+	-- joues roses
 	for _, s in COTES do
-		A.eclair(an, "Eclair" .. s[1], s[2], 3.02, 1.6, -1.6, 0.8, OR)
-	end
-	for i, t in { { -0.9, -1.4 }, { 0.8, -0.6 }, { 0.2, -2.0 } } do
-		bloc(an, "Tache" .. i, v(t[1], 3.62 + t[2] * 0.25, t[2]), 0.7, 0.2, 0.7, c("#2A567E"), { cube = true, rot = rot(14) })
+		dans(an, "Joue" .. s[1], T, s[2] * 1.75, -0.05, 1.42, 0.6, 0.42, 0.16, c("#FF9AB0"), CUBE)
 	end
 end)
 
--- 2. Corbeau d'orage (Commun) : plumes d'encre aux reflets bleus, gros bec, huppe en éclair
+-- 2. Corbeau d'orage (Commun) : il a volé un éclair, il le tient dans le bec
 ajouter("CorbeauDOrage", 2, "Commun", function(an)
-	local noir, bleu, bec = c("#262A38"), c("#3A4668"), c("#5A5E70")
-	bloc(an, "Corps", v(0, 3.5, -0.2), 2.6, 2.8, 4.4, noir, { rot = rot(24) })
-	bloc(an, "Poitrine", v(0, 3.7, 1.3), 2.2, 2.6, 1.6, bleu, { rot = rot(24) })
+	an.e = 0.1
+	local encre, aile, reflet, bec = c("#23263A"), c("#2F3A66"), c("#4A66C0"), c("#59617A")
+	local CORPS = A.os(an, "Corps", v(0, 6.2, 1.5), v(0, 4.0, -2.4), 3.2, 3.3, encre)
+	bloc(an, "Poitrine", v(0, 5.3, 1.5), 2.8, 2.9, 1.8, encre, { rot = rot(-12) })
+	A.segment(an, "Queue", v(0, 4.4, -2.0), v(0, 2.9, -5.8), 1.9, 0.7, encre)
 	for _, s in COTES do
-		A.aileRepliee(an, s, v(s[2] * 1.45, 3.7, -0.6), 20, 0.5, 2.2, 3.8, noir, { bleu, noir, c("#313A56") }, 3, 3, 3, noir)
-		chaine(an, "Patte" .. s[1], { v(s[2] * 0.7, 2.3, 0), v(s[2] * 0.7, 1.2, -0.3), v(s[2] * 0.7, 0.2, 0.1) }, { 0.6, 0.35, 0.3 }, { 0.6, 0.35, 0.3 }, bec)
-		for j = -1, 1 do
-			A.segment(an, "Serre" .. s[1] .. (j + 2), v(s[2] * 0.7, 0.14, 0), v(s[2] * 0.7 + j * 0.4, 0.12, 0.9), 0.24, 0.24, bec, { cube = true })
+		local n, x = s[1], s[2]
+		dans(an, "Aile" .. n, CORPS.R, x * 1.75, 0.35, -0.4, 0.8, 2.3, 3.0, aile)
+		for i = 1, 3 do
+			dans(an, "Plume" .. n .. i, CORPS.R, x * (1.86 - 0.1 * i), 1.15 - i * 0.62, 1.6 + (3 - i) * 0.55, 0.5, 0.85, 2.9, i == 2 and reflet or aile, { cube = true, rot = rot(-5) })
 		end
+		dans(an, "Plume" .. n .. "Haut", CORPS.R, x * 1.98, 0.7, -0.5, 0.5, 1.1, 2.0, reflet, CUBE)
+		local px = x * 0.85
+		A.jambe(an, "PatteAr" .. n, px, { { 4.2, -0.4, 1.1, 1.3, encre }, { 2.4, 0.0, 0.55, 0.55 }, { 0.4, 0.3 } }, bec)
+		bloc(an, "PatteAr" .. n .. "Pied", v(px, 0.24, 0.75), 1.1, 0.48, 1.9, bec, CUBE)
 	end
-	chaine(an, "Queue", { v(0, 2.8, -2.0), v(0, 1.9, -4.2) }, { 1.7, 2.1 }, { 0.5, 0.35 }, noir)
-	chaine(an, "Cou", { v(0, 4.6, 1.3), v(0, 5.6, 2.0) }, { 1.9, 1.7 }, { 1.9, 1.7 }, noir)
-	local T = A.repere(v(0, 6.2, 2.3), -4)
-	dans(an, "Tete", T, 0, 0, 0, 2.1, 1.8, 2.1, noir)
-	chaine(an, "Bec", { p(T, 0, -0.1, 0.9), p(T, 0, -0.1, 2.0), p(T, 0, -0.5, 2.7) }, { 0.9, 0.7, 0.35 }, { 0.8, 0.65, 0.3 }, bec)
-	A.yeux(an, T, 1.05, 0.25, 0.75, 0.45, OR)
-	A.zigzag(an, "Eclair", { p(T, 0, 0.7, 0.2), p(T, 0, 1.7, -0.5), p(T, 0, 1.6, 0.1), p(T, 0, 2.9, -0.9) }, 0.5, 0.35, OR, Vector3.xAxis, 0.3)
+	A.segment(an, "Cou", v(0, 5.8, 1.3), v(0, 7.4, 2.1), 2.5, 2.6, encre)
+	local T = A.repere(v(0, 7.8, 2.3), 0)
+	dans(an, "Tete", T, 0, 0, 0, 2.8, 2.6, 2.8, encre)
+	chaine(an, "Huppe", { p(T, 0, 1.0, -0.2), p(T, 0, 1.5, -1.5), p(T, 0, 1.5, -2.3) }, { 1.5, 1.0, 0.4 }, { 1.0, 0.7, 0.4 }, aile)
+	-- bec fort, arqué au bout
+	chaine(an, "Bec", { p(T, 0, 0.0, 0.9), p(T, 0, -0.05, 2.5), p(T, 0, -0.75, 3.5) }, { 1.3, 1.1, 0.5 }, { 1.4, 1.15, 0.6 }, bec)
+	A.regard(an, T, 1.22, 0.4, 1.15, 1.0, OR)
+	A.foudre(an, "BecEclair", p(T, -2.2, -0.05, 2.5), p(T, 2.7, -1.0, 2.5), 1.05, 0.5, OR, Z)
 end)
 
--- 3. Lapin tonnerre (Peu commun) : lièvre assis, oreilles brisées en éclairs à pointe dorée
+-- 3. Lapin tonnerre (Peu commun) : assis, ses oreilles sont deux éclairs, sa queue un petit nuage
 ajouter("LapinTonnerre", 3, "PeuCommun", function(an)
-	local gris, clair, rose = c("#6E7C96"), c("#DCE4F0"), c("#F0A0B4")
-	bloc(an, "Corps", v(0, 3.4, -0.4), 3.2, 4.4, 3.4, gris, { rot = rot(16) })
-	bloc(an, "Poitrail", v(0, 3.9, 1.2), 2.2, 2.8, 1.0, clair, { rot = rot(16) })
+	an.e = 0.08
+	local gris, clair, rose = c("#6C7BA8"), BLANC, c("#FF9AB0")
+	bloc(an, "Corps", v(0, 3.2, -0.9), 4.0, 4.6, 4.6, gris, { rot = rot(16) })
+	bloc(an, "Epaules", v(0, 4.5, 0.9), 3.3, 3.6, 2.8, gris)
+	bloc(an, "Poitrail", v(0, 4.4, 2.2), 2.2, 2.8, 0.8, clair)
 	for _, s in COTES do
-		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.6, 1.7, -0.6), 1.3, 2.7, 3.0, gris)
-		bloc(an, "Pied" .. s[1], v(s[2] * 1.6, 0.3, 1.0), 1.1, 0.6, 2.8, clair)
-		chaine(an, "Bras" .. s[1], { v(s[2] * 1.0, 3.8, 1.2), v(s[2] * 0.9, 2.2, 2.0), v(s[2] * 0.8, 0.7, 2.1) }, { 0.9, 0.7, 0.6 }, { 0.9, 0.7, 0.6 }, gris)
-		bloc(an, "Main" .. s[1], v(s[2] * 0.75, 0.35, 2.4), 0.8, 0.6, 0.9, clair)
-		A.eclair(an, "Eclair" .. s[1], s[2], 2.27, 1.9, -0.7, 0.9, OR)
+		local x, av, ar = s[2], "PatteAv" .. s[1], "PatteAr" .. s[1]
+		bloc(an, ar, v(x * 1.95, 2.1, -0.9), 1.6, 3.5, 3.7, gris)
+		bloc(an, ar .. "Pied", v(x * 2.05, 0.45, 1.1), 1.35, 0.9, 3.7, clair)
+		A.jambe(an, av, x * 0.95, { { 3.8, 1.7, 1.2, 1.3 }, { 0.6, 2.3 } }, gris)
+		bloc(an, av .. "Pied", v(x * 0.95, 0.42, 2.6), 1.25, 0.84, 1.5, clair)
 	end
-	bloc(an, "Queue", v(0, 1.9, -2.5), 1.5, 1.5, 1.6, clair)
-	local T = A.repere(v(0, 6.7, 1.0), 0)
-	dans(an, "Tete", T, 0, 0, 0, 2.7, 2.4, 2.7, gris)
-	dans(an, "Museau", T, 0, -0.55, 1.45, 1.6, 1.1, 0.7, clair)
-	dans(an, "Nez", T, 0, -0.2, 1.83, 0.5, 0.35, 0.15, rose, { cube = true })
+	bloc(an, "Queue", v(0, 2.0, -3.7), 2.2, 2.1, 1.7, clair)
+	local T = A.repere(v(0, 7.2, 1.5), 0)
+	dans(an, "Tete", T, 0, 0, 0, 3.7, 3.2, 3.4, gris)
+	dans(an, "Museau", T, 0, -0.65, 1.6, 2.1, 1.4, 1.1, clair)
+	dans(an, "Nez", T, 0, -0.2, 2.15, 0.7, 0.45, 0.34, rose, CUBE)
+	A.yeux(an, T, 1.72, 0.35, 1.2, 1.1)
 	for _, s in COTES do
-		local a, b, d, e = p(T, s[2] * 0.75, 1.0, -0.4), p(T, s[2] * 1.5, 2.8, -0.6), p(T, s[2] * 0.95, 3.1, -0.6), p(T, s[2] * 1.9, 5.2, -0.9)
-		A.segment(an, "Oreille" .. s[1], a, b, 1.0, 0.5, gris, { rab = 0.2 })
-		A.segment(an, "Oreille" .. s[1] .. "2", b, d, 0.9, 0.58, gris, { rab = 0.35 })
-		A.segment(an, "Oreille" .. s[1] .. "3", d, d:Lerp(e, 0.6), 0.9, 0.5, gris, { rab = 0.1 })
-		A.segment(an, "EclairOreille" .. s[1], d:Lerp(e, 0.55), e, 0.62, 0.62, OR, { cube = true })
-		A.segment(an, "OreilleInt" .. s[1], a:Lerp(b, 0.25) + v(0, 0, 0.26), a:Lerp(b, 0.9) + v(0, 0, 0.26), 0.5, 0.14, rose, { cube = true })
-		dans(an, "Moustache" .. s[1], T, s[2] * 1.15, -0.5, 1.5, 1.1, 0.08, 0.08, clair, { cube = true, rot = rot(0, 0, s[2] * 8) })
+		local x, n = s[2], s[1]
+		A.segment(an, "Oreille" .. n, p(T, x * 0.95, 1.2, -0.3), p(T, x * 1.2, 2.7, -0.4), 1.3, 0.95, gris)
+		A.foudre(an, "OreilleEclair" .. n, p(T, x * 1.0, 2.2, -0.4), p(T, x * 2.1, 7.6, -0.5), 1.7, 0.75, OR, Z * -x)
 	end
-	A.yeux(an, T, 1.3, 0.3, 0.95, 0.6)
 end)
 
--- 4. Chat éclair (Peu commun) : il marche, rayé d'or, la queue dressée en zigzag
+-- 4. Chat éclair (Peu commun) : gris orage, sa queue dressée est un grand éclair
 ajouter("ChatEclair", 4, "PeuCommun", function(an)
-	local gris, clair, rose = c("#4E5872"), c("#A8B4CC"), c("#F0A0B4")
-	bloc(an, "Corps", v(0, 4.2, -0.2), 2.6, 2.4, 6.0, gris)
-	bloc(an, "Poitrine", v(0, 4.1, 2.4), 2.3, 2.5, 1.6, clair)
+	local gris, clair, blanc, rose = c("#3D4360"), c("#5D6790"), BLANC, c("#FF9AB0")
+	local CORPS = A.tronc(an, "Corps", 6.4, -0.1, 3.7, 3.6, 7.0, gris)
+	A.tronc(an, "Epaules", 6.5, 2.9, 3.9, 4.1, 3.2, gris)
+	A.tronc(an, "Croupe", 6.5, -3.2, 3.8, 3.9, 3.2, gris)
+	bloc(an, "Poitrail", v(0, 6.2, 4.3), 2.4, 2.8, 0.8, blanc)
+	for i, f in { 1.0, -0.5, -2.0 } do
+		A.bague(an, "CorpsBande" .. i, CORPS, f + 0.1, 0.7, clair, i == 2 and -0.4 or 0.3, 8)
+	end
 	for _, s in COTES do
-		A.patteAv(an, "PatteAv" .. s[1], s[2] * 0.85, 3.6, 2.2, gris, { ep = 0.85, couleurPied = clair })
-		A.patteAr(an, "PatteAr" .. s[1], s[2] * 0.9, 4.0, -2.4, gris, { ep = 0.9, cuisse = 1.6, couleurPied = clair })
-		for i, f in { 1.2, -0.1, -1.4 } do
-			local x = s[2] * 1.31
-			A.zigzag(an, "Rayure" .. s[1] .. i, { v(x, 5.2, f), v(x, 4.6, f - 0.35), v(x, 4.3, f + 0.1), v(x, 3.5, f - 0.3) }, 0.34, 0.16, OR, Vector3.xAxis, 0.22)
-		end
+		local x, av, ar = s[2] * 1.2, "PatteAv" .. s[1], "PatteAr" .. s[1]
+		A.jambe(an, av, x, { { 6.2, 3.1, 1.6, 1.9 }, { 3.4, 2.9, 1.3, 1.35 }, { 0.6, 3.1 } }, gris)
+		A.jambe(an, ar, x, { { 6.4, -3.4, 1.8, 2.6 }, { 3.7, -2.6, 1.35, 1.5 }, { 2.1, -4.0, 1.15, 1.2 }, { 0.6, -3.7 } }, gris)
+		bloc(an, av .. "Pied", v(x, 0.5, 3.4), 1.5, 1.0, 1.9, blanc)
+		bloc(an, ar .. "Pied", v(x, 0.5, -3.4), 1.5, 1.0, 1.9, blanc)
 	end
-	for i, f in { 1.2, -0.1, -1.4 } do
-		bloc(an, "RayureDos" .. i, v(0, 5.41, f), 1.9, 0.16, 0.36, OR, { cube = true })
-	end
-	local q = { v(0, 4.8, -3.0), v(0, 5.6, -4.4), v(0, 6.9, -3.6), v(0, 7.7, -4.9), v(0, 9.4, -3.9) }
-	for i = 1, 4 do
-		local l = 0.85 - i * 0.05
-		A.segment(an, i == 4 and "QueueEclair" or "Queue" .. i, q[i], q[i + 1], l, l * (i % 2 == 0 and 1.12 or 1), i == 4 and OR or gris, { rab = 0.22 })
-	end
-	chaine(an, "Cou", { v(0, 4.8, 2.6), v(0, 5.7, 3.4) }, { 1.6, 1.45 }, { 1.65, 1.5 }, gris)
-	local T = A.repere(v(0, 6.5, 3.9), 0)
-	dans(an, "Tete", T, 0, 0, 0, 2.7, 2.3, 2.3, gris)
-	dans(an, "Museau", T, 0, -0.5, 1.25, 1.4, 0.9, 0.6, clair)
-	dans(an, "Nez", T, 0, -0.2, 1.57, 0.4, 0.3, 0.14, rose, { cube = true })
+	A.segment(an, "Queue", v(0, 7.3, -4.3), v(0, 8.7, -6.2), 1.1, 1.1, gris)
+	A.foudre(an, "QueueEclair", v(0, 8.0, -6.0), v(0, 15.6, -8.4), 2.3, 0.9, OR, X)
+	A.os(an, "Cou", v(0, 7.2, 3.4), v(0, 8.9, 5.0), 2.6, 2.9, gris)
+	local T = A.repere(v(0, 9.6, 5.8), -2)
+	dans(an, "Tete", T, 0, 0, 0, 4.5, 3.7, 3.6, gris)
+	dans(an, "Museau", T, 0, -0.85, 1.9, 2.3, 1.3, 1.0, blanc)
+	dans(an, "Nez", T, 0, -0.35, 2.4, 0.7, 0.45, 0.34, rose, CUBE)
+	A.oeil(an, T, 1.12, 0.35, 1.76, 1.05, OR, NOIR)
 	for _, s in COTES do
-		A.oreille(an, s, T, 0.85, 0.95, -0.2, 1.4, 1.2, gris, rose)
-		for j = 0, 1 do
-			dans(an, "Moustache" .. s[1] .. j, T, s[2] * 1.1, -0.45 - j * 0.25, 1.3, 1.3, 0.07, 0.07, clair, { cube = true, rot = rot(0, 0, s[2] * (10 - j * 18)) })
-		end
+		dans(an, "Joue" .. s[1], T, s[2] * 1.95, -0.85, 0.5, 0.8, 1.2, 1.7, blanc, CUBE)
+		A.oreille(an, s, T, 1.45, 1.5, -0.3, 2.4, 1.8, gris, rose)
 	end
-	A.zigzag(an, "EclairFront", { p(T, 0.2, 1.0, 1.17), p(T, -0.15, 0.6, 1.17), p(T, 0.15, 0.55, 1.17), p(T, -0.1, 0.1, 1.17) }, 0.22, 0.14, OR, Vector3.zAxis)
-	A.yeux(an, T, 0.8, 0.2, 1.2, 0.55, OR)
 end)
 
--- 5. Renard foudre (Rare) : bleu nuit, plastron blanc, grande queue brisée en éclair
+-- 5. Renard foudre (Rare) : bleu roi, énorme queue touffue dont le bout claque comme la foudre
 ajouter("RenardFoudre", 5, "Rare", function(an)
-	local bleu, blanc, noir = c("#3A52A0"), c("#EEF2FC"), c("#1E2238")
-	bloc(an, "Corps", v(0, 5.4, 0), 3.2, 3.0, 7.0, bleu)
-	bloc(an, "Poitrine", v(0, 5.5, 2.9), 2.9, 3.3, 2.0, blanc)
+	local bleu, blanc, nuit = c("#3B62DC"), BLANC, c("#1F2650")
+	A.tronc(an, "Corps", 7.3, -0.3, 3.8, 3.7, 7.2, bleu)
+	A.tronc(an, "Epaules", 7.4, 2.9, 4.0, 4.2, 3.2, bleu)
+	A.tronc(an, "Croupe", 7.3, -3.4, 3.9, 4.0, 3.2, bleu)
+	bloc(an, "Ventre", v(0, 5.4, -0.2), 2.8, 0.9, 6.0, blanc)
+	bloc(an, "Poitrail", v(0, 7.4, 4.6), 3.2, 3.8, 1.5, blanc, { rot = rot(-14) })
 	for _, s in COTES do
-		A.patteAv(an, "PatteAv" .. s[1], s[2] * 1.1, 4.6, 2.7, noir, { ep = 0.95 })
-		A.patteAr(an, "PatteAr" .. s[1], s[2] * 1.15, 5.1, -2.7, bleu, { ep = 1.05, cuisse = 1.6, couleurPied = noir })
-		A.eclair(an, "Eclair" .. s[1], s[2], 1.62, 5.5, 0.2, 1.1, OR)
+		local x, av, ar = s[2] * 1.2, "PatteAv" .. s[1], "PatteAr" .. s[1]
+		A.jambe(an, av, x, { { 7.0, 3.1, 1.6, 2.0 }, { 4.2, 2.9, 1.3, 1.4, nuit }, { 0.6, 3.1 } }, bleu)
+		A.jambe(an, ar, x, { { 7.2, -3.6, 1.9, 2.8 }, { 4.2, -2.7, 1.4, 1.6 }, { 2.5, -4.3, 1.2, 1.3, nuit }, { 0.6, -4.0 } }, bleu)
+		bloc(an, av .. "Pied", v(x, 0.5, 3.4), 1.5, 1.0, 2.0, nuit)
+		bloc(an, ar .. "Pied", v(x, 0.5, -3.7), 1.5, 1.0, 2.0, nuit)
 	end
-	-- queue : gros tronçons brisés, les deux derniers en or
-	local q = { v(0, 6.0, -3.2), v(0, 7.6, -5.6), v(0, 6.6, -6.4), v(0, 9.2, -8.8), v(0, 8.4, -9.2), v(0, 11.2, -11.0) }
-	for i = 1, 5 do
-		local l = ({ 1.5, 2.0, 2.1, 1.7, 1.2 })[i]
-		A.segment(an, (i > 3 and "QueueEclair" or "Queue") .. i, q[i], q[i + 1], l, l * (i % 2 == 0 and 1.1 or 1), i > 3 and OR or bleu, { rab = 0.35 })
-	end
-	chaine(an, "Cou", { v(0, 6.4, 3.0), v(0, 7.8, 4.0) }, { 2.3, 2.0 }, { 2.3, 2.0 }, bleu)
-	local T = A.repere(v(0, 8.8, 4.6), -4)
-	dans(an, "Tete", T, 0, 0, 0, 3.1, 2.6, 2.7, bleu)
+	-- queue : fine à l'attache, très large, puis la pointe dorée en zigzag
+	chaine(an, "Queue", { v(0, 8.0, -4.5), v(0, 7.6, -6.8), v(0, 8.6, -9.0), v(0, 11.0, -10.4), v(0, 12.6, -10.6) }, { 1.4, 2.4, 3.2, 3.0, 2.4 }, { 1.4, 2.6, 3.4, 3.2, 2.4 }, bleu)
+	A.foudre(an, "QueueEclair", v(0, 12.0, -10.6), v(0, 17.8, -11.8), 2.9, 1.4, OR, X)
+	A.os(an, "Cou", v(0, 8.0, 3.4), v(0, 10.0, 5.2), 2.9, 3.2, bleu)
+	local T = A.repere(v(0, 10.8, 6.0), -4)
+	dans(an, "Tete", T, 0, 0, 0, 4.4, 3.5, 3.4, bleu)
+	chaine(an, "Museau", { p(T, 0, -0.75, 1.2), p(T, 0, -0.9, 2.6), p(T, 0, -0.95, 3.9) }, { 2.3, 1.8, 1.2 }, { 1.7, 1.3, 0.95 }, blanc)
+	dans(an, "MuseauPont", T, 0, 0.0, 2.2, 1.4, 0.8, 1.8, bleu, { rot = rot(-12) })
+	dans(an, "Nez", T, 0, -0.65, 4.0, 0.85, 0.65, 0.5, NOIR, CUBE)
+	A.oeil(an, T, 1.2, 0.35, 1.66, 0.95, OR, NOIR)
 	for _, s in COTES do
-		dans(an, "PoilJoue" .. s[1], T, s[2] * 1.35, -0.65, 0.5, 0.9, 1.1, 1.7, blanc)
-		A.oreille(an, s, T, 1.0, 1.0, -0.4, 2.3, 1.5, bleu, blanc, noir)
+		-- joues blanches en pointe vers l'extérieur
+		dans(an, "Joue" .. s[1], T, s[2] * 2.1, -0.75, 0.3, 1.3, 1.5, 2.0, blanc, { cube = true, rot = rot(0, 0, s[2] * 18) })
+		A.oreille(an, s, T, 1.45, 1.4, -0.4, 3.2, 2.0, bleu, blanc, nuit)
 	end
-	chaine(an, "Museau", { p(T, 0, -0.5, 1.0), p(T, 0, -0.7, 2.9) }, { 1.6, 0.9 }, { 1.2, 0.7 }, blanc)
-	dans(an, "Nez", T, 0, -0.5, 2.95, 0.55, 0.45, 0.35, noir, { cube = true })
-	A.yeux(an, T, 1.05, 0.3, 1.4, 0.6, OR)
 end)
 
--- 6. Coq girouette (Rare) : queue en faucilles ardoise et or, une girouette de laiton sanglée sur le dos
+-- 6. Coq girouette (Rare) : il porte au bec la flèche de laiton de la girouette
 ajouter("CoqGirouette", 6, "Rare", function(an)
-	local camail, rouge, bec, laiton, fonce = c("#FFB83A"), c("#E03A3A"), c("#F2C040"), c("#D8A040"), c("#38425A")
-	bloc(an, "Corps", v(0, 5.4, -0.2), 3.6, 3.6, 5.0, ARDOISE, { rot = rot(18) })
-	bloc(an, "Poitrine", v(0, 5.8, 1.6), 3.2, 3.4, 2.0, c("#8090B0"), { rot = rot(18) })
+	local ardoise, clair, rouge, petrole, nuit = c("#4A5880"), c("#6F80B0"), c("#E8352E"), c("#1FA0A0"), c("#28305A")
+	local CORPS = A.os(an, "Corps", v(0, 8.6, 2.2), v(0, 7.2, -2.8), 4.6, 4.7, ardoise)
+	bloc(an, "Poitrine", v(0, 7.7, 2.3), 4.2, 4.8, 3.0, ardoise)
 	for _, s in COTES do
-		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.0, 3.2, 0), 1.5, 1.8, 1.8, ARDOISE)
-		chaine(an, "Patte" .. s[1], { v(s[2] * 1.0, 2.6, 0), v(s[2] * 1.0, 0.2, 0.1) }, { 0.5, 0.45 }, { 0.5, 0.45 }, bec)
-		for j = -1, 1 do
-			A.segment(an, "Serre" .. s[1] .. (j + 2), v(s[2] * 1.0, 0.18, 0), v(s[2] * 1.0 + j * 0.6, 0.15, 1.4), 0.36, 0.34, bec, { cube = true })
+		local n, x = s[1], s[2]
+		dans(an, "Aile" .. n, CORPS.R, x * 2.45, 0.2, -0.3, 0.9, 3.0, 3.8, clair)
+		for i = 1, 3 do
+			dans(an, "Plume" .. n .. i, CORPS.R, x * (2.6 - 0.12 * i), 1.1 - i * 0.75, 2.2 + (3 - i) * 0.5, 0.55, 1.0, 2.8, i == 2 and OR2 or nuit, { cube = true, rot = rot(-6) })
 		end
-		A.segment(an, "Ergot" .. s[1], v(s[2] * 1.0, 0.8, -0.1), v(s[2] * 1.0, 0.9, -0.8), 0.25, 0.25, bec, { cube = true })
-		A.aileRepliee(an, s, v(s[2] * 1.95, 5.5, -0.5), 14, 0.5, 2.5, 3.8, fonce, { c("#6E7A96"), ARDOISE, fonce }, 3, 3, 3, OR2)
+		local px = x * 1.15
+		A.jambe(an, "PatteAr" .. n, px, { { 6.2, -0.4, 1.9, 2.4, ardoise }, { 3.7, 0.1, 0.75, 0.75 }, { 0.5, 0.0 } }, OR2)
+		bloc(an, "PatteAr" .. n .. "Pied", v(px, 0.3, 0.7), 1.7, 0.6, 2.6, OR2)
+		bloc(an, "PatteAr" .. n .. "Ergot", v(px, 1.3, -0.7), 0.5, 0.5, 1.0, OR2, CUBE)
 	end
-	-- faucilles de la queue
-	for i, q in { { -0.9, 1.0, fonce }, { -0.35, 1.35, OR2 }, { 0.25, 1.5, ARDOISE }, { 0.8, 1.15, fonce }, { 0, 0.75, OR2 } } do
-		local k = q[2]
-		local pts = A.courbe(v(q[1], 6.2, -2.2), v(q[1] * 1.2, 8.4 * k, -3.4), v(q[1] * 1.6, 8.2 * k, -6.6), v(q[1] * 1.8, 4.6 * k, -7.2), 4)
-		chaine(an, "Faucille" .. i, pts, { 0.8, 0.9, 0.85, 0.7, 0.4 }, { 1.0, 1.1, 1.0, 0.8, 0.5 }, q[3])
+	-- grandes faucilles de la queue, en éventail
+	for i, t in { { 0, 15.0, -8.6, petrole }, { -0.8, 13.2, -9.6, OR2 }, { 0.8, 13.6, -9.4, nuit }, { -0.5, 11.2, -9.8, petrole }, { 0.5, 10.6, -9.6, OR2 } } do
+		local q = A.courbe(v(t[1] * 0.7, 8.4, -2.2), v(t[1], t[2] + 0.5, -2.6), v(t[1], t[2] + 2.2, -7.0), v(t[1] * 1.3, t[2] - 5.0, t[3]), 4)
+		chaine(an, "QueuePlume" .. i .. "x", q, { 1.5, 1.7, 1.7, 1.4, 0.6 }, { 0.75, 0.7, 0.66, 0.6, 0.4 }, t[4], { cote = Z, cube = true })
 	end
-	chaine(an, "Cou", { v(0, 6.8, 1.6), v(0, 8.6, 2.4), v(0, 9.6, 2.5) }, { 2.8, 2.3, 1.9 }, { 2.8, 2.3, 1.9 }, camail)
-	local T = A.repere(v(0, 10.3, 2.7), 0)
-	dans(an, "Tete", T, 0, 0, 0, 1.9, 1.8, 2.0, camail)
-	dans(an, "Face", T, 0, -0.05, 0.35, 2.05, 1.1, 1.0, rouge)
-	chaine(an, "Bec", { p(T, 0, 0, 0.9), p(T, 0, -0.25, 1.9) }, { 0.8, 0.35 }, { 0.7, 0.3 }, bec)
-	for i, h in { 0.8, 1.2, 1.3, 1.0 } do
-		dans(an, "Crete" .. i, T, 0, 0.8 + h / 2, 1.1 - i * 0.55, 0.4, h, 0.6, rouge, { cube = true, rot = rot(12) })
+	-- camail doré, plus large à la base du cou
+	bloc(an, "CouBas", v(0, 10.2, 2.6), 4.4, 2.2, 3.9, OR2, { rot = rot(-14) })
+	A.os(an, "Cou", v(0, 10.4, 2.8), v(0, 14.0, 4.0), 3.1, 3.2, OR)
+	local T = A.repere(v(0, 14.8, 4.4), 0)
+	dans(an, "Tete", T, 0, 0, 0, 2.8, 2.7, 2.9, OR)
+	chaine(an, "Bec", { p(T, 0, 0.0, 1.2), p(T, 0, -0.1, 2.4), p(T, 0, -0.5, 3.1) }, { 1.3, 0.95, 0.5 }, { 1.3, 0.95, 0.5 }, c("#FF8A1E"))
+	for i, t in { { 1.1, 1.0, 1.6 }, { 0.2, 1.3, 2.3 }, { -0.8, 1.2, 1.9 }, { -1.6, 0.8, 1.1 } } do
+		dans(an, "Crete" .. i, T, 0, 1.1 + t[3] / 2, t[1], 0.75 + 0.06 * (i % 2), t[3], t[2], rouge, CUBE)
 	end
 	for _, s in COTES do
-		dans(an, "Barbillon" .. s[1], T, s[2] * 0.35, -1.25, 0.9, 0.4, 1.1, 0.5, rouge)
+		dans(an, "Barbillon" .. s[1], T, s[2] * 0.5, -1.7, 1.35, 0.7, 1.5, 0.8, rouge, CUBE)
+		dans(an, "JoueRouge" .. s[1], T, s[2] * 1.36, 0.1, 0.8, 0.3, 1.5, 1.3, rouge, CUBE)
+		dans(an, "Oeil" .. s[1], T, s[2] * 1.4, 0.25, 0.85, 0.46, 0.85, 0.85, NOIR, CUBE)
+		dans(an, "Reflet" .. s[1], T, s[2] * 1.5, 0.42, 1.0, 0.4, 0.32, 0.32, BLANC, CUBE)
 	end
-	A.yeux(an, T, 1.04, 0.2, 0.75, 0.42)
-	-- girouette : sangle, mât, flèche et croisillon
-	bloc(an, "GirouetteSangle", v(0, 5.9, -0.3), 4.0, 3.5, 0.6, c("#6A4426"), { cube = true, rot = rot(18) })
-	bloc(an, "GirouetteMat", v(0, 9.3, -0.9), 0.35, 4.0, 0.35, laiton, { cube = true })
-	bloc(an, "GirouetteCroix", v(0, 9.6, -0.9), 3.0, 0.24, 0.24, laiton, { cube = true })
-	bloc(an, "GirouetteBoule", v(0, 10.3, -0.9), 0.7, 0.7, 0.7, OR, { cube = true })
-	bloc(an, "GirouetteFleche", v(0, 11.2, -1.0), 0.28, 0.28, 4.4, laiton, { cube = true })
-	for k, d in { -1, 1 } do
-		A.segment(an, "GirouettePointe" .. k, v(0, 11.2, 1.7), v(0, 11.2 + d * 0.8, 0.5), 0.3 + k * 0.06, 0.4, laiton, { cube = true })
-		A.segment(an, "GirouetteEmpenne" .. k, v(0, 11.2, -2.6), v(0, 11.2 + d * 0.8, -3.5), 0.3 + k * 0.06, 0.6, OR, { cube = true })
+	-- la flèche
+	local laiton = c("#E8A83A")
+	dans(an, "BecFlecheTige", T, 0, -0.35, 2.5, 8.0, 0.5, 0.5, laiton, CUBE)
+	for i, l in { 2.9, 2.1, 1.3, 0.5 } do
+		dans(an, "BecFlechePointe" .. i, T, 3.3 + i * 0.5, -0.35, 2.5, 0.56, l, 0.6, laiton, CUBE)
+	end
+	for _, y in { 0.45, -0.45 } do
+		dans(an, "BecFlechePenne" .. (y > 0 and "H" or "B"), T, -3.9, -0.35 + y, 2.5, 1.6, 0.5, 0.56, laiton, { cube = true, rot = rot(0, 0, y > 0 and -35 or 35) })
 	end
 end)
 
--- 7. Tigre foudre (Épique) : il rôde tête basse, gueule ouverte, rayé d'éclairs
+-- Robe du tigre, flanc par flanc : { bloc, { d, f, l }… } (A.trait) ; de grandes rayures, peu nombreuses
+local ROBE = {
+	G = {
+		{ "Epaules", { -2.6, 0.9, 0.4 }, { -0.8, 1.2, 0.75 }, { 0.9, 0.7, 0.8 }, { 2.6, 0.9, 0.2 } },
+		{ "Epaules", { -2.0, -0.9, 0.3 }, { -0.6, -0.6, 0.65 }, { 0.9, -0.9, 0.65 }, { 2.0, -0.7, 0.2 } },
+		{ "Corps", { -2.8, 0.9, 0.4 }, { -0.8, 1.4, 0.75 }, { 0.9, 1.0, 0.8 }, { 2.7, 0.5, 0.2 } },
+		{ "Corps", { -2.4, -1.1, 0.4 }, { -0.6, -0.8, 0.7 }, { 0.9, -1.1, 0.7 }, { 2.0, -0.8, 0.2 } },
+		{ "Croupe", { -2.8, 0.2, 0.4 }, { -0.8, 0.6, 0.75 }, { 0.7, 0.2, 0.75 }, { 2.2, 0.7, 0.2 } },
+	},
+	D = {
+		{ "Epaules", { -2.2, 1.2, 0.3 }, { -0.6, 1.0, 0.7 }, { 0.9, 1.1, 0.7 }, { 2.1, 0.8, 0.2 } },
+		{ "Epaules", { -2.6, -0.7, 0.4 }, { -0.8, -0.3, 0.75 }, { 0.9, -0.8, 0.8 }, { 2.7, -0.6, 0.2 } },
+		{ "Corps", { -2.4, 1.3, 0.4 }, { -0.6, 1.1, 0.7 }, { 0.9, 1.3, 0.7 }, { 1.9, 1.1, 0.2 } },
+		{ "Corps", { -2.8, -0.8, 0.4 }, { -0.8, -0.3, 0.75 }, { 0.9, -0.8, 0.8 }, { 2.7, -0.4, 0.2 } },
+		{ "Croupe", { -2.8, -0.3, 0.4 }, { -0.8, 0.2, 0.75 }, { 0.7, -0.2, 0.75 }, { 2.1, 0.4, 0.2 } },
+	},
+}
+
+-- 7. Tigre foudre (Épique) : tête basse, dents de sabre, rayures d'or courbes, queue en éclair
 ajouter("TigreFoudre", 7, "Epique", function(an)
-	local gris, clair, nez, noir = c("#4A5E8E"), c("#DCE6F8"), c("#F08A9A"), c("#1C2440")
-	bloc(an, "Corps", v(0, 7.6, -0.6), 5.0, 4.2, 10.4, gris)
-	bloc(an, "Epaules", v(0, 8.1, 3.6), 5.4, 5.0, 3.6, gris)
-	bloc(an, "Ventre", v(0, 5.5, -0.4), 4.0, 0.8, 8.4, clair)
+	local bleu, blanc, nuit, rose = c("#3F4F9A"), c("#EEF1FB"), c("#1C2140"), c("#E89AA8")
+	local S = {
+		Corps = A.tronc(an, "Corps", 8.7, -0.4, 6.0, 5.3, 8.6, bleu),
+		Epaules = A.tronc(an, "Epaules", 9.2, 4.0, 6.8, 6.5, 5.0, bleu),
+		Croupe = A.tronc(an, "Croupe", 8.8, -4.9, 6.4, 5.7, 4.8, bleu),
+	}
+	bloc(an, "Ventre", v(0, 6.4, -0.4), 4.2, 1.4, 9.0, blanc)
+	bloc(an, "Poitrail", v(0, 8.4, 6.3), 3.9, 3.8, 1.1, blanc)
 	for _, s in COTES do
-		A.patteAv(an, "PatteAv" .. s[1], s[2] * 1.9, 6.6, 4.0, gris, { ep = 1.7, couleurPied = clair })
-		A.patteAr(an, "PatteAr" .. s[1], s[2] * 1.9, 7.2, -4.4, gris, { ep = 1.8, cuisse = 1.55, couleurPied = clair })
-		for j = -1, 1 do
-			bloc(an, "Griffe" .. s[1] .. (j + 2), v(s[2] * 1.9 + j * 0.45, 0.2, 5.15), 0.25, 0.3, 0.3, OR, { cube = true })
+		for i, t in ROBE[s[1]] do
+			A.trait(an, "CorpsRaie" .. s[1] .. i .. "x", S[t[1]], s[2], { t[2], t[3], t[4], t[5] }, OR)
 		end
-		for i, r in { { 1.4, 2.6 }, { -0.4, 3.2 }, { -2.2, 2.8 }, { -3.9, 2.2 } } do
-			local x, f, L = s[2] * 2.52, r[1], r[2]
-			A.zigzag(an, "Rayure" .. s[1] .. i, { v(x, 9.4, f), v(x, 9.4 - L * 0.4, f - 0.8), v(x, 9.4 - L * 0.5, f + 0.1), v(x, 9.4 - L, f - 0.7) }, 0.62, 0.24, i % 2 == 0 and OR2 or OR, Vector3.xAxis, 0.3)
-		end
-		local x = s[2] * 2.72
-		A.zigzag(an, "RayureEpaule" .. s[1], { v(x, 10.0, 4.2), v(x, 8.4, 3.2), v(x, 8.2, 4.2), v(x, 6.4, 3.4) }, 0.7, 0.24, OR, Vector3.xAxis, 0.32)
+		local x, av, ar = s[2] * 2.2, "PatteAv" .. s[1], "PatteAr" .. s[1]
+		local J = A.jambe(an, av, x, { { 8.4, 4.3, 2.4, 2.8 }, { 4.4, 3.8, 2.0, 2.1 }, { 0.9, 4.2 } }, bleu)
+		local K = A.jambe(an, ar, x, { { 8.6, -5.1, 2.5, 3.6 }, { 4.8, -3.8, 1.9, 2.1 }, { 2.7, -6.0, 1.6, 1.7 }, { 0.8, -5.4 } }, bleu)
+		A.bague(an, av .. "Raie1", J[1], 0.9, 0.65, OR, -0.5, 8)
+		A.bague(an, av .. "Raie2", J[2], -0.2, 0.55, OR, -0.35, -7)
+		A.bague(an, ar .. "Raie1", K[1], 0.7, 0.7, OR, -0.6, 12)
+		bloc(an, av .. "Pied", v(x, 0.7, 4.6), 2.4, 1.4, 2.9, blanc)
+		bloc(an, ar .. "Pied", v(x, 0.7, -5.0), 2.4, 1.4, 2.9, blanc)
 	end
-	for i, f in { 1.4, -0.4, -2.2, -3.9 } do
-		bloc(an, "RayureDos" .. i, v(0, 9.72, f), 4.0, 0.24, 0.66, i % 2 == 0 and OR2 or OR, { cube = true })
-	end
-	local q = A.courbe(v(0, 8.8, -5.6), v(0, 8.6, -9.4), v(0, 4.6, -9.6), v(0, 6.4, -12.6), 5)
-	chaine(an, "Queue", q, A.degrade(1.2, 0.8, 5), A.degrade(1.2, 0.8, 5), gris)
-	A.zigzag(an, "QueueEclair", { q[6], q[6] + v(0, 1.6, -1.0), q[6] + v(0, 1.4, 0), q[6] + v(0, 3.2, -1.2) }, 0.9, 0.6, OR, Vector3.xAxis, 0.5)
-	chaine(an, "Cou", { v(0, 8.8, 4.6), v(0, 9.2, 6.4) }, { 3.8, 3.4 }, { 3.8, 3.4 }, gris)
-	local T = A.repere(v(0, 9.4, 7.6), -6)
-	dans(an, "Tete", T, 0, 0, 0, 4.2, 3.6, 3.6, gris)
-	dans(an, "Favoris", T, 0, -0.7, 0.3, 5.0, 1.9, 2.4, clair)
-	dans(an, "Museau", T, 0, -0.4, 2.2, 2.5, 1.3, 1.5, clair)
-	dans(an, "BoucheFond", T, 0, -1.3, 1.9, 1.9, 0.8, 1.6, c("#8A2A3A"), { cube = true })
-	dans(an, "Machoire", T, 0, -1.95, 1.7, 2.2, 0.6, 2.2, clair, { rot = rot(-8) })
-	dans(an, "Nez", T, 0, 0.1, 2.97, 1.0, 0.6, 0.2, nez, { cube = true })
+	chaine(an, "Queue", { v(0, 10.2, -6.8), v(0, 9.4, -9.0), v(0, 9.8, -11.0) }, { 1.5, 1.3, 1.2 }, { 1.5, 1.3, 1.2 }, bleu)
+	A.foudre(an, "QueueEclair", v(0, 9.0, -11.0), v(0, 16.8, -13.6), 2.8, 1.2, OR, X)
+	A.os(an, "Cou", v(0, 9.8, 5.0), v(0, 11.0, 8.0), 4.4, 4.6, bleu)
+	local T = A.repere(v(0, 11.4, 9.2), -6)
+	dans(an, "Tete", T, 0, 0, 0, 5.4, 4.5, 4.4, bleu)
+	dans(an, "Museau", T, 0, -1.15, 2.6, 3.1, 1.8, 1.9, blanc)
+	dans(an, "MuseauPont", T, 0, 0.0, 2.45, 1.5, 1.1, 1.7, bleu)
+	dans(an, "Nez", T, 0, -0.25, 3.5, 1.1, 0.55, 0.44, rose, CUBE)
+	dans(an, "Menton", T, 0, -2.3, 2.0, 2.2, 0.8, 1.9, blanc)
+	A.oeil(an, T, 1.2, 0.4, 2.15, 1.0, OR, nuit)
+	dans(an, "RaieFront", T, 0, 1.95, 2.0, 0.6, 1.0, 0.5, OR, CUBE)
 	for _, s in COTES do
-		dans(an, "Croc" .. s[1], T, s[2] * 0.8, -1.3, 2.88, 0.32, 0.9, 0.32, A.BLANC, { cube = true })
-		dans(an, "CrocBas" .. s[1], T, s[2] * 0.55, -1.45, 2.55, 0.26, 0.6, 0.26, A.BLANC, { cube = true })
-		dans(an, "Oreille" .. s[1], T, s[2] * 1.5, 2.0, -0.6, 1.2, 1.2, 0.6, gris)
-		dans(an, "OreilleInt" .. s[1], T, s[2] * 1.5, 1.95, -0.27, 0.7, 0.7, 0.12, clair, { cube = true })
-		dans(an, "Sourcil" .. s[1], T, s[2] * 1.2, 1.05, 1.85, 1.2, 0.3, 0.3, noir, { cube = true, rot = rot(0, 0, s[2] * 18) })
+		local g, n = s[2], s[1]
+		dans(an, "RaieFront" .. n, T, g * 1.15, 2.0, 1.95, 1.3, 0.46, 0.5, OR, { cube = true, rot = rot(0, 0, g * 22) })
+		dans(an, "Joue" .. n, T, g * 2.4, -1.0, 0.5, 0.9, 1.7, 2.0, blanc, CUBE)
+		dans(an, "Croc" .. n, T, g * 1.0, -2.5, 3.1, 0.5, 1.7, 0.5, A.BLANC, CUBE)
+		dans(an, "Oreille" .. n, T, g * 1.75, 2.6, -0.4, 1.6, 1.5, 0.8, bleu)
+		dans(an, "OreilleInt" .. n, T, g * 1.75, 2.6, 0.03, 0.9, 0.85, 0.16, rose, CUBE)
 	end
-	A.zigzag(an, "EclairFront", { p(T, 0.4, 1.9, 1.7), p(T, -0.2, 1.2, 1.85), p(T, 0.25, 1.15, 1.85), p(T, -0.1, 0.5, 1.85) }, 0.36, 0.2, OR, Vector3.zAxis)
-	A.yeux(an, T, 1.2, 0.5, 2.0, 0.75, OR)
 end)
 
--- 8. Kirin d'orage (Mythique, choix de Claude, D-55) : corps de cerf à écailles, tête de dragon, crinière et chevilles
--- de nuages, deux bois en éclairs, queue-éclair
+-- 8. Kirin d'orage (Mythique) : cerf élancé à tête de dragon, crinière et chevilles de nuage, bois d'or
 ajouter("KirinDOrage", 8, "Mythique", function(an)
-	local robe, robe2, ventre, sabot, blanc = c("#2A6AA8"), c("#4A96D0"), c("#F4E6B8"), c("#FFC830"), c("#F2F6FF")
-	local ombre = c("#C4D2EA")
-	bloc(an, "Corps", v(0, 9.2, -0.4), 4.2, 4.2, 8.6, robe)
-	bloc(an, "Poitrine", v(0, 9.6, 3.6), 3.8, 4.8, 2.4, robe)
-	bloc(an, "Plastron", v(0, 9.2, 4.7), 2.6, 4.2, 0.6, ventre)
-	bloc(an, "Ventre", v(0, 7.1, -0.4), 3.0, 0.6, 7.0, ventre)
+	local bleu, creme, nuage, ombre = c("#2C9CC8"), c("#FBF0D0"), BLANC, c("#C8D4F0")
+	A.tronc(an, "Corps", 11.2, -0.4, 4.4, 4.3, 7.4, bleu)
+	A.tronc(an, "Epaules", 11.5, 3.0, 4.8, 5.0, 3.8, bleu)
+	A.tronc(an, "Croupe", 11.3, -3.8, 4.6, 4.7, 3.8, bleu)
+	bloc(an, "Ventre", v(0, 9.1, -0.3), 3.4, 1.0, 7.4, creme)
+	bloc(an, "Poitrail", v(0, 11.4, 5.0), 3.0, 4.0, 1.0, creme, { rot = rot(-10) })
 	for _, s in COTES do
-		A.patteAv(an, "PatteAv" .. s[1], s[2] * 1.4, 8.0, 3.2, robe, { ep = 1.35, sabot = true, couleurPied = sabot })
-		A.patteAr(an, "PatteAr" .. s[1], s[2] * 1.45, 8.6, -3.8, robe, { ep = 1.42, cuisse = 1.65, sabot = true, couleurPied = sabot })
-		-- nuages aux chevilles
-		for k, f in { 3.1, -4.4 } do
-			bloc(an, "Nuage" .. s[1] .. k, v(s[2] * 1.42, 1.75, f), 1.7, 0.9, 1.8, blanc)
-			bloc(an, "NuageB" .. s[1] .. k, v(s[2] * 1.7, 2.35, f - 0.5), 1.1, 0.8, 1.3, ombre)
+		local x, av, ar = s[2] * 1.5, "PatteAv" .. s[1], "PatteAr" .. s[1]
+		A.jambe(an, av, x, { { 10.6, 3.2, 1.9, 2.4 }, { 6.2, 3.0, 1.3, 1.4 }, { 1.2, 3.2 } }, bleu)
+		A.jambe(an, ar, x, { { 11.0, -4.0, 2.2, 3.4 }, { 7.0, -3.0, 1.6, 1.8 }, { 4.6, -4.9, 1.3, 1.4 }, { 1.2, -4.6 } }, bleu)
+		for _, l in { { av, 3.2 }, { ar, -4.6 } } do
+			bloc(an, l[1] .. "Nuage", v(x, 2.1, l[2]), 2.3, 1.5, 2.4, nuage)
+			bloc(an, l[1] .. "Pied", v(x, 0.65, l[2] + 0.15), 1.6, 1.3, 1.9, OR2)
 		end
-		-- écailles en quinconce sur le flanc
-		for r = 0, 2 do
-			for k = 0, 4 - r % 2 do
-				bloc(an, "Ecaille" .. s[1] .. r .. k, v(s[2] * 2.13, 10.4 - r * 1.05, 2.2 - k * 1.3 - (r % 2) * 0.65), 0.2 + (k % 2) * 0.06, 0.75, 0.75, r == 1 and c("#7AC0F0") or robe2, { cube = true, rot = rot(45) })
+	end
+	-- encolure relevée, crinière de nuage : quatre bosses inégales de la nuque au garrot
+	chaine(an, "Cou", { v(0, 12.0, 3.4), v(0, 15.4, 5.2), v(0, 18.2, 5.6) }, { 3.2, 2.6, 2.2 }, { 3.8, 3.0, 2.6 }, bleu)
+	for i, t in { { 19.2, 4.2, 2.2 }, { 17.0, 3.3, 2.8 }, { 14.8, 1.9, 3.2 }, { 13.8, -0.6, 2.4 } } do
+		bloc(an, "Criniere" .. i, v(i % 2 == 0 and 0.3 or -0.2, t[1], t[2]), t[3], t[3] * 0.95, t[3] * 1.05, i % 2 == 0 and ombre or nuage)
+	end
+	-- queue : un nuage qui monte
+	A.segment(an, "Queue", v(0, 12.6, -5.2), v(0, 13.2, -7.0), 1.3, 1.3, bleu)
+	for i, t in { { 13.2, -7.5, 2.4 }, { 14.0, -9.2, 3.2 }, { 15.8, -10.6, 2.7 }, { 17.5, -10.7, 1.8 } } do
+		bloc(an, "QueueNuage" .. i, v(i % 2 == 0 and 0.2 or -0.2, t[1], t[2]), t[3], t[3], t[3] * 0.95, i % 2 == 0 and nuage or ombre)
+	end
+	local T = A.repere(v(0, 19.0, 6.7), -10)
+	dans(an, "Tete", T, 0, 0, 0, 3.4, 3.1, 3.6, bleu)
+	dans(an, "Museau", T, 0, -0.4, 2.7, 2.6, 1.9, 2.6, bleu)
+	dans(an, "MuseauNez", T, 0, 0.35, 3.6, 2.1, 0.9, 1.0, bleu)
+	dans(an, "Machoire", T, 0, -1.4, 2.2, 2.1, 0.7, 2.6, creme)
+	A.regard(an, T, 1.5, 0.55, 1.65, 1.15, OR)
+	for _, s in COTES do
+		local x, n = s[2], s[1]
+		dans(an, "Narine" .. n, T, x * 0.6, 0.45, 4.1, 0.5, 0.4, 0.2, c("#17506E"), CUBE)
+		chaine(an, "Moustache" .. n, { p(T, x * 1.2, -0.3, 3.7), p(T, x * 2.4, 0.3, 4.6), p(T, x * 3.2, -0.9, 4.0) }, { 0.5, 0.42, 0.25 }, { 0.5, 0.42, 0.25 }, OR, CUBE)
+		chaine(an, "Oreille" .. n, { p(T, x * 1.4, 0.9, -1.0), p(T, x * 2.6, 1.5, -1.8), p(T, x * 3.3, 1.7, -2.4) }, { 1.0, 1.1, 0.5 }, { 0.5, 0.5, 0.4 }, bleu, { cote = Z })
+		-- bois dorés, une fourche chacun
+		chaine(an, "Bois" .. n, { p(T, x * 0.9, 1.2, -0.4), p(T, x * 1.7, 3.6, -1.4), p(T, x * 2.6, 5.4, -1.2), p(T, x * 2.5, 7.4, -0.4) }, { 1.0, 0.9, 0.8, 0.5 }, { 1.0, 0.9, 0.8, 0.5 }, OR)
+		chaine(an, "Bois" .. n .. "Fourche", { p(T, x * 1.75, 3.5, -1.3), p(T, x * 1.5, 5.0, 0.4), p(T, x * 1.5, 6.0, 0.8) }, { 0.75, 0.7, 0.45 }, { 0.75, 0.7, 0.45 }, OR)
+	end
+end)
+
+-- 9. Manticore d'orage (Secret) : lion indigo, crinière de nuages noirs, ailes de toile, dard en éclair
+ajouter("ManticoreDOrage", 0, "Secret", function(an)
+	local indigo, clair, noir, fonce, violet, violet2, ivoire = c("#4450C4"), c("#A9B4F0"), c("#2A2D48"), c("#474D74"), c("#8A3FE0"), c("#A765F2"), c("#F4ECD8")
+	A.tronc(an, "Corps", 10.2, -1.0, 6.6, 6.2, 9.6, indigo)
+	A.tronc(an, "Epaules", 10.8, 3.9, 7.4, 7.4, 5.6, indigo)
+	A.tronc(an, "Croupe", 10.2, -5.9, 7.0, 6.6, 5.2, indigo)
+	bloc(an, "Ventre", v(0, 7.2, -1.2), 4.8, 1.2, 10.0, clair)
+	for _, s in COTES do
+		local x, av, ar = s[2] * 2.5, "PatteAv" .. s[1], "PatteAr" .. s[1]
+		A.jambe(an, av, x, { { 9.6, 4.4, 2.9, 3.4 }, { 5.0, 4.0, 2.4, 2.6 }, { 1.0, 4.6 } }, indigo)
+		A.jambe(an, ar, x, { { 10.0, -6.2, 3.0, 4.4 }, { 5.6, -4.7, 2.3, 2.6 }, { 3.2, -7.2, 1.9, 2.1 }, { 0.9, -6.6 } }, indigo)
+		for _, l in { { av, 5.1 }, { ar, -6.1 } } do
+			bloc(an, l[1] .. "Pied", v(x, 0.85, l[2]), 3.0, 1.7, 3.6, clair)
+			for i = -1, 1 do
+				bloc(an, l[1] .. "Griffe" .. (i + 2), v(x + i * 0.95, 0.5, l[2] + 1.95), 0.56, 0.8, 0.7, OR, CUBE)
 			end
 		end
 	end
-	chaine(an, "Cou", { v(0, 10.8, 3.6), v(0, 13.2, 5.2), v(0, 14.6, 5.6) }, { 3.0, 2.5, 2.2 }, { 3.0, 2.5, 2.2 }, robe)
-	local T = A.repere(v(0, 15.6, 6.2), -8)
-	dans(an, "Tete", T, 0, 0, 0, 2.8, 2.5, 2.8, robe)
-	dans(an, "Museau", T, 0, -0.35, 2.3, 2.1, 1.4, 2.4, robe2)
-	dans(an, "Naseaux", T, 0, 0.45, 3.1, 1.7, 0.6, 0.8, robe)
-	dans(an, "Machoire", T, 0, -1.25, 1.9, 1.8, 0.5, 2.4, ventre)
-	A.yeux(an, T, 1.4, 0.4, 1.1, 0.7, OR)
-	for _, s in COTES do
-		dans(an, "Croc" .. s[1], T, s[2] * 0.85, -1.05, 3.1, 0.24, 0.6, 0.24, A.BLANC, { cube = true })
-		dans(an, "Sourcil" .. s[1], T, s[2] * 1.15, 1.2, 0.9, 0.9, 0.5, 1.6, blanc, { rot = rot(12) })
-		A.oreille(an, s, T, 1.2, 0.7, -0.9, 1.3, 0.9, robe, ventre)
-		chaine(an, "Moustache" .. s[1], { p(T, s[2] * 0.9, 0.2, 3.2), p(T, s[2] * 2.2, -0.2, 3.8), p(T, s[2] * 3.0, -1.8, 3.2) }, { 0.26, 0.2, 0.14 }, { 0.26, 0.2, 0.14 }, OR)
-		-- bois en éclairs, avec une branche
-		local b = { p(T, s[2] * 0.75, 1.1, -0.2), p(T, s[2] * 1.9, 3.0, -1.0), p(T, s[2] * 1.3, 3.3, -1.0), p(T, s[2] * 2.9, 6.0, -1.8) }
-		A.zigzag(an, "CorneEclair" .. s[1], b, 0.75, 0.5, OR, T.LookVector, 0.45)
-		A.zigzag(an, "CorneEclairB" .. s[1], { b[2], p(T, s[2] * 3.2, 3.5, -0.6), p(T, s[2] * 3.0, 3.8, -0.6), p(T, s[2] * 4.0, 4.9, -0.4) }, 0.42, 0.36, OR2, T.LookVector, 0.28)
+	-- queue de scorpion : six anneaux qui repassent au-dessus du dos, dard en éclair
+	local q = A.courbe(v(0, 12.2, -8.0), v(0, 14.0, -16.5), v(0, 25.0, -15.0), v(0, 24.0, -6.4), 6)
+	for i = 1, 6 do
+		local u = (q[i + 1] - q[i]).Unit
+		local l = 2.7 - 0.14 * i
+		A.os(an, "Queue" .. i, q[i] - u * 0.35, q[i + 1] + u * 0.2, l, l, i % 2 == 0 and fonce or indigo)
 	end
-	-- crinière de nuages : du front au garrot
-	for i, b in {
-		{ 0, 17.3, 5.2, 1.9, 1.5, 1.8, blanc },
-		{ -0.5, 16.6, 4.0, 2.2, 2.0, 1.9, ombre },
-		{ 0.5, 15.4, 3.4, 2.4, 2.2, 2.0, blanc },
-		{ -0.6, 14.0, 3.2, 2.6, 2.2, 2.1, blanc },
-		{ 0.6, 12.8, 2.4, 2.6, 2.1, 2.2, ombre },
-		{ 0, 11.7, 1.4, 2.8, 1.7, 2.4, blanc },
+	A.foudre(an, "QueueEclair", q[7] + v(0, 0.2, -0.6), q[7] + v(0, -3.2, 7.2), 3.2, 1.5, OR, X)
+	-- cou et crinière de nuages d'orage, autour de la tête
+	A.os(an, "Cou", v(0, 12.0, 5.0), v(0, 14.6, 8.0), 5.4, 5.6, indigo)
+	local T = A.repere(v(0, 15.6, 9.6), -4)
+	local NUEES = { noir, fonce, c("#6A73A4") }
+	for i, t in {
+		{ 0, 4.1, -1.2, 3.6, 2 }, { -2.8, 3.4, -1.6, 3.2, 1 }, { 2.9, 3.6, -1.5, 3.0, 3 }, { -4.2, 1.1, -1.2, 3.1, 3 }, { 4.2, 1.0, -1.7, 3.4, 1 },
+		{ -4.0, -1.7, -1.5, 3.2, 1 }, { 4.0, -1.8, -1.2, 3.0, 2 }, { -2.3, -3.8, -1.1, 3.0, 2 }, { 2.4, -3.9, -1.4, 3.2, 1 }, { 0, -4.6, -0.8, 2.7, 3 },
+		{ -1.6, 2.2, -4.0, 3.6, 3 }, { 1.7, 2.9, -4.2, 3.4, 1 }, { 0, 0.9, -6.2, 3.4, 2 },
 	} do
-		bloc(an, "Criniere" .. i, v(b[1], b[2], b[3]), b[4], b[5], b[6], b[7])
+		dans(an, "Criniere" .. i, T, t[1], t[2], t[3], t[4], t[4] * 0.95, t[4] * 0.9, NUEES[t[5]], { rot = rot(0, 0, t[1] * -3) })
 	end
-	chaine(an, "Barbe", { p(T, 0, -1.3, 2.0), p(T, 0, -2.6, 1.6) }, { 1.1, 0.4 }, { 0.8, 0.35 }, blanc)
-	for i, b in { { 10.6, -5.2, 2.2, 1.9, 2.0, blanc }, { 11.4, -6.6, 1.9, 1.8, 1.8, ombre } } do
-		bloc(an, "QueueNuage" .. i, v(0, b[1], b[2]), b[3], b[4], b[5], b[6])
-	end
-	A.zigzag(an, "QueueEclair", { v(0, 11.6, -7.0), v(0, 13.4, -9.0), v(0, 12.6, -9.4), v(0, 15.6, -12.0) }, 1.2, 0.7, OR, Vector3.xAxis, 0.6)
-end)
-
--- 9. Manticore d'orage (Secret, choix de Claude, D-55) : lion bleu nuit à crinière de nuages noirs traversée d'éclairs,
--- ailes de chauve-souris et queue de scorpion dont le dard est un éclair
-ajouter("ManticoreDOrage", 0, "Secret", function(an)
-	local robe, clair, nez, aile, aile2 = c("#34488E"), c("#7A90CC"), c("#1A2038"), c("#7A4AC0"), c("#5E36A0")
-	bloc(an, "Corps", v(0, 8.0, -0.8), 5.2, 4.8, 10.4, robe)
-	bloc(an, "Poitrine", v(0, 8.2, 3.8), 5.0, 5.8, 3.6, robe)
-	bloc(an, "Ventre", v(0, 5.6, -0.6), 4.0, 0.8, 8.0, clair)
+	dans(an, "Tete", T, 0, 0, 0.4, 5.8, 5.2, 4.8, indigo)
+	dans(an, "Museau", T, 0, -1.2, 3.3, 3.5, 2.0, 2.2, clair)
+	dans(an, "MuseauPont", T, 0, 0.1, 3.1, 1.8, 1.3, 1.9, indigo)
+	dans(an, "Nez", T, 0, -0.2, 4.35, 1.4, 0.7, 0.5, noir, CUBE)
+	dans(an, "Menton", T, 0, -2.5, 2.7, 2.6, 0.9, 2.1, clair)
+	A.oeil(an, T, 1.4, 0.55, 2.75, 1.2, OR, noir)
 	for _, s in COTES do
-		A.patteAv(an, "PatteAv" .. s[1], s[2] * 1.9, 7.0, 4.0, robe, { ep = 1.9, couleurPied = clair })
-		A.patteAr(an, "PatteAr" .. s[1], s[2] * 1.95, 7.6, -4.8, robe, { ep = 2.0, cuisse = 1.6, couleurPied = clair })
-		for j = -1, 1 do
-			bloc(an, "GriffeAv" .. s[1] .. (j + 2), v(s[2] * 1.9 + j * 0.5, 0.25, 5.25), 0.3, 0.4, 0.4, OR, { cube = true })
-			bloc(an, "GriffeAr" .. s[1] .. (j + 2), v(s[2] * 1.95 + j * 0.5, 0.25, -4.1), 0.3, 0.4, 0.4, OR, { cube = true })
-		end
-		A.eclair(an, "Eclair" .. s[1], s[2], 2.62, 8.2, -1.6, 1.7, OR)
-		A.aileMembrane(an, s, v(s[2] * 1.9, 10.2, 1.4), v(s[2] * 5.6, 17.4, -0.6), {
-			v(s[2] * 11.6, 18.6, -2.4),
-			v(s[2] * 11.8, 13.8, -3.0),
-			v(s[2] * 9.4, 10.2, -3.2),
-			v(s[2] * 6.0, 8.8, -3.0),
-		}, v(s[2] * 2.2, 9.2, -2.2), 0.95, robe, OR, { aile, aile2 })
-		chaine(an, "AileGriffe" .. s[1], { v(s[2] * 5.6, 17.2, -0.5), v(s[2] * 5.4, 19.0, 0.2) }, { 0.7, 0.3 }, { 0.7, 0.3 }, OR)
-	end
-	-- queue de scorpion : anneaux qui passent au-dessus du dos, dard en éclair
-	local q = A.courbe(v(0, 9.0, -5.6), v(0, 10.0, -13.5), v(0, 22.0, -12.0), v(0, 20.6, -4.6), 8)
-	for i = 1, 8 do
-		local l = (2.2 - i * 0.1) * (i % 2 == 0 and 1.08 or 1)
-		local d = (q[i + 1] - q[i]).Unit * 0.3
-		A.segment(an, "Queue" .. i, q[i], q[i + 1], l, l, robe, { rab = -0.1 })
-		A.segment(an, "QueueJoint" .. i, q[i + 1] - d, q[i + 1] + d, l * 0.8, l * 0.8, nez, { cube = true })
-	end
-	bloc(an, "QueueBulbe", q[9] + v(0, -0.1, 0.6), 2.4, 2.2, 2.4, clair)
-	A.zigzag(an, "DardEclair", { q[9] + v(0, 0, 1.4), q[9] + v(0, -1.2, 3.2), q[9] + v(0, -0.6, 3.4), q[9] + v(0, -3.2, 5.8) }, 1.2, 0.8, OR, Vector3.xAxis, 0.5)
-	chaine(an, "Cou", { v(0, 9.4, 4.6), v(0, 11.0, 6.2) }, { 4.0, 3.6 }, { 4.0, 3.6 }, robe)
-	local T = A.repere(v(0, 12.0, 7.4), -4)
-	dans(an, "Tete", T, 0, 0, 0, 4.2, 3.8, 3.8, robe)
-	dans(an, "Museau", T, 0, -0.6, 2.4, 2.6, 1.5, 1.6, clair)
-	dans(an, "BoucheFond", T, 0, -1.5, 2.0, 2.0, 0.8, 1.6, c("#8A2A4A"), { cube = true })
-	dans(an, "Machoire", T, 0, -2.2, 1.9, 2.3, 0.6, 2.2, clair, { rot = rot(-8) })
-	dans(an, "Nez", T, 0, -0.05, 3.23, 1.2, 0.7, 0.2, nez, { cube = true })
-	for _, s in COTES do
-		dans(an, "Croc" .. s[1], T, s[2] * 0.85, -1.6, 2.95, 0.36, 1.1, 0.36, A.BLANC, { cube = true })
-		dans(an, "Sourcil" .. s[1], T, s[2] * 1.15, 1.1, 1.95, 1.4, 0.4, 0.36, nez, { cube = true, rot = rot(0, 0, s[2] * 20) })
-		chaine(an, "Corne" .. s[1], { p(T, s[2] * 1.2, 1.6, 0.2), p(T, s[2] * 1.9, 3.4, -0.6), p(T, s[2] * 1.7, 4.8, -2.2) }, { 0.9, 0.7, 0.35 }, { 0.9, 0.7, 0.35 }, c("#E8E4D8"))
-	end
-	A.yeux(an, T, 1.15, 0.4, 2.05, 0.85, OR)
-	-- crinière : couronne de nuages noirs autour de la tête, éclairs qui en sortent
-	local centre = p(T, 0, -0.2, -1.6)
-	local dr, ha, ar = T.RightVector, T.UpVector, -T.LookVector
-	for i = 1, 11 do
-		local a = (i - 0.5) / 11 * 2 * math.pi - math.pi / 2
-		local d = dr * math.cos(a) + ha * math.sin(a)
-		local t = 2.2 + (i % 4) * 0.33
-		bloc(an, "Criniere" .. i, centre + d * 2.9 + ar * ((i % 2) * 0.7), t, t * 0.9, t, i % 2 == 0 and NUAGE or NUAGE2)
-	end
-	for i, g in { 25, 90, 155, 205, 335 } do
-		local a = math.rad(g)
-		local d = dr * math.cos(a) + ha * math.sin(a)
-		local l = (dr * -math.sin(a) + ha * math.cos(a)) * 0.45
-		local o = centre + d * 3.6 - ar * 0.5
-		A.zigzag(an, "EclairCriniere" .. i .. "x", { o, o + d * 1.1 + l, o + d * 1.2 - l, o + d * 2.8 }, 0.5, 0.36, OR, T.LookVector, 0.3)
+		local x, n = s[2], s[1]
+		dans(an, "Sourcil" .. n, T, x * 1.45, 1.4, 2.9, 1.9, 0.6, 0.6, noir, { cube = true, rot = rot(0, 0, x * 16) })
+		dans(an, "Croc" .. n, T, x * 1.15, -2.5, 4.0, 0.6, 1.6, 0.6, A.BLANC, CUBE)
+		dans(an, "Oreille" .. n, T, x * 2.6, 2.9, 0.4, 1.7, 1.7, 0.9, indigo)
+		dans(an, "OreilleInt" .. n, T, x * 2.6, 2.9, 0.9, 0.9, 0.9, 0.16, violet2, CUBE)
+		chaine(an, "Corne" .. n, { p(T, x * 1.2, 2.3, 0.8), p(T, x * 1.7, 4.8, 0.9), p(T, x * 1.5, 6.9, 2.0) }, { 1.2, 1.0, 0.5 }, { 1.2, 1.0, 0.5 }, ivoire)
+		A.voile(an, n, v(x * 3.2, 13.2, 1.6), v(x * 8.6, 21.8, -0.6), v(x * 16.0, 20.4, -4.6), v(x * 3.2, 12.6, -4.4), v(x * 7.6, 8.6, -8.4), 6, 1.0, indigo, { violet, violet2 })
 	end
 end)
 

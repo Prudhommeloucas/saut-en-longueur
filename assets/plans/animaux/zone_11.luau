@@ -249,140 +249,159 @@ ajouter("Pegase", 7, "Epique", function(an)
 	A.yeux(an, T, 1.1, 0.4, 1.2, 0.5)
 end)
 
--- 8. Dragon cerf-volant (Mythique, nouvelle créature) : un long dragon en losanges de toile colorée, tendus sur
--- des baguettes ; écailles sur le dos, ventre clair, tête à bois, crinière de flammes et barbe, rubans à la queue
-ajouter("DragonCerfVolant", 8, "Mythique", function(an)
-	local rouge, or_, fonce, orange, ventre, bambou, os = c("#D83A3A"), c("#FFD23A"), c("#A82A2A"), c("#FF8A2A"), c("#FFE8A0"), c("#E8C888"), c("#F2E2B0")
-	local toiles = { c("#E84A3A"), c("#FFB020"), c("#3AA0E8"), c("#4AC86A"), c("#B05AE8") }
-	local sombres = { c("#A82A22"), c("#C87810"), c("#1E6AA8"), c("#2A8A48"), c("#7A3AA8") }
-	-- corps en S dans le plan vertical : une arête et des losanges de toile
-	local P = A.courbe(v(0, 4.0, 2.0), v(0, 6.0, -2.0), v(0, 1.0, -5.0), v(0, 4.0, -10.0), 7)
-	chaine(an, "Arete", P, A.degrade(0.9, 0.5, 7), A.degrade(0.9, 0.5, 7), fonce)
-	for i = 1, 8 do
-		local t, d = 3.4 - i * 0.2, 1.2
-		local k = (i - 1) % #toiles + 1
-		-- repère du losange : ses faces x et y sont les quatre pans (x+ et y+ en haut, x- et y- en bas)
-		local L = CFrame.new(P[i]) * rot(0, 0, 45)
-		dans(an, i == 3 and "Corps" or "Toile" .. i, L, 0, 0, 0, t, t, d, toiles[k], { cube = true })
-		dans(an, "Ecaille" .. i .. "A", L, t / 2 + 0.03, 0, 0, 0.1, t * 0.5, d * 0.6, sombres[k], { cube = true })
-		dans(an, "Ecaille" .. i .. "B", L, 0, t / 2 + 0.03, 0, t * 0.5, 0.1, d * 0.6, sombres[k], { cube = true })
-		dans(an, "Bande" .. i .. "A", L, -(t / 2 + 0.03), 0, 0, 0.1, t * 0.8, d * 0.9, ventre, { cube = true })
-		dans(an, "Bande" .. i .. "B", L, 0, -(t / 2 + 0.03), 0, t * 0.8, 0.1, d * 0.9, ventre, { cube = true })
-		-- bouts de la baguette du cerf-volant, aux deux coins de côté
-		dans(an, "Baguette" .. i .. "D", L, t / 2, -t / 2, 0, 0.3, 0.3, d + 0.1, bambou, { cube = true })
-		dans(an, "Baguette" .. i .. "G", L, -t / 2, t / 2, 0, 0.3, 0.3, d + 0.1, bambou, { cube = true })
-		bloc(an, "Crete" .. i, P[i] + v(0, t * 0.72, 0), 0.9, 0.9, 0.3, or_, { cube = true, rot = rot(0, 0, 45) })
+-- Cerf-volant en losange dans le plan (x, y) du repère R : demi-largeur w, haut h1, bas h2 ; lés en escalier, deux couleurs
+-- croisées, deux baguettes
+local function cerfVolant(an, nom, R, w, h1, h2, ep, c1, c2, bois)
+	local n = 4
+	local l = w / n
+	for _, s in { -1, 1 } do
+		for i = 1, n do
+			local u = 1 - (i - 0.5) / (n + 0.2)
+			local x = s * (i - 0.5) * l
+			dans(an, nom .. "ToileH" .. (s > 0 and "a" or "b") .. i, R, x, h1 * u / 2, 0, l * 1.01, h1 * u, ep, s > 0 and c1 or c2, A.CUBE)
+			dans(an, nom .. "ToileB" .. (s > 0 and "a" or "b") .. i, R, x, -h2 * u / 2, 0, l * 1.01, h2 * u, ep, s > 0 and c2 or c1, A.CUBE)
+		end
 	end
-	-- quatre petites pattes sous les losanges 2 et 6, touffe dorée au coude
-	for _, k in { { "Av", 2 }, { "Ar", 6 } } do
-		local h = P[k[2]]
-		for _, s in COTES do
-			local sol = Vector3.new(s[2] * 1.9, 0.35, h.Z)
-			local coude = Vector3.new(s[2] * 1.7, h.Y * 0.5, h.Z)
-			chaine(an, "Patte" .. k[1] .. s[1], { h + v(s[2] * 0.6, 0, 0), coude, sol }, { 0.9, 0.75, 0.6 }, { 0.9, 0.75, 0.6 }, rouge)
-			chaine(an, "Touffe" .. k[1] .. s[1], { coude, coude + v(s[2] * 0.4, 0.2, -1.1) }, { 0.6, 0.25 }, { 0.6, 0.25 }, or_)
-			bloc(an, "Pied" .. k[1] .. s[1], sol + v(0, -0.05, 0.35), 1.1, 0.6, 1.4, rouge)
-			for j = -1, 1 do
-				bloc(an, "Griffe" .. k[1] .. s[1] .. (j + 2), sol + v(j * 0.32, -0.15, 1.15), 0.22, 0.3, 0.45, or_, { cube = true })
+	dans(an, nom .. "BaguetteV", R, 0, (h1 - h2) / 2, 0, 0.6, h1 + h2 + 0.5, ep * 1.7, bois, A.CUBE)
+	dans(an, nom .. "BaguetteH", R, 0, 0, 0, 2 * w + 0.5, 0.6, ep * 1.5, bois, A.CUBE)
+end
+
+-- 8. Dragon cerf-volant (Mythique, choix de KHALDI ; nouveau modèle le 2026-12-17) : dragon rouge et or, deux grands
+-- cerfs-volants pour ailes, une queue de cerf-volant à nœuds de ruban
+ajouter("DragonCerfVolant", 8, "Mythique", function(an)
+	local rouge, or_, creme, bois = c("#E2403A"), c("#FFC832"), c("#FFEBC0"), c("#A8683A")
+	local bleu, jaune, vert = c("#2F9CEB"), c("#FFD84A"), c("#46C76A")
+	A.tronc(an, "Corps", 8.6, -0.8, 5.6, 5.5, 7.4, rouge, 8)
+	A.tronc(an, "Epaules", 9.5, 2.9, 6.0, 6.2, 4.4, rouge, 10)
+	A.tronc(an, "Croupe", 8.0, -4.4, 5.6, 5.4, 4.0, rouge, 4)
+	bloc(an, "Ventre", v(0, 6.0, -0.8), 4.0, 1.2, 8.4, creme, { rot = rot(8) })
+	bloc(an, "Poitrail", v(0, 9.2, 5.1), 3.8, 5.0, 1.2, creme, { rot = rot(-10) })
+	for _, s in COTES do
+		local x, av, ar = s[2] * 2.2, "PatteAv" .. s[1], "PatteAr" .. s[1]
+		A.jambe(an, av, x, { { 8.0, 3.4, 2.3, 2.8 }, { 4.4, 3.0, 1.9, 2.0 }, { 1.0, 3.6 } }, rouge)
+		A.jambe(an, ar, x * 1.05, { { 7.8, -4.4, 2.6, 3.8 }, { 4.4, -3.2, 2.0, 2.3 }, { 2.6, -5.2, 1.7, 1.8 }, { 0.8, -4.8 } }, rouge)
+		for _, l in { { av, x, 4.1 }, { ar, x * 1.05, -4.3 } } do
+			bloc(an, l[1] .. "Pied", v(l[2], 0.7, l[3]), 2.4, 1.4, 2.9, rouge)
+			for i = -1, 1 do
+				bloc(an, l[1] .. "Griffe" .. (i + 2), v(l[2] + i * 0.76, 0.42, l[3] + 1.6), 0.5, 0.7, 0.7, or_, A.CUBE)
 			end
 		end
 	end
-	-- bout de la queue : une flamme en trois pointes et des rubans qui pendent
-	for i, f in { { -0.5, 0.8, orange }, { 0, 1.4, or_ }, { 0.5, 0.8, orange } } do
-		chaine(an, "Flamme" .. i, { P[8], P[8] + v(f[1], f[2], -1.6), P[8] + v(f[1] * 1.6, f[2] + 0.6, -2.8) }, { 0.8, 0.55, 0.2 }, { 0.8, 0.55, 0.2 }, f[3])
-	end
-	for i, r in { { -0.6, toiles[1] }, { 0, toiles[3] }, { 0.6, toiles[2] } } do
-		plat(an, "Ruban" .. i, P[8], P[8] + v(r[1], -3.0, -1.0), 0.6, 0.12 + i * 0.04, r[2], Vector3.xAxis)
-	end
-	-- tête
-	local T = A.repere(P[1] + v(0, 1.0, 1.0), 10)
-	dans(an, "Tete", T, 0, 0, 0.8, 3.2, 2.8, 3.0, rouge)
-	dans(an, "Museau", T, 0, -0.5, 2.9, 2.6, 1.6, 1.8, rouge)
-	dans(an, "NezBout", T, 0, 0.05, 3.6, 1.8, 0.7, 0.6, rouge)
-	dans(an, "Machoire", T, 0, -1.5, 2.6, 2.2, 0.5, 2.0, fonce)
-	dans(an, "Bouche", T, 0, -1.15, 3.83, 2.0, 0.12, 0.1, fonce, { cube = true })
-	chaine(an, "Barbe", { p(T, 0, -1.6, 2.2), p(T, 0, -2.5, 1.7), p(T, 0, -3.0, 2.0) }, { 1.2, 0.8, 0.3 }, { 0.6, 0.5, 0.25 }, or_)
-	chaine(an, "CriniereHaut", { p(T, 0, 1.2, -0.1), p(T, 0, 2.0, -1.6) }, { 1.0, 0.4 }, { 0.8, 0.3 }, orange)
-	for _, s in COTES do
-		dans(an, "Narine" .. s[1], T, s[2] * 0.45, 0.1, 3.93, 0.35, 0.3, 0.1, fonce, { cube = true })
-		dans(an, "Croc" .. s[1], T, s[2] * 0.8, -1.45, 3.65, 0.25, 0.5, 0.25, c("#FFFFFF"), { cube = true })
-		dans(an, "OeilBlanc" .. s[1], T, s[2] * 0.8, 0.7, 2.38, 1.0, 0.9, 0.2, c("#FFFFFF"), { cube = true })
-		dans(an, "Pupille" .. s[1], T, s[2] * 0.85, 0.65, 2.52, 0.45, 0.6, 0.1, A.NOIR, { cube = true })
-		dans(an, "Reflet" .. s[1], T, s[2] * 0.72, 0.85, 2.58, 0.18, 0.18, 0.06, c("#FFFFFF"), { cube = true })
-		dans(an, "Sourcil" .. s[1], T, s[2] * 0.8, 1.35, 2.2, 1.3, 0.4, 0.6, or_, { cube = true })
-		dans(an, "Oreille" .. s[1], T, s[2] * 1.75, 0.9, 0.1, 0.5, 1.1, 0.9, rouge, { cube = true })
-		chaine(an, "Corne" .. s[1], { p(T, s[2] * 0.8, 1.3, 0.3), p(T, s[2] * 1.3, 2.7, -0.7), p(T, s[2] * 1.7, 3.5, -2.1) }, { 0.45, 0.35, 0.25 }, { 0.45, 0.35, 0.25 }, os)
-		chaine(an, "CorneBranche" .. s[1], { p(T, s[2] * 1.25, 2.5, -0.55), p(T, s[2] * 2.1, 3.2, 0.1) }, { 0.3, 0.2 }, { 0.3, 0.2 }, os)
-		for j, y in { 1.0, 0.1, -0.8 } do
-			chaine(an, "Criniere" .. s[1] .. j, { p(T, s[2] * 1.3, y, -0.2), p(T, s[2] * 2.2, y - 0.2, -1.5) }, { 0.8, 0.3 }, { 0.8, 0.3 }, j % 2 == 1 and orange or or_)
+	-- queue : courte et épaisse, puis la ficelle qui remonte avec ses trois nœuds
+	chaine(an, "Queue", { v(0, 8.4, -5.8), v(0, 6.6, -8.6), v(0, 6.2, -11.2) }, { 3.2, 2.2, 1.2 }, { 3.2, 2.2, 1.2 }, rouge)
+	local q = A.courbe(v(0, 6.2, -10.8), v(0, 6.2, -15.4), v(0, 12.6, -11.6), v(0, 15.8, -15.6), 6)
+	chaine(an, "QueueFicelle", q, { 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6 }, { 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6 }, creme, A.CUBE)
+	for i, t in { { 3, bleu }, { 5, jaune }, { 7, vert } } do
+		local N = CFrame.new(q[t[1]])
+		dans(an, "QueueNoeud" .. i, N, 0, 0, 0, 0.95, 0.95, 0.95, or_, A.CUBE)
+		for _, s in COTES do
+			-- deux ailes de ruban qui s'élargissent
+			dans(an, "QueueNoeud" .. i .. s[1] .. "a", N, s[2] * 0.95, 0, 0, 1.1, 1.2, 0.6, t[2], A.CUBE)
+			dans(an, "QueueNoeud" .. i .. s[1] .. "b", N, s[2] * 1.75, 0, 0, 0.8, 2.1, 0.64, t[2], A.CUBE)
 		end
-		chaine(an, "Moustache" .. s[1], { p(T, s[2] * 0.9, -0.4, 3.6), p(T, s[2] * 2.4, -0.7, 4.2), p(T, s[2] * 3.4, -2.2, 3.6) }, { 0.25, 0.2, 0.15 }, { 0.25, 0.2, 0.15 }, or_)
+	end
+	-- ailes : le losange part de l'épaule et s'ouvre vers le haut et l'extérieur
+	for _, s in COTES do
+		local x, n = s[2], s[1]
+		local d = v(x * 0.82, 0.78, -0.22).Unit
+		local lat = v(0, 0.25, 1)
+		lat = (lat - d * lat:Dot(d)).Unit
+		local attache = v(x * 2.7, 11.0, 0.6)
+		local R = CFrame.fromMatrix(attache + d * 7.4, lat, d, lat:Cross(d))
+		cerfVolant(an, "Aile" .. n, R, 5.0, 4.4, 7.4, 0.55, n == "G" and bleu or jaune, n == "G" and jaune or bleu, bois)
+		-- petit ruban au bout de chaque aile
+		local b = attache + d * 11.9
+		A.segment(an, "Aile" .. n .. "Ruban1", b, b + v(x * 0.6, -0.8, -1.8), 0.9, 0.5, vert, A.CUBE)
+		A.segment(an, "Aile" .. n .. "Ruban2", b + v(x * 0.5, -0.7, -1.5), b + v(x * 1.2, -0.3, -3.4), 0.7, 0.45, vert, A.CUBE)
+	end
+	for i, t in { { 12.6, 1.6, 1.9 }, { 11.6, -0.8, 1.8 }, { 10.8, -3.2, 1.6 }, { 10.0, -5.6, 1.3 } } do
+		A.segment(an, "Crete" .. i, v(0, t[1] - 0.6, t[2]), v(0, t[1] + t[3], t[2] - 1.0), 0.8, 1.4, or_)
+	end
+	A.os(an, "Cou", v(0, 10.6, 3.6), v(0, 14.6, 6.0), 3.7, 4.2, rouge)
+	-- tête de dragon de fête : gros mufle, moustaches et bois d'or, crinière en pointes
+	local T = A.repere(v(0, 15.8, 7.2), -4)
+	for i, t in { { -2.2, 0.2 }, { -1.5, 1.8 }, { 0, 2.4 }, { 1.5, 1.8 }, { 2.2, 0.2 } } do
+		A.segment(an, "TeteCriniere" .. i, p(T, t[1] * 0.7, t[2] * 0.7, -1.2), p(T, t[1] * 1.5, t[2] * 1.45, -3.9), 1.5, 1.2 + 0.1 * (i % 2), i % 2 == 1 and or_ or c("#FF8A2A"))
+	end
+	dans(an, "Tete", T, 0, 0, 0, 5.0, 4.4, 4.4, rouge)
+	dans(an, "Museau", T, 0, -0.6, 3.1, 3.8, 2.5, 2.8, rouge)
+	dans(an, "MuseauBout", T, 0, 0.5, 4.0, 3.0, 1.1, 1.3, or_)
+	dans(an, "Machoire", T, 0, -2.1, 2.6, 3.2, 1.0, 3.6, creme)
+	dans(an, "Barbe", T, 0, -3.1, 2.4, 1.3, 1.6, 1.1, or_)
+	for _, s in COTES do
+		local x, n = s[2], s[1]
+		dans(an, "OeilContour" .. n, T, x * 1.5, 0.95, 2.18, 1.7, 1.7, 0.4, A.BLANC, A.CUBE)
+		dans(an, "Pupille" .. n, T, x * 1.35, 0.85, 2.36, 0.95, 1.2, 0.3, A.NOIR, A.CUBE)
+		dans(an, "Reflet" .. n, T, x * 1.35 + 0.18, 1.18, 2.48, 0.38, 0.38, 0.2, A.BLANC, A.CUBE)
+		dans(an, "Sourcil" .. n, T, x * 1.55, 2.0, 2.0, 2.0, 0.7, 1.0, or_, { cube = true, rot = rot(0, 0, x * 12) })
+		dans(an, "Narine" .. n, T, x * 0.75, 0.5, 4.68, 0.6, 0.45, 0.2, c("#8A2422"), A.CUBE)
+		dans(an, "Croc" .. n, T, x * 1.25, -1.9, 4.15, 0.55, 1.1, 0.55, A.BLANC, A.CUBE)
+		chaine(an, "Moustache" .. n, { p(T, x * 1.6, -0.2, 4.0), p(T, x * 3.2, 0.4, 4.8), p(T, x * 4.2, -1.2, 4.2) }, { 0.6, 0.5, 0.35 }, { 0.6, 0.5, 0.35 }, or_, A.CUBE)
+		chaine(an, "Bois" .. n, { p(T, x * 1.4, 1.8, -0.4), p(T, x * 2.4, 4.0, -1.4), p(T, x * 2.6, 6.2, -1.0) }, { 1.1, 0.95, 0.5 }, { 1.1, 0.95, 0.5 }, creme)
+		chaine(an, "Bois" .. n .. "Fourche", { p(T, x * 2.2, 3.5, -1.1), p(T, x * 3.8, 5.0, -0.6) }, { 0.85, 0.5 }, { 0.85, 0.5 }, creme)
 	end
 end)
 
--- 9. Colosse de nuage (Secret, nouvelle créature) : un géant fait de bosses de nuage, assis, les mains sur les genoux ;
--- dessous gris-bleu comme un vrai nuage, yeux de soleil, joues roses, sourire, écharpe arc-en-ciel
+-- 9. Colosse de nuage (Secret, choix de KHALDI ; nouveau modèle le 2026-12-17) : géant debout tout en cumulus, un arc-en-ciel
+-- d'une épaule à l'autre, un petit soleil dans la poitrine
 ajouter("ColosseDeNuage", 0, "Secret", function(an)
-	local nuage, ombre, ombre2, or_, bouche, rose = c("#F6F8FC"), c("#D4DCEC"), c("#B8C4DC"), c("#FFC83A"), c("#6A7A9A"), c("#F4A8B8")
-	local arc = { c("#E84A4A"), c("#FF9A2A"), c("#FFD83A"), c("#5AC85A"), c("#3A9AE8"), c("#9A5AE8") }
-	local function bouffee(nom, x, y, f, lx, ly, lf, couleur)
-		bloc(an, nom, v(x, y, f), lx, ly, lf, couleur or nuage)
+	local blanc, pale, bleu, or_ = c("#FCFDFF"), c("#DCE9FB"), c("#B4CEF2"), c("#FFD23A")
+	-- bouffée : bloc presque cubique, un peu tourné
+	local function bouffee(nom, x, y, f, t, couleur, k)
+		bloc(an, nom, v(x, y, f), t, t * (k or 0.88), t * 0.94, couleur, { rot = rot(0, (x + f) * 3, 0) })
 	end
-	bloc(an, "Bassin", v(0, 3.6, -1.0), 6.0, 2.6, 4.0, ombre)
-	bloc(an, "Corps", v(0, 8.0, -1.0), 6.4, 5.6, 4.2, nuage)
-	for i, b in {
-		{ -1.7, 9.8, 0.9, 2.8, 2.4, 1.4 },
-		{ 1.6, 9.6, 0.9, 2.6, 2.6, 1.4 },
-		{ 0, 7.3, 1.0, 3.6, 2.6, 1.4 },
-		{ -2.6, 6.4, 0.4, 2.0, 2.0, 2.4 },
-		{ 2.6, 6.6, 0.4, 2.0, 2.2, 2.4 },
-		{ 0, 10.9, -1.0, 5.2, 1.2, 3.6 },
-		{ -1.4, 8.6, -3.3, 2.6, 3.0, 1.0 },
-		{ 1.5, 7.6, -3.3, 2.6, 2.6, 1.0 },
-	} do
-		bouffee("Bouffee" .. i, b[1], b[2], b[3], b[4], b[5], b[6])
+	A.bloc(an, "Corps", v(0, 9.6, 0), 8.6, 7.4, 6.4, blanc)
+	bouffee("VentreBosse", 0, 7.4, 1.0, 7.4, pale, 0.7)
+	bouffee("Dos", 0, 11.4, -2.2, 6.6, pale)
+	for _, t in { { -2.6, 12.6, 0.8, 5.0 }, { 2.8, 12.9, 0.4, 5.2 } } do
+		bouffee("Poitrine" .. (t[1] < 0 and "G" or "D"), t[1], t[2], t[3], t[4], blanc)
 	end
-	bouffee("BouffeeBas", 0, 5.4, 0.9, 4.4, 1.0, 1.2, ombre)
 	for _, s in COTES do
-		bouffee("Epaule" .. s[1], s[2] * 3.5, 10.2, -1.0, 2.8, 2.6, 3.4)
-		chaine(an, "Bras" .. s[1], { v(s[2] * 4.0, 10.0, -0.8), v(s[2] * 4.3, 7.0, 1.0), v(s[2] * 2.8, 5.8, 3.4) }, { 2.2, 2.0, 1.8 }, { 2.2, 2.0, 1.8 }, nuage)
-		bouffee("Coude" .. s[1], s[2] * 4.4, 7.2, 1.0, 2.4, 2.2, 2.4)
-		bouffee("AvantBras" .. s[1], s[2] * 3.6, 6.4, 2.3, 2.0, 1.8, 2.0)
-		bloc(an, "Main" .. s[1], v(s[2] * 2.5, 5.1, 3.9), 2.0, 1.2, 1.8, nuage)
-		for k = 1, 4 do
-			bloc(an, "Doigt" .. s[1] .. k, v(s[2] * (1.85 + (k - 1) * 0.45), 4.85, 5.0), 0.38, 0.6, 0.9, nuage, { cube = true })
+		local x, av, ar = s[2], "PatteAv" .. s[1], "PatteAr" .. s[1]
+		local g = s[1] == "G"
+		-- bras : épaule énorme, avant-bras, gros poing
+		bouffee(av, x * 6.4, g and 12.8 or 13.1, 0, g and 5.6 or 5.3, blanc)
+		bouffee(av .. "Bosse", x * 5.8, g and 14.9 or 15.1, -0.6, 3.6, blanc)
+		bouffee(av .. "2", x * 7.5, 9.0, 0.6, g and 4.4 or 4.6, pale)
+		bouffee(av .. "Main", x * 7.6, 5.2, 1.6, g and 5.6 or 5.4, blanc)
+		bouffee(av .. "MainBosse", x * 8.8, 4.0, 2.6, 3.2, bleu)
+		-- jambes courtes, pieds en nuage
+		bouffee(ar, x * 2.7, 4.2, 0, 4.4, pale)
+		bouffee(ar .. "Pied", x * 2.9, 1.6, 0.9, 4.6, bleu, 0.68)
+		bouffee(ar .. "PiedBosse", x * 4.3, 1.3, 2.0, 2.7, pale, 0.8)
+	end
+	-- soleil de la poitrine : disque et huit rayons
+	local S = CFrame.new(v(0, 10.6, 3.7))
+	for i = 0, 7 do
+		dans(an, "SoleilRayon" .. i, S * CFrame.Angles(0, 0, math.rad(45 * i)), 0, 2.1, 0, 0.8, 1.5, 0.6, c("#FF9E2A"), A.CUBE)
+	end
+	A.disque(an, "Soleil", S * CFrame.Angles(math.rad(90), 0, 0), 1.75, 1.0, or_)
+	-- arc-en-ciel : cinq bandes derrière la tête, les pieds dans les nuages des épaules
+	local couleurs = { c("#FF4E50"), c("#FF9E2A"), c("#FFE04A"), c("#4FCB6A"), c("#3FA2F2") }
+	for k, coul in couleurs do
+		local r = 8.6 - (k - 1) * 0.82
+		local n = 10
+		for i = 1, n do
+			local a, b = math.pi * (i - 1) / n, math.pi * i / n
+			local pa, pb = v(math.cos(a) * r, 14.2 + math.sin(a) * r, -2.0), v(math.cos(b) * r, 14.2 + math.sin(b) * r, -2.0)
+			local d = (pb - pa).Unit * 0.12
+			A.plat(an, "Rayon" .. k .. "x" .. i, pa - d, pb + d, 0.86, 1.3 + 0.12 * (k % 2), coul, Vector3.zAxis)
 		end
-		bloc(an, "Pouce" .. s[1], v(s[2] * 1.4, 5.3, 4.3), 0.5, 0.5, 0.9, nuage, { cube = true })
-		bloc(an, "Cuisse" .. s[1], v(s[2] * 1.8, 3.4, 1.6), 2.6, 2.4, 5.2, ombre)
-		bouffee("Genou" .. s[1], s[2] * 1.8, 3.7, 3.9, 2.8, 2.4, 2.2)
-		bloc(an, "Jambe" .. s[1], v(s[2] * 1.8, 1.8, 4.2), 2.4, 3.6, 2.4, ombre)
-		bloc(an, "Pied" .. s[1], v(s[2] * 1.8, 0.5, 5.2), 2.6, 1.0, 3.2, ombre2)
-		for k = -1, 1 do
-			bloc(an, "Orteil" .. s[1] .. (k + 2), v(s[2] * 1.8 + k * 0.8, 0.35, 6.95), 0.65, 0.7, 0.5, ombre2, { cube = true })
-		end
 	end
-	-- écharpe arc-en-ciel : six bandes autour du cou, un pan qui tombe devant
-	for i, col in arc do
-		bloc(an, "Echarpe" .. i, v(0, 12.15 - i * 0.25, -0.8), 7.4 + (i % 2) * 0.1, 0.25, 5.2 + (i % 2) * 0.1, col, { cube = true })
-		bloc(an, "EcharpePan" .. i, v(-2.2 + i * 0.3, 9.6, 1.9), 0.3, 3.0, 0.3, col, { cube = true })
+	-- tête ronde, houppes de nuage, visage paisible
+	local T = A.repere(v(0, 16.8, 1.2), 0)
+	dans(an, "Tete", T, 0, 0, 0, 6.6, 5.2, 5.4, blanc)
+	for i, t in { { -2.0, 2.4, -0.2, 3.2 }, { 1.0, 2.9, -0.4, 3.6 }, { 2.9, 1.4, -0.6, 2.8 }, { -3.2, 0.2, -0.8, 2.8 } } do
+		dans(an, "TeteHouppe" .. i, T, t[1], t[2], t[3], t[4], t[4] * 0.86, t[4] * 0.95, i % 2 == 0 and blanc or pale)
 	end
-	local T = A.repere(v(0, 14.2, -0.6), 0)
-	dans(an, "Tete", T, 0, 0, 0, 5.4, 5.0, 4.6, nuage)
-	for i, b in { { 0, 2.7, -0.4, 3.8, 1.4, 3.4 }, { -1.9, 2.3, -0.6, 2.0, 1.6, 3.0 }, { 1.8, 2.4, -0.2, 2.2, 1.4, 2.8 }, { 0.2, 3.5, -0.8, 2.0, 1.2, 2.0 } } do
-		dans(an, "Cheveu" .. i, T, b[1], b[2], b[3], b[4], b[5], b[6], nuage)
-	end
-	-- le devant de la tête est arrondi au-delà d'environ 1,6 du centre : le visage reste en deçà
 	for _, s in COTES do
-		dans(an, "NuageJoue" .. s[1], T, s[2] * 2.75, 0.2, -0.6, 0.9, 2.8, 3.0, nuage)
-		for j, d in { { 0.5, 0 }, { -0.5, 0 }, { 0, 0.8 }, { 0, -0.8 } } do
-			dans(an, "Rayon" .. s[1] .. j, T, s[2] * (0.9 + d[1]), 0.3 + d[2], 2.38, 0.3, 0.3, 0.15, or_, { cube = true })
-		end
-		dans(an, "Joue" .. s[1], T, s[2] * 1.35, -0.9, 2.35, 0.7, 0.4, 0.1, rose, { cube = true })
-		dans(an, "Bouche" .. s[1], T, s[2] * 0.75, -1.15, 2.36, 0.45, 0.22, 0.12, bouche, { cube = true, rot = rot(0, 0, s[2] * 25) })
+		local x, n = s[2], s[1]
+		dans(an, "Oeil" .. n, T, x * 1.45, 0.1, 2.72, 1.1, 1.5, 0.4, c("#2B3A66"), A.CUBE)
+		dans(an, "Reflet" .. n, T, x * 1.45 + 0.2, 0.5, 2.9, 0.45, 0.45, 0.26, A.BLANC, A.CUBE)
+		dans(an, "Joue" .. n, T, x * 2.4, -0.85, 2.7, 1.1, 0.65, 0.3, c("#FFA9C2"), A.CUBE)
+		dans(an, "BoucheCoin" .. n, T, x * 0.75, -0.75, 2.74, 0.36, 0.6, 0.3, c("#2B3A66"), A.CUBE)
 	end
-	A.yeux(an, T, 0.9, 0.3, 2.5, 1.1, or_)
-	dans(an, "Bouche", T, 0, -1.35, 2.36, 1.1, 0.22, 0.12, bouche, { cube = true })
-	dans(an, "Nez", T, 0, -0.35, 2.45, 0.6, 0.5, 0.3, nuage, { cube = true })
+	dans(an, "Bouche", T, 0, -1.05, 2.74, 1.5, 0.36, 0.3, c("#2B3A66"), A.CUBE)
 end)
 
 if _G.AnimVers then

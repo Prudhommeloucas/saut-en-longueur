@@ -49,24 +49,24 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Lynx` | `ReplicatedStorage.Assets.Animaux.Lynx` | 129 | Animaux de la zone 5 | en cours |
 | `OursBrun` | `ReplicatedStorage.Assets.Animaux.OursBrun` | 100 | Animaux de la zone 5 | en cours |
 | `CerfBlanc` | `ReplicatedStorage.Assets.Animaux.CerfBlanc` | 133 | Animaux de la zone 5 | en cours |
-| `Suricate` | `ReplicatedStorage.Assets.Animaux.Suricate` | 45 | Animaux de la zone 6 | en cours |
-| `Gazelle` | `ReplicatedStorage.Assets.Animaux.Gazelle` | 60 | Animaux de la zone 6 | en cours |
-| `Hyene` | `ReplicatedStorage.Assets.Animaux.Hyene` | 96 | Animaux de la zone 6 | en cours |
-| `Zebre` | `ReplicatedStorage.Assets.Animaux.Zebre` | 113 | Animaux de la zone 6 | en cours |
-| `Rhinoceros` | `ReplicatedStorage.Assets.Animaux.Rhinoceros` | 83 | Animaux de la zone 6 | en cours |
-| `Leopard` | `ReplicatedStorage.Assets.Animaux.Leopard` | 147 | Animaux de la zone 6 | en cours |
-| `Girafe` | `ReplicatedStorage.Assets.Animaux.Girafe` | 111 | Animaux de la zone 6 | en cours |
-| `Elephant` | `ReplicatedStorage.Assets.Animaux.Elephant` | 133 | Animaux de la zone 6 | en cours |
-| `ElephantBlanc` | `ReplicatedStorage.Assets.Animaux.ElephantBlanc` | 160 | Animaux de la zone 6 | en cours |
-| `GrenouilleDoree` | `ReplicatedStorage.Assets.Animaux.GrenouilleDoree` | 53 | Animaux de la zone 7 | en cours |
-| `Toucan` | `ReplicatedStorage.Assets.Animaux.Toucan` | 60 | Animaux de la zone 7 | en cours |
-| `Paresseux` | `ReplicatedStorage.Assets.Animaux.Paresseux` | 72 | Animaux de la zone 7 | en cours |
-| `PerroquetAra` | `ReplicatedStorage.Assets.Animaux.PerroquetAra` | 94 | Animaux de la zone 7 | en cours |
-| `SingeCapucin` | `ReplicatedStorage.Assets.Animaux.SingeCapucin` | 103 | Animaux de la zone 7 | en cours |
-| `Tapir` | `ReplicatedStorage.Assets.Animaux.Tapir` | 111 | Animaux de la zone 7 | en cours |
-| `Gorille` | `ReplicatedStorage.Assets.Animaux.Gorille` | 104 | Animaux de la zone 7 | en cours |
-| `Tigre` | `ReplicatedStorage.Assets.Animaux.Tigre` | 189 | Animaux de la zone 7 | en cours |
-| `JaguarNoir` | `ReplicatedStorage.Assets.Animaux.JaguarNoir` | 96 | Animaux de la zone 7 | en cours |
+| `Suricate` | `ReplicatedStorage.Assets.Animaux.Suricate` | 66 | Animaux de la zone 6 | en cours |
+| `Gazelle` | `ReplicatedStorage.Assets.Animaux.Gazelle` | 74 | Animaux de la zone 6 | en cours |
+| `Hyene` | `ReplicatedStorage.Assets.Animaux.Hyene` | 122 | Animaux de la zone 6 | en cours |
+| `Zebre` | `ReplicatedStorage.Assets.Animaux.Zebre` | 107 | Animaux de la zone 6 | en cours |
+| `Rhinoceros` | `ReplicatedStorage.Assets.Animaux.Rhinoceros` | 131 | Animaux de la zone 6 | en cours |
+| `Leopard` | `ReplicatedStorage.Assets.Animaux.Leopard` | 149 | Animaux de la zone 6 | en cours |
+| `Girafe` | `ReplicatedStorage.Assets.Animaux.Girafe` | 123 | Animaux de la zone 6 | en cours |
+| `Elephant` | `ReplicatedStorage.Assets.Animaux.Elephant` | 149 | Animaux de la zone 6 | en cours |
+| `ElephantBlanc` | `ReplicatedStorage.Assets.Animaux.ElephantBlanc` | 163 | Animaux de la zone 6 | en cours |
+| `GrenouilleDoree` | `ReplicatedStorage.Assets.Animaux.GrenouilleDoree` | 59 | Animaux de la zone 7 | en cours |
+| `Toucan` | `ReplicatedStorage.Assets.Animaux.Toucan` | 53 | Animaux de la zone 7 | en cours |
+| `Paresseux` | `ReplicatedStorage.Assets.Animaux.Paresseux` | 62 | Animaux de la zone 7 | en cours |
+| `PerroquetAra` | `ReplicatedStorage.Assets.Animaux.PerroquetAra` | 88 | Animaux de la zone 7 | en cours |
+| `SingeCapucin` | `ReplicatedStorage.Assets.Animaux.SingeCapucin` | 128 | Animaux de la zone 7 | en cours |
+| `Tapir` | `ReplicatedStorage.Assets.Animaux.Tapir` | 117 | Animaux de la zone 7 | en cours |
+| `Gorille` | `ReplicatedStorage.Assets.Animaux.Gorille` | 116 | Animaux de la zone 7 | en cours |
+| `Tigre` | `ReplicatedStorage.Assets.Animaux.Tigre` | 149 | Animaux de la zone 7 | en cours |
+| `JaguarNoir` | `ReplicatedStorage.Assets.Animaux.JaguarNoir` | 123 | Animaux de la zone 7 | en cours |
 | `Libellule` | `ReplicatedStorage.Assets.Animaux.Libellule` | 45 | Animaux de la zone 8 | en cours |
 | `Crapaud` | `ReplicatedStorage.Assets.Animaux.Crapaud` | 56 | Animaux de la zone 8 | en cours |
 | `TortueDesMarais` | `ReplicatedStorage.Assets.Animaux.TortueDesMarais` | 75 | Animaux de la zone 8 | en cours |
@@ -101,8 +101,8 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `RaieVolante` | `ReplicatedStorage.Assets.Animaux.RaieVolante` | 46 | Animaux de la zone 11 | en cours |
 | `AigleTempete` | `ReplicatedStorage.Assets.Animaux.AigleTempete` | 176 | Animaux de la zone 11 | en cours |
 | `Pegase` | `ReplicatedStorage.Assets.Animaux.Pegase` | 222 | Animaux de la zone 11 | en cours |
-| `DragonCerfVolant` | `ReplicatedStorage.Assets.Animaux.DragonCerfVolant` | 302 | Animaux de la zone 11 (remplace le Griffon, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
-| `ColosseDeNuage` | `ReplicatedStorage.Assets.Animaux.ColosseDeNuage` | 196 | Animaux de la zone 11 (remplace la Baleine des nuages, rangée dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `DragonCerfVolant` | `ReplicatedStorage.Assets.Animaux.DragonCerfVolant` | 197 | Animaux de la zone 11 (remplace le Griffon, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `ColosseDeNuage` | `ReplicatedStorage.Assets.Animaux.ColosseDeNuage` | 121 | Animaux de la zone 11 (remplace la Baleine des nuages, rangée dans `ServerStorage.AnimauxAvantT410`) | en cours |
 | `OursonGelifie` | `ReplicatedStorage.Assets.Animaux.OursonGelifie` | 24 | Animaux de la zone 12 | en cours |
 | `ChatonGuimauve` | `ReplicatedStorage.Assets.Animaux.ChatonGuimauve` | 27 | Animaux de la zone 12 | en cours |
 | `EscargotSucreDOrge` | `ReplicatedStorage.Assets.Animaux.EscargotSucreDOrge` | 23 | Animaux de la zone 12 | en cours |

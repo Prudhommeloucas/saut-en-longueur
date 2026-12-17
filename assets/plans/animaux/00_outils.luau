@@ -26,7 +26,13 @@ A.BLANC = Color3.fromRGB(255, 255, 255)
 -- Hauteur du modèle en studs selon le rang (D-60, remplace D-49 ; × 10 du premier au secret) ; la zone et la taille
 -- tirée multiplient ensuite.
 A.HAUTEUR_RANG = { [1] = 3, [2] = 4, [3] = 5.5, [4] = 7.5, [5] = 10, [6] = 13, [7] = 17, [8] = 22, [0] = 30 }
--- Hauteur à laquelle le modèle est construit et contrôlé (celle de D-49), avant d'être mis à A.HAUTEUR_RANG : l'arrondi
+-- zones reprises (D-62) : écart de 1 à 18 au lieu de 1 à 10
+A.HAUTEUR_RANG_REPRISE = { [1] = 2, [2] = 3, [3] = 4.5, [4] = 6.5, [5] = 9.5, [6] = 13.5, [7] = 19, [8] = 26, [0] = 36 }
+A.ZONES_REPRISES = { [6] = true, [7] = true, [11] = true, [12] = true, [14] = true, [17] = true, [18] = true, [20] = true }
+function A.hauteur(zone, rang)
+	return (A.ZONES_REPRISES[zone] and A.HAUTEUR_RANG_REPRISE or A.HAUTEUR_RANG)[rang]
+end
+-- Hauteur à laquelle le modèle est construit et contrôlé (celle de D-49), avant d'être mis à A.hauteur : l'arrondi
 -- et les écarts entre faces sont en studs, construire à une autre hauteur ferait revenir des faces superposées.
 A.HAUTEUR_PLAN = { [1] = 4, [2] = 5, [3] = 6.5, [4] = 8, [5] = 10, [6] = 12, [7] = 14, [8] = 16, [0] = 20 }
 
@@ -111,7 +117,8 @@ function A.rot(tangage, lacet, roulis)
 end
 
 -- Segment tendu de a à b (points du monde) : largeur le long de l'axe « côté » (o.cote, x par défaut),
--- épaisseur dans l'autre sens. o.rab allonge le segment aux deux bouts (pour fermer les coudes).
+-- épaisseur dans l'autre sens. o.rab allonge le segment aux deux bouts (pour fermer les coudes) ; o.roulis (degrés) le
+-- tourne un peu sur lui-même : ses faces ne sont plus dans le plan de celles du voisin, donc rien ne clignote.
 function A.segment(an, nom, a, b, larg, ep, couleur, o)
 	o = o or {}
 	local d = b - a
@@ -123,7 +130,7 @@ function A.segment(an, nom, a, b, larg, ep, couleur, o)
 	end
 	x = x.Unit
 	local z = x:Cross(y)
-	local cf = CFrame.fromMatrix((a + b) / 2, x, y, z)
+	local cf = CFrame.fromMatrix((a + b) / 2, x, y, z) * CFrame.Angles(0, math.rad(o.roulis or 0), 0)
 	ajouter(an, nom, cf, Vector3.new(larg, d.Magnitude + 2 * (o.rab or 0), ep), couleur, o)
 end
 
@@ -147,6 +154,7 @@ function A.chaine(an, nom, pts, largs, eps, couleur, o)
 			cote = o.cote,
 			matiere = o.matiere,
 			cube = o.cube,
+			roulis = i % 2 == 0 and 1 or -1,
 		})
 	end
 end
@@ -240,10 +248,10 @@ function A.yeux(an, R, x, y, f, t, couleur)
 				an,
 				"Reflet" .. s[1],
 				R,
-				s[2] * (x + t * 0.08),
-				y + t * 0.24,
-				f - t * 0.2,
-				t * 0.5,
+				s[2] * (x + t * 0.19),
+				y + t * 0.2,
+				f - t * 0.05,
+				t * 0.46,
 				t * 0.32,
 				t * 0.32,
 				A.BLANC,
@@ -486,6 +494,267 @@ function A.batracien(an, C)
 	return T
 end
 
+-- Modelé et motifs (T-410, règle de KHALDI du 2026-12-17) : pour des joueurs sur mobile, silhouette juste et reconnaissable,
+-- peu de motifs, grands, courbes, inégaux, différents à gauche et à droite. Un motif habille une « surface » : un bloc
+-- arrondi { R = repère au centre, W, H, L = largeur, hauteur, longueur, r = arrondi }. Il dépasse de an.e (0,07 par défaut ;
+-- plus pour un animal dessiné en grand et construit petit : il faut au moins 0,025 stud une fois à l'échelle).
+A.CUBE = { cube = true }
+
+function A.surface(R, W, H, L)
+	return { R = R, W = W, H = H, L = L, r = ARRONDI_PART * math.min(W, H, L) }
+end
+
+-- Bloc du tronc, centre (0, y, f) ; renvoie sa surface
+function A.tronc(an, nom, y, f, lx, ly, lf, couleur, tangage)
+	A.bloc(an, nom, v(0, y, f), lx, ly, lf, couleur, { rot = A.rot(tangage) })
+	return A.surface(CFrame.new(v(0, y, f)) * A.rot(tangage), lx, ly, lf)
+end
+
+-- Os de a à b ; sa surface a y vers l'arrière de l'animal et f vers b (os couché : y vers le haut)
+local ROULIS = { 1, -1, 2.1, -2.1 }
+function A.os(an, nom, a, b, larg, ep, couleur)
+	an.nOs = (an.nOs or 0) % 4 + 1
+	local roulis = ROULIS[an.nOs]
+	A.segment(an, nom, a, b, larg, ep, couleur, { roulis = roulis })
+	local d = (b - a).Unit
+	local ref = math.abs(d.Z) > 0.75 and Vector3.yAxis or Vector3.zAxis
+	local y = (ref - d * d:Dot(ref)).Unit
+	-- même petit tour que le bloc (son axe long est d)
+	local R = CFrame.fromAxisAngle(d, math.rad(roulis)) * CFrame.fromMatrix(Vector3.zero, y:Cross(-d), y, -d)
+	return A.surface(R + (a + b) / 2, larg, ep, (b - a).Magnitude)
+end
+
+-- Pièce à plat sur un côté (cote -1 ou 1 ; 0 : les deux, d'un seul tenant) : place (y, f), taille (ly, lf), ang (degrés, > 0
+-- lève l'avant), relief e
+function A.flanc(an, nom, S, cote, y, f, ly, lf, ang, e, couleur)
+	local x1 = S.W / 2 + e
+	local x0 = cote == 0 and -x1 or x1 - 0.1 * S.W
+	A.dans(an, nom, S.R, (cote == 0 and 1 or cote) * (x0 + x1) / 2, y, f, x1 - x0, ly, lf, couleur, { cube = true, rot = A.rot(ang) })
+end
+
+-- Pièce à plat sur le dessus ; ang > 0 tourne l'avant vers la droite
+function A.dessus(an, nom, S, x, f, lx, lf, ang, e, couleur)
+	local p = 0.1 * S.H
+	A.dans(an, nom, S.R, x, S.H / 2 + e - p / 2, f, lx, p, lf, couleur, { cube = true, rot = A.rot(0, -ang) })
+end
+
+-- Tache aux coins en escalier, comme l'arrondi des blocs ; coeur (facultatif) : couleur du centre, la tache devient une
+-- rosette. cote : -1, 1 ou 0 (A.flanc), ou "dos" (A.dessus : u est alors x)
+function A.tache(an, nom, S, cote, u, f, lu, lf, ang, couleur, coeur)
+	local e = an.e or 0.07
+	local function pose(suite, pu, pf, l1, l2, k, col)
+		if cote == "dos" then
+			A.dessus(an, nom .. suite, S, pu, pf, l1, l2, ang, e * k, col)
+		else
+			A.flanc(an, nom .. suite, S, cote, pu, pf, l1, l2, ang, e * k, col)
+		end
+	end
+	pose("a", u, f, lu, lf * 0.62, 1, couleur)
+	pose("b", u, f, lu * 0.62, lf, 1.43, couleur)
+	if coeur then
+		pose("Coeur", u - 0.05, f + (ang > 0 and 0.07 or -0.07), lu * 0.46, lf * 0.5, 2, coeur)
+	end
+end
+
+-- Tache à cheval sur l'arête du dos ; etage 1 = bord du dos, 2 = marche du milieu
+function A.arete(an, nom, S, cote, etage, f, l, couleur)
+	local e = an.e or 0.07
+	local x1 = S.W / 2 - S.r + (etage - 1) * S.r / 2 + e
+	local y1 = S.H / 2 - (etage - 1) * S.r / 2 + e
+	A.dans(an, nom, S.R, cote * (x1 - S.r * 0.4), y1 - S.r / 4, f, S.r * 0.8, S.r / 2, l, couleur, A.CUBE)
+end
+
+-- Bande qui fait le tour d'une surface, à la place f, longue de l ; y0 : ne descend que jusqu'à y0 (bande du dos) ;
+-- ang la penche ; k multiplie le relief
+function A.bague(an, nom, S, f, l, couleur, y0, ang, k)
+	local e = 2 * (an.e or 0.07) * (k or 1)
+	local R = S.R * CFrame.new(v(0, 0, f)) * A.rot(ang)
+	local function pose(suite, lx, haut, lf)
+		local bas = y0 or -haut
+		A.dans(an, nom .. suite, R, 0, (haut + bas) / 2, 0, lx, haut - bas, lf, couleur, A.CUBE)
+	end
+	pose("a", S.W - S.r + e, (S.H + e) / 2, l)
+	pose("b", S.W + e, (S.H - S.r + e) / 2, l * 0.86)
+end
+
+-- Tracé d'une rayure : points { d, f, l } dans l'ordre des d croissants. d : distance sous le haut du flanc (< 0 : sur les
+-- marches de l'arrondi puis sur le dos, dont le milieu est à -W/2) ; f : position vers l'avant ; l : largeur.
+-- Renvoie f et l à la distance d, par une courbe lissée qui passe par les points.
+local function lire(pts, d)
+	local i = 1
+	while i < #pts - 1 and d > pts[i + 1][1] do
+		i += 1
+	end
+	local function pente(j)
+		local a, b = pts[math.max(j - 1, 1)], pts[math.min(j + 1, #pts)]
+		return (b[2] - a[2]) / (b[1] - a[1])
+	end
+	local a, b = pts[i], pts[i + 1]
+	local h = b[1] - a[1]
+	local t = math.clamp((d - a[1]) / h, 0, 1)
+	local t2, t3 = t * t, t * t * t
+	local f = (2 * t3 - 3 * t2 + 1) * a[2] + (t3 - 2 * t2 + t) * h * pente(i) + (3 * t2 - 2 * t3) * b[2] + (t3 - t2) * h * pente(i + 1)
+	return f, a[3] + (b[3] - a[3]) * t
+end
+
+-- Rayure courbe dessinée à la main sur une surface : elle suit les marches de l'arrondi, en courts segments tournés dans le
+-- plan de la face. cote : -1 ou 1 (un flanc), 0 (les deux, d'un seul tenant).
+function A.trait(an, nom, S, cote, pts, couleur)
+	local e0 = an.e or 0.07
+	local R, W, H, r = S.R, S.W, S.H, S.r
+	local d0, d1 = pts[1][1], pts[#pts][1]
+	local n = 0
+	-- segment de a à b ; un sur deux un peu plus bas, pour que deux voisins n'aient pas de face commune
+	local function suivant(a, b)
+		n += 1
+		local fa, fb = lire(pts, a), lire(pts, b)
+		local _, l = lire(pts, (a + b) / 2)
+		return nom .. n, (fa + fb) / 2, fb - fa, l, n % 2 == 0 and e0 * 0.57 or e0
+	end
+	if d0 < -r then
+		if cote == 0 then
+			local id, f, _, l, e = suivant(-r - 0.01, -r)
+			A.dans(an, id, R, 0, H / 2 + e - r / 4, f, W - 2 * r + 2 * e, r / 2, l, couleur, A.CUBE)
+		else
+			local id, f, df, l, e = suivant(d0, -r)
+			local o = { cube = true, rot = A.rot(0, cote * math.deg(math.atan2(df, -r - d0))) }
+			A.dans(an, id, R, cote * (W / 2 + (d0 - r + e) / 2), H / 2 + e - r / 4, f, math.sqrt((-r - d0 + e) ^ 2 + df ^ 2), r / 2, l, couleur, o)
+		end
+	end
+	if d0 < -r / 2 then
+		local id, f, df, l, e = suivant(-r, 0)
+		local x1 = W / 2 - r / 2 + e
+		local x0 = cote == 0 and -x1 or W / 2 - r * 1.2
+		local o = { cube = true, rot = A.rot(math.deg(math.atan2(df, 2 * r))) }
+		A.dans(an, id, R, (cote == 0 and 1 or cote) * (x0 + x1) / 2, H / 2 - r * 0.75 + e, f, x1 - x0, r / 2, l, couleur, o)
+	end
+	local haut = math.max(d0, 0)
+	local k = math.max(2, math.ceil((d1 - haut) / (0.15 * W)))
+	for i = 1, k do
+		local a, b = haut + (d1 - haut) * (i - 1) / k, haut + (d1 - haut) * i / k
+		local id, f, df, l, e = suivant(a, b)
+		local x1 = W / 2 + e
+		local x0 = cote == 0 and -x1 or x1 - 0.11 * W
+		local o = { cube = true, rot = A.rot(math.deg(math.atan2(df, b - a))) }
+		A.dans(an, id, R, (cote == 0 and 1 or cote) * (x0 + x1) / 2, H / 2 - r - (a + b) / 2, f, x1 - x0, math.sqrt((b - a) ^ 2 + df ^ 2) + 0.02 * W, l, couleur, o)
+	end
+end
+
+-- Deux yeux de face, cernés, sur une tête de repère T (f = face avant de la tête) ; t = hauteur du cerne ;
+-- ronde = pupille ronde, sinon fendue
+function A.oeil(an, T, x, y, f, t, iris, cerne, ronde)
+	for _, s in { { "G", -1 }, { "D", 1 } } do
+		local g, n = s[2], s[1]
+		local xp = g * (x - 0.08 * t)
+		A.dans(an, "OeilContour" .. n, T, g * x, y, f, t * 1.22, t, t * 0.25, cerne, A.CUBE)
+		A.dans(an, "Oeil" .. n, T, g * x, y, f + t * 0.1, t * 0.93, t * 0.7, t * 0.22, iris, A.CUBE)
+		A.dans(an, "Pupille" .. n, T, xp, y, f + t * 0.21, t * (ronde and 0.52 or 0.37), t * (ronde and 0.6 or 0.69), t * 0.18, A.NOIR, A.CUBE)
+		A.dans(an, "Reflet" .. n, T, xp + t * (ronde and 0.08 or 0.16), y + t * (ronde and 0.1 or 0.18), f + t * 0.31, t * 0.21, t * 0.21, t * 0.17, A.BLANC, A.CUBE)
+	end
+end
+
+-- Formes du 2026-12-17 (zones de fantaisie) : le thème se lit dans la silhouette, pas dans des motifs collés ------------
+
+-- Membre en os articulés : pts = { { y, f, largeur, épaisseur, couleur? }, …, { y, f } }, x = côté (pt.x pour l'écarter).
+-- Renvoie les surfaces des os.
+function A.jambe(an, nom, x, pts, couleur)
+	local S = {}
+	for i = 1, #pts - 1 do
+		local q, r = pts[i], pts[i + 1]
+		local a, b = v(q.x or x, q[1], q[2]), v(r.x or x, r[1], r[2])
+		if i > 1 then
+			a += (a - b).Unit * q[4] * 0.3
+		end
+		S[i] = A.os(an, i == 1 and nom or (nom .. i), a, b, q[3], q[4], q[5] or couleur)
+	end
+	return S
+end
+
+-- Éclair de a (large) à b (pointe), dans le plan de normale nrm : deux lames décalées et une pointe effilée
+function A.foudre(an, nom, a, b, larg, ep, couleur, nrm)
+	local d = b - a
+	local w = d.Unit:Cross(nrm) * larg
+	for i, t in { { 0, 0.28, 0.5, -0.12, 1, 1 }, { 0.4, 0.42, 0.78, 0.02, 0.8, 1.25 }, { 0.7, 0.16, 0.92, -0.08, 0.48, 1 }, { 0.86, -0.05, 1, -0.14, 0.22, 1.2 } } do
+		A.plat(an, nom .. i, a + d * t[1] + w * t[2], a + d * t[3] + w * t[4], larg * t[5], ep * t[6], couleur, nrm)
+	end
+end
+
+-- Étoile à cinq branches de rayon t dans le plan (x, y) du repère R, tournée vers l'avant de R
+function A.astre(an, nom, R, t, ep, couleur)
+	for i = 0, 4 do
+		local F = R * CFrame.Angles(0, 0, math.rad(72 * i))
+		A.dans(an, nom .. i .. "a", F, 0, t * 0.24, 0, t * 0.62, t * 0.48, ep, couleur, A.CUBE)
+		A.dans(an, nom .. i .. "b", F, 0, t * 0.5, 0, t * 0.42, t * 0.44, ep, couleur, A.CUBE)
+		A.dans(an, nom .. i .. "c", F, 0, t * 0.8, 0, t * 0.2, t * 0.4, ep, couleur, A.CUBE)
+	end
+end
+
+-- Croissant de lune effilé de rayon t dans le plan (x, y) du repère R, ouvert vers x > 0
+function A.croissant(an, nom, R, t, ep, couleur)
+	local n, pts = 7, {}
+	for i = 0, n do
+		local th = math.rad(48 + 264 * i / n)
+		table.insert(pts, A.p(R, math.cos(th) * t * 0.74, math.sin(th) * t * 0.74, 0))
+	end
+	for i = 1, n do
+		local d = (pts[i + 1] - pts[i]).Unit * t * 0.07
+		local larg = t * (0.12 + 0.44 * math.sin(math.pi * (i - 0.5) / n))
+		A.plat(an, nom .. i, pts[i] - d, pts[i + 1] + d, larg, ep, couleur, R.LookVector)
+	end
+end
+
+-- Disque en escalier d'axe y, rayon r, hauteur h, centré dans le repère R
+function A.disque(an, nom, R, r, h, couleur)
+	local e = 2 * (an.e or 0.07)
+	A.dans(an, nom .. "a", R, 0, 0, 0, 2 * r, h, r * 0.9, couleur, A.CUBE)
+	A.dans(an, nom .. "b", R, 0, 0, 0, r * 0.9, h - e, 2 * r, couleur, A.CUBE)
+	A.dans(an, nom .. "c", R, 0, 0, 0, r * 1.58, h + e, r * 1.58, couleur, A.CUBE)
+end
+
+-- Langue de feu (ou mèche) de plus en plus fine : part de base dans la direction dir et se courbe vers `courbe` (vecteur)
+function A.langue(an, nom, base, dir, courbe, long, larg, ep, couleurs)
+	local d = dir.Unit * long
+	local pts = A.courbe(base, base + d * 0.4, base + d * 0.75 + courbe * 0.3, base + d + courbe, 6)
+	local k = { 0.8, 1.08, 0.98, 0.8, 0.58, 0.36, 0.14 }
+	for i = 1, 6 do
+		local u = (pts[i + 1] - pts[i]).Unit
+		local l = (k[i] + k[i + 1]) / 2
+		A.segment(an, nom .. i, pts[i] - u * ep * l * 0.2, pts[i + 1] + u * ep * l * 0.2, larg * l, ep * l, couleurs[math.ceil(i * #couleurs / 6)], {
+			cube = true,
+			roulis = i % 2 == 0 and 1 or -1,
+		})
+	end
+end
+
+-- Aile de toile (dragon, chauve-souris) du côté s : bord d'attaque épaule -> poignet -> bout, bord de fuite courbe de
+-- `attache` (contre le corps) à `bout` en passant près de `ventre` ; n lés de toile et deux doigts. Noms « AileG… ».
+function A.voile(an, s, epaule, poignet, bout, attache, ventre, n, ep, bras, toiles)
+	local nrm = (poignet - epaule):Cross(attache - epaule).Unit
+	local nom = "Aile" .. s
+	local l1, l2 = (poignet - epaule).Magnitude, (bout - poignet).Magnitude
+	local function haut(t)
+		local d = t * (l1 + l2)
+		return d < l1 and epaule:Lerp(poignet, d / l1) or poignet:Lerp(bout, (d - l1) / l2)
+	end
+	local function bas(t)
+		return attache * (1 - t) ^ 2 + ventre * 2 * t * (1 - t) + bout * t * t
+	end
+	A.chaine(an, nom .. "Bras", { epaule, poignet, bout }, { ep * 1.5, ep * 1.2, ep * 0.6 }, { ep * 1.5, ep * 1.2, ep * 0.6 }, bras)
+	for i = 1, n do
+		local t0, t1 = (i - 1) / n, i / n
+		local tm = (t0 + t1) / 2
+		local a, b = haut(tm), bas(tm)
+		local u = (b - a).Unit
+		local cote = u:Cross(nrm)
+		local larg = math.max(math.abs((haut(t1) - haut(t0)):Dot(cote)), math.abs((bas(t1) - bas(t0)):Dot(cote))) * 1.12
+		A.plat(an, nom .. "Toile" .. i, a, b, larg, ep * (0.3 + (i % 3) * 0.12), toiles[(i - 1) % #toiles + 1], nrm)
+	end
+	for i, t in { 0.34, 0.67 } do
+		local b = bas(t)
+		A.chaine(an, nom .. "Doigt" .. i, { poignet, b + (b - poignet).Unit * ep * 0.8 }, { ep * 0.8, ep * 0.45 }, { ep * 0.8, ep * 0.45 }, bras)
+	end
+end
+
 -- Met en Parts : hauteur (studs) du modèle fini, attributs { Zone, Rang, Rarete }
 local function bloc(modele, nom, taille, cf, p)
 	local part = Instance.new("Part")
@@ -543,6 +812,13 @@ local function recouvre(a, b)
 	return true
 end
 
+-- Deux détails lisses de la même couleur : leurs faces superposées ne se voient pas. Les séparer ferait gonfler le bloc
+-- du corps qui les porte, jusqu'à les recouvrir.
+local function indifferent(p, q)
+	local lisse = Enum.SurfaceType.Smooth
+	return p.TopSurface == lisse and q.TopSurface == lisse and p.Color == q.Color
+end
+
 -- Paires (part, normale) en conflit dans un modèle
 local function conflits(parts)
 	local liste = {}
@@ -552,6 +828,9 @@ local function conflits(parts)
 	end
 	for i = 1, #parts do
 		for j = i + 1, #parts do
+			if indifferent(parts[i], parts[j]) then
+				continue
+			end
 			for _, a in fs[i] do
 				for _, b in fs[j] do
 					if a.n:Dot(b.n) > 0.9999 and math.abs((b.c - a.c):Dot(a.n)) < ECART_PLAN and recouvre(a, b) then
@@ -569,8 +848,10 @@ A.conflits = conflits -- pour les vérifications à la main
 -- ensemble. Pour chaque paire d'unités en conflit, on essaie sur la plus petite puis sur l'autre : grandir le long
 -- de la normale, se décaler d'un côté ou de l'autre, grossir sur les 3 axes, rétrécir ; par pas croissants. On garde
 -- l'essai qui laisse le moins de conflits entre cette unité et TOUT le modèle (sinon on en crée ailleurs).
--- Chaque unité a RETOUCHES_MAX essais au plus, pour qu'aucune ne gonfle à vue.
+-- Chaque unité a RETOUCHES_MAX essais au plus, et ses retouches ne dépassent pas RETOUCHE_TOTALE studs (ni un dixième de sa longueur) en tout, pour
+-- qu'aucune ne gonfle à vue (des yeux avaient doublé).
 local RETOUCHES_MAX, PASSES = 10, 12
+local RETOUCHE_TOTALE = 0.13
 local PAS = { 1.25, 1.6, 2, 2.5, 3.2, 4, 5, 6.4, 8 } -- en multiples de ECART_PLAN
 
 local function conflit(fa, fb)
@@ -595,10 +876,12 @@ local function separerFaces(m)
 		if p:IsA("Part") then
 			table.insert(parts, p)
 			local base = p.Name:gsub("_[XZR]$", "")
-			unites[base] = unites[base] or { parts = {}, volume = 0, n = 0 }
+			unites[base] = unites[base] or { parts = {}, volume = 0, n = 0, total = 0, grand = 0, mini = math.huge }
 			local u = unites[base]
 			table.insert(u.parts, p)
 			u.volume += p.Size.X * p.Size.Y * p.Size.Z
+			u.grand = math.max(u.grand, p.Size.X, p.Size.Y, p.Size.Z)
+			u.mini = math.min(u.mini, p.Size.X, p.Size.Y, p.Size.Z)
 		end
 	end
 	local uniteDe, fs = {}, {}
@@ -617,7 +900,7 @@ local function separerFaces(m)
 		local n = 0
 		for _, p in u.parts do
 			for _, q in parts do
-				if uniteDe[q] ~= u and conflit(fs[p], fs[q]) then
+				if uniteDe[q] ~= u and not indifferent(p, q) and conflit(fs[p], fs[q]) then
 					n += 1
 				end
 			end
@@ -648,7 +931,7 @@ local function separerFaces(m)
 		for i = 1, #parts do
 			for j = i + 1, #parts do
 				local ua, ub = uniteDe[parts[i]], uniteDe[parts[j]]
-				local nrm = ua ~= ub and conflit(fs[parts[i]], fs[parts[j]])
+				local nrm = ua ~= ub and not indifferent(parts[i], parts[j]) and conflit(fs[parts[i]], fs[parts[j]])
 				if nrm then
 					total += 1
 					if ua.volume > ub.volume then
@@ -659,9 +942,15 @@ local function separerFaces(m)
 							local meilleur, choix = compte(u), nil
 							for _, k in PAS do
 								local d = ECART_PLAN * k
+								if u.total + d > math.min(RETOUCHE_TOTALE, 0.1 * u.grand) then
+									break
+								end
 								local essais = { { "g", d }, { "t", d }, { "t", -d }, { "u", d } }
 								if minAxe(u, nrm) > 2 * d + 0.1 then
 									table.insert(essais, { "g", -d })
+								end
+								if u.mini > 2 * RETOUCHE_TOTALE + 0.1 then
+									table.insert(essais, { "u", -d })
 								end
 								for _, e in essais do
 									appliquer(u, nrm, e[1], e[2])
@@ -683,6 +972,7 @@ local function separerFaces(m)
 								appliquer(u, nrm, choix[1], choix[2])
 								compte(u)
 								u.n += 1
+								u.total += math.abs(choix[2])
 								break
 							end
 						end
@@ -815,7 +1105,7 @@ end
 A.DETAILS = {
 	"Oeil", "Reflet", "Iris", "Pupille", "Sourcil", "Cil", "Larme", "Joue", "Nez", "Narine", "Bouche", "Langue",
 	"Dent", "Croc", "Moustache", "Griffe", "Ongle", "Coussinet", "Raie", "Rayure", "Tache", "Bande", "Rosette",
-	"Etoile", "Coeur", "Verrue", "Int", "Eclair", "Lueur", "Fissure", "Cristal",
+	"Etoile", "Coeur", "Verrue", "Int", "Eclair", "Lueur", "Fissure", "Cristal", "Croissant", "Flamme", "Toile",
 }
 A.DETAILS_CAS = {
 	-- zone 1
@@ -858,19 +1148,22 @@ A.DETAILS_CAS = {
 	RenardRoux = { plus = { "OreilleBout" } },
 	Sanglier = { plus = { "Boue" } },
 	-- zone 6
-	Elephant = { plus = { "Goutte", "PliTrompe" } },
-	ElephantBlanc = { plus = { "Fleur", "Pampille" } },
+	Elephant = { plus = { "TrompeGoutte" } },
+	ElephantBlanc = { plus = { "Fleur", "Tapis" } },
 	Gazelle = { plus = { "Masque", "Fleur" } },
+	Girafe = { plus = { "MuseauFeuille" } },
 	Leopard = { plus = { "Fleur" } },
-	Rhinoceros = { plus = { "Pli" } },
+	Rhinoceros = { plus = { "LevreHerbe" } },
 	Suricate = { plus = { "Lunette" } },
 	-- zone 7
 	Gorille = { plus = { "BambouNoeud" } },
 	GrenouilleDoree = { plus = { "Goutte" } },
+	JaguarNoir = { plus = { "Collier", "Medaille" } },
 	Paresseux = { plus = { "Masque", "Fleur" } },
-	PerroquetAra = { plus = { "NoixPoint", "Plume" } },
-	SingeCapucin = { plus = { "BananeBout" } },
+	PerroquetAra = { plus = { "Plume" } },
+	SingeCapucin = { plus = { "PatteAvDBananeBout", "CalottePointe" } },
 	Tapir = { plus = { "OreilleBord" } },
+	Tigre = { plus = { "Favori", "PoissonQueue" } },
 	-- zone 8
 	CanardColvert = { plus = { "Miroir", "Lentille", "Plume" } },
 	Castor = { plus = { "Ecaille" } },
@@ -887,7 +1180,7 @@ A.DETAILS_CAS = {
 	-- plumes aux ailes (D-53)
 	Poussin = { plus = { "Plume" } },
 	HibouGrandDuc = { plus = { "Plume" } },
-	Toucan = { plus = { "Plume" } },
+	Toucan = { plus = { "Plume", "BecHaut", "BecBase" } },
 	Heron = { plus = { "Plume" } },
 	Vautour = { plus = { "Plume" } },
 	Lagopede = { plus = { "Plume" } },
@@ -897,12 +1190,12 @@ A.DETAILS_CAS = {
 	HibouDuCiel = { plus = { "Plume" } },
 	Pegase = { plus = { "AileBord", "Plume" } },
 	AigleTempete = { plus = { "Eclair", "Plume" } },
-	DragonCerfVolant = { plus = { "Ruban", "Ecaille", "Baguette" } },
-	ColosseDeNuage = { plus = { "Rayon" } },
+	DragonCerfVolant = { plus = { "AileGBaguette", "AileDBaguette", "AileGRuban", "AileDRuban", "QueueNoeud" } },
+	ColosseDeNuage = { plus = { "Rayon", "Soleil" } },
 	-- zone 12
 	EcureuilCaramel = { plus = { "Noisette" } },
-	DragonReglisse = { plus = { "AileBonbon", "QueueBonbon" } },
-	GolemPieceMontee = { plus = { "Coulure", "Vermicelle", "Flamme", "Meche", "BougieBande", "CeriseQueue" } },
+	DragonReglisse = { plus = { "Bonbon" } },
+	GolemPieceMontee = { plus = { "Nappe1Coulure", "Nappe2Coulure", "TeteCoulure", "CeriseQueue", "PatteAvGGraine", "PatteAvDGraine" } },
 	-- zone 13 : les cristaux sont lisses
 	TaupeDeQuartz = { plus = { "Cristal", "NezEtoile" } },
 	HerissonCristal = { plus = { "Cristal" } },
@@ -915,9 +1208,7 @@ A.DETAILS_CAS = {
 	HydreDeCristal = { plus = { "Cristal", "Geode" } },
 	-- zone 14
 	CorbeauDOrage = { plus = { "Plume" } },
-	CoqGirouette = { plus = { "Plume", "Girouette" } },
-	KirinDOrage = { plus = { "Ecaille" } },
-	ManticoreDOrage = { plus = { "AileDoigt" } },
+	CoqGirouette = { plus = { "Plume", "QueuePlume", "BecFleche", "Barbillon", "Crete" } },
 	-- zone 15
 	SourisDesMousses = { plus = { "ChampiPoint" } },
 	LucioleGeante = { plus = { "Aile" } },
@@ -939,16 +1230,19 @@ A.DETAILS_CAS = {
 	AigleADeuxTetes = { plus = { "Plume", "Joyau", "Ecu" } },
 	MammouthCitadelle = { plus = { "Fenetre", "Porte", "Bord", "Motif" } },
 	-- zone 17
-	LoupDesEnfers = { plus = { "Flamme" } },
-	RatDesCendres = { plus = { "Flamme" } },
-	TaureauDeLave = { plus = { "Flamme" } },
-	Cerbere = { plus = { "Flamme", "Pointe" } },
-	BehemothDeLave = { plus = { "Flamme" } },
+	IguaneDObsidienne = { plus = { "Crete" } },
+	TaureauDeLave = { plus = { "EpaulesCoulee", "CorpsCoulee", "MuseauAnneau" } },
+	RhinocerosDObsidienne = { plus = { "Corne" } },
+	Cerbere = { plus = { "Collier" } },
+	BehemothDeLave = { plus = { "Coulee", "Lave", "PoitrailLave" } },
 	-- zone 18
-	ChienDeLEspace = { plus = { "Ecran", "Drapeau", "Bouton" } },
+	TardigradeLunaire = { plus = { "Cratere" } },
+	ChienDeLEspace = { plus = { "Ecran", "Bouton", "Visiere" } },
 	GrueLunaire = { plus = { "Plume" } },
-	ChatDeLEclipse = { plus = { "Couronne", "Lune" } },
+	LamaDesEtoiles = { plus = { "Tapis" } },
 	MeduseDeLune = { plus = { "Ruban" } },
+	ChatDeLEclipse = { plus = { "Couronne", "Collier", "Medaille" } },
+	AxolotlCosmique = { plus = { "BranchieFrange" } },
 	-- zone 19
 	EscargotPlanete = { plus = { "Anneau" } },
 	TatouComete = { plus = { "Trainee" } },
@@ -957,11 +1251,11 @@ A.DETAILS_CAS = {
 	HippocampeDeNeptune = { plus = { "Anneau", "Nageoire", "Bulle" } },
 	PieuvreDeSaturne = { plus = { "Anneau", "Ventouse" } },
 	-- zone 20
-	CoccinelleConstellation = { plus = { "Trait" } },
 	ManchotNebuleuse = { plus = { "Nebuleuse" } },
-	CygneDeLaVoieLactee = { plus = { "Plume", "Lait" } },
-	CapricorneStellaire = { plus = { "Ecaille", "Nageoire", "Trait" } },
-	DragonGalaxie = { plus = { "Ecaille", "Galaxie", "AileDoigt", "Planete" } },
+	PandaGalactique = { plus = { "PatteAvDBambouNoeud" } },
+	CygneDeLaVoieLactee = { plus = { "Plume", "Couronne" } },
+	CapricorneStellaire = { plus = { "Nageoire", "CorneAnneau" } },
+	DragonGalaxie = { plus = { "QueuePlanete", "QueueAnneau" } },
 }
 
 local function commencePar(base, liste)
@@ -1021,6 +1315,80 @@ function A.retailler(m, k)
 	end
 end
 
+-- Fusionne les petites pièces lisses (A.lisser) d'un modèle fini : une pièce par membre et par couleur. Le rendu ne
+-- change pas, l'animal pèse beaucoup moins. Les blocs à studs restent (une fusion perd les studs), les yeux aussi (les
+-- mutations les reconnaissent par leur nom). À faire en dernier, après A.visibles et A.decolles, modèle dans Workspace.
+-- Noms : « PatteAvGMotif1_R »… : le premier mot range la pièce dans le bon membre (PromenadeAnimaux.reconnaitre), le
+-- « _R » évite qu'une mutation y pose ses particules (HabillageAnimal.creer).
+local MOTS_PATTE = { Patte = true, Pied = true, Cuisse = true, Jambe = true, Sabot = true, Griffe = true, Genou = true }
+local MOTS_TRONC = { Corps = true, Cou = true, Ventre = true, Poitrine = true, Poitrail = true, Epaules = true, Croupe = true, Garrot = true }
+
+-- ce qui est tenu au bout du museau ou de la trompe porte leur nom (« TrompeGoutte ») : trop loin de la tête, il n'en ferait
+-- pas partie et resterait sur place quand elle bouge
+local MOTS_TETE = { Tete = true, Museau = true, Trompe = true, Levre = true, Bec = true }
+
+local function membreDe(m, p)
+	local mot = p.Name:match("^%u%l*") or ""
+	local reste = p.Name:sub(#mot + 1)
+	if MOTS_PATTE[mot] and reste:find("^A[vr][GD]") then
+		return "Patte" .. reste:sub(1, 3)
+	elseif mot == "Queue" then
+		return "Queue"
+	elseif MOTS_TRONC[mot] then
+		return "Corps"
+	elseif MOTS_TETE[mot] then
+		return "Tete"
+	elseif (mot == "Aile" or mot == "Plume") and reste:find("^[GD]") then
+		return "Aile" .. reste:sub(1, 1)
+	end
+	-- le reste suit la tête s'il est autour d'elle, sinon le corps
+	local tete = m:FindFirstChild("Tete")
+	if tete then
+		local l, h = tete.CFrame:PointToObjectSpace(p.Position), tete.Size
+		if math.abs(l.X) < h.X * 1.2 and math.abs(l.Y) < h.Y * 1.5 and math.abs(l.Z) < h.Z * 1.5 then
+			return "Tete"
+		end
+	end
+	return "Corps"
+end
+
+function A.fusionner(m)
+	local groupes, avant = {}, #m:GetChildren()
+	for _, p in m:GetChildren() do
+		local oeil = p.Name:find("^Oeil") or p.Name:find("^Reflet")
+		if p:IsA("Part") and p ~= m.PrimaryPart and p.TopSurface == Enum.SurfaceType.Smooth and not oeil then
+			local membre = membreDe(m, p)
+			local cle = membre .. p.Color:ToHex() .. p.Material.Name
+			groupes[cle] = groupes[cle] or { membre = membre, parts = {} }
+			table.insert(groupes[cle].parts, p)
+		end
+	end
+	local rang = {}
+	for _, g in groupes do
+		local un = g.parts[1]
+		rang[g.membre] = (rang[g.membre] or 0) + 1
+		if #g.parts > 1 then
+			-- la fusion prend l'orientation de sa première pièce : un grain droit, noyé dans un morceau. Sans lui, la boîte
+			-- du motif est penchée et l'animation place mal les articulations
+			local grain = Instance.new("Part")
+			grain.Size = Vector3.one * 0.05
+			grain.CFrame = m:GetPivot().Rotation + un.Position
+			grain.Parent = m
+			local u = grain:UnionAsync(g.parts, Enum.CollisionFidelity.Box, Enum.RenderFidelity.Automatic)
+			grain:Destroy()
+			u.Name = g.membre .. "Motif" .. rang[g.membre] .. "_R"
+			u.UsePartColor = true
+			u.Color, u.Material = un.Color, un.Material
+			u.Anchored, u.CanCollide, u.CanQuery, u.CastShadow = true, false, true, false
+			for _, p in g.parts do
+				p:Destroy()
+			end
+			u.Parent = m
+		end
+	end
+	return avant, #m:GetChildren()
+end
+
 function A.construire(an, hauteur, attributs)
 	local minY, maxY = math.huge, -math.huge
 	for _, p in an.pieces do
@@ -1063,8 +1431,20 @@ function A.construire(an, hauteur, attributs)
 		end
 	end
 	assert(corps, an.id .. " : pas de bloc Corps")
+	A.lisser(m) -- avant de séparer : les détails lisses d'une même couleur peuvent se recouvrir
+	local avant = {}
+	for _, q in m:GetChildren() do
+		avant[q] = q.Size
+	end
 	separerFaces(m)
-	A.lisser(m)
+	-- pièces que la séparation a trop gonflées : à corriger dans le plan (une face tombe dans le plan d'une autre)
+	local gonfles = {}
+	for q, t in avant do
+		local d = q.Size - t
+		if math.max(d.X, d.Y, d.Z) > 0.012 * hauteur and not q.Name:find("_[XZR]$") then
+			table.insert(gonfles, string.format("%s+%.2f", q.Name, math.max(d.X, d.Y, d.Z) / k))
+		end
+	end
 	local reste = #A.visibles(m) -- faces superposées visibles restantes : doit valoir 0
 	m.PrimaryPart = corps
 	-- Pivot au sol sous le centre du corps : PivotTo pose l'animal sur ses pattes
@@ -1073,7 +1453,7 @@ function A.construire(an, hauteur, attributs)
 	for cle, val in attributs do
 		m:SetAttribute(cle, val)
 	end
-	return m, reste
+	return m, reste, gonfles
 end
 
 -- Construit une zone : animaux = { { id, rang, rarete, f = function(an) } } ; remplace les modèles de
@@ -1085,15 +1465,22 @@ function A.zone(zone, animaux, vers)
 	for _, d in animaux do
 		local an = A.nouveau(d.id)
 		d.f(an)
-		local m, reste = A.construire(an, A.HAUTEUR_PLAN[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
-		A.retailler(m, A.HAUTEUR_RANG[d.rang] / A.HAUTEUR_PLAN[d.rang])
+		local m, reste, gonfles = A.construire(an, A.HAUTEUR_PLAN[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
+		A.retailler(m, A.hauteur(zone, d.rang) / A.HAUTEUR_PLAN[d.rang])
 		local ancien = dossier:FindFirstChild(d.id)
 		if ancien then
 			ancien:Destroy()
 		end
 		m.Parent = dossier
-		-- nombre de Parts, puis faces superposées visibles restantes (doit valoir 0)
-		table.insert(bilan, d.id .. "=" .. #m:GetChildren() .. (reste > 0 and (" (faces " .. reste .. ")") or ""))
+		-- nombre de Parts, puis faces superposées visibles restantes (doit valoir 0) et pièces gonflées (unités du plan)
+		table.insert(
+			bilan,
+			d.id
+				.. "="
+				.. #m:GetChildren()
+				.. (reste > 0 and (" (faces " .. reste .. ")") or "")
+				.. (#gonfles > 0 and (" (gonflées " .. table.concat(gonfles, " ") .. ")") or "")
+		)
 		task.wait()
 	end
 	return table.concat(bilan, ", ")

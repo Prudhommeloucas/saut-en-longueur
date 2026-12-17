@@ -4,7 +4,7 @@
 -- _G.AnimVers). Pas de socle (D-47), pas de Neon (D-49), détails lisses (D-51), rien autour (D-52).
 -- Secret : Golem pièce montée (choix de Claude, D-55, à la place de l'Hippo glace).
 -- Rang 8 : Dragon réglisse (choix de KHALDI, à la place du Dragon chocolat), qui ne doit pas ressembler au Dragon de
--- lave de la zone 4 : assis, trapu, ailes en roues de réglisse, queue enroulée au sol. Repère : x = côté, y = hauteur,
+-- lave de la zone 4 : assis, trapu, ailes en roues de réglisse, queue ramenée sur le côté. Repère : x = côté, y = hauteur,
 -- f = avant. Idées de départ : assets/plans/animaux_z12.luau.
 
 local A = _G.Anim
@@ -382,171 +382,145 @@ ajouter("LicorneBarbeAPapa", 7, "Epique", function(an)
 	A.yeux(an, T, 1.1, 0.4, 1.2, 0.5)
 end)
 
--- 8. Dragon réglisse (Mythique, choix de KHALDI) : assis sur son derrière, ventre rond de réglisse rouge, bras et cornes
--- en torsades, crête de bonbons à couches, ailes en roues de réglisse, queue enroulée au sol en roue
+-- 8. Dragon réglisse (Mythique, choix de KHALDI ; nouveau modèle le 2026-12-17) : petit dragon rond assis, ailes en rouleaux de
+-- réglisse, ventre en tranches de bonbon anglais, crête de bonbons à trois étages
 ajouter("DragonReglisse", 8, "Mythique", function(an)
-	local noir, noir2, rouge, rougeF, creme = c("#1E181C"), c("#2E262C"), c("#C8283A"), c("#8E1A28"), c("#F2E6C8")
-	local couches = { c("#FF8AC0"), c("#FFD83A"), c("#5AB8F0"), c("#FF9A3A"), c("#FFFFFF") }
-	bloc(an, "Bassin", v(0, 3.0, -1.0), 6.6, 4.0, 6.0, noir)
-	bloc(an, "Corps", v(0, 7.2, -0.6), 6.0, 5.6, 5.0, noir, { rot = rot(8) })
-	local Rv = CFrame.new(v(0, 6.0, 1.9)) * rot(8)
-	dans(an, "Ventre", Rv, 0, 0, 0, 4.0, 6.4, 1.0, rouge)
-	for i = 1, 4 do
-		dans(an, "Raie" .. i, Rv, 0, -3.2 + i * 1.28, 0.52, 3.6, 0.14, 0.1, rougeF, { cube = true })
+	local prune, clair, rose, blanc, rouge = c("#43304C"), c("#6A4E76"), c("#FF7DB4"), c("#FFF4F8"), c("#F0344E")
+	local jaune, bleu, orange = c("#FFD23A"), c("#4FB8F5"), c("#FF9A2E")
+	an.e = 0.08
+	bloc(an, "Corps", v(0, 5.6, -0.8), 8.0, 8.4, 7.2, prune, { rot = rot(-6) })
+	bloc(an, "Epaules", v(0, 9.3, -0.4), 6.4, 4.0, 5.6, prune)
+	-- ventre : tranches roses et blanches, plus large en bas
+	for i, t in { { 9.4, 4.0, 2.75 }, { 7.6, 4.9, 3.2 }, { 5.8, 5.4, 3.35 }, { 4.0, 5.4, 3.5 }, { 2.4, 4.8, 3.6 } } do
+		bloc(an, "Ventre" .. i, v(0, t[1], t[3]), t[2], 1.95, 0.9 + 0.1 * (i % 2), i % 2 == 1 and rose or blanc)
 	end
 	for _, s in COTES do
-		bloc(an, "Cuisse" .. s[1], v(s[2] * 3.4, 2.8, -0.4), 1.8, 3.8, 4.6, noir)
-		for k = 1, 3 do
-			bloc(
-				an,
-				"Rayure" .. s[1] .. k,
-				v(s[2] * 4.33, 1.4 + k * 0.9, -0.4),
-				0.1,
-				0.35,
-				3.4,
-				rouge,
-				{ cube = true, rot = rot(25) }
-			)
+		local x, av, ar = s[2], "PatteAv" .. s[1], "PatteAr" .. s[1]
+		bloc(an, ar, v(x * 3.6, 2.9, 0.4), 3.0, 4.8, 5.4, prune)
+		bloc(an, ar .. "Pied", v(x * 3.7, 0.9, 3.6), 2.9, 1.8, 3.4, clair)
+		for i = -1, 1 do
+			bloc(an, ar .. "Griffe" .. (i + 2), v(x * 3.7 + i * 0.9, 0.55, 5.4), 0.62, 0.8, 0.7, blanc, { cube = true })
 		end
-		bloc(an, "Pied" .. s[1], v(s[2] * 3.2, 0.6, 2.4), 2.2, 1.2, 3.4, noir)
-		for j = -1, 1 do
-			bloc(
-				an,
-				"Griffe" .. s[1] .. (j + 2),
-				v(s[2] * 3.2 + j * 0.7, 0.35, 4.25),
-				0.45,
-				0.6,
-				0.5,
-				creme,
-				{ cube = true }
-			)
+		A.jambe(an, av, 0, { { 9.4, 0.8, 2.2, 2.3, x = x * 3.4 }, { 7.2, 2.6, 1.8, 1.9, x = x * 4.6 }, { 6.6, 4.8, x = x * 3.6 } }, prune)
+		bloc(an, av .. "Main", v(x * 3.5, 6.5, 5.0), 1.9, 1.7, 1.6, clair)
+		-- aile : un bras court et un gros rouleau, tranches concentriques
+		local R = CFrame.new(v(x * 6.6, 11.8, -3.2)) * rot(0, x * -28) * CFrame.Angles(0, 0, math.rad(90))
+		A.segment(an, "Aile" .. s[1], v(x * 2.6, 9.8, -1.8), v(x * 6.2, 11.6, -3.2), 1.6, 1.6, prune)
+		for i, t in { { 4.3, 1.3, prune }, { 3.5, 1.6, rouge }, { 2.7, 1.9, prune }, { 1.9, 2.2, rouge }, { 1.1, 2.5, rose } } do
+			A.disque(an, "Aile" .. s[1] .. "Rouleau" .. i, R, t[1], t[2], t[3])
 		end
-		-- bras courts en torsade rouge et noire, mains devant le ventre
-		local bras = A.courbe(
-			v(s[2] * 2.8, 8.6, 0.6),
-			v(s[2] * 3.8, 7.6, 1.4),
-			v(s[2] * 3.4, 6.4, 2.6),
-			v(s[2] * 2.0, 6.2, 3.2),
-			5
-		)
-		torsade(an, "Bras" .. s[1], bras, 1.5, 1.1, { noir, rouge })
-		bloc(an, "Main" .. s[1], v(s[2] * 1.8, 6.2, 3.4), 1.2, 1.0, 1.2, noir)
-		for j = 1, 2 do
-			bloc(
-				an,
-				"Griffe" .. s[1] .. "Main" .. j,
-				v(s[2] * (1.5 + j * 0.3), 6.0, 4.1),
-				0.3,
-				0.4,
-				0.35,
-				creme,
-				{ cube = true }
-			)
-		end
-		-- aile : roue de réglisse dressée sur l'épaule, bonbon rose au centre
-		local nrm = Vector3.new(s[2], 0.15, 0.5).Unit
-		local ua = (Vector3.yAxis - nrm * nrm.Y).Unit
-		local ub = nrm:Cross(ua)
-		local centre = v(s[2] * 3.6, 11.0, -2.4)
-		local pts = spirale(an, "Aile" .. s[1], centre, ua, ub, 2.6, 0.5, 2.0, 24, 0.6, 0.9, { noir }, 1, math.pi)
-		torsade(an, "AileBras" .. s[1], { v(s[2] * 2.4, 9.4, -2.0), pts[1] }, 1.0, 0.9, { rouge })
-		dans(an, "AileBonbon" .. s[1], CFrame.lookAt(centre, centre + nrm), 0, 0, 0, 1.3, 1.3, 0.9, couches[1])
 	end
-	-- crête : bonbons à couches le long du dos, du cou et de la tête
-	local Rc = CFrame.new(v(0, 7.2, -0.6)) * rot(8)
-	for i = 1, 4 do
-		dans(an, "Crete" .. i, Rc, 0, -2.6 + i * 1.05, -2.8, 1.2, 1.0, 1.0, couches[i + 1])
-		dans(an, "Bande" .. i, Rc, 0, -2.6 + i * 1.05, -2.85, 1.3, 0.3, 0.9, noir2, { cube = true })
-	end
-	chaine(an, "Cou", { v(0, 9.4, 0.0), v(0, 11.0, 0.6) }, { 3.6, 3.4 }, { 3.6, 3.4 }, noir)
-	bloc(an, "CreteCou", v(0, 10.2, -1.8), 1.0, 0.9, 1.0, couches[1])
-	-- queue : torsade jusqu'au sol, puis roue de réglisse couchée à côté du dragon
-	local roue = v(5.0, 0.55, -5.4)
-	local qpts =
-		spirale(an, "QueueRoue", roue, Vector3.xAxis, Vector3.zAxis, 2.6, 0.5, 2.0, 24, 1.1, 0.9, { noir }, 1, 2.39)
-	torsade(an, "Queue", { v(0, 1.8, -3.8), v(0.8, 0.9, -6.2), v(2.0, 0.6, -7.4), qpts[1] }, 1.6, 1.1, { noir, rouge })
-	bloc(an, "QueueBonbon", roue + Vector3.new(0, 0.1, 0), 1.2, 1.2, 1.2, couches[3])
-	-- tête ronde, museau court, cornes en bâtons torsadés
-	local T = A.repere(v(0, 12.4, 0.9), 0)
-	dans(an, "Tete", T, 0, 0, 0, 4.4, 3.6, 3.8, noir)
-	dans(an, "Museau", T, 0, -0.8, 2.6, 3.0, 1.8, 2.0, noir2)
-	dans(an, "Bouche", T, 0, -1.1, 3.62, 2.0, 0.14, 0.1, rougeF, { cube = true })
-	for k, f in { 0.4, -0.6 } do
-		dans(an, "CreteTete" .. k, T, 0, 2.0, f, 0.9, 0.8, 0.9, couches[k + 3])
-	end
+	-- queue ramenée sur le côté, un bonbon bleu au bout
+	local q = A.courbe(v(0, 1.8, -3.8), v(0, 1.2, -8.2), v(-7.4, 1.0, -8.0), v(-7.2, 1.2, -1.4), 6)
+	chaine(an, "Queue", q, A.degrade(3.2, 1.5, 6), A.degrade(3.0, 1.5, 6), prune)
+	bloc(an, "QueueBonbon", q[7] + v(0, 0.5, 1.0), 2.6, 2.6, 2.6, bleu)
+	bloc(an, "QueueBonbonCoeur", q[7] + v(0, 0.5, 1.0), 1.3, 2.9, 2.9, rose, { cube = true })
+	-- grosse tête ronde
+	local T = A.repere(v(0, 14.0, 1.2), -2)
+	dans(an, "Tete", T, 0, 0, 0, 7.2, 6.0, 6.0, prune)
+	dans(an, "Museau", T, 0, -1.2, 3.6, 4.8, 2.9, 2.6, clair)
+	dans(an, "Bouche", T, 0, -2.0, 4.94, 2.8, 0.3, 0.2, prune, { cube = true })
 	for _, s in COTES do
-		dans(an, "Narine" .. s[1], T, s[2] * 0.6, -0.3, 3.62, 0.4, 0.3, 0.1, rouge, { cube = true })
-		torsade(
-			an,
-			"Corne" .. s[1],
-			{ p(T, s[2] * 1.3, 1.6, -0.4), p(T, s[2] * 1.7, 2.8, -1.2), p(T, s[2] * 1.9, 3.8, -2.2) },
-			0.8,
-			0.5,
-			{ rouge, rougeF }
-		)
+		local x, n = s[2], s[1]
+		dans(an, "OeilContour" .. n, T, x * 1.95, 0.95, 2.98, 1.9, 2.3, 0.4, blanc, { cube = true })
+		dans(an, "Pupille" .. n, T, x * 1.75, 0.85, 3.16, 1.15, 1.6, 0.3, A.NOIR, { cube = true })
+		dans(an, "Reflet" .. n, T, x * 1.75 + 0.2, 1.3, 3.3, 0.5, 0.5, 0.24, A.BLANC, { cube = true })
+		dans(an, "Narine" .. n, T, x * 1.1, -0.5, 4.94, 0.8, 0.6, 0.24, rose, { cube = true })
+		dans(an, "BoucheCoin" .. n, T, x * 1.5, -1.7, 4.94, 0.34, 0.8, 0.22, prune, { cube = true })
+		dans(an, "Joue" .. n, T, x * 2.9, -0.7, 2.98, 1.2, 0.8, 0.34, rose, { cube = true })
+		dans(an, "Oreille" .. n, T, x * 4.0, 0.6, -0.6, 1.6, 2.2, 1.0, clair, { rot = rot(0, 0, -x * 35) })
+		-- cornes torsadées rouge et blanc
+		local k = A.courbe(p(T, x * 1.9, 2.6, -0.6), p(T, x * 2.8, 4.6, -0.8), p(T, x * 3.8, 5.4, -1.2), p(T, x * 3.4, 7.8, -0.6), 5)
+		for i = 1, 5 do
+			local u = (k[i + 1] - k[i]).Unit
+			A.os(an, "Corne" .. n .. i, k[i] - u * 0.2, k[i + 1] + u * 0.15, 1.6 - 0.17 * i, 1.6 - 0.17 * i, i % 2 == 1 and rouge or blanc)
+		end
 	end
-	for _, s in COTES do
-		dans(an, "OeilBlanc" .. s[1], T, s[2] * 1.2, 0.5, 1.93, 1.2, 1.1, 0.1, A.BLANC, { cube = true })
-		dans(an, "Pupille" .. s[1], T, s[2] * 1.15, 0.45, 2.01, 0.6, 0.8, 0.1, A.NOIR, { cube = true })
-		dans(an, "Reflet" .. s[1], T, s[2] * 1.02, 0.66, 2.08, 0.22, 0.22, 0.06, A.BLANC, { cube = true })
+	-- crête : bonbons anglais à trois étages, du front au bas du dos
+	for i, t in { { 17.4, 0.6, 1.7, -6, jaune }, { 15.4, -2.0, 2.0, -70, rose }, { 12.2, -2.3, 2.2, -70, orange }, { 9.2, -4.5, 2.4, -80, bleu }, { 5.8, -4.9, 2.2, -90, jaune } } do
+		local R = CFrame.new(v(0, t[1], t[2])) * rot(-t[4])
+		local l = t[3]
+		dans(an, "Bonbon" .. i .. "a", R, 0, 0, 0, l, l * 0.42, l, t[5], { cube = true })
+		dans(an, "Bonbon" .. i .. "b", R, 0, l * 0.36, 0, l * 0.94, l * 0.34, l * 0.94, prune, { cube = true })
+		dans(an, "Bonbon" .. i .. "c", R, 0, l * 0.72, 0, l, l * 0.42, l, t[5], { cube = true })
 	end
 end)
 
--- 9. Golem pièce montée (Secret, choix de Claude, D-55) : un géant en gâteau d'anniversaire. Jambes en piles de
--- macarons, ventre en génoise rose nappée de glaçage qui coule, bras en gaufrettes roulées, poings de guimauve, tête en
--- petit gâteau surmontée de trois bougies allumées et d'une cerise
+-- 9. Golem pièce montée (Secret, choix de Claude, D-55 ; nouveau modèle le 2026-12-17) : trois étages ronds nappés de crème,
+-- jambes en macarons, bras de biscuit et poings en fraise, la tête est le dernier étage
 ajouter("GolemPieceMontee", 0, "Secret", function(an)
-	local choco, rose, creme, citron, gaufre, guimauve = c("#6A3A22"), c("#F6B8C8"), c("#FFF8F0"), c("#FFE8A0"), c("#E8C890"), c("#FFF0F4")
-	local macarons = { c("#FF9AC0"), c("#9AE8C0"), c("#FFE070") }
-	local vermicelles = { c("#FF4A6A"), c("#4AB8FF"), c("#FFD83A"), c("#6AD86A"), c("#B07AFF") }
-	for _, s in COTES do
-		for k = 1, 3 do
-			bloc(an, "Macaron" .. s[1] .. k, v(s[2] * 1.8, 0.45 + (k - 1) * 1.2, 0.2), 2.6, 0.9, 2.6, macarons[k])
-			if k < 3 then
-				bloc(an, "Garniture" .. s[1] .. k, v(s[2] * 1.8, 1.05 + (k - 1) * 1.2, 0.2), 2.3, 0.4, 2.3, creme)
-			end
-		end
-		-- bras en gaufrette roulée, poing de guimauve
-		chaine(an, "Bras" .. s[1], { v(s[2] * 3.6, 9.0, 0), v(s[2] * 4.9, 7.0, 0.6), v(s[2] * 4.7, 5.2, 1.4) }, { 1.3, 1.2, 1.1 }, { 1.3, 1.2, 1.1 }, gaufre)
-		bloc(an, "Main" .. s[1], v(s[2] * 4.7, 4.6, 1.6), 1.8, 1.8, 1.8, guimauve)
+	local rose, rose2, creme, biscuit, rouge = c("#FF9CC6"), c("#FFC4DC"), c("#FFF8EE"), c("#E3A553"), c("#F0344E")
+	local menthe, vert, choco, jaune = c("#8FE0C4"), c("#4FB84A"), c("#6B3E2A"), c("#FFD84A")
+	an.e = 0.12
+	local function rond(nom, y, r, h, couleur)
+		A.disque(an, nom, CFrame.new(v(0, y, 0)), r, h, couleur)
 	end
-	bloc(an, "Bassin", v(0, 4.0, 0), 5.6, 1.6, 4.4, choco)
-	bloc(an, "Corps", v(0, 6.6, 0), 7.0, 3.6, 5.6, rose)
-	bloc(an, "Glacage", v(0, 8.55, 0), 7.3, 0.3, 5.9, creme, { cube = true })
-	-- glaçage qui coule sur le devant et les côtés
-	for i, x in { -3.0, -1.8, -0.6, 0.6, 1.8, 3.0 } do
-		bloc(an, "Coulure" .. i, v(x, 8.1 - (i % 3) * 0.3, 2.85), 0.5, 0.9 + (i % 3) * 0.6, 0.2, creme, { cube = true })
-	end
-	for _, s in COTES do
-		for i, f in { -1.6, 0.2, 1.8 } do
-			bloc(an, "CoulureFlanc" .. s[1] .. i, v(s[2] * 3.55, 7.9 - (i % 2) * 0.4, f), 0.2, 1.2 + (i % 2) * 0.8, 0.5, creme, { cube = true })
+	-- nappage : un plateau de crème et des coulures inégales tout autour
+	local function nappage(nom, y, r, coulures)
+		rond(nom, y, r + 0.35, 1.2, creme)
+		for i, h in coulures do
+			local a = 2 * math.pi * (i - 0.5) / #coulures
+			-- le disque en escalier : sur les diagonales le bord est un peu plus près
+			local R = CFrame.Angles(0, a, 0) * CFrame.new(0, y - h / 2, -(r - (math.abs(math.sin(2 * a)) > 0.7 and 0.15 or 0) + 0.1))
+			bloc(an, nom .. "Coulure" .. i, R.Position, 1.5, h, 0.8, creme, { cube = true, rot = R.Rotation })
 		end
 	end
-	for i, t in { { -2.6, -1.8 }, { -1.2, 1.6 }, { 0.4, -0.6 }, { 1.9, 1.9 }, { 2.8, -1.2 }, { -0.4, 2.2 }, { 1.2, -2.2 }, { -2.0, 0.4 } } do
-		bloc(an, "Vermicelle" .. i, v(t[1], 8.75, t[2]), 0.5, 0.12, 0.18, vermicelles[(i - 1) % #vermicelles + 1], { cube = true, rot = rot(0, i * 37) })
-	end
-	bloc(an, "Poitrine", v(0, 9.8, 0), 5.2, 2.2, 4.2, citron)
-	bloc(an, "Ruban", v(0, 9.6, 0), 5.4, 0.5, 4.4, rose, { cube = true })
-	local T = A.repere(v(0, 12.2, 0.2), 0)
-	dans(an, "Tete", T, 0, 0, 0, 3.6, 2.6, 3.2, c("#FFD0DC"))
-	dans(an, "GlacageTete", T, 0, 1.45, 0, 3.7, 0.3, 3.3, creme, { cube = true })
-	dans(an, "Bouche", T, 0, -0.6, 1.62, 1.4, 0.2, 0.1, choco, { cube = true })
+	bloc(an, "Corps", v(0, 8.0, 0), 8.0, 4.6, 8.0, rose)
+	rond("Etage1", 7.6, 6.2, 5.4, rose)
+	rond("Ruban", 5.5, 6.4, 1.1, choco)
+	nappage("Nappe1", 10.4, 6.2, { 2.4, 3.6, 1.9, 3.0, 2.2, 3.8, 2.0, 3.2, 2.6, 1.8, 3.4, 2.2 })
+	rond("Etage2", 12.8, 4.9, 4.4, jaune)
+	nappage("Nappe2", 15.0, 4.9, { 1.8, 2.8, 1.5, 2.4, 1.9, 3.0, 1.6, 2.6, 2.0, 2.4 })
 	for _, s in COTES do
-		dans(an, "Bouche" .. s[1], T, s[2] * 0.8, -0.45, 1.62, 0.4, 0.2, 0.1, choco, { cube = true, rot = rot(0, 0, s[2] * 30) })
-		dans(an, "CoulureTete" .. s[1], T, s[2] * 1.2, 0.95, 1.65, 0.45, 0.8, 0.12, creme, { cube = true })
+		local x, av, ar = s[2], "PatteAv" .. s[1], "PatteAr" .. s[1]
+		-- jambes : un macaron par jambe, la crème au milieu
+		local J = CFrame.new(v(x * 3.1, 0, 0.2))
+		A.disque(an, ar .. "Macaron1", J * CFrame.new(0, 1.0, 0), 2.7, 2.0, menthe)
+		A.disque(an, ar .. "Creme", J * CFrame.new(0, 2.4, 0), 2.35, 1.0, creme)
+		A.disque(an, ar .. "Macaron2", J * CFrame.new(0, 3.9, 0), 2.7, 2.2, menthe)
+		-- bras de biscuit, poing en fraise
+		A.jambe(an, av, 0, { { 13.6, 0.0, 2.7, 2.7, x = x * 4.4 }, { 11.0, 0.8, 2.4, 2.4, x = x * 8.4 }, { 7.2, 2.0, x = x * 9.0 } }, biscuit)
+		local M = CFrame.new(v(x * 9.0, 5.2, 2.2))
+		A.disque(an, av .. "Feuille", M * CFrame.new(0, 2.1, 0), 2.1, 0.7, vert)
+		dans(an, av .. "Fraise", M, 0, 0, 0, 4.4, 3.8, 4.4, rouge)
+		dans(an, av .. "FraiseBout", M, 0, -2.2, 0, 2.8, 1.5, 2.8, rouge)
+		for i, t in { { -1.1, 0.7 }, { 0.9, 0.9 }, { 0.0, -0.5 }, { -1.3, -1.0 }, { 1.3, -0.9 } } do
+			dans(an, av .. "Graine" .. i, M, t[1], t[2], 2.2, 0.36, 0.56, 0.24, jaune, { cube = true })
+			dans(an, av .. "GraineC" .. i, M, x * 2.2, t[2], t[1], 0.24, 0.56, 0.36, jaune, { cube = true })
+		end
 	end
-	A.yeux(an, T, 0.8, 0.2, 1.75, 0.6)
-	-- trois bougies rayées et leurs flammes, une cerise au milieu
-	for i, x in { -1.1, 0, 1.1 } do
-		local f = i == 2 and -0.8 or 0.5
-		dans(an, "Bougie" .. i, T, x, 2.4, f, 0.45, 1.8, 0.45, i == 2 and c("#7AC8FF") or c("#FF8AC0"))
-		dans(an, "BougieBande" .. i, T, x, 2.5, f, 0.5, 0.25, 0.5, creme, { cube = true })
-		dans(an, "Meche" .. i, T, x, 3.42, f, 0.1, 0.25, 0.1, choco, { cube = true })
-		dans(an, "Flamme" .. i, T, x, 3.85, f, 0.45, 0.45, 0.45, c("#FFB020"), { cube = true, rot = rot(0, 45, 45) })
-		dans(an, "FlammeCoeur" .. i, T, x, 4.2, f, 0.22, 0.4, 0.22, c("#FFE860"), { cube = true })
+	-- une cerise devant, une derrière, sur le bord du premier étage (loin des bras)
+	for i, a in { 0, 180 } do
+		local R = CFrame.Angles(0, math.rad(a), 0) * CFrame.new(0, 11.6, -5.6)
+		bloc(an, "Cerise" .. i, R.Position, 2.2, 2.0, 2.2, rouge)
 	end
-	dans(an, "Cerise", T, 0, 2.05, 0.6, 0.9, 0.9, 0.9, c("#D8203A"))
-	dans(an, "CeriseQueue", T, 0.15, 2.75, 0.55, 0.12, 0.6, 0.12, c("#5A7A2A"), { cube = true, rot = rot(0, 0, -20) })
+	-- la tête : dernier étage, avec le visage
+	local T = A.repere(v(0, 17.9, 0.2), 0)
+	dans(an, "Tete", T, 0, 0, 0, 5.8, 4.8, 5.8, rose2)
+	A.disque(an, "TeteEtage", T, 3.7, 4.6, rose2)
+	A.disque(an, "TeteNappe", T * CFrame.new(0, 2.6, 0), 4.0, 1.2, creme)
+	for i, h in { 1.6, 0.9, 2.0, 1.1, 1.8, 1.0, 1.5, 2.1 } do
+		local a = math.rad(45 * (i - 0.5))
+		local R = T * CFrame.Angles(0, a, 0) * CFrame.new(0, 2.6 - h / 2, -3.65)
+		-- la coulure du milieu du front reste courte pour ne pas cacher les yeux
+		bloc(an, "TeteCoulure" .. i, R.Position, 1.3, h, 0.7, creme, { cube = true, rot = R.Rotation })
+	end
+	for _, s in COTES do
+		local x, n = s[2], s[1]
+		dans(an, "Oeil" .. n, T, x * 1.2, -0.1, 3.72, 1.0, 1.5, 0.4, choco, { cube = true })
+		dans(an, "Reflet" .. n, T, x * 1.2 + 0.18, 0.3, 3.9, 0.42, 0.42, 0.26, A.BLANC, { cube = true })
+		dans(an, "Joue" .. n, T, x * 2.15, -1.05, 3.3, 1.0, 0.6, 0.6, rouge, { cube = true })
+		dans(an, "BoucheCoin" .. n, T, x * 0.7, -1.0, 3.72, 0.34, 0.6, 0.34, choco, { cube = true })
+	end
+	dans(an, "Bouche", T, 0, -1.3, 3.72, 1.4, 0.36, 0.34, choco, { cube = true })
+	-- une grosse cerise entourée de bougies
+	bloc(an, "CeriseTete", p(T, 0, 4.0, 0), 2.4, 2.2, 2.4, rouge)
+	A.segment(an, "CeriseQueue", p(T, 0, 4.8, 0), p(T, 0.7, 6.6, -0.4), 0.4, 0.4, vert, { cube = true })
+	for i, t in { { -2.2, 0.9, c("#6EC6FF") }, { 2.2, 0.9, c("#6EC6FF") }, { -1.4, -2.2, jaune }, { 1.4, -2.2, jaune } } do
+		dans(an, "Bougie" .. i, T, t[1], 4.4, t[2], 0.9, 2.8, 0.9, t[3], { cube = true })
+		dans(an, "BougieFlamme" .. i, T, t[1], 6.3, t[2], 0.8, 1.1, 0.8, c("#FF9A2E"), { cube = true })
+		dans(an, "BougieFlammeVive" .. i, T, t[1], 6.9, t[2], 0.45, 1.0, 0.45, jaune, { cube = true })
+	end
 end)
 
 if _G.AnimVers then

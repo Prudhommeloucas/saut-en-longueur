@@ -5,8 +5,8 @@
 --     les aligne et renvoie le bilan : Parts, faces superposées visibles, pièces décollées, positions.
 --   _G.AnimPoser(zone, ids?) : copie la vitrine validée (ou seulement les ids donnés) dans ReplicatedStorage.Assets.Animaux (pivot à l'origine) et range
 --     les anciens modèles dans ServerStorage.AnimauxAvantT410.
---   _G.AnimRetailler(zones) : met les modèles posés (Assets.Animaux) de ces zones à la hauteur de leur rang
---     (A.HAUTEUR_RANG), sans les reconstruire ; sans effet s'ils y sont déjà.
+--   _G.AnimRetailler(zones, dossier?) : met les modèles posés (Assets.Animaux, ou ce dossier) de ces zones à la hauteur
+--     de leur rang (A.hauteur), sans les reconstruire ; sans effet s'ils y sont déjà.
 -- Rangée de la zone N : z = 7000 + 100 × N, y = 800, x à partir de 5999, animaux tournés vers -X ; une caméra du
 -- côté des z plus petits voit leur flanc droit.
 
@@ -56,11 +56,11 @@ _G.AnimVitrine = function(zone, ordre, ANIMAUX)
 	dossier.Parent = V
 	local res = A.zone(zone, ANIMAUX, dossier)
 	local pos = _G.AnimAligner(zone, ordre)
-	local vis, dec = {}, {}
+	local vis, dec, fus = {}, {}, {}
 	for _, a in ANIMAUX do
 		local m = dossier[a.id]
 		-- contrôles à la hauteur de construction : leurs seuils sont en studs
-		local k = A.HAUTEUR_RANG[a.rang] / A.HAUTEUR_PLAN[a.rang]
+		local k = A.hauteur(zone, a.rang) / A.HAUTEUR_PLAN[a.rang]
 		A.retailler(m, 1 / k)
 		local l = A.visibles(m)
 		if #l > 0 then
@@ -71,8 +71,11 @@ _G.AnimVitrine = function(zone, ordre, ANIMAUX)
 			table.insert(dec, m.Name .. ":" .. table.concat(d, ","))
 		end
 		A.retailler(m, k)
+		-- en dernier : les contrôles ne lisent pas les fusions
+		local avant, apres = A.fusionner(m)
+		table.insert(fus, string.format("%s %d->%d", m.Name, avant, apres))
 	end
-	return res .. "\nvisibles: " .. table.concat(vis, " ; ") .. "\ndécollés: " .. table.concat(dec, " ; ") .. "\n" .. pos
+	return res .. "\nvisibles: " .. table.concat(vis, " ; ") .. "\ndécollés: " .. table.concat(dec, " ; ") .. "\nfusion: " .. table.concat(fus, ", ") .. "\n" .. pos
 end
 
 _G.AnimPoser = function(zone, ids)
@@ -109,11 +112,12 @@ _G.AnimPoser = function(zone, ids)
 	return table.concat(out, ", ") .. " | sauvegarde=" .. #sauve:GetChildren()
 end
 
-_G.AnimRetailler = function(zones)
+_G.AnimRetailler = function(zones, dossier)
 	local out = {}
-	for _, m in game.ReplicatedStorage.Assets.Animaux:GetChildren() do
-		local but = A.HAUTEUR_RANG[m:GetAttribute("Rang")]
-		if not (but and table.find(zones, m:GetAttribute("Zone"))) then
+	for _, m in (dossier or game.ReplicatedStorage.Assets.Animaux):GetChildren() do
+		local zone = m:GetAttribute("Zone")
+		local but = A.hauteur(zone, m:GetAttribute("Rang"))
+		if not (but and table.find(zones, zone)) then
 			continue
 		end
 		local pivot = m:GetPivot()
