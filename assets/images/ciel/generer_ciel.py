@@ -32,14 +32,14 @@ def hexa(c):
     return np.array([int(c[i : i + 2], 16) / 255 for i in (0, 2, 4)])
 
 
-ZENITH = hexa("#3A8AD0")
-BLEU = hexa("#5DA6DA")
-PALE = hexa("#A9CFE8")
-PECHE_SOLEIL = hexa("#FFC98E")
-OR_HORIZON = hexa("#FF9A55")
-PECHE_OPPOSE = hexa("#FBB48A")
-ROSE_HORIZON = hexa("#F58F6A")
-SOL = hexa("#E9925E")
+ZENITH = hexa("#3182CC")
+BLEU = hexa("#4E9FDA")
+PALE = hexa("#9CCBEA")
+PECHE_SOLEIL = hexa("#FFD3A6")
+OR_HORIZON = hexa("#FFB070")
+PECHE_OPPOSE = hexa("#F8C9B8")
+ROSE_HORIZON = hexa("#F6AE98")
+SOL = hexa("#F3C2AE")
 
 
 def lisse(a, b, x):
@@ -99,18 +99,18 @@ def ciel(d):
 
     e = np.degrees(elev)
     c = horizon.copy()
-    t1 = lisse(0, 9, e)[..., None]
+    t1 = lisse(0, 3, e)[..., None]
     c = c * (1 - t1) + peche * t1
-    t2 = lisse(6, 15, e)[..., None]
+    t2 = lisse(2, 7, e)[..., None]
     c = c * (1 - t2) + PALE * t2
-    t3 = lisse(12, 26, e)[..., None]
+    t3 = lisse(5, 16, e)[..., None]
     c = c * (1 - t3) + BLEU * t3
-    t4 = lisse(26, 90, e)[..., None]
+    t4 = lisse(16, 90, e)[..., None]
     c = c * (1 - t4) + ZENITH * t4
 
     # sous l'horizon : brume orangée (caché par la map presque partout)
     tb = lisse(0, -8, e)[..., None]
-    c = c * (1 - tb) + (horizon * 0.6 + SOL * 0.4) * tb
+    c = c * (1 - tb) + (horizon * 0.4 + SOL * 0.6) * tb
 
     # halo du soleil
     cosang = np.clip(np.einsum("...k,k->...", d, SOLEIL), -1, 1)
@@ -129,18 +129,18 @@ def ciel(d):
     hautS = np.array([-math.sin(ALTITUDE_SOLEIL), math.cos(ALTITUDE_SOLEIL), 0.0])
     polaire = np.arctan2(rel[..., 2], np.einsum("...k,k->...", rel, hautS))
     # rayons larges et doux, couleur crème rosée, mélangés au ciel (pas ajoutés) : on voit le bleu entre eux
-    stries = valeur(GRILLES[0], polaire * 5 + 100, np.zeros_like(polaire) + 3.3)
-    stries = lisse(0.2, 1.0, stries)
-    rayons = stries * np.exp(-((ang / 60) ** 2)) * lisse(8, 20, ang) * lisse(-2, 5, e) * lisse(60, 35, e)
-    a_rayons = (0.42 * rayons)[..., None]
-    c = c * (1 - a_rayons) + hexa("#FFE6CC") * a_rayons
+    stries = valeur(GRILLES[0], polaire * 6 + 100, np.zeros_like(polaire) + 3.3)
+    stries = lisse(0.25, 0.9, stries)
+    rayons = stries * np.exp(-((ang / 85) ** 2)) * lisse(8, 18, ang) * lisse(-1, 4, e) * lisse(75, 45, e)
+    a_rayons = (0.6 * rayons)[..., None]
+    c = c * (1 - a_rayons) + hexa("#FFF1E2") * a_rayons
 
     # nuages : plan au-dessus, fbm, entre 3 et 40 degrés
     hauteur = np.maximum(y, 0.03)
     px = d[..., 0] / hauteur * 0.55
     pz = d[..., 2] / hauteur * 0.55
     n = fbm(px + 13.7, pz * 1.5 + 4.1)
-    densite = lisse(0.55, 0.72, n) * lisse(2, 8, e) * lisse(45, 25, e)
+    densite = lisse(0.52, 0.7, n) * lisse(2, 7, e) * lisse(45, 25, e)
     eclaire = lisse(-0.3, 1, hn[..., 0])[..., None] * lisse(60, 5, ang)[..., None]
     blanc = lisse(6, 18, e)[..., None]  # petits nuages blancs dans le bleu, roses vers l'horizon
     couleur_nuage = hexa("#F6B9A8") * (1 - blanc) + hexa("#FFFAF2") * blanc
