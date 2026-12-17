@@ -37,6 +37,7 @@ T-503 (P2, 2026-12-15) : en 3D brillante dans `assets/images/icones/hud/` et en 
 | Élément | Format | Contenu |
 | --- | --- | --- |
 | Icône du jeu | 512 × 512 | Le personnage en plein saut au-dessus d'un animal rare plein d'effets. Lisible en très petit |
+| | | Faite le 2026-12-17 (T-803) : `assets/images/vitrine/jeu/icone_512.png`, rendue dans Blender (`assets/blender/vitrine.py`) avec le Phénix relevé cube pour cube dans Studio (méthode en tête du script, réutilisable pour tout animal) |
 | Miniatures (3 à 5) | 1920 × 1080 | Le saut au-dessus du couloir ; une révélation rare ; un enclos plein |
 | Logo | Vectoriel | Nom du jeu : Go For It! (en français Lance-toi !) |
 
