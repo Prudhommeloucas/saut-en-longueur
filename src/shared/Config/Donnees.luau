@@ -17,7 +17,8 @@ Donnees.ALEA = 1 -- s ; aléa ajouté dans [0, ALEA]
 
 -- Version de la forme des données. À chaque changement de forme qu'une clé ajoutée ne suffit pas à décrire
 -- (renommer, déplacer, convertir) : +1 et une migration dans le service Donnees.
-Donnees.VERSION = 3 -- v2 (T-309) : clés de l'ancien jeu retirées ; v3 (T-410, 2026-12-12) : espèces renommées
+-- v2 (T-309) : clés de l'ancien jeu retirées ; v3 et v4 (T-410, 2026-12-12 et 2026-12-17) : espèces renommées
+Donnees.VERSION = 4
 
 -- Forme d'un profil neuf. Une clé ajoutée ici est remplie toute seule chez les anciens joueurs.
 -- Ne stocker que des nombres, textes, booléens et tables à clés texte (ou listes sans trous).

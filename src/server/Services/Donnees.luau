@@ -44,25 +44,52 @@ MIGRATIONS[1] = function(data)
 	end
 end
 
--- v2 → v3 (T-410, 2026-12-12) : deux créatures de la zone 11 remplacées (D-53), les animaux déjà attrapés suivent.
-local RENOMMEES = { Griffon = "DragonCerfVolant", BaleineDesNuages = "ColosseDeNuage" }
-MIGRATIONS[2] = function(data)
+-- Espèces remplacées : les animaux déjà attrapés et les cases de l'index passent au nouveau nom (noms[ancien] = nouveau)
+local function renommerEspeces(data: any, noms: { [string]: string })
 	if type(data.animaux) == "table" then
 		for _, a in data.animaux do
-			if type(a) == "table" and RENOMMEES[a.espece] then
-				a.espece = RENOMMEES[a.espece]
+			if type(a) == "table" and noms[a.espece] then
+				a.espece = noms[a.espece]
 			end
 		end
 	end
 	local trouves = type(data.index) == "table" and data.index.trouves
 	if type(trouves) == "table" then
-		for ancien, nouveau in RENOMMEES do
-			if trouves[ancien] then
-				trouves[nouveau] = trouves[nouveau] or trouves[ancien]
-				trouves[ancien] = nil
+		for ancien, nouveau in noms do
+			local a, n = trouves[ancien], trouves[nouveau]
+			if type(a) == "table" and type(n) == "table" then
+				-- les deux noms déjà trouvés : garder toutes les variantes
+				for variante, v in a do
+					n[variante] = v
+				end
+			elseif a then
+				trouves[nouveau] = n or a
 			end
+			trouves[ancien] = nil
 		end
 	end
+end
+
+-- v2 → v3 (T-410, 2026-12-12) : deux créatures de la zone 11 remplacées (D-53)
+MIGRATIONS[2] = function(data)
+	renommerEspeces(data, { Griffon = "DragonCerfVolant", BaleineDesNuages = "ColosseDeNuage" })
+end
+
+-- v3 → v4 (T-410, 2026-12-17) : onze créatures des zones 12 à 20 remplacées (D-55)
+MIGRATIONS[3] = function(data)
+	renommerEspeces(data, {
+		DragonChocolat = "DragonReglisse",
+		HippoGlace = "GolemPieceMontee",
+		PanthereAmethyste = "LionPrisme",
+		MammouthDeCristal = "HydreDeCristal",
+		LionDeLOrage = "KirinDOrage",
+		BisonTonnerre = "ManticoreDOrage",
+		RenardTroisQueues = "RenardNeufQueues",
+		ElephantDeGuerre = "MammouthCitadelle",
+		OrqueDeNeptune = "HippocampeDeNeptune",
+		GuepardSupernova = "CapricorneStellaire",
+		NarvalCosmique = "DragonGalaxie",
+	})
 end
 
 local magasin: DataStore? = nil

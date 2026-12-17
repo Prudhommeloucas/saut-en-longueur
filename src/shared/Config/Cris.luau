@@ -255,8 +255,14 @@ Cris.ESPECES = {
 		vitesse = 1.1,
 		couche = couche("rbxassetid://120214050697813", 0.4, 1, 0.2),
 	},
-	DragonChocolat = { son = "rbxassetid://122225901664901", volume = 0.6, vitesse = 1.25, couche = BOING }, -- Dragon Roar, aigu
-	HippoGlace = { son = "rbxassetid://9113628042", volume = 0.8, vitesse = 0.75, duree = 2.2, couche = TINTEMENT }, -- Bull Bellows 13, grave
+	DragonReglisse = { son = "rbxassetid://122225901664901", volume = 0.6, vitesse = 1.25, couche = BOING }, -- Dragon Roar, aigu
+	GolemPieceMontee = {
+		son = "rbxassetid://9114628818",
+		volume = 0.8,
+		vitesse = 1.25,
+		duree = 2.2,
+		couche = TINTEMENT,
+	}, -- le golem de lave, plus aigu
 
 	-- Zone 13, Cristaux (2026-12-09) : cloche de cristal
 	TaupeDeQuartz = { son = "rbxassetid://9117006323", volume = 0.6, vitesse = 0.8, couche = CRISTAL },
@@ -266,14 +272,14 @@ Cris.ESPECES = {
 	ChauveSourisPrisme = { son = "rbxassetid://117491181431951", volume = 0.7, duree = 2.2, couche = CRISTAL },
 	BelierAmethyste = { son = "rbxassetid://9113443288", volume = 0.7, couche = CRISTAL },
 	CerfDeCristal = { son = "rbxassetid://77355791369120", volume = 0.7, couche = CRISTAL },
-	PanthereAmethyste = { son = "rbxassetid://109394652451345", volume = 0.7, couche = CRISTAL },
-	MammouthDeCristal = {
-		son = "rbxassetid://338655234",
+	LionPrisme = { son = "rbxassetid://9116295546", volume = 0.7, couche = CRISTAL }, -- Lion Roar Cu 3
+	HydreDeCristal = {
+		son = "rbxassetid://122225901664901",
 		volume = 0.8,
-		vitesse = 0.75,
+		vitesse = 0.8,
 		duree = 2.2,
 		couche = TINTEMENT,
-	},
+	}, -- Dragon Roar, grave
 
 	-- Zone 14, Orage (2026-12-09) : arc électrique
 	GrenouilleDesFlaques = { son = "rbxassetid://105446346126478", volume = 0.7, couche = ECLAIR },
@@ -283,8 +289,8 @@ Cris.ESPECES = {
 	RenardFoudre = { son = "rbxassetid://5378013663", volume = 0.7, duree = 2.2, couche = ECLAIR },
 	CoqGirouette = { son = "rbxassetid://118653062220935", volume = 0.6, duree = 2.2, couche = ECLAIR }, -- rooster_crowing (awolfem)
 	TigreFoudre = { son = "rbxassetid://9120048719", volume = 0.7, couche = ECLAIR },
-	LionDeLOrage = { son = "rbxassetid://9116295546", volume = 0.7, vitesse = 0.9, couche = TONNERRE },
-	BisonTonnerre = { son = "rbxassetid://9113628042", volume = 0.8, vitesse = 0.9, duree = 2.2, couche = TINTEMENT },
+	KirinDOrage = { son = "rbxassetid://77355791369120", volume = 0.7, vitesse = 0.8, couche = TONNERRE }, -- le cerf, plus grave
+	ManticoreDOrage = { son = "rbxassetid://9116295546", volume = 0.8, vitesse = 0.75, duree = 2.2, couche = TINTEMENT }, -- Lion Roar Cu 3, grave
 
 	-- Zone 15, Forêt enchantée (2026-12-09) : étincelles
 	SourisDesMousses = { son = "rbxassetid://9117010372", volume = 0.6, couche = ETINCELLES },
@@ -294,7 +300,7 @@ Cris.ESPECES = {
 	BicheDeMousse = { son = "rbxassetid://77355791369120", volume = 0.7, vitesse = 1.2, couche = ETINCELLES },
 	PaonTurquoise = { son = "rbxassetid://9117257036", volume = 0.6, duree = 2.2, couche = ETINCELLES }, -- Peacock Call 3 (ProSoundEffects)
 	ElanDesRacines = { son = "rbxassetid://9113628042", volume = 0.7, vitesse = 1.1, duree = 2.2, couche = ETINCELLES },
-	RenardTroisQueues = { son = "rbxassetid://134287003226008", volume = 0.7, couche = ETINCELLES },
+	RenardNeufQueues = { son = "rbxassetid://134287003226008", volume = 0.7, couche = ETINCELLES },
 	TortueArbreMonde = { son = "rbxassetid://9114628818", volume = 0.8, vitesse = 0.7, duree = 2.2, couche = TINTEMENT },
 
 	-- Zone 16, Royaume des géants (2026-12-09) : pas de couche
@@ -311,7 +317,7 @@ Cris.ESPECES = {
 		volume = 0.7,
 		couche = couche("rbxassetid://133423182233493", 0.5, 1.3),
 	},
-	ElephantDeGuerre = { son = "rbxassetid://9114300941", volume = 0.8, duree = 2.2, couche = TINTEMENT },
+	MammouthCitadelle = { son = "rbxassetid://9114300941", volume = 0.8, duree = 2.2, couche = TINTEMENT },
 
 	-- Zone 17, Enfers de lave (2026-12-09) : bulles de lave
 	ScarabeeDeBraise = { son = "rbxassetid://9119531802", volume = 0.7, couche = LAVE },
@@ -349,7 +355,13 @@ Cris.ESPECES = {
 		duree = 2.2,
 		couche = PLANETES,
 	},
-	OrqueDeNeptune = { son = "rbxassetid://7971843171", volume = 0.7, vitesse = 1.1, duree = 2.2, couche = PLANETES },
+	HippocampeDeNeptune = {
+		son = "rbxassetid://7971843171",
+		volume = 0.7,
+		vitesse = 1.1,
+		duree = 2.2,
+		couche = PLANETES,
+	},
 	PieuvreDeSaturne = { son = "rbxassetid://9120310416", volume = 0.8, vitesse = 0.6, couche = TINTEMENT },
 
 	-- Zone 20, Galaxie (2026-12-09) : souffle cosmique plus aigu
@@ -360,8 +372,14 @@ Cris.ESPECES = {
 	PandaGalactique = { son = "rbxassetid://911714442", volume = 0.7, vitesse = 1.3, couche = GALAXIE },
 	FennecDesEtoiles = { son = "rbxassetid://134287003226008", volume = 0.7, vitesse = 1.2, couche = GALAXIE },
 	CygneDeLaVoieLactee = { son = "rbxassetid://4139639790", volume = 0.6, vitesse = 0.85, couche = GALAXIE },
-	GuepardSupernova = { son = "rbxassetid://9116288693", volume = 0.7, vitesse = 1.2, couche = GALAXIE },
-	NarvalCosmique = { son = "rbxassetid://7971843171", volume = 0.8, vitesse = 1.3, duree = 2.2, couche = TINTEMENT },
+	CapricorneStellaire = { son = "rbxassetid://9113442509", volume = 0.7, vitesse = 0.85, couche = GALAXIE }, -- Billy Goat 1, plus grave
+	DragonGalaxie = {
+		son = "rbxassetid://122225901664901",
+		volume = 0.8,
+		vitesse = 0.9,
+		duree = 2.2,
+		couche = TINTEMENT,
+	}, -- Dragon Roar
 }
 
 return Cris

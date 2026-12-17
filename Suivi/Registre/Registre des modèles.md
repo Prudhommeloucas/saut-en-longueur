@@ -103,87 +103,87 @@ Un modèle par ligne (animal, chaussures, charge, décor réutilisable), dès qu
 | `Pegase` | `ReplicatedStorage.Assets.Animaux.Pegase` | 222 | Animaux de la zone 11 | en cours |
 | `DragonCerfVolant` | `ReplicatedStorage.Assets.Animaux.DragonCerfVolant` | 197 | Animaux de la zone 11 (remplace le Griffon, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
 | `ColosseDeNuage` | `ReplicatedStorage.Assets.Animaux.ColosseDeNuage` | 121 | Animaux de la zone 11 (remplace la Baleine des nuages, rangée dans `ServerStorage.AnimauxAvantT410`) | en cours |
-| `OursonGelifie` | `ReplicatedStorage.Assets.Animaux.OursonGelifie` | 24 | Animaux de la zone 12 | en cours |
-| `ChatonGuimauve` | `ReplicatedStorage.Assets.Animaux.ChatonGuimauve` | 27 | Animaux de la zone 12 | en cours |
-| `EscargotSucreDOrge` | `ReplicatedStorage.Assets.Animaux.EscargotSucreDOrge` | 23 | Animaux de la zone 12 | en cours |
-| `GrenouilleReglisse` | `ReplicatedStorage.Assets.Animaux.GrenouilleReglisse` | 24 | Animaux de la zone 12 | en cours |
-| `PoneySucette` | `ReplicatedStorage.Assets.Animaux.PoneySucette` | 33 | Animaux de la zone 12 | en cours |
-| `EcureuilCaramel` | `ReplicatedStorage.Assets.Animaux.EcureuilCaramel` | 27 | Animaux de la zone 12 | en cours |
-| `LicorneBarbeAPapa` | `ReplicatedStorage.Assets.Animaux.LicorneBarbeAPapa` | 39 | Animaux de la zone 12 | en cours |
-| `DragonChocolat` | `ReplicatedStorage.Assets.Animaux.DragonChocolat` | 46 | Animaux de la zone 12 | en cours |
-| `HippoGlace` | `ReplicatedStorage.Assets.Animaux.HippoGlace` | 33 | Animaux de la zone 12 | en cours |
-| `TaupeDeQuartz` | `ReplicatedStorage.Assets.Animaux.TaupeDeQuartz` | 20 | Animaux de la zone 13 | en cours |
-| `HerissonCristal` | `ReplicatedStorage.Assets.Animaux.HerissonCristal` | 22 | Animaux de la zone 13 | en cours |
-| `LezardAmethyste` | `ReplicatedStorage.Assets.Animaux.LezardAmethyste` | 20 | Animaux de la zone 13 | en cours |
-| `TortueGeode` | `ReplicatedStorage.Assets.Animaux.TortueGeode` | 20 | Animaux de la zone 13 | en cours |
-| `ChauveSourisPrisme` | `ReplicatedStorage.Assets.Animaux.ChauveSourisPrisme` | 34 | Animaux de la zone 13 | en cours |
-| `BelierAmethyste` | `ReplicatedStorage.Assets.Animaux.BelierAmethyste` | 33 | Animaux de la zone 13 | en cours |
-| `CerfDeCristal` | `ReplicatedStorage.Assets.Animaux.CerfDeCristal` | 38 | Animaux de la zone 13 | en cours |
-| `PanthereAmethyste` | `ReplicatedStorage.Assets.Animaux.PanthereAmethyste` | 36 | Animaux de la zone 13 | en cours |
-| `MammouthDeCristal` | `ReplicatedStorage.Assets.Animaux.MammouthDeCristal` | 30 | Animaux de la zone 13 | en cours |
-| `GrenouilleDesFlaques` | `ReplicatedStorage.Assets.Animaux.GrenouilleDesFlaques` | 26 | Animaux de la zone 14 | en cours |
-| `CorbeauDOrage` | `ReplicatedStorage.Assets.Animaux.CorbeauDOrage` | 22 | Animaux de la zone 14 | en cours |
-| `LapinTonnerre` | `ReplicatedStorage.Assets.Animaux.LapinTonnerre` | 28 | Animaux de la zone 14 | en cours |
-| `ChatEclair` | `ReplicatedStorage.Assets.Animaux.ChatEclair` | 25 | Animaux de la zone 14 | en cours |
-| `RenardFoudre` | `ReplicatedStorage.Assets.Animaux.RenardFoudre` | 30 | Animaux de la zone 14 | en cours |
-| `CoqGirouette` | `ReplicatedStorage.Assets.Animaux.CoqGirouette` | 26 | Animaux de la zone 14 | en cours |
-| `TigreFoudre` | `ReplicatedStorage.Assets.Animaux.TigreFoudre` | 33 | Animaux de la zone 14 | en cours |
-| `LionDeLOrage` | `ReplicatedStorage.Assets.Animaux.LionDeLOrage` | 39 | Animaux de la zone 14 | en cours |
-| `BisonTonnerre` | `ReplicatedStorage.Assets.Animaux.BisonTonnerre` | 35 | Animaux de la zone 14 | en cours |
-| `SourisDesMousses` | `ReplicatedStorage.Assets.Animaux.SourisDesMousses` | 22 | Animaux de la zone 15 | en cours |
-| `LucioleGeante` | `ReplicatedStorage.Assets.Animaux.LucioleGeante` | 25 | Animaux de la zone 15 | en cours |
-| `CrapaudChampignon` | `ReplicatedStorage.Assets.Animaux.CrapaudChampignon` | 26 | Animaux de la zone 15 | en cours |
-| `RatonLanterne` | `ReplicatedStorage.Assets.Animaux.RatonLanterne` | 29 | Animaux de la zone 15 | en cours |
-| `BicheDeMousse` | `ReplicatedStorage.Assets.Animaux.BicheDeMousse` | 34 | Animaux de la zone 15 | en cours |
-| `PaonTurquoise` | `ReplicatedStorage.Assets.Animaux.PaonTurquoise` | 31 | Animaux de la zone 15 | en cours |
-| `ElanDesRacines` | `ReplicatedStorage.Assets.Animaux.ElanDesRacines` | 40 | Animaux de la zone 15 | en cours |
-| `RenardTroisQueues` | `ReplicatedStorage.Assets.Animaux.RenardTroisQueues` | 39 | Animaux de la zone 15 | en cours |
-| `TortueArbreMonde` | `ReplicatedStorage.Assets.Animaux.TortueArbreMonde` | 27 | Animaux de la zone 15 | en cours |
-| `PigeonMessager` | `ReplicatedStorage.Assets.Animaux.PigeonMessager` | 24 | Animaux de la zone 16 | en cours |
-| `LapinEcuyer` | `ReplicatedStorage.Assets.Animaux.LapinEcuyer` | 26 | Animaux de la zone 16 | en cours |
-| `ChevreDesRemparts` | `ReplicatedStorage.Assets.Animaux.ChevreDesRemparts` | 31 | Animaux de la zone 16 | en cours |
-| `FauconRoyal` | `ReplicatedStorage.Assets.Animaux.FauconRoyal` | 26 | Animaux de la zone 16 | en cours |
-| `OursPorteBanniere` | `ReplicatedStorage.Assets.Animaux.OursPorteBanniere` | 27 | Animaux de la zone 16 | en cours |
-| `SanglierCuirasse` | `ReplicatedStorage.Assets.Animaux.SanglierCuirasse` | 33 | Animaux de la zone 16 | en cours |
-| `ChevalDeJoute` | `ReplicatedStorage.Assets.Animaux.ChevalDeJoute` | 31 | Animaux de la zone 16 | en cours |
-| `AigleADeuxTetes` | `ReplicatedStorage.Assets.Animaux.AigleADeuxTetes` | 38 | Animaux de la zone 16 | en cours |
-| `ElephantDeGuerre` | `ReplicatedStorage.Assets.Animaux.ElephantDeGuerre` | 36 | Animaux de la zone 16 | en cours |
-| `ScarabeeDeBraise` | `ReplicatedStorage.Assets.Animaux.ScarabeeDeBraise` | 22 | Animaux de la zone 17 | en cours |
-| `RatDesCendres` | `ReplicatedStorage.Assets.Animaux.RatDesCendres` | 24 | Animaux de la zone 17 | en cours |
-| `IguaneDObsidienne` | `ReplicatedStorage.Assets.Animaux.IguaneDObsidienne` | 30 | Animaux de la zone 17 | en cours |
-| `VipereDeMagma` | `ReplicatedStorage.Assets.Animaux.VipereDeMagma` | 21 | Animaux de la zone 17 | en cours |
-| `LoupDesEnfers` | `ReplicatedStorage.Assets.Animaux.LoupDesEnfers` | 34 | Animaux de la zone 17 | en cours |
-| `TaureauDeLave` | `ReplicatedStorage.Assets.Animaux.TaureauDeLave` | 33 | Animaux de la zone 17 | en cours |
-| `RhinocerosDObsidienne` | `ReplicatedStorage.Assets.Animaux.RhinocerosDObsidienne` | 30 | Animaux de la zone 17 | en cours |
-| `Cerbere` | `ReplicatedStorage.Assets.Animaux.Cerbere` | 43 | Animaux de la zone 17 | en cours |
-| `BehemothDeLave` | `ReplicatedStorage.Assets.Animaux.BehemothDeLave` | 35 | Animaux de la zone 17 | en cours |
-| `TardigradeLunaire` | `ReplicatedStorage.Assets.Animaux.TardigradeLunaire` | 22 | Animaux de la zone 18 | en cours |
-| `ChinchillaDesCrateres` | `ReplicatedStorage.Assets.Animaux.ChinchillaDesCrateres` | 25 | Animaux de la zone 18 | en cours |
-| `KangourouLunaire` | `ReplicatedStorage.Assets.Animaux.KangourouLunaire` | 27 | Animaux de la zone 18 | en cours |
-| `ChienDeLEspace` | `ReplicatedStorage.Assets.Animaux.ChienDeLEspace` | 31 | Animaux de la zone 18 | en cours |
-| `GrueLunaire` | `ReplicatedStorage.Assets.Animaux.GrueLunaire` | 22 | Animaux de la zone 18 | en cours |
-| `LamaDesEtoiles` | `ReplicatedStorage.Assets.Animaux.LamaDesEtoiles` | 29 | Animaux de la zone 18 | en cours |
-| `MeduseDeLune` | `ReplicatedStorage.Assets.Animaux.MeduseDeLune` | 19 | Animaux de la zone 18 | en cours |
-| `ChatDeLEclipse` | `ReplicatedStorage.Assets.Animaux.ChatDeLEclipse` | 27 | Animaux de la zone 18 | en cours |
-| `AxolotlCosmique` | `ReplicatedStorage.Assets.Animaux.AxolotlCosmique` | 27 | Animaux de la zone 18 | en cours |
-| `GerboiseDeMars` | `ReplicatedStorage.Assets.Animaux.GerboiseDeMars` | 26 | Animaux de la zone 19 | en cours |
-| `EscargotPlanete` | `ReplicatedStorage.Assets.Animaux.EscargotPlanete` | 17 | Animaux de la zone 19 | en cours |
-| `TatouComete` | `ReplicatedStorage.Assets.Animaux.TatouComete` | 24 | Animaux de la zone 19 | en cours |
-| `ChameauDeMars` | `ReplicatedStorage.Assets.Animaux.ChameauDeMars` | 28 | Animaux de la zone 19 | en cours |
-| `CameleonDeJupiter` | `ReplicatedStorage.Assets.Animaux.CameleonDeJupiter` | 23 | Animaux de la zone 19 | en cours |
-| `FlamantDeVenus` | `ReplicatedStorage.Assets.Animaux.FlamantDeVenus` | 21 | Animaux de la zone 19 | en cours |
-| `LemurienDesAnneaux` | `ReplicatedStorage.Assets.Animaux.LemurienDesAnneaux` | 31 | Animaux de la zone 19 | en cours |
-| `OrqueDeNeptune` | `ReplicatedStorage.Assets.Animaux.OrqueDeNeptune` | 22 | Animaux de la zone 19 | en cours |
-| `PieuvreDeSaturne` | `ReplicatedStorage.Assets.Animaux.PieuvreDeSaturne` | 24 | Animaux de la zone 19 | en cours |
-| `HamsterDesEtoiles` | `ReplicatedStorage.Assets.Animaux.HamsterDesEtoiles` | 25 | Animaux de la zone 20 | en cours |
-| `CoccinelleConstellation` | `ReplicatedStorage.Assets.Animaux.CoccinelleConstellation` | 25 | Animaux de la zone 20 | en cours |
-| `ManchotNebuleuse` | `ReplicatedStorage.Assets.Animaux.ManchotNebuleuse` | 23 | Animaux de la zone 20 | en cours |
-| `KoalaStellaire` | `ReplicatedStorage.Assets.Animaux.KoalaStellaire` | 23 | Animaux de la zone 20 | en cours |
-| `PandaGalactique` | `ReplicatedStorage.Assets.Animaux.PandaGalactique` | 26 | Animaux de la zone 20 | en cours |
-| `FennecDesEtoiles` | `ReplicatedStorage.Assets.Animaux.FennecDesEtoiles` | 25 | Animaux de la zone 20 | en cours |
-| `CygneDeLaVoieLactee` | `ReplicatedStorage.Assets.Animaux.CygneDeLaVoieLactee` | 23 | Animaux de la zone 20 | en cours |
-| `GuepardSupernova` | `ReplicatedStorage.Assets.Animaux.GuepardSupernova` | 30 | Animaux de la zone 20 | en cours |
-| `NarvalCosmique` | `ReplicatedStorage.Assets.Animaux.NarvalCosmique` | 25 | Animaux de la zone 20 | en cours |
+| `OursonGelifie` | `ReplicatedStorage.Assets.Animaux.OursonGelifie` | 51 | Animaux de la zone 12 | en cours |
+| `ChatonGuimauve` | `ReplicatedStorage.Assets.Animaux.ChatonGuimauve` | 80 | Animaux de la zone 12 | en cours |
+| `EscargotSucreDOrge` | `ReplicatedStorage.Assets.Animaux.EscargotSucreDOrge` | 53 | Animaux de la zone 12 | en cours |
+| `GrenouilleReglisse` | `ReplicatedStorage.Assets.Animaux.GrenouilleReglisse` | 63 | Animaux de la zone 12 | en cours |
+| `PoneySucette` | `ReplicatedStorage.Assets.Animaux.PoneySucette` | 128 | Animaux de la zone 12 | en cours |
+| `EcureuilCaramel` | `ReplicatedStorage.Assets.Animaux.EcureuilCaramel` | 89 | Animaux de la zone 12 | en cours |
+| `LicorneBarbeAPapa` | `ReplicatedStorage.Assets.Animaux.LicorneBarbeAPapa` | 140 | Animaux de la zone 12 | en cours |
+| `DragonReglisse` | `ReplicatedStorage.Assets.Animaux.DragonReglisse` | 205 | Animaux de la zone 12 (remplace `DragonChocolat`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `GolemPieceMontee` | `ReplicatedStorage.Assets.Animaux.GolemPieceMontee` | 114 | Animaux de la zone 12 (remplace `HippoGlace`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `TaupeDeQuartz` | `ReplicatedStorage.Assets.Animaux.TaupeDeQuartz` | 64 | Animaux de la zone 13 | en cours |
+| `HerissonCristal` | `ReplicatedStorage.Assets.Animaux.HerissonCristal` | 75 | Animaux de la zone 13 | en cours |
+| `LezardAmethyste` | `ReplicatedStorage.Assets.Animaux.LezardAmethyste` | 101 | Animaux de la zone 13 | en cours |
+| `TortueGeode` | `ReplicatedStorage.Assets.Animaux.TortueGeode` | 55 | Animaux de la zone 13 | en cours |
+| `ChauveSourisPrisme` | `ReplicatedStorage.Assets.Animaux.ChauveSourisPrisme` | 92 | Animaux de la zone 13 | en cours |
+| `BelierAmethyste` | `ReplicatedStorage.Assets.Animaux.BelierAmethyste` | 134 | Animaux de la zone 13 | en cours |
+| `CerfDeCristal` | `ReplicatedStorage.Assets.Animaux.CerfDeCristal` | 116 | Animaux de la zone 13 | en cours |
+| `LionPrisme` | `ReplicatedStorage.Assets.Animaux.LionPrisme` | 173 | Animaux de la zone 13 (remplace `PanthereAmethyste`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `HydreDeCristal` | `ReplicatedStorage.Assets.Animaux.HydreDeCristal` | 314 | Animaux de la zone 13 (remplace `MammouthDeCristal`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `GrenouilleDesFlaques` | `ReplicatedStorage.Assets.Animaux.GrenouilleDesFlaques` | 61 | Animaux de la zone 14 | en cours |
+| `CorbeauDOrage` | `ReplicatedStorage.Assets.Animaux.CorbeauDOrage` | 64 | Animaux de la zone 14 | en cours |
+| `LapinTonnerre` | `ReplicatedStorage.Assets.Animaux.LapinTonnerre` | 63 | Animaux de la zone 14 | en cours |
+| `ChatEclair` | `ReplicatedStorage.Assets.Animaux.ChatEclair` | 106 | Animaux de la zone 14 | en cours |
+| `RenardFoudre` | `ReplicatedStorage.Assets.Animaux.RenardFoudre` | 135 | Animaux de la zone 14 | en cours |
+| `CoqGirouette` | `ReplicatedStorage.Assets.Animaux.CoqGirouette` | 71 | Animaux de la zone 14 | en cours |
+| `TigreFoudre` | `ReplicatedStorage.Assets.Animaux.TigreFoudre` | 129 | Animaux de la zone 14 | en cours |
+| `KirinDOrage` | `ReplicatedStorage.Assets.Animaux.KirinDOrage` | 201 | Animaux de la zone 14 (remplace `LionDeLOrage`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `ManticoreDOrage` | `ReplicatedStorage.Assets.Animaux.ManticoreDOrage` | 243 | Animaux de la zone 14 (remplace `BisonTonnerre`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `SourisDesMousses` | `ReplicatedStorage.Assets.Animaux.SourisDesMousses` | 81 | Animaux de la zone 15 | en cours |
+| `LucioleGeante` | `ReplicatedStorage.Assets.Animaux.LucioleGeante` | 88 | Animaux de la zone 15 | en cours |
+| `CrapaudChampignon` | `ReplicatedStorage.Assets.Animaux.CrapaudChampignon` | 81 | Animaux de la zone 15 | en cours |
+| `RatonLanterne` | `ReplicatedStorage.Assets.Animaux.RatonLanterne` | 114 | Animaux de la zone 15 | en cours |
+| `BicheDeMousse` | `ReplicatedStorage.Assets.Animaux.BicheDeMousse` | 145 | Animaux de la zone 15 | en cours |
+| `PaonTurquoise` | `ReplicatedStorage.Assets.Animaux.PaonTurquoise` | 175 | Animaux de la zone 15 | en cours |
+| `ElanDesRacines` | `ReplicatedStorage.Assets.Animaux.ElanDesRacines` | 235 | Animaux de la zone 15 | en cours |
+| `RenardNeufQueues` | `ReplicatedStorage.Assets.Animaux.RenardNeufQueues` | 187 | Animaux de la zone 15 (remplace `RenardTroisQueues`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `TortueArbreMonde` | `ReplicatedStorage.Assets.Animaux.TortueArbreMonde` | 293 | Animaux de la zone 15 | en cours |
+| `PigeonMessager` | `ReplicatedStorage.Assets.Animaux.PigeonMessager` | 73 | Animaux de la zone 16 | en cours |
+| `LapinEcuyer` | `ReplicatedStorage.Assets.Animaux.LapinEcuyer` | 85 | Animaux de la zone 16 | en cours |
+| `ChevreDesRemparts` | `ReplicatedStorage.Assets.Animaux.ChevreDesRemparts` | 115 | Animaux de la zone 16 | en cours |
+| `FauconRoyal` | `ReplicatedStorage.Assets.Animaux.FauconRoyal` | 115 | Animaux de la zone 16 | en cours |
+| `OursPorteBanniere` | `ReplicatedStorage.Assets.Animaux.OursPorteBanniere` | 112 | Animaux de la zone 16 | en cours |
+| `SanglierCuirasse` | `ReplicatedStorage.Assets.Animaux.SanglierCuirasse` | 164 | Animaux de la zone 16 | en cours |
+| `ChevalDeJoute` | `ReplicatedStorage.Assets.Animaux.ChevalDeJoute` | 212 | Animaux de la zone 16 | en cours |
+| `AigleADeuxTetes` | `ReplicatedStorage.Assets.Animaux.AigleADeuxTetes` | 195 | Animaux de la zone 16 | en cours |
+| `MammouthCitadelle` | `ReplicatedStorage.Assets.Animaux.MammouthCitadelle` | 354 | Animaux de la zone 16 (remplace `ElephantDeGuerre`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `ScarabeeDeBraise` | `ReplicatedStorage.Assets.Animaux.ScarabeeDeBraise` | 85 | Animaux de la zone 17 | en cours |
+| `RatDesCendres` | `ReplicatedStorage.Assets.Animaux.RatDesCendres` | 87 | Animaux de la zone 17 | en cours |
+| `IguaneDObsidienne` | `ReplicatedStorage.Assets.Animaux.IguaneDObsidienne` | 106 | Animaux de la zone 17 | en cours |
+| `VipereDeMagma` | `ReplicatedStorage.Assets.Animaux.VipereDeMagma` | 119 | Animaux de la zone 17 | en cours |
+| `LoupDesEnfers` | `ReplicatedStorage.Assets.Animaux.LoupDesEnfers` | 123 | Animaux de la zone 17 | en cours |
+| `TaureauDeLave` | `ReplicatedStorage.Assets.Animaux.TaureauDeLave` | 152 | Animaux de la zone 17 | en cours |
+| `RhinocerosDObsidienne` | `ReplicatedStorage.Assets.Animaux.RhinocerosDObsidienne` | 117 | Animaux de la zone 17 | en cours |
+| `Cerbere` | `ReplicatedStorage.Assets.Animaux.Cerbere` | 219 | Animaux de la zone 17 | en cours |
+| `BehemothDeLave` | `ReplicatedStorage.Assets.Animaux.BehemothDeLave` | 159 | Animaux de la zone 17 | en cours |
+| `TardigradeLunaire` | `ReplicatedStorage.Assets.Animaux.TardigradeLunaire` | 105 | Animaux de la zone 18 | en cours |
+| `ChinchillaDesCrateres` | `ReplicatedStorage.Assets.Animaux.ChinchillaDesCrateres` | 72 | Animaux de la zone 18 | en cours |
+| `KangourouLunaire` | `ReplicatedStorage.Assets.Animaux.KangourouLunaire` | 104 | Animaux de la zone 18 | en cours |
+| `ChienDeLEspace` | `ReplicatedStorage.Assets.Animaux.ChienDeLEspace` | 106 | Animaux de la zone 18 | en cours |
+| `GrueLunaire` | `ReplicatedStorage.Assets.Animaux.GrueLunaire` | 72 | Animaux de la zone 18 | en cours |
+| `LamaDesEtoiles` | `ReplicatedStorage.Assets.Animaux.LamaDesEtoiles` | 108 | Animaux de la zone 18 | en cours |
+| `MeduseDeLune` | `ReplicatedStorage.Assets.Animaux.MeduseDeLune` | 151 | Animaux de la zone 18 | en cours |
+| `ChatDeLEclipse` | `ReplicatedStorage.Assets.Animaux.ChatDeLEclipse` | 114 | Animaux de la zone 18 | en cours |
+| `AxolotlCosmique` | `ReplicatedStorage.Assets.Animaux.AxolotlCosmique` | 198 | Animaux de la zone 18 | en cours |
+| `GerboiseDeMars` | `ReplicatedStorage.Assets.Animaux.GerboiseDeMars` | 56 | Animaux de la zone 19 | en cours |
+| `EscargotPlanete` | `ReplicatedStorage.Assets.Animaux.EscargotPlanete` | 76 | Animaux de la zone 19 | en cours |
+| `TatouComete` | `ReplicatedStorage.Assets.Animaux.TatouComete` | 116 | Animaux de la zone 19 | en cours |
+| `ChameauDeMars` | `ReplicatedStorage.Assets.Animaux.ChameauDeMars` | 151 | Animaux de la zone 19 | en cours |
+| `CameleonDeJupiter` | `ReplicatedStorage.Assets.Animaux.CameleonDeJupiter` | 141 | Animaux de la zone 19 | en cours |
+| `FlamantDeVenus` | `ReplicatedStorage.Assets.Animaux.FlamantDeVenus` | 121 | Animaux de la zone 19 | en cours |
+| `LemurienDesAnneaux` | `ReplicatedStorage.Assets.Animaux.LemurienDesAnneaux` | 186 | Animaux de la zone 19 | en cours |
+| `HippocampeDeNeptune` | `ReplicatedStorage.Assets.Animaux.HippocampeDeNeptune` | 203 | Animaux de la zone 19 (remplace `OrqueDeNeptune`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `PieuvreDeSaturne` | `ReplicatedStorage.Assets.Animaux.PieuvreDeSaturne` | 495 | Animaux de la zone 19 | en cours |
+| `HamsterDesEtoiles` | `ReplicatedStorage.Assets.Animaux.HamsterDesEtoiles` | 56 | Animaux de la zone 20 | en cours |
+| `CoccinelleConstellation` | `ReplicatedStorage.Assets.Animaux.CoccinelleConstellation` | 66 | Animaux de la zone 20 | en cours |
+| `ManchotNebuleuse` | `ReplicatedStorage.Assets.Animaux.ManchotNebuleuse` | 50 | Animaux de la zone 20 | en cours |
+| `KoalaStellaire` | `ReplicatedStorage.Assets.Animaux.KoalaStellaire` | 80 | Animaux de la zone 20 | en cours |
+| `PandaGalactique` | `ReplicatedStorage.Assets.Animaux.PandaGalactique` | 81 | Animaux de la zone 20 | en cours |
+| `FennecDesEtoiles` | `ReplicatedStorage.Assets.Animaux.FennecDesEtoiles` | 104 | Animaux de la zone 20 | en cours |
+| `CygneDeLaVoieLactee` | `ReplicatedStorage.Assets.Animaux.CygneDeLaVoieLactee` | 90 | Animaux de la zone 20 | en cours |
+| `CapricorneStellaire` | `ReplicatedStorage.Assets.Animaux.CapricorneStellaire` | 164 | Animaux de la zone 20 (remplace `GuepardSupernova`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
+| `DragonGalaxie` | `ReplicatedStorage.Assets.Animaux.DragonGalaxie` | 227 | Animaux de la zone 20 (remplace `NarvalCosmique`, rangé dans `ServerStorage.AnimauxAvantT410`) | en cours |
 | `Chaussons` | `ReplicatedStorage.Assets.Chaussures.Chaussons` | 29 | — | en jeu |
 | `Baskets` | `ReplicatedStorage.Assets.Chaussures.Baskets` | 36 | — | en jeu |
 | `Crampons` | `ReplicatedStorage.Assets.Chaussures.Crampons` | 31 | — | en jeu |

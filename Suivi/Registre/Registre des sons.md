@@ -144,7 +144,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `couche_etincelles` (zone 15) | `120214050697813` (1,5 s) | 0,35 | Creator Store, Magic_Sparkle (LosPalmosLLC), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `couche_lave` (zone 17) | `103148587203698` (1,5 s) | 0,45 | Creator Store, Lava_Bubbles_Clip_2 (AirBubble Studio), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `couche_lune`, `couche_planetes`, `couche_galaxie` (zones 18 à 20) | `1841354575` (hauteur 1 / 0,8 / 1,25, 1,5 s) | 0,35 | Creator Store, Deep Gaia Soft breath impact (APMOfficial), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `couche_tonnerre` | `72827145254925` (1,5 s) | 0,35 | Creator Store, thunder crack (DundeiEh), gratuit | validé par Loucas (T-405, 2026-12-09), Aigle tempête, Lion de l'orage |
+| `couche_tonnerre` | `72827145254925` (1,5 s) | 0,35 | Creator Store, thunder crack (DundeiEh), gratuit | validé par Loucas (T-405, 2026-12-09), Aigle tempête, Kirin d'orage |
 | `cri_colombe` | `140593595247553` + couche vent | 0,7 | Creator Store, pigeon_idle1 (Sans91537528bro), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_agneaunuage` | `97263108343290` (hauteur 1,25) + couche vent | 0,7 | Creator Store, sheep baa (ThatsFaciAgain), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_papillonceleste` | `9125386815` (hauteur 1,5, 1,2 s) + couche étincelles 120214050697813 | 0,5 | Creator Store, Bat Noises Wings Flapping 3 (ProSoundEffects) et Magic_Sparkle (LosPalmosLLC), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -161,8 +161,8 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_poneysucette` | `609578817` (hauteur 1,3) + couche boing | 0,7 | Creator Store, horse_exterior_whinny_05 (HeyOverHere), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_ecureuilcaramel` | `9125475743` (2,2 s) + couche boing | 0,7 | Creator Store, Spider Chirking Squirrel-Like 9 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_licornebarbeapapa` | `609578817` (hauteur 1,1) + couche étincelles 120214050697813 | 0,7 | Creator Store, horse_exterior_whinny_05 (HeyOverHere) et Magic_Sparkle (LosPalmosLLC), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_dragonchocolat` | `122225901664901` (hauteur 1,25) + couche boing | 0,6 | Creator Store, Dragon Roar (vavasad), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_hippoglace` | `9113628042` (hauteur 0,75, 2,2 s) + couche tintement | 0,8 | Creator Store, Bull Bellows 13 (ProSoundEffects), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_dragonreglisse` | `122225901664901` (hauteur 1,25) + couche boing | 0,6 | Creator Store, Dragon Roar (vavasad), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_golempiecemontee` | `9114628818` (hauteur 1,25, 2,2 s) + couche tintement | 0,8 | Creator Store, Goliath Vocal Deep Growling Voice 22 (ProSoundEffects), secret, gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
 | `cri_taupedequartz` | `9117006323` (hauteur 0,8) + couche cristal | 0,6 | Creator Store, Mouse Vocal 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_herissoncristal` | `9113630344` (hauteur 1,6) + couche cristal | 0,6 | Creator Store, Bull Breaths 14 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_lezardamethyste` | `9113989919` + couche cristal | 0,7 | Creator Store, Spider Hiss Exhale 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -170,8 +170,8 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_chauvesourisprisme` | `117491181431951` (2,2 s) + couche cristal | 0,7 | Creator Store, bat-sound-squeak (marcos964), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_belieramethyste` | `9113443288` + couche cristal | 0,7 | Creator Store, Billy Goat 5 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_cerfdecristal` | `77355791369120` + couche cristal | 0,7 | Creator Store, Roe Deer Warning Call 1 (StultusBoi), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_panthereamethyste` | `109394652451345` + couche cristal | 0,7 | Creator Store, panther growl (TheLegendOfSpyTF2), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_mammouthdecristal` | `338655234` (hauteur 0,75, 2,2 s) + couche tintement | 0,8 | Creator Store, Elephant long trumpet 3 (LudicrousCunningFox), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_lionprisme` | `9116295546` + couche cristal | 0,7 | Creator Store, Lion Roar Cu 3 (ProSoundEffects), gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
+| `cri_hydredecristal` | `122225901664901` (hauteur 0,8, 2,2 s) + couche tintement | 0,8 | Creator Store, Dragon Roar (vavasad), secret, gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
 | `cri_grenouilledesflaques` | `105446346126478` + couche éclair | 0,7 | Creator Store, Frog Croak 2 (Zelgraz), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_corbeaudorage` | `127585877029699` + couche éclair | 0,7 | Creator Store, crow_medium (Haloriur92), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_lapintonnerre` | `9119235894` + couche éclair | 0,7 | Creator Store, Small Creature Whinnying 14 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -179,8 +179,8 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_renardfoudre` | `5378013663` (2,2 s) + couche éclair | 0,7 | Creator Store, Screaming fox (militarfox89), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_coqgirouette` | `118653062220935` (2,2 s) + couche éclair | 0,6 | Creator Store, rooster_crowing (awolfem), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_tigrefoudre` | `9120048719` + couche éclair | 0,7 | Creator Store, Tiger Roars 10 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_liondelorage` | `9116295546` (hauteur 0,9) + couche tonnerre 72827145254925 | 0,7 | Creator Store, Lion Roar Cu 3 (ProSoundEffects) et thunder crack (DundeiEh), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_bisontonnerre` | `9113628042` (hauteur 0,9, 2,2 s) + couche tintement | 0,8 | Creator Store, Bull Bellows 13 (ProSoundEffects), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_kirindorage` | `77355791369120` (hauteur 0,8) + couche tonnerre 72827145254925 | 0,7 | Creator Store, Roe Deer Warning Call 1 (StultusBoi) et thunder crack (DundeiEh), gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
+| `cri_manticoredorage` | `9116295546` (hauteur 0,75, 2,2 s) + couche tintement | 0,8 | Creator Store, Lion Roar Cu 3 (ProSoundEffects), secret, gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
 | `cri_sourisdesmousses` | `9117010372` + couche étincelles | 0,6 | Creator Store, Mouse Vocal 3 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_luciolegeante` | `9114871631` (hauteur 1,3) + couche étincelles | 0,5 | Creator Store, Individual Flies Buzz 10 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_crapaudchampignon` | `105446346126478` (hauteur 0,7) + couche étincelles | 0,7 | Creator Store, Frog Croak 2 (Zelgraz), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -188,7 +188,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_bichedemousse` | `77355791369120` (hauteur 1,2) + couche étincelles | 0,7 | Creator Store, Roe Deer Warning Call 1 (StultusBoi), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_paonturquoise` | `9117257036` (2,2 s) + couche étincelles | 0,6 | Creator Store, Peacock Call 3 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_elandesracines` | `9113628042` (hauteur 1,1, 2,2 s) + couche étincelles | 0,7 | Creator Store, Bull Bellows 13 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_renardtroisqueues` | `134287003226008` + couche étincelles | 0,7 | Creator Store, bark (kubuspower), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_renardneufqueues` | `134287003226008` + couche étincelles | 0,7 | Creator Store, bark (kubuspower), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_tortuearbremonde` | `9114628818` (hauteur 0,7, 2,2 s) + couche tintement | 0,8 | Creator Store, Goliath Vocal 22 (ProSoundEffects), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_pigeonmessager` | `132625515226114` | 0,7 | Creator Store, pigeon_idle2 (Sans91537528bro), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_lapinecuyer` | `9119235894` (hauteur 0,9) | 0,7 | Creator Store, Small Creature Whinnying 14 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -198,7 +198,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_sangliercuirasse` | `1251737398` | 0,7 | Creator Store, Wild_Boar_Grunt_4 (LudicrousCunningFox), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_chevaldejoute` | `609578817` (hauteur 0,9) | 0,7 | Creator Store, horse_exterior_whinny_05 (HeyOverHere), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_aigleadeuxtetes` | `133423182233493` + couche second cri d'aigle à 1,3 | 0,7 | Creator Store, Eagle Screech 1 (Zelgraz), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_elephantdeguerre` | `9114300941` (2,2 s) + couche tintement | 0,8 | Creator Store, Elephant Trumpets Grunts 1 (ProSoundEffects), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_mammouthcitadelle` | `9114300941` (2,2 s) + couche tintement | 0,8 | Creator Store, Elephant Trumpets Grunts 1 (ProSoundEffects), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_scarabeedebraise` | `9119531802` + couche lave | 0,7 | Creator Store, Sprite Chitter 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_ratdescendres` | `9117006323` (hauteur 0,7) + couche lave | 0,6 | Creator Store, Mouse Vocal 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_iguanedobsidienne` | `9113989919` (hauteur 0,9) + couche lave | 0,7 | Creator Store, Spider Hiss Exhale 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -224,7 +224,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_cameleondejupiter` | `9113989919` (hauteur 1,2) + couche planètes | 0,7 | Creator Store, Spider Hiss Exhale 1 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_flamantdevenus` | `4139639790` + couche planètes | 0,6 | Creator Store, goose_honk_b_01 (Marshenith), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_lemuriendesanneaux` | `94462529494609` (hauteur 1,2, 2,2 s) + couche planètes | 0,7 | Creator Store, Monkey sounds (angelothep0lice), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_orquedeneptune` | `7971843171` (hauteur 1,1, 2,2 s) + couche planètes | 0,7 | Creator Store, Whale Song 3 (tarPuddle), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_hippocampedeneptune` | `7971843171` (hauteur 1,1, 2,2 s) + couche planètes | 0,7 | Creator Store, Whale Song 3 (tarPuddle), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_pieuvredesaturne` | `9120310416` (hauteur 0,6) + couche tintement | 0,8 | Creator Store, Underwater Bubbles 6 (ProSoundEffects), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_hamsterdesetoiles` | `9117006323` (hauteur 1,3) + couche galaxie | 0,6 | Creator Store, Mouse Vocal 2 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_coccinelleconstellation` | `9114871631` (hauteur 1,6) + couche galaxie | 0,5 | Creator Store, Individual Flies Buzz 10 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
@@ -233,8 +233,8 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `cri_pandagalactique` | `911714442` (hauteur 1,3) + couche galaxie | 0,7 | Creator Store, Grizzly Bear Roar (Skana_Ria), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_fennecdesetoiles` | `134287003226008` (hauteur 1,2) + couche galaxie | 0,7 | Creator Store, bark (kubuspower), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
 | `cri_cygnedelavoielactee` | `4139639790` (hauteur 0,85) + couche galaxie | 0,6 | Creator Store, goose_honk_b_01 (Marshenith), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_guepardsupernova` | `9116288693` (hauteur 1,2) + couche galaxie | 0,7 | Creator Store, Lion Cub Roar 4 (ProSoundEffects), gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
-| `cri_narvalcosmique` | `7971843171` (hauteur 1,3, 2,2 s) + couche tintement | 0,8 | Creator Store, Whale Song 3 (tarPuddle), secret, gratuit | validé par Loucas (T-405, 2026-12-09), `Config/Cris` |
+| `cri_capricornestellaire` | `9113442509` (hauteur 0,85) + couche galaxie | 0,7 | Creator Store, Billy Goat 1 (ProSoundEffects), gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
+| `cri_dragongalaxie` | `122225901664901` (hauteur 0,9, 2,2 s) + couche tintement | 0,8 | Creator Store, Dragon Roar (vavasad), secret, gratuit | repris d'un cri déjà validé (T-410, 2026-12-17), à écouter, `Config/Cris` |
 
 États : `à trouver`, `candidat`, `validé`, `en jeu`, `à remplacer`. Les trois candidats viennent de l'ancien jeu ([[Ancien jeu]]).
 

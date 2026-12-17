@@ -188,7 +188,7 @@ Index.ZONES = {
 			"Poney sucette",
 			"Écureuil caramel",
 			"Licorne barbe à papa",
-			"Dragon chocolat",
+			"Dragon réglisse",
 		},
 	},
 	{
@@ -202,7 +202,7 @@ Index.ZONES = {
 			"Chauve-souris prisme",
 			"Bélier améthyste",
 			"Cerf de cristal",
-			"Panthère améthyste",
+			"Lion prisme",
 		},
 	},
 	{
@@ -216,7 +216,7 @@ Index.ZONES = {
 			"Renard foudre",
 			"Coq girouette",
 			"Tigre foudre",
-			"Lion de l'orage",
+			"Kirin d'orage",
 		},
 	},
 	{
@@ -230,7 +230,7 @@ Index.ZONES = {
 			"Biche de mousse",
 			"Paon turquoise",
 			"Élan des racines",
-			"Renard à trois queues",
+			"Renard à neuf queues",
 		},
 	},
 	{
@@ -286,7 +286,7 @@ Index.ZONES = {
 			"Caméléon de Jupiter",
 			"Flamant de Vénus",
 			"Lémurien des anneaux",
-			"Orque de Neptune",
+			"Hippocampe de Neptune",
 		},
 	},
 	{
@@ -300,7 +300,7 @@ Index.ZONES = {
 			"Panda galactique",
 			"Fennec des étoiles",
 			"Cygne de la Voie lactée",
-			"Guépard supernova",
+			"Capricorne stellaire",
 		},
 	},
 }

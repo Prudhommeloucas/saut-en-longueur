@@ -35,15 +35,15 @@ Fixée à T-102 (2026-12-01, P2, validée par Loucas) ; zones 5 à 10 refaites e
 | 9 Canyon | Chien de prairie, Lapin à queue blanche, Monstre de Gila | Coyote, Mouflon canadien | Vautour, Bison, Puma | Aigle royal doré |
 | 10 Montagne | Marmotte, Lagopède, Chamois | Bouquetin, Gypaète barbu | Lynx boréal, Ours noir, Léopard des neiges | Loup argenté |
 | 11 Nuages | Colombe, Agneau nuage, Papillon céleste | Hibou du ciel, Raie volante | Aigle tempête, Pégase, Dragon cerf-volant | Colosse de nuage |
-| 12 Bonbons | Ourson gélifié, Chaton guimauve, Escargot sucre d'orge | Grenouille réglisse, Poney sucette | Écureuil caramel, Licorne barbe à papa, Dragon chocolat | Hippo glace |
-| 13 Cristaux | Taupe de quartz, Hérisson cristal, Lézard améthyste | Tortue géode, Chauve-souris prisme | Bélier améthyste, Cerf de cristal, Panthère améthyste | Mammouth de cristal |
-| 14 Orage | Grenouille des flaques, Corbeau d'orage, Lapin tonnerre | Chat éclair, Renard foudre | Coq girouette, Tigre foudre, Lion de l'orage | Bison tonnerre |
-| 15 Forêt enchantée | Souris des mousses, Luciole géante, Crapaud champignon | Raton lanterne, Biche de mousse | Paon turquoise, Élan des racines, Renard à trois queues | Tortue arbre-monde |
-| 16 Royaume des géants | Pigeon messager, Lapin écuyer, Chèvre des remparts | Faucon royal, Ours porte-bannière | Sanglier cuirassé, Cheval de joute, Aigle à deux têtes | Éléphant de guerre |
+| 12 Bonbons | Ourson gélifié, Chaton guimauve, Escargot sucre d'orge | Grenouille réglisse, Poney sucette | Écureuil caramel, Licorne barbe à papa, Dragon réglisse | Golem pièce montée |
+| 13 Cristaux | Taupe de quartz, Hérisson cristal, Lézard améthyste | Tortue géode, Chauve-souris prisme | Bélier améthyste, Cerf de cristal, Lion prisme | Hydre de cristal |
+| 14 Orage | Grenouille des flaques, Corbeau d'orage, Lapin tonnerre | Chat éclair, Renard foudre | Coq girouette, Tigre foudre, Kirin d'orage | Manticore d'orage |
+| 15 Forêt enchantée | Souris des mousses, Luciole géante, Crapaud champignon | Raton lanterne, Biche de mousse | Paon turquoise, Élan des racines, Renard à neuf queues | Tortue arbre-monde |
+| 16 Royaume des géants | Pigeon messager, Lapin écuyer, Chèvre des remparts | Faucon royal, Ours porte-bannière | Sanglier cuirassé, Cheval de joute, Aigle à deux têtes | Mammouth citadelle |
 | 17 Enfers de lave | Scarabée de braise, Rat des cendres, Iguane d'obsidienne | Vipère de magma, Loup des enfers | Taureau de lave, Rhinocéros d'obsidienne, Cerbère | Béhémoth de lave |
 | 18 Lune | Tardigrade lunaire, Chinchilla des cratères, Kangourou lunaire | Chien de l'espace, Grue lunaire | Lama des étoiles, Méduse de lune, Chat de l'éclipse | Axolotl cosmique |
-| 19 Planètes | Gerboise de Mars, Escargot planète, Tatou comète | Chameau de Mars, Caméléon de Jupiter | Flamant de Vénus, Lémurien des anneaux, Orque de Neptune | Pieuvre de Saturne |
-| 20 Galaxie | Hamster des étoiles, Coccinelle constellation, Manchot nébuleuse | Koala stellaire, Panda galactique | Fennec des étoiles, Cygne de la Voie lactée, Guépard supernova | Narval cosmique |
+| 19 Planètes | Gerboise de Mars, Escargot planète, Tatou comète | Chameau de Mars, Caméléon de Jupiter | Flamant de Vénus, Lémurien des anneaux, Hippocampe de Neptune | Pieuvre de Saturne |
+| 20 Galaxie | Hamster des étoiles, Coccinelle constellation, Manchot nébuleuse | Koala stellaire, Panda galactique | Fennec des étoiles, Cygne de la Voie lactée, Capricorne stellaire | Dragon galaxie |
 
 ## Tirage
 
