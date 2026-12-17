@@ -122,3 +122,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-016 Icônes et textes des passes et produits pour le Creator Hub (préparation de T-703) (2026-12-17, P2 ; 22 icônes et textes FR/EN dans assets/images/vitrine/creator_hub/ ; rien mis en ligne)
 - [ ] H-017 Animaux des enclos plus vivants : queue souple, ailes, oreilles et autres mouvements
 - [ ] H-018 Zones du couloir de plus en plus grandes (largeur et hauteur, × 4 en zone 20)
+- [ ] H-019 Trajectoire du saut plus basse (assignée : P1 par P1, 2026-12-17)
