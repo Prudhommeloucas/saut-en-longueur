@@ -26,6 +26,9 @@ A.BLANC = Color3.fromRGB(255, 255, 255)
 -- Hauteur du modèle en studs selon le rang (D-60, remplace D-49 ; × 10 du premier au secret) ; la zone et la taille
 -- tirée multiplient ensuite.
 A.HAUTEUR_RANG = { [1] = 3, [2] = 4, [3] = 5.5, [4] = 7.5, [5] = 10, [6] = 13, [7] = 17, [8] = 22, [0] = 30 }
+-- Hauteur à laquelle le modèle est construit et contrôlé (celle de D-49), avant d'être mis à A.HAUTEUR_RANG : l'arrondi
+-- et les écarts entre faces sont en studs, construire à une autre hauteur ferait revenir des faces superposées.
+A.HAUTEUR_PLAN = { [1] = 4, [2] = 5, [3] = 6.5, [4] = 8, [5] = 10, [6] = 12, [7] = 14, [8] = 16, [0] = 20 }
 
 -- Arrondi en escalier (D-44) : appliqué après la mise à l'échelle, en studs
 local ARRONDI_MIN = 0.28 -- plus petite dimension sous laquelle un bloc reste un cube
@@ -1004,6 +1007,20 @@ function A.lisser(m)
 	return n
 end
 
+-- Agrandit (ou réduit) un modèle fini autour de son pivot. À la main et pas par ScaleTo, qui changerait l'échelle de
+-- référence lue par le jeu (HabillageAnimal.echelle).
+function A.retailler(m, k)
+	local pivot = m:GetPivot()
+	for _, p in m:GetDescendants() do
+		if p:IsA("BasePart") then
+			local cf = pivot:ToObjectSpace(p.CFrame)
+			p.Size *= k
+			p.PivotOffset = p.PivotOffset.Rotation + p.PivotOffset.Position * k
+			p.CFrame = pivot * (cf.Rotation + cf.Position * k)
+		end
+	end
+end
+
 function A.construire(an, hauteur, attributs)
 	local minY, maxY = math.huge, -math.huge
 	for _, p in an.pieces do
@@ -1068,7 +1085,8 @@ function A.zone(zone, animaux, vers)
 	for _, d in animaux do
 		local an = A.nouveau(d.id)
 		d.f(an)
-		local m, reste = A.construire(an, A.HAUTEUR_RANG[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
+		local m, reste = A.construire(an, A.HAUTEUR_PLAN[d.rang], { Zone = zone, Rang = d.rang, Rarete = d.rarete })
+		A.retailler(m, A.HAUTEUR_RANG[d.rang] / A.HAUTEUR_PLAN[d.rang])
 		local ancien = dossier:FindFirstChild(d.id)
 		if ancien then
 			ancien:Destroy()

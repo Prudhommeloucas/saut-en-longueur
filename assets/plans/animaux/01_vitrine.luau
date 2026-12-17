@@ -59,6 +59,9 @@ _G.AnimVitrine = function(zone, ordre, ANIMAUX)
 	local vis, dec = {}, {}
 	for _, a in ANIMAUX do
 		local m = dossier[a.id]
+		-- contrôles à la hauteur de construction : leurs seuils sont en studs
+		local k = A.HAUTEUR_RANG[a.rang] / A.HAUTEUR_PLAN[a.rang]
+		A.retailler(m, 1 / k)
 		local l = A.visibles(m)
 		if #l > 0 then
 			table.insert(vis, m.Name .. ":" .. table.concat(l, ","))
@@ -67,6 +70,7 @@ _G.AnimVitrine = function(zone, ordre, ANIMAUX)
 		if #d > 0 then
 			table.insert(dec, m.Name .. ":" .. table.concat(d, ","))
 		end
+		A.retailler(m, k)
 	end
 	return res .. "\nvisibles: " .. table.concat(vis, " ; ") .. "\ndécollés: " .. table.concat(dec, " ; ") .. "\n" .. pos
 end
@@ -105,7 +109,6 @@ _G.AnimPoser = function(zone, ids)
 	return table.concat(out, ", ") .. " | sauvegarde=" .. #sauve:GetChildren()
 end
 
--- À la main et pas par ScaleTo, qui changerait l'échelle de référence lue par le jeu (HabillageAnimal.echelle)
 _G.AnimRetailler = function(zones)
 	local out = {}
 	for _, m in game.ReplicatedStorage.Assets.Animaux:GetChildren() do
@@ -115,22 +118,16 @@ _G.AnimRetailler = function(zones)
 		end
 		local pivot = m:GetPivot()
 		local bas, haut = math.huge, -math.huge
-		local parts = {}
 		for _, p in m:GetDescendants() do
 			if p:IsA("BasePart") then
 				local cf, t = pivot:ToObjectSpace(p.CFrame), p.Size / 2
 				local e = math.abs(cf.XVector.Y) * t.X + math.abs(cf.YVector.Y) * t.Y + math.abs(cf.ZVector.Y) * t.Z
 				bas, haut = math.min(bas, cf.Y - e), math.max(haut, cf.Y + e)
-				parts[p] = cf
 			end
 		end
 		local k = but / (haut - bas)
 		if math.abs(k - 1) > 0.03 then
-			for p, cf in parts do
-				p.Size *= k
-				p.PivotOffset = p.PivotOffset.Rotation + p.PivotOffset.Position * k
-				p.CFrame = pivot * (cf.Rotation + cf.Position * k)
-			end
+			A.retailler(m, k)
 			table.insert(out, string.format("%s ×%.2f", m.Name, k))
 		end
 	end
