@@ -13,7 +13,7 @@ Jeu en français et en anglais dès la sortie ([[Vision]]), traduction automatiq
 
 ## Vocabulaire choisi
 
-Enclos *pen*, places *slots*, sac à dos *backpack*, aire de saut *jump pad*, puissance *Power*, sueur *sweat* ([[Entraînement]]), cage *rack*, disques *plates*, saut chanceux *Lucky Jump*, chance du serveur *Server Luck*, marchand *merchant*, porter / portée *EQUIP* / *EQUIPPED*, récupérer *CLAIM*. Raretés : Common, Uncommon, Rare, Epic, Legendary, Mythic, Secret. Mutations : Golden, Crystal, Emerald, Flame, Lightning, Diamond, Galaxy. Tailles : Big, Huge, Giant, Colossal, Titan. Abréviations des nombres inchangées (D-30).
+Enclos *plot*, places *slots*, sac à dos *backpack*, aire de saut *runway*, puissance *Power*, sueur *sweat* ([[Entraînement]]), cage *rack*, disques *plates*, saut chanceux *Lucky Jump*, chance du serveur *Server Luck*, marchand *merchant*, porter / portée *EQUIP* / *EQUIPPED*, récupérer *CLAIM*, gardé (sous cadenas) *LOCKED*. Choix de Loucas à la relecture du 2026-12-17 : *plot* (plutôt que *pen*), *runway*, *Power*, *rack*, *Wedding Cake Golem*, *Candyland*, *Royal Golden Eagle*. Raretés : Common, Uncommon, Rare, Epic, Legendary, Mythic, Secret. Mutations : Golden, Crystal, Emerald, Flame, Lightning, Diamond, Galaxy. Tailles : Big, Huge, Giant, Colossal, Titan. Abréviations des nombres inchangées (D-30).
 
 ## À faire au branchement (après T-801)
 
@@ -22,4 +22,4 @@ Enclos *pen*, places *slots*, sac à dos *backpack*, aire de saut *jump pad*, pu
 - **Ordre des mots** : « Cerf Galaxie Titan » (annonce, révélation, cartes) se dit « Titan Galaxy Deer » en anglais ; l'assemblage du nom de l'animal doit suivre la langue.
 - Les écrans de P3 : vérifier que les textes écrits en dur sont bien remplacés (traduction automatique des `TextLabel` ou clé dans le plan).
 - Incohérence à trancher : le même passe s'appelle « Pièces × 2 » dans `Config/Passes` et « Argent × 2 » dans `Config/Boutique` (les deux sont dans le tableau).
-- Relecture de l'anglais par un équipier (colonne `en`), puis T-802 close.
+- Relecture : vocabulaire et noms douteux validés par Loucas (2026-12-17) ; les traductions directes (animaux courants, chaussures, cages) n'ont pas été relues ligne à ligne. T-802 close après le branchement.
