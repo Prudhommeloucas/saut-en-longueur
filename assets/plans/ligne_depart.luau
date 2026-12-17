@@ -1,6 +1,6 @@
 --!nocheck
--- Ligne de départ (H-004 puis H-005, 2026-12-17, P3) : bande de lumière blanche, droite et régulière, en travers de
--- l'ouverture du couloir, d'un mur du spawn à l'autre, posée devant l'aire de saut (son bord -X, côté spawn). Demande
+-- Ligne de départ (H-004, H-005 puis H-006, 2026-12-17, P3) : bande de lumière blanche, droite et régulière, basse,
+-- seulement sur la largeur de l'aire de saut, posée devant elle (son bord -X, côté spawn), sans déborder. Demande
 -- de Mathieu d'après une capture d'un jeu de référence : on reprend l'idée (une lueur qui marque l'entrée du couloir),
 -- rien de son image.
 --   - Voile : Part invisible, sans collision ni requête, avec un SurfaceGui de chaque côté : blanc, plus dense au sol,
@@ -17,9 +17,9 @@ local Spawn = Map:WaitForChild("Spawn")
 local aire = Spawn:WaitForChild("AireSaut")
 
 local BLANC = Color3.new(1, 1, 1)
-local Z_MIN, Z_MAX = 1066, 1234 -- ouverture du couloir entre les deux murs du spawn (BarriereCouloir comprises)
+local Z_MIN, Z_MAX = aire.Position.Z - aire.Size.Z / 2, aire.Position.Z + aire.Size.Z / 2 -- largeur de l'aire
 local BAS = aire.Position.Y + aire.Size.Y / 2 -- sol du spawn
-local HAUTEUR = 18
+local HAUTEUR = 11
 local X = aire.Position.X - aire.Size.X / 2 - 0.6 -- juste devant l'aire de saut, côté spawn
 
 local ancien = Spawn:FindFirstChild("LigneDepart")
