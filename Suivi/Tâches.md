@@ -116,3 +116,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-010 Lueur de départ collée au sol, un peu plus grande (2026-12-17, P3 ; posée dans la place partagée, version 454)
 - [x] H-011 Ciel de coucher de soleil (2026-12-17, P3 ; posé dans la place partagée, version 458)
 - [x] H-012 Soleil plus doux, rayons apaisés, ciel plus visible (2026-12-17, P3 ; posé dans la place partagée, version 459)
+- [ ] H-013 Ciel bleu jusqu'à l'horizon, rayons visibles, moins d'orange (assignée : P3 par P3, 2026-12-17)
