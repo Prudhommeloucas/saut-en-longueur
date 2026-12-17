@@ -27,7 +27,7 @@ Le jeu vit dans l'expérience de l'ancien jeu, mise en place le 2026-11-15 par L
 - [ ] Chances des tirages payants affichées, restrictions par pays en place ([[Monétisation]]).
 - [ ] Questionnaire de maturité rempli, description et genre renseignés.
 - [ ] Icône, miniatures, description en français et en anglais ([[Images]]).
-- [ ] Traduction : textes extraits, anglais relu, traduction automatique pour le reste.
+- [ ] Traduction : textes extraits, anglais relu, traduction automatique pour le reste. Textes extraits et anglais proposé le 2026-12-17 (`assets/traduction/textes.csv`, [[Traduction]]) ; reste la relecture et le branchement.
 
 ## Ouverture en deux temps
 
