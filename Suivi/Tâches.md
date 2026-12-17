@@ -120,7 +120,7 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-014 Ciel au plus près de la capture : soleil sur l'horizon, grands rayons (2026-12-17, P3 ; posé dans la place partagée, version 461)
 - [x] H-015 Fond du ciel : image de Mathieu (2026-12-17, P3 ; posé dans la place partagée, version 463)
 - [x] H-016 Icônes et textes des passes et produits pour le Creator Hub (préparation de T-703) (2026-12-17, P2 ; 22 icônes et textes FR/EN dans assets/images/vitrine/creator_hub/ ; rien mis en ligne)
-- [ ] H-017 Animaux des enclos plus vivants : queue souple, ailes, oreilles et autres mouvements
+- [x] H-017 Animaux des enclos plus vivants : queue souple, ailes, oreilles et autres mouvements (2026-12-17, P1 ; reste : essai sur telephone)
 - [x] H-018 Zones du couloir de plus en plus grandes (largeur et hauteur, × 4 en zone 20) (2026-12-17, P1)
 - [x] H-019 Trajectoire du saut plus basse (2026-12-17, P1)
 - [x] H-020 Zones du couloir plus longues et moins larges (suite de H-018) (2026-12-17, P1)

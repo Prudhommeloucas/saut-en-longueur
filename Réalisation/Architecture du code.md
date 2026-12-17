@@ -22,6 +22,7 @@ src/
     Services/        un module par système
   client/            -> StarterPlayer.StarterPlayerScripts.Client
     Controleurs/     un module par système côté joueur
+    GestesAnimaux    articulations et gestes des animaux, utilisé par PromenadeAnimaux
 ```
 
 Chaque service ou contrôleur expose `demarrer()`, appelé par `init` dans l'ordre de sa liste.

@@ -77,13 +77,63 @@ Promenade.REGARD_DISTANCE = 30
 Promenade.CHANCE_REGARD = 0.5
 Promenade.TETE_VITESSE = 5
 Promenade.TETE_HOCHE = 6
--- queue : remue de QUEUE degrés, QUEUE_VITESSE fois par seconde au repos (plus vite en marche, deux fois plus
--- ample et rapide dans la joie)
-Promenade.QUEUE = 15
-Promenade.QUEUE_VITESSE = 0.7
--- ailes et nageoires : battent de AILES degrés, AILES_VITESSE fois par seconde, pendant la joie et la chute
+-- Penché de la tête sur le côté (degrés), une fois sur deux quand l'animal regarde le joueur
+Promenade.TETE_PENCHE = 16
+
+-- Gestes (src/client/GestesAnimaux, H-017). Un animal plus haut que HAUTEUR_REFERENCE studs bouge plus lentement.
+Promenade.HAUTEUR_REFERENCE = 6
+-- queue : ondule de QUEUE degrés au bout (QUEUE_VITESSE fois par seconde au repos, plus vite en marche et dans la
+-- joie), en QUEUE_TRONCONS tronçons au plus, chacun en retard de QUEUE_RETARD radians sur celui d'avant ;
+-- QUEUE_REBOND degrés de haut en bas à chaque bond ; QUEUE_VIRAGE : traîne derrière quand l'animal tourne.
+-- Une queue plus petite que QUEUE_COURTE × la hauteur de l'animal frétille par moments, de QUEUE_FRETILLE degrés.
+Promenade.QUEUE = 42
+Promenade.QUEUE_VITESSE = 0.55
+Promenade.QUEUE_TRONCONS = 5
+Promenade.QUEUE_RETARD = 0.65
+Promenade.QUEUE_REBOND = 30
+Promenade.QUEUE_VIRAGE = 0.12
+Promenade.QUEUE_COURTE = 0.24
+Promenade.QUEUE_FRETILLE = 14
+-- ailes : battent de AILES degrés, AILES_VITESSE fois par seconde, pendant la joie, la chute et le geste « ailes ».
+-- Une aile moins large que AILE_REPLIEE × sa longueur est repliée sur le flanc ; une aile déployée bat doucement au
+-- repos (AILES_REPOS degrés, AILES_REPOS_VITESSE fois par seconde), sauf les insectes (AILES_CADENCE, par espèce,
+-- AILES_CADENCE_ANGLE degrés)
 Promenade.AILES = 40
-Promenade.AILES_VITESSE = 4
+Promenade.AILES_VITESSE = 3.2
+Promenade.AILE_REPLIEE = 0.4
+Promenade.AILES_REPOS = 9
+Promenade.AILES_REPOS_VITESSE = 0.45
+Promenade.AILES_CADENCE = { Libellule = 7, LucioleGeante = 6, PapillonCeleste = 1.3 }
+Promenade.AILES_CADENCE_ANGLE = 20
+Promenade.NAGEOIRES = 6
+-- oreilles : basculent de OREILLES degrés à chaque bond ; tic de OREILLES_TIC degrés toutes les MIN à MAX s ;
+-- celles des éléphants s'éventent de OREILLES_EVENTAIL degrés
+Promenade.OREILLES = 14
+Promenade.OREILLES_TIC = 20
+Promenade.OREILLES_TIC_DUREE = 0.35
+Promenade.OREILLES_TIC_MIN = 1.2
+Promenade.OREILLES_TIC_MAX = 5
+Promenade.OREILLES_EVENTAIL = 26
+-- yeux : un clignement de CLIGNE_DUREE s toutes les CLIGNE_MIN à CLIGNE_MAX s
+Promenade.CLIGNE_DUREE = 0.14
+Promenade.CLIGNE_MIN = 2
+Promenade.CLIGNE_MAX = 6
+-- gueule ou bec : s'ouvre de GUEULE degrés pendant les CRI_DUREE s d'un cri
+Promenade.GUEULE = 18
+Promenade.CRI_DUREE = 0.7
+-- trompe, tentacules, antennes, pièces souples de la tête (huppe, moustaches, barbe) : degrés
+Promenade.TROMPE = 22
+Promenade.TENTACULES = 34
+Promenade.ANTENNES = 7
+Promenade.MOUS = 8
+-- Gestes de pause : chance d'en faire un par pause, durée de chacun (× lenteur de l'animal) ; s'ébrouer (EBROUE
+-- degrés, EBROUE_VITESSE fois par seconde), s'étirer (ETIRE degrés vers l'avant), gratter le sol (GRATTE degrés)
+Promenade.CHANCE_GESTE = 0.6
+Promenade.GESTES_DUREE = { ebroue = 0.8, etire = 1.6, gratte = 1.5, ailes = 1.5, queue = 1.6 }
+Promenade.EBROUE = 6
+Promenade.EBROUE_VITESSE = 6
+Promenade.ETIRE = 10
+Promenade.GRATTE = 22
 
 -- Cris : un animal proche de la caméra (moins de CRI_DISTANCE) crie parfois pendant une pause ;
 -- au plus un cri toutes les CRI_INTERVALLE s par enclos (Util/Cri, Config/Cris)
