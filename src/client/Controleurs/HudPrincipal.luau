@@ -2,8 +2,8 @@
 -- StarterGui (assets/plans/hud_principal.luau) ; ce contrôleur met à jour la puissance et l'argent, et cache le HUD
 -- pendant le mode saut. Regler, Index, Boutique et Animaux ouvrent chacun un écran, géré par son propre contrôleur
 -- (PanneauPuissance, EcranIndex, EcranBoutique, EcranAnimaux).
--- Animations de la maquette « 1 · HUD principal » (planche Jackpot, T-502, HUD.md) : boutons de menu qui flottent
--- (4 points, 2,4 s, décalés de 0,4 s), rayons dorés qui tournent derrière la Boutique (un tour en 9 s), reflet qui la
+-- Animations de la maquette « 1 · HUD principal » (planche Jackpot, T-502, HUD.md) : les boutons de menu restent
+-- immobiles (ils ne flottent plus, demande de Mathieu le 2026-12-18), rayons dorés qui tournent derrière la Boutique (un tour en 9 s), reflet qui la
 -- balaie (toutes les 2,8 s), étincelle qui scintille, pastille rouge qui bat sur Animaux (animaux nouveaux depuis
 -- la dernière ouverture de l'écran Animaux), « +$ » qui montent de l'argent, revenu par seconde sous l'argent.
 local Players = game:GetService("Players")
@@ -35,26 +35,6 @@ local function tween(o: Instance, duree: number, props: { [string]: any }, style
 		TweenService:Create(o, TweenInfo.new(duree, style or Enum.EasingStyle.Quad, Enum.EasingDirection.Out), props)
 	t:Play()
 	return t
-end
-
--- Boutons de menu qui flottent : tous leurs enfants montent et descendent ensemble (le bouton reste à sa place,
--- Interface et auBord le déplacent et le font grossir)
-local function flotter(boutons: { GuiObject })
-	local enfants = {}
-	for i, b in boutons do
-		for _, e in b:GetChildren() do
-			if e:IsA("GuiObject") then
-				table.insert(enfants, { objet = e, place = e.Position, decalage = (i - 1) * 0.4 })
-			end
-		end
-	end
-	RunService.RenderStepped:Connect(function()
-		local t = os.clock()
-		for _, e in enfants do
-			local y = -2 + 2 * math.cos((t - e.decalage) * math.pi * 2 / 2.4)
-			e.objet.Position = e.place + UDim2.fromOffset(0, y)
-		end
-	end)
 end
 
 -- Reflet blanc en biais qui traverse le fond du bouton toutes les 2,8 s
@@ -246,13 +226,11 @@ function HudPrincipal.demarrer()
 	do
 		Interface.auBord(objet :: GuiObject)
 	end
-	local index = gauche:WaitForChild("Index") :: GuiObject
 	local boutique = gauche:WaitForChild("Boutique") :: GuiObject
 	local animaux = hud:WaitForChild("Droite"):WaitForChild("Animaux") :: GuiObject
 	balayer(boutique:WaitForChild("Fond") :: GuiObject)
 	rayonsEtEtincelle(gauche)
 	local majPastille = pastille(animaux)
-	flotter({ index, boutique, animaux })
 
 	-- Animaux nouveaux depuis la dernière ouverture de l'écran Animaux
 	local nouveaux, connus = 0, nil :: number?
