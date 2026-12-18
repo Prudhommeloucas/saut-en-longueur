@@ -23,7 +23,8 @@ return {
 	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
 	-- Gains partis du joueur pendant les squats (HudSquat, demande de Mathieu le 2026-12-18)
 	SQUAT_GAIN_SUEUR = "+%s", -- à côté de la goutte
-	SQUAT_GAIN_PUISSANCE = "+%s", -- à côté du bras de la force
+	SQUAT_NIVEAU_UP = "NIVEAU UP!", -- grand titre doré d'un niveau gagné (police sans accents : Luckiest Guy)
+	SQUAT_GAIN_PUISSANCE = "+%s FORCE", -- sous le titre « NIVEAU UP! »
 	-- Pastille du squat (T-302, contrôleur PastilleSquat)
 	PASTILLE_BOOST = "VITESSE x%s !",
 	PASTILLE_BADGE = "x%s",

@@ -1,13 +1,14 @@
 -- HudSquat : barre de progression du squat (HUD.md), construite dans StarterGui par assets/plans/hud_squat.luau.
 -- Visible tant que le joueur est à sa machine (PoseSquat), à la place de la barre du sac à dos. Lit les attributs
 -- NiveauSquat et Sueur posés par le service Squats : « Niveau N » à gauche, « sueur / sueur du niveau » à droite,
--- remplissage qui glisse à chaque répétition. Fin de niveau : la barre se remplit, s'illumine et rebondit, « NIVEAU N ! »
--- s'envole au-dessus, puis le remplissage repart de zéro. Le bouton « ARRÊTER » fait descendre de la machine.
--- Gains partis du joueur (demande de Mathieu, 2026-12-18) : goutte et sueur gagnée à chaque répétition, explosion
--- « bras +N » à chaque niveau (1 niveau = 1 de puissance), dont le bras vole jusqu'au compteur de force du HUD.
+-- remplissage qui glisse à chaque répétition. Fin de niveau : la barre se remplit, s'illumine et rebondit, puis le
+-- remplissage repart de zéro. Le bouton « ARRÊTER » fait descendre de la machine.
+-- Gains (demande de Mathieu, 2026-12-18) : goutte et sueur gagnée à chaque répétition, partis de la tête ; à chaque
+-- niveau (1 niveau = 1 de force), grand titre animé « NIVEAU UP! » et « +N FORCE » en haut de l'écran.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -22,9 +23,6 @@ local player = Players.LocalPlayer
 
 local BAS = UDim2.new(0.5, 0, 1, -14) -- position du groupe (plan)
 local CACHE = UDim2.new(0.5, 0, 1, 80) -- sous le bord de l'écran
--- Style de la maquette « 4 · Squat » de la planche Jackpot (T-502) : « NIVEAU N ! » doré, « +N PUISSANCE » vert
-local VERT = Style.ARGENT
-local OR = Style.OR
 local POLICE = Style.POLICE
 
 local function tween(objet: Instance, duree: number, style: Enum.EasingStyle, props): Tween
@@ -35,10 +33,8 @@ end
 
 -- Gains à l'écran, partis du joueur (dans l'écran HudSquat, au-dessus de tout) :
 -- - à chaque répétition, une pastille « goutte + 563 T » qui jaillit de la tête, monte en biais et s'efface ;
--- - à chaque niveau, une explosion au-dessus du joueur : rayons dorés qui tournent, anneau blanc qui s'élargit, bras
---   de la force qui grossit avec « +1 » vert, puis le bras vole jusqu'au compteur de force du HUD, qui rebondit.
+-- - à chaque niveau, le grand titre « NIVEAU UP! » et « +N FORCE » en haut de l'écran (plus bas).
 local ICONE_SUEUR = "rbxassetid://90601489338445" -- hud_sueur (goutte 3D, P2, T-503)
-local ICONE_FORCE = "rbxassetid://92615896778042" -- hud_force_v2 (bras en autocollant, comme le compteur du HUD)
 
 -- Point de l'écran au-dessus de la tête, dans les coordonnées de `gui` (nil si hors de l'écran)
 local function auDessusTete(gui: ScreenGui, hauteur: number): Vector2?
@@ -82,6 +78,8 @@ local function effacer(racine: GuiObject, duree: number)
 			tween(d, duree, Enum.EasingStyle.Quad, { ImageTransparency = 1 })
 		elseif d:IsA("UIStroke") then
 			tween(d, duree, Enum.EasingStyle.Quad, { Transparency = 1 })
+		elseif d:IsA("Frame") and d.BackgroundTransparency < 1 then
+			tween(d, duree, Enum.EasingStyle.Quad, { BackgroundTransparency = 1 })
 		end
 	end
 end
@@ -130,29 +128,161 @@ local function gainSueur(gui: ScreenGui, echelle: number, texte: string)
 	end)
 end
 
--- Explosion d'un niveau gagné : rayons, anneau, bras et « +N », puis le bras vole jusqu'au compteur de force
-local function gainForce(gui: ScreenGui, echelle: number, texte: string)
-	local centre = auDessusTete(gui, 3.2)
-	if not centre then
-		return
+-- Titre « NIVEAU UP! » d'un niveau gagné (maquette « Gains · 13 » de la planche Jackpot, demande de Mathieu le
+-- 2026-12-18) : lettres Luckiest Guy dorées en dégradé, cerclées de brun avec un relief dessous, qui tombent une à une
+-- et rebondissent ; « +N FORCE » éclate dessous et le compteur de force du HUD rebondit ; un reflet blanc balaie
+-- chaque lettre, des étincelles scintillent autour, des rayons dorés tournent derrière ; puis tout grossit et s'efface.
+local ICONE_ETINCELLE = "rbxassetid://139520800215419" -- hud_etincelle (P3, 2026-12-18)
+local POLICE_TITRE = Font.fromEnum(Enum.Font.LuckiestGuy)
+local BRUN = Color3.fromRGB(58, 21, 0)
+local DEGRADE_OR = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 247, 184)),
+	ColorSequenceKeypoint.new(0.3, Color3.fromRGB(255, 226, 74)),
+	ColorSequenceKeypoint.new(0.52, Color3.fromRGB(255, 194, 26)),
+	ColorSequenceKeypoint.new(0.76, Color3.fromRGB(255, 154, 18)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(240, 106, 0)),
+})
+local BANDE_REFLET = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 1),
+	NumberSequenceKeypoint.new(0.4, 1),
+	NumberSequenceKeypoint.new(0.5, 0.05),
+	NumberSequenceKeypoint.new(0.6, 1),
+	NumberSequenceKeypoint.new(1, 1),
+})
+-- Étincelles autour du titre : x, y dans le cadre de 700 × 230, taille, délai
+local ETINCELLES = {
+	{ 100, 40, 44, 0.35 },
+	{ 140, 105, 24, 0.8 },
+	{ 590, 40, 28, 0.55 },
+	{ 605, 125, 46, 1.1 },
+	{ 635, 185, 24, 1.4 },
+	{ 105, 180, 26, 1.25 },
+}
+local ECHELLE_TITRE = 0.85 -- le titre reste au-dessus de la tête du joueur
+local titreEnCours: Frame? = nil
+
+local function texteTitre(nom: string, texte: string, taille: number, z: number, parent: Instance): TextLabel
+	local t = Instance.new("TextLabel")
+	t.Name = nom
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.FontFace = POLICE_TITRE
+	t.Text = texte
+	t.TextSize = taille
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.ZIndex = z
+	t.Parent = parent
+	return t
+end
+
+-- Une lettre : relief brun décalé vers le bas, corps doré cerclé de brun, reflet blanc par-dessus (bande hors champ)
+local function lettre(texte: string, taille: number, x: number, parent: Instance): (Frame, UIGradient)
+	local largeur = TextService:GetTextSize(texte, taille, Enum.Font.LuckiestGuy, Vector2.new(1000, 1000)).X
+	local l = Instance.new("Frame")
+	l.Name = "Lettre"
+	l.AnchorPoint = Vector2.new(0.5, 0.5)
+	l.Size = UDim2.fromOffset(largeur, taille)
+	l.Position = UDim2.fromOffset(x + largeur / 2, taille / 2)
+	l.BackgroundTransparency = 1
+	local epaisseur = math.max(3, taille * 0.085)
+	local relief = texteTitre("Relief", texte, taille, 31, l)
+	relief.Position = UDim2.fromOffset(0, taille * 0.1)
+	relief.TextColor3 = BRUN
+	local contourRelief = Instance.new("UIStroke")
+	contourRelief.Color = BRUN
+	contourRelief.Thickness = epaisseur
+	contourRelief.Parent = relief
+	local corps = texteTitre("Corps", texte, taille, 32, l)
+	local degrade = Instance.new("UIGradient")
+	degrade.Color = DEGRADE_OR
+	degrade.Rotation = 90
+	degrade.Parent = corps
+	local contour = Instance.new("UIStroke")
+	contour.Color = BRUN
+	contour.Thickness = epaisseur
+	contour.Parent = corps
+	local reflet = texteTitre("Reflet", texte, taille, 33, l)
+	local bande = Instance.new("UIGradient")
+	bande.Transparency = BANDE_REFLET
+	bande.Rotation = 20
+	bande.Offset = Vector2.new(-1, 0)
+	bande.Parent = reflet
+	l.Parent = parent
+	return l, bande
+end
+
+-- Une ligne de lettres centrée en haut à `y` dans `parent`
+local function ligne(texte: string, taille: number, y: number, parent: Instance): (Frame, { Frame }, { UIGradient })
+	local f = Instance.new("Frame")
+	f.Name = "Ligne"
+	f.AnchorPoint = Vector2.new(0.5, 0)
+	f.Position = UDim2.new(0.5, 0, 0, y)
+	f.BackgroundTransparency = 1
+	f.Parent = parent
+	local lettres, reflets = {}, {}
+	local x = 0
+	for debut, fin in utf8.graphemes(texte) do
+		local c = string.sub(texte, debut, fin)
+		if c == " " then
+			x += taille * 0.22
+		else
+			local l, bande = lettre(c, taille, x, f)
+			table.insert(lettres, l)
+			table.insert(reflets, bande)
+			x += l.Size.X.Offset + 1
+		end
+	end
+	f.Size = UDim2.fromOffset(x, taille)
+	return f, lettres, reflets
+end
+
+local function etincelle(parent: Instance, x: number, y: number, taille: number, delai: number)
+	local e = Instance.new("ImageLabel")
+	e.Name = "Etincelle"
+	e.AnchorPoint = Vector2.new(0.5, 0.5)
+	e.Position = UDim2.fromOffset(x, y)
+	e.Size = UDim2.fromOffset(0, 0)
+	e.BackgroundTransparency = 1
+	e.Image = ICONE_ETINCELLE
+	e.ZIndex = 34
+	e.Parent = parent
+	task.delay(delai, function()
+		for _ = 1, 2 do
+			if not e.Parent then
+				return
+			end
+			e.Rotation = 0
+			tween(e, 0.25, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(taille, taille) })
+			tween(e, 0.7, Enum.EasingStyle.Linear, { Rotation = 90 })
+			task.wait(0.4)
+			tween(e, 0.3, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(0, 0) })
+			task.wait(0.35)
+		end
+	end)
+end
+
+local function niveauUp(gui: ScreenGui, echelle: number, texte: string)
+	if titreEnCours then
+		titreEnCours:Destroy()
 	end
 	local e = Instance.new("Frame")
-	e.Name = "GainForce"
+	e.Name = "NiveauUp"
 	e.AnchorPoint = Vector2.new(0.5, 0.5)
-	e.Size = UDim2.fromOffset(240, 240)
-	e.Position = UDim2.fromOffset(centre.X, centre.Y)
+	e.Size = UDim2.fromOffset(700, 230)
+	e.Position = UDim2.fromScale(0.5, 0.24) -- sous le compteur du haut, au-dessus de la tête (et de la pastille x2)
 	e.BackgroundTransparency = 1
 	e.ZIndex = 30
 	local taille = Instance.new("UIScale")
-	taille.Scale = 0.1 * echelle
+	taille.Scale = echelle * ECHELLE_TITRE
 	taille.Parent = e
+	titreEnCours = e
 
-	-- Rayons dorés qui tournent
+	-- Rayons dorés doux qui tournent derrière le titre
 	local rayons = Instance.new("Frame")
 	rayons.Name = "Rayons"
 	rayons.AnchorPoint = Vector2.new(0.5, 0.5)
-	rayons.Position = UDim2.fromScale(0.5, 0.5)
-	rayons.Size = UDim2.fromScale(1, 1)
+	rayons.Position = UDim2.fromOffset(350, 105)
+	rayons.Size = UDim2.fromOffset(380, 380)
 	rayons.BackgroundTransparency = 1
 	rayons.ZIndex = 30
 	rayons.Parent = e
@@ -160,103 +290,98 @@ local function gainForce(gui: ScreenGui, echelle: number, texte: string)
 		local r = Instance.new("Frame")
 		r.AnchorPoint = Vector2.new(0.5, 0.5)
 		r.Position = UDim2.fromScale(0.5, 0.5)
-		r.Size = UDim2.new(0, 26, 1, 0)
+		r.Size = UDim2.new(0, 34, 1, 0)
 		r.Rotation = k * 30
-		r.BackgroundColor3 = OR
+		r.BackgroundColor3 = Color3.fromRGB(255, 226, 120)
 		r.BorderSizePixel = 0
 		r.ZIndex = 30
 		local g = Instance.new("UIGradient")
 		g.Rotation = 90
 		g.Transparency = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 1),
-			NumberSequenceKeypoint.new(0.5, 0.15),
+			NumberSequenceKeypoint.new(0.5, 0.55),
 			NumberSequenceKeypoint.new(1, 1),
 		})
 		g.Parent = r
 		r.Parent = rayons
 	end
+	local echelleRayons = Instance.new("UIScale")
+	echelleRayons.Scale = 0.3
+	echelleRayons.Parent = rayons
 
-	-- Anneau blanc qui s'élargit
-	local anneau = Instance.new("Frame")
-	anneau.Name = "Anneau"
-	anneau.AnchorPoint = Vector2.new(0.5, 0.5)
-	anneau.Position = UDim2.fromScale(0.5, 0.5)
-	anneau.Size = UDim2.fromOffset(60, 60)
-	anneau.BackgroundTransparency = 1
-	anneau.ZIndex = 30
-	Instance.new("UICorner", anneau).CornerRadius = UDim.new(1, 0)
-	local trait = Instance.new("UIStroke")
-	trait.Color = Color3.new(1, 1, 1)
-	trait.Thickness = 6
-	trait.Parent = anneau
-	anneau.Parent = e
-
-	-- Bras de la force et « +N »
-	local bras = Instance.new("ImageLabel")
-	bras.Name = "Icone"
-	bras.AnchorPoint = Vector2.new(0.5, 0.5)
-	bras.Position = UDim2.new(0.5, -34, 0.5, 0)
-	bras.Size = UDim2.fromOffset(96, 96)
-	bras.BackgroundTransparency = 1
-	bras.Image = ICONE_FORCE
-	bras.ZIndex = 32
-	bras.Parent = e
-	local plus = texteGain(texte, VERT, 64, e)
-	plus.AnchorPoint = Vector2.new(0, 0.5)
-	plus.Position = UDim2.new(0.5, 20, 0.5, 4)
-	plus.ZIndex = 32
+	local _, lettres, reflets = ligne(Textes.SQUAT_NIVEAU_UP, 76, 18, e)
+	local ligneForce, _, refletsForce = ligne(texte, 54, 122, e)
+	for _, bande in refletsForce do
+		table.insert(reflets, bande)
+	end
 	e.Parent = gui
 
-	tween(taille, 0.35, Enum.EasingStyle.Back, { Scale = echelle })
-	tween(rayons, 1.2, Enum.EasingStyle.Linear, { Rotation = 60 })
-	tween(anneau, 0.5, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(230, 230) })
-	tween(trait, 0.5, Enum.EasingStyle.Quad, { Transparency = 1 })
-	Interface.rebond(bras, 1.4)
+	tween(echelleRayons, 0.5, Enum.EasingStyle.Back, { Scale = 1 })
+	tween(rayons, 3, Enum.EasingStyle.Linear, { Rotation = 90 })
 
-	task.delay(0.7, function()
-		effacer(rayons, 0.3)
-		effacer(plus, 0.3)
-		tween(plus, 0.3, Enum.EasingStyle.Quad, { TextTransparency = 1 })
-		-- Le bras vole jusqu'au compteur de force du HUD (en bas à gauche), qui rebondit à son arrivée
+	-- Les lettres tombent une à une et rebondissent
+	for i, l in lettres do
+		local fin = l.Position
+		l.Position = fin - UDim2.fromOffset(0, 150)
+		l.Rotation = -14
+		l.Visible = false
+		local s = Instance.new("UIScale")
+		s.Scale = 0.3
+		s.Parent = l
+		task.delay((i - 1) * 0.06, function()
+			l.Visible = true
+			tween(l, 0.4, Enum.EasingStyle.Back, { Position = fin, Rotation = 0 })
+			tween(s, 0.4, Enum.EasingStyle.Back, { Scale = 1 })
+		end)
+	end
+
+	-- « +N FORCE » éclate dessous, et le compteur de force du HUD rebondit
+	local echelleForce = Instance.new("UIScale")
+	echelleForce.Scale = 0.2
+	echelleForce.Parent = ligneForce
+	ligneForce.Visible = false
+	task.delay(0.75, function()
+		ligneForce.Visible = true
+		tween(echelleForce, 0.35, Enum.EasingStyle.Back, { Scale = 1 })
 		local hud = player:FindFirstChildOfClass("PlayerGui"):FindFirstChild("HudPrincipal")
-		local cible = hud and hud:FindFirstChild("Valeurs") and hud.Valeurs:FindFirstChild("Puissance")
-		local icone = cible and cible:FindFirstChild("Icone") :: GuiObject?
-		if not (icone and hud.Enabled) then
-			effacer(bras, 0.3)
-			task.wait(0.31)
-			e:Destroy()
+		local compteur = hud and hud:FindFirstChild("Valeurs") and hud.Valeurs:FindFirstChild("Puissance")
+		if compteur then
+			for _, nom in { "Icone", "Valeur" } do
+				local o = compteur:FindFirstChild(nom)
+				if o and o:IsA("GuiObject") then
+					Interface.rebond(o, 1.4)
+				end
+			end
+		end
+	end)
+
+	-- Reflet blanc qui balaie chaque lettre, de gauche à droite
+	for i, bande in reflets do
+		task.delay(1 + (i - 1) * 0.05, function()
+			tween(bande, 0.45, Enum.EasingStyle.Linear, { Offset = Vector2.new(1, 0) })
+		end)
+	end
+
+	for _, p in ETINCELLES do
+		etincelle(e, p[1], p[2], p[3], p[4])
+	end
+
+	task.delay(2.6, function()
+		if titreEnCours ~= e then
 			return
 		end
-		local volant = bras:Clone()
-		local depart = bras.AbsolutePosition + bras.AbsoluteSize / 2 - gui.AbsolutePosition
-		volant.Size = UDim2.fromOffset(bras.AbsoluteSize.X, bras.AbsoluteSize.Y)
-		volant.Position = UDim2.fromOffset(depart.X, depart.Y)
-		volant.Parent = gui
-		bras.Visible = false
-		local arrivee = icone.AbsolutePosition + icone.AbsoluteSize / 2 - gui.AbsolutePosition
-		tween(
-			volant,
-			0.45,
-			Enum.EasingStyle.Quad,
-			{ Size = UDim2.fromOffset(icone.AbsoluteSize.X, icone.AbsoluteSize.Y) }
-		)
-		local vol = TweenService:Create(
-			volant,
-			TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
-			{ Position = UDim2.fromOffset(arrivee.X, arrivee.Y), Rotation = -20 }
-		)
-		vol:Play()
-		vol.Completed:Wait()
-		volant:Destroy()
+		effacer(e, 0.35)
+		tween(taille, 0.35, Enum.EasingStyle.Quad, { Scale = echelle * ECHELLE_TITRE * 1.15 })
+		task.wait(0.36)
 		e:Destroy()
-		Interface.rebond(icone, 1.5)
-		Interface.rebond(cible:FindFirstChild("Valeur") :: GuiObject, 1.3)
+		if titreEnCours == e then
+			titreEnCours = nil
+		end
 	end)
 end
 
--- Animation de fin de niveau : éclat blanc sur la barre, rebond, texte « Niveau N ! » doré qui s'envole au-dessus
--- du bouton Arreter en s'effaçant (rangé dans le groupe, pour passer devant le bouton)
-local function finDeNiveau(groupe: Frame, barre: Frame, lblNiveau: TextLabel, niveau: number)
+-- Animation de fin de niveau : éclat blanc sur la barre et rebond (le grand titre « NIVEAU UP! » dit le reste)
+local function finDeNiveau(barre: Frame, lblNiveau: TextLabel)
 	Interface.rebond(barre, 1.1)
 	Interface.rebond(lblNiveau, 1.35)
 	local eclat = Instance.new("Frame")
@@ -270,36 +395,6 @@ local function finDeNiveau(groupe: Frame, barre: Frame, lblNiveau: TextLabel, ni
 	tween(eclat, 0.45, Enum.EasingStyle.Quad, { BackgroundTransparency = 1 }).Completed:Once(function()
 		eclat:Destroy()
 	end)
-	for i, ligne in { { "NIVEAU " .. Nombres.abreger(niveau) .. " !", OR, 26 } } do
-		local t = Instance.new("TextLabel")
-		t.Name = "Envol"
-		t.AnchorPoint = Vector2.new(0.5, 1)
-		t.Position = UDim2.new(0.5, 0, 0, -54)
-		t.Size = UDim2.fromOffset(200, 30)
-		t.BackgroundTransparency = 1
-		t.FontFace = POLICE
-		t.Text = ligne[1]
-		t.TextColor3 = ligne[2]
-		t.TextSize = ligne[3]
-		t.ZIndex = 7
-		local contour = Instance.new("UIStroke")
-		contour.Color = Style.ENCRE
-		contour.Thickness = 2.5
-		contour.Parent = t
-		local echelle = Instance.new("UIScale")
-		echelle.Scale = 0.3
-		echelle.Parent = t
-		t.Parent = groupe
-		task.delay((i - 1) * 0.12, function()
-			tween(echelle, 0.3, Enum.EasingStyle.Back, { Scale = 1 })
-			tween(t, 1.1, Enum.EasingStyle.Quad, { Position = t.Position - UDim2.fromOffset(0, 60 - (i - 1) * 30) })
-			task.wait(0.6)
-			tween(contour, 0.5, Enum.EasingStyle.Quad, { Transparency = 1 })
-			tween(t, 0.5, Enum.EasingStyle.Quad, { TextTransparency = 1 }).Completed:Once(function()
-				t:Destroy()
-			end)
-		end)
-	end
 end
 
 local HudSquat = {}
@@ -342,7 +437,7 @@ function HudSquat.demarrer()
 			t.Completed:Once(function(etat)
 				if etat == Enum.PlaybackState.Completed then
 					montee = false
-					finDeNiveau(groupe, barre, lblNiveau, niveau)
+					finDeNiveau(barre, lblNiveau)
 					rempli.Size = UDim2.fromScale(0, 1)
 					remplissage = tween(rempli, 0.3, Enum.EasingStyle.Quad, { Size = UDim2.fromScale(cible, 1) })
 				end
@@ -374,9 +469,9 @@ function HudSquat.demarrer()
 				gain += SquatConfig.sueurNiveau(n)
 			end
 			local k = echelleGroupe.Scale
-			-- un niveau gagné : l'explosion de la force seule (la goutte la cacherait)
+			-- un niveau gagné : le titre « NIVEAU UP! » seul (la goutte s'y mêlerait)
 			if niveaux > 0 then
-				gainForce(gui, k, string.format(Textes.SQUAT_GAIN_PUISSANCE, Nombres.abreger(niveaux)))
+				niveauUp(gui, k, string.format(Textes.SQUAT_GAIN_PUISSANCE, Nombres.abreger(niveaux)))
 			elseif gain > 0 then
 				gainSueur(gui, k, string.format(Textes.SQUAT_GAIN_SUEUR, Nombres.abreger(gain)))
 			end

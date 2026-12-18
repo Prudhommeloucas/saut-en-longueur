@@ -46,3 +46,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-18 — T-502 : boutons Index, Boutique et Animaux du HUD immobiles (flottement retiré de `HudPrincipal`), essayé et posé dans la place partagée.
 - 2026-12-18 — T-502 : textes de gain pendant les squats (« +X 💧 » à chaque répétition, « +N PUISSANCE » à chaque niveau, au-dessus de la tête), essayés et posés dans la place partagée (version 516).
 - 2026-12-18 — T-502 : gains du squat plus visuels (goutte et sueur à chaque répétition, explosion « bras +1 » qui vole au compteur de force à chaque niveau), essayés et posés dans la place partagée (version 517).
+- 2026-12-18 — T-502 : titre animé « NIVEAU UP! » / « +N FORCE » à chaque niveau de squat (lettres dorées qui tombent, reflet, étincelles, rayons ; `HudSquat`, `Textes`), étincelle `hud_etincelle` 139520800215419 ; douze idées de gains et la maquette animée ajoutées à la planche T-501. Place partagée, version 519.
