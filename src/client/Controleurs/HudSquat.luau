@@ -130,8 +130,8 @@ end
 
 -- Titre « NIVEAU UP! » d'un niveau gagné (maquette « Gains · 13 » de la planche Jackpot, demande de Mathieu le
 -- 2026-12-18) : lettres Luckiest Guy dorées en dégradé, cerclées de brun avec un relief dessous, qui tombent une à une
--- et rebondissent ; « +N FORCE » éclate dessous et le compteur de force du HUD rebondit ; un reflet blanc balaie
--- chaque lettre, des étincelles scintillent autour, des rayons dorés tournent derrière ; puis tout grossit et s'efface.
+-- et rebondissent, puis ondulent en vague ; « +N FORCE » éclate dessous, bat, et le compteur de force du HUD rebondit ;
+-- un reflet blanc balaie chaque lettre, des étincelles scintillent autour ; puis tout grossit et s'efface (2 s).
 local ICONE_ETINCELLE = "rbxassetid://139520800215419" -- hud_etincelle (P3, 2026-12-18)
 local POLICE_TITRE = Font.fromEnum(Enum.Font.LuckiestGuy)
 local BRUN = Color3.fromRGB(58, 21, 0)
@@ -151,14 +151,14 @@ local BANDE_REFLET = NumberSequence.new({
 })
 -- Étincelles autour du titre : x, y dans le cadre de 700 × 230, taille, délai
 local ETINCELLES = {
-	{ 100, 40, 44, 0.35 },
-	{ 140, 105, 24, 0.8 },
-	{ 590, 40, 28, 0.55 },
-	{ 605, 125, 46, 1.1 },
-	{ 635, 185, 24, 1.4 },
-	{ 105, 180, 26, 1.25 },
+	{ 100, 40, 44, 0.2 },
+	{ 140, 105, 24, 0.5 },
+	{ 590, 40, 28, 0.35 },
+	{ 605, 125, 46, 0.65 },
+	{ 635, 185, 24, 0.85 },
+	{ 105, 180, 26, 0.75 },
 }
-local ECHELLE_TITRE = 0.85 -- le titre reste au-dessus de la tête du joueur
+local ECHELLE_TITRE = 0.65 -- titre discret, au-dessus de la tête du joueur
 local titreEnCours: Frame? = nil
 
 local function texteTitre(nom: string, texte: string, taille: number, z: number, parent: Instance): TextLabel
@@ -175,8 +175,9 @@ local function texteTitre(nom: string, texte: string, taille: number, z: number,
 	return t
 end
 
--- Une lettre : relief brun décalé vers le bas, corps doré cerclé de brun, reflet blanc par-dessus (bande hors champ)
-local function lettre(texte: string, taille: number, x: number, parent: Instance): (Frame, UIGradient)
+-- Une lettre : relief brun décalé vers le bas, corps doré cerclé de brun, reflet blanc par-dessus (bande hors champ).
+-- Le cadre tombe à sa place ; son contenu ondule ensuite.
+local function lettre(texte: string, taille: number, x: number, parent: Instance): (Frame, UIGradient, Frame)
 	local largeur = TextService:GetTextSize(texte, taille, Enum.Font.LuckiestGuy, Vector2.new(1000, 1000)).X
 	local l = Instance.new("Frame")
 	l.Name = "Lettre"
@@ -184,15 +185,20 @@ local function lettre(texte: string, taille: number, x: number, parent: Instance
 	l.Size = UDim2.fromOffset(largeur, taille)
 	l.Position = UDim2.fromOffset(x + largeur / 2, taille / 2)
 	l.BackgroundTransparency = 1
+	local contenu = Instance.new("Frame")
+	contenu.Name = "Contenu"
+	contenu.Size = UDim2.fromScale(1, 1)
+	contenu.BackgroundTransparency = 1
+	contenu.Parent = l
 	local epaisseur = math.max(3, taille * 0.085)
-	local relief = texteTitre("Relief", texte, taille, 31, l)
+	local relief = texteTitre("Relief", texte, taille, 31, contenu)
 	relief.Position = UDim2.fromOffset(0, taille * 0.1)
 	relief.TextColor3 = BRUN
 	local contourRelief = Instance.new("UIStroke")
 	contourRelief.Color = BRUN
 	contourRelief.Thickness = epaisseur
 	contourRelief.Parent = relief
-	local corps = texteTitre("Corps", texte, taille, 32, l)
+	local corps = texteTitre("Corps", texte, taille, 32, contenu)
 	local degrade = Instance.new("UIGradient")
 	degrade.Color = DEGRADE_OR
 	degrade.Rotation = 90
@@ -201,39 +207,45 @@ local function lettre(texte: string, taille: number, x: number, parent: Instance
 	contour.Color = BRUN
 	contour.Thickness = epaisseur
 	contour.Parent = corps
-	local reflet = texteTitre("Reflet", texte, taille, 33, l)
+	local reflet = texteTitre("Reflet", texte, taille, 33, contenu)
 	local bande = Instance.new("UIGradient")
 	bande.Transparency = BANDE_REFLET
 	bande.Rotation = 20
 	bande.Offset = Vector2.new(-1, 0)
 	bande.Parent = reflet
 	l.Parent = parent
-	return l, bande
+	return l, bande, contenu
 end
 
 -- Une ligne de lettres centrée en haut à `y` dans `parent`
-local function ligne(texte: string, taille: number, y: number, parent: Instance): (Frame, { Frame }, { UIGradient })
+local function ligne(
+	texte: string,
+	taille: number,
+	y: number,
+	parent: Instance
+): (Frame, { Frame }, { UIGradient }, { Frame })
 	local f = Instance.new("Frame")
 	f.Name = "Ligne"
 	f.AnchorPoint = Vector2.new(0.5, 0)
 	f.Position = UDim2.new(0.5, 0, 0, y)
 	f.BackgroundTransparency = 1
 	f.Parent = parent
-	local lettres, reflets = {}, {}
+	local lettres, reflets, contenus = {}, {}, {}
 	local x = 0
 	for debut, fin in utf8.graphemes(texte) do
 		local c = string.sub(texte, debut, fin)
 		if c == " " then
 			x += taille * 0.22
 		else
-			local l, bande = lettre(c, taille, x, f)
+			local l, bande, contenu = lettre(c, taille, x, f)
 			table.insert(lettres, l)
 			table.insert(reflets, bande)
+			table.insert(contenus, contenu)
 			x += l.Size.X.Offset + 1
 		end
 	end
 	f.Size = UDim2.fromOffset(x, taille)
-	return f, lettres, reflets
+	return f, lettres, reflets, contenus
 end
 
 local function etincelle(parent: Instance, x: number, y: number, taille: number, delai: number)
@@ -252,11 +264,11 @@ local function etincelle(parent: Instance, x: number, y: number, taille: number,
 				return
 			end
 			e.Rotation = 0
-			tween(e, 0.25, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(taille, taille) })
-			tween(e, 0.7, Enum.EasingStyle.Linear, { Rotation = 90 })
-			task.wait(0.4)
-			tween(e, 0.3, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(0, 0) })
-			task.wait(0.35)
+			tween(e, 0.16, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(taille, taille) })
+			tween(e, 0.45, Enum.EasingStyle.Linear, { Rotation = 90 })
+			task.wait(0.26)
+			tween(e, 0.2, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(0, 0) })
+			task.wait(0.22)
 		end
 	end)
 end
@@ -277,47 +289,12 @@ local function niveauUp(gui: ScreenGui, echelle: number, texte: string)
 	taille.Parent = e
 	titreEnCours = e
 
-	-- Rayons dorés doux qui tournent derrière le titre
-	local rayons = Instance.new("Frame")
-	rayons.Name = "Rayons"
-	rayons.AnchorPoint = Vector2.new(0.5, 0.5)
-	rayons.Position = UDim2.fromOffset(350, 105)
-	rayons.Size = UDim2.fromOffset(380, 380)
-	rayons.BackgroundTransparency = 1
-	rayons.ZIndex = 30
-	rayons.Parent = e
-	for k = 0, 5 do
-		local r = Instance.new("Frame")
-		r.AnchorPoint = Vector2.new(0.5, 0.5)
-		r.Position = UDim2.fromScale(0.5, 0.5)
-		r.Size = UDim2.new(0, 34, 1, 0)
-		r.Rotation = k * 30
-		r.BackgroundColor3 = Color3.fromRGB(255, 226, 120)
-		r.BorderSizePixel = 0
-		r.ZIndex = 30
-		local g = Instance.new("UIGradient")
-		g.Rotation = 90
-		g.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 1),
-			NumberSequenceKeypoint.new(0.5, 0.55),
-			NumberSequenceKeypoint.new(1, 1),
-		})
-		g.Parent = r
-		r.Parent = rayons
-	end
-	local echelleRayons = Instance.new("UIScale")
-	echelleRayons.Scale = 0.3
-	echelleRayons.Parent = rayons
-
-	local _, lettres, reflets = ligne(Textes.SQUAT_NIVEAU_UP, 76, 18, e)
+	local _, lettres, reflets, contenus = ligne(Textes.SQUAT_NIVEAU_UP, 76, 18, e)
 	local ligneForce, _, refletsForce = ligne(texte, 54, 122, e)
 	for _, bande in refletsForce do
 		table.insert(reflets, bande)
 	end
 	e.Parent = gui
-
-	tween(echelleRayons, 0.5, Enum.EasingStyle.Back, { Scale = 1 })
-	tween(rayons, 3, Enum.EasingStyle.Linear, { Rotation = 90 })
 
 	-- Les lettres tombent une à une et rebondissent
 	for i, l in lettres do
@@ -328,21 +305,44 @@ local function niveauUp(gui: ScreenGui, echelle: number, texte: string)
 		local s = Instance.new("UIScale")
 		s.Scale = 0.3
 		s.Parent = l
-		task.delay((i - 1) * 0.06, function()
+		task.delay((i - 1) * 0.035, function()
 			l.Visible = true
-			tween(l, 0.4, Enum.EasingStyle.Back, { Position = fin, Rotation = 0 })
-			tween(s, 0.4, Enum.EasingStyle.Back, { Scale = 1 })
+			tween(l, 0.26, Enum.EasingStyle.Back, { Position = fin, Rotation = 0 })
+			tween(s, 0.26, Enum.EasingStyle.Back, { Scale = 1 })
 		end)
 	end
 
-	-- « +N FORCE » éclate dessous, et le compteur de force du HUD rebondit
+	-- Une fois posées, les lettres ondulent en vague et « +N FORCE » bat
 	local echelleForce = Instance.new("UIScale")
 	echelleForce.Scale = 0.2
 	echelleForce.Parent = ligneForce
+	local debut = os.clock()
+	local vague
+	vague = RunService.RenderStepped:Connect(function()
+		if not e.Parent then
+			vague:Disconnect()
+			return
+		end
+		local t = os.clock() - debut
+		if t < 0.6 then
+			return
+		end
+		local force = math.min(1, (t - 0.6) / 0.2) -- la vague démarre en douceur
+		for i, c in contenus do
+			local phase = t * 11 - i * 0.7
+			c.Position = UDim2.fromOffset(0, math.sin(phase) * 5 * force)
+			c.Rotation = math.sin(phase + 1.2) * 5 * force
+		end
+		if t > 0.65 then
+			echelleForce.Scale = 1 + math.sin((t - 0.65) * 12) * 0.06
+		end
+	end)
+
+	-- « +N FORCE » éclate dessous, et le compteur de force du HUD rebondit
 	ligneForce.Visible = false
-	task.delay(0.75, function()
+	task.delay(0.42, function()
 		ligneForce.Visible = true
-		tween(echelleForce, 0.35, Enum.EasingStyle.Back, { Scale = 1 })
+		tween(echelleForce, 0.2, Enum.EasingStyle.Back, { Scale = 1 })
 		local hud = player:FindFirstChildOfClass("PlayerGui"):FindFirstChild("HudPrincipal")
 		local compteur = hud and hud:FindFirstChild("Valeurs") and hud.Valeurs:FindFirstChild("Puissance")
 		if compteur then
@@ -357,8 +357,8 @@ local function niveauUp(gui: ScreenGui, echelle: number, texte: string)
 
 	-- Reflet blanc qui balaie chaque lettre, de gauche à droite
 	for i, bande in reflets do
-		task.delay(1 + (i - 1) * 0.05, function()
-			tween(bande, 0.45, Enum.EasingStyle.Linear, { Offset = Vector2.new(1, 0) })
+		task.delay(0.55 + (i - 1) * 0.03, function()
+			tween(bande, 0.3, Enum.EasingStyle.Linear, { Offset = Vector2.new(1, 0) })
 		end)
 	end
 
@@ -366,13 +366,13 @@ local function niveauUp(gui: ScreenGui, echelle: number, texte: string)
 		etincelle(e, p[1], p[2], p[3], p[4])
 	end
 
-	task.delay(2.6, function()
+	task.delay(1.7, function()
 		if titreEnCours ~= e then
 			return
 		end
-		effacer(e, 0.35)
-		tween(taille, 0.35, Enum.EasingStyle.Quad, { Scale = echelle * ECHELLE_TITRE * 1.15 })
-		task.wait(0.36)
+		effacer(e, 0.25)
+		tween(taille, 0.25, Enum.EasingStyle.Quad, { Scale = echelle * ECHELLE_TITRE * 1.15 })
+		task.wait(0.26)
 		e:Destroy()
 		if titreEnCours == e then
 			titreEnCours = nil
