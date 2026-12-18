@@ -21,9 +21,9 @@ return {
 	CAGE_PRIX = "$%s",
 	CAGE_MAX = "MAX",
 	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
-	-- Gains qui montent au-dessus de la tête pendant les squats (HudSquat, demande de Mathieu le 2026-12-18)
-	SQUAT_GAIN_SUEUR = "+%s 💧",
-	SQUAT_GAIN_PUISSANCE = "+%s PUISSANCE",
+	-- Gains partis du joueur pendant les squats (HudSquat, demande de Mathieu le 2026-12-18)
+	SQUAT_GAIN_SUEUR = "+%s", -- à côté de la goutte
+	SQUAT_GAIN_PUISSANCE = "+%s", -- à côté du bras de la force
 	-- Pastille du squat (T-302, contrôleur PastilleSquat)
 	PASTILLE_BOOST = "VITESSE x%s !",
 	PASTILLE_BADGE = "x%s",
