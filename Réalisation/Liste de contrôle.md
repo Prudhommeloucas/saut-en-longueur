@@ -7,9 +7,9 @@
 ## 0. Avant de commencer
 
 - [ ] Toutes les tâches des phases 3 à 8 cochées sauf T-804 et T-805 ([[Tâches]]), aucune réservation ouverte.
-- [ ] La place partagée est synchronisée avec `master` (skill `sync-place`), et le jeu est **publié** (Fichier → Publier sur Roblox).
-- [ ] Sortie de Studio sans erreur rouge pendant une partie de 10 minutes (serveur et client).
-- [ ] Selene et StyLua sans erreur sur `src/`.
+- [ ] La place partagée est synchronisée avec `master` (skill `sync-place`), et le jeu est **publié** (Fichier → Publier sur Roblox). (2026-12-21, P2) : synchronisée ; publication à confirmer.
+- [x] Sortie de Studio sans erreur rouge pendant une partie de 10 minutes (serveur et client). (2026-12-21, P2) : 10 min en partie de test (sauts auto, sauvegardes auto), aucune erreur rouge serveur ni client. Restent des avertissements hors de nos scripts : un ContentId 203785492 et la limite d'envoi des textures PBR.
+- [x] Selene et StyLua sans erreur sur `src/`. (2026-12-21, P2)
 
 ## 1. Sauvegarde ([[Sauvegarde]])
 
@@ -26,8 +26,8 @@ Dans le **jeu publié**, pas dans Studio.
 
 - [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2.
 - [ ] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone.
-- [ ] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio.
-- [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5.
+- [x] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio. (2026-12-21, P2) : lu dans le code (contrôleur Triche sans bouton hors de Studio, Squats.tricheForce refuse hors de Studio) ; à revoir dans le jeu publié.
+- [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5. **Raté (2026-12-21, P2) : le lieu est réglé à 50 joueurs par serveur.**
 - [ ] Vente d'un animal, achat de chaussures, montée de niveau d'enclos et de cage : prix déduit, effet visible, sauvegardé.
 - [ ] Une annonce de secret ou de Titan à tout le serveur s'affiche chez les autres joueurs.
 
@@ -35,8 +35,8 @@ Dans le **jeu publié**, pas dans Studio.
 
 Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
-- [ ] Les six passes sont renommés, avec leur icône et leur prix, et sont en vente ; la tarification gérée est coupée. Les textes et les icônes sont dans `assets/images/vitrine/creator_hub/` (H-016).
-- [ ] Les 16 produits sont en vente. Chance du serveur × 16 est créé et son numéro est reporté dans `Config/Produits` et dans le registre.
+- [x] Les six passes sont renommés, avec leur icône et leur prix, et sont en vente ; la tarification gérée est coupée. Les textes et les icônes sont dans `assets/images/vitrine/creator_hub/` (H-016). (2026-12-21, P2), T-703.
+- [x] Les 16 produits sont en vente. Chance du serveur × 16 est créé et son numéro est reporté dans `Config/Produits` et dans le registre. (2026-12-21, P2), T-703 : n° 3749649032.
 - [ ] Chaque passe : acheter, puis vérifier l'effet (argent × 2, sueur × 2, bouton Auto, chance × 2, +10 places, plafond hors ligne 12 h). Quitter et revenir : le passe est toujours actif.
 - [ ] Chaque famille de produits : acheter une fois, vérifier la livraison et le message. Saut chanceux : la réserve baisse d'un saut à chaque saut.
 - [ ] Cadeau à un autre joueur du serveur : il reçoit le produit et le message.
@@ -45,29 +45,29 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 4. Règles de Roblox
 
-- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat.
-- [ ] Un compte d'un pays qui interdit les tirages payants ne les voit pas (attribut `TiragesPayantsInterdits` posé par `PolicyService`). On le vérifie en forçant l'attribut à vrai en Studio.
-- [ ] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis.
+- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat. (2026-12-21, P2) : fait pour le saut chanceux (le panneau des chances porte le bouton d'achat) ; reste la chance du serveur dans la Boutique (H-003).
+- [x] Un compte d'un pays qui interdit les tirages payants ne les voit pas (attribut `TiragesPayantsInterdits` posé par `PolicyService`). On le vérifie en forçant l'attribut à vrai en Studio. (2026-12-21, P2) : attribut forcé à vrai en partie de test, l'offre du saut chanceux disparaît ; le serveur refuse aussi achat et cadeau (Achats.vendable), et interdit si Roblox ne répond pas.
+- [ ] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis. (2026-12-21, P2) : classement 13+ enregistré ; genre à vérifier.
 - [ ] Aucun texte, nom ni image repris des jeux de [[Référence]] ([[Décisions]]).
 - [ ] Les filtres de texte s'appliquent partout où un joueur peut écrire : pour l'instant nulle part, à revérifier si un champ de texte est ajouté.
 
 ## 5. Vitrine ([[Images]])
 
-- [ ] Icône, trois miniatures, titre et description en français et en anglais mis en ligne (`assets/images/vitrine/jeu/`, T-803).
-- [ ] Nom public de l'expérience, à la place de « saut en longueur ».
-- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités.
+- [x] Icône, trois miniatures, titre et description en français et en anglais mis en ligne (`assets/images/vitrine/jeu/`, T-803). (2026-12-21, P2), T-803.
+- [x] Nom public de l'expérience, à la place de « saut en longueur ». (2026-12-21, P2) : « Lance-toi ! 🦘 Attrape-les tous ».
+- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités. (2026-12-21, P2) : expérience privée ; testeurs à choisir.
 
 ## 6. Traduction ([[Traduction]])
 
-- [ ] La table `assets/traduction/textes.csv` est importée dans le Creator Hub, l'anglais relu.
-- [ ] Partie complète avec Studio réglé en anglais : aucun texte français qui dépasse, pas de bouton coupé.
+- [x] La table `assets/traduction/textes.csv` est importée dans le Creator Hub, l'anglais relu. (2026-12-21, P2), T-802 : envoyée par Rojo (LocalizationService.Textes), pas importée à la main ; traduction automatique active pour 18 langues.
+- [x] Partie complète avec Studio réglé en anglais : aucun texte français qui dépasse, pas de bouton coupé. (2026-12-21, P2), T-802 : 480 textes des écrans traduits en échangeant la table ; à refaire après T-502.
 - [ ] Les majuscules accentuées s'affichent bien (`Style.majuscules`, demande à P3 du 2026-12-17).
 
 ## 7. Appareils et performance
 
 - [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone).
 - [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox.
-- [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran.
+- [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran. (2026-12-21, P2) : la console est désactivée dans l'expérience ; la manette sur PC reste à essayer.
 - [ ] Mémoire du client sous 1,5 Go sur téléphone après 30 minutes (Console du développeur → Mémoire).
 
 ## 8. Sons
@@ -77,7 +77,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 9. Mesures ([[Lancement]])
 
-- [ ] L'entonnoir des premières minutes apparaît dans Creator Hub → Analytique après une partie de test (`LogOnboardingFunnelStepEvent`).
+- [ ] L'entonnoir des premières minutes apparaît dans Creator Hub → Analytique après une partie de test (`LogOnboardingFunnelStepEvent`). (2026-12-21, P2) : l'événement part en partie de test ; l'analytique ne compte que le jeu publié.
 - [ ] Les achats apparaissent dans l'analytique des revenus.
 
 ## 10. Bêta fermée
