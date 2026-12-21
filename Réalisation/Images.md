@@ -40,6 +40,7 @@ T-503 (P2, 2026-12-15) : en 3D brillante dans `assets/images/icones/hud/` et en 
 | | | Faite le 2026-12-17 (T-803) : `assets/images/vitrine/jeu/icone_512.png`, rendue dans Blender (`assets/blender/vitrine.py`) avec le Phénix relevé cube pour cube dans Studio (méthode en tête du script, réutilisable pour tout animal) |
 | Miniatures (3 à 5) | 1920 × 1080 | Le saut au-dessus du couloir ; une révélation rare ; un enclos plein |
 | | | Trois faites le 2026-12-17 (T-803) dans `assets/images/vitrine/jeu/` : captures de parties de test, interface masquée (ScreenGui désactivés côté client), caméra posée par `BindToRenderStep`, vue de Studio agrandie (panneaux fermés, F11) |
+| | | En ligne le 2026-12-21 (T-803) : icône et trois miniatures (page de détails, ordre saut, vol, enclos) sur le Creator Hub, en modération chez Roblox |
 | Logo | Vectoriel | Nom du jeu : Go For It! (en français Lance-toi !) |
 
 ## Règles

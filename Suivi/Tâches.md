@@ -98,7 +98,7 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 
 - [ ] T-801 Premières minutes (plan et code en jeu, P2, 2026-12-15 : neuf étapes, flèches, entonnoir, voir [[Premières minutes]] ; reste : partie à la main avec un compte neuf, bulle habillée après T-502, les trois rappels)
 - [ ] T-802 Traduction
-- [ ] T-803 Vitrine
+- [x] T-803 Vitrine (2026-12-21, P2 ; icône, miniatures et description FR/EN sur le Creator Hub ; miniature de révélation rare possible plus tard)
 - [ ] T-804 Liste de contrôle et bêta
 - [ ] T-805 Ouverture — Humain
 
