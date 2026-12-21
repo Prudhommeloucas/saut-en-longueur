@@ -1,6 +1,6 @@
 -- Produits en Robux (T-702, Conception/Monétisation.md) : achats répétables, livrés par le service Achats dans le
 -- traitement officiel des reçus (reçu noté dans le profil, confirmé à Roblox après une sauvegarde réussie).
--- Numéros Roblox : Registre des produits (anciens produits libres, à renommer et mettre en vente à T-703 ; id = 0 :
+-- Numéros Roblox : Registre des produits (renommés et mis en vente à T-703, 2026-12-21 ; id = 0 :
 -- produit encore à créer, il ne se vend pas). Pour vendre : MarketplaceService:PromptProductPurchase(player, id).
 -- Genres :
 --   sauts   : `sauts` sauts chanceux mis en réserve (profil sautsChanceux) ; le contrôleur SautChanceux les dépense
@@ -57,7 +57,13 @@ Produits.LISTE = {
 		genre = "serveur",
 		multiplicateur = 8,
 	},
-	ChanceServeur16 = { id = 0, nom = "Chance du serveur × 16", prix = 159, genre = "serveur", multiplicateur = 16 },
+	ChanceServeur16 = {
+		id = 3749649032,
+		nom = "Chance du serveur × 16",
+		prix = 159,
+		genre = "serveur",
+		multiplicateur = 16,
+	},
 } :: { [string]: Produit }
 
 -- Saut chanceux : chances de mutation et de taille × SAUT_CHANCEUX pour un saut (avec les chaussures, le passe
