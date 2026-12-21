@@ -124,3 +124,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-018 Zones du couloir de plus en plus grandes (largeur et hauteur, × 4 en zone 20) (2026-12-17, P1)
 - [x] H-019 Trajectoire du saut plus basse (2026-12-17, P1)
 - [x] H-020 Zones du couloir plus longues et moins larges (suite de H-018) (2026-12-17, P1)
+- [ ] H-021 Passe Pièces × 2 renommé Argent × 2 en jeu, comme sur le Creator Hub (assignée : P2 par P2, 2026-12-21)
