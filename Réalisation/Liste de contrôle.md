@@ -27,7 +27,7 @@ Dans le **jeu publié**, pas dans Studio.
 - [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2.
 - [ ] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone.
 - [x] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio. (2026-12-21, P2) : lu dans le code (contrôleur Triche sans bouton hors de Studio, Squats.tricheForce refuse hors de Studio) ; à revoir dans le jeu publié.
-- [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5. **Raté (2026-12-21, P2) : le lieu est réglé à 50 joueurs par serveur.**
+- [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5. Raté puis corrigé (2026-12-21, P2) : le lieu était réglé à 50 joueurs, passé à 5 sur le Creator Hub (Lieux → Accès, vérifié par l'API : serverSize 5). Reste l'essai à cinq dans le jeu publié.
 - [ ] Vente d'un animal, achat de chaussures, montée de niveau d'enclos et de cage : prix déduit, effet visible, sauvegardé.
 - [ ] Une annonce de secret ou de Titan à tout le serveur s'affiche chez les autres joueurs.
 
