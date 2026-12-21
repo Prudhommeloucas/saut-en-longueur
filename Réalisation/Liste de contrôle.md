@@ -55,7 +55,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 - [x] Icône, trois miniatures, titre et description en français et en anglais mis en ligne (`assets/images/vitrine/jeu/`, T-803). (2026-12-21, P2), T-803.
 - [x] Nom public de l'expérience, à la place de « saut en longueur ». (2026-12-21, P2) : « Lance-toi ! 🦘 Attrape-les tous ».
-- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités. (2026-12-21, P2) : expérience privée ; testeurs choisis (D-65), rôle « Testeur » du groupe à créer.
+- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités. (2026-12-21, P2) : expérience privée ; testeurs choisis (D-65) ; le rôle « Testeurs » du groupe existe déjà (n° 931048096, un membre : Paupaulette2007) et n'a que « Tester l'expérience » sur le jeu (vérifié le 2026-12-21). Pour inviter un testeur : l'ajouter au groupe, puis lui donner ce rôle.
 
 ## 6. Traduction ([[Traduction]])
 
@@ -82,6 +82,6 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 10. Bêta fermée
 
-- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours. (2026-12-21, P2) : décidé (D-65) : amis de l'équipe et membres du groupe OGC Studio, rôle « Testeur », retours sur un salon Discord ; rôle, salon et noms restent à faire.
+- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours. (2026-12-21, P2) : décidé (D-65) : amis de l'équipe et membres du groupe OGC Studio, rôle « Testeurs » (déjà prêt), retours sur un salon Discord ; salon et noms restent à faire.
 - [ ] Une à deux semaines ; à la fin : blocages corrigés, équilibrage de la première heure revu, rétention à 1 jour notée.
 - [ ] Une mise à jour prête pour la semaine qui suit l'ouverture publique (T-805).
