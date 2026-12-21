@@ -26,6 +26,6 @@ Enclos *plot*, places *slots*, sac à dos *backpack*, aire de saut *runway*, pui
 
 ## Reste
 
-- **Creator Hub** : activer la traduction automatique pour les autres langues. La table du jeu ne contient que l'anglais.
+- **Creator Hub** (vérifié le 2026-12-21) : langue source français, 18 langues ouvertes, traduction automatique active pour chacune (textes et produits, informations de l'expérience) ; capture automatique des textes et affichage des traductions actifs. Rien à faire ; quota mensuel de traduction automatique : 45 k / 550 k utilisés.
 - Messages d'expulsion (`player:Kick`) : affichés par Roblox, probablement pas traduits.
 - Relecture : le vocabulaire et les noms douteux ont été validés par Loucas (2026-12-17). Les traductions directes (animaux courants, chaussures, cages) n'ont pas été relues ligne à ligne.
