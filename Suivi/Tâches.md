@@ -97,7 +97,7 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 ## Phase 8 — Lancement
 
 - [x] T-801 Premières minutes (plan et code en jeu, P2, 2026-12-15 : neuf étapes, flèches, entonnoir, voir [[Premières minutes]] ; reste : partie à la main avec un compte neuf, bulle habillée après T-502, les trois rappels) (2026-12-21, P2 ; partie à la main avec un compte neuf sur téléphone : à faire avec la liste de contrôle (T-804))
-- [ ] T-802 Traduction
+- [x] T-802 Traduction (2026-12-21, P2 ; traduction automatique des autres langues à activer sur le Creator Hub ; nom complet des animaux demandé à P3)
 - [x] T-803 Vitrine (2026-12-21, P2 ; icône, miniatures et description FR/EN sur le Creator Hub ; miniature de révélation rare possible plus tard)
 - [ ] T-804 Liste de contrôle et bêta
 - [ ] T-805 Ouverture — Humain

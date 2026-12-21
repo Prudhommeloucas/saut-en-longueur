@@ -4,22 +4,28 @@ Jeu en français et en anglais dès la sortie ([[Vision]]), traduction automatiq
 
 ## Le tableau
 
-`assets/traduction/textes.csv`, au format d'import d'une table de localisation de Roblox (`Key, Source, Context, Example, en`), langue source : **français**. 526 lignes (relevé du 2026-12-17) :
+`assets/traduction/textes.csv`, au format d'une table de localisation de Roblox (`Key, Source, Context, Example, en`), langue source : **français**. 887 lignes au 2026-12-21. Rojo l'envoie dans la place comme `LocalizationService.Textes` (`default.project.json`) : le modifier, c'est modifier la traduction du jeu.
 
 - **Textes de `Config/Textes`** (avec une clé, la même que dans le code). Les `%s` et `%d` y deviennent `{1}`, `{2}`… (format de `Translator:FormatByKey`). Les textes faits seulement de chiffres et de signes (`%d / %d`, `$%s`, `MAX`, `???`, `x%s`, `%d min`…) n'y sont pas : ils restent tels quels dans toutes les langues.
 - **Noms** (sans clé, reconnus par leur texte) : 180 animaux et secrets, 20 zones, 60 chaussures, 60 cages, 26 enclos, 7 mutations, 6 tailles, 7 raretés, passes et leurs descriptions, produits, sections de la boutique, nom du jeu (D-16).
 - **Textes écrits en dur** dans les plans d'écrans et les contrôleurs (« ANNONCE DU SERVEUR », « PASSER », « SUPER ! »…), colonne Context « écrit en dur ». Les textes d'exemple des plans, remplacés par le code (« DÉSERT 2 », « Loucas a attrapé… »), n'y sont pas.
-- **Noms à venir de T-410** (P1) : les douze animaux des zones 12 à 20 qui seront renommés à leur pose ont leurs deux noms, l'actuel et le futur (Context « devient… » et « nom à venir »). Retirer les anciens une fois la migration v4 faite.
+- **Formes en majuscules** (2026-12-21) : les écrans écrivent beaucoup de noms en capitales (« BASKETS », « PHÉNIX », « DÉSERT », « FLAMME × 5 », « PLAINE 1 »). Chaque nom a sa ligne en majuscules accentuées (`Style.majuscules`), et aussi avec les accents laissés en minuscules quand le code utilise `string.upper` (« DéSERT ») ou un identifiant (« DORE »).
+- Les anciens noms des animaux renommés par T-410 (migration v4) ont été retirés le 2026-12-21.
 
 ## Vocabulaire choisi
 
 Enclos *plot*, places *slots*, sac à dos *backpack*, aire de saut *runway*, puissance *Power*, sueur *sweat* ([[Entraînement]]), cage *rack*, disques *plates*, saut chanceux *Lucky Jump*, chance du serveur *Server Luck*, marchand *merchant*, porter / portée *EQUIP* / *EQUIPPED*, récupérer *CLAIM*, gardé (sous cadenas) *LOCKED*. Choix de Loucas à la relecture du 2026-12-17 : *plot* (plutôt que *pen*), *runway*, *Power*, *rack*, *Wedding Cake Golem*, *Candyland*, *Royal Golden Eagle*. Raretés : Common, Uncommon, Rare, Epic, Legendary, Mythic, Secret. Mutations : Golden, Crystal, Emerald, Flame, Lightning, Diamond, Galaxy. Tailles : Big, Huge, Giant, Colossal, Titan. Abréviations des nombres inchangées (D-30).
 
-## À faire au branchement (après T-801)
+## Comment le jeu traduit (branché le 2026-12-21)
 
-- Dans Studio : langue source du jeu en français, import du CSV dans la table de localisation du jeu (Creator Hub), traduction automatique activée pour les autres langues.
-- Code : `Config/Textes` lu par un traducteur (`LocalizationService:GetTranslatorForPlayerAsync`, `FormatByKey`) plutôt que `string.format` ; le serveur envoie des clés et des valeurs, pas des phrases (messages `Notif`, annonces). Les noms passent par le même traducteur.
-- **Ordre des mots** : « Cerf Galaxie Titan » (annonce, révélation, cartes) se dit « Titan Galaxy Deer » en anglais ; l'assemblage du nom de l'animal doit suivre la langue.
-- Les écrans de P3 : vérifier que les textes écrits en dur sont bien remplacés (traduction automatique des `TextLabel` ou clé dans le plan).
-- Nom du passe des revenus : **Argent × 2** partout (D-61) ; `Config/Passes` changé en local, part avec le prochain envoi de code.
-- Relecture : vocabulaire et noms douteux validés par Loucas (2026-12-17) ; les traductions directes (animaux courants, chaussures, cages) n'ont pas été relues ligne à ligne. T-802 close après le branchement.
+- **Sans code** : Roblox traduit tout `TextLabel` ou `TextButton` (AutoLocalize, actif par défaut) dont le texte correspond à une ligne. Une ligne à paramètres reconnaît aussi les textes formés par `string.format` : « Il te manque $1,2K pour Baskets » devient « You need $1,2K more for Sneakers ». Le code n'a donc pas changé : `Config/Textes` et les messages du serveur restent en français, et la traduction se fait à l'affichage, chez le joueur.
+- **`{n:translate}`** : un paramètre qui est un nom (chaussure, cage, enclos, zone, animal, passe) est traduit lui aussi s'il a sa ligne dans le tableau. Un nom en plusieurs morceaux (« Cerf Galaxie Titan ») ne l'est pas. Un paramètre qui est lui-même une phrase à paramètres ne l'est pas non plus : « Merci ! +3 sauts chanceux » donne « Thanks! +3 sauts chanceux ».
+- **Nom complet d'un animal** : `Util/Traduction.nomAnimal(espece, mutation, taille)` traduit chaque mot et le place dans l'ordre de la langue (« Titan Galaxy Deer »). À utiliser dans l'annonce de capture et la révélation : demande faite à P3, qui réserve ces écrans.
+- **Ajouter un texte** : toute phrase nouvelle d'un écran ou de `Config/Textes` s'ajoute au tableau (source française et anglais), sinon elle reste en français. Les textes identiques dans les deux langues (MAX, INDEX, JUNGLE) n'ont pas besoin de ligne.
+- **Essayer** : dans sa copie, mettre les valeurs `en` dans la colonne `fr` d'une table de test, cloner les écrans, puis lire `LocalizedText`. La langue forcée de Studio (`ForcePlayModeRobloxLocaleId`) n'a pas marché. Essai du 2026-12-21 : 480 textes des écrans traduits ; il ne reste que ceux qui s'écrivent pareil dans les deux langues.
+
+## Reste
+
+- **Creator Hub** : activer la traduction automatique pour les autres langues. La table du jeu ne contient que l'anglais.
+- Messages d'expulsion (`player:Kick`) : affichés par Roblox, probablement pas traduits.
+- Relecture : le vocabulaire et les noms douteux ont été validés par Loucas (2026-12-17). Les traductions directes (animaux courants, chaussures, cages) n'ont pas été relues ligne à ligne.

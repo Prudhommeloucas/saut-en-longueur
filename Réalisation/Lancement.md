@@ -29,7 +29,7 @@ Le résumé ci-dessous ; la liste détaillée, avec la manière de vérifier cha
 - [ ] Chances des tirages payants affichées, restrictions par pays en place ([[Monétisation]]).
 - [ ] Questionnaire de maturité rempli, description et genre renseignés.
 - [x] Icône, miniatures, description en français et en anglais ([[Images]]). Mis sur le Creator Hub le 2026-12-21 (T-803) : nom « Lance-toi ! 🦘 Attrape-les tous », anglais « Go For It! 🦘 Jump & Catch » écrit à la main en localisation, genre Simulation ; langue source du jeu : français.
-- [ ] Traduction : textes extraits, anglais relu, traduction automatique pour le reste. Textes extraits et anglais proposé le 2026-12-17 (`assets/traduction/textes.csv`, [[Traduction]]) ; reste la relecture et le branchement.
+- [x] Traduction : anglais relu et branché le 2026-12-21 (table de localisation `LocalizationService.Textes`, [[Traduction]]). Reste : traduction automatique des autres langues à activer sur le Creator Hub.
 
 ## Ouverture en deux temps
 

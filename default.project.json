@@ -18,6 +18,14 @@
           "$path": "src/client"
         }
       }
+    },
+    "LocalizationService": {
+      "Textes": {
+        "$path": "assets/traduction/textes.csv",
+        "$properties": {
+          "SourceLocaleId": "fr-fr"
+        }
+      }
     }
   }
 }

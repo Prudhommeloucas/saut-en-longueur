@@ -33,6 +33,8 @@ ServerStorage
 StarterGui           un ScreenGui par écran
 SoundService
   Musique, Ambiance, Effets, Interface   (SoundGroup)
+LocalizationService
+  Textes             table de localisation (LocalizationTable), envoyée par Rojo depuis assets/traduction/textes.csv ([[Traduction]])
 ```
 
 Le groupe `Ambiance` est créé chez le joueur par le contrôleur `Ambiance` s'il manque. Le groupe `Musique` est créé de même par le contrôleur `Musique`, qui y range la boucle `MusiqueSpawn` ; la révélation le baisse pour les grands animaux. Le contrôleur y range une boucle par couche de biome (`Ambiance<Biome><n>`). Le biome joué est celui de la `SousZone` sous le joueur, vue de dessus (attribut `Biome` du dossier `ZoneN`).
