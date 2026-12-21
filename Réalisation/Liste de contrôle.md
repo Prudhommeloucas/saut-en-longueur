@@ -47,7 +47,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 - [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat. (2026-12-21, P2) : fait pour le saut chanceux (le panneau des chances porte le bouton d'achat) ; reste la chance du serveur dans la Boutique (H-003).
 - [x] Un compte d'un pays qui interdit les tirages payants ne les voit pas (attribut `TiragesPayantsInterdits` posé par `PolicyService`). On le vérifie en forçant l'attribut à vrai en Studio. (2026-12-21, P2) : attribut forcé à vrai en partie de test, l'offre du saut chanceux disparaît ; le serveur refuse aussi achat et cadeau (Achats.vendable), et interdit si Roblox ne répond pas.
-- [ ] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis. (2026-12-21, P2) : classement 13+ enregistré ; genre à vérifier.
+- [x] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis. (2026-12-21, P2) : le 13+ venait d'un questionnaire jamais rempli. Envoyé (Classification du contenu) : Roblox « Minimum », achats avec hasard déclarés (PolicyService suivi), aperçu IARC PEGI 3 / ESRB Tous publics, IARC en attente. Genre Simulation ; sous-genre bloqué par Roblox jusqu'au 2027-01-20, prévu « Simulateur incrémental » (D-65).
 - [ ] Aucun texte, nom ni image repris des jeux de [[Référence]] ([[Décisions]]).
 - [ ] Les filtres de texte s'appliquent partout où un joueur peut écrire : pour l'instant nulle part, à revérifier si un champ de texte est ajouté.
 
@@ -55,7 +55,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 - [x] Icône, trois miniatures, titre et description en français et en anglais mis en ligne (`assets/images/vitrine/jeu/`, T-803). (2026-12-21, P2), T-803.
 - [x] Nom public de l'expérience, à la place de « saut en longueur ». (2026-12-21, P2) : « Lance-toi ! 🦘 Attrape-les tous ».
-- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités. (2026-12-21, P2) : expérience privée ; testeurs à choisir.
+- [ ] Accès public prévu, mais encore privé pendant la bêta ; la bêta passe par un rôle du groupe ou des amis invités. (2026-12-21, P2) : expérience privée ; testeurs choisis (D-65), rôle « Testeur » du groupe à créer.
 
 ## 6. Traduction ([[Traduction]])
 
@@ -82,6 +82,6 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 10. Bêta fermée
 
-- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours.
+- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours. (2026-12-21, P2) : décidé (D-65) : amis de l'équipe et membres du groupe OGC Studio, rôle « Testeur », retours sur un salon Discord ; rôle, salon et noms restent à faire.
 - [ ] Une à deux semaines ; à la fin : blocages corrigés, équilibrage de la première heure revu, rétention à 1 jour notée.
 - [ ] Une mise à jour prête pour la semaine qui suit l'ouverture publique (T-805).

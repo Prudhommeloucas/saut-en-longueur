@@ -27,7 +27,7 @@ Le résumé ci-dessous ; la liste détaillée, avec la manière de vérifier cha
 - [ ] Performance : plus de 30 images par seconde sur un téléphone moyen, enclos pleins, cinq joueurs.
 - [ ] Tous les achats testés en mode test de Roblox.
 - [ ] Chances des tirages payants affichées, restrictions par pays en place ([[Monétisation]]).
-- [ ] Questionnaire de maturité rempli, description et genre renseignés.
+- [x] Questionnaire de maturité rempli, description et genre renseignés (2026-12-21, P2 : classement Roblox Minimum, genre Simulation ; sous-genre « Simulateur incrémental » à mettre après le 2027-01-20, D-65).
 - [x] Icône, miniatures, description en français et en anglais ([[Images]]). Mis sur le Creator Hub le 2026-12-21 (T-803) : nom « Lance-toi ! 🦘 Attrape-les tous », anglais « Go For It! 🦘 Jump & Catch » écrit à la main en localisation, genre Simulation ; langue source du jeu : français.
 - [x] Traduction : anglais relu et branché le 2026-12-21 (table de localisation `LocalizationService.Textes`, [[Traduction]]). Traduction automatique déjà active sur le Creator Hub pour 18 langues (vérifié le 2026-12-21).
 
