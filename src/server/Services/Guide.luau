@@ -6,6 +6,8 @@
 --   - Il pose sur le joueur EtapeGuide (l'étape en cours, Guide.FIN au moment où le guide se termine, absent sinon)
 --     et GuidePret (vrai quand la consigne de l'étape est à montrer : de quoi payer l'achat demandé, sur la machine…).
 --   - Chaque étape franchie est envoyée à l'entonnoir d'AnalyticsService (« entonnoir des premières minutes »).
+--   - Rappels (Config/Guide.RAPPELS) : une fois chacun par profil (rappels), attribut RappelGuide (clé) et RappelDetail
+--     (nom de la mutation) posés pendant la durée du rappel.
 --   - Aucune étape ne donne rien : rien à tricher.
 local AnalyticsService = game:GetService("AnalyticsService")
 local Players = game:GetService("Players")
@@ -16,6 +18,7 @@ local Config = require(Shared:WaitForChild("Config"):WaitForChild("Guide"))
 local SquatConfig = require(Shared:WaitForChild("Config"):WaitForChild("Squat"))
 local ChaussuresConfig = require(Shared:WaitForChild("Config"):WaitForChild("Chaussures"))
 local EnclosConfig = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
+local MutationsConfig = require(Shared:WaitForChild("Config"):WaitForChild("Mutations"))
 local Donnees = require(script.Parent.Donnees)
 
 local Guide = {}
@@ -105,9 +108,69 @@ local function entonnoir(player: Player, e: number)
 	end)
 end
 
+-- Le rappel cle est-il à montrer maintenant ? (renvoie aussi le détail du texte : nom de la mutation)
+local function rappelDu(player: Player, d: any, cle: string): (boolean, string?)
+	if cle == "MUTE" then
+		for _, a in d.animaux do
+			if a.mutation then
+				for _, m in MutationsConfig.LISTE do
+					if m.id == a.mutation then
+						return true, m.nom
+					end
+				end
+				return true, a.mutation
+			end
+		end
+	elseif cle == "PLEIN" then
+		local places = nombre(player, "PlacesEnclos")
+		if places <= 0 or nombre(player, "AnimauxEnclos") < places then
+			return false
+		end
+		for _, a in d.animaux do
+			if not a.dansEnclos then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local ORDRE_RAPPELS = { "MUTE", "PLEIN" }
+
+-- Un rappel à la fois, une seule fois par profil, jamais pendant un saut ni sa révélation
+local function rappels(player: Player, d: any)
+	if d.guide < Config.RAPPELS_DES or player:GetAttribute("RappelGuide") ~= nil then
+		return
+	end
+	if player:GetAttribute("EnSaut") == true then
+		return
+	end
+	for _, cle in ORDRE_RAPPELS do
+		if not d.rappels[cle] then
+			local montrer, detail = rappelDu(player, d, cle)
+			if montrer then
+				d.rappels[cle] = true
+				player:SetAttribute("RappelDetail", detail)
+				player:SetAttribute("RappelGuide", cle)
+				task.delay(Config.RAPPELS[cle].duree, function()
+					if player.Parent and player:GetAttribute("RappelGuide") == cle then
+						player:SetAttribute("RappelGuide", nil)
+						player:SetAttribute("RappelDetail", nil)
+					end
+				end)
+				return
+			end
+		end
+	end
+end
+
 local function suivre(player: Player)
 	local d = Donnees.donnees(player)
-	if not d or d.guide >= Config.FIN then
+	if not d then
+		return
+	end
+	rappels(player, d)
+	if d.guide >= Config.FIN then
 		return
 	end
 	local avant = d.guide
@@ -143,6 +206,12 @@ function Guide.demarrer()
 		end
 		if d.guide == 0 then
 			d.guide = if dejaJoue(d) then Config.FIN else 1
+			if d.guide >= Config.FIN then
+				-- ancien joueur : pas de rappel non plus (il connaît déjà les mutations et le marchand)
+				for cle in Config.RAPPELS do
+					d.rappels[cle] = true
+				end
+			end
 		end
 		if d.guide < Config.FIN then
 			player:SetAttribute("EtapeGuide", d.guide)

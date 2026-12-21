@@ -27,8 +27,8 @@ Ensuite, plus de flèche : la boucle est comprise. Le rythme de [[Progression]] 
 
 Après le guide, trois **rappels** d'une ligne seulement, une fois chacun, sans flèche :
 
-- premier animal muté (`DEBUT[3]`, doré) : « Un animal DORÉ ! Il rapporte bien plus. » ;
-- sac à dos plein pour la première fois : « Sac plein : vends les animaux faibles au marchand ! », avec la flèche vers `StandVente` (seule exception) ;
+- premier animal muté (`DEBUT[3]`, doré) : « Un animal DORÉ ! Il rapporte bien plus que les autres. » ;
+- enclos plein avec un animal au moins dans le sac à dos (le sac n'a pas de limite, il n'est jamais « plein ») : « Enclos plein : vends tes animaux faibles au marchand ! », avec la flèche vers `StandVente` (seule exception) ;
 - première nouvelle zone : rien de plus que la bannière du vol, l'index s'en charge ([[Animaux]]).
 
 ## Forme
@@ -43,8 +43,9 @@ Après le guide, trois **rappels** d'une ligne seulement, une fois chacun, sans 
 - **Profil** : `guide` (0 pas commencé, 1 à 9 étape en cours, 10 fini). Au chargement, un profil à 0 qui a déjà joué (captures, animaux, squats, cage ou paire) passe à 10 : les anciens joueurs ne voient rien. Pas de migration (une clé ajoutée suffit).
 - **Service `Guide`** (serveur) : toutes les 0,5 s, il passe les étapes faites (plusieurs d'un coup si le joueur a pris de l'avance) d'après le profil et les attributs (`EnSaut`, `AnimauxEnclos`, `SurMachine` posé par `Squats`, `SeriePastille`, `NiveauEnclos`) ; il pose `EtapeGuide` et `GuidePret` (étapes 7 à 9 : vrai seulement quand le joueur a de quoi payer). L'étape 6 (pastille) passe aussi si le joueur descend de la machine ou y reste 15 s. Chaque étape franchie part à l'entonnoir d'AnalyticsService (`LogOnboardingFunnelStepEvent`, nom = clé de l'étape).
 - **Contrôleur `Guide`** (client, écran « Guide » construit par code, pas dans les écrans de P3) : bulle en haut au centre, « ✓ » vert et son `JaugeParfait` à chaque étape, « Bravo » et son `Niveau` à la fin ; chevrons jaunes animés (Beam, texture `guide_chevron`) des pieds du joueur à la cible, effacés à moins de 10 studs ; grosse flèche « ▼ » qui rebondit au-dessus de la cible (BillboardGui). Rien pendant un saut (le jeu cache alors tous les écrans) ni quand un menu est ouvert (`Interface.menuOuvert`).
-- Réglages dans `Config/Guide`, textes `GUIDE_*` dans `Config/Textes`.
-- **Essai** (copie de P2, mode fictif) : étapes 1 à 5 en jouant, 5 à 10 avec un profil commencé à l'étape 5 et de l'argent donné ; entonnoir reçu, aucune erreur. **Reste** : une partie jouée à la main avec un compte neuf pour le ressenti ; habiller la bulle avec les icônes quand les écrans de P3 seront finis ; les trois rappels (animal doré, sac plein, nouvelle zone) ne sont pas faits ; pendant le squat, la bulle chevauche un peu le panneau de la cage (caméra fixe).
+- Réglages dans `Config/Guide`, textes `GUIDE_*` et `RAPPEL_*` dans `Config/Textes`.
+- **2026-12-17** : bulle au style des écrans (module `Style`, D-57) : bleu nuit à liseré d'or pour une consigne, verte avec la coche et « Bien joué ! » pour une étape finie, dorée pour un rappel ; icône du HUD à gauche du texte (`icone` de chaque étape). Elle glisse sous le bandeau d'`AnnonceCapture` tant qu'il est affiché (`BULLE_ECART_ANNONCE`). Rappels `MUTE` et `PLEIN` codés : une fois par profil (clé `rappels`), dès l'étape 4, jamais pendant un saut, attribut `RappelGuide` posé 6 ou 12 s, son de notification ; un ancien profil les a d'office comme vus. Pas de rappel pour la nouvelle zone (choix de la conception).
+- **Essai** (copie de P2, mode fictif) : 2026-12-15, étapes 1 à 5 en jouant, 5 à 10 avec un profil commencé à l’étape 5. 2026-12-21, copie refaite en v4, partie jouée par le joueur automatique de T-308 sur un profil neuf : étapes 1 à 4 puis 5 à 9 d’un coup (il avait déjà acheté cage, paire et enclos avant son 2e saut), « Bravo » ; rappel MUTE (Flamme, 6 s), rappel PLEIN (bulle dorée, chevrons vers le marchand) ; aucune erreur de script. La bulle descend aussi sous les bandeaux de `Notifications` (elle était couverte par « Achetée et portée… »). **Reste** : une partie à la main avec un compte neuf, sur téléphone ([[Liste de contrôle]], T-804) ; pendant le squat, la bulle chevauche un peu le panneau de la cage.
 
 ## À décider en équipe
 

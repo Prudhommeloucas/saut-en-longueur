@@ -139,4 +139,7 @@ return {
 	GUIDE_CHAUSSURES = "De meilleures chaussures = des animaux plus rares !",
 	GUIDE_ENCLOS = "Agrandis ton enclos pour garder plus d'animaux !",
 	GUIDE_BRAVO = "Bravo ! Saute toujours plus loin !",
+	GUIDE_VALIDEE = "Bien joué !",
+	RAPPEL_MUTE = "Un animal %s ! Il rapporte bien plus que les autres.",
+	RAPPEL_PLEIN = "Enclos plein : vends tes animaux faibles au marchand !",
 }

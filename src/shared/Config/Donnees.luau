@@ -49,6 +49,8 @@ Donnees.MODELE = {
 	-- T-801 : étape des premières minutes guidées (Config/Guide) : 0 pas commencé, 1 à 9 en cours, Guide.FIN fini.
 	-- Un ancien profil (animaux, captures ou squats déjà faits) passe à Guide.FIN au chargement (service Guide).
 	guide = 0,
+	-- T-801 : rappels déjà montrés (rappels[cle] = true, Config/Guide.RAPPELS)
+	rappels = {},
 }
 
 return Donnees

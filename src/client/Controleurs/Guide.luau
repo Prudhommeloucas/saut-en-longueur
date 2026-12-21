@@ -1,7 +1,9 @@
 -- Guide (T-801) : premières minutes guidées, côté joueur. Voir Conception/Premières minutes.md et Config/Guide.
 --   - Lit EtapeGuide et GuidePret, posés par le service Guide. Rien n'est montré aux autres joueurs.
---   - Bulle de consigne en haut au centre (écran « Guide », construit ici) ; « ✓ » vert et son à chaque étape finie,
---     « Bravo » à la fin.
+--   - Bulle de consigne en haut au centre (écran « Guide », construit ici au style des écrans, Style) : icône de
+--     l'étape et texte ; « Bien joué ! » en vert et son à chaque étape finie, « Bravo » à la fin. Elle glisse sous le
+--     bandeau d'AnnonceCapture tant qu'il est affiché.
+--   - Rappels (RappelGuide, posé par le service) : bulle dorée à la place de la consigne, son de notification.
 --   - Chevrons jaunes animés des pieds du joueur jusqu'à la cible (Beam), et grosse flèche qui rebondit au-dessus
 --     d'elle (BillboardGui). Rien pendant un saut.
 local CollectionService = game:GetService("CollectionService")
@@ -15,6 +17,7 @@ local Config = require(Shared:WaitForChild("Config"):WaitForChild("Guide"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 
@@ -22,8 +25,20 @@ local Guide = {}
 
 local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
 
+-- Habits de la bulle : dégradé du fond et couleur du liseré
+local HABITS = {
+	consigne = { fond = { Style.NUIT_HAUT, Style.NUIT_BAS }, lisere = Style.OR },
+	validee = { fond = Style.COULEURS.vert, lisere = Style.BLANC },
+	rappel = { fond = Style.COULEURS.or_, lisere = Style.BLANC },
+}
+
+local ecran: ScreenGui
 local bulle: Frame
 local texte: TextLabel
+local icone: ImageLabel
+local trait: UIStroke -- liseré
+local habitActuel: string? = nil
+local hautActuel = Config.BULLE_HAUT
 local repere: Part -- point invisible au sol de la cible : bout des chevrons et pied de la grosse flèche
 local fleche: BillboardGui
 local depart: Attachment? -- aux pieds du personnage
@@ -93,6 +108,9 @@ local function cible(nom: string): (Vector3?, number)
 				return dessus(stand:FindFirstChild("Emprise") or stand), Config.FLECHE_HAUTEUR + 4
 			end
 		end
+	elseif nom == "Vente" then
+		local stand = CollectionService:GetTagged("StandVente")[1]
+		return dessus(stand and (stand:FindFirstChild("Emprise") or stand)), Config.FLECHE_HAUTEUR + 6
 	elseif nom == "Agrandir" then
 		local m = monEnclos()
 		local panneau = m and m:FindFirstChild("PanneauAgrandir")
@@ -107,49 +125,70 @@ end
 
 ---------------------------------------------------------------- Construction
 
+-- Bulle au style des écrans (Style, D-57) : fond en dégradé, contour sombre, liseré, reflet, icône et texte épais
 local function construireBulle()
-	local ecran = Instance.new("ScreenGui")
-	ecran.Name = "Guide"
-	ecran.ResetOnSpawn = false
-	ecran.DisplayOrder = 15
-	ecran.IgnoreGuiInset = false
-	ecran.Parent = player:WaitForChild("PlayerGui")
+	ecran = Style.nouveau("ScreenGui", {
+		Name = "Guide",
+		ResetOnSpawn = false,
+		DisplayOrder = 15,
+		IgnoreGuiInset = false, -- comme AnnonceCapture : mêmes coordonnées pour passer sous son bandeau
+	}, player:WaitForChild("PlayerGui"))
 
-	bulle = Instance.new("Frame")
-	bulle.Name = "Bulle"
-	bulle.AnchorPoint = Vector2.new(0.5, 0)
-	bulle.Position = UDim2.new(0.5, 0, 0, Config.BULLE_HAUT)
-	bulle.AutomaticSize = Enum.AutomaticSize.XY
-	bulle.BackgroundColor3 = Config.BULLE_FOND
-	bulle.Visible = false
-	bulle.Parent = ecran
-	local coin = Instance.new("UICorner")
-	coin.CornerRadius = UDim.new(0, 14)
-	coin.Parent = bulle
-	local bord = Instance.new("UIStroke")
-	bord.Thickness = 3
-	bord.Color = Config.CONTOUR
-	bord.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	bord.Parent = bulle
-	local marge = Instance.new("UIPadding")
-	marge.PaddingTop = UDim.new(0, 8)
-	marge.PaddingBottom = UDim.new(0, 8)
-	marge.PaddingLeft = UDim.new(0, 18)
-	marge.PaddingRight = UDim.new(0, 18)
-	marge.Parent = bulle
-	local echelle = Instance.new("UIScale")
-	echelle.Parent = bulle
+	bulle = Style.nouveau("Frame", {
+		Name = "Bulle",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, Config.BULLE_HAUT),
+		AutomaticSize = Enum.AutomaticSize.XY,
+		Visible = false,
+	}, ecran)
+	Style.coins(bulle, 16)
+	Style.contour(bulle, Style.ENCRE, 3)
+	Style.degrade(bulle, { Style.NUIT_HAUT, Style.NUIT_BAS })
+	local lisere = Style.nouveau("Frame", {
+		Name = "Lisere",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.new(1, -4, 1, -4),
+		BackgroundTransparency = 1,
+		ZIndex = 4,
+	}, bulle)
+	Style.coins(lisere, 14)
+	trait = Style.nouveau("UIStroke", { Color = Style.OR, Thickness = 2 }, lisere)
+	Style.reflet(bulle, 0.35, 0.45)
+	local echelle = Style.nouveau("UIScale", { Name = "Echelle" }, bulle)
 	Interface.suivreEchelle(echelle)
 
-	texte = Instance.new("TextLabel")
-	texte.BackgroundTransparency = 1
-	texte.AutomaticSize = Enum.AutomaticSize.XY
-	texte.FontFace = POLICE
-	texte.TextSize = 24
-	texte.TextColor3 = Color3.new(1, 1, 1)
-	texte.TextStrokeTransparency = 0
-	texte.TextStrokeColor3 = Config.CONTOUR
-	texte.Parent = bulle
+	local contenu = Style.nouveau("Frame", {
+		Name = "Contenu",
+		AutomaticSize = Enum.AutomaticSize.XY,
+		BackgroundTransparency = 1,
+		ZIndex = 3,
+	}, bulle)
+	Style.nouveau("UIPadding", {
+		PaddingTop = UDim.new(0, 6),
+		PaddingBottom = UDim.new(0, 6),
+		PaddingLeft = UDim.new(0, 10),
+		PaddingRight = UDim.new(0, 20),
+	}, contenu)
+	Style.nouveau("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+		Padding = UDim.new(0, 8),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, contenu)
+	icone = Style.nouveau("ImageLabel", {
+		Name = "Icone",
+		LayoutOrder = 1,
+		Size = UDim2.fromOffset(Config.ICONE_TAILLE, Config.ICONE_TAILLE),
+		BackgroundTransparency = 1,
+		ScaleType = Enum.ScaleType.Fit,
+		ZIndex = 3,
+	}, contenu)
+	texte = Style.texte("Texte", Style.BLANC, 24, {
+		LayoutOrder = 2,
+		AutomaticSize = Enum.AutomaticSize.XY,
+		Size = UDim2.fromOffset(0, Config.ICONE_TAILLE),
+	}, contenu)
 end
 
 local function construireFleches()
@@ -220,14 +259,76 @@ end
 
 ---------------------------------------------------------------- Affichage
 
-local function montrerTexte(t: string, fond: Color3)
+local function montrerTexte(t: string, habit: string, image: string?)
 	local nouveau = not bulle.Visible or texte.Text ~= t
 	texte.Text = t
-	bulle.BackgroundColor3 = fond
+	if habit ~= habitActuel then
+		habitActuel = habit
+		Style.degrade(bulle, HABITS[habit].fond)
+		trait.Color = HABITS[habit].lisere
+	end
+	icone.Image = image or ""
+	icone.Visible = image ~= nil
 	bulle.Visible = true
 	if nouveau then
 		Interface.rebond(bulle, 1.1)
 	end
+end
+
+-- Bas (px, dans le repère de son écran) du bandeau le plus bas de l'écran nom, 0 s'il n'y en a pas d'affiché :
+-- dossier : où chercher (l'écran, ou un cadre de l'écran) ; bandeau : nom des bandeaux
+local function basDesBandeaux(nom: string, dossier: string?, bandeau: string): number
+	local autre = player.PlayerGui:FindFirstChild(nom)
+	if not (autre and autre:IsA("ScreenGui")) then
+		return 0
+	end
+	local parent = if dossier then autre:FindFirstChild(dossier) else autre
+	local bas = 0
+	for _, b in if parent then parent:GetChildren() else {} do
+		if b.Name == bandeau and b:IsA("GuiObject") and b.Visible then
+			bas = math.max(bas, b.AbsolutePosition.Y + b.AbsoluteSize.Y - autre.AbsolutePosition.Y)
+		end
+	end
+	return bas
+end
+
+-- Haut de la bulle : sous le bandeau d'AnnonceCapture et sous les bandeaux de Notifications quand ils sont affichés,
+-- sinon à sa place ; elle y glisse
+local function placerBulle(dt: number)
+	local haut = Config.BULLE_HAUT
+	local bas =
+		math.max(basDesBandeaux("AnnonceCapture", nil, "Bandeau"), basDesBandeaux("Notifications", "Liste", "Notif"))
+	if bas > 0 then
+		haut = math.max(haut, bas + Config.BULLE_ECART_ANNONCE)
+	end
+	hautActuel += (haut - hautActuel) * (1 - math.exp(-dt * Config.BULLE_GLISSE))
+	bulle.Position = UDim2.new(0.5, 0, 0, math.floor(hautActuel + 0.5))
+end
+
+local function cacherFleches()
+	chevrons.Enabled = false
+	fleche.Enabled = false
+end
+
+-- Pointe les flèches sur la cible nommée (Guide.ETAPES[].cible, Guide.RAPPELS[].cible) ; nil : pas de flèche
+local function pointer(nom: string?, maintenant: number)
+	local point: Vector3?, haut = nil, 0
+	if nom then
+		point, haut = cible(nom)
+	end
+	if not point then
+		cacherFleches()
+		return
+	end
+	repere.Position = point
+	local rebond = math.abs(math.sin(maintenant * math.pi / Config.FLECHE_PERIODE)) * Config.FLECHE_REBOND
+	fleche.StudsOffsetWorldSpace = Vector3.new(0, haut + rebond, 0)
+	fleche.Enabled = true
+	local hrp = depart and depart.Parent :: BasePart?
+	local loin = hrp ~= nil
+		and (Vector3.new(hrp.Position.X, 0, hrp.Position.Z) - Vector3.new(point.X, 0, point.Z)).Magnitude
+			> Config.CHEVRONS_PRES
+	chevrons.Enabled = loin
 end
 
 local function consigne(etape: number): string
@@ -241,9 +342,13 @@ local function consigne(etape: number): string
 	return Textes["GUIDE_" .. e.cle] or ""
 end
 
-local function cacherFleches()
-	chevrons.Enabled = false
-	fleche.Enabled = false
+local function texteRappel(cle: string): string
+	local t = Textes["RAPPEL_" .. cle] or ""
+	if cle == "MUTE" then
+		local detail = player:GetAttribute("RappelDetail")
+		return string.format(t, Style.majuscules(if type(detail) == "string" then detail else ""))
+	end
+	return t
 end
 
 local function changementEtape()
@@ -264,49 +369,46 @@ local function changementEtape()
 	derniereEtape = etape
 end
 
-local function image()
+local function image(dt: number)
 	local maintenant = os.clock()
+	placerBulle(dt)
+	local enSaut = player:GetAttribute("EnSaut") == true
 	if maintenant < bravoJusqua then
 		cacherFleches()
-		montrerTexte(Textes.GUIDE_BRAVO, Config.BULLE_VALIDEE)
+		montrerTexte(Textes.GUIDE_BRAVO, "validee", Config.ICONE_VALIDEE)
 		return
 	end
 	if maintenant < valideeJusqua then
 		cacherFleches()
-		montrerTexte("✓", Config.BULLE_VALIDEE)
+		montrerTexte(Textes.GUIDE_VALIDEE, "validee", Config.ICONE_VALIDEE)
+		return
+	end
+	-- Un rappel passe avant la consigne de l'étape
+	local cleRappel = player:GetAttribute("RappelGuide")
+	local rappel = type(cleRappel) == "string" and Config.RAPPELS[cleRappel]
+	if rappel and not enSaut then
+		if Interface.menuOuvert() then
+			bulle.Visible = false
+		else
+			montrerTexte(texteRappel(cleRappel :: string), "rappel", rappel.icone)
+		end
+		pointer(rappel.cible, maintenant)
 		return
 	end
 	local etape = player:GetAttribute("EtapeGuide")
 	local e = type(etape) == "number" and Config.ETAPES[etape]
-	local visible = e and player:GetAttribute("GuidePret") == true and player:GetAttribute("EnSaut") ~= true
-	local t = if e then consigne(etape :: number) else ""
-	if not (visible and e) then
+	if not (e and player:GetAttribute("GuidePret") == true and not enSaut) then
 		bulle.Visible = false
 		cacherFleches()
 		return
 	end
+	local t = consigne(etape :: number)
 	if t ~= "" and not Interface.menuOuvert() then
-		montrerTexte(t, Config.BULLE_FOND)
+		montrerTexte(t, "consigne", e.icone)
 	else
 		bulle.Visible = false
 	end
-	local point: Vector3?, haut = nil, 0
-	if e.cible then
-		point, haut = cible(e.cible)
-	end
-	if not point then
-		cacherFleches()
-		return
-	end
-	repere.Position = point
-	local rebond = math.abs(math.sin(maintenant * math.pi / Config.FLECHE_PERIODE)) * Config.FLECHE_REBOND
-	fleche.StudsOffsetWorldSpace = Vector3.new(0, haut + rebond, 0)
-	fleche.Enabled = true
-	local hrp = depart and depart.Parent :: BasePart?
-	local loin = hrp ~= nil
-		and (Vector3.new(hrp.Position.X, 0, hrp.Position.Z) - Vector3.new(point.X, 0, point.Z)).Magnitude
-			> Config.CHEVRONS_PRES
-	chevrons.Enabled = loin
+	pointer(e.cible, maintenant)
 end
 
 function Guide.demarrer()
@@ -318,6 +420,11 @@ function Guide.demarrer()
 	player.CharacterAdded:Connect(accrocherPersonnage)
 	player:GetAttributeChangedSignal("EtapeGuide"):Connect(changementEtape)
 	changementEtape()
+	player:GetAttributeChangedSignal("RappelGuide"):Connect(function()
+		if player:GetAttribute("RappelGuide") ~= nil then
+			Audio.ui("Notification")
+		end
+	end)
 	RunService.RenderStepped:Connect(image)
 end
 

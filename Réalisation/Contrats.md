@@ -141,6 +141,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | `SeriePastille` | nombre de pastilles touchées de suite (0 après une ratée, absent hors de la machine), posé par `Squats` ; lu par `PastilleSquat` (« EN FEU ! » dès `Squat.SERIE_FEU`) | en place (T-302, 2026-12-10) |
 | `SurMachine` | vrai quand le joueur est sur le socle de sa machine à squat (absent sinon), posé par `Squats` ; lu par `Guide` | en place (T-801, 2026-12-15) |
 | `EtapeGuide`, `GuidePret` | étape des premières minutes guidées (1 à 9, 10 juste à la fin, absent sinon) et vrai quand sa consigne est à montrer, posés par le service `Guide` ; lus par le contrôleur `Guide` | en place (T-801, 2026-12-15) |
+| `RappelGuide`, `RappelDetail` | rappel des premières minutes à montrer (`MUTE` ou `PLEIN`, `Config/Guide.RAPPELS`) et son détail (nom de la mutation), posés par le service `Guide` pendant la durée du rappel ; lus par le contrôleur `Guide` | en place (T-801, 2026-12-17) |
 | `Enclos` | numéro de l'enclos du joueur | en place (T-305) |
 | `NiveauEnclos`, `PlacesEnclos` | nombres (niveau 1 à 7, places maximales, + 10 avec le passe « Grand enclos ») | en place (T-305, T-701) |
 | `PassePieces`, `PasseSquats`, `PasseSautAuto`, `PasseChance`, `PasseGrandEnclos`, `PasseRepos` | booléens, posés par le service `Achats` d'après Roblox (`UserOwnsGamePassAsync`, puis à chaque achat), copie dans le profil (`passes`) ; lus avec `Passes.possede(player, cle)` (`Config/Passes`) | en place (T-701, 2026-12-10) |
