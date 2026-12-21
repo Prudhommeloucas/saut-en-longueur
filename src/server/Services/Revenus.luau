@@ -8,7 +8,8 @@
 --     Les pièces sont versées tout de suite par le serveur ; « RevenusHorsLigne » prévient le joueur (écran
 --     EcranHorsLigne, contrôleur HorsLigne).
 -- Bonus des pages d'index récupérées (attribut BonusIndex, service Index) : × (1 + bonus) sur les deux.
--- Passe « Argent × 2 » (T-701) : × Passes.PIECES sur les deux.
+-- Passe « Argent × 2 » (T-701) : × Passes.PIECES sur les deux. En jeu, ils sont déjà dans RevenuParSeconde (service
+-- Enclos, 2026-12-21, pour que le HUD montre ce qui est versé) ; hors ligne, ils sont appliqués ici.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -37,15 +38,13 @@ local function multiplicateur(player: Player): number
 	return if Passes.possede(player, "Pieces") then Passes.PIECES else 1
 end
 
--- Ajoute `montant` pièces (fractionnaire) au joueur ; la partie décimale attend le versement suivant
+-- Ajoute `montant` pièces (fractionnaire, bonus et passe compris) au joueur ; la partie décimale attend le versement suivant
 local function verser(player: Player, montant: number)
 	local pieces = argent(player)
 	if not pieces or montant ~= montant or montant <= 0 then
 		return
 	end
-	local bonus = player:GetAttribute("BonusIndex")
-	local total = (restes[player] or 0)
-		+ montant * (1 + (if type(bonus) == "number" then bonus else 0)) * multiplicateur(player)
+	local total = (restes[player] or 0) + montant
 	local entier = math.floor(total)
 	restes[player] = total - entier
 	if entier > 0 then

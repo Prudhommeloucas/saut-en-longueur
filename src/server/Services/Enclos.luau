@@ -18,6 +18,8 @@
 --     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite » ; un animal
 --     vendu depuis l'enclos est annoncé à tous (« AnimalVendu », sa place) pour l'effet de dislocation.
 -- Revenus versés chaque seconde et gains hors ligne : service Revenus (lit l'attribut RevenuParSeconde posé ici).
+-- RevenuParSeconde est le revenu réellement versé : revenus des animaux × (1 + BonusIndex) × Passes.PIECES avec le
+-- passe « Argent × 2 » (T-701) ; recalculé quand l'un des deux change.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -317,7 +319,13 @@ local function poserAnimaux(f: Fiche, arrivee: number?, refaire: boolean?)
 		(dossier :: Folder).Parent = f.modele
 	end
 	player:SetAttribute("AnimauxEnclos", nombre)
-	player:SetAttribute("RevenuParSeconde", revenu)
+	local bonus = player:GetAttribute("BonusIndex")
+	player:SetAttribute(
+		"RevenuParSeconde",
+		revenu
+			* (1 + (if type(bonus) == "number" then bonus else 0))
+			* (if Passes.possede(player, "Pieces") then Passes.PIECES else 1)
+	)
 end
 
 local function appliquer(f: Fiche)
@@ -382,6 +390,13 @@ local function attribuer(player: Player)
 					player:SetAttribute("PlacesEnclos", Enclos.places(player))
 				end
 			end)
+			for _, nom in { "BonusIndex", Passes.attribut("Pieces") } do
+				player:GetAttributeChangedSignal(nom):Connect(function()
+					if parJoueur[player] == f then
+						poserAnimaux(f) -- recalcule RevenuParSeconde
+					end
+				end)
+			end
 			envoyerEtat(player)
 			return
 		end
