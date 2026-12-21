@@ -8,7 +8,7 @@
 --     Les pièces sont versées tout de suite par le serveur ; « RevenusHorsLigne » prévient le joueur (écran
 --     EcranHorsLigne, contrôleur HorsLigne).
 -- Bonus des pages d'index récupérées (attribut BonusIndex, service Index) : × (1 + bonus) sur les deux.
--- Passe « Pièces × 2 » (T-701) : × Passes.PIECES sur les deux.
+-- Passe « Argent × 2 » (T-701) : × Passes.PIECES sur les deux.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -32,7 +32,7 @@ local function argent(player: Player): NumberValue?
 	return if v and v:IsA("NumberValue") then v else nil
 end
 
--- Passe « Pièces × 2 »
+-- Passe « Argent × 2 »
 local function multiplicateur(player: Player): number
 	return if Passes.possede(player, "Pieces") then Passes.PIECES else 1
 end

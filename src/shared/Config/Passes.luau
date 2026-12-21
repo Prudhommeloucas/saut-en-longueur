@@ -5,7 +5,7 @@
 local Passes = {}
 
 Passes.LISTE = {
-	Pieces = { id = 2105614556, nom = "Pièces × 2" }, -- revenus de l'enclos, en jeu et hors ligne
+	Pieces = { id = 2105614556, nom = "Argent × 2" }, -- revenus de l'enclos, en jeu et hors ligne
 	Squats = { id = 2107150527, nom = "Squats × 2" }, -- sueur de chaque répétition
 	SautAuto = { id = 2105722542, nom = "Saut automatique" }, -- bouton Auto : enchaîne les sauts, jauge à 90 %
 	Chance = { id = 2105794579, nom = "Chance × 2" }, -- chances de mutation et de taille à la capture
