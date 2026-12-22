@@ -11,7 +11,8 @@
 --   - Tailles Géant et plus : poussière et onde (Assets.Effets.Tailles) à chaque retombée.
 --   - Arrivée (fin de T-408) : l'animal qu'on vient de poser (attribut Arrivee du serveur) tombe du ciel avec son ombre,
 --     s'écrase dans la poussière en criant, puis fait son saut de joie.
---   - Rien ne bouge loin de la caméra (Config/Promenade.DISTANCE). Les Parts sont déplacées en bloc (BulkMoveTo),
+--   - Rien ne bouge loin de la caméra (Config/Promenade.DISTANCE) ni hors de l'écran de ce joueur (MARGE_ECRAN, H-025 ;
+--     il bouge toujours chez ceux qui le regardent). Les Parts sont déplacées en bloc (BulkMoveTo),
 --     d'après leur place relative au pivot posé par le serveur.
 --   - Le serveur refait la liste de l'enclos à chaque pose, retrait ou vente : un animal qui revient à la même place
 --     sauvegardée dans les MEMOIRE secondes reprend où il se promenait. `PromenadeAnimaux.position` donne la place
@@ -596,6 +597,7 @@ function PromenadeAnimaux.demarrer()
 
 	local distance2 = Config.DISTANCE * Config.DISTANCE
 	local proche2 = Config.DISTANCE_PROCHE * Config.DISTANCE_PROCHE
+	local cri2 = Config.CRI_DISTANCE * Config.CRI_DISTANCE
 	local image = false
 	RunService.RenderStepped:Connect(function(dt)
 		local camera = workspace.CurrentCamera
@@ -604,11 +606,27 @@ function PromenadeAnimaux.demarrer()
 		end
 		dt = math.min(dt, 0.1)
 		image = not image
-		local oeil = camera.CFrame.Position
+		local vue = camera.CFrame
+		local oeil = vue.Position
+		-- Champ de la caméra (H-025) : demi-angles vertical et horizontal, et ce qu'une marge y pèse
+		local tanV = math.tan(math.rad(camera.FieldOfView) / 2)
+		local ecran = camera.ViewportSize
+		local tanH = tanV * ecran.X / math.max(1, ecran.Y)
+		local penteH, penteV = math.sqrt(1 + tanH * tanH), math.sqrt(1 + tanV * tanV)
 		for _, a in animaux do
 			local d = a.pos - oeil
 			local d2 = d:Dot(d)
-			if d2 <= distance2 then
+			local visible = d2 <= cri2
+			if not visible and d2 <= distance2 then
+				-- boule qui contient l'animal et ses ombres, comparée aux bords de l'écran
+				local l = vue:PointToObjectSpace(a.pos + Vector3.new(0, a.hauteur / 2, 0))
+				local r = math.max(a.rayon / 0.8, a.hauteur) + Config.MARGE_ECRAN
+				local devant = -l.Z
+				visible = devant > -r
+					and math.abs(l.X) - devant * tanH <= r * penteH
+					and math.abs(l.Y) - devant * tanV <= r * penteV
+			end
+			if visible and d2 <= distance2 then
 				a.attente += dt
 				if d2 <= proche2 or a.impair == image then
 					local pas = math.min(a.attente, 0.2)

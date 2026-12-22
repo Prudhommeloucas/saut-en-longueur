@@ -8,6 +8,10 @@ local Promenade = {}
 Promenade.DISTANCE = 160
 -- Au-delà de cette distance, il n'est mis à jour qu'une image sur deux
 Promenade.DISTANCE_PROCHE = 70
+-- Hors de l'écran (marge en studs autour de l'animal, pour ses ombres), il ne bouge plus non plus chez ce joueur
+-- (H-025) ; il bouge toujours chez ceux qui le regardent. Plus près que CRI_DISTANCE, il bouge toujours (ses cris
+-- s'entendent derrière soi).
+Promenade.MARGE_ECRAN = 15
 
 -- Pauses entre deux trajets (tirées entre MIN et MAX)
 Promenade.PAUSE_MIN = 1.5
