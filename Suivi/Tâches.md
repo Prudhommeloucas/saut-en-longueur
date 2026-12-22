@@ -125,3 +125,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-019 Trajectoire du saut plus basse (2026-12-17, P1)
 - [x] H-020 Zones du couloir plus longues et moins larges (suite de H-018) (2026-12-17, P1)
 - [x] H-021 Passe Pièces × 2 renommé Argent × 2 en jeu, comme sur le Creator Hub (2026-12-21, P2)
+- [ ] H-022 Déco du spawn : arbres, buissons, fleurs et rochers sur les corniches, le haut des murs et le sol libre
