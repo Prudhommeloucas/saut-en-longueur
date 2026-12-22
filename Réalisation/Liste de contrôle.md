@@ -7,7 +7,7 @@
 ## 0. Avant de commencer
 
 - [ ] Toutes les tâches des phases 3 à 8 cochées sauf T-804 et T-805 ([[Tâches]]), aucune réservation ouverte.
-- [x] La place partagée est synchronisée avec `master` (skill `sync-place`), et le jeu est **publié** (Fichier → Publier sur Roblox). (2026-12-21, P2) : synchronisée, puis publiée (version 529 ; la version en ligne datait du 2026-11-15, c'était encore l'ancien jeu). (2026-12-22, P2) : version 543 en ligne, avec H-022 à H-027 (P3). À republier après chaque `sync-place` pendant la bêta.
+- [x] La place partagée est synchronisée avec `master` (skill `sync-place`), et le jeu est **publié** (Fichier → Publier sur Roblox). (2026-12-21, P2) : synchronisée, puis publiée (version 529 ; la version en ligne datait du 2026-11-15, c'était encore l'ancien jeu). (2026-12-22, P2) : version 543 en ligne, avec H-022 à H-027 (P3) et H-028 (P2). À republier après chaque `sync-place` pendant la bêta.
 - [x] Sortie de Studio sans erreur rouge pendant une partie de 10 minutes (serveur et client). (2026-12-21, P2) : 10 min en partie de test (sauts auto, sauvegardes auto), aucune erreur rouge serveur ni client. Restent des avertissements hors de nos scripts : un ContentId 203785492 et la limite d'envoi des textures PBR.
 - [x] Selene et StyLua sans erreur sur `src/`. (2026-12-21, P2)
 
