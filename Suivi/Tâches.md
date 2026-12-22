@@ -131,3 +131,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-025 Animaux de l'enclos figés hors de l'écran de chaque joueur (promenade) (2026-12-22, P3)
 - [x] H-026 Deux panneaux de classement au spawn : temps de jeu et Robux dépensés (2026-12-22, P3 ; testé dans la place partagée (scripts posés à la main, somme de contrôle vérifiée) ; achats Robux non testés par un vrai achat)
 - [x] H-027 Panneaux de classement du mur est recentrés vers l'ouverture et plus espacés (2026-12-22, P3)
+- [ ] H-028 Retours du premier essai sur téléphone : vente de l'enclos, cage pendant les squats, bandes noires, HUD sous les pouces (assignée : P2 par P2, 2026-12-22)
