@@ -126,4 +126,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-020 Zones du couloir plus longues et moins larges (suite de H-018) (2026-12-17, P1)
 - [x] H-021 Passe Pièces × 2 renommé Argent × 2 en jeu, comme sur le Creator Hub (2026-12-21, P2)
 - [x] H-022 Déco du spawn : arbres, buissons, fleurs et rochers sur les corniches, le haut des murs et le sol libre (2026-12-22, P3)
-- [ ] H-023 Optimisation du jeu hors animaux : textures des faces cachées, ombres des pièces fines, effets de mutation regroupés
+- [x] H-023 Optimisation du jeu hors animaux : textures des faces cachées, ombres des pièces fines, effets de mutation regroupés (2026-12-22, P3 ; animaux et vitrines de P1 laissés)

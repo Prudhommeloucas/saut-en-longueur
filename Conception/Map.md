@@ -77,6 +77,8 @@ Chaque biome a **sa colorimétrie** (deux tons de damier pour le sol, une couleu
 | 20 | Galaxie | violet nuit / bleu profond | ciel étoilé | blanc étoile | nébuleuses, étoiles filantes, trou noir au bout |
 | Plus tard | Plage, prairie fleurie, toundra, grottes… | | | | |
 
+**Allègement sans changement visible** (H-023, 2026-12-22, P3) : `assets/plans/optimisation_map.luau` retire les textures des faces entièrement cachées contre une autre pièce (4 617 sur 12 644), enlève l'ombre des pièces très fines ou minuscules (2 655) et le contact des pièces sans collision, sur le spawn, le couloir et les stands. **À relancer après toute reconstruction de la map ou du décor.**
+
 Beaucoup de détails, mais le jeu doit tourner sur téléphone : modèles réutilisés d'une sous-zone à l'autre, peu de pièces par modèle, et chargement par distance (`StreamingEnabled`) ; à vérifier dès la construction de la zone 1 (T-202).
 
 ## Règles

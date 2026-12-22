@@ -34,6 +34,8 @@ Construits à T-403 (2026-12-02, P2) dans `ReplicatedStorage.Assets.Effets.Mutat
 | Diamant | Corps blanc brillant, reflets aux couleurs de l'arc-en-ciel, grandes étoiles d'éclat, poudre colorée dans tous les sens |
 | Galaxie | Corps bleu nuit piqué de minuscules étoiles qui s'allument, poussière d'étoiles qui part dans tous les sens, nébuleuse violette et rose autour |
 
+Allègement (H-023, 2026-12-22, P3) : les particules « des pièces » (dossier `Parties`) ne vont plus sur chaque pièce de l'animal (jusqu'à 60 émetteurs) mais sur ses 8 plus grandes, avec un débit multiplié pour garder le même total, plafonné à 16 fois celui d'une pièce (`Config/Effets`, `MUTATION_PIECES_MAX` et `MUTATION_DEBIT_MAX`, lus par `HabillageAnimal`). Les animaux habillés n'ont plus ni requête ni contact (`CanQuery`, `CanTouch`) : aucun code ne les vise.
+
 Émeraude et Diamant sont proposées par Loucas (`Idées/Loucas - Mutations Émeraude et Diamant.md`) : effets prêts, chances et valeurs à décider en équipe. Foudre n'a plus de traits blancs (jugés laids par Loucas).
 
 Réglé en plein jour : la texture de feu de Roblox est pâle au soleil, d'où les cubes de feu peu lumineux qui la doublent.
