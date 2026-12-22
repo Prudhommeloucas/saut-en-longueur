@@ -130,4 +130,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-024 Creuser l'intérieur des animaux sans que ça se voie, moitié P3 moitié P1 (KHALDI) (2026-12-22, P3 ; abandonné : 1 % de pièces cachées, rien retiré, outil `assets/plans/creuser_animaux.luau` gardé)
 - [x] H-025 Animaux de l'enclos figés hors de l'écran de chaque joueur (promenade) (2026-12-22, P3)
 - [x] H-026 Deux panneaux de classement au spawn : temps de jeu et Robux dépensés (2026-12-22, P3 ; testé dans la place partagée (scripts posés à la main, somme de contrôle vérifiée) ; achats Robux non testés par un vrai achat)
-- [ ] H-027 Panneaux de classement du mur est recentrés vers l'ouverture et plus espacés (assignée : P3 par P3, 2026-12-22)
+- [x] H-027 Panneaux de classement du mur est recentrés vers l'ouverture et plus espacés (2026-12-22, P3)

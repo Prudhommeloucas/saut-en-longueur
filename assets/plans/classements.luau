@@ -1,9 +1,12 @@
 -- Panneaux des classements (T-504, D-33 ; H-026) : quatre grands panneaux en cubes à studs au spawn, contre les
 -- faces intérieures des murs est, deux de chaque côté de l'ouverture vers le couloir, tournés vers le point
 -- d'apparition (-X).
---   - Contre MurEst1 (Z 0 à 66 du plan) : « Record » près de l'ouverture, « Temps » vers le coin (H-026).
---   - Contre MurEst2 (Z 234 à 300 du plan) : « Revenu » près de l'ouverture, « Robux » vers le coin (H-026).
---   - Bandeaux de 26 studs, 2 studs entre deux panneaux d'un même pan.
+--   - Pan nord (MurEst1, puis le mur du couloir derrière la barrière, Z 0 à 110 du plan) : « Temps » vers le coin,
+--     « Record » vers l'ouverture (H-026).
+--   - Pan sud (Z 190 à 300, stand de vente contre le mur jusqu'à Z 225) : « Revenu » vers l'ouverture, « Robux »
+--     vers le coin (H-026).
+--   - Bandeaux de 26 studs, 10 studs entre deux panneaux d'un même pan ; les deux paires sont symétriques par rapport
+--     au milieu du couloir (Z 150), aussi près de l'ouverture que le stand de vente le permet (H-027).
 --   - Chaque panneau : cadre de cubes, bandeau de titre, écran (Part « Ecran ») dont la face avant porte un
 --     SurfaceGui « Tableau » : un titre et dix lignes « Ligne1 » … « Ligne10 » (Rang, Avatar, Nom, Valeur), plus une
 --     ligne « Vide » montrée tant que personne n'est classé. Le service Classements écrit dans ces lignes.
@@ -36,7 +39,7 @@ local PANNEAUX = {
 	{
 		nom = "ClassementRecord",
 		type = "Record",
-		z = 47, -- MurEst1, côté ouverture
+		z = 60, -- pan nord, côté ouverture
 		titre = "MEILLEURS SAUTS",
 		vide = VIDE_SAUT,
 		cadre = rgb("#ffb020"),
@@ -46,7 +49,7 @@ local PANNEAUX = {
 	{
 		nom = "ClassementRevenu",
 		type = "Revenu",
-		z = 253, -- MurEst2, côté ouverture
+		z = 240, -- pan sud, côté ouverture (2 studs après le stand de vente)
 		titre = "PLUS GROS REVENUS",
 		vide = VIDE_SAUT,
 		cadre = rgb("#5fd35f"),
@@ -56,7 +59,7 @@ local PANNEAUX = {
 	{
 		nom = "ClassementTemps",
 		type = "Temps",
-		z = 19, -- MurEst1, côté coin nord
+		z = 24, -- pan nord, côté coin
 		titre = "TEMPS DE JEU",
 		vide = "Personne pour l'instant ! Joue pour être le premier.",
 		cadre = rgb("#4fb6ff"),
@@ -66,7 +69,7 @@ local PANNEAUX = {
 	{
 		nom = "ClassementRobux",
 		type = "Robux",
-		z = 281, -- MurEst2, côté coin sud
+		z = 276, -- pan sud, côté coin
 		titre = "ROBUX DÉPENSÉS",
 		vide = "Personne pour l'instant ! Sois le premier à soutenir le jeu.",
 		cadre = rgb("#c27bff"),
