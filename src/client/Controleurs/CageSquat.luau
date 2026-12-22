@@ -1,6 +1,7 @@
 -- CageSquat (T-302) : panneau flottant au-dessus de SA machine à squat (Entraînement.md, « La cage à squat ») :
 -- charge du niveau suivant, sueur par squat qu'il donne, bouton vert avec le prix (gris s'il manque de l'argent,
--- « MAX » au dernier niveau). Le bouton envoie « AmeliorerCage » ; le serveur vérifie l'argent, monte NiveauCage et
+-- « MAX » au dernier niveau, « Descends ! » tant que le joueur est sur la machine : la reposer sous lui coupe
+-- son mouvement, H-028). Le bouton envoie « AmeliorerCage » ; le serveur vérifie l'argent, monte NiveauCage et
 -- le service PostesSquat repose la machine (Squat.machine). Un bouton de BillboardGui n'est cliquable que dans le
 -- PlayerGui : le panneau est construit ici, posé sur l'« Emprise » du poste de son enclos.
 local CollectionService = game:GetService("CollectionService")
@@ -95,8 +96,12 @@ function CageSquat.demarrer()
 			local prix = Squat.prixCage(cage + 1)
 			titre.Text = string.format(Textes.CAGE_TITRE, suivante.nom)
 			sueur.Text = string.format(Textes.CAGE_SUEUR, Nombres.abreger(Squat.sueurRepetition(cage + 1)))
-			bouton.Text = string.format(Textes.CAGE_PRIX, Nombres.abreger(prix))
-			bouton.BackgroundColor3 = if argent and argent.Value >= prix then VERT else GRIS
+			local assez = argent ~= nil and argent.Value >= prix
+			local dessus = player:GetAttribute("SurMachine") == true
+			bouton.Text = if assez and dessus
+				then Textes.CAGE_DESCENDRE
+				else string.format(Textes.CAGE_PRIX, Nombres.abreger(prix))
+			bouton.BackgroundColor3 = if assez and not dessus then VERT else GRIS
 		else
 			titre.Text = string.format(Textes.CAGE_TITRE, Squat.CAGES[#Squat.CAGES].nom)
 			sueur.Text = string.format(Textes.CAGE_SUEUR, Nombres.abreger(Squat.sueurRepetition(cage)))
@@ -107,8 +112,11 @@ function CageSquat.demarrer()
 	end
 
 	bouton.Activated:Connect(function()
-		Remotes.AmeliorerCage:FireServer()
+		if player:GetAttribute("SurMachine") ~= true then
+			Remotes.AmeliorerCage:FireServer()
+		end
 	end)
+	player:GetAttributeChangedSignal("SurMachine"):Connect(afficher)
 	player:GetAttributeChangedSignal("NiveauCage"):Connect(afficher)
 	player:GetAttributeChangedSignal("Enclos"):Connect(afficher)
 	-- La machine est reposée par le serveur à chaque niveau de cage : sa hauteur change

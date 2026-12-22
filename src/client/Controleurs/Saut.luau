@@ -354,7 +354,6 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	if capture then
 		RunService:UnbindFromRenderStep("Saut")
 		Cinema.cacherResultat()
-		Cinema.bandes(false, 0.3)
 		Revelation.jouer(capture, char)
 		if etat ~= "vol" or player.Character ~= char then
 			return
@@ -742,7 +741,7 @@ local function lancer()
 	local pieds = pivot - HAUT * (hum.HipHeight + hrp.Size.Y / 2)
 	local aire = Map.premier("AireSaut") :: BasePart?
 	local charge = Cinema.charge(pieds, SautConfig.CUBES_CHARGE, if aire then aire.Color else Color3.new(1, 1, 1))
-	Cinema.bandes(true)
+	Cinema.montrer()
 	Cinema.flash(if parfait then 0.6 else 0.3, 0.3, if parfait then OR else nil)
 	Cinema.secousse(0.3)
 	-- Le son de charge finit au décollage : ses dernières secondes, joués plus lentement pendant le ralenti
@@ -781,7 +780,6 @@ local function lancer()
 				TweenService:Create(sonCharge, TweenInfo.new(0.25), { PlaybackSpeed = 0.45 }):Play()
 			end
 			Cinema.couleurs(-0.35, 0.25, -0.05, 0.3)
-			Cinema.bandes(true, 0.3, 0.14)
 			TweenService:Create(cam, TweenInfo.new(total - t, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
 				FieldOfView = CameraConfig.SAUT_FOV_RALENTI,
 			}):Play()
@@ -807,7 +805,6 @@ local function lancer()
 
 	task.wait(total)
 	Cinema.vitesse(1)
-	Cinema.bandes(true, 0.15, 0.1)
 	-- La réponse du serveur arrive d'ordinaire pendant l'élan ; on l'attend encore un peu au besoin
 	local limite = os.clock() + 2
 	while not reponse and os.clock() < limite and etat == "elan" do
@@ -920,7 +917,7 @@ function Saut.demarrer()
 	end)
 	local ecran = Instance.new("ScreenGui")
 	ecran.Name = "FonduSaut"
-	ecran.IgnoreGuiInset = true
+	ecran.ScreenInsets = Enum.ScreenInsets.None -- tout l'écran, encoche du téléphone comprise
 	ecran.DisplayOrder = 100
 	ecran.ResetOnSpawn = false
 	ecran.Parent = player:WaitForChild("PlayerGui")

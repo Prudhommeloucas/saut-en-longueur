@@ -2,9 +2,9 @@
 -- dans StarterGui (assets/plans/ecran_animaux.luau). S'ouvre et se ferme par le bouton Animaux du HUD, se ferme par
 -- la croix et quand le HUD est caché (mode saut). Les cartes sont clonées depuis ModeleCarte, avec la vue du modèle.
 -- La liste est celle du contrôleur SacADos (envoyée par le serveur) ; « POSER » / « RETIRER » pose l'animal au hasard
--- dans l'enclos ou le remet dans le sac à dos. « VENDRE » vend l'animal (deuxième clic « SÛR ? » s'il est rare : dans
--- l'enclos, secret ou muté) ; le cadenas de la vignette le garde (il ne se vend plus). EcranVente reprend ces cartes
--- (EcranAnimaux.cartes, EcranAnimaux.brancherVente).
+-- dans l'enclos ou le remet dans le sac à dos. « VENDRE » vend un animal du sac à dos (deuxième clic « SÛR ? » s'il est
+-- secret ou muté) ; un animal de l'enclos ne se vend pas, sa carte n'a pas ce bouton (H-028). Le cadenas de la vignette
+-- garde l'animal (il ne se vend plus). EcranVente reprend ces cartes (EcranAnimaux.cartes, EcranAnimaux.brancherVente).
 -- « POSER LES MEILLEURS » garde dans l'enclos les animaux qui rapportent le plus (échange avec le sac à dos au besoin).
 -- Style de la maquette « 6 · Animaux » de la planche Jackpot (T-502) : carte teintée de la couleur de la rareté,
 -- vignette en dégradé avec halo, « POSER » et le gros bouton qui luisent, reflet qui balaie le gros bouton.
@@ -367,6 +367,7 @@ local function majCarte(c: Frame, a: Animal, i: number)
 	if luisance then
 		luisance.Visible = c.Ranger.Visible and not a.dansEnclos
 	end
+	c.Vendre.Visible = not a.dansEnclos
 	EcranAnimaux.brancherVente(c, a)
 end
 
@@ -406,7 +407,7 @@ function EcranAnimaux.cartes(sacSeul: boolean?): { Animal }
 			taille = Habillage.taille(a.taille).nom,
 			prix = a.prix,
 			garde = a.garde,
-			rare = a.dansEnclos or rang == 0 or a.mutation ~= nil,
+			rare = rang == 0 or a.mutation ~= nil,
 			source = a,
 		})
 	end

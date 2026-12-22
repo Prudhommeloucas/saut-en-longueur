@@ -22,3 +22,11 @@ Sur téléphone, la force et l'argent étaient sous le pouce qui déplace le per
 
 ## Réponse
 
+
+## Fait le 2026-12-22 (H-028) : à reporter dans [[HUD]]
+
+Je n'ai pas touché à [[HUD]], que tu as réservée. Tu peux y coller ceci :
+
+- **Écran tactile** (`Interface.tactile()` : tactile sans clavier) : Index et Boutique côte à côte en haut à gauche, en plus petit, puissance et argent juste dessous ; Animaux en haut à droite, « Auto » dessous. Le code déplace les objets (`HudPrincipal.rangerTactile`, `SautAuto`, `PanneauPuissance`) ; ton HUD dans Studio et la version PC ne changent pas. Si tu changes la place des boutons dans Studio, vérifie aussi le téléphone.
+- **Vente** : la fenêtre ne liste et ne vend que le sac à dos (D-66), `TitreEnclos` reste caché. Dans l'écran Animaux, « VENDRE » est caché pour un animal de l'enclos.
+- **Plein écran** : un ScreenGui avec `IgnoreGuiInset` s'arrête à la zone sûre d'un téléphone à encoche. Un voile ou un flash qui doit tout couvrir prend `ScreenInsets = None` (`CinemaPlein`, `FonduSaut`, `BordsRevelation`). `Revelation` sort `Assombri` d'`EcranRevelation` au démarrage pour cette raison.

@@ -142,7 +142,7 @@ Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Sta
 | `EnSaut` | vrai du lancer à la fin prévue du saut (le service Saut allume les traînées pendant ce temps) | en place (T-303) |
 | `VitesseSquat` | multiplicateur de la cadence des squats (2 pendant une pastille, 2,5 en feu), posé par `Squats` pendant le boost, retiré à la fin ; lu par `Squats`, `PoseSquat` et `PastilleSquat`, 1 s'il est absent | en place (T-302, 2026-12-10 ; événements `PastilleSquat`, `ToucherPastille`) |
 | `SeriePastille` | nombre de pastilles touchées de suite (0 après une ratée, absent hors de la machine), posé par `Squats` ; lu par `PastilleSquat` (« EN FEU ! » dès `Squat.SERIE_FEU`) | en place (T-302, 2026-12-10) |
-| `SurMachine` | vrai quand le joueur est sur le socle de sa machine à squat (absent sinon), posé par `Squats` ; lu par `Guide` | en place (T-801, 2026-12-15) |
+| `SurMachine` | vrai quand le joueur est sur le socle de sa machine à squat (absent sinon), posé par `Squats` ; lu par `Guide`, `CageSquat` (pas d'achat dessus) et `PoseSquat` (n'ancre le joueur qu'une fois vrai, sinon le serveur ne le voit pas sur le socle) | en place (T-801, 2026-12-15) |
 | `EtapeGuide`, `GuidePret` | étape des premières minutes guidées (1 à 9, 10 juste à la fin, absent sinon) et vrai quand sa consigne est à montrer, posés par le service `Guide` ; lus par le contrôleur `Guide` | en place (T-801, 2026-12-15) |
 | `RappelGuide`, `RappelDetail` | rappel des premières minutes à montrer (`MUTE` ou `PLEIN`, `Config/Guide.RAPPELS`) et son détail (nom de la mutation), posés par le service `Guide` pendant la durée du rappel ; lus par le contrôleur `Guide` | en place (T-801, 2026-12-17) |
 | `Enclos` | numéro de l'enclos du joueur | en place (T-305) |

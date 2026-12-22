@@ -30,6 +30,11 @@ local BACK, QUAD = Enum.EasingStyle.Back, Enum.EasingStyle.Quad
 local LARGEUR, HAUTEUR = 844, 390
 local ECHELLE_MAX = 1.5
 
+-- Téléphone ou tablette sans clavier : le bas de l'écran est aux pouces (déplacement à gauche, saut à droite)
+function Interface.tactile(): boolean
+	return UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+end
+
 function Interface.ecran(nom: string): ScreenGui
 	return player:WaitForChild("PlayerGui"):WaitForChild(nom) :: ScreenGui
 end
@@ -171,6 +176,18 @@ function Interface.auBord(objet: GuiObject)
 	table.insert(bords, { objet = objet, place = objet.Position })
 end
 
+-- Change la place d'un élément inscrit par auBord (si un menu est ouvert, il y reviendra à la fermeture)
+function Interface.deplacer(objet: GuiObject, place: UDim2)
+	for _, e in bords do
+		if e.objet == objet then
+			e.place = place
+		end
+	end
+	if ouvert == nil then
+		objet.Position = place
+	end
+end
+
 -- Position hors de l'écran, vers le bord le plus proche
 local function horsEcran(objet: GuiObject, place: UDim2): UDim2
 	local gui = objet:FindFirstAncestorWhichIsA("ScreenGui") :: ScreenGui
@@ -180,7 +197,7 @@ local function horsEcran(objet: GuiObject, place: UDim2): UDim2
 		{ p.X, Vector2.new(-(p.X + t.X + marge), 0) },
 		{ ecran.X - p.X - t.X, Vector2.new(ecran.X - p.X + marge, 0) },
 		{ ecran.Y - p.Y - t.Y, Vector2.new(0, ecran.Y - p.Y + marge) },
-		{ p.Y, Vector2.new(0, -(p.Y + t.Y + marge)) },
+		{ p.Y, Vector2.new(0, -(p.Y + t.Y + marge + GuiService:GetGuiInset().Y)) }, -- jusqu'au-dessus de la barre de Roblox
 	}
 	table.sort(choix, function(a, b)
 		return a[1] < b[1]

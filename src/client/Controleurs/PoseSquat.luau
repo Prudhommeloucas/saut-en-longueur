@@ -66,6 +66,8 @@ local TENUE = 0.08
 -- Prise et retour de la barre (s)
 local PRISE = 0.35
 local RETOUR = 0.25
+local PLACE_MIN = 0.3 -- s au centre du socle sans être ancré, le temps que la position parte au serveur
+local PLACE_MAX = 2 -- s ; ancré quand même si le serveur ne répond pas
 -- Barre posée sur le haut du dos, juste sous la nuque : décalage depuis le centre du haut du torse, en parts de sa
 -- taille (Y vers le haut, Z vers l'arrière)
 local BARRE_HAUT = 0.44
@@ -83,6 +85,7 @@ type Squat = {
 	phase: number,
 	fin: number?, -- os.clock() du retour de la barre
 	barre: number, -- 0 : barre au rack, 1 : barre sur les épaules
+	place: CFrame?, -- place du joueur local au centre du socle, tenue sans l'ancrer tant que le serveur ne l'y a pas vu
 }
 
 local machines: { [Model]: Machine } = {}
@@ -282,13 +285,29 @@ local function commencer(char: Model, m: Machine)
 			local pivot = m.modele:GetPivot()
 			local sol = m.socle.Position.Y + m.socle.Size.Y / 2
 			local hauteur = hum.HipHeight + hrp.Size.Y / 2
+			local centre = Vector3.new(pivot.Position.X, sol + hauteur, pivot.Position.Z)
+			local place = CFrame.lookAt(centre, centre + pivot.LookVector)
 			hrp.AssemblyLinearVelocity = Vector3.zero
-			hrp.Anchored = true
-			hrp.CFrame = CFrame.lookAt(
-				Vector3.new(pivot.Position.X, sol + hauteur, pivot.Position.Z),
-				Vector3.new(pivot.Position.X, sol + hauteur, pivot.Position.Z) + pivot.LookVector
-			)
+			hrp.CFrame = place
+			enSquat[char].place = place
 		end
+	end
+end
+
+-- Tient le joueur au centre du socle, puis l'ancre une fois que le serveur l'y a vu (attribut SurMachine). Ancré plus
+-- tôt, sa position n'est plus envoyée : le serveur le croit resté au bord, ne compte pas ses squats et le laisse
+-- améliorer la cage sous ses pieds (H-028).
+local function tenirEnPlace(char: Model, e: Squat)
+	local hrp = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not (e.place and hrp) then
+		return
+	end
+	hrp.AssemblyLinearVelocity = Vector3.zero
+	hrp.CFrame = e.place
+	local duree = os.clock() - e.debut
+	if (duree > PLACE_MIN and player:GetAttribute("SurMachine") == true) or duree > PLACE_MAX then
+		hrp.Anchored = true
+		e.place = nil
 	end
 end
 
@@ -381,6 +400,7 @@ local function surImage(dt: number)
 
 	for c, e in enSquat do
 		if c.Parent then
+			tenirEnPlace(c, e)
 			animer(c, e, dt)
 		else
 			enSquat[c] = nil

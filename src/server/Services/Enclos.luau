@@ -13,10 +13,10 @@
 --     l'enclos, à leur place (x, z dans le repère du sol à sa taille maximale), avec leur revenu au-dessus.
 --     Chaque changement renvoie la liste au joueur (« AnimauxEtat »). L'animal pris dans la barre est tenu dans la
 --     main du personnage, visible de tous (« TenirAnimal », Model « AnimalEnMain »).
---   - Vente (T-305) : « VendreAnimal » vend un animal (sac à dos ou enclos), « VendreTout » tous les animaux, sac à dos et
---     enclos, sauf les animaux gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. « GarderAnimal » pose ou ôte le
---     cadenas (profil : garde = true) : un animal gardé ne se vend pas. Chaque vente répond « VenteFaite » ; un animal
---     vendu depuis l'enclos est annoncé à tous (« AnimalVendu », sa place) pour l'effet de dislocation.
+--   - Vente (T-305) : « VendreAnimal » vend un animal du sac à dos, « VendreTout » tout le sac à dos, sauf les animaux
+--     gardés ; prix = Animaux.VENTE × revenu par seconde, arrondi. Un animal posé dans l'enclos ne se vend pas : il faut
+--     d'abord le retirer (H-028). « GarderAnimal » pose ou ôte le cadenas (profil : garde = true) : un animal gardé ne se
+--     vend pas. Chaque vente répond « VenteFaite ».
 -- Revenus versés chaque seconde et gains hors ligne : service Revenus (lit l'attribut RevenuParSeconde posé ici).
 -- RevenuParSeconde est le revenu réellement versé : revenus des animaux × (1 + BonusIndex) × Passes.PIECES avec le
 -- passe « Argent × 2 » (T-701) ; recalculé quand l'un des deux change.
@@ -581,10 +581,10 @@ local function crediter(player: Player, montant: number): boolean
 	return true
 end
 
--- Vend l'animal n (dans le sac à dos ou dans l'enclos), s'il n'est pas gardé
+-- Vend l'animal n, s'il est dans le sac à dos et n'est pas gardé
 local function vendre(player: Player, n: unknown, espece: unknown, mutation: unknown, taille: unknown)
 	local a = animalVise(player, n, espece, mutation, taille)
-	if not a or a.garde then
+	if not a or a.garde or a.dansEnclos then
 		return
 	end
 	local data = Donnees.donnees(player)
@@ -592,37 +592,13 @@ local function vendre(player: Player, n: unknown, espece: unknown, mutation: unk
 	if not crediter(player, prix) then
 		return
 	end
-	local f = parJoueur[player]
-	local pivot: CFrame? = nil
-	local dossier = a.dansEnclos and f.modele:FindFirstChild("Animaux")
-	if dossier then
-		for _, m in dossier:GetChildren() do
-			if m:IsA("Model") and m:GetAttribute("Numero") == n then
-				pivot = m:GetPivot()
-			end
-		end
-	end
 	table.remove(data.animaux, n :: number)
-	if a.dansEnclos then
-		poserAnimaux(f)
-	else
-		-- Les modèles posés gardent leur place dans data.animaux, qui vient de reculer d'un cran
-		local poses = f.modele:FindFirstChild("Animaux")
-		for _, m in if poses then poses:GetChildren() else {} do
-			local numero = m:GetAttribute("Numero")
-			if type(numero) == "number" and numero > (n :: number) then
-				m:SetAttribute("Numero", numero - 1)
-			end
-		end
-	end
-	if pivot then
-		Remotes.AnimalVendu:FireAllClients(a.espece, a.mutation, a.taille, pivot)
-	end
+	poserAnimaux(parJoueur[player]) -- les modèles posés suivent leur nouvelle place dans data.animaux (Numero)
 	envoyerEtat(player)
 	Remotes.VenteFaite:FireClient(player, prix, 1)
 end
 
--- Vend tous les animaux, sac à dos et enclos, sauf les animaux gardés
+-- Vend tout le sac à dos, sauf les animaux gardés
 local function vendreTout(player: Player)
 	local data = Donnees.donnees(player)
 	local f = parJoueur[player]
@@ -634,40 +610,20 @@ local function vendreTout(player: Player)
 		return
 	end
 	derniereVente[player] = maintenant
-	local gardes, total, nombre = {}, 0, 0
-	local vendusEnclos: { [number]: any } = {} -- [n dans data.animaux] = animal vendu depuis l'enclos
-	for n, a in data.animaux do
-		if a.garde then
-			table.insert(gardes, a)
+	local restants, total, nombre = {}, 0, 0
+	for _, a in data.animaux do
+		if a.garde or a.dansEnclos then
+			table.insert(restants, a)
 		else
 			total += prixDe(a)
 			nombre += 1
-			if a.dansEnclos then
-				vendusEnclos[n] = a
-			end
 		end
 	end
 	if nombre == 0 or not crediter(player, total) then
 		return
 	end
-	-- places des modèles vendus depuis l'enclos, avant de les retirer (effet de dislocation)
-	local pivots = {}
-	local dossier = f.modele:FindFirstChild("Animaux")
-	if dossier then
-		for _, m in dossier:GetChildren() do
-			local a = m:IsA("Model") and vendusEnclos[m:GetAttribute("Numero") :: number]
-			if a then
-				table.insert(pivots, { a, m:GetPivot() })
-			end
-		end
-	end
-	data.animaux = gardes
-	if next(vendusEnclos) then
-		poserAnimaux(f)
-	end
-	for _, v in pivots do
-		Remotes.AnimalVendu:FireAllClients(v[1].espece, v[1].mutation, v[1].taille, v[2])
-	end
+	data.animaux = restants
+	poserAnimaux(f) -- les modèles posés suivent leur nouvelle place dans data.animaux (Numero)
 	envoyerEtat(player)
 	Remotes.VenteFaite:FireClient(player, total, nombre)
 end

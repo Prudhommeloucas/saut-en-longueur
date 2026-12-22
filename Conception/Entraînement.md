@@ -22,7 +22,7 @@ L'unité de la barre est la **sueur** (icône : une goutte bleue ; en anglais *S
 
 ## La cage à squat
 
-Elle s'améliore en pièces, **sur place** : un panneau flotte au-dessus de la cage, avec le prix du niveau suivant et la sueur par répétition qu'il donne. Le toucher l'achète. **Chaque niveau double la sueur par répétition** du précédent.
+Elle s'améliore en pièces, **sur place** : un panneau flotte au-dessus de la cage, avec le prix du niveau suivant et la sueur par répétition qu'il donne. Le toucher l'achète, sauf quand le joueur est sur la machine : le bouton est gris (« Descends ! ») et le serveur refuse, car reposer la machine sous lui coupait son mouvement (H-028, 2026-12-22). **Chaque niveau double la sueur par répétition** du précédent.
 
 En jeu (2026-12-05, P1, demande de KHALDI) : contrôleur `CageSquat`, panneau au-dessus de sa seule machine (« Cage : Fer, 4 disques », « 2 💧 par squat », bouton vert avec le prix, gris s'il manque de l'argent, « MAX » au dernier niveau) ; le service `Squats` encaisse (`AmeliorerCage`), monte `NiveauCage`, confettis. La machine est celle de la matière de la cage (`Squat.MACHINES`) : vingt matières, une machine par matière, donc un changement **tous les trois niveaux** (D-48, 2026-12-11) : Simple (bois), Fer, Or, Forêt, Récif, Glace, Diamant, Mécanique, Rubis, Sakura, Émeraude, Bonbon, Saphir, Obsidienne, Lave, Foudre, Néon, Arc-en-ciel, Cosmique, Galaxie. Sur la barre, trois charges par machine : 2, 4 puis 6 disques gris foncé de chaque côté (`Squat.charge`, modèles `Assets.Charges.Charge1` à `Charge3`), posées par le service `PostesSquat` à la place des disques des modèles (T-409, 2026-12-11).
 

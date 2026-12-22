@@ -458,7 +458,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		-- 1. Silhouette et compteur
 		poser()
 		modele.Parent = workspace
-		Cinema.bandes(true, 0.3)
+		Cinema.montrer()
 		Cinema.couleurs(-0.35, 0.15, if grand then -0.15 else -0.05, 0.4)
 		vignette(couleurVive(rarete, 0), RevConfig.VIGNETTE, 0.3)
 		if grand then
@@ -628,7 +628,6 @@ function Revelation.jouer(capture: Capture, char: Model)
 		end
 		cam.FieldOfView = RevConfig.FOV_COUP
 		tween(cam, 0.6, { FieldOfView = RevConfig.FOV })
-		Cinema.bandes(false, 0.3)
 		Cinema.couleurs(if grand then 0.4 else 0.25, 0.1, 0, 0.3)
 		Cinema.flash(if grand then 0.8 else 0.6, 0.35, couleur)
 		Cinema.flou(6, 0.25)
@@ -803,6 +802,18 @@ function Revelation.demarrer()
 	echelleTitre = titre:WaitForChild("Echelle") :: UIScale
 	annonce = gui:WaitForChild("Annonce") :: Frame
 	assombri = gui:WaitForChild("Assombri") :: CanvasGroup
+	-- les bords assombris couvrent tout l'écran, encoche du téléphone comprise (le reste garde la zone sûre)
+	local bords = Instance.new("ScreenGui")
+	bords.Name = "BordsRevelation"
+	bords.ScreenInsets = Enum.ScreenInsets.None
+	bords.ResetOnSpawn = false
+	bords.DisplayOrder = gui.DisplayOrder - 1
+	bords.Enabled = gui.Enabled
+	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+		bords.Enabled = gui.Enabled
+	end)
+	bords.Parent = gui.Parent
+	assombri.Parent = bords
 	-- sous-titre (nom de l'animal sous le compteur) : copie du titre, plus petite
 	sousTitre = titre:Clone()
 	sousTitre.Name = "SousTitre"

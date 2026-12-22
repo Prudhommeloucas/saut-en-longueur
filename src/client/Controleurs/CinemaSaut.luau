@@ -1,5 +1,6 @@
 -- CinemaSaut : habillage de la cinématique du saut, chez le seul joueur qui saute (le contrôleur Saut le pilote).
--- Écran : bandes de cinéma, flash, lignes de vitesse, compteur de distance, bannière de zone, résultat.
+-- Écran : flash, lignes de vitesse, compteur de distance, bannière de zone, résultat. Pas de bandes noires : elles
+-- cachaient des boutons et s'arrêtaient avant les bords sur téléphone (H-028).
 -- Caméra : secousses (à multiplier au CFrame de la caméra), couleurs et flou passagers.
 -- Monde : charge (anneau, étincelles, cubes qui lévitent), onde de choc, cubes projetés, poussière, courants d'air.
 -- Sons : charge, impulsion, souffle, vent en boucle qui suit la vitesse.
@@ -29,8 +30,7 @@ local NB_LIGNES = 30
 local CinemaSaut = {}
 
 local gui: ScreenGui
-local bandeHaut: Frame
-local bandeBas: Frame
+local plein: ScreenGui -- flash et lignes de vitesse : tout l'écran, encoche et bords arrondis compris
 local flashCadre: Frame
 local lignes: { Frame } = {}
 local compteur: TextLabel
@@ -124,22 +124,16 @@ local function construire()
 	gui.Enabled = false
 	gui.Parent = player:WaitForChild("PlayerGui")
 
-	for i, haut in { true, false } do
-		local b = Instance.new("Frame")
-		b.Name = if haut then "BandeHaut" else "BandeBas"
-		b.BackgroundColor3 = Color3.new(0, 0, 0)
-		b.BorderSizePixel = 0
-		b.AnchorPoint = Vector2.new(0, if haut then 1 else 0)
-		b.Position = UDim2.fromScale(0, if haut then 0 else 1)
-		b.Size = UDim2.fromScale(1, 0.1)
-		b.ZIndex = 5
-		b.Parent = gui
-		if i == 1 then
-			bandeHaut = b
-		else
-			bandeBas = b
-		end
-	end
+	plein = Instance.new("ScreenGui")
+	plein.Name = "CinemaPlein"
+	plein.ScreenInsets = Enum.ScreenInsets.None
+	plein.ResetOnSpawn = false
+	plein.DisplayOrder = 91
+	plein.Enabled = false
+	plein.Parent = player:WaitForChild("PlayerGui")
+	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+		plein.Enabled = gui.Enabled
+	end)
 
 	flashCadre = Instance.new("Frame")
 	flashCadre.Name = "Flash"
@@ -148,13 +142,13 @@ local function construire()
 	flashCadre.BackgroundTransparency = 1
 	flashCadre.BorderSizePixel = 0
 	flashCadre.ZIndex = 10
-	flashCadre.Parent = gui
+	flashCadre.Parent = plein
 
 	local cadreLignes = Instance.new("Frame")
 	cadreLignes.Name = "Lignes"
 	cadreLignes.Size = UDim2.fromScale(1, 1)
 	cadreLignes.BackgroundTransparency = 1
-	cadreLignes.Parent = gui
+	cadreLignes.Parent = plein
 	for _ = 1, NB_LIGNES do
 		local l = Instance.new("Frame")
 		l.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -299,15 +293,9 @@ local function construire()
 	ombre.Parent = point
 end
 
--- Bandes de cinéma : entrent en glissant (hauteur : part de l'écran pour chacune, 0,1 par défaut), ou ressortent
-function CinemaSaut.bandes(visibles: boolean, duree: number?, hauteur: number?)
+-- Allume l'écran de la cinématique (éteint par toutArreter)
+function CinemaSaut.montrer()
 	gui.Enabled = true
-	local d = duree or 0.4
-	local h = hauteur or 0.1
-	bandeHaut.Size = UDim2.fromScale(1, math.max(h, 0.1))
-	bandeBas.Size = UDim2.fromScale(1, math.max(h, 0.1))
-	tween(bandeHaut, d, { Position = UDim2.fromScale(0, if visibles then h else 0) })
-	tween(bandeBas, d, { Position = UDim2.fromScale(0, if visibles then 1 - h else 1) })
 end
 
 -- Vitesse du temps des effets de la charge : 1 normal, moins au ralenti (particules, anneaux, éclairs)
@@ -335,7 +323,7 @@ function CinemaSaut.lignes(intensite: number)
 end
 
 local function majLignes()
-	local taille = gui.AbsoluteSize
+	local taille = plein.AbsoluteSize
 	local centre = taille / 2
 	local diag = taille.Magnitude / 2
 	for _, l in lignes do
@@ -886,8 +874,6 @@ function CinemaSaut.toutArreter()
 	trauma = 0
 	numeroBanniere += 1
 	gui.Enabled = false
-	bandeHaut.Position = UDim2.fromScale(0, 0)
-	bandeBas.Position = UDim2.fromScale(0, 1)
 	flashCadre.BackgroundTransparency = 1
 	compteur.Visible = false
 	compteur.TextColor3 = OR

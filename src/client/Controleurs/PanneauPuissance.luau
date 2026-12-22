@@ -79,7 +79,17 @@ end
 function Panneau.demarrer()
 	gui = Interface.ecran("PanneauPuissance")
 	local groupe = gui:WaitForChild("Groupe")
-	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)
+	local echelle = groupe:WaitForChild("Echelle") :: UIScale
+	Interface.suivreEchelle(echelle)
+	if Interface.tactile() then
+		-- sur écran tactile les valeurs du HUD sont en haut à gauche (H-028) : le panneau s'ouvre à leur droite
+		groupe.AnchorPoint = Vector2.zero
+		local function placer()
+			groupe.Position = UDim2.fromOffset(14 + 200 * echelle.Scale, 6)
+		end
+		placer()
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(placer)
+	end
 	local cadre = groupe:WaitForChild("FenetreJackpot")
 	lblValeur = cadre:WaitForChild("Valeur") :: TextLabel
 	lblArrivee = cadre:WaitForChild("Arrivee"):WaitForChild("Contenu"):WaitForChild("Zone") :: TextLabel

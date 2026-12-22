@@ -59,6 +59,15 @@ function SautAuto.demarrer()
 	echelle.Name = "Echelle"
 	echelle.Parent = bouton
 	Interface.suivreEchelle(echelle)
+	if Interface.tactile() then
+		-- le bas à droite est au bouton de saut de Roblox : sous Animaux, en haut à droite (H-028)
+		bouton.AnchorPoint = Vector2.new(1, 0)
+		local function placer()
+			bouton.Position = UDim2.new(1, -16, 0, 6 + 86 * echelle.Scale)
+		end
+		echelle:GetPropertyChangedSignal("Scale"):Connect(placer)
+		placer()
+	end
 	local coin = Instance.new("UICorner")
 	coin.CornerRadius = UDim.new(1, 0)
 	coin.Parent = bouton

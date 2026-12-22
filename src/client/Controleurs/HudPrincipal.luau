@@ -6,6 +6,8 @@
 -- immobiles (ils ne flottent plus, demande de Mathieu le 2026-12-18), rayons dorés qui tournent derrière la Boutique (un tour en 9 s), reflet qui la
 -- balaie (toutes les 2,8 s), étincelle qui scintille, pastille rouge qui bat sur Animaux (animaux nouveaux depuis
 -- la dernière ouverture de l'écran Animaux), « +$ » qui montent de l'argent, revenu par seconde sous l'argent.
+-- Sur écran tactile (H-028), tout passe en haut et en plus petit, hors des pouces (rangerTactile) : Index et Boutique
+-- côte à côte en haut à gauche, la puissance et l'argent dessous, Animaux en haut à droite (« Auto » dessous : SautAuto).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -194,6 +196,37 @@ local function pastille(b: GuiObject): (number) -> ()
 	end
 end
 
+-- Place des éléments sur écran tactile (les places du plan restent celles du PC)
+local TACTILE_MENU, TACTILE_ANIMAUX, TACTILE_VALEURS = 0.65, 0.75, 0.85 -- taille par rapport au PC
+local function rangerTactile(hud: ScreenGui)
+	local gauche, droite = hud:WaitForChild("Gauche") :: Frame, hud:WaitForChild("Droite") :: Frame
+	local valeurs = hud:WaitForChild("Valeurs") :: Frame
+	gauche.AnchorPoint = Vector2.zero
+	gauche.Position = UDim2.fromOffset(16, 6)
+	gauche.Size = UDim2.fromOffset(184, 80)
+	-- la Boutique passe de sous l'Index à sa droite, avec ses rayons et son étincelle (décalage et non position : son
+	-- ancre a pu être recentrée par Interface.animerBouton)
+	local decalage = UDim2.fromOffset(104, -110)
+	for _, nom in { "Boutique", "Rayons", "Etincelle" } do
+		local o = gauche:FindFirstChild(nom) :: GuiObject?
+		if o then
+			o.Position += decalage
+		end
+	end
+	droite.AnchorPoint = Vector2.new(1, 0)
+	droite.Position = UDim2.new(1, -16, 0, 6)
+	valeurs.AnchorPoint = Vector2.zero
+	local echelle = gauche:WaitForChild("Echelle") :: UIScale
+	Interface.suivreEchelle(echelle, TACTILE_MENU)
+	Interface.suivreEchelle(droite:WaitForChild("Echelle") :: UIScale, TACTILE_ANIMAUX)
+	Interface.suivreEchelle(valeurs:WaitForChild("Echelle") :: UIScale, TACTILE_VALEURS)
+	local function placer()
+		Interface.deplacer(valeurs, UDim2.fromOffset(14, 6 + 100 * echelle.Scale)) -- sous les noms des boutons
+	end
+	echelle:GetPropertyChangedSignal("Scale"):Connect(placer)
+	placer()
+end
+
 -- Visible hors du mode saut (appelé par le contrôleur Saut)
 function HudPrincipal.montrer(visible: boolean)
 	for _, e in ecrans do
@@ -210,6 +243,10 @@ function HudPrincipal.demarrer()
 				Interface.suivreEchelle(d)
 			end
 		end
+	end
+
+	if Interface.tactile() then
+		rangerTactile(hud)
 	end
 
 	local valeurs = hud:WaitForChild("Valeurs")

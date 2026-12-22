@@ -20,6 +20,7 @@ return {
 	CAGE_SUEUR = "%s 💧 par squat",
 	CAGE_PRIX = "$%s",
 	CAGE_MAX = "MAX",
+	CAGE_DESCENDRE = "Descends !", -- à la place du prix tant que le joueur est sur sa machine
 	CAGE_AMELIOREE = "Cage améliorée : %s ! %s 💧 par squat",
 	-- Gains partis du joueur pendant les squats (HudSquat, demande de Mathieu le 2026-12-18)
 	SQUAT_GAIN_SUEUR = "+%s", -- à côté de la goutte
@@ -68,7 +69,7 @@ return {
 	VENTE_SUR = "SÛR ?", -- deuxième clic demandé avant de vendre un animal rare ou tout le sac
 	VENTE_GAIN = "+$%s", -- monte depuis l'argent du HUD après une vente
 	VENTE_TAMPON = "VENDU", -- tampon posé sur la carte d'un animal vendu
-	VENTE_VIDE = "Tu n'as aucun animal. Saute et attrapes-en !", -- menu du marchand sans aucun animal
+	VENTE_VIDE = "Ton sac à dos est vide. Saute et attrape des animaux !", -- menu du marchand sans rien à vendre
 	-- Écran de l'index (EcranIndex)
 	INDEX_INCONNU = "???",
 	INDEX_POURCENT = "(%d%%)",
@@ -115,7 +116,7 @@ return {
 	BOUTIQUE_VALEUR_SAUTS = "+%s sauts",
 	-- Écran de vente (EcranVente)
 	VENTE_TOUT = "Vendre tout (%d)",
-	VENTE_VALEUR = "VALEUR DE TES ANIMAUX", -- ce que « Vendre tout » rapporte (sans les animaux gardés)
+	VENTE_VALEUR = "VALEUR DU SAC À DOS", -- ce que « Vendre tout » rapporte (sans les animaux gardés)
 	-- Écran du retour (HorsLigne)
 	HORS_LIGNE_ABSENCE = "Tu étais absent %s", -- durée de l'absence
 	HORS_LIGNE_TITRE = "Tes animaux ont rapporté",

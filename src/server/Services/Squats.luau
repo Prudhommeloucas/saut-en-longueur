@@ -96,7 +96,8 @@ local function ameliorerCage(player: Player)
 	local data = Donnees.donnees(player)
 	local s = data and data.squat
 	local maintenant = os.clock()
-	if not s or maintenant - (dernierAchat[player] or 0) < SquatConfig.DELAI_ACHAT_CAGE then
+	-- pas pendant les squats : la machine serait reposée sous le joueur, ce qui coupe son mouvement (H-028)
+	if not s or surSaMachine(player) or maintenant - (dernierAchat[player] or 0) < SquatConfig.DELAI_ACHAT_CAGE then
 		return
 	end
 	dernierAchat[player] = maintenant
