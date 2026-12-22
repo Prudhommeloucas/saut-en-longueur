@@ -48,3 +48,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-18 — T-502 : gains du squat plus visuels (goutte et sueur à chaque répétition, explosion « bras +1 » qui vole au compteur de force à chaque niveau), essayés et posés dans la place partagée (version 517).
 - 2026-12-18 — T-502 : titre animé « NIVEAU UP! » / « +N FORCE » à chaque niveau de squat (lettres dorées qui tombent, reflet, étincelles, rayons ; `HudSquat`, `Textes`), étincelle `hud_etincelle` 139520800215419 ; douze idées de gains et la maquette animée ajoutées à la planche T-501. Place partagée, version 519.
 - 2026-12-18 — T-502 : « NIVEAU UP! » retouché (plus rapide, plus petit, lettres en vague, sans rayons). Place partagée enregistrée.
+- 2026-12-22 — H-022 terminée : déco de plaine au spawn (117 modèles, 2 928 Parts, sans collision : corniches, sommets des murs, derrière les enclos, coins est), plan `assets/plans/deco_spawn.luau`. 60 i/s en essai, place partagée version 531.
