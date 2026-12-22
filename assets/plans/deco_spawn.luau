@@ -4,7 +4,7 @@
 --   - sur les corniches d'herbe à mi-hauteur des murs (nord, sud, ouest, et les deux pans est autour de l'ouverture) ;
 --   - en haut des murs, de grands arbres espacés, vus de loin ;
 --   - au sol, seulement derrière les enclos (bande de 8 studs contre le mur ouest) et deux peupliers aux coins est,
---     qui encadrent les panneaux de classement. Le passage devant les enclos, les stands et l'aire de saut restent vides.
+--     à côté des panneaux de classement (H-026). Le passage devant les enclos, les stands et l'aire de saut restent vides.
 -- Revient sur « pas de décor au spawn » (choix de KHALDI, 2026-12-02) à la demande de Mathieu.
 -- Purement visuel : CanCollide, CanQuery et CanTouch à false, aucun code ne le lit. Tirage fixe (graine) : relancer
 -- refait exactement la même déco.
@@ -106,10 +106,11 @@ sommet(Vector3.new(-4, SOMMET, 996), Vector3.new(-4, SOMMET, 1304), 30) -- ouest
 for i, z in { 1004, 1032, 1062, 1092, 1121, 1150, 1180, 1209, 1239, 1268, 1296 } do
 	poser(if i % 2 == 0 then "Buisson" else "Fleurs", 34, SOL, z, 1)
 end
-poser("Peuplier", 142, SOL, 1006, 1.2)
-poser("Fleurs", 143, SOL, 1014, 1)
-poser("Peuplier", 142, SOL, 1294, 1.2)
-poser("Fleurs", 143, SOL, 1286, 1)
+-- (H-026 : contre les murs nord et sud, x 140, pour laisser le mur est aux quatre panneaux de classement)
+poser("Peuplier", 140, SOL, 1005, 1.2)
+poser("Fleurs", 132, SOL, 1004, 1)
+poser("Peuplier", 140, SOL, 1295, 1.2)
+poser("Fleurs", 132, SOL, 1296, 1)
 
 dossier.Parent = Spawn
 local parts = 0

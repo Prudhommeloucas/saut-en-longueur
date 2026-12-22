@@ -51,6 +51,10 @@ Donnees.MODELE = {
 	guide = 0,
 	-- T-801 : rappels déjà montrés (rappels[cle] = true, Config/Guide.RAPPELS)
 	rappels = {},
+	-- H-026 : temps passé en jeu, en secondes, cumulé entre les sessions (compté par le service Donnees), et Robux
+	-- dépensés dans le jeu (prix réel des produits livrés et des passes achetés en jeu, service Achats). Classements.
+	tempsDeJeu = 0,
+	robuxDepenses = 0,
 }
 
 return Donnees

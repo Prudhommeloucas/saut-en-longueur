@@ -15,7 +15,8 @@ Workspace
     Couloir
       Zone1          SousZone1, SousZone2, SousZone3, Sol, Murs, Decor (décor du biome)
       Zone2 …
-  Classements        ClassementRecord, ClassementRevenu : panneaux des classements au spawn (assets/plans/classements.luau)
+  Classements        ClassementRecord, ClassementRevenu, ClassementTemps, ClassementRobux : panneaux des classements au
+                     spawn, contre le mur est (assets/plans/classements.luau)
 ReplicatedStorage
   Shared             code (Rojo)
   Assets
@@ -114,7 +115,7 @@ Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effet
 | `RetourSpawn` | Part invisible et sans collision où le joueur réapparaît après un saut, tourné vers +X | — | lu par le code (T-303) |
 | `LigneDepart` | Model dans `Map.Spawn` : bande de lumière blanche (`Voile`, SurfaceGui en dégradé, SurfaceLight vers le spawn) juste devant l'aire de saut, sur sa seule largeur (80 × 6 studs, collée au sol, pile sur son bord côté spawn) ; sans collision ni requête | — | plan `assets/plans/ligne_depart.luau` (H-004 à H-010, 2026-12-17, P3) |
 | `BarriereCouloir` | Deux Parts invisibles avec collision dans `Map.Spawn.Murs`, au bord +X du sol du spawn de chaque côté de l'aire de saut (z 1066 à 1110 et 1190 à 1234) : on ne descend pas dans le couloir à pied | — | Studio (2026-12-10, P2) |
-| `Classement` | Model d'un panneau de classement (`Workspace.Classements`, T-504), contre un mur est du spawn, tourné vers -X | `Type` = `Record` ou `Revenu` ; une Part `Ecran` (PrimaryPart) dont le SurfaceGui `Tableau` a dix Frames `Ligne1` … `Ligne10` (TextLabel `Rang`, ImageLabel `Avatar`, TextLabels `Nom` et `Valeur`) et un TextLabel `Vide` ; le service `Classements` remplit les lignes | lu par le code (T-504) |
+| `Classement` | Model d'un panneau de classement (`Workspace.Classements`, T-504, H-026), contre un mur est du spawn, tourné vers -X | `Type` = `Record`, `Revenu`, `Temps` (temps de jeu) ou `Robux` (Robux dépensés) ; une Part `Ecran` (PrimaryPart) dont le SurfaceGui `Tableau` a dix Frames `Ligne1` … `Ligne10` (TextLabel `Rang`, ImageLabel `Avatar`, TextLabels `Nom` et `Valeur`) et un TextLabel `Vide` ; le service `Classements` remplit les lignes | lu par le code (T-504) |
 
 Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Stand` (stands de l'ancienne boutique), `Incubateur` (œufs), `DecorAnime` (gardé). Les tags `Anneau` et `Magasin` ne sont plus lus depuis T-300.
 

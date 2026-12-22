@@ -1,5 +1,6 @@
--- Classements (T-504, D-33) : record et revenu par seconde, mondiaux, dix premiers sur les panneaux du spawn
--- (Workspace.Classements, modèles tagués « Classement », attribut Type). Service serveur Classements.
+-- Classements (T-504, D-33 ; H-026) : record, revenu par seconde, temps de jeu et Robux dépensés, mondiaux, dix
+-- premiers sur les panneaux du spawn (Workspace.Classements, modèles tagués « Classement », attribut Type).
+-- Service serveur Classements.
 local Classements = {}
 
 -- OrderedDataStore de chaque classement (Type des panneaux). En Studio, SUFFIXE_STUDIO est ajouté au nom : les parties
@@ -7,6 +8,8 @@ local Classements = {}
 Classements.MAGASINS = {
 	Record = "SautEnLongueur_ClassementRecord",
 	Revenu = "SautEnLongueur_ClassementRevenu",
+	Temps = "SautEnLongueur_ClassementTemps", -- secondes entières de jeu (H-026)
+	Robux = "SautEnLongueur_ClassementRobux", -- Robux dépensés, entiers (H-026)
 }
 Classements.SUFFIXE_STUDIO = "_Studio"
 

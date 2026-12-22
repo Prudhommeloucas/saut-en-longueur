@@ -125,6 +125,7 @@ return {
 	DUREE_H = "%d h %02d",
 	DUREE_H_PILE = "%d h",
 	DUREE_J = "%d j %d h",
+	CLASSEMENT_ROBUX = "\u{E002} %s", -- panneau « Robux dépensés » (H-026) : icône Robux et montant abrégé
 	PUISSANCE_ATTERRISSAGE = "Atterrissage : zone %d-%d",
 	PUISSANCE_ATTERRISSAGE_INCONNU = "Atterrissage : ?",
 	-- Premières minutes guidées (T-801, Config/Guide) : une consigne par étape

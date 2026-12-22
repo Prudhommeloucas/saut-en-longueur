@@ -1,10 +1,12 @@
--- Classements (T-504, D-33) : deux classements mondiaux, record et revenu par seconde, affichés sur les panneaux du
--- spawn (Workspace.Classements, modèles tagués « Classement », attribut Type = "Record" ou "Revenu" ; panneaux
--- construits par assets/plans/classements.luau).
+-- Classements (T-504, D-33 ; H-026) : quatre classements mondiaux, record, revenu par seconde, temps de jeu et Robux
+-- dépensés, affichés sur les panneaux du spawn (Workspace.Classements, modèles tagués « Classement », attribut
+-- Type = "Record", "Revenu", "Temps" ou "Robux" ; panneaux construits par assets/plans/classements.luau).
 --   - Écriture : toutes les ECRITURE secondes et au départ du joueur, son score s'il a monté depuis la dernière
---     écriture (attribut Record en mètres, attribut RevenuParSeconde du service Enclos).
+--     écriture (attribut Record en mètres, attribut RevenuParSeconde du service Enclos, tempsDeJeu et robuxDepenses
+--     du profil).
 --   - Stockage : OrderedDataStore n'accepte que des entiers. Record : Nombres.cleDistance (centimètres, puis un
 --     logarithme). Revenu : Nombres.cleGrand (logarithme × PRECISION_REVENU), pour les revenus jusqu'à 10^30.
+--     Temps : secondes entières. Robux : tels quels.
 --   - Lecture : toutes les LECTURE secondes, les dix premiers de chaque classement, écrits dans le SurfaceGui
 --     « Tableau » de l'écran du panneau (rang, tête de l'avatar, nom affiché, valeur).
 -- En Studio, les magasins ont le suffixe SUFFIXE_STUDIO (Config/Classements).
@@ -23,8 +25,8 @@ local Donnees = require(script.Parent.Donnees)
 
 local Classements = {}
 
-type Type = "Record" | "Revenu"
-local TYPES: { Type } = { "Record", "Revenu" }
+type Type = "Record" | "Revenu" | "Temps" | "Robux"
+local TYPES: { Type } = { "Record", "Revenu", "Temps", "Robux" }
 
 local magasins: { [string]: OrderedDataStore } = {}
 local ecrits: { [Player]: { [string]: number } } = {} -- dernière clé écrite par joueur et par classement
@@ -51,15 +53,39 @@ local function cle(player: Player, t: Type): number
 	if t == "Record" then
 		local r = player:GetAttribute("Record")
 		return Nombres.cleDistance(if type(r) == "number" then r else 0)
+	elseif t == "Temps" then
+		return math.floor(Donnees.tempsDeJeu(player))
+	elseif t == "Robux" then
+		local d = Donnees.donnees(player)
+		return math.floor(if d and type(d.robuxDepenses) == "number" then d.robuxDepenses else 0)
 	end
 	local r = player:GetAttribute("RevenuParSeconde")
 	return Nombres.cleGrand(if type(r) == "number" then r else 0, Config.PRECISION_REVENU)
+end
+
+-- Durée de jeu : « 45 min », « 2 h 05 », « 3 h », « 1 j 4 h » (comme l'écran du retour)
+local function duree(secondes: number): string
+	local minutes = math.floor(secondes / 60)
+	local heures = math.floor(minutes / 60)
+	if heures >= 24 then
+		return string.format(Textes.DUREE_J, heures // 24, heures % 24)
+	elseif heures >= 1 then
+		local reste = minutes % 60
+		return if reste == 0
+			then string.format(Textes.DUREE_H_PILE, heures)
+			else string.format(Textes.DUREE_H, heures, reste)
+	end
+	return string.format(Textes.DUREE_MIN, math.max(1, minutes))
 end
 
 -- Texte de la valeur affichée d'après une clé
 local function valeur(t: Type, c: number): string
 	if t == "Record" then
 		return Nombres.distance(Nombres.depuisCleDistance(c))
+	elseif t == "Temps" then
+		return duree(c)
+	elseif t == "Robux" then
+		return string.format(Textes.CLASSEMENT_ROBUX, Nombres.abreger(c))
 	end
 	return string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(Nombres.depuisCleGrand(c, Config.PRECISION_REVENU), 1))
 end

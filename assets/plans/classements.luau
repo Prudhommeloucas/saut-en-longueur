@@ -1,10 +1,13 @@
--- Panneaux des classements (T-504, D-33) : deux grands panneaux en cubes à studs au spawn, contre les faces
--- intérieures des murs est, de chaque côté de l'ouverture vers le couloir, tournés vers le point d'apparition (-X).
---   - « Record » contre MurEst1 (côté -Z), « Revenu » contre MurEst2 (côté +Z).
+-- Panneaux des classements (T-504, D-33 ; H-026) : quatre grands panneaux en cubes à studs au spawn, contre les
+-- faces intérieures des murs est, deux de chaque côté de l'ouverture vers le couloir, tournés vers le point
+-- d'apparition (-X).
+--   - Contre MurEst1 (Z 0 à 66 du plan) : « Record » près de l'ouverture, « Temps » vers le coin (H-026).
+--   - Contre MurEst2 (Z 234 à 300 du plan) : « Revenu » près de l'ouverture, « Robux » vers le coin (H-026).
+--   - Bandeaux de 26 studs, 2 studs entre deux panneaux d'un même pan.
 --   - Chaque panneau : cadre de cubes, bandeau de titre, écran (Part « Ecran ») dont la face avant porte un
 --     SurfaceGui « Tableau » : un titre et dix lignes « Ligne1 » … « Ligne10 » (Rang, Avatar, Nom, Valeur), plus une
 --     ligne « Vide » montrée tant que personne n'est classé. Le service Classements écrit dans ces lignes.
---   - Modèles tagués « Classement », attribut Type = "Record" ou "Revenu" (Contrats.md).
+--   - Modèles tagués « Classement », attribut Type = "Record", "Revenu", "Temps" ou "Robux" (Contrats.md).
 -- Se lance dans Studio (MCP execute_luau, mode Edit) ; remplace Workspace.Classements s'il existe.
 local CollectionService = game:GetService("CollectionService")
 
@@ -25,12 +28,17 @@ local function rgb(hex: string): Color3
 	return Color3.fromHex(hex)
 end
 
+-- Sur une seule ligne (le texte se replie seul) : un retour à la ligne dans textes.csv deviendrait CRLF sous Windows
+local VIDE_SAUT = "Personne pour l'instant ! Saute pour être le premier."
+
+-- z : centre du panneau le long du mur (repère du plan)
 local PANNEAUX = {
 	{
 		nom = "ClassementRecord",
 		type = "Record",
-		z = 33, -- centre, comme MurEst1 (Z 0 à 66 du plan)
+		z = 47, -- MurEst1, côté ouverture
 		titre = "MEILLEURS SAUTS",
+		vide = VIDE_SAUT,
 		cadre = rgb("#ffb020"),
 		cadreSombre = rgb("#e08a00"),
 		bandeau = rgb("#ff7a1a"),
@@ -38,11 +46,32 @@ local PANNEAUX = {
 	{
 		nom = "ClassementRevenu",
 		type = "Revenu",
-		z = 267, -- comme MurEst2 (Z 234 à 300 du plan)
+		z = 253, -- MurEst2, côté ouverture
 		titre = "PLUS GROS REVENUS",
+		vide = VIDE_SAUT,
 		cadre = rgb("#5fd35f"),
 		cadreSombre = rgb("#33a833"),
 		bandeau = rgb("#1fa85a"),
+	},
+	{
+		nom = "ClassementTemps",
+		type = "Temps",
+		z = 19, -- MurEst1, côté coin nord
+		titre = "TEMPS DE JEU",
+		vide = "Personne pour l'instant ! Joue pour être le premier.",
+		cadre = rgb("#4fb6ff"),
+		cadreSombre = rgb("#1f86e0"),
+		bandeau = rgb("#2f6cf0"),
+	},
+	{
+		nom = "ClassementRobux",
+		type = "Robux",
+		z = 281, -- MurEst2, côté coin sud
+		titre = "ROBUX DÉPENSÉS",
+		vide = "Personne pour l'instant ! Sois le premier à soutenir le jeu.",
+		cadre = rgb("#c27bff"),
+		cadreSombre = rgb("#9446e6"),
+		bandeau = rgb("#b03ad8"),
 	},
 }
 
@@ -214,7 +243,7 @@ for _, def in PANNEAUX do
 	texte(
 		sg,
 		"Vide",
-		"Personne pour l'instant !\nSaute pour être le premier.",
+		def.vide,
 		marge,
 		hauteurPx / 2 - 80,
 		largeurPx - 2 * marge,

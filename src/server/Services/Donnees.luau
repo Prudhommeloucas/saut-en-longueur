@@ -102,6 +102,7 @@ local lectureSeule: { [Player]: boolean } = {} -- profil plus récent que le cod
 local files: { [number]: { thread } } = {}
 local fermeture = false -- arrêt du serveur en cours : un chargement qui aboutit libère le verrou
 local auChargement = {} -- fonctions appelées quand un joueur est chargé
+local horloges: { [Player]: number } = {} -- os.clock() du dernier ajout au temps de jeu (H-026)
 
 local function fictif(): boolean
 	return RunService:IsStudio() and DonneesConfig.MODE_STUDIO == "fictif"
@@ -373,8 +374,21 @@ local function ecrireAvecReessais(userId: number, session: string, data: any, fi
 	return "erreur"
 end
 
+-- Ajoute au profil le temps passé en jeu depuis le dernier ajout (H-026)
+local function compterTemps(player: Player)
+	local data = profils[player]
+	local depuis = horloges[player]
+	if not (data and depuis) then
+		return
+	end
+	local maintenant = os.clock()
+	data.tempsDeJeu = (data.tempsDeJeu or 0) + (maintenant - depuis)
+	horloges[player] = maintenant
+end
+
 -- Recopie l'état visible du joueur (leaderstats, attributs) dans son profil
 local function ecrire(player: Player)
+	compterTemps(player)
 	local data = profils[player]
 	local ls = player:FindFirstChild("leaderstats")
 	if not (data and ls) then
@@ -434,6 +448,7 @@ local function sauvegarder(player: Player, finale: boolean): (boolean, boolean)
 	if finale then
 		-- Avant toute attente : plus aucune modification du profil ni seconde sauvegarde finale.
 		profils[player] = nil
+		horloges[player] = nil
 	end
 	local sauve, perdue = fictif(), false -- fictif : rien à écrire
 	if session then
@@ -510,6 +525,7 @@ local function arrivee(player: Player)
 	end
 	afficher(player, data)
 	profils[player] = data
+	horloges[player] = os.clock()
 	sortir(userId)
 	if not fictif() then
 		task.spawn(autosauvegarde, player)
@@ -547,6 +563,13 @@ end
 -- Pour ce qui a un attribut ou une leaderstat (pièces, stats…), passer par l'attribut : il est recopié ici.
 function Donnees.donnees(player: Player)
 	return profils[player]
+end
+
+-- Temps passé en jeu par le joueur, en secondes, toutes sessions comprises (H-026) ; 0 s'il n'est pas chargé
+function Donnees.tempsDeJeu(player: Player): number
+	compterTemps(player)
+	local data = profils[player]
+	return if data then data.tempsDeJeu or 0 else 0
 end
 
 -- Appelle fn(player) pour chaque joueur chargé, déjà présent ou à venir

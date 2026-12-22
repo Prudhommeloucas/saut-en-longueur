@@ -4,7 +4,7 @@ Jeu en français et en anglais dès la sortie ([[Vision]]), traduction automatiq
 
 ## Le tableau
 
-`assets/traduction/textes.csv`, au format d'une table de localisation de Roblox (`Key, Source, Context, Example, en`), langue source : **français**. 887 lignes au 2026-12-21. Rojo l'envoie dans la place comme `LocalizationService.Textes` (`default.project.json`) : le modifier, c'est modifier la traduction du jeu.
+`assets/traduction/textes.csv`, au format d'une table de localisation de Roblox (`Key, Source, Context, Example, en`), langue source : **français**. 892 lignes au 2026-12-22 (titres et textes vides des panneaux de classement ajoutés à H-026. Pas de retour à la ligne dans un texte du tableau : git l'écrirait en CRLF sous Windows et le texte ne serait plus reconnu). Rojo l'envoie dans la place comme `LocalizationService.Textes` (`default.project.json`) : le modifier, c'est modifier la traduction du jeu.
 
 - **Textes de `Config/Textes`** (avec une clé, la même que dans le code). Les `%s` et `%d` y deviennent `{1}`, `{2}`… (format de `Translator:FormatByKey`). Les textes faits seulement de chiffres et de signes (`%d / %d`, `$%s`, `MAX`, `???`, `x%s`, `%d min`…) n'y sont pas : ils restent tels quels dans toutes les langues.
 - **Noms** (sans clé, reconnus par leur texte) : 180 animaux et secrets, 20 zones, 60 chaussures, 60 cages, 26 enclos, 7 mutations, 6 tailles, 7 raretés, passes et leurs descriptions, produits, sections de la boutique, nom du jeu (D-16).

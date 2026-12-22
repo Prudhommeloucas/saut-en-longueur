@@ -9,6 +9,9 @@
 -- ChanceServeur, ChanceServeurFin, ChanceServeurNom (sur Workspace, lus par Produits.chanceServeur).
 -- Cadeau : l'acheteur choisit d'abord le destinataire et le produit (événement ChoisirCadeau, réponse CadeauChoisi) ;
 -- le reçu qui suit, s'il est de ce produit et arrive dans les Produits.CADEAU_DELAI s, est livré au destinataire.
+-- Robux dépensés (H-026, classement « Robux ») : ajoutés à robuxDepenses du profil de l'acheteur, au prix réel payé
+-- (CurrencySpent du reçu livré ; prix du passe donné par Roblox, à l'achat en jeu, ou à l'arrivée pour un passe
+-- possédé que le profil ne connaissait pas : acheté sur la page du jeu).
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local PolicyService = game:GetService("PolicyService")
@@ -42,6 +45,20 @@ local function poserPasse(player: Player, cle: string, possede: boolean)
 	end
 end
 
+-- Ajoute le prix d'un passe aux Robux dépensés du joueur
+local function compterPasse(player: Player, id: number)
+	local ok, infos = pcall(function()
+		return MarketplaceService:GetProductInfoAsync(id, Enum.InfoType.GamePass)
+	end)
+	local prix = ok and type(infos) == "table" and tonumber(infos.PriceInRobux)
+	local d = Donnees.donnees(player)
+	if prix and d then
+		d.robuxDepenses = (d.robuxDepenses or 0) + prix
+	elseif not ok then
+		warn(`[Achats] prix du passe {id} introuvable, Robux dépensés de {player.Name} non comptés : {infos}`)
+	end
+end
+
 local function verifierPasses(player: Player)
 	local d = Donnees.donnees(player)
 	for cle, passe in Passes.LISTE do
@@ -54,7 +71,12 @@ local function verifierPasses(player: Player)
 			end
 			if ok then
 				-- Roblox fait foi (un achat de test en Studio ne dure que la partie de test)
+				local connu = d and d.passes and d.passes[cle] == true
 				poserPasse(player, cle, possede == true)
+				if possede == true and d and not connu then
+					-- Acheté hors du jeu (page du jeu) depuis la dernière visite : compté maintenant
+					compterPasse(player, passe.id)
+				end
 			else
 				-- Roblox ne répond pas : on garde ce que le profil connaît
 				player:SetAttribute(Passes.attribut(cle), d and d.passes and d.passes[cle] == true or false)
@@ -69,9 +91,15 @@ local function surPasseAchete(player: Player, id: number, achete: boolean)
 	end
 	local cle, passe = Passes.de(id)
 	if cle and passe then
+		local deja = Passes.possede(player, cle)
 		poserPasse(player, cle, true)
 		Remotes.Notif:FireClient(player, string.format(Textes.ACHAT_PASSE, passe.nom))
-		task.spawn(Donnees.sauvegarderAsync, player)
+		task.spawn(function()
+			if not deja then
+				compterPasse(player, id)
+			end
+			Donnees.sauvegarderAsync(player)
+		end)
 	end
 end
 
@@ -204,6 +232,9 @@ local function traiterRecu(infos): Enum.ProductPurchaseDecision
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 	noterRecu(d, recu)
+	if infos.CurrencyType == Enum.CurrencyType.Robux and type(infos.CurrencySpent) == "number" then
+		d.robuxDepenses = (d.robuxDepenses or 0) + infos.CurrencySpent
+	end
 	if pour ~= acheteur then
 		-- Le destinataire d'abord : si sa sauvegarde échoue, le reçu reste à confirmer et sera repris plus haut
 		task.spawn(Donnees.sauvegarderAsync, pour)

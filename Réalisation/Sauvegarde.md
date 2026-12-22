@@ -21,6 +21,7 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - `Donnees.estCharge(player)`, `Donnees.auChargement(fn)`.
 - `Donnees.sauvegarderAsync(player)` : sauvegarde tout de suite et renvoie vrai si c'est écrit. À appeler après un achat en Robux, avant de le confirmer ([[Monétisation]]).
 - Pièces, record : passer par la leaderstat ou l'attribut, le service les recopie dans le profil.
+- Temps de jeu et Robux (H-026, 2026-12-22) : `tempsDeJeu` (secondes, toutes sessions) est compté par le service `Donnees` (depuis le chargement, à chaque recopie du profil) et lu par `Donnees.tempsDeJeu(player)` ; `robuxDepenses` est augmenté par `Achats` : `CurrencySpent` de chaque reçu livré (une seule fois, avec `recus`), prix Roblox d'un passe acheté en jeu, ou à l'arrivée pour un passe possédé que la copie `passes` du profil ne connaissait pas (acheté sur la page du jeu). Deux clés ajoutées au `MODELE` : pas de nouvelle version. Vérifié en partie de test : 232 s gardées d'une session à l'autre.
 - Produits (T-702) : `recus[PurchaseId] = os.time()` garde les reçus déjà livrés (`Produits.RECUS_GARDES` plus récents), pour ne jamais livrer deux fois ; `sautsChanceux` compte les sauts chanceux en réserve (publié dans l'attribut `SautsChanceux`). Le reçu n'est confirmé à Roblox qu'après une sauvegarde réussie (service `Achats`, [[Monétisation]]).
 
 ## Changer la forme des données
@@ -38,9 +39,9 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - Le DataStore n'est joignable qu'en partie lancée (Play), pas en mode Édition.
 - Repartir de zéro à T-301 : les profils de test de l'ancien magasin ProfileStore (`SautEnLongueur_Profils`) ne sont pas repris.
 
-## Classements (T-504)
+## Classements (T-504, H-026)
 
-- Deux `OrderedDataStore`, clé `<UserId>` : `SautEnLongueur_ClassementRecord` (record, `Nombres.cleDistance` : centimètres puis logarithme) et `SautEnLongueur_ClassementRevenu` (revenu par seconde, `Nombres.cleGrand` : log10(1 + revenu) × 10⁹). Un score n'y descend jamais (UpdateAsync). **Ne pas renommer ces magasins.**
+- Quatre `OrderedDataStore`, clé `<UserId>` : `SautEnLongueur_ClassementRecord` (record, `Nombres.cleDistance` : centimètres puis logarithme), `SautEnLongueur_ClassementRevenu` (revenu par seconde, `Nombres.cleGrand` : log10(1 + revenu) × 10⁹), `SautEnLongueur_ClassementTemps` (secondes entières de jeu) et `SautEnLongueur_ClassementRobux` (Robux dépensés), ces deux-là depuis H-026. Un score n'y descend jamais (UpdateAsync). **Ne pas renommer ces magasins.**
 - En Studio, les noms prennent le suffixe `_Studio` : les parties de test ont leurs propres classements.
 - Écriture toutes les 2 min et au départ, lecture des dix premiers chaque minute (`Config/Classements`, service `Classements`).
 
