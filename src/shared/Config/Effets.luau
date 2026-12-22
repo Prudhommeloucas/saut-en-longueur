@@ -5,6 +5,11 @@ local Effets = {}
 -- Secondes avant de retirer un effet ponctuel (le temps que ses particules retombent)
 Effets.DUREE = 6
 
+-- Particules d'une mutation posées sur les pièces de l'animal (HabillageAnimal, H-023) : seulement sur ses plus
+-- grandes pièces, débit multiplié pour garder le même total, total plafonné (en nombre de pièces d'avant)
+Effets.MUTATION_PIECES_MAX = 8
+Effets.MUTATION_DEBIT_MAX = 16
+
 -- La gerbe de sable grossit avec la distance du saut (service Saut), bornée
 Effets.SABLE_ECHELLE_MIN = 0.6
 Effets.SABLE_ECHELLE_MAX = 2.5

@@ -8,6 +8,7 @@ local AnimauxConfig = require(Config:WaitForChild("Animaux"))
 local Mutations = require(Config:WaitForChild("Mutations"))
 local Tailles = require(Config:WaitForChild("Tailles"))
 local Index = require(Config:WaitForChild("Index"))
+local EffetsConfig = require(Config:WaitForChild("Effets"))
 
 local HabillageAnimal = {}
 
@@ -106,6 +107,7 @@ function HabillageAnimal.creer(espece: string, mutationId: string?, tailleId: st
 		local melange = dossierMut:GetAttribute("Melange") or 0
 		local materiau = dossierMut:GetAttribute("Materiau")
 		local parties = dossierMut:FindFirstChild("Parties")
+		local porteurs: { BasePart } = {}
 		for _, p in modele:GetDescendants() do
 			if p:IsA("BasePart") and not estOeil(p) then
 				if typeof(couleur) == "Color3" then
@@ -123,7 +125,25 @@ function HabillageAnimal.creer(espece: string, mutationId: string?, tailleId: st
 					and not string.match(p.Name, "_[XZR]$")
 					and p.Size.X * p.Size.Y * p.Size.Z >= 1
 				then
-					clonerEnfants(parties, p)
+					table.insert(porteurs, p)
+				end
+			end
+		end
+		-- Les particules des pièces ne vont que sur les plus grandes (H-023 : un émetteur par pièce en mettait
+		-- jusqu'à 60 par animal) ; leur débit grandit pour garder le même total, plafonné
+		if parties and #porteurs > 0 then
+			table.sort(porteurs, function(a, b)
+				return a.Size.X * a.Size.Y * a.Size.Z > b.Size.X * b.Size.Y * b.Size.Z
+			end)
+			local n = math.min(#porteurs, EffetsConfig.MUTATION_PIECES_MAX)
+			local facteur = math.min(#porteurs, EffetsConfig.MUTATION_DEBIT_MAX) / n
+			for i = 1, n do
+				for _, enfant in parties:GetChildren() do
+					local copie = enfant:Clone()
+					if copie:IsA("ParticleEmitter") then
+						copie.Rate *= facteur
+					end
+					copie.Parent = porteurs[i]
 				end
 			end
 		end
@@ -144,6 +164,14 @@ function HabillageAnimal.creer(espece: string, mutationId: string?, tailleId: st
 	end
 
 	modele:ScaleTo(HabillageAnimal.echelle(modele, tailleId))
+	-- Décor pur : aucun code ne touche ni ne vise les pièces d'un animal (H-023), elles sortent des calculs de
+	-- contact et des rayons
+	for _, p in modele:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.CanTouch = false
+			p.CanQuery = false
+		end
+	end
 	return modele
 end
 
