@@ -193,3 +193,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-030 : place partagée synchronisée par Rojo (88 scripts identiques au dépôt, partie de test sans erreur). Pas encore publiée.
 - 2026-12-23 — T-804 : version 546 publiée (enclos pleins allégés, H-030), vérifiée par l'API. Reste l'essai sur téléphone, à plusieurs.
 - 2026-12-23 — T-804 : version 546 essayée sur téléphone par Loucas : rien à signaler (essai à cinq enclos pleins pas confirmé).
+- 2026-12-23 — T-804 : compte neuf essayé par Loucas (version 546), rien à signaler. Demande envoyée à P3 (H-003, « +$ » à la vente, HUD).

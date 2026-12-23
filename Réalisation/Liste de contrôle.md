@@ -15,7 +15,7 @@
 
 Dans le **jeu publié**, pas dans Studio.
 
-- [ ] Compte neuf : jouer 5 minutes, quitter, revenir : sueur, niveau, chaussures, animaux et enclos retrouvés. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; fait avec son compte habituel, à refaire avec un compte neuf.
+- [x] Compte neuf : jouer 5 minutes, quitter, revenir : sueur, niveau, chaussures, animaux et enclos retrouvés. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; fait avec son compte habituel, à refaire avec un compte neuf. (2026-12-23, P2) : refait par Loucas avec un compte neuf, version 546, rien à signaler.
 - [ ] Quitter pendant un saut et pendant la révélation : rien de perdu, pas d'animal en double.
 - [ ] Changer de serveur tout de suite après avoir quitté : le verrou de session laisse entrer après l'attente, rien n'est écrasé.
 - [ ] Revenus hors ligne : partir 10 minutes, revenir, la somme correspond à 10 minutes de revenus. Avec Repos prolongé, le plafond passe de 2 h à 12 h. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; reste le plafond avec Repos prolongé.
@@ -24,7 +24,7 @@ Dans le **jeu publié**, pas dans Studio.
 
 ## 2. Boucle de jeu
 
-- [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; fait avec son compte habituel, à refaire avec un compte neuf.
+- [x] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; fait avec son compte habituel, à refaire avec un compte neuf. (2026-12-23, P2) : refait par Loucas avec un compte neuf, version 546, rien à signaler.
 - [x] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone. (2026-12-23, P2, copie de la place du 21 décembre avec le code du dépôt : 20 sauts automatiques, 20 captures de la bonne zone, révélées et posées, aucune erreur de script. Squat et jauge à la main : vus dans les essais sur téléphone, pas dans chaque zone.)
 - [x] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio. (2026-12-21, P2) : lu dans le code (contrôleur Triche sans bouton hors de Studio, Squats.tricheForce refuse hors de Studio) ; à revoir dans le jeu publié.
 - [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5. Raté puis corrigé (2026-12-21, P2) : le lieu était réglé à 50 joueurs, passé à 5 sur le Creator Hub (Lieux → Accès, vérifié par l'API : serverSize 5). Reste l'essai à cinq dans le jeu publié.
