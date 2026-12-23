@@ -133,3 +133,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-027 Panneaux de classement du mur est recentrés vers l'ouverture et plus espacés (2026-12-22, P3)
 - [x] H-028 Retours du premier essai sur téléphone : vente de l'enclos, cage pendant les squats, bandes noires, HUD sous les pouces (2026-12-22, P2 ; Essayé en émulation iPhone 17 Pro ; reste à essayer sur un vrai téléphone après publication)
 - [x] H-029 Écran des chaussures : une seule rangée continue de 60 paires, fond du monde derrière chaque image, sans onglets ni flèches (2026-12-23, P2 ; Place partagée synchronisée ; pas encore publié ; reste à essayer à la manette et sur un vrai téléphone ; HUD.md (à P3) à mettre à jour)
+- [ ] H-030 Enclos pleins plus légers : images par seconde au spawn avec cinq enclos remplis (assignée : P2 par P2, 2026-12-23)
