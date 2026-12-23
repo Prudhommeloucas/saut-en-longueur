@@ -131,7 +131,6 @@ function Chaussures.acheter(player: Player, id: unknown)
 	c.possede[paire.id] = true
 	c.porte = paire.id
 	appliquer(player)
-	notif(player, string.format(Textes.CHAUSSURES_ACHETEE, paire.nom))
 	local zone = zoneDuStand(player)
 	if zone then
 		Effets.jouer("Confettis", zone.Position + Vector3.new(0, 5, 0))
@@ -146,7 +145,6 @@ function Chaussures.porter(player: Player, id: unknown)
 	end
 	c.porte = paire.id
 	appliquer(player)
-	notif(player, string.format(Textes.CHAUSSURES_PORTEE_NOTIF, paire.nom))
 end
 
 ---------------------------------------------------------------- Pour les autres services

@@ -44,8 +44,6 @@ return {
 	CHAUSSURES_PORTEE = "PORTÉE",
 	CHAUSSURES_VERROU = "VERROUILLÉ",
 	CHAUSSURES_PIECES = "$%s",
-	CHAUSSURES_ACHETEE = "Achetée et portée : %s !",
-	CHAUSSURES_PORTEE_NOTIF = "Tu portes : %s",
 	CHAUSSURES_AVANT = "Achète d'abord : %s",
 	CHAUSSURES_LOIN = "Va sur l'anneau de ton stand de chaussures pour acheter.",
 	SAUT_CONSIGNE = "Clique pour sauter !", -- jauge du saut (T-303)

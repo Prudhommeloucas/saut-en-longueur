@@ -28,8 +28,6 @@ Key,Source,Context,Example,en
 "CHAUSSURES_PORTER","PORTER","écran des chaussures, bouton","","EQUIP"
 "CHAUSSURES_PORTEE","PORTÉE","écran des chaussures, bouton","","EQUIPPED"
 "CHAUSSURES_VERROU","VERROUILLÉ","écran des chaussures, bouton","","LOCKED"
-"CHAUSSURES_ACHETEE","Achetée et portée : {1:translate} !","notification","Achetée et portée : Baskets !","Bought and equipped: {1:translate}!"
-"CHAUSSURES_PORTEE_NOTIF","Tu portes : {1:translate}","notification","Tu portes : Baskets","Now wearing: {1:translate}"
 "CHAUSSURES_AVANT","Achète d'abord : {1:translate}","notification","Achète d'abord : Crampons","Buy this first: {1:translate}"
 "CHAUSSURES_LOIN","Va sur l'anneau de ton stand de chaussures pour acheter.","notification","","Step on your shoe stand's ring to buy."
 "SAUT_CONSIGNE","Clique pour sauter !","jauge du saut","","Click to jump!"

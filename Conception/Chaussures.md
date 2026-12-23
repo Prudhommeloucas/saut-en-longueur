@@ -5,7 +5,7 @@ Les chaussures remplacent la nourriture et les arcs des références : elles ren
 ## Principe
 
 - Achetées en pièces au **stand de chaussures de son enclos**, visible de lui seul ([[Map]]). Le joueur en porte une paire ; une paire achetée est portée tout de suite, et on peut remettre une autre paire possédée.
-- Fenêtre du stand : une rangée de cartes qui défile, une par paire, avec son nom, sa rareté, son modèle, la sous-zone visée et un gros bouton « Acheter » (avec le prix) ou « Porter » ([[HUD]]).
+- Fenêtre du stand (H-029, 2026-12-23, demande de Loucas : moins d'étapes pour acheter) : les soixante paires **à la suite dans une seule rangée** qui défile (doigt, molette, barre du bas ; LB/RB ou Q/E sautent d'un monde), sans onglets ni flèches. Derrière chaque modèle, l'illustration de son monde (`Config/Chaussures.VIGNETTES`, les mêmes que l'Index) ; le nom du monde est au-dessus de sa première paire. Elle s'ouvre sur la prochaine paire à acheter, au centre, et avance d'elle-même après un achat : on achète à la suite sans bouger le doigt. Plus de message « Achetée et portée » ni « Tu portes », qui cachaient la rangée. Remplace la version à pages de T-502 ([[HUD]]).
 - **Soixante paires** (D-28), de plus en plus chères, chacune un peu plus forte que la précédente ; elles ne sont plus « faites pour » une sous-zone (D-41).
 - La première paire est gratuite.
 

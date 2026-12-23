@@ -1,15 +1,17 @@
--- Chaussures (T-306, partie chaussures ; écran refait en style Jackpot à T-502, D-57) : côté joueur.
+-- Chaussures (T-306, partie chaussures ; style Jackpot à T-502, D-57 ; une seule rangée à H-029) : côté joueur.
 --   - Les stands de chaussures des autres enclos sont retirés de la vue (D-22) : le joueur ne voit que le sien.
 --   - Marcher sur l'anneau de son stand ouvre l'écran « EcranChaussures » ; en sortir le ferme. La croix le ferme
 --     aussi, et il ne se rouvre qu'après être sorti de l'anneau.
---   - L'écran (Style.fenetre, bandeau bleu) montre une zone à la fois : ses trois paires (Config/Chaussures) sur un
---     fond de la couleur de la zone (Config/Index). On change de zone par les onglets numérotés du haut, les deux
---     grosses flèches, ou LB/RB (Q/E au clavier). Il s'ouvre sur la zone de la prochaine paire à acheter.
---     Carte : modèle qui tourne, nom, rareté, bonus de mutation et de taille (D-41), et un bouton : prix (acheter),
---     « PORTER », « PORTÉE » ou « VERROUILLÉ ».
+--   - L'écran (Style.fenetre, bandeau bleu) montre toutes les paires (Config/Chaussures) à la suite, dans une seule
+--     rangée qui défile (doigt, molette, barre du bas, manette). Il s'ouvre sur la prochaine paire à acheter, au
+--     centre ; après un achat, la rangée avance d'elle-même jusqu'à la suivante. LB/RB (Q/E) sautent d'un monde.
+--     Carte : modèle qui tourne devant l'illustration de son monde (Config/Chaussures.VIGNETTES), nom, rareté, bonus
+--     de mutation et de taille (D-41), et un bouton : prix (acheter), « PORTER », « PORTÉE » ou « VERROUILLÉ ».
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
+local ContentProvider = game:GetService("ContentProvider")
 local ContextActionService = game:GetService("ContextActionService")
+local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
@@ -30,9 +32,14 @@ local modeles = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Chaussure
 
 local nouveau, coins, contour, texte = Style.nouveau, Style.coins, Style.contour, Style.texte
 local BLANC = Style.BLANC
-local PAR_GROUPE = 3
-local NB_ZONES = math.ceil(#Config.PAIRES / PAR_GROUPE)
+local PAR_ZONE = 3 -- paires par monde
 local TAILLE = Vector2.new(820, 370)
+-- Rangée (en points de conception) : cartes de même largeur et de même écart, nom du monde au-dessus de sa première
+local LARGEUR_CARTE, ECART, MARGE, HAUT_CARTES = 150, 12, 6, 26
+local PAS = LARGEUR_CARTE + ECART
+local LARGEUR_RANGEE = 2 * MARGE + #Config.PAIRES * PAS - ECART
+local LARGEUR_VUE = TAILLE.X - 28
+local HAUTEUR_IMAGE = 112
 local BOUTONS = { acheter = "vert", porter = "bleu", portee = "gris", verrou = "gris" } -- couleur du bouton (Style)
 
 local Controleur = {}
@@ -52,17 +59,14 @@ type Carte = {
 	libelle: TextLabel,
 	bord: UIStroke,
 	couleur: Color3,
-	page: number,
+	x: number, -- bord gauche dans la rangée, en points de conception
 	luisance: Frame,
+	fond: ImageLabel,
 }
 local cartes: { [string]: Carte } = {}
-local pages: { Frame } = {} -- une page par zone
-local onglets: { ImageButton } = {}
-local points: { Frame } = {} -- points de page, un par zone
-local barreOnglets: ScrollingFrame
-local flecheG: ImageButton
-local flecheD: ImageButton
-local page = 1 -- zone affichée
+local liste: ScrollingFrame
+local numeroVise = 1 -- paire que la rangée garde au centre pendant l'ouverture de l'écran
+local ouvertureFin = 0 -- os.clock() de la fin de cette ouverture
 
 ---------------------------------------------------------------- Stands visibles du seul propriétaire
 
@@ -126,8 +130,9 @@ local function majCarte(id: string)
 		then BLANC
 		elseif style == "verrou" then Color3.fromHex("3A4F86")
 		else carte.couleur
-	-- Paire verrouillée : modèle en silhouette noire
+	-- Paire verrouillée : modèle en silhouette noire, illustration du monde assombrie
 	carte.vue.ImageColor3 = if verrou then Color3.new() else BLANC
+	carte.fond.ImageColor3 = if verrou then Color3.fromHex("7C86A6") else BLANC
 end
 
 local function majCartes()
@@ -136,40 +141,55 @@ local function majCartes()
 	end
 end
 
--- Carte d'une paire : 158 de large, bleu nuit cerclé de la couleur de la rareté, halo de la rareté (64 de haut)
--- derrière le modèle qui flotte, nom, pastille de rareté, bonus, bouton en bas
-local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number, g: number)
+-- Carte d'une paire : bleu nuit cerclé de la couleur de la rareté, illustration du monde derrière le modèle qui
+-- flotte, nom, pastille de rareté, bonus, bouton en bas
+local function nouvelleCarte(paire: Config.Paire, numero: number)
 	local couleur = Color3.fromHex(Config.COULEURS_RARETE[paire.rarete] or "#9AA4B2")
+	local g = (numero - 1) // PAR_ZONE + 1
+	local zone = IndexConfig.ZONES[g]
+	local couleurZone = if zone then Color3.fromHex(zone.couleur) else Style.NUIT_CLAIR
+	local x = MARGE + (numero - 1) * PAS
+	if (numero - 1) % PAR_ZONE == 0 and zone then
+		local nom = nouveau("TextLabel", {
+			Name = "Monde" .. g,
+			Position = UDim2.fromOffset(x, 2),
+			Size = UDim2.fromOffset(0, 18),
+			AutomaticSize = Enum.AutomaticSize.X,
+			BackgroundColor3 = couleurZone:Lerp(BLANC, 0.25),
+			FontFace = Style.POLICE,
+			TextColor3 = Style.ENCRE,
+			TextSize = 12,
+			Text = Style.majuscules(zone.nom),
+			ZIndex = 3,
+		}, liste)
+		coins(nom, 8)
+		nouveau("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, nom)
+	end
 	local cadre = nouveau("Frame", {
 		Name = paire.id,
-		LayoutOrder = numero,
-		Size = UDim2.new(0, 158, 1, 0),
+		Position = UDim2.fromOffset(x, HAUT_CARTES),
+		Size = UDim2.new(0, LARGEUR_CARTE, 1, -(HAUT_CARTES + 16)),
 		ZIndex = 3,
-	}, rangee)
+	}, liste)
 	coins(cadre, 12)
 	local bord = contour(cadre, couleur, 3)
 	Style.degrade(cadre, { Style.NUIT_HAUT, Style.NUIT_BAS })
 	nouveau("Frame", { Name = "Reflet", BackgroundTransparency = 1, Size = UDim2.new() }, cadre) -- pas de voile
 
-	local halo = nouveau("Frame", {
-		Name = "Halo",
-		Position = UDim2.fromOffset(8, 8),
-		Size = UDim2.new(1, -16, 0, 64),
-		BackgroundColor3 = couleur,
+	local fond = nouveau("ImageLabel", {
+		Name = "Fond",
+		Position = UDim2.fromOffset(6, 6),
+		Size = UDim2.new(1, -12, 0, HAUTEUR_IMAGE),
+		BackgroundColor3 = couleurZone,
+		Image = Config.VIGNETTES[g] or "",
+		ScaleType = Enum.ScaleType.Crop,
 		ZIndex = 3,
 	}, cadre)
-	coins(halo, 9)
-	nouveau("UIGradient", {
-		Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.85),
-			NumberSequenceKeypoint.new(0.55, 0.2),
-			NumberSequenceKeypoint.new(1, 0.9),
-		}),
-	}, halo)
+	coins(fond, 9)
 	local vue = nouveau("ViewportFrame", {
 		Name = "Modele",
-		Position = UDim2.fromOffset(8, 6),
-		Size = UDim2.new(1, -16, 0, 64),
+		Position = UDim2.fromOffset(6, 8),
+		Size = UDim2.new(1, -12, 0, HAUTEUR_IMAGE - 4),
 		BackgroundTransparency = 1,
 		Ambient = Color3.fromRGB(170, 170, 170),
 		LightColor = BLANC,
@@ -187,9 +207,9 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 		recul = camera.CFrame.Position - centre
 	end
 
-	texte("Nom", BLANC, 14, {
-		Position = UDim2.fromOffset(6, 76),
-		Size = UDim2.new(1, -12, 0, 30),
+	texte("Nom", BLANC, 15, {
+		Position = UDim2.fromOffset(6, HAUTEUR_IMAGE + 10),
+		Size = UDim2.new(1, -12, 0, 32),
 		TextScaled = true,
 		TextWrapped = true,
 		Text = Style.majuscules(paire.nom),
@@ -197,7 +217,7 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 	local rar = nouveau("TextLabel", {
 		Name = "Rarete",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 109),
+		Position = UDim2.new(0.5, 0, 0, HAUTEUR_IMAGE + 45),
 		Size = UDim2.fromOffset(0, 14),
 		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundColor3 = couleur,
@@ -212,7 +232,7 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 	-- Bonus de la paire sur les chances de mutation et de taille (D-41)
 	local bonus = Config.bonus(numero)
 	local lblBonus = texte("Bonus", Style.GRIS_TEXTE, 10, {
-		Position = UDim2.fromOffset(6, 127),
+		Position = UDim2.fromOffset(6, HAUTEUR_IMAGE + 62),
 		Size = UDim2.new(1, -12, 0, 14),
 		FontFace = Style.POLICE_TEXTE,
 		Text = if bonus <= 1
@@ -225,9 +245,9 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 	local b, degrade, libelle = Style.bouton("Bouton", "vert", {
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -8),
-		Size = UDim2.new(1, -16, 0, 30),
+		Size = UDim2.new(1, -16, 0, 38),
 		ZIndex = 5,
-	}, 14, cadre)
+	}, 16, cadre)
 	libelle.ZIndex = 6
 	local luisance = Style.luire(b)
 	b.Activated:Connect(function()
@@ -252,138 +272,58 @@ local function nouvelleCarte(rangee: Frame, paire: Config.Paire, numero: number,
 		libelle = libelle,
 		bord = bord,
 		couleur = couleur,
-		page = g,
+		x = x,
 		luisance = luisance,
+		fond = fond,
 	}
 end
 
--- Page d'une zone : panneau de la couleur de la zone (contour sombre, 14 d'arrondi, 8 de marge), trois cartes
-local function nouvellePage(zoneVue: Frame, g: number): Frame
-	local zone = IndexConfig.ZONES[g]
-	local couleur = if zone then Color3.fromHex(zone.couleur) else Style.NUIT_CLAIR
-	local fond = nouveau("Frame", {
-		Name = "Zone" .. g,
-		Size = UDim2.fromScale(1, 1),
-		Visible = false,
-		ZIndex = 2,
-	}, zoneVue)
-	coins(fond, 14)
-	contour(fond, Style.ENCRE, 2)
-	Style.degrade(fond, { couleur:Lerp(BLANC, 0.12), couleur:Lerp(Color3.new(), 0.3) })
-	nouveau("Frame", { Name = "Reflet", BackgroundTransparency = 1, Size = UDim2.new() }, fond)
-	local rangee = nouveau("Frame", {
-		Name = "Rangee",
-		Position = UDim2.fromOffset(8, 8),
-		Size = UDim2.new(1, -16, 1, -16),
-		BackgroundTransparency = 1,
-		ZIndex = 2,
-	}, fond)
-	nouveau("UIListLayout", {
-		FillDirection = Enum.FillDirection.Horizontal,
-		HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0, 10),
-	}, rangee)
-	pages[g] = fond
-	return rangee
+-- Pixels de l'écran par point de conception, dans la rangée (CanvasPosition se compte en pixels)
+local function echelleRangee(): number
+	return math.max(liste.AbsoluteCanvasSize.X / LARGEUR_RANGEE, 0.01)
 end
 
--- Onglets « 1 · PLAINE » : zone affichée au dégradé de sa couleur, liseré doré, texte sombre ; les autres bleu
--- nuit, texte gris clair. Points de page : celui de la zone affichée en pilule dorée.
-local function majOnglets()
-	for g, o in onglets do
-		local actif = g == page
-		local zone = IndexConfig.ZONES[g]
-		local c = if zone then Color3.fromHex(zone.couleur) else Style.NUIT_CLAIR
-		local gradient = o:FindFirstChildOfClass("UIGradient") :: UIGradient
-		gradient.Color = if actif
-			then ColorSequence.new(c:Lerp(BLANC, 0.3), c:Lerp(Color3.new(), 0.1))
-			else ColorSequence.new(Style.NUIT_CLAIR, Style.NUIT_CLAIR)
-		local lisere = o:FindFirstChild("Lisere") :: Frame
-		lisere.Visible = actif
-		local t = o:FindFirstChild("Texte") :: TextLabel
-		t.TextColor3 = if actif then Style.ENCRE else Style.GRIS_TEXTE
-	end
-	for g, p in points do
-		local actif = g == page
-		p.Size = if actif then UDim2.fromOffset(22, 8) else UDim2.fromOffset(8, 8)
-		p.BackgroundColor3 = if actif then Style.OR else Color3.fromHex("3A4F86")
-		local trait = p:FindFirstChildOfClass("UIStroke") :: UIStroke
-		trait.Enabled = actif
-	end
-	-- garder l'onglet actif à l'écran
-	local o = onglets[page]
-	if o and barreOnglets then
-		local x = o.AbsolutePosition.X - barreOnglets.AbsolutePosition.X + barreOnglets.CanvasPosition.X
-		local largeur = barreOnglets.AbsoluteSize.X
-		local cible = math.clamp(x - largeur / 3, 0, math.max(barreOnglets.AbsoluteCanvasSize.X - largeur, 0))
-		TweenService:Create(barreOnglets, TweenInfo.new(0.25), { CanvasPosition = Vector2.new(cible, 0) }):Play()
-	end
-	-- flèche au bout : grise et à moitié transparente ; sinon dorée et qui luit
-	for _, f in { { flecheG, page > 1 }, { flecheD, page < NB_ZONES } } do
-		local b, active = f[1], f[2]
-		local gradient = b:FindFirstChildOfClass("UIGradient") :: UIGradient
-		gradient.Color = Style.sequence(if active then Style.COULEURS.or_ else Style.COULEURS.gris)
-		b.Active = active
-		for _, d in b:GetDescendants() do
-			if d.Name == "Barre" and d:IsA("Frame") then
-				d.BackgroundColor3 = if active then Style.ENCRE else BLANC
-			end
-		end
-		b.BackgroundTransparency = if active then 0 else 0.5
-		local luisance = b.Parent and b.Parent:FindFirstChild("Luisance" .. b.Name)
-		if luisance and luisance:IsA("GuiObject") then
-			luisance.Visible = active
-		end
+-- Seules les cartes à l'écran (et une ou deux de chaque côté, pour la manette) sont affichées : 60 modèles 3D d'un
+-- coup seraient trop lourds sur téléphone
+local function majVisibles()
+	local gauche = liste.CanvasPosition.X / echelleRangee()
+	for _, carte in cartes do
+		carte.cadre.Visible = carte.x + LARGEUR_CARTE > gauche - 1.5 * PAS
+			and carte.x < gauche + LARGEUR_VUE + 1.5 * PAS
 	end
 end
 
--- Montre la zone g ; sens : -1 ou 1 pour glisser depuis le côté, 0 sans animation
-local function allerA(g: number, sens: number)
-	g = math.clamp(g, 1, NB_ZONES)
-	if pages[page] then
-		pages[page].Visible = false
-	end
-	page = g
-	local p = pages[g]
-	p.Visible = true
-	if sens ~= 0 then
-		p.Position = UDim2.fromOffset(60 * sens, 0)
-		TweenService:Create(p, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-			Position = UDim2.fromOffset(0, 0),
+-- Met la paire au centre de la rangée
+local function allerA(numero: number, anime: boolean)
+	numeroVise = math.clamp(numero, 1, #Config.PAIRES)
+	local x = MARGE + (numeroVise - 1) * PAS + (LARGEUR_CARTE - LARGEUR_VUE) / 2
+	local cible = Vector2.new(math.clamp(x, 0, LARGEUR_RANGEE - LARGEUR_VUE) * echelleRangee(), 0)
+	if anime then
+		TweenService:Create(liste, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			CanvasPosition = cible,
 		}):Play()
 	else
-		p.Position = UDim2.fromOffset(0, 0)
+		liste.CanvasPosition = cible
 	end
-	majOnglets()
 end
 
--- Zone de la prochaine paire à acheter (ou de la paire portée si tout est acheté)
-local function pageUtile(): number
+-- Manette : la sélection suit la rangée
+local function selectionner(numero: number)
+	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(ecran) then
+		local carte = cartes[Config.PAIRES[numero].id]
+		carte.cadre.Visible = true
+		GuiService.SelectedObject = carte.bouton
+	end
+end
+
+-- Prochaine paire à acheter (ou paire portée si tout est acheté)
+local function numeroUtile(): number
 	for numero, paire in Config.PAIRES do
 		if not etat.possede[paire.id] then
-			return (numero - 1) // PAR_GROUPE + 1
+			return numero
 		end
 	end
-	local n = Config.NUMERO[etat.porte] or 1
-	return (n - 1) // PAR_GROUPE + 1
-end
-
--- Grosse flèche ronde (44) : contour sombre de 3, chevron
-local function fleche(nom: string, sens: number, parent: Instance): ImageButton
-	local b = nouveau("ImageButton", {
-		Name = nom,
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Size = UDim2.fromOffset(44, 44),
-		AutoButtonColor = false,
-		ZIndex = 4,
-	}, parent)
-	coins(b, 22)
-	contour(b, Style.ENCRE, 3)
-	Style.degrade(b, Style.COULEURS.or_)
-	nouveau("Frame", { Name = "Reflet", BackgroundTransparency = 1, Size = UDim2.new() }, b)
-	Style.chevron(b, sens, Style.ENCRE)
-	return b
+	return Config.NUMERO[etat.porte] or 1
 end
 
 local function construire()
@@ -404,146 +344,38 @@ local function construire()
 		TextXAlignment = Enum.TextXAlignment.Right,
 	}, f.bandeau)
 
-	-- Onglets des zones (en haut, 10 sous le bandeau, 6 entre eux) ; défilent pour garder la zone affichée
-	barreOnglets = nouveau("ScrollingFrame", {
-		Name = "Onglets",
-		Position = UDim2.fromOffset(14, 10),
-		Size = UDim2.new(1, -28, 0, 26),
+	-- Largeur de la rangée fixée ici : AutomaticCanvasSize se trompe sous un UIScale
+	liste = nouveau("ScrollingFrame", {
+		Name = "Liste",
+		Position = UDim2.fromOffset(14, 8),
+		Size = UDim2.new(1, -28, 1, -16),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		ScrollBarThickness = 0,
+		ScrollBarThickness = 8,
+		ScrollBarImageColor3 = Style.OR,
 		ScrollingDirection = Enum.ScrollingDirection.X,
-		AutomaticCanvasSize = Enum.AutomaticSize.X,
-		CanvasSize = UDim2.new(),
+		CanvasSize = UDim2.fromOffset(LARGEUR_RANGEE, 0),
 		ZIndex = 2,
 	}, f.corps)
-	nouveau("UIListLayout", {
-		FillDirection = Enum.FillDirection.Horizontal,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0, 6),
-	}, barreOnglets)
-	nouveau("UIPadding", { PaddingLeft = UDim.new(0, 2), PaddingRight = UDim.new(0, 2) }, barreOnglets)
-
-	-- Zone affichée, entre les deux flèches (10 d'écart)
-	local haut, bas = 46, 26 -- sous les onglets ; au-dessus des points
-	local zoneVue = nouveau("Frame", {
-		Name = "Page",
-		Position = UDim2.fromOffset(14 + 44 + 10, haut),
-		Size = UDim2.new(1, -2 * (14 + 44 + 10), 1, -(haut + bas)),
-		BackgroundTransparency = 1,
-		ClipsDescendants = true,
-		ZIndex = 2,
-	}, f.corps)
-	local milieu = haut + (TAILLE.Y - 53 - haut - bas) / 2
-	flecheG = fleche("Precedente", -1, f.corps)
-	flecheG.Position = UDim2.fromOffset(14 + 22, milieu)
-	flecheD = fleche("Suivante", 1, f.corps)
-	flecheD.Position = UDim2.new(1, -(14 + 22), 0, milieu)
-	Style.luire(flecheG, Style.OR).Name = "LuisancePrecedente"
-	Style.luire(flecheD, Style.OR).Name = "LuisanceSuivante"
-	flecheG.Activated:Connect(function()
-		if page > 1 then
-			allerA(page - 1, -1)
-		end
-	end)
-	flecheD.Activated:Connect(function()
-		if page < NB_ZONES then
-			allerA(page + 1, 1)
-		end
-	end)
-
-	-- Points de page, centrés en bas
-	local rangeePoints = nouveau("Frame", {
-		Name = "Points",
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -10),
-		Size = UDim2.new(1, -28, 0, 8),
-		BackgroundTransparency = 1,
-		ZIndex = 2,
-	}, f.corps)
-	nouveau("UIListLayout", {
-		FillDirection = Enum.FillDirection.Horizontal,
-		HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0, 6),
-	}, rangeePoints)
-
-	local rangee: Frame
 	for numero, paire in Config.PAIRES do
-		local g = (numero - 1) // PAR_GROUPE + 1
-		if (numero - 1) % PAR_GROUPE == 0 then
-			rangee = nouvellePage(zoneVue, g)
-			local zone = IndexConfig.ZONES[g]
-			local o = nouveau("ImageButton", {
-				Name = "Onglet" .. g,
-				LayoutOrder = g,
-				AutomaticSize = Enum.AutomaticSize.X,
-				Size = UDim2.fromOffset(0, 24),
-				AutoButtonColor = false,
-				ZIndex = 3,
-			}, barreOnglets)
-			coins(o, 10)
-			contour(o, Style.ENCRE, 2)
-			Style.degrade(o, { Style.NUIT_CLAIR, Style.NUIT_CLAIR })
-			nouveau("Frame", { Name = "Reflet", BackgroundTransparency = 1, Size = UDim2.new() }, o)
-			nouveau("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, o)
-			local lisere = nouveau("Frame", {
-				Name = "Lisere",
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.new(1, 16, 1, -4),
-				BackgroundTransparency = 1,
-				ZIndex = 3,
-			}, o)
-			coins(lisere, 8)
-			nouveau("UIStroke", { Color = Style.OR, Thickness = 2 }, lisere)
-			local t = nouveau("TextLabel", {
-				Name = "Texte",
-				AutomaticSize = Enum.AutomaticSize.X,
-				Size = UDim2.fromScale(0, 1),
-				BackgroundTransparency = 1,
-				FontFace = Style.POLICE,
-				TextSize = 12,
-				Text = Style.majuscules(string.format("%d · %s", g, if zone then zone.nom else "")),
-				ZIndex = 4,
-			}, o)
-			t.TextColor3 = Style.GRIS_TEXTE
-			o.Activated:Connect(function()
-				if g ~= page then
-					allerA(g, if g > page then 1 else -1)
-				end
-			end)
-			onglets[g] = o
-			local point = nouveau("Frame", {
-				Name = "Point" .. g,
-				LayoutOrder = g,
-				Size = UDim2.fromOffset(8, 8),
-				BackgroundColor3 = Color3.fromHex("3A4F86"),
-				ZIndex = 3,
-			}, rangeePoints)
-			coins(point, 4)
-			nouveau("UIStroke", { Color = Style.ENCRE, Thickness = 1.5, Enabled = false }, point)
-			nouveau("Frame", { Name = "Reflet", BackgroundTransparency = 1, Size = UDim2.new() }, point)
-			points[g] = point
-		end
-		nouvelleCarte(rangee, paire, numero, g)
+		nouvelleCarte(paire, numero)
 	end
 	ecran.Parent = joueur:WaitForChild("PlayerGui")
 	return f.fermer
 end
 
--- Manette et clavier : LB/RB ou Q/E changent de zone, écran ouvert seulement
+-- Manette et clavier : LB/RB ou Q/E sautent d'un monde, écran ouvert seulement
 local ACTION_ZONES = "ChaussuresZones"
 local function changerZone(_, etatEntree: Enum.UserInputState, entree: InputObject)
 	if etatEntree ~= Enum.UserInputState.Begin then
 		return Enum.ContextActionResult.Pass
 	end
 	local sens = if entree.KeyCode == Enum.KeyCode.ButtonL1 or entree.KeyCode == Enum.KeyCode.Q then -1 else 1
-	if page + sens >= 1 and page + sens <= NB_ZONES then
-		allerA(page + sens, sens)
-	end
+	local milieu = liste.CanvasPosition.X / echelleRangee() + LARGEUR_VUE / 2
+	local zone = math.floor((milieu - MARGE) / (PAS * PAR_ZONE)) + 1 + sens
+	local numero = math.clamp((zone - 1) * PAR_ZONE + 2, 1, #Config.PAIRES) -- paire du milieu du monde
+	allerA(numero, true)
+	selectionner(numero)
 	return Enum.ContextActionResult.Sink
 end
 
@@ -562,9 +394,11 @@ local function ouvrir()
 	majPieces()
 	majCartes()
 	Remotes.DemanderChaussures:FireServer()
-	allerA(pageUtile(), 0)
-	local premiere = Config.PAIRES[(page - 1) * PAR_GROUPE + 1]
-	Interface.ouvrir(ecran, premiere and cartes[premiere.id] and cartes[premiere.id].bouton)
+	local numero = numeroUtile()
+	ouvertureFin = os.clock() + 0.5 -- la fenêtre grandit en s'ouvrant : la rangée est recentrée à chaque image
+	allerA(numero, false)
+	majVisibles()
+	Interface.ouvrir(ecran, cartes[Config.PAIRES[numero].id].bouton)
 end
 
 local function surAnneau(): boolean
@@ -581,7 +415,14 @@ end
 
 function Controleur.demarrer()
 	local fermer = construire()
-	allerA(1, 0)
+	-- illustrations des mondes chargées d'avance : sinon la rangée montre des fonds unis en défilant
+	task.spawn(function()
+		local fonds = {}
+		for _, carte in cartes do
+			table.insert(fonds, carte.fond)
+		end
+		ContentProvider:PreloadAsync(fonds)
+	end)
 	-- LB/RB et Q/E liés seulement pendant que l'écran est affiché
 	ecran:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if ecran.Enabled then
@@ -624,13 +465,20 @@ function Controleur.demarrer()
 		end
 		local avant = etat.possede
 		etat = { possede = nouvel.possede or {}, porte = nouvel.porte or Config.DEPART }
+		local nouvelle = false
 		for id in etat.possede do
-			if not avant[id] then
-				son:Play()
-				break
-			end
+			nouvelle = nouvelle or not avant[id]
 		end
 		majCartes()
+		if nouvelle then
+			son:Play()
+			-- la rangée avance jusqu'à la paire suivante : on achète à la suite sans bouger le doigt
+			if ecran.Enabled then
+				local numero = numeroUtile()
+				allerA(numero, os.clock() >= ouvertureFin)
+				selectionner(numero)
+			end
+		end
 	end)
 
 	-- Pièces affichées dans le bandeau
@@ -652,16 +500,20 @@ function Controleur.demarrer()
 			return
 		end
 		local t = os.clock()
+		if t < ouvertureFin then
+			allerA(numeroVise, false)
+		end
+		majVisibles()
 		local angle = t * 0.9
 		local flotte = -2 + 2 * math.cos(t * math.pi) -- 4 points en 2 s, comme la planche
 		for _, carte in cartes do
-			if carte.page == page then
+			if carte.cadre.Visible then
 				if carte.camera then
 					local centre = carte.centre :: Vector3
 					carte.camera.CFrame =
 						CFrame.lookAt(centre + CFrame.Angles(0, -angle, 0) * (carte.recul :: Vector3), centre)
 				end
-				carte.vue.Position = UDim2.fromOffset(8, 6 + flotte)
+				carte.vue.Position = UDim2.fromOffset(6, 8 + flotte)
 			end
 		end
 	end)

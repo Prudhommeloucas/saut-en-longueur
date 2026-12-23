@@ -162,4 +162,29 @@ function Chaussures.bonus(numero: number): number
 	return 1 + Chaussures.BONUS_PAIRE * math.log(math.max(numero, 1))
 end
 
+-- Illustration du monde derrière chaque paire (H-029), une par zone : celles de l'Index (EcranIndex.VIGNETTES,
+-- Registre des images)
+Chaussures.VIGNETTES = {
+	"rbxassetid://96542086527962",
+	"rbxassetid://116361941008929",
+	"rbxassetid://119016813311516",
+	"rbxassetid://91596746028867",
+	"rbxassetid://106818457892915",
+	"rbxassetid://74761980678149",
+	"rbxassetid://95165865187078",
+	"rbxassetid://79881201392482",
+	"rbxassetid://81399029160262",
+	"rbxassetid://101424928875520",
+	"rbxassetid://107834133934124",
+	"rbxassetid://122386033600924",
+	"rbxassetid://87050488300642",
+	"rbxassetid://115284259228179",
+	"rbxassetid://73046148045504",
+	"rbxassetid://140027439351211",
+	"rbxassetid://128046351587492",
+	"rbxassetid://109188236310158",
+	"rbxassetid://126112318453363",
+	"rbxassetid://75301660512722",
+}
+
 return Chaussures
