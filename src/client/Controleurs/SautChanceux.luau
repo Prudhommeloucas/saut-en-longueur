@@ -88,26 +88,6 @@ local function reserve(): number
 	return if type(n) == "number" then n else 0
 end
 
--- Pourcentage lisible, virgule décimale : « 85 % », « 4,8 % », « 0,05 % », « < 0,01 % », « 0 % »
-local function pourcent(x: number): string
-	local p = x * 100
-	local s
-	if p <= 0 then
-		s = "0"
-	elseif p >= 99.95 then
-		s = "100"
-	elseif p >= 10 then
-		s = string.format("%.0f", p)
-	elseif p >= 1 then
-		s = string.format("%.1f", p)
-	elseif p >= 0.01 then
-		s = string.format("%.2f", p)
-	else
-		return Textes.CHANCES_MINI
-	end
-	return (s:gsub("%.", ",")) .. " %"
-end
-
 local function majChances()
 	local sans, avec = Produits.bonus(player, false), Produits.bonus(player, true)
 	local cache = {}
@@ -124,7 +104,7 @@ local function majChances()
 			local a, rienA = calcul(l.liste, sans)
 			local b, rienB = calcul(l.liste, avec)
 			local x, y = if l.i then a[l.i] else rienA, if l.i then b[l.i] else rienB
-			l.valeur.Text = string.format(Textes.CHANCES_LIGNE, pourcent(x), pourcent(y))
+			l.valeur.Text = string.format(Textes.CHANCES_LIGNE, Produits.pourcent(x), Produits.pourcent(y))
 		end
 	end
 	acheter.Visible = reserve() == 0 and Produits.LISTE.SautChanceux.id ~= 0

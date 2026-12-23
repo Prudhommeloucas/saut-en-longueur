@@ -39,6 +39,13 @@ Prix relevés dans les captures des références (`inspiration/`), comme points 
 
 Le bouton « Cadeau » de la boutique permet d'offrir un achat à un autre joueur du serveur.
 
+**Boutique branchée** (H-003, P2, 2026-12-23 ; contrôleur `EcranBoutique`, fenêtres `PanneauAchat`) :
+
+- Chaque lot et chaque passe ouvre la fenêtre d'achat de Roblox. Prix lus sur Roblox à la première ouverture (sinon ceux de `Config/`) ; un passe possédé affiche « Acquis ».
+- Section **Chance du serveur** ajoutée (× 2, × 4, × 8, × 16).
+- Sauts chanceux, chance du serveur et passe Chance × 2 montrent les chances avant et après l'achat, pour ce joueur, puis le bouton d'achat. Tous trois sont cachés là où les tirages payants sont interdits (le passe aussi : Roblox traite un bonus de chance payant comme un tirage payant).
+- **CADEAU !** : choisir un joueur du serveur, puis un lot. Le titre devient « Pour … » et les valeurs sont celles du destinataire. Ni passe ni chance du serveur en cadeau. Achat abandonné : le serveur oublie le destinataire (`ChoisirCadeau` sans argument).
+
 ## Poids des achats dans la progression
 
 Mesuré avec le modèle de [[Progression]] (T-104) : **Argent × 2** fait gagner 20 à 30 % du temps de jeu, **Squats × 2** environ 30 %, les deux ensemble environ 45 %. Un joueur qui paie va nettement plus vite sans sauter de contenu : les portes (puissance et chaussures) restent les mêmes pour tous. Les lots sont calculés sur la progression du joueur, pour garder la même valeur du début à la fin. La boutique affiche cette valeur (« +$470 », « +296 Puissance ») et non la durée (2026-12-04, KHALDI).

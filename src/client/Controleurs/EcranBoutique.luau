@@ -1,19 +1,26 @@
 -- EcranBoutique : boutique en Robux (HUD.md, Monétisation.md). L'écran est construit dans StarterGui
 -- (assets/plans/ecran_boutique.luau) ; ce contrôleur y clone une section par famille de lots puis les passes, d'après
 -- Config/Boutique. S'ouvre et se ferme par le bouton Boutique du HUD, se ferme par la croix et en mode saut.
--- shortcut: les boutons d'achat et « CADEAU ! » n'envoient rien et les prix viennent de Config/Boutique ; à brancher
--- avec les passes et produits (T-701, T-702 : MarketplaceService, prix lus sur Roblox).
+-- Achats (H-003) : un clic ouvre la fenêtre d'achat de Roblox, le service Achats livre. Un tirage payant (sauts
+-- chanceux, chance du serveur) montre d'abord ses chances (PanneauAchat), et sa section est cachée là où les tirages
+-- payants sont interdits (attribut TiragesPayantsInterdits) ; de même pour le passe Chance × 2. Prix lus sur Roblox à la première ouverture.
+-- « CADEAU ! » : choisir un joueur, puis un lot ; le serveur note le destinataire (ChoisirCadeau, CadeauChoisi) avant
+-- la fenêtre d'achat. Pendant ce choix, seuls les lots qui s'offrent restent, avec leur valeur pour le destinataire.
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local BoutiqueConfig = require(Config:WaitForChild("Boutique"))
-local ChaussuresConfig = require(Config:WaitForChild("Chaussures"))
+local Passes = require(Config:WaitForChild("Passes"))
+local Produits = require(Config:WaitForChild("Produits"))
 local Squat = require(Config:WaitForChild("Squat"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Textes = require(Config:WaitForChild("Textes"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local PanneauAchat = require(script.Parent.Parent:WaitForChild("PanneauAchat"))
 
 -- Couleur de l'étiquette d'un lot, selon son texte
 local COULEURS_ETIQUETTE = {
@@ -60,7 +67,17 @@ local TAS_OMBRE = 0.72 -- base du dôme assombrie à 72 %, sommet à sa couleur 
 local EcranBoutique = {}
 
 local joueur = Players.LocalPlayer
-local valeurs: { { texte: TextLabel, section: any, lot: any } } = {} -- textes de valeur, recalculés à l'ouverture
+local ATTENTE_CADEAU = 5 -- s : sans réponse du serveur au choix du cadeau, on peut recliquer
+local GRIS = { "8590A6", "667086" } -- bouton d'un passe déjà possédé
+
+local valeurs: { { texte: TextLabel, produit: Produits.Produit } } = {} -- textes de valeur, recalculés à l'ouverture
+local sections: { { genre: string?, objets: { GuiObject } } } = {} -- genre nil : les passes
+local prix: { [string]: { texte: TextLabel, id: number, genre: Enum.InfoType, robux: number } } = {} -- par clé
+local carteChance: GuiObject -- passe Chance × 2 : augmente les chances d'un tirage, mêmes règles qu'un tirage payant
+local prixLus = false
+local cible: Player? = nil -- joueur à qui offrir (mode cadeau)
+local demande: { cle: string, heure: number }? = nil -- cadeau demandé au serveur, réponse attendue
+local cadeauOuvert: number? = nil -- numéro du produit dont la fenêtre d'achat est ouverte pour un cadeau
 
 local gui: ScreenGui
 local cadre: Frame
@@ -81,10 +98,11 @@ local function ajouter(modele: string): any
 	return o
 end
 
-local function titre(texte: string)
+local function titre(texte: string): Frame
 	local s = ajouter("ModeleSection")
 	s.Pastille.Titre.Text = texte
 	s.Parent = liste
+	return s
 end
 
 local function grille(largeur: number, hauteur: number): Frame
@@ -188,60 +206,127 @@ local function poserTas(carte: Frame, image: string, niveau: { [string]: any })
 	zone.Parent = carte
 end
 
--- Prix de la prochaine paire de chaussures (la dernière si le joueur les a toutes)
-local function prixProchainePaire(): number
-	local portee = joueur:GetAttribute("Chaussures") or ChaussuresConfig.DEPART
-	local paires = ChaussuresConfig.PAIRES
-	for i, p in paires do
-		if p.id == portee then
-			return paires[math.min(i + 1, #paires)].prix
-		end
-	end
-	return paires[math.min(2, #paires)].prix
-end
-
--- Niveaux de squat gagnés avec `sueur` en partant du niveau n (sueur par niveau en suite géométrique)
-local function niveauxGagnes(n: number, sueur: number): number
-	local r = Squat.CROISSANCE_NIVEAU
-	return math.floor(math.log(1 + sueur * (r - 1) / Squat.sueurNiveau(n)) / math.log(r))
-end
-
--- Valeur d'un lot pour ce joueur (Config/Boutique). Les attributs RevenuParSeconde, NiveauSquat et NiveauCage
--- manquent tant que l'enclos et le squat ne les posent pas : on compte alors 0 revenu, le niveau 1 et la cage 1.
-local function valeurLot(section: any, lot: any): string
-	if section.valeur == "Argent" then
-		local revenu = joueur:GetAttribute("RevenuParSeconde") or 0
-		local minimum = prixProchainePaire() * lot.secondes / BoutiqueConfig.SECONDES_MINIMUM_CHAUSSURES
-		return string.format(Textes.BOUTIQUE_VALEUR_ARGENT, Nombres.abreger(math.max(revenu * lot.secondes, minimum)))
-	elseif section.valeur == "Puissance" then
-		-- rythme d'un joueur qui touche les pastilles : boost pendant BOOST_DUREE sur chaque intervalle moyen
-		local intervalle = (Squat.PASTILLE_MIN + Squat.PASTILLE_MAX) / 2
-		local rythme = 1 + (Squat.BOOST_VITESSE - 1) * math.min(Squat.BOOST_DUREE / intervalle, 1)
-		local cage = joueur:GetAttribute("NiveauCage") or 1
-		local sueur = lot.secondes / Squat.INTERVALLE * rythme * Squat.sueurRepetition(cage)
-		local niveaux = niveauxGagnes(joueur:GetAttribute("NiveauSquat") or 1, sueur)
+-- Valeur d'un lot pour le joueur qui le recevra, calculée comme le serveur le livre (Config/Produits)
+local function valeurLot(p: Produits.Produit): string
+	local pour = cible or joueur
+	if p.genre == "argent" then
+		local revenu = pour:GetAttribute("RevenuParSeconde") or 0
+		local montant = Produits.argent(p.secondes or 0, revenu, pour:GetAttribute("Chaussures"))
+		return string.format(Textes.BOUTIQUE_VALEUR_ARGENT, Nombres.abreger(montant))
+	elseif p.genre == "sueur" then
+		local sueur = Produits.sueur(p.secondes or 0, pour:GetAttribute("NiveauCage") or 1)
+		local niveaux = Produits.niveauxGagnes(pour:GetAttribute("NiveauSquat") or 1, sueur)
 		return string.format(Textes.BOUTIQUE_VALEUR_PUISSANCE, Nombres.abreger(niveaux * Squat.PUISSANCE_PAR_NIVEAU))
+	elseif p.genre == "serveur" then
+		return string.format(Textes.BOUTIQUE_VALEUR_SERVEUR, p.multiplicateur or 1, Produits.CHANCE_SERVEUR_DUREE // 60)
 	end
-	return string.format(Textes.BOUTIQUE_VALEUR_SAUTS, Nombres.abreger(lot.sauts))
+	return string.format(Textes.BOUTIQUE_VALEUR_SAUTS, Nombres.abreger(p.sauts or 0))
 end
 
 local function majValeurs()
 	for _, v in valeurs do
-		v.texte.Text = valeurLot(v.section, v.lot)
+		v.texte.Text = valeurLot(v.produit)
 	end
+end
+
+-- Sections proposées : pas de tirage payant là où ils sont interdits (à l'acheteur ou au destinataire), et seulement
+-- ce qui s'offre pendant le choix d'un cadeau
+local function majSections()
+	local interdits = joueur:GetAttribute("TiragesPayantsInterdits") ~= false
+		or (cible ~= nil and cible:GetAttribute("TiragesPayantsInterdits") ~= false)
+	carteChance.Visible = not interdits or Passes.possede(joueur, "Chance")
+	for _, s in sections do
+		local visible = if s.genre
+			then not (Produits.TIRAGE[s.genre] and interdits) and (cible == nil or Produits.OFFRABLE[s.genre] == true)
+			else cible == nil
+		for _, o in s.objets do
+			o.Visible = visible
+		end
+	end
+end
+
+local function textePrix(cle: string): string
+	return string.format(Textes.BOUTIQUE_PRIX, prix[cle].robux)
+end
+
+-- Prix réels, demandés à Roblox une fois ; en cas d'échec, le prix de la configuration reste affiché
+local function lirePrix()
+	if prixLus then
+		return
+	end
+	prixLus = true
+	for cle, p in prix do
+		task.spawn(function()
+			local ok, infos = pcall(function()
+				return MarketplaceService:GetProductInfoAsync(p.id, p.genre)
+			end)
+			local robux = ok and type(infos) == "table" and tonumber(infos.PriceInRobux)
+			if robux then
+				p.robux = robux
+				if not (Passes.LISTE[cle] and Passes.possede(joueur, cle)) then
+					p.texte.Text = textePrix(cle)
+				end
+			elseif not ok then
+				warn(`[EcranBoutique] prix de {cle} introuvable : {infos}`)
+			end
+		end)
+	end
+end
+
+-- Ouvre la fenêtre d'achat de Roblox ; pour un cadeau, après l'accord du serveur sur le destinataire
+local function lancerAchat(cle: string)
+	if cible then
+		if demande and os.clock() - demande.heure < ATTENTE_CADEAU then
+			return
+		end
+		demande = { cle = cle, heure = os.clock() }
+		Remotes.ChoisirCadeau:FireServer(cible.UserId, cle)
+	else
+		MarketplaceService:PromptProductPurchase(joueur, Produits.LISTE[cle].id)
+	end
+end
+
+local function acheterLot(cle: string)
+	local p = Produits.LISTE[cle]
+	if not Produits.TIRAGE[p.genre] then
+		lancerAchat(cle)
+		return
+	end
+	local pour = cible or joueur
+	local serveur = p.genre == "serveur"
+	local multiplicateur = if serveur then p.multiplicateur or 1 else Produits.SAUT_CHANCEUX
+	PanneauAchat.chances(
+		p.nom,
+		if serveur
+			then string.format(Textes.CHANCES_INFO_SERVEUR, Produits.CHANCE_SERVEUR_DUREE // 60)
+			else Textes.CHANCES_INFO_SAUT,
+		multiplicateur,
+		Produits.bonus(pour, false),
+		if serveur then Produits.bonusServeur(pour, multiplicateur) else Produits.bonus(pour, true),
+		textePrix(cle),
+		function()
+			lancerAchat(cle)
+		end
+	)
 end
 
 local function construire()
 	for _, section in BoutiqueConfig.LOTS do
-		titre(section.titre)
+		local t = titre(section.titre)
 		local g = grille(124, 156)
+		table.insert(sections, { genre = section.genre, objets = { t, g } })
 		for i, l in section.lots do
+			local p = Produits.LISTE[l.produit]
 			local c = ajouter("ModeleLot")
 			degrade(c, section.couleurs)
 			local niveau = NIVEAUX_TAS[math.max(#NIVEAUX_TAS - #section.lots + i, 1)]
 			poserTas(c, BoutiqueConfig.ICONES[section.icone], niveau)
-			table.insert(valeurs, { texte = c.Quantite.Texte, section = section, lot = l })
-			c.Acheter.Texte.Text = string.format(Textes.BOUTIQUE_PRIX, l.prix)
+			table.insert(valeurs, { texte = c.Quantite.Texte, produit = p })
+			prix[l.produit] = { texte = c.Acheter.Texte, id = p.id, genre = Enum.InfoType.Product, robux = p.prix }
+			c.Acheter.Texte.Text = textePrix(l.produit)
+			c.Acheter.Activated:Connect(function()
+				acheterLot(l.produit)
+			end)
 			c.Etiquette.Visible = l.etiquette ~= nil
 			if l.etiquette then
 				c.Etiquette.Texte.Text = l.etiquette
@@ -250,20 +335,115 @@ local function construire()
 			c.Parent = g
 		end
 	end
-	titre(Textes.BOUTIQUE_PASSES)
+	local t = titre(Textes.BOUTIQUE_PASSES)
 	local g = grille(256, 122)
+	table.insert(sections, { objets = { t, g } })
 	for _, p in BoutiqueConfig.PASSES do
 		local c = ajouter("ModelePasse")
 		degrade(c, p.couleurs)
 		c.Nom.Text = p.nom
 		c.Description.Text = p.description
 		c.Rond.Icone.Image = BoutiqueConfig.ICONES[p.icone]
-		c.Acheter.Texte.Text = string.format(Textes.BOUTIQUE_PRIX, p.prix)
+		local id = Passes.LISTE[p.cle].id
+		prix[p.cle] = { texte = c.Acheter.Texte, id = id, genre = Enum.InfoType.GamePass, robux = p.prix }
+		local couleurs = (c.Acheter:FindFirstChildOfClass("UIGradient") :: UIGradient).Color
+		local function majPasse()
+			local acquis = Passes.possede(joueur, p.cle)
+			c.Acheter.Texte.Text = if acquis then Textes.BOUTIQUE_ACQUIS else textePrix(p.cle)
+			if acquis then
+				degrade(c.Acheter, GRIS)
+			else
+				(c.Acheter:FindFirstChildOfClass("UIGradient") :: UIGradient).Color = couleurs
+			end
+		end
+		majPasse()
+		joueur:GetAttributeChangedSignal(Passes.attribut(p.cle)):Connect(majPasse)
+		c.Acheter.Activated:Connect(function()
+			if Passes.possede(joueur, p.cle) then
+				return
+			end
+			local function acheter()
+				MarketplaceService:PromptGamePassPurchase(joueur, id)
+			end
+			if p.cle == "Chance" then
+				local bonus = Produits.bonus(joueur, false)
+				local x = Passes.CHANCE
+				PanneauAchat.chances(p.nom, p.description, x, bonus, bonus * x, textePrix(p.cle), acheter)
+			else
+				acheter()
+			end
+		end)
+		if p.cle == "Chance" then
+			carteChance = c
+		end
 		c.Parent = g
 	end
 end
 
+-- Entre dans le mode cadeau pour `pour`, ou en sort (nil)
+local titreBoutique: string
+local texteCadeau: string
+local function offrirA(pour: Player?)
+	cible = pour
+	demande = nil
+	local bandeau = cadre.Bandeau
+	bandeau.Titre.Text = if pour then string.format(Textes.BOUTIQUE_POUR, pour.DisplayName) else titreBoutique
+	bandeau.Cadeau.Texte.Text = if pour then Textes.BOUTIQUE_ANNULER else texteCadeau
+	liste.CanvasPosition = Vector2.zero
+	majSections()
+	majValeurs()
+end
+
+local function brancherCadeau()
+	local bandeau = cadre.Bandeau
+	titreBoutique, texteCadeau = bandeau.Titre.Text, bandeau.Cadeau.Texte.Text
+	bandeau.Titre.TextTruncate = Enum.TextTruncate.AtEnd -- pseudo long
+	bandeau.Cadeau.Activated:Connect(function()
+		if cible then
+			offrirA(nil)
+		else
+			PanneauAchat.joueurs(offrirA)
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(p)
+		if p == cible then
+			PanneauAchat.fermer()
+			offrirA(nil)
+		end
+	end)
+	Remotes.CadeauChoisi.OnClientEvent:Connect(function(accepte: boolean, raison: string)
+		local d = demande
+		demande = nil
+		if not (d and cible) then
+			-- boutique fermée ou cadeau annulé entre-temps : que le serveur oublie aussi le destinataire
+			if accepte then
+				Remotes.ChoisirCadeau:FireServer()
+			end
+		elseif accepte then
+			cadeauOuvert = Produits.LISTE[d.cle].id
+			MarketplaceService:PromptProductPurchase(joueur, cadeauOuvert :: number)
+		else
+			PanneauAchat.message(Textes.CADEAU_TITRE, raison)
+		end
+	end)
+	MarketplaceService.PromptProductPurchaseFinished:Connect(function(userId: number, id: number, achete: boolean)
+		if userId ~= joueur.UserId or id ~= cadeauOuvert then
+			return
+		end
+		cadeauOuvert = nil
+		if achete then
+			offrirA(nil)
+		else
+			Remotes.ChoisirCadeau:FireServer() -- renonce : un achat suivant sera pour soi
+		end
+	end)
+end
+
 local function fermer()
+	PanneauAchat.fermer()
+	if cible then
+		offrirA(nil)
+	end
 	Interface.fermer(gui)
 end
 
@@ -274,8 +454,12 @@ function EcranBoutique.demarrer()
 	cadre = groupe:WaitForChild("Cadre") :: Frame
 	liste = cadre:WaitForChild("Liste") :: ScrollingFrame
 	cadre:WaitForChild("ModelePasse")
+	PanneauAchat.demarrer(groupe :: GuiObject)
 	construire()
 	majValeurs()
+	majSections()
+	joueur:GetAttributeChangedSignal("TiragesPayantsInterdits"):Connect(majSections)
+	brancherCadeau()
 
 	local hud = Interface.ecran("HudPrincipal")
 	local bouton = hud:WaitForChild("Gauche"):WaitForChild("Boutique") :: GuiButton
@@ -285,6 +469,7 @@ function EcranBoutique.demarrer()
 		else
 			liste.CanvasPosition = Vector2.zero
 			majValeurs()
+			lirePrix()
 			Interface.ouvrir(gui, nil, bouton)
 		end
 	end)

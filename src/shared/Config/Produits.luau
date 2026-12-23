@@ -10,6 +10,7 @@
 local Squat = require(script.Parent:WaitForChild("Squat"))
 local Chaussures = require(script.Parent:WaitForChild("Chaussures"))
 local Passes = require(script.Parent:WaitForChild("Passes"))
+local Textes = require(script.Parent:WaitForChild("Textes"))
 
 local Produits = {}
 
@@ -136,6 +137,32 @@ function Produits.chances(liste: { { id: string, nom: string, chance: number } }
 		reste -= c
 	end
 	return t, math.max(reste, 0)
+end
+
+-- Bonus de ce joueur si la chance du serveur × `multiplicateur` était achetée maintenant (le plus grand des deux compte)
+function Produits.bonusServeur(player: Player, multiplicateur: number): number
+	local enCours = Produits.chanceServeur()
+	return Produits.bonus(player, false) / enCours * math.max(enCours, multiplicateur)
+end
+
+-- Pourcentage lisible, virgule décimale : « 85 % », « 4,8 % », « 0,05 % », « < 0,01 % », « 0 % »
+function Produits.pourcent(x: number): string
+	local p = x * 100
+	local s
+	if p <= 0 then
+		s = "0"
+	elseif p >= 99.95 then
+		s = "100"
+	elseif p >= 10 then
+		s = string.format("%.0f", p)
+	elseif p >= 1 then
+		s = string.format("%.1f", p)
+	elseif p >= 0.01 then
+		s = string.format("%.2f", p)
+	else
+		return Textes.CHANCES_MINI
+	end
+	return (s:gsub("%.", ",")) .. " %"
 end
 
 -- Prix de la prochaine paire de chaussures après la paire portée (la dernière si le joueur les a toutes)

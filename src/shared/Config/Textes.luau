@@ -81,6 +81,10 @@ return {
 	-- Boutique en Robux (EcranBoutique) ; \u{E002} est l'icône Robux des polices de Roblox
 	BOUTIQUE_PRIX = "\u{E002} %d",
 	BOUTIQUE_PASSES = "Passes",
+	BOUTIQUE_ACQUIS = "Acquis", -- passe déjà possédé
+	BOUTIQUE_ANNULER = "ANNULER", -- bouton « CADEAU ! » pendant le choix d'un cadeau
+	BOUTIQUE_POUR = "Pour %s", -- titre de la boutique pendant le choix d'un cadeau
+	BOUTIQUE_VALEUR_SERVEUR = "× %d, %d min",
 	ACHAT_PASSE = "Merci ! Passe « %s » activé",
 	SAUT_AUTO = "Auto",
 	-- Produits en Robux (service Achats, T-702)
@@ -95,6 +99,9 @@ return {
 	CADEAU_ENVOYE = "Cadeau envoyé à %s : %s",
 	CADEAU_IMPOSSIBLE = "Ce joueur ne peut pas recevoir ce cadeau",
 	CADEAU_PAS_OFFRABLE = "Cet achat ne s'offre pas",
+	CADEAU_TITRE = "Cadeau",
+	CADEAU_CHOISIR = "À qui l'offrir ?",
+	CADEAU_PERSONNE = "Tu es seul sur ce serveur. Invite un ami pour lui offrir un cadeau !",
 	-- Saut chanceux (contrôleur SautChanceux)
 	SAUT_CHANCEUX = "× %d CHANCE",
 	SAUT_CHANCEUX_RESERVE = "%d en réserve",
@@ -108,6 +115,8 @@ return {
 	CHANCES_AUCUNE = "Aucune",
 	CHANCES_TAILLE = "Taille",
 	CHANCES_MINI = "< 0,01 %",
+	CHANCES_INFO_SAUT = "Chances à chaque saut chanceux",
+	CHANCES_INFO_SERVEUR = "Pour tout le serveur, pendant %d min",
 	-- valeur d'un lot, au-dessus de son prix
 	BOUTIQUE_VALEUR_ARGENT = "+$%s",
 	BOUTIQUE_VALEUR_PUISSANCE = "+%s Puissance",

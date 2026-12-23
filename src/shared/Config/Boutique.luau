@@ -1,7 +1,6 @@
 -- Boutique en Robux (écran EcranBoutique) : lots et passes, dans l'ordre de l'écran. Voir Conception/Monétisation.md.
--- Prix de départ de la note ; à la mise en vente (T-701, T-702), le prix affiché devra venir de Roblox
--- (MarketplaceService), et chaque offre recevra le numéro de son produit ou de son passe ([[Registre des produits]]).
--- Les œufs payants et la chance du serveur ne sont pas encore là (pas conçus).
+-- Chaque lot donne la clé de son produit (Config/Produits : numéro Roblox, contenu, prix de départ), chaque passe sa
+-- clé de Config/Passes. L'écran affiche le prix lu sur Roblox ; celui d'ici ou de Produits sert si Roblox ne répond pas.
 local Boutique = {}
 
 -- Images (Registre des images)
@@ -12,57 +11,66 @@ Boutique.ICONES = {
 	SautAuto = "rbxassetid://101150828758335",
 	Enclos = "rbxassetid://89087075470633",
 	Repos = "rbxassetid://80481641163005",
+	ChanceServeur = "rbxassetid://110991122491770",
 }
 
--- Une section par famille de lots : titre, deux couleurs du dégradé des cartes, icône, nature de la valeur, puis les
--- lots (prix en Robux, étiquette facultative). La carte affiche la valeur du lot pour ce joueur, pas une durée :
---   Argent : revenus de l'enclos pendant `secondes`, au moins le prix de la prochaine paire de chaussures par quart
---   d'heure ; Puissance : niveaux de squat gagnés en `secondes` avec la cage du joueur, au rythme d'un joueur qui
---   touche les pastilles ; Sauts : `sauts` sauts chanceux (Conception/Monétisation.md).
+-- Une section par famille de lots : titre, genre (Config/Produits), deux couleurs du dégradé des cartes, icône, puis
+-- les lots (clé du produit, étiquette facultative). La carte affiche la valeur du lot pour ce joueur, pas une durée
+-- (Conception/Monétisation.md). Les genres de Produits.TIRAGE sont cachés là où les tirages payants sont interdits.
 Boutique.LOTS = {
 	{
 		titre = "Lots d'argent",
-		valeur = "Argent",
+		genre = "argent",
 		couleurs = { "00E339", "00A52E" },
 		icone = "Argent",
 		lots = {
-			{ secondes = 15 * 60, prix = 24 },
-			{ secondes = 45 * 60, prix = 59, etiquette = "Populaire" },
-			{ secondes = 90 * 60, prix = 79 },
-			{ secondes = 5 * 3600, prix = 199, etiquette = "Meilleur prix" },
+			{ produit = "Argent15" },
+			{ produit = "Argent45", etiquette = "Populaire" },
+			{ produit = "Argent90" },
+			{ produit = "Argent300", etiquette = "Meilleur prix" },
 		},
 	},
 	{
 		titre = "Lots de puissance",
-		valeur = "Puissance",
+		genre = "sueur",
 		couleurs = { "FFB700", "FF7D00" },
 		icone = "Puissance",
 		lots = {
-			{ secondes = 30 * 60, prix = 39 },
-			{ secondes = 90 * 60, prix = 99, etiquette = "Populaire" },
-			{ secondes = 4 * 3600, prix = 179, etiquette = "Meilleur prix" },
+			{ produit = "Sueur30" },
+			{ produit = "Sueur90", etiquette = "Populaire" },
+			{ produit = "Sueur240", etiquette = "Meilleur prix" },
 		},
 	},
 	{
 		titre = "Sauts chanceux",
-		valeur = "Sauts",
+		genre = "sauts",
 		couleurs = { "944FFF", "4C00D6" },
 		icone = "Chance",
 		lots = {
-			{ sauts = 3, prix = 27 },
-			{ sauts = 10, prix = 69, etiquette = "Populaire" },
-			{ sauts = 35, prix = 299 },
-			{ sauts = 60, prix = 499, etiquette = "Meilleur prix" },
+			{ produit = "SautsChanceux3" },
+			{ produit = "SautsChanceux10", etiquette = "Populaire" },
+			{ produit = "SautsChanceux35" },
+			{ produit = "SautsChanceux60", etiquette = "Meilleur prix" },
+		},
+	},
+	{
+		titre = "Chance du serveur",
+		genre = "serveur",
+		couleurs = { "00A8FF", "005EE0" },
+		icone = "ChanceServeur",
+		lots = {
+			{ produit = "ChanceServeur2" },
+			{ produit = "ChanceServeur4" },
+			{ produit = "ChanceServeur8" },
+			{ produit = "ChanceServeur16" },
 		},
 	},
 }
 
--- Lots d'argent : durée qui vaut au moins le prix de la prochaine paire de chaussures
-Boutique.SECONDES_MINIMUM_CHAUSSURES = 15 * 60
-
--- Passes : nom, description, icône, deux couleurs du dégradé, prix en Robux
+-- Passes : clé de Config/Passes, nom, description, icône, deux couleurs du dégradé, prix en Robux
 Boutique.PASSES = {
 	{
+		cle = "Pieces",
 		nom = "Argent × 2",
 		description = "Double les revenus de ton enclos",
 		icone = "Argent",
@@ -70,6 +78,7 @@ Boutique.PASSES = {
 		prix = 99,
 	},
 	{
+		cle = "Squats",
 		nom = "Squats × 2",
 		description = "Double la sueur de chaque squat",
 		icone = "Puissance",
@@ -77,6 +86,7 @@ Boutique.PASSES = {
 		prix = 149,
 	},
 	{
+		cle = "SautAuto",
 		nom = "Saut automatique",
 		description = "Enchaîne les sauts, jauge à 90 %",
 		icone = "SautAuto",
@@ -84,6 +94,7 @@ Boutique.PASSES = {
 		prix = 199,
 	},
 	{
+		cle = "Chance",
 		nom = "Chance × 2",
 		description = "Double les chances de mutation et de taille",
 		icone = "Chance",
@@ -91,6 +102,7 @@ Boutique.PASSES = {
 		prix = 299,
 	},
 	{
+		cle = "GrandEnclos",
 		nom = "Grand enclos",
 		description = "10 places de plus dans ton enclos",
 		icone = "Enclos",
@@ -98,6 +110,7 @@ Boutique.PASSES = {
 		prix = 149,
 	},
 	{
+		cle = "Repos",
 		nom = "Repos prolongé",
 		description = "Revenus hors ligne jusqu'à 12 h",
 		icone = "Repos",

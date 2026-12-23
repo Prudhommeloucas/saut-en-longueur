@@ -207,3 +207,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — T-804 : textes Discord de la bêta écrits ([[Bêta fermée]]), pas encore envoyés.
 - 2026-12-23 — T-804 : salons `#bêta-infos` et `#bêta-retours` créés sur Discord, trois messages publiés ([[Bêta fermée]]).
 - 2026-12-23 — Demande à tous : bêta annoncée sur Discord, partie à cinq à organiser (T-804).
+- 2026-12-23 — H-003 reprise à P3 avec l'accord de Mathieu : boutons de la Boutique, chance du serveur, chances avant l'achat et CADEAU ! branchés ([[Monétisation]]), essayés dans une copie à un et deux joueurs, code envoyé. Reste : place partagée, fenêtre d'achat de Roblox, publication, vrai achat et vrai cadeau.

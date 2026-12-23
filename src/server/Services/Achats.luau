@@ -251,7 +251,13 @@ end
 
 ---------------------------------------------------------------- Cadeau
 
+-- Sans argument : l'acheteur renonce (fenêtre d'achat fermée) ; sans cela, le même produit acheté pour lui dans les
+-- CADEAU_DELAI s partirait au destinataire
 local function surChoixCadeau(acheteur: Player, userId: unknown, cle: unknown)
+	if userId == nil then
+		cadeaux[acheteur] = nil
+		return
+	end
 	local p = type(cle) == "string" and Produits.LISTE[cle]
 	local pour = type(userId) == "number" and Players:GetPlayerByUserId(userId)
 	if not (p and Produits.OFFRABLE[p.genre]) then

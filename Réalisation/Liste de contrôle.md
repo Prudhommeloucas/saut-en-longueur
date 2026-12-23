@@ -41,11 +41,11 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 - [ ] Chaque famille de produits : acheter une fois, vérifier la livraison et le message. Saut chanceux : la réserve baisse d'un saut à chaque saut.
 - [ ] Cadeau à un autre joueur du serveur : il reçoit le produit et le message.
 - [ ] Coupure pendant un achat (quitter juste après avoir payé) : le produit est livré au retour, une seule fois.
-- [ ] Les boutons « Acheter » et « CADEAU ! » de la boutique ouvrent la bonne fenêtre d'achat (H-003).
+- [ ] Les boutons « Acheter » et « CADEAU ! » de la boutique ouvrent la bonne fenêtre d'achat (H-003). (2026-12-23, P2) : branchés, essayés dans une copie à un et deux joueurs (chances, choix du destinataire, accord du serveur, départ du destinataire) ; reste à voir la fenêtre de Roblox elle-même (invisible dans une copie non publiée), un achat abandonné puis un vrai cadeau.
 
 ## 4. Règles de Roblox
 
-- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat. (2026-12-21, P2) : fait pour le saut chanceux (le panneau des chances porte le bouton d'achat) ; reste la chance du serveur dans la Boutique (H-003).
+- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat. (2026-12-21, P2) : fait pour le saut chanceux (le panneau des chances porte le bouton d'achat) ; reste la chance du serveur dans la Boutique (H-003). (2026-12-23, P2) : fait dans la Boutique aussi, avec le passe Chance × 2 (H-003) ; à revoir dans le jeu publié.
 - [x] Un compte d'un pays qui interdit les tirages payants ne les voit pas (attribut `TiragesPayantsInterdits` posé par `PolicyService`). On le vérifie en forçant l'attribut à vrai en Studio. (2026-12-21, P2) : attribut forcé à vrai en partie de test, l'offre du saut chanceux disparaît ; le serveur refuse aussi achat et cadeau (Achats.vendable), et interdit si Roblox ne répond pas.
 - [x] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis. (2026-12-21, P2) : le 13+ venait d'un questionnaire jamais rempli. Envoyé (Classification du contenu) : Roblox « Minimum », achats avec hasard déclarés (PolicyService suivi), aperçu IARC PEGI 3 / ESRB Tous publics, IARC en attente. Genre Simulation ; sous-genre bloqué par Roblox jusqu'au 2027-01-20, prévu « Simulateur incrémental » (D-65).
 - [ ] Aucun texte, nom ni image repris des jeux de [[Référence]] ([[Décisions]]).
