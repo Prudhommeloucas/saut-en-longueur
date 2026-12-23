@@ -61,11 +61,6 @@ Joue sans demander d'aide. Note le moment où tu ne savais plus quoi faire.
 **5. Ton appareil**
 - Un texte coupé, un bouton caché ou trop petit ?
 - Une manette sur PC ? Essaie d'ouvrir et de fermer chaque fenêtre
-
-**On le sait déjà, inutile de le signaler :**
-- « DORé » s'écrit mal, et « Galaxie » se lit mal
-- certains boutons sont petits sur téléphone
-- le « +$ » ne s'affiche pas après une vente
 ```
 
 ## Message 3 : comment signaler (`#bêta-retours`, à épingler)
@@ -92,4 +87,4 @@ Après ta première partie, réponds aussi à ces 4 questions :
 ## Pendant la bêta
 
 - Un retour confirmé devient une tâche `H-…` ([[Tâches]]) ou une demande au poste concerné.
-- Retirer du message 2 les défauts connus au fur et à mesure des corrections. Quand H-003 est faite, revoir aussi l'avertissement sur les achats.
+- Défauts connus : la liste « On le sait déjà » du message 2 a été retirée le 2026-12-23 (tout est corrigé, version 551) ; la remettre si un défaut connu attend sa correction. Quand H-003 est faite, revoir aussi l'avertissement sur les achats.

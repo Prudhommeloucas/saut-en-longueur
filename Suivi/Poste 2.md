@@ -211,4 +211,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-003 : place partagée synchronisée par Rojo (seulement les 8 scripts de H-003 et la table de traduction). Partie de test : la fenêtre d'achat de Roblox s'ouvre (« Petit lot d'argent », 24, achat test), fermée sans acheter, la Boutique répond ensuite ; aucune erreur de script. Pas encore publiée.
 - 2026-12-23 — T-804 : version 549 publiée (Boutique branchée, H-003), vérifiée par l'API. Reste : vrai achat et vrai cadeau. Message Discord corrigé.
 - 2026-12-23 — H-033 (fichiers de T-502, accord de Mathieu) : « +$ » à la vente, accents en majuscules, Galaxie lisible, zones de clic plus grandes au doigt ([[HUD]]). Essayé dans une copie, téléphone émulé ; place partagée synchronisée par Rojo (scripts identiques au dépôt), partie de test sans erreur de script, version 550 enregistrée, pas publiée.
-- 2026-12-23 — T-804 : version 551 publiée (H-033), vérifiée par l'API. Reste : essai sur un vrai téléphone, message Discord.
+- 2026-12-23 — T-804 : version 551 publiée (H-033), vérifiée par l'API. Reste : essai sur un vrai téléphone. Message Discord mis à jour (plus de défaut connu).
