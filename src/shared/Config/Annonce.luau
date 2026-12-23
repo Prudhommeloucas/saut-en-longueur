@@ -12,9 +12,9 @@ Annonce.MUTATIONS = {} -- par exemple { Galaxie = true }
 Annonce.DUREE = 6 -- s à l'écran, entrée et sortie comprises
 Annonce.ENTREE = 0.45 -- s de la glissade d'entrée (et de sortie)
 Annonce.FILE_MAX = 4 -- annonces gardées en attente au plus (les plus vieilles sautent)
--- Le joueur qui attrape voit sa propre annonce une fois sa révélation finie (attribut EnSaut retombé), au plus tard
--- après ATTENTE_SOI secondes
-Annonce.ATTENTE_SOI = 30
+-- Pendant un saut et sa révélation, l'écran est masqué : l'annonce attend (H-034)
+Annonce.APRES_SAUT = 1.2 -- s d'écran visible avant de montrer une annonce (plus que la pause entre deux sauts automatiques)
+Annonce.DUREE_LUE = 3 -- s ; masquée par un saut avant ce temps, l'annonce repasse après lui
 
 -- Son (Config/Sons.Annonce) : volume, vitesse
 Annonce.SON_VOLUME = 0.6

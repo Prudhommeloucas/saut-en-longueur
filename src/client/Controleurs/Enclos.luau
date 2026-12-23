@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
+local Passes = require(Shared:WaitForChild("Config"):WaitForChild("Passes"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
@@ -110,14 +111,15 @@ local function panneau(modele: Instance)
 		end
 		local animaux = proprietaire and proprietaire:GetAttribute("AnimauxEnclos") or 0
 		local suivant = Config.NIVEAUX[niveau + 1]
+		local enPlus = if proprietaire and Passes.possede(proprietaire, "GrandEnclos") then Passes.PLACES_EN_PLUS else 0
 		if suivant then
-			places.Text = string.format(Textes.ENCLOS_PLACES, animaux, suivant.places)
+			places.Text = string.format(Textes.ENCLOS_PLACES, animaux, suivant.places + enPlus)
 			bouton.Text = string.format(Textes.ENCLOS_PRIX, Nombres.abreger(suivant.prix))
 			bouton.BackgroundColor3 = VERT
 			bouton.TextStrokeColor3 = VERT_FONCE
 			bord.Color = VERT_FONCE
 		else
-			places.Text = string.format(Textes.ENCLOS_PLACES_MAX, animaux, actuel.places)
+			places.Text = string.format(Textes.ENCLOS_PLACES_MAX, animaux, actuel.places + enPlus)
 			bouton.Text = Textes.ENCLOS_BOUTON_MAX
 			bouton.BackgroundColor3 = GRIS
 			bouton.TextStrokeColor3 = GRIS_FONCE
@@ -125,7 +127,7 @@ local function panneau(modele: Instance)
 		end
 	end
 
-	-- Suit le nombre d'animaux du propriétaire actuel
+	-- Suit le nombre d'animaux et le passe Grand enclos du propriétaire actuel
 	local function suivreProprietaire()
 		if suivi then
 			suivi:Disconnect()
@@ -134,7 +136,11 @@ local function panneau(modele: Instance)
 		local id = modele:GetAttribute("Proprietaire")
 		proprietaire = if type(id) == "number" then Players:GetPlayerByUserId(id) else nil
 		if proprietaire then
-			suivi = proprietaire:GetAttributeChangedSignal("AnimauxEnclos"):Connect(afficher)
+			suivi = proprietaire.AttributeChanged:Connect(function(nom)
+				if nom == "AnimauxEnclos" or nom == Passes.attribut("GrandEnclos") then
+					afficher()
+				end
+			end)
 		end
 		afficher()
 	end

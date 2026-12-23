@@ -137,4 +137,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-031 Bouton Auto caché quand une fenêtre est ouverte (il couvrait les croix de fermeture) (2026-12-23, P2 ; publiée en version 547)
 - [x] H-032 Accents en majuscules dans la bannière de zone pendant le saut (2026-12-23, P2 ; publiée en version 548)
 - [x] H-033 Défauts d'écran : gain à la vente, accents en majuscules, Galaxie lisible, petits boutons au doigt (2026-12-23, P2 ; publiée en version 551 ; reste à essayer sur un vrai téléphone)
-- [ ] H-034 Annonce de capture visible après le saut et la révélation, places du passe Grand enclos dans le message
+- [x] H-034 Annonce de capture visible après le saut et la révélation, places du passe Grand enclos dans le message (2026-12-23, P2)

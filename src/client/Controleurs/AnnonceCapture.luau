@@ -1,7 +1,8 @@
 -- AnnonceCapture : bandeau en haut de l'écran quand un joueur du serveur attrape un animal assez rare (secret, Titan… :
 -- Config/Annonce, envoyé par le service Capture), avec l'animal en vignette et une fanfare courte (Config/Sons.Annonce).
 -- Effets visuels.md (« Animal secret ou Titan : annonce à tout le serveur »), Sons et musique.md (`annonce_serveur`).
--- Le joueur qui attrape voit sa propre annonce après sa révélation. Les annonces se suivent, une à la fois.
+-- Pendant un saut et sa révélation, le contrôleur Saut masque cet écran : l'annonce attend qu'il soit rendu, et repasse si un
+-- saut la coupe trop tôt (H-034). Les annonces se suivent, une à la fois.
 -- Style de la maquette « 13 · Annonce » de la planche Jackpot (T-502) : bandeau bleu nuit au contour aux couleurs de la
 -- rareté qui tourne, reflet qui balaie, vignette dans une case violette lumineuse, « ANNONCE DU SERVEUR » en or,
 -- animal en majuscules à sa couleur, étoile qui scintille en haut à droite.
@@ -69,12 +70,13 @@ local function nouveau(classe: string, props: { [string]: any }, parent: Instanc
 	return o
 end
 
-local function montrer(a: Annonce)
+-- Montre l'annonce ; rend faux si un saut l'a masquée avant qu'on ait eu le temps de la lire
+local function montrer(a: Annonce): boolean
 	local source = ReplicatedStorage:FindFirstChild("Assets")
 	source = source and source:FindFirstChild("Animaux")
 	local modeleEspece = source and source:FindFirstChild(a.espece) :: Model?
 	if not modeleEspece then
-		return
+		return true -- espèce inconnue : rien à montrer, on passe à la suivante
 	end
 	local couleurs = couleursRarete(modeleEspece)
 	local mut = Habillage.mutation(a.mutation)
@@ -249,6 +251,11 @@ local function montrer(a: Annonce)
 		:Play()
 	local debut = os.clock()
 	while os.clock() - debut < AnnonceConfig.DUREE - AnnonceConfig.ENTREE do
+		if not ecran.Enabled then
+			son:Stop()
+			bandeau:Destroy()
+			return os.clock() - debut >= AnnonceConfig.DUREE_LUE
+		end
 		degrade.Rotation = (os.clock() - debut) * 240 % 360
 		task.wait()
 	end
@@ -260,6 +267,18 @@ local function montrer(a: Annonce)
 	sortie:Play()
 	sortie.Completed:Wait()
 	bandeau:Destroy()
+	return true
+end
+
+-- Attend que l'écran soit visible depuis APRES_SAUT secondes de suite
+local function attendreEcran()
+	local depuis = os.clock()
+	while os.clock() - depuis < AnnonceConfig.APRES_SAUT do
+		task.wait(0.1)
+		if not ecran.Enabled then
+			depuis = os.clock()
+		end
+	end
 end
 
 local function suivante()
@@ -268,10 +287,13 @@ local function suivante()
 	end
 	enCours = true
 	while #file > 0 do
+		attendreEcran()
 		local a = table.remove(file, 1) :: Annonce
-		local ok, err = pcall(montrer, a)
+		local ok, vue = pcall(montrer, a)
 		if not ok then
-			warn("[AnnonceCapture] " .. tostring(err))
+			warn("[AnnonceCapture] " .. tostring(vue))
+		elseif not vue then
+			table.insert(file, 1, a)
 		end
 	end
 	enCours = false
@@ -303,29 +325,16 @@ function Controleur.demarrer()
 	}, ecran)
 
 	Remotes.AnnonceCapture.OnClientEvent:Connect(
-		function(userId: unknown, nom: unknown, espece: unknown, mutation: unknown, taille: unknown)
+		function(_userId: unknown, nom: unknown, espece: unknown, mutation: unknown, taille: unknown)
 			if type(nom) ~= "string" or type(espece) ~= "string" then
 				return
 			end
-			local a: Annonce = {
+			ajouter({
 				nom = nom,
 				espece = espece,
 				mutation = if type(mutation) == "string" then mutation else nil,
 				taille = if type(taille) == "string" then taille else nil,
-			}
-			if userId == player.UserId then
-				-- sa propre capture : après la révélation (le serveur retire EnSaut au retour au spawn)
-				task.spawn(function()
-					local limite = os.clock() + AnnonceConfig.ATTENTE_SOI
-					task.wait(1)
-					while player:GetAttribute("EnSaut") and os.clock() < limite do
-						task.wait(0.25)
-					end
-					ajouter(a)
-				end)
-			else
-				ajouter(a)
-			end
+			})
 		end
 	)
 end

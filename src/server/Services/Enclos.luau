@@ -450,7 +450,7 @@ function Enclos.ameliorer(player: Player)
 	pieces.Value -= suivant.prix
 	data.enclos.niveau = niveau + 1
 	appliquer(f)
-	Remotes.Notif:FireClient(player, string.format(Textes.ENCLOS_AMELIORE, suivant.nom, suivant.places))
+	Remotes.Notif:FireClient(player, string.format(Textes.ENCLOS_AMELIORE, suivant.nom, placesDe(player, niveau + 1)))
 	Effets.jouer("Confettis", f.sol.Position + Vector3.new(0, 6, 0))
 end
 
