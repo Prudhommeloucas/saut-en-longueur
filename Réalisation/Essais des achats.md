@@ -8,6 +8,7 @@ Liste à dérouler dans Studio pour finir H-003 et la partie 3 de la [[Liste de 
 - **La fenêtre doit dire que c'est un achat de test.** Elle l'a dit le 2026-12-23. Si elle ne le dit pas : fermer, ne pas acheter.
 - **La partie de test écrit dans la vraie sauvegarde** de celui qui joue (`MODE_STUDIO = "reel"`) : argent, puissance et sauts chanceux gagnés restent, et les « Robux dépensés » peuvent monter comme si c'était payé, ce qui se verrait ensuite dans le classement du jeu publié. Avant : ne pas être en jeu ailleurs, et demander à Claude une copie de la sauvegarde, à remettre après les essais.
 - Avoir quelques animaux dans l'enclos, pour que les lots d'argent aient une vraie valeur.
+- **Sauvegarde de Loucas copiée le 2026-12-23** (lecture seule, contrôlée) : fichier dans `copies/sauvegardes/` sur le poste 2, hors du dépôt ; Roblox garde aussi cette version (`08DF5216FAEAD423.0000000128.08DF613878CFCB20.01`). Une partie jouée avant les essais la rend périmée : la refaire. La remettre se fait hors de toute partie, sans verrou `_verrou`, avec l’accord de Loucas.
 - Garder la fenêtre Sortie ouverte : aucune ligne rouge `[Achats]`.
 
 ## 1. Fenêtres (sans acheter)
@@ -31,7 +32,7 @@ Appuyer sur chaque carte de la Boutique, comparer nom et prix, fermer. Une erreu
 Un achat par famille suffit pour la livraison, la chance du serveur demande la suite complète.
 
 - [ ] **Petit lot d'argent** : message « Merci ! +$… », même montant que sur la carte, argent en haut augmenté d'autant.
-- [ ] **Petit lot de puissance** : message « Merci ! +… Puissance », proche de la valeur de la carte, puissance augmentée d'autant.
+- [ ] **Petit lot de puissance** : message « Merci ! +… Puissance », proche de la valeur de la carte, puissance augmentée d'autant. **Pas avec le profil de Loucas** (niveau 10 005, cage 60) : les trois lots y donnent moins d’un niveau, donc « +0 Puissance ». Prendre un profil peu avancé.
 - [ ] **3 sauts chanceux** : message « Merci ! +3 sauts chanceux ». Pendant la jauge, l'offre « × 10 CHANCE » montre « 3 en réserve ».
 - [ ] Activer l'offre, sauter une fois : 2 en réserve. La couper, sauter : toujours 2. Finir la réserve.
 - [ ] **Saut chanceux à l'unité** (réserve vide, pendant la jauge) : le saut acheté s'active tout seul (« ACTIVÉ »).
