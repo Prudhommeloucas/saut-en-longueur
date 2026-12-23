@@ -2,12 +2,14 @@
 
 Textes à copier dans Discord pour les testeurs (T-804, D-65). Une semaine (Loucas, 2026-12-23), amis de l'équipe et membres du groupe OGC Studio. Voir [[Lancement]] et [[Liste de contrôle]].
 
+**Publié le 2026-12-23** par Loucas (P2) sur le serveur Discord « Nos Jeux Roblox », catégorie Accueil, visible de tout le serveur : messages 1 et 2 dans `#bêta-infos` (écriture bloquée par la catégorie), message 3 dans `#bêta-retours` (écriture ouverte à tous) ; 2 et 3 épinglés. Le serveur a aussi une catégorie « Testeurs » plus ancienne (salon `consignes`, forum `jeu-3`), non utilisée pour cette bêta. Un texte changé ici se change aussi sur Discord.
+
 ## Avant d'envoyer
 
-1. Créer deux salons : `#bêta-infos` (l'équipe seule écrit) et `#bêta-retours` (tout le monde écrit).
-2. Dans le message 1, remplacer « Loucas » par sa mention Discord (`@…`) pour qu'on puisse lui écrire d'un clic.
+1. (Fait) Créer deux salons : `#bêta-infos` (l'équipe seule écrit) et `#bêta-retours` (tout le monde écrit).
+2. (Pas fait : « Loucas » est resté en texte simple) Dans le message 1, remplacer « Loucas » par sa mention Discord (`@…`) pour qu'on puisse lui écrire d'un clic.
 3. Pour chaque testeur : il rejoint le groupe OGC Studio et donne son pseudo Roblox, puis on lui donne le rôle **Testeurs**. Sans ce rôle, il ne peut pas entrer dans le jeu.
-4. Épingler les messages 2 et 3. Discord est interdit aux moins de 13 ans : un testeur plus jeune passe ses retours par un parent ou un ami de l'équipe.
+4. (Fait) Épingler les messages 2 et 3. Discord est interdit aux moins de 13 ans : un testeur plus jeune passe ses retours par un parent ou un ami de l'équipe.
 
 ## Message 1 : invitation (`#bêta-infos`)
 

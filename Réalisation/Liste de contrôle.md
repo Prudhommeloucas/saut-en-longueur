@@ -82,6 +82,6 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 10. Bêta fermée
 
-- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours. (2026-12-21, P2) : décidé (D-65) : amis de l'équipe et membres du groupe OGC Studio, rôle « Testeurs » (déjà prêt), retours sur un salon Discord ; salon et noms restent à faire. (2026-12-23, P2) : textes prêts à copier dans [[Bêta fermée]].
+- [ ] Liste des testeurs (amis, groupe) et canal pour leurs retours. (2026-12-21, P2) : décidé (D-65) : amis de l'équipe et membres du groupe OGC Studio, rôle « Testeurs » (déjà prêt), retours sur un salon Discord ; salon et noms restent à faire. (2026-12-23, P2) : textes dans [[Bêta fermée]], publiés le même jour sur Discord (`#bêta-infos`, `#bêta-retours`) ; restent les noms des testeurs.
 - [ ] Une à deux semaines ; à la fin : blocages corrigés, équilibrage de la première heure revu, rétention à 1 jour notée.
 - [ ] Une mise à jour prête pour la semaine qui suit l'ouverture publique (T-805).
