@@ -200,3 +200,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — T-804 : version 547 publiée (bouton Auto, H-031), vérifiée par l'API. Reste l'essai sur téléphone.
 - 2026-12-23 — T-804 : version 547 essayée sur téléphone par Loucas : rien à signaler.
 - 2026-12-23 — demande envoyée à P3 : « Galaxie » illisible, petits boutons sur téléphone, rappel des accents (demande du 2026-12-17).
+- 2026-12-23 — H-032 terminée : accents en majuscules dans la bannière de zone du saut (`Style.majuscules`). Essayé dans ma copie : un saut jusqu'en zone 20, les 20 bannières justes (DÉSERT, FORÊT, GÉANTS, PLANÈTES), sans erreur de script. Reste : synchroniser la place partagée, publier.

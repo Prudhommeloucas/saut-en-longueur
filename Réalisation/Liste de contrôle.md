@@ -61,7 +61,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 - [x] La table `assets/traduction/textes.csv` est importée dans le Creator Hub, l'anglais relu. (2026-12-21, P2), T-802 : envoyée par Rojo (LocalizationService.Textes), pas importée à la main ; traduction automatique active pour 18 langues.
 - [x] Partie complète avec Studio réglé en anglais : aucun texte français qui dépasse, pas de bouton coupé. (2026-12-21, P2), T-802 : 480 textes des écrans traduits en échangeant la table ; à refaire après T-502.
-- [ ] Les majuscules accentuées s'affichent bien (`Style.majuscules`, demande à P3 du 2026-12-17). Vu le 2026-12-23 : « DORé » dans Animaux et Vendre des animaux ; `string.upper` au lieu de `Style.majuscules` (`EcranAnimaux` 362, `EcranVente` 49 et 51, `Revelation` 648, `Saut` 703).
+- [ ] Les majuscules accentuées s'affichent bien (`Style.majuscules`, demande à P3 du 2026-12-17). Vu le 2026-12-23 : « DORé » dans Animaux et Vendre des animaux ; `string.upper` au lieu de `Style.majuscules` (`EcranAnimaux` 362, `EcranVente` 49 et 51, `Revelation` 648). Bannière du saut corrigée (H-032).
 
 ## 7. Appareils et performance
 

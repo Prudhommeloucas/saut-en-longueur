@@ -37,6 +37,7 @@ local Revelation = require(script.Parent.Revelation)
 local SautAuto = require(script.Parent.SautAuto)
 local Passes = require(Config:WaitForChild("Passes"))
 local AnneauxSaut = require(script.Parent.Parent:WaitForChild("AnneauxSaut"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 
@@ -700,7 +701,7 @@ local function voler(
 		if sz and sz.zone ~= zoneVue then
 			zoneVue, sousVue = sz.zone, sz.sous
 			local nom, couleur = infoZone(sz.zone)
-			Cinema.banniere(string.format(Textes.SAUT_ZONE, sz.zone, string.upper(nom)), couleur)
+			Cinema.banniere(string.format(Textes.SAUT_ZONE, sz.zone, Style.majuscules(nom)), couleur)
 			Cinema.battement()
 		elseif sz and sz.sous ~= sousVue then
 			sousVue = sz.sous
