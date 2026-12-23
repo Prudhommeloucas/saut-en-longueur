@@ -192,3 +192,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-030 terminée : enclos pleins plus légers (`PromenadeAnimaux`, `Config/Promenade`). Au spawn, 100 animaux : 38 → 60 i/s ; 300 animaux : 60 i/s. Moins d'animaux marchent en même temps quand il y en a beaucoup. Reste : synchroniser la place partagée, publier, mesurer sur téléphone. Vu en passant : `SacADos.luau` ligne 285 (`t.Font = POLICE`, à P3, T-502) lève une erreur à chaque vente, le « +$ » ne s'affiche pas ; il faut `t.FontFace`.
 - 2026-12-23 — H-030 : place partagée synchronisée par Rojo (88 scripts identiques au dépôt, partie de test sans erreur). Pas encore publiée.
 - 2026-12-23 — T-804 : version 546 publiée (enclos pleins allégés, H-030), vérifiée par l'API. Reste l'essai sur téléphone, à plusieurs.
+- 2026-12-23 — T-804 : version 546 essayée sur téléphone par Loucas : rien à signaler (essai à cinq enclos pleins pas confirmé).
