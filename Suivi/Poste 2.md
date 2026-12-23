@@ -206,3 +206,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — T-804 : version 548 essayée par Loucas : rien à signaler.
 - 2026-12-23 — T-804 : textes Discord de la bêta écrits ([[Bêta fermée]]), pas encore envoyés.
 - 2026-12-23 — T-804 : salons `#bêta-infos` et `#bêta-retours` créés sur Discord, trois messages publiés ([[Bêta fermée]]).
+- 2026-12-23 — Demande à tous : bêta annoncée sur Discord, partie à cinq à organiser (T-804).
