@@ -214,3 +214,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — T-804 : version 551 publiée (H-033), vérifiée par l'API. Reste : essai sur un vrai téléphone. Message Discord mis à jour (plus de défaut connu).
 - 2026-12-23 — H-003 : liste des achats à essayer dans Studio écrite ([[Essais des achats]]), pas encore déroulée. Attention : la partie de test de la place partagée écrit dans la vraie sauvegarde.
 - 2026-12-23 — H-003 : premiers essais d'achat sans reçu enregistré, à refaire jusqu'au bout. Sauvegarde copiée avant, non remise (écriture refusée au MCP), gardée telle quelle.
+- 2026-12-23 — T-804 : achats en argent du jeu et annonces essayés dans une copie ; annonce de capture perdue pendant le saut et la révélation, à corriger.
