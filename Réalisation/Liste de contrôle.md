@@ -25,7 +25,7 @@ Dans le **jeu publié**, pas dans Studio.
 ## 2. Boucle de jeu
 
 - [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; fait avec son compte habituel, à refaire avec un compte neuf.
-- [ ] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone.
+- [x] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone. (2026-12-23, P2, copie de la place du 21 décembre avec le code du dépôt : 20 sauts automatiques, 20 captures de la bonne zone, révélées et posées, aucune erreur de script. Squat et jauge à la main : vus dans les essais sur téléphone, pas dans chaque zone.)
 - [x] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio. (2026-12-21, P2) : lu dans le code (contrôleur Triche sans bouton hors de Studio, Squats.tricheForce refuse hors de Studio) ; à revoir dans le jeu publié.
 - [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5. Raté puis corrigé (2026-12-21, P2) : le lieu était réglé à 50 joueurs, passé à 5 sur le Creator Hub (Lieux → Accès, vérifié par l'API : serverSize 5). Reste l'essai à cinq dans le jeu publié.
 - [ ] Vente d'un animal, achat de chaussures, montée de niveau d'enclos et de cage : prix déduit, effet visible, sauvegardé.
@@ -65,7 +65,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 7. Appareils et performance
 
-- [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone).
+- [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone). (2026-12-23, P2, mesuré dans Studio sur PC, même copie : au spawn face aux enclos, 60 i/s avec 20 animaux, 44 avec 5 × 20, 25 avec 260 animaux (quatre enclos à 60) ; saut en zone 20 avec 260 animaux : 55 i/s. Trop lourd au spawn, à alléger puis à mesurer sur un vrai téléphone.)
 - [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox.
 - [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran. (2026-12-21, P2) : la console est désactivée dans l'expérience ; la manette sur PC reste à essayer.
 - [ ] Mémoire du client sous 1,5 Go sur téléphone après 30 minutes (Console du développeur → Mémoire).
