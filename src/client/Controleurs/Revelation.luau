@@ -26,6 +26,7 @@ local Textes = require(Config:WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local Cinema = require(script.Parent.CinemaSaut)
 local Sons = require(Config:WaitForChild("Sons"))
 local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
@@ -645,7 +646,7 @@ function Revelation.jouer(capture: Capture, char: Model)
 		if tailleInfo.id ~= "Normale" then
 			table.insert(motsNom, tailleInfo.nom)
 		end
-		montrerTitre(sousTitre, string.upper(table.concat(motsNom, " ")), couleurMut)
+		montrerTitre(sousTitre, Style.majuscules(table.concat(motsNom, " ")), couleurMut)
 		-- Sons de l'apparition : signature de la rareté, cri de l'animal, mutation, grande taille
 		jouerRev(SonsRev.rarete[rarete] or SonsRev.rarete.Commun)
 		task.delay(SonsRev.criDecalage, function()

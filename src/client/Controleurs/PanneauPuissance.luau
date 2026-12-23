@@ -98,7 +98,7 @@ function Panneau.demarrer()
 
 	local hud = Interface.ecran("HudPrincipal")
 	local boutonRegler = hud:WaitForChild("Valeurs"):WaitForChild("Puissance"):WaitForChild("Regler") :: GuiButton
-	boutonRegler.Activated:Connect(function()
+	Interface.auDoigt(boutonRegler, { 10, 10, 14, 10 }, function()
 		if gui.Enabled then
 			fermer()
 		else
@@ -110,9 +110,9 @@ function Panneau.demarrer()
 		if not hud.Enabled then
 			fermer()
 		end
-	end);
-	(cadre:WaitForChild("Bandeau"):WaitForChild("Fermer") :: GuiButton).Activated:Connect(fermer);
-	(cadre:WaitForChild("Max") :: GuiButton).Activated:Connect(function()
+	end)
+	Interface.auDoigt(cadre:WaitForChild("Bandeau"):WaitForChild("Fermer") :: GuiButton, { 10, 8, 10, 8 }, fermer)
+	Interface.auDoigt(cadre:WaitForChild("Max") :: GuiButton, { 10, 8, 10, 8 }, function()
 		afficher(maximum())
 		Remotes.ChoisirPuissance:FireServer(maximum())
 	end)

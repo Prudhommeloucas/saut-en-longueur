@@ -22,3 +22,4 @@ T-804 (liste de contrôle et bêta) attend le point 1 : sans ces boutons, on ne 
 
 ## Réponse
 
+Points 1 (H-003) et 2 (H-033) faits par P2 avec l'accord de Mathieu, 2026-12-23. **Reste le point 3** : la ligne « Chaussures » de [[HUD]].

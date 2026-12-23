@@ -71,6 +71,23 @@ function Style.majuscules(texte: string): string
 	return s
 end
 
+-- Couleur éclaircie juste assez pour se lire sur les fonds bleu nuit (« Galaxie », violet sombre) : plus vive
+-- d'abord (même teinte), puis mêlée de blanc si cela ne suffit pas ; une couleur déjà claire ne change pas
+local CLARTE_MIN = 0.52
+local function clarte(c: Color3): number
+	return 0.299 * c.R + 0.587 * c.G + 0.114 * c.B
+end
+function Style.lisible(couleur: Color3): Color3
+	local avant = clarte(couleur)
+	if avant >= CLARTE_MIN or avant <= 0 then
+		return couleur
+	end
+	local k = math.min(CLARTE_MIN / avant, 1 / math.max(couleur.R, couleur.G, couleur.B))
+	local vive = Color3.new(couleur.R * k, couleur.G * k, couleur.B * k)
+	local manque = CLARTE_MIN - clarte(vive)
+	return if manque > 0 then vive:Lerp(Style.BLANC, manque / (1 - clarte(vive))) else vive
+end
+
 function Style.nouveau(classe: string, props: { [string]: any }, parent: Instance?): any
 	local o = Instance.new(classe)
 	for k, v in props do

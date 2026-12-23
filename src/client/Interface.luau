@@ -24,6 +24,7 @@ local animes = setmetatable({}, { __mode = "k" }) -- boutons déjà animés
 
 local SURVOL, APPUI, ICONE_SURVOL = 1.08, 0.88, 1.22
 local OUT, IN = Enum.EasingDirection.Out, Enum.EasingDirection.In
+local ZONE_TACTILE = "ZoneTactile" -- zone de clic invisible autour d'un petit bouton
 local BACK, QUAD = Enum.EasingStyle.Back, Enum.EasingStyle.Quad
 
 -- Taille de conception des écrans : téléphone en paysage
@@ -84,6 +85,9 @@ end
 
 -- Survol : le bouton grossit, son icône grossit et se dandine ; appui : il s'écrase ; relâché : il rebondit
 local function animerBouton(b: GuiButton)
+	if b.Name == ZONE_TACTILE then
+		return -- c'est le bouton dessiné dessous qui s'anime (Interface.auDoigt)
+	end
 	local autre = b:FindFirstChildOfClass("UIScale")
 	if animes[b] or (autre and autre.Name ~= "Rebond") then
 		return
@@ -163,6 +167,42 @@ local function animerBouton(b: GuiButton)
 		r.Scale = math.min(r.Scale, APPUI) -- manette : pas d'appui avant, on écrase ici
 		maj(0.35, BACK)
 		Audio.ui("Clic")
+	end)
+end
+
+-- Branche action sur le bouton b. Écran tactile : le bouton répond aussi au doigt posé juste à côté, sans changer
+-- d'apparence ; marges autour du dessin, en pixels de conception : gauche, haut, droite, bas (H-033).
+-- La zone couvre le bouton et prend ses clics : une autre action branchée sur b.Activated ne serait pas appelée.
+function Interface.auDoigt(b: GuiButton, marges: { number }, action: () -> ())
+	b.Activated:Connect(action)
+	if not UserInputService.TouchEnabled then
+		return
+	end
+	local zone = Instance.new("ImageButton")
+	zone.Name = ZONE_TACTILE
+	zone.BackgroundTransparency = 1
+	zone.ImageTransparency = 1
+	zone.AutoButtonColor = false
+	zone.Selectable = false -- manette : c'est le bouton dessiné qui se sélectionne
+	zone.Position = UDim2.fromOffset(-marges[1], -marges[2])
+	zone.Size = UDim2.new(1, marges[1] + marges[3], 1, marges[2] + marges[4])
+	zone.ZIndex = 20
+	zone.Parent = b
+	local function taille(k: number, duree: number, style: Enum.EasingStyle)
+		tween(rebondDe(b), duree, style, OUT, { Scale = k })
+	end
+	zone.MouseButton1Down:Connect(function()
+		taille(APPUI, 0.08, QUAD)
+	end)
+	zone.MouseButton1Up:Connect(function()
+		taille(1, 0.35, BACK)
+	end)
+	zone.MouseLeave:Connect(function()
+		taille(1, 0.35, BACK)
+	end)
+	zone.Activated:Connect(function()
+		Audio.ui("Clic")
+		action()
 	end)
 end
 

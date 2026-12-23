@@ -31,6 +31,7 @@ local gui: ScreenGui
 local cadre: Frame
 local liste: ScrollingFrame
 local animaux: { EcranAnimaux.Animal } = {}
+local MARGES_VENDRE = { 10, 8, 10, 8 } -- zone de clic autour de « VENDRE » (Interface.auDoigt)
 local aVendre = 0 -- animaux que « Vendre tout » vendrait
 
 local function prix(a: EcranAnimaux.Animal): number
@@ -46,12 +47,12 @@ local function majCarte(c: Frame, a: EcranAnimaux.Animal, i: number)
 	c.LayoutOrder = 1000 + i -- après TitreSac
 	EcranAnimaux.teinter(c, a.couleur)
 	c.Nom.Text = a.nom
-	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
+	c.Mutation.Text = if a.mutation then Style.majuscules(a.mutation) else ""
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3
-	c.Taille.Text = if a.taille then string.upper(a.taille) else ""
+	c.Taille.Text = if a.taille then Style.majuscules(a.taille) else ""
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Prix.Text = "$" .. Nombres.abreger(prix(a))
-	EcranAnimaux.brancherVente(c, a)
+	EcranAnimaux.brancherVente(c, a, MARGES_VENDRE)
 end
 
 -- Remplace la liste affichée par ces animaux du sac à dos, du plus cher au moins cher
@@ -140,7 +141,7 @@ function EcranVente.demarrer()
 		ouvertParAnneau = false
 		Interface.fermer(gui)
 	end
-	cadre.Bandeau.Fermer.Activated:Connect(fermer)
+	Interface.auDoigt(cadre.Bandeau.Fermer, { 10, 8, 10, 8 }, fermer)
 	local hud = Interface.ecran("HudPrincipal")
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then

@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-23
 tache: T-502
 ---
@@ -27,3 +27,4 @@ T-804 (liste de contrôle et bêta) : ces points empêchent de cocher « majuscu
 
 ## Réponse
 
+Fait par P2 avec l'accord de Mathieu (H-033, 2026-12-23) : les trois points. Mode d'emploi de la zone de clic dans [[HUD]] (« Petits boutons au doigt »).

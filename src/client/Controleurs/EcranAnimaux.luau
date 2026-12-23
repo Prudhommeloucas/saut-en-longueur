@@ -140,17 +140,23 @@ end
 local GRIS = Color3.fromHex("#8590A6")
 local GRIS_RARETE = Color3.fromHex("#9AA4B2")
 local GRIS_BOUTON = Color3.fromHex("#5A606B")
+-- Zones de clic au doigt (Interface.auDoigt) : gauche, haut, droite, bas, sans toucher le bouton voisin
+local MARGES_CADENAS = { 2, 2, 22, 22 }
+local MARGES_VENDRE = { 2, 14, 8, 14 }
+local MARGES_RANGER = { 10, 14, 2, 14 }
 local CONFIRMATION = 2.5 -- s pendant lesquelles « SÛR ? » attend le deuxième clic
 
 -- Bouton à deux temps : le premier clic affiche « SÛR ? » (si confirmer), le second appelle action.
 -- Un bouton bonbon (fond blanc et dégradé) passe à l'orange pendant « SÛR ? », comme sur la planche Jackpot.
+-- marges : zone de clic autour d'un petit bouton (Interface.auDoigt).
 -- confirmer peut être une fonction (lue à chaque clic) ; bloque(), s'il est donné et vrai, rend le bouton inerte.
 function EcranAnimaux.boutonSur(
 	bouton: GuiButton,
 	texte: TextLabel,
 	confirmer: boolean | () -> boolean,
 	action: () -> (),
-	bloque: (() -> boolean)?
+	bloque: (() -> boolean)?,
+	marges: { number }?
 )
 	local libelle = texte.Text
 	local arme = false
@@ -162,7 +168,7 @@ function EcranAnimaux.boutonSur(
 			degrade.Color = if oui then Style.sequence(Style.COULEURS.orange) else couleurs
 		end
 	end
-	bouton.Activated:Connect(function()
+	Interface.auDoigt(bouton, marges or { 0, 0, 0, 0 }, function()
 		if bloque and bloque() then
 			return
 		end
@@ -275,7 +281,7 @@ local function dessinerVente(c: Frame, a: Animal)
 	end
 end
 
-function EcranAnimaux.brancherVente(c: Frame, a: Animal)
+function EcranAnimaux.brancherVente(c: Frame, a: Animal, marges: { number }?)
 	local premiere = venteDe[c] == nil
 	venteDe[c] = a
 	local vendre = c:FindFirstChild("Vendre") :: GuiButton?
@@ -289,7 +295,7 @@ function EcranAnimaux.brancherVente(c: Frame, a: Animal)
 		}
 		local cadenas = c.Vignette:FindFirstChild("Cadenas") :: GuiButton?
 		if cadenas then
-			cadenas.Activated:Connect(function()
+			Interface.auDoigt(cadenas, MARGES_CADENAS, function()
 				local x = venteDe[c]
 				if not (x and x.source) then
 					return
@@ -312,7 +318,7 @@ function EcranAnimaux.brancherVente(c: Frame, a: Animal)
 		end, function()
 			local x = venteDe[c]
 			return x == nil or x.garde == true or x.source == nil
-		end)
+		end, marges or MARGES_VENDRE)
 	end
 	dessinerVente(c, a)
 end
@@ -344,7 +350,7 @@ local rangerDe: { [Frame]: Animal } = setmetatable({}, { __mode = "k" }) :: any
 
 local function creerCarte(_a: Animal): Frame
 	local c = modele:Clone()
-	c.Ranger.Activated:Connect(function()
+	Interface.auDoigt(c.Ranger, MARGES_RANGER, function()
 		local x = rangerDe[c]
 		if x and x.source then
 			SacADos.ranger(x.source, not x.dansEnclos)
@@ -359,7 +365,7 @@ local function majCarte(c: Frame, a: Animal, i: number)
 	c.LayoutOrder = if a.dansEnclos then 1 + i else 1000 + i
 	EcranAnimaux.teinter(c, a.couleur)
 	c.Nom.Text = a.nom
-	c.Mutation.Text = if a.mutation then string.upper(a.mutation) else ""
+	c.Mutation.Text = if a.mutation then Style.majuscules(a.mutation) else ""
 	c.Mutation.TextColor3 = a.couleurMutation or modele.Mutation.TextColor3
 	c.Revenu.Text = string.format(Textes.ANIMAUX_REVENU, Nombres.abreger(a.revenu))
 	c.Ranger.Texte.Text = if a.dansEnclos then Textes.ANIMAUX_RETIRER else Textes.ANIMAUX_POSER
@@ -402,7 +408,7 @@ function EcranAnimaux.cartes(sacSeul: boolean?): { Animal }
 			revenu = a.revenu,
 			dansEnclos = a.dansEnclos,
 			mutation = mut and mut.nom,
-			couleurMutation = mut and Habillage.couleurMutation(a.mutation),
+			couleurMutation = mut and Style.lisible(Habillage.couleurMutation(a.mutation)),
 			couleur = couleur,
 			taille = Habillage.taille(a.taille).nom,
 			prix = a.prix,
@@ -489,8 +495,8 @@ function EcranAnimaux.demarrer()
 		if not hud.Enabled then
 			fermer()
 		end
-	end);
-	(bandeau:WaitForChild("Fermer") :: GuiButton).Activated:Connect(fermer)
+	end)
+	Interface.auDoigt(bandeau:WaitForChild("Fermer") :: GuiButton, { 10, 8, 10, 8 }, fermer)
 	local boutonMeilleurs = cadre:WaitForChild("PoserMeilleurs") :: GuiButton
 	boutonMeilleurs.Activated:Connect(poserMeilleurs)
 	Style.luire(boutonMeilleurs)

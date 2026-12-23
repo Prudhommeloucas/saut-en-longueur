@@ -24,6 +24,7 @@ local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
+local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
 local Sons = require(Shared:WaitForChild("Config"):WaitForChild("Sons"))
 local Cri = require(Shared:WaitForChild("Util"):WaitForChild("Cri"))
@@ -234,7 +235,9 @@ local function remplirCases()
 		end
 		local mut = a and Habillage.mutation(a.mutation)
 		c.mutation.Text = if mut then mut.nom else ""
-		c.mutation.TextColor3 = if mut then Habillage.couleurMutation(a.mutation) else Color3.new(1, 1, 1)
+		c.mutation.TextColor3 = if mut
+			then Style.lisible(Habillage.couleurMutation(a.mutation))
+			else Color3.new(1, 1, 1)
 	end
 	if pris and not (SacADos.liste[pris.n] and not SacADos.liste[pris.n].dansEnclos) then
 		relacher()
@@ -282,7 +285,7 @@ local function gain(montant: number)
 	t.AnchorPoint = Vector2.new(0, 1)
 	t.Size = UDim2.fromOffset(240, 40)
 	t.Position = UDim2.fromOffset(ancre.AbsolutePosition.X, ancre.AbsolutePosition.Y)
-	t.Font = POLICE
+	t.FontFace = POLICE
 	t.TextSize = 34
 	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.TextColor3 = Color3.fromHex("#7CFC5A")

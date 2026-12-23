@@ -310,6 +310,7 @@ local function acheterLot(cle: string)
 	)
 end
 
+local MARGES_ACHETER = { 6, 8, 6, 8 } -- zone de clic autour du prix (Interface.auDoigt)
 local function construire()
 	for _, section in BoutiqueConfig.LOTS do
 		local t = titre(section.titre)
@@ -324,7 +325,7 @@ local function construire()
 			table.insert(valeurs, { texte = c.Quantite.Texte, produit = p })
 			prix[l.produit] = { texte = c.Acheter.Texte, id = p.id, genre = Enum.InfoType.Product, robux = p.prix }
 			c.Acheter.Texte.Text = textePrix(l.produit)
-			c.Acheter.Activated:Connect(function()
+			Interface.auDoigt(c.Acheter, MARGES_ACHETER, function()
 				acheterLot(l.produit)
 			end)
 			c.Etiquette.Visible = l.etiquette ~= nil
@@ -358,7 +359,7 @@ local function construire()
 		end
 		majPasse()
 		joueur:GetAttributeChangedSignal(Passes.attribut(p.cle)):Connect(majPasse)
-		c.Acheter.Activated:Connect(function()
+		Interface.auDoigt(c.Acheter, MARGES_ACHETER, function()
 			if Passes.possede(joueur, p.cle) then
 				return
 			end
@@ -478,7 +479,7 @@ function EcranBoutique.demarrer()
 			fermer()
 		end
 	end)
-	cadre.Bandeau.Fermer.Activated:Connect(fermer)
+	Interface.auDoigt(cadre.Bandeau.Fermer, { 6, 8, 10, 8 }, fermer)
 end
 
 return EcranBoutique

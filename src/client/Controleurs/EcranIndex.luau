@@ -257,7 +257,7 @@ function EcranIndex.demarrer()
 	majLignes()
 	Remotes.IndexEtat.OnClientEvent:Connect(majEtat)
 	cadre.PageZones.Liste:GetPropertyChangedSignal("CanvasPosition"):Connect(vuesVisibles)
-	cadre.Recuperer.Activated:Connect(function()
+	Interface.auDoigt(cadre.Recuperer, { 6, 8, 6, 8 }, function()
 		if nbTrouves(choix.zone) == CASES and not recuperes[choix.zone] then
 			Remotes.RecupererIndex:FireServer(choix.zone)
 		end
@@ -279,11 +279,11 @@ function EcranIndex.demarrer()
 			fermer()
 		end
 	end)
-	cadre.Bandeau.Fermer.Activated:Connect(fermer)
-	cadre.OngletZones.Activated:Connect(function()
+	Interface.auDoigt(cadre.Bandeau.Fermer, { 10, 10, 10, 8 }, fermer)
+	Interface.auDoigt(cadre.OngletZones, { 4, 14, 2, 8 }, function()
 		montrerOnglet(true)
 	end)
-	cadre.OngletLimites.Activated:Connect(function()
+	Interface.auDoigt(cadre.OngletLimites, { 2, 14, 4, 8 }, function()
 		montrerOnglet(false)
 	end)
 end
