@@ -136,4 +136,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-030 Enclos pleins plus légers : images par seconde au spawn avec cinq enclos remplis (2026-12-23, P2 ; Mesuré dans Studio sur PC ; place partagée pas encore synchronisée ; reste à mesurer sur un vrai téléphone)
 - [x] H-031 Bouton Auto caché quand une fenêtre est ouverte (il couvrait les croix de fermeture) (2026-12-23, P2 ; publiée en version 547)
 - [x] H-032 Accents en majuscules dans la bannière de zone pendant le saut (2026-12-23, P2 ; publiée en version 548)
-- [x] H-033 Défauts d'écran : gain à la vente, accents en majuscules, Galaxie lisible, petits boutons au doigt (2026-12-23, P2 ; version 550 enregistrée, pas publiée ; reste à essayer sur un vrai téléphone)
+- [x] H-033 Défauts d'écran : gain à la vente, accents en majuscules, Galaxie lisible, petits boutons au doigt (2026-12-23, P2 ; publiée en version 551 ; reste à essayer sur un vrai téléphone)
