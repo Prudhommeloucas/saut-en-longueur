@@ -65,7 +65,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 ## 7. Appareils et performance
 
-- [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone). (2026-12-23, P2, mesuré dans Studio sur PC, même copie : au spawn face aux enclos, 60 i/s avec 20 animaux, 44 avec 5 × 20, 25 avec 260 animaux (quatre enclos à 60) ; saut en zone 20 avec 260 animaux : 55 i/s. Trop lourd au spawn, à alléger puis à mesurer sur un vrai téléphone.)
+- [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone). (2026-12-23, P2, mesuré dans Studio sur PC, même copie : au spawn face aux enclos, 60 i/s avec 20 animaux, 44 avec 5 × 20, 25 avec 260 animaux (quatre enclos à 60) ; saut en zone 20 avec 260 animaux : 55 i/s. Allégé par H-030 : 60 i/s avec 100 et 300 animaux, même méthode. Reste à mesurer sur un vrai téléphone.)
 - [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox.
 - [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran. (2026-12-21, P2) : la console est désactivée dans l'expérience ; la manette sur PC reste à essayer.
 - [ ] Mémoire du client sous 1,5 Go sur téléphone après 30 minutes (Console du développeur → Mémoire).

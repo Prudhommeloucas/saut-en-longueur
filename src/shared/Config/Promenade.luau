@@ -12,6 +12,19 @@ Promenade.DISTANCE_PROCHE = 70
 -- (H-025) ; il bouge toujours chez ceux qui le regardent. Plus près que CRI_DISTANCE, il bouge toujours (ses cris
 -- s'entendent derrière soi).
 Promenade.MARGE_ECRAN = 15
+-- Enclos pleins (H-030) : temps passé au plus à chaque image à faire bouger les animaux (millisecondes). Au-delà, les
+-- plus éloignés attendent les images suivantes. Le coût d'une Part est mesuré sur l'appareil du joueur, en partant de
+-- COUT_DEPART (ms) ; PIECES_MIN Parts bougent toujours, même sur un appareil très lent.
+Promenade.BUDGET_MS = 4
+Promenade.COUT_DEPART = 0.002
+Promenade.PIECES_MIN = 500
+-- Part du budget gardée aux animaux qui marchent : quand elle est prise, un animal en fin de pause attend encore
+-- PAUSE_PLUS_MIN à MAX secondes avant de réessayer
+Promenade.PART_MARCHE = 0.6
+Promenade.PAUSE_PLUS_MIN = 0.5
+Promenade.PAUSE_PLUS_MAX = 2.5
+-- Un membre dont le mouvement ne dépasse pas SEUIL_PIXELS pixels à l'écran n'est pas déplacé
+Promenade.SEUIL_PIXELS = 0.75
 
 -- Pauses entre deux trajets (tirées entre MIN et MAX)
 Promenade.PAUSE_MIN = 1.5

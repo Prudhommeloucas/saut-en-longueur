@@ -14,6 +14,10 @@
 --   - Rien ne bouge loin de la caméra (Config/Promenade.DISTANCE) ni hors de l'écran de ce joueur (MARGE_ECRAN, H-025 ;
 --     il bouge toujours chez ceux qui le regardent). Les Parts sont déplacées en bloc (BulkMoveTo),
 --     d'après leur place relative au pivot posé par le serveur.
+--   - Enclos pleins (H-030) : déplacer les Parts est ce qui coûte. Un membre n'est donc déplacé que si son mouvement se
+--     voit à l'écran (SEUIL_PIXELS), et chaque image y passe au plus BUDGET_MS : les animaux proches et ceux qui
+--     attendent depuis longtemps d'abord, les autres aux images suivantes. Quand il y a trop d'animaux à l'écran, moins
+--     marchent en même temps (PART_MARCHE) et les autres prolongent leur pause : ceux qui marchent restent fluides.
 --   - Le serveur refait la liste de l'enclos à chaque pose, retrait ou vente : un animal qui revient à la même place
 --     sauvegardée dans les MEMOIRE secondes reprend où il se promenait. `PromenadeAnimaux.position` donne la place
 --     actuelle d'un animal d'après celle du serveur (effet de vente).
@@ -32,6 +36,19 @@ local PromenadeAnimaux = {}
 
 type Etat = "pause" | "marche" | "joie" | "chute"
 
+-- Parts d'un même membre (ou du corps), déplacées ensemble
+type Groupe = {
+	noeud: Gestes.Noeud?,
+	parts: { BasePart },
+	offsets: { CFrame },
+	centre: Vector3, -- milieu des Parts, dans le repère du modèle
+	rayon: number,
+	fait: boolean, -- déjà placé : les trois valeurs suivantes sont celles du dernier déplacement
+	point: Vector3,
+	devant: Vector3,
+	haut: Vector3,
+}
+
 type Animal = {
 	modele: Model,
 	enclos: Model,
@@ -39,7 +56,7 @@ type Animal = {
 	cle: string,
 	offsets: { [BasePart]: CFrame }, -- place de chaque Part par rapport à l'origine
 	parts: { BasePart },
-	cframes: { CFrame },
+	groupes: { Groupe }, -- les mêmes Parts, par membre
 	rig: Gestes.Rig?, -- articulations (GestesAnimaux), refaites avec la liste des Parts
 	teteYaw: number,
 	tetePitch: number,
@@ -83,6 +100,19 @@ local animaux: { [Model]: Animal } = {}
 local memoire: { [string]: Souvenir } = {}
 local dernierCri: { [Model]: number } = {}
 
+-- Déplacements de l'image en cours, envoyés en un seul bloc
+local lotParts: { BasePart } = {}
+local lotCFrames: { CFrame } = {}
+
+-- Parts des animaux qui marchent ou bondissent à cette image, et le plus qu'il peut y en avoir (PART_MARCHE du budget) :
+-- au-delà, les autres prolongent leur pause, pour que ceux qui marchent restent fluides
+local chargeMarche, chargeMax = 0, math.huge
+
+-- Parts qu'un animal en marche déplace par image, en moyenne : la moitié s'il n'est mis à jour qu'une image sur deux
+local function chargeDe(a: Animal, oeil: Vector3): number
+	return if (a.pos - oeil).Magnitude <= Config.DISTANCE_PROCHE then #a.parts else #a.parts / 2
+end
+
 local function hasard(a: number, b: number): number
 	return a + math.random() * (b - a)
 end
@@ -118,7 +148,6 @@ end
 
 local function refaireListe(a: Animal)
 	table.clear(a.parts)
-	table.clear(a.cframes)
 	for p in a.offsets do
 		if p.Parent then
 			table.insert(a.parts, p)
@@ -128,6 +157,39 @@ local function refaireListe(a: Animal)
 	end
 	a.rig =
 		Gestes.reconnaitre(a.parts, a.offsets, a.hauteur, tostring(a.modele:GetAttribute("Espece") or a.modele.Name))
+	a.groupes = {}
+	local parNoeud: { [any]: Groupe } = {}
+	for i, p in a.parts do
+		local n = a.rig.membre[i]
+		local g = parNoeud[n or "corps"]
+		if not g then
+			g = {
+				noeud = n,
+				parts = {},
+				offsets = {},
+				centre = Vector3.zero,
+				rayon = 0,
+				fait = false,
+				point = Vector3.zero,
+				devant = Vector3.zero,
+				haut = Vector3.zero,
+			}
+			parNoeud[n or "corps"] = g
+			table.insert(a.groupes, g)
+		end
+		table.insert(g.parts, p)
+		table.insert(g.offsets, a.offsets[p])
+	end
+	for _, g in a.groupes do
+		local somme = Vector3.zero
+		for _, o in g.offsets do
+			somme += o.Position
+		end
+		g.centre = somme / #g.offsets
+		for i, o in g.offsets do
+			g.rayon = math.max(g.rayon, (o.Position - g.centre).Magnitude + g.parts[i].Size.Magnitude / 2)
+		end
+	end
 	a.sale = false
 end
 
@@ -161,7 +223,7 @@ local function inscrire(enclos: Model, modele: Instance)
 		cle = cleDe(enclos, m, origine),
 		offsets = {},
 		parts = {},
-		cframes = {},
+		groupes = {},
 		rig = nil,
 		teteYaw = 0,
 		tetePitch = 0,
@@ -358,6 +420,12 @@ local function commencerPause(a: Animal, oeil: Vector3)
 end
 
 local function finPause(a: Animal, oeil: Vector3)
+	local charge = chargeDe(a, oeil)
+	if chargeMarche > 0 and chargeMarche + charge > chargeMax then
+		a.duree = a.temps + hasard(Config.PAUSE_PLUS_MIN, Config.PAUSE_PLUS_MAX)
+		return
+	end
+	chargeMarche += charge
 	if math.random() < Config.CHANCE_JOIE then
 		a.etat = "joie"
 		a.temps = 0
@@ -521,7 +589,8 @@ local function nouveauRegard(a: Animal, oeil: Vector3)
 	a.teteProchain = a.temps + hasard(Config.TETE_INTERVALLE_MIN, Config.TETE_INTERVALLE_MAX)
 end
 
-local function placer(a: Animal, h: number, tangage: number, roulis: number, dt: number, oeil: Vector3)
+-- Ajoute au lot de l'image les membres dont le mouvement dépasse `seuil` studs
+local function placer(a: Animal, h: number, tangage: number, roulis: number, dt: number, oeil: Vector3, seuil: number)
 	if a.sale or not a.rig then
 		refaireListe(a)
 	end
@@ -565,12 +634,19 @@ local function placer(a: Animal, h: number, tangage: number, roulis: number, dt:
 	for _, n in rig.noeuds do
 		n.monde = pose * n.cf
 	end
-	local cframes, membre = a.cframes, rig.membre
-	for i, p in a.parts do
-		local n = membre[i]
-		cframes[i] = (if n then n.monde else pose) * a.offsets[p]
+	for _, g in a.groupes do
+		local cf = if g.noeud then g.noeud.monde else pose
+		local point, devant, haut = cf * g.centre, cf.LookVector, cf.UpVector
+		local ecart = (point - g.point).Magnitude
+			+ g.rayon * ((devant - g.devant).Magnitude + (haut - g.haut).Magnitude)
+		if not g.fait or ecart > seuil then
+			g.fait, g.point, g.devant, g.haut = true, point, devant, haut
+			for i, p in g.parts do
+				table.insert(lotParts, p)
+				table.insert(lotCFrames, cf * g.offsets[i])
+			end
+		end
 	end
-	workspace:BulkMoveTo(a.parts, cframes, Enum.BulkMoveMode.FireCFrameChanged)
 end
 
 ---------------------------------------------------------------- Accès
@@ -599,6 +675,12 @@ function PromenadeAnimaux.demarrer()
 	local proche2 = Config.DISTANCE_PROCHE * Config.DISTANCE_PROCHE
 	local cri2 = Config.CRI_DISTANCE * Config.CRI_DISTANCE
 	local image = false
+	local cout = Config.COUT_DEPART -- millisecondes par Part déplacée, mesurées sur cet appareil
+	local file: { Animal } = {}
+	local priorite: { [Animal]: number } = {}
+	local function dabord(a: Animal, b: Animal): boolean
+		return priorite[a] > priorite[b]
+	end
 	RunService.RenderStepped:Connect(function(dt)
 		local camera = workspace.CurrentCamera
 		if not camera then
@@ -613,6 +695,11 @@ function PromenadeAnimaux.demarrer()
 		local ecran = camera.ViewportSize
 		local tanH = tanV * ecran.X / math.max(1, ecran.Y)
 		local penteH, penteV = math.sqrt(1 + tanH * tanH), math.sqrt(1 + tanV * tanV)
+		local pixel = 2 * tanV / math.max(1, ecran.Y) -- studs par pixel, à 1 stud de distance
+		table.clear(file)
+		table.clear(priorite)
+		local place = math.max(Config.PIECES_MIN, Config.BUDGET_MS / cout) -- Parts à déplacer au plus à cette image
+		chargeMarche, chargeMax = 0, place * Config.PART_MARCHE
 		for _, a in animaux do
 			local d = a.pos - oeil
 			local d2 = d:Dot(d)
@@ -628,12 +715,39 @@ function PromenadeAnimaux.demarrer()
 			end
 			if visible and d2 <= distance2 then
 				a.attente += dt
-				if d2 <= proche2 or a.impair == image then
-					local pas = math.min(a.attente, 0.2)
-					a.attente = 0
-					local h, tangage, roulis = avancer(a, pas, oeil)
-					placer(a, h, tangage, roulis, pas, oeil)
+				if a.etat ~= "pause" then
+					chargeMarche += chargeDe(a, oeil)
 				end
+				if d2 <= proche2 or a.impair == image then
+					table.insert(file, a)
+					-- une arrivée (chute) d'abord, puis ceux qui marchent, puis les pauses ; dans chaque groupe, le plus
+					-- proche et celui qui attend depuis longtemps
+					priorite[a] = a.attente / math.max(math.sqrt(d2), 20)
+						+ (if a.etat == "chute" then 2 elseif a.etat ~= "pause" then 1 else 0)
+				end
+			end
+		end
+		if #file == 0 then
+			return
+		end
+		table.sort(file, dabord)
+		local debut = os.clock()
+		table.clear(lotParts)
+		table.clear(lotCFrames)
+		for _, a in file do
+			if #lotParts >= place or (os.clock() - debut) * 1000 > Config.BUDGET_MS then
+				break
+			end
+			local pas = math.min(a.attente, 0.2)
+			a.attente = 0
+			local h, tangage, roulis = avancer(a, pas, oeil)
+			local distance = math.max(1, (a.pos - oeil).Magnitude - a.rayon)
+			placer(a, h, tangage, roulis, pas, oeil, distance * pixel * Config.SEUIL_PIXELS)
+		end
+		if #lotParts > 0 then
+			workspace:BulkMoveTo(lotParts, lotCFrames, Enum.BulkMoveMode.FireCFrameChanged)
+			if #lotParts >= 100 then
+				cout += ((os.clock() - debut) * 1000 / #lotParts - cout) * 0.1
 			end
 		end
 	end)
