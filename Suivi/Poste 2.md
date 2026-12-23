@@ -199,3 +199,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-031 : place partagée synchronisée par Rojo (88 scripts identiques au dépôt), partie de test sans erreur de script ; bouton Auto essayé aussi avec la Boutique, la puissance et le retour après absence. Pas encore publiée.
 - 2026-12-23 — T-804 : version 547 publiée (bouton Auto, H-031), vérifiée par l'API. Reste l'essai sur téléphone.
 - 2026-12-23 — T-804 : version 547 essayée sur téléphone par Loucas : rien à signaler.
+- 2026-12-23 — demande envoyée à P3 : « Galaxie » illisible, petits boutons sur téléphone, rappel des accents (demande du 2026-12-17).

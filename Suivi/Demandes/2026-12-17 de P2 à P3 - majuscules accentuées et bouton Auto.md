@@ -19,6 +19,8 @@ Partie de test de la place partagée le 2026-12-17 (saut auto, captures, révél
    - `src/client/Controleurs/Saut.luau:702` (bannière de zone pendant le saut) : ce fichier n'est réservé par personne, tu peux le corriger en même temps, ou me le dire et je le fais.
 2. **Bouton Auto au-dessus des écrans.** L'écran `SautAuto` (`DisplayOrder = 5`, construit par `src/client/Controleurs/SautAuto.luau`) passe devant `EcranAnimaux` (`DisplayOrder = 2`) : il cache le bouton Vendre de la troisième ligne. À toi de choisir : le cacher quand un écran est ouvert, ou le passer sous les écrans.
 
+**Mise à jour de P2, 2026-12-23** : le point 2 (bouton Auto) est réglé par H-031 (version 547), rien à faire. Le point 1 reste à corriger.
+
 ## Pourquoi
 
 Vu en jouant, pendant que T-801 attend Rojo. Ce sont tes écrans : je n'y touche pas sans ton accord.
