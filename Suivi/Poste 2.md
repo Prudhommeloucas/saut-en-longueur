@@ -222,3 +222,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-035 terminée : à la manette, B ferme chaque écran et un bouton est sélectionné à l'ouverture (fichiers de P3, avec l'accord de Mathieu). Essayé dans une copie avec des touches simulées, aucune erreur. Reste : synchroniser la place partagée, publier, essayer avec une vraie manette.
 - 2026-12-23 — H-035 : place partagée synchronisée par Rojo, 89 scripts identiques au dépôt, partie de test sans erreur ; pas publiée.
 - 2026-12-23 — H-036 terminée : les chevrons du guide pointent vers la cible, à plat au sol (vu par Loucas ; bande avec une Texture à la place du Beam, même image). Essayé dans une copie, aucune erreur. Reste : synchroniser la place partagée, publier.
+- 2026-12-23 — T-804 : place partagée synchronisée (89 scripts identiques au dépôt, partie de test sans erreur) et version 554 publiée (H-035, H-036), vérifiée par l'API.
