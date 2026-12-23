@@ -2,6 +2,7 @@
 -- l'écran (ScreenGui SautAuto, construit ici). Allumé, le contrôleur Saut remet le joueur sur l'aire de saut après
 -- chaque retour au spawn et arrête la jauge seul à Passes.AUTO_JAUGE : les sauts s'enchaînent jusqu'à ce qu'on
 -- l'éteigne. Sans le passe, le bouton propose l'achat. Le bouton reste visible pendant le saut, pour l'éteindre.
+-- Il s'efface seulement quand une fenêtre est ouverte (H-031).
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -59,11 +60,13 @@ function SautAuto.demarrer()
 	echelle.Name = "Echelle"
 	echelle.Parent = bouton
 	Interface.suivreEchelle(echelle)
+	-- glisse hors de l'écran quand un menu est ouvert, comme le reste du HUD : il couvrait les croix de fermeture (H-031)
+	Interface.auBord(bouton)
 	if Interface.tactile() then
 		-- le bas à droite est au bouton de saut de Roblox : sous Animaux, en haut à droite (H-028)
 		bouton.AnchorPoint = Vector2.new(1, 0)
 		local function placer()
-			bouton.Position = UDim2.new(1, -16, 0, 6 + 86 * echelle.Scale)
+			Interface.deplacer(bouton, UDim2.new(1, -16, 0, 6 + 86 * echelle.Scale))
 		end
 		echelle:GetPropertyChangedSignal("Scale"):Connect(placer)
 		placer()
