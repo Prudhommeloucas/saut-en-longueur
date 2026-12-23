@@ -8,7 +8,7 @@ Liste à dérouler dans Studio pour finir H-003 et la partie 3 de la [[Liste de 
 - **La fenêtre doit dire que c'est un achat de test.** Elle l'a dit le 2026-12-23. Si elle ne le dit pas : fermer, ne pas acheter.
 - **La partie de test écrit dans la vraie sauvegarde** de celui qui joue (`MODE_STUDIO = "reel"`) : argent, puissance et sauts chanceux gagnés restent, et les « Robux dépensés » peuvent monter comme si c'était payé, ce qui se verrait ensuite dans le classement du jeu publié. Avant : ne pas être en jeu ailleurs, et demander à Claude une copie de la sauvegarde, à remettre après les essais.
 - Avoir quelques animaux dans l'enclos, pour que les lots d'argent aient une vraie valeur.
-- **Sauvegarde de Loucas copiée le 2026-12-23** (lecture seule, contrôlée) : fichier dans `copies/sauvegardes/` sur le poste 2, hors du dépôt ; Roblox garde aussi cette version (`08DF5216FAEAD423.0000000128.08DF613878CFCB20.01`). Une partie jouée avant les essais la rend périmée : la refaire. La remettre se fait hors de toute partie, sans verrou `_verrou`, avec l’accord de Loucas.
+- **Sauvegarde de Loucas copiée le 2026-12-23** (lecture seule, contrôlée) : fichier dans `copies/sauvegardes/` sur le poste 2, hors du dépôt. Seul ce fichier compte : Roblox ne garde pas chaque version (celle-ci avait disparu une demi-heure après). Une partie jouée avant les essais le rend périmé : refaire la copie. **La remettre par le MCP est refusé** (essayé le 2026-12-23, « Access forbidden ») : l’outil peut lire les sauvegardes, pas les modifier.
 - Garder la fenêtre Sortie ouverte : aucune ligne rouge `[Achats]`.
 
 ## 1. Fenêtres (sans acheter)
