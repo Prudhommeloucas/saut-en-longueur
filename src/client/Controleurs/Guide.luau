@@ -4,7 +4,7 @@
 --     l'étape et texte ; « Bien joué ! » en vert et son à chaque étape finie, « Bravo » à la fin. Elle glisse sous le
 --     bandeau d'AnnonceCapture tant qu'il est affiché.
 --   - Rappels (RappelGuide, posé par le service) : bulle dorée à la place de la consigne, son de notification.
---   - Chevrons jaunes animés des pieds du joueur jusqu'à la cible (Beam), et grosse flèche qui rebondit au-dessus
+--   - Chevrons jaunes animés des pieds du joueur jusqu'à la cible (bande à plat au sol), et grosse flèche qui rebondit au-dessus
 --     d'elle (BillboardGui). Rien pendant un saut.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -39,10 +39,11 @@ local icone: ImageLabel
 local trait: UIStroke -- liseré
 local habitActuel: string? = nil
 local hautActuel = Config.BULLE_HAUT
-local repere: Part -- point invisible au sol de la cible : bout des chevrons et pied de la grosse flèche
+local repere: Part -- point invisible au sol de la cible : pied de la grosse flèche
 local fleche: BillboardGui
 local depart: Attachment? -- aux pieds du personnage
-local chevrons: Beam
+local ruban: Part -- bande invisible à plat, du joueur à la cible ; porte les chevrons
+local chevrons: Texture
 
 local derniereEtape: number? = nil
 local valideeJusqua = 0 -- os.clock() jusqu'où le « ✓ » reste affiché
@@ -201,27 +202,21 @@ local function construireFleches()
 	repere.Transparency = 1
 	repere.Size = Vector3.one
 	repere.Parent = workspace
-	local bout = Instance.new("Attachment")
-	bout.Name = "Bout"
-	bout.Position = Vector3.new(0, 0.3, 0)
-	bout.Parent = repere
 
-	chevrons = Instance.new("Beam")
+	-- Texture et non Beam (H-036) : un Beam pose l'image en travers, et les chevrons pointaient sur le côté du chemin
+	ruban = repere:Clone()
+	ruban.Name = "GuideChevrons"
+	ruban.CastShadow = false
+	chevrons = Instance.new("Texture")
 	chevrons.Name = "Chevrons"
-	chevrons.Attachment1 = bout
+	chevrons.Face = Enum.NormalId.Top
 	chevrons.Texture = Config.CHEVRONS
-	chevrons.TextureMode = Enum.TextureMode.Static
-	chevrons.TextureLength = Config.CHEVRONS_LONGUEUR
-	chevrons.TextureSpeed = Config.CHEVRONS_VITESSE
-	chevrons.Width0 = Config.CHEVRONS_LARGEUR
-	chevrons.Width1 = Config.CHEVRONS_LARGEUR
-	chevrons.Color = ColorSequence.new(Config.COULEUR)
-	chevrons.LightEmission = 0.4
-	chevrons.LightInfluence = 0
-	chevrons.FaceCamera = true
-	chevrons.Segments = 1
-	chevrons.Enabled = false
-	chevrons.Parent = repere
+	chevrons.StudsPerTileU = Config.CHEVRONS_LONGUEUR
+	chevrons.StudsPerTileV = Config.CHEVRONS_LARGEUR
+	chevrons.Color3 = Config.COULEUR
+	chevrons.Transparency = 1
+	chevrons.Parent = ruban
+	ruban.Parent = workspace
 
 	fleche = Instance.new("BillboardGui")
 	fleche.Name = "Fleche"
@@ -254,7 +249,6 @@ local function accrocherPersonnage(char: Model)
 	a.Position = Vector3.new(0, -(hrp.Size.Y / 2 + (if hum then hum.HipHeight else 2)) + 0.3, 0)
 	a.Parent = hrp
 	depart = a
-	chevrons.Attachment0 = a
 end
 
 ---------------------------------------------------------------- Affichage
@@ -306,8 +300,22 @@ local function placerBulle(dt: number)
 end
 
 local function cacherFleches()
-	chevrons.Enabled = false
+	chevrons.Transparency = 1
 	fleche.Enabled = false
+end
+
+-- Étend la bande du joueur à la cible : à plat, X vers le joueur (sur la face du dessus, l'image va
+-- de X+ à X-, donc pointe vers la cible). Le motif part de la cible : il ne suit pas les pas du joueur.
+local function etendreChevrons(de: Vector3, vers: Vector3, maintenant: number)
+	local chemin = vers - de
+	local longueur = chemin.Magnitude
+	local x = -chemin.Unit
+	local z = x:Cross(Vector3.yAxis).Unit
+	ruban.Size = Vector3.new(longueur, 0.05, Config.CHEVRONS_LARGEUR)
+	ruban.CFrame = CFrame.fromMatrix((de + vers) / 2, x, z:Cross(x))
+	chevrons.OffsetStudsU = -(maintenant * Config.CHEVRONS_VITESSE * Config.CHEVRONS_LONGUEUR + longueur)
+		% Config.CHEVRONS_LONGUEUR
+	chevrons.Transparency = 0
 end
 
 -- Pointe les flèches sur la cible nommée (Guide.ETAPES[].cible, Guide.RAPPELS[].cible) ; nil : pas de flèche
@@ -328,7 +336,11 @@ local function pointer(nom: string?, maintenant: number)
 	local loin = hrp ~= nil
 		and (Vector3.new(hrp.Position.X, 0, hrp.Position.Z) - Vector3.new(point.X, 0, point.Z)).Magnitude
 			> Config.CHEVRONS_PRES
-	chevrons.Enabled = loin
+	if loin and depart then
+		etendreChevrons(depart.WorldPosition, point + Vector3.new(0, 0.3, 0), maintenant)
+	else
+		chevrons.Transparency = 1
+	end
 end
 
 local function consigne(etape: number): string
