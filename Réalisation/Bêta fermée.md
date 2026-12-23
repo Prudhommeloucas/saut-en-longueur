@@ -1,11 +1,11 @@
 # Bêta fermée
 
-Textes à copier dans Discord pour les testeurs (T-804, D-65). Une à deux semaines, amis de l'équipe et membres du groupe OGC Studio. Voir [[Lancement]] et [[Liste de contrôle]].
+Textes à copier dans Discord pour les testeurs (T-804, D-65). Une semaine (Loucas, 2026-12-23), amis de l'équipe et membres du groupe OGC Studio. Voir [[Lancement]] et [[Liste de contrôle]].
 
 ## Avant d'envoyer
 
 1. Créer deux salons : `#bêta-infos` (l'équipe seule écrit) et `#bêta-retours` (tout le monde écrit).
-2. Remplacer les `[…]` du message 1 : durée, contact.
+2. Dans le message 1, remplacer « Loucas » par sa mention Discord (`@…`) pour qu'on puisse lui écrire d'un clic.
 3. Pour chaque testeur : il rejoint le groupe OGC Studio et donne son pseudo Roblox, puis on lui donne le rôle **Testeurs**. Sans ce rôle, il ne peut pas entrer dans le jeu.
 4. Épingler les messages 2 et 3. Discord est interdit aux moins de 13 ans : un testeur plus jeune passe ses retours par un parent ou un ami de l'équipe.
 
@@ -22,10 +22,10 @@ On crée un jeu Roblox, et tu peux y jouer avant tout le monde.
 
 **Pour entrer :**
 1. Rejoins le groupe OGC Studio : <https://www.roblox.com/groups/763605593>
-2. Écris ton pseudo Roblox à [contact]. Jamais ton mot de passe : on ne te le demandera pas.
+2. Envoie ton pseudo Roblox à Loucas en message privé. Jamais ton mot de passe : on ne te le demandera pas.
 3. Quand on te confirme l'accès, lance le jeu : <https://www.roblox.com/games/72697603408670>
 
-**Durée :** [du … au …]
+**Durée :** une semaine
 
 ⚠️ **N'achète rien avec des Robux pendant la bêta.** Certains boutons ouvrent un vrai achat. Si une fenêtre d'achat s'affiche, ferme-la.
 
