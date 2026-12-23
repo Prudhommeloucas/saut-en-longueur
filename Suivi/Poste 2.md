@@ -198,3 +198,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-031 terminée : le bouton Auto glisse hors de l'écran quand une fenêtre est ouverte (`Interface.auBord`, comme le reste du HUD) et revient à sa place à la fermeture ; il reste visible sur la jauge du saut. Essayé dans ma copie, émulé : iPad 10 (Index, Animaux, jauge), iPhone 7 (Animaux, Vente, Chaussures), PC 1080p (Animaux). Reste : synchroniser la place partagée, publier.
 - 2026-12-23 — H-031 : place partagée synchronisée par Rojo (88 scripts identiques au dépôt), partie de test sans erreur de script ; bouton Auto essayé aussi avec la Boutique, la puissance et le retour après absence. Pas encore publiée.
 - 2026-12-23 — T-804 : version 547 publiée (bouton Auto, H-031), vérifiée par l'API. Reste l'essai sur téléphone.
+- 2026-12-23 — T-804 : version 547 essayée sur téléphone par Loucas : rien à signaler.
