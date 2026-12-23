@@ -20,7 +20,7 @@ Dans le **jeu publié**, pas dans Studio.
 - [ ] Changer de serveur tout de suite après avoir quitté : le verrou de session laisse entrer après l'attente, rien n'est écrasé.
 - [ ] Revenus hors ligne : partir 10 minutes, revenir, la somme correspond à 10 minutes de revenus. Avec Repos prolongé, le plafond passe de 2 h à 12 h. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; reste le plafond avec Repos prolongé.
 - [ ] `Donnees.MODE_STUDIO` : décider si Studio écrit encore dans le vrai magasin pendant la bêta. Les profils de test de l'équipe peuvent rester, rien d'autre ne les distingue.
-- [ ] Classements : le magasin de Studio porte bien son suffixe et ne se mélange pas avec celui du jeu.
+- [x] Classements : le magasin de Studio porte bien son suffixe et ne se mélange pas avec celui du jeu. (2026-12-23, P2, magasins lus) : séparés ; Studio contient trois joueurs, le jeu publié un seul, avec un temps de jeu différent. Robux dépensés : vide des deux côtés, aucun achat livré à ce jour.
 
 ## 2. Boucle de jeu
 
@@ -45,11 +45,11 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux. Déroulé
 
 ## 4. Règles de Roblox
 
-- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat. (2026-12-21, P2) : fait pour le saut chanceux (le panneau des chances porte le bouton d'achat) ; reste la chance du serveur dans la Boutique (H-003). (2026-12-23, P2) : fait dans la Boutique aussi, avec le passe Chance × 2 (H-003) ; à revoir dans le jeu publié.
+- [ ] Tirages payants (saut chanceux, chance du serveur) : les chances sont affichées avant l'achat. (2026-12-21, P2) : fait pour le saut chanceux (le panneau des chances porte le bouton d'achat) ; reste la chance du serveur dans la Boutique (H-003). (2026-12-23, P2) : fait dans la Boutique aussi, avec le passe Chance × 2 (H-003) ; à revoir dans le jeu publié. Code relu le 2026-12-23 : saut chanceux, chance du serveur, passe Chance × 2 et cadeaux passent tous par le panneau des chances.
 - [x] Un compte d'un pays qui interdit les tirages payants ne les voit pas (attribut `TiragesPayantsInterdits` posé par `PolicyService`). On le vérifie en forçant l'attribut à vrai en Studio. (2026-12-21, P2) : attribut forcé à vrai en partie de test, l'offre du saut chanceux disparaît ; le serveur refuse aussi achat et cadeau (Achats.vendable), et interdit si Roblox ne répond pas.
 - [x] Questionnaire de maturité rempli (Creator Hub → Questionnaire), genre et sous-genre choisis. (2026-12-21, P2) : le 13+ venait d'un questionnaire jamais rempli. Envoyé (Classification du contenu) : Roblox « Minimum », achats avec hasard déclarés (PolicyService suivi), aperçu IARC PEGI 3 / ESRB Tous publics, IARC en attente. Genre Simulation ; sous-genre bloqué par Roblox jusqu'au 2027-01-20, prévu « Simulateur incrémental » (D-65).
 - [ ] Aucun texte, nom ni image repris des jeux de [[Référence]] ([[Décisions]]).
-- [ ] Les filtres de texte s'appliquent partout où un joueur peut écrire : pour l'instant nulle part, à revérifier si un champ de texte est ajouté.
+- [x] Les filtres de texte s'appliquent partout où un joueur peut écrire : pour l'instant nulle part, à revérifier si un champ de texte est ajouté. (2026-12-23, P2) : revérifié, aucun champ de texte, ni dans la place ni dans le code.
 
 ## 5. Vitrine ([[Images]])
 
@@ -67,7 +67,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux. Déroulé
 
 - [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone). (2026-12-23, P2, mesuré dans Studio sur PC, même copie : au spawn face aux enclos, 60 i/s avec 20 animaux, 44 avec 5 × 20, 25 avec 260 animaux (quatre enclos à 60) ; saut en zone 20 avec 260 animaux : 55 i/s. Allégé par H-030 : 60 i/s avec 100 et 300 animaux, même méthode. Reste à mesurer sur un vrai téléphone.)
 - [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox. Contrôlé le 2026-12-23 (émulé : iPhone 7, iPhone 17 Pro, iPad 10, PC 1080p) : rien ne sort de l'écran, mais le bouton Auto passe par-dessus les fenêtres. Sur tablette il cache la croix de l'Index (86 %) et une bonne partie de celle d'Animaux ; sur téléphone, un bouton Retirer. Corrigé le même jour (H-031 : Auto glisse hors de l'écran quand une fenêtre est ouverte, version 547). Reste à contrôler : révélation, onglet Limités, bas des listes.
-- [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran. (2026-12-21, P2) : la console est désactivée dans l'expérience ; la manette sur PC reste à essayer. (2026-12-23, P2, code relu, pas essayé) : B ne ferme aucun écran, et Index, Boutique, Animaux, Vente et Puissance s’ouvrent sans bouton sélectionné ; à essayer avec une vraie manette.
+- [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran. (2026-12-21, P2) : la console est désactivée dans l'expérience ; la manette sur PC reste à essayer. (2026-12-23, P2, code relu, pas essayé) : B ne ferme aucun écran, et Index, Boutique, Animaux, Vente et Puissance s’ouvrent sans bouton sélectionné ; à essayer avec une vraie manette. Correction prévue : une fermeture par B dans `Interface.luau`, que chaque écran branche sur sa propre fermeture, et un premier bouton sélectionné. À faire avec l’accord de P3, qui réserve ces fichiers (T-502).
 - [ ] Mémoire du client sous 1,5 Go sur téléphone après 30 minutes (Console du développeur → Mémoire).
 
 ## 8. Sons

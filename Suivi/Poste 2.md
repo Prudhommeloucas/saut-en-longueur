@@ -218,3 +218,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-034 terminée : l'annonce de capture attend la fin du saut et de la révélation (fichier de P3, avec l'accord de Mathieu) ; message et panneau de l'enclos comptent les 10 places du passe Grand enclos. Essayé dans une copie, aucune erreur. Reste : synchroniser la place partagée, publier.
 - 2026-12-23 — H-034 : place partagée synchronisée par Rojo (4 scripts et la table de traduction), 89 scripts identiques au dépôt, partie de test sans erreur de script. Version 552 enregistrée, pas publiée.
 - 2026-12-23 — T-804 : version 552 publiée (H-034), vérifiée par l'API.
+- 2026-12-23 — T-804 : liste de contrôle, classements séparés entre Studio et le jeu publié et absence de champ de texte vérifiés ; chances avant achat relues dans le code ; correction de la manette préparée, attend l'accord de Mathieu.
