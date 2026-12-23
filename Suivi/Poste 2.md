@@ -204,3 +204,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-032 : place partagée synchronisée par Rojo (88 scripts identiques au dépôt), partie de test sans erreur de script (saut pas refait ici, pour ne pas toucher à la vraie sauvegarde). Pas encore publiée.
 - 2026-12-23 — T-804 : version 548 publiée (accents de la bannière du saut, H-032), vérifiée par l'API.
 - 2026-12-23 — T-804 : version 548 essayée par Loucas : rien à signaler.
+- 2026-12-23 — T-804 : textes Discord de la bêta écrits ([[Bêta fermée]]), pas encore envoyés.

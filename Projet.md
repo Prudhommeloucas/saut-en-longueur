@@ -40,7 +40,7 @@ Jeu Roblox fait en équipe ([[Équipe]]). Nom de travail « Saut en longueur » 
 - [[Animations]], [[Images]]
 - [[Architecture du code]], [[Contrats]], [[Scripts]] (code hérité de l'ancien jeu)
 - [[Claude Design]] : plan de la map et maquettes avant construction
-- [[Lancement]] : publication, mesures, suite après la sortie
+- [[Lancement]] : publication, mesures, suite après la sortie ; [[Bêta fermée]] : textes pour les testeurs
 
 ## Équipe
 
