@@ -63,7 +63,6 @@ Joue sans demander d'aide. Note le moment où tu ne savais plus quoi faire.
 - Une manette sur PC ? Essaie d'ouvrir et de fermer chaque fenêtre
 
 **On le sait déjà, inutile de le signaler :**
-- les boutons d'achat et « CADEAU ! » de la Boutique ne marchent pas encore
 - « DORé » s'écrit mal, et « Galaxie » se lit mal
 - certains boutons sont petits sur téléphone
 - le « +$ » ne s'affiche pas après une vente

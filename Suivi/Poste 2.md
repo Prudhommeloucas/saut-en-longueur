@@ -209,4 +209,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — Demande à tous : bêta annoncée sur Discord, partie à cinq à organiser (T-804).
 - 2026-12-23 — H-003 reprise à P3 avec l'accord de Mathieu : boutons de la Boutique, chance du serveur, chances avant l'achat et CADEAU ! branchés ([[Monétisation]]), essayés dans une copie à un et deux joueurs, code envoyé. Reste : place partagée, fenêtre d'achat de Roblox, publication, vrai achat et vrai cadeau.
 - 2026-12-23 — H-003 : place partagée synchronisée par Rojo (seulement les 8 scripts de H-003 et la table de traduction). Partie de test : la fenêtre d'achat de Roblox s'ouvre (« Petit lot d'argent », 24, achat test), fermée sans acheter, la Boutique répond ensuite ; aucune erreur de script. Pas encore publiée.
-- 2026-12-23 — T-804 : version 549 publiée (Boutique branchée, H-003), vérifiée par l'API. Reste : vrai achat et vrai cadeau, message Discord.
+- 2026-12-23 — T-804 : version 549 publiée (Boutique branchée, H-003), vérifiée par l'API. Reste : vrai achat et vrai cadeau. Message Discord corrigé.

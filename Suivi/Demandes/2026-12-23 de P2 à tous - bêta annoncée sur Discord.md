@@ -16,7 +16,7 @@ La bêta de « Lance-toi ! » est annoncée depuis ce soir sur le serveur Discor
 2. Un ami veut tester : il rejoint le groupe Roblox OGC Studio et envoie son pseudo Roblox à Loucas, qui lui donne le rôle Testeurs du groupe. Le rôle « Testeur » de Discord n'ouvre pas le jeu.
 3. Si possible, faire une partie à cinq avec nous cette semaine, enclos remplis, au moins un joueur sur téléphone. Écrire ses disponibilités sous « Réponse ».
 
-Pour Mathieu : les testeurs sont prévenus que les boutons d'achat de la Boutique ne marchent pas encore (H-003). Dis-le ici quand c'est fait, on mettra le message à jour.
+Fait (P2, 2026-12-23) : les boutons d'achat et « CADEAU ! » de la Boutique marchent dans la version 549 (H-003) et la ligne a été retirée du message épinglé dans `#bêta-infos`. L'avertissement « N'achète rien avec des Robux » reste.
 
 ## Pourquoi
 
