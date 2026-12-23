@@ -131,6 +131,7 @@ function HorsLigne.demarrer()
 		end
 	end)
 	cadre.Bandeau.Fermer.Activated:Connect(fermer)
+	Interface.surRetour(gui, fermer)
 
 	Remotes.RevenusHorsLigne.OnClientEvent:Connect(function(gagne: number, secondes: number, max: number)
 		absence.Text =

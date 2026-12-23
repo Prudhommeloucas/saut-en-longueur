@@ -1,6 +1,7 @@
 -- Interface : outils communs aux écrans construits dans StarterGui (HUD.md).
 -- Un seul écran de menu ouvert à la fois ; mise à l'échelle selon la taille de l'écran ; manette ; animations
 -- (survol et appui des boutons, fenêtre qui s'ouvre en pop, HUD qui glisse au bord pendant qu'un menu est ouvert).
+local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -18,6 +19,8 @@ local menus = {} -- ScreenGui de menu ouverts par Interface.ouvrir
 local echelles: { [UIScale]: number } = {} -- UIScale à tenir à jour, avec leur facteur
 local echelleActuelle = 1 -- échelle actuelle des écrans
 local ouvert: ScreenGui? = nil -- menu ouvert
+local retours: { [ScreenGui]: () -> () } = {} -- fermeture propre à un écran, pour la touche B (Interface.surRetour)
+local ACTION_RETOUR = "FermerMenu" -- touche B de la manette, liée seulement pendant qu'un menu est ouvert
 local enFermeture: { [ScreenGui]: {} } = {} -- menus en train de se refermer (jeton de l'animation)
 local bords: { { objet: GuiObject, place: UDim2, cache: UDim2? } } = {} -- éléments du HUD qui glissent au bord
 local animes = setmetatable({}, { __mode = "k" }) -- boutons déjà animés
@@ -276,6 +279,29 @@ end
 
 -- Ouvre un écran de menu et ferme les autres ; cible : élément sélectionné à la manette ; source : bouton du HUD
 -- qui l'ouvre (il reste en place quand le reste du HUD glisse au bord)
+-- Manette (H-035) : vrai si le joueur s'en sert en ce moment (une manette seulement branchée ne compte pas)
+function Interface.manette(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
+end
+
+-- Manette : ce que fait B sur cet écran, s'il faut plus que le refermer (Interface.fermer)
+function Interface.surRetour(ecran: ScreenGui, fermer: () -> ())
+	retours[ecran] = fermer
+end
+
+local function surB(_nom: string, etat: Enum.UserInputState, _entree: InputObject): Enum.ContextActionResult
+	if etat == Enum.UserInputState.Begin and ouvert then
+		local retour = retours[ouvert]
+		if retour then
+			retour()
+		else
+			Interface.fermer(ouvert)
+		end
+	end
+	return Enum.ContextActionResult.Sink
+end
+
+-- cible : bouton sélectionné à la manette ; sans cible, la croix de l'écran
 function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?, source: GuiObject?)
 	for _, autre in menus do
 		if autre ~= ecran then
@@ -296,8 +322,9 @@ function Interface.ouvrir(ecran: ScreenGui, cible: GuiObject?, source: GuiObject
 	end
 	Audio.ui("Ouvrir")
 	glisser(source)
-	if cible and UserInputService.GamepadEnabled then
-		GuiService.SelectedObject = cible
+	ContextActionService:BindAction(ACTION_RETOUR, surB, false, Enum.KeyCode.ButtonB)
+	if Interface.manette() then
+		GuiService.SelectedObject = cible or ecran:FindFirstChild("Fermer", true) :: GuiObject?
 	end
 end
 
@@ -317,6 +344,7 @@ function Interface.fermer(ecran: ScreenGui)
 		return
 	end
 	ouvert = nil
+	ContextActionService:UnbindAction(ACTION_RETOUR)
 	glisser(nil)
 	Audio.ui("Fermer")
 	local jeton = {}

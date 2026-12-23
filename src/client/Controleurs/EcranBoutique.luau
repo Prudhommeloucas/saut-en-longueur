@@ -480,6 +480,14 @@ function EcranBoutique.demarrer()
 		end
 	end)
 	Interface.auDoigt(cadre.Bandeau.Fermer, { 6, 8, 10, 8 }, fermer)
+	-- B ferme d'abord le petit panneau posé sur la Boutique, puis la Boutique
+	Interface.surRetour(gui, function()
+		if PanneauAchat.ouvert() then
+			PanneauAchat.fermer()
+		else
+			fermer()
+		end
+	end)
 end
 
 return EcranBoutique

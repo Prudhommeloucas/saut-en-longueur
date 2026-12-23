@@ -24,6 +24,7 @@ local DORE = Color3.fromHex("FFE14D")
 
 local parent: GuiObject
 local voile: Frame? = nil
+local selection: GuiObject? = nil -- manette : bouton sélectionné avant l'ouverture du panneau
 
 function PanneauAchat.demarrer(groupe: GuiObject)
 	parent = groupe
@@ -36,7 +37,7 @@ end
 function PanneauAchat.fermer()
 	if voile then
 		if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(voile) then
-			GuiService.SelectedObject = nil
+			GuiService.SelectedObject = if selection and selection:IsDescendantOf(game) then selection else nil
 		end
 		voile:Destroy()
 		voile = nil
@@ -44,7 +45,7 @@ function PanneauAchat.fermer()
 end
 
 local function choisirManette(bouton: GuiObject)
-	if UserInputService.GamepadEnabled then
+	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
 		GuiService.SelectedObject = bouton
 	end
 end
@@ -52,6 +53,7 @@ end
 -- Voile et fenêtre vide avec son titre et sa croix
 local function ouvrir(taille: Vector2, titre: string): Frame
 	PanneauAchat.fermer()
+	selection = GuiService.SelectedObject
 	local v = Style.nouveau("Frame", {
 		Name = "Voile",
 		Size = UDim2.fromScale(1, 1),

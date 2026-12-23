@@ -219,3 +219,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — H-034 : place partagée synchronisée par Rojo (4 scripts et la table de traduction), 89 scripts identiques au dépôt, partie de test sans erreur de script. Version 552 enregistrée, pas publiée.
 - 2026-12-23 — T-804 : version 552 publiée (H-034), vérifiée par l'API.
 - 2026-12-23 — T-804 : liste de contrôle, classements séparés entre Studio et le jeu publié et absence de champ de texte vérifiés ; chances avant achat relues dans le code ; correction de la manette préparée, attend l'accord de Mathieu.
+- 2026-12-23 — H-035 terminée : à la manette, B ferme chaque écran et un bouton est sélectionné à l'ouverture (fichiers de P3, avec l'accord de Mathieu). Essayé dans une copie avec des touches simulées, aucune erreur. Reste : synchroniser la place partagée, publier, essayer avec une vraie manette.

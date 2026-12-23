@@ -142,6 +142,7 @@ function EcranVente.demarrer()
 		Interface.fermer(gui)
 	end
 	Interface.auDoigt(cadre.Bandeau.Fermer, { 10, 8, 10, 8 }, fermer)
+	Interface.surRetour(gui, fermer)
 	local hud = Interface.ecran("HudPrincipal")
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then

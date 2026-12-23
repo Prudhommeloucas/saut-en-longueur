@@ -439,11 +439,13 @@ function Controleur.demarrer()
 			ContextActionService:UnbindAction(ACTION_ZONES)
 		end
 	end)
-	fermer.Activated:Connect(function()
+	local function quitter()
 		Interface.fermer(ecran)
 		fermeSurAnneau = ouvertParAnneau
 		ouvertParAnneau = false
-	end)
+	end
+	fermer.Activated:Connect(quitter)
+	Interface.surRetour(ecran, quitter)
 
 	-- Stands : visibles du seul propriétaire
 	cache.Parent = ReplicatedStorage
