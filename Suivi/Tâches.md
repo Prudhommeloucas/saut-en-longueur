@@ -139,3 +139,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-033 Défauts d'écran : gain à la vente, accents en majuscules, Galaxie lisible, petits boutons au doigt (2026-12-23, P2 ; publiée en version 551 ; reste à essayer sur un vrai téléphone)
 - [x] H-034 Annonce de capture visible après le saut et la révélation, places du passe Grand enclos dans le message (2026-12-23, P2 ; publiée en version 552)
 - [x] H-035 Manette : B ferme chaque écran, un bouton sélectionné à l'ouverture (2026-12-23, P2)
+- [ ] H-036 Flèches du guide des débutants : les chevrons au sol pointent vers la cible
