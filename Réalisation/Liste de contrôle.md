@@ -15,16 +15,16 @@
 
 Dans le **jeu publié**, pas dans Studio.
 
-- [ ] Compte neuf : jouer 5 minutes, quitter, revenir : sueur, niveau, chaussures, animaux et enclos retrouvés.
+- [ ] Compte neuf : jouer 5 minutes, quitter, revenir : sueur, niveau, chaussures, animaux et enclos retrouvés. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; compte neuf ou non à confirmer.
 - [ ] Quitter pendant un saut et pendant la révélation : rien de perdu, pas d'animal en double.
 - [ ] Changer de serveur tout de suite après avoir quitté : le verrou de session laisse entrer après l'attente, rien n'est écrasé.
-- [ ] Revenus hors ligne : partir 10 minutes, revenir, la somme correspond à 10 minutes de revenus. Avec Repos prolongé, le plafond passe de 2 h à 12 h.
+- [ ] Revenus hors ligne : partir 10 minutes, revenir, la somme correspond à 10 minutes de revenus. Avec Repos prolongé, le plafond passe de 2 h à 12 h. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; reste le plafond avec Repos prolongé.
 - [ ] `Donnees.MODE_STUDIO` : décider si Studio écrit encore dans le vrai magasin pendant la bêta. Les profils de test de l'équipe peuvent rester, rien d'autre ne les distingue.
 - [ ] Classements : le magasin de Studio porte bien son suffixe et ne se mélange pas avec celui du jeu.
 
 ## 2. Boucle de jeu
 
-- [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2.
+- [ ] Compte neuf, **sur téléphone** : les neuf étapes des [[Premières minutes]] s'enchaînent sans aide, jusqu'à la zone 2. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; compte neuf ou non à confirmer.
 - [ ] Le squat, la jauge, le saut, l'atterrissage, la capture, la révélation et la pose dans l'enclos marchent dans les 20 zones. Avec le bouton de triche de Studio pour monter vite, puis une capture par zone.
 - [x] Le bouton de triche « Force » n'apparaît pas dans le jeu publié, et le serveur refuse `TricheForce` hors de Studio. (2026-12-21, P2) : lu dans le code (contrôleur Triche sans bouton hors de Studio, Squats.tricheForce refuse hors de Studio) ; à revoir dans le jeu publié.
 - [ ] Cinq joueurs en même temps : chacun reçoit son enclos, rien ne se croise. Un sixième joueur ne peut pas entrer : le nombre maximal de joueurs est réglé à 5. Raté puis corrigé (2026-12-21, P2) : le lieu était réglé à 50 joueurs, passé à 5 sur le Creator Hub (Lieux → Accès, vérifié par l'API : serverSize 5). Reste l'essai à cinq dans le jeu publié.
@@ -73,7 +73,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 ## 8. Sons
 
 - [ ] Musique, ambiance de chaque zone, sons du saut, de la capture et de la révélation audibles dans le jeu publié : tous les sons appartiennent au groupe OGC Studio ([[Sons et musique]], [[Registre des sons]]).
-- [ ] Réglages : couper la musique et les sons marche, et le choix est gardé.
+- [x] Réglages : couper la musique et les sons marche, et le choix est gardé. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler.
 
 ## 9. Mesures ([[Lancement]])
 
