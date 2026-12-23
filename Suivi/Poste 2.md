@@ -202,3 +202,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-23 — demande envoyée à P3 : « Galaxie » illisible, petits boutons sur téléphone, rappel des accents (demande du 2026-12-17).
 - 2026-12-23 — H-032 terminée : accents en majuscules dans la bannière de zone du saut (`Style.majuscules`). Essayé dans ma copie : un saut jusqu'en zone 20, les 20 bannières justes (DÉSERT, FORÊT, GÉANTS, PLANÈTES), sans erreur de script. Reste : synchroniser la place partagée, publier.
 - 2026-12-23 — H-032 : place partagée synchronisée par Rojo (88 scripts identiques au dépôt), partie de test sans erreur de script (saut pas refait ici, pour ne pas toucher à la vraie sauvegarde). Pas encore publiée.
+- 2026-12-23 — T-804 : version 548 publiée (accents de la bannière du saut, H-032), vérifiée par l'API.

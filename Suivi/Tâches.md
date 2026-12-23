@@ -135,4 +135,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-029 Écran des chaussures : une seule rangée continue de 60 paires, fond du monde derrière chaque image, sans onglets ni flèches (2026-12-23, P2 ; Place partagée synchronisée ; pas encore publié ; reste à essayer à la manette et sur un vrai téléphone ; HUD.md (à P3) à mettre à jour)
 - [x] H-030 Enclos pleins plus légers : images par seconde au spawn avec cinq enclos remplis (2026-12-23, P2 ; Mesuré dans Studio sur PC ; place partagée pas encore synchronisée ; reste à mesurer sur un vrai téléphone)
 - [x] H-031 Bouton Auto caché quand une fenêtre est ouverte (il couvrait les croix de fermeture) (2026-12-23, P2 ; publiée en version 547)
-- [x] H-032 Accents en majuscules dans la bannière de zone pendant le saut (2026-12-23, P2 ; place partagée synchronisée, pas encore publiée)
+- [x] H-032 Accents en majuscules dans la bannière de zone pendant le saut (2026-12-23, P2 ; publiée en version 548)
