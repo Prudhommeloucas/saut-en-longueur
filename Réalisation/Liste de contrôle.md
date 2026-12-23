@@ -33,7 +33,7 @@ Dans le **jeu publié**, pas dans Studio.
 
 ## 3. Achats ([[Monétisation]], [[Registre des produits]])
 
-Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
+Avec le mode test des achats de Roblox, sans dépenser de vrais Robux. Déroulé pas à pas : [[Essais des achats]].
 
 - [x] Les six passes sont renommés, avec leur icône et leur prix, et sont en vente ; la tarification gérée est coupée. Les textes et les icônes sont dans `assets/images/vitrine/creator_hub/` (H-016). (2026-12-21, P2), T-703.
 - [x] Les 16 produits sont en vente. Chance du serveur × 16 est créé et son numéro est reporté dans `Config/Produits` et dans le registre. (2026-12-21, P2), T-703 : n° 3749649032.
