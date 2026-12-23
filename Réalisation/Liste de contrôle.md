@@ -61,12 +61,12 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux.
 
 - [x] La table `assets/traduction/textes.csv` est importée dans le Creator Hub, l'anglais relu. (2026-12-21, P2), T-802 : envoyée par Rojo (LocalizationService.Textes), pas importée à la main ; traduction automatique active pour 18 langues.
 - [x] Partie complète avec Studio réglé en anglais : aucun texte français qui dépasse, pas de bouton coupé. (2026-12-21, P2), T-802 : 480 textes des écrans traduits en échangeant la table ; à refaire après T-502.
-- [ ] Les majuscules accentuées s'affichent bien (`Style.majuscules`, demande à P3 du 2026-12-17).
+- [ ] Les majuscules accentuées s'affichent bien (`Style.majuscules`, demande à P3 du 2026-12-17). Vu le 2026-12-23 : « DORé » dans Animaux et Vendre des animaux ; `string.upper` au lieu de `Style.majuscules` (`EcranAnimaux` 362, `EcranVente` 49 et 51, `Revelation` 648, `Saut` 703).
 
 ## 7. Appareils et performance
 
 - [ ] Téléphone moyen : plus de 30 images par seconde avec cinq enclos pleins, pendant un saut de la zone 20 (Microprofiler ou compteur de Studio en émulation, puis un vrai téléphone). (2026-12-23, P2, mesuré dans Studio sur PC, même copie : au spawn face aux enclos, 60 i/s avec 20 animaux, 44 avec 5 × 20, 25 avec 260 animaux (quatre enclos à 60) ; saut en zone 20 avec 260 animaux : 55 i/s. Allégé par H-030 : 60 i/s avec 100 et 300 animaux, même méthode. Reste à mesurer sur un vrai téléphone.)
-- [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox.
+- [ ] Les écrans sur trois tailles (téléphone, tablette, PC) : rien ne sort de l'écran, rien de caché sous les boutons de Roblox. Contrôlé le 2026-12-23 (émulé : iPhone 7, iPhone 17 Pro, iPad 10, PC 1080p) : rien ne sort de l'écran, mais le bouton Auto passe par-dessus les fenêtres. Sur tablette il cache la croix de l'Index (86 %) et une bonne partie de celle d'Animaux ; sur téléphone, un bouton Retirer. À corriger (`SautAuto`).
 - [ ] Manette (console) : on peut squatter, sauter, ouvrir et fermer chaque écran. (2026-12-21, P2) : la console est désactivée dans l'expérience ; la manette sur PC reste à essayer.
 - [ ] Mémoire du client sous 1,5 Go sur téléphone après 30 minutes (Console du développeur → Mémoire).
 
