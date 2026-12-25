@@ -141,4 +141,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-035 Manette : B ferme chaque écran, un bouton sélectionné à l'ouverture (2026-12-23, P2 ; publiée en version 554)
 - [x] H-036 Flèches du guide des débutants : les chevrons au sol pointent vers la cible (2026-12-23, P2 ; publiée en version 554)
 - [x] H-037 Tests automatiques du serveur : sauvegarde, mémoire, achats, enclos, et correction des défauts trouvés (2026-12-26, P1 ; pas essayés dans Studio : cadeau, départ en plein saut)
-- [ ] H-038 Robux dépensés : ignorer les achats de test des passes (assignée : P1 par P1, 2026-12-26)
+- [x] H-038 Robux dépensés : ignorer les achats de test des passes (2026-12-26, P1 ; vrai achat de test à faire par H-003)

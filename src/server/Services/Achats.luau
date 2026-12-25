@@ -16,6 +16,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -96,7 +97,7 @@ local function surPasseAchete(player: Player, id: number, achete: boolean)
 		poserPasse(player, cle, true)
 		Remotes.Notif:FireClient(player, string.format(Textes.ACHAT_PASSE, passe.nom))
 		task.spawn(function()
-			if not deja then
+			if not deja and not RunService:IsStudio() then -- achat de test : aucun Robux dépensé
 				compterPasse(player, id)
 			end
 			Donnees.sauvegarderAsync(player)

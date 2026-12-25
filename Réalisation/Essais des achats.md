@@ -54,7 +54,7 @@ Les effets ont été vérifiés le 2026-12-21 (T-701) sans passer par la fenêtr
 
 **Pas avec le compte de Loucas** : il possède les six passes pour Roblox, la fenêtre répond « Vous possédez déjà cet objet » (essayé le 2026-12-26 sur Argent × 2). Il faut un équipier dont les cartes montrent un prix. Is_back02 n’en possède aucun d’après Roblox (lu le 2026-12-26), à confirmer dans son Studio.
 
-**Attention aux Robux dépensés** : `surPasseAchete` ajoute le vrai prix du passe au profil, même pour un achat de test (994 pour les six), et le classement « Robux » le reprend. À régler avant cet essai.
+**Robux dépensés** : depuis H-038 (2026-12-26), un achat de test d'un passe dans Studio n'est plus compté. À faire dans une place à jour.
 
 Pour revoir les prix sur des cartes « Acquis » sans toucher au serveur ni au compteur, passer en vue **Client** et coller dans la barre de commandes (affichage seulement) :
 

@@ -254,6 +254,18 @@ return {
 		end,
 	},
 	{
+		"passe acheté en test dans Studio : actif, mais aucun Robux compté",
+		function(t)
+			local s = t.nuage:serveur({ studio = true, nom = "" })
+			local p = s:jouer(1)
+			local id = s:config("Passes").LISTE.Chance.id
+			s.services.MarketplaceService.PromptGamePassPurchaseFinished:tirer(p, id, true)
+			t.attendre(2)
+			t.egal(p:GetAttribute("PasseChance"), true, "attribut")
+			t.egal(t.profil(1).robuxDepenses, 0, "Robux")
+		end,
+	},
+	{
 		"numéros des passes et des produits : tous remplis, tous différents",
 		function(t)
 			local s = t.nuage:serveur()
