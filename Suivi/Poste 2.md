@@ -233,3 +233,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-25 — H-003 : place partagée synchronisée par Rojo (badge de la chance), 89 scripts identiques au dépôt, partie de test sans erreur de script. Pas encore publiée.
 - 2026-12-25 — H-003 : offre du saut chanceux rendue visible pendant la jauge (elle était éteinte par `Saut.luau`, sauts achetés inutilisables, version 554 comprise) et consigne « Appuie pour activer / couper ». Essayé dans une copie. Reste : synchroniser la place partagée, publier. Son 318794788 (Volcan, Enfers de lave) refusé par Roblox dans Studio, à vérifier.
 - 2026-12-25 — H-003 : place partagée synchronisée par Rojo, version 558 enregistrée, pas publiée. Saut chanceux vérifié dans la place partagée (111 → 110).
+- 2026-12-26 — H-003 : version 558 publiée (offre du saut chanceux visible, badge de chance, icônes des passes). À essayer dans le vrai jeu.
