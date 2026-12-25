@@ -33,7 +33,7 @@ Un achat par famille suffit pour la livraison, la chance du serveur demande la s
 
 - [ ] **Petit lot d'argent** : message « Merci ! +$… », même montant que sur la carte, argent en haut augmenté d'autant. (2026-12-25, P2 : livré, argent + 2,1e29, reçu sauvegardé ; reste à confirmer le message et le montant de la carte à l’écran.)
 - [ ] **Petit lot de puissance** : message « Merci ! +… Puissance », proche de la valeur de la carte, puissance augmentée d'autant. **Pas avec le profil de Loucas** (niveau 10 005, cage 60) : les trois lots y donnent moins d’un niveau, donc « +0 Puissance ». Prendre un profil peu avancé.
-- [ ] **3 sauts chanceux** : message « Merci ! +3 sauts chanceux ». Pendant la jauge, l'offre « × 10 CHANCE » montre « 3 en réserve ». (2026-12-25, P2 : livré, message envoyé, 3 sauts et reçu sauvegardés ; reste « 3 en réserve » pendant la jauge.)
+- [x] **3 sauts chanceux** : message « Merci ! +3 sauts chanceux ». Pendant la jauge, l'offre « × 10 CHANCE » montre « 3 en réserve ». (2026-12-25, P2 : livré, message envoyé, 3 sauts et reçu sauvegardés ; pendant la jauge, l’offre montre bien la réserve, « 108 en réserve ».)
 - [ ] Activer l'offre, sauter une fois : 2 en réserve. La couper, sauter : toujours 2. Finir la réserve.
 - [ ] **Saut chanceux à l'unité** (réserve vide, pendant la jauge) : le saut acheté s'active tout seul (« ACTIVÉ »).
 - [x] **Chance du serveur**, à la suite et sans attendre. À chaque achat : annonce « … offre la chance × … à tout le serveur ! » et badge en haut. (2026-12-25, P2 : faite dans l’ordre × 2, × 4, × 8, × 16, × 2 : 15, 28,2, 43,0, 57,9 puis 60,0 min, × 16 gardé après le dernier × 2 ; badge vu à l’écran pour × 2.)
