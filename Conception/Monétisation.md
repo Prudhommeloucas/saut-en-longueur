@@ -29,7 +29,7 @@ Prix relevés dans les captures des références (`inspiration/`), comme points 
 
 | Produit | Contenu | Robux |
 | --- | --- | --- |
-| Saut chanceux à l'unité | Offre en haut à droite pendant la jauge : « × 100 chance » pour le prochain saut ([[Saut]]) | 9 |
+| Saut chanceux à l'unité | Offre en haut à droite pendant la jauge : « × 10 CHANCE », violette (« Appuie pour activer ») ou verte (« ACTIVÉ », « Appuie pour couper ») pour le prochain saut ([[Saut]]) | 9 |
 | Lots de sauts chanceux | 3, 10, 35 ou 60 sauts chanceux | 27, 69, 299, 499 |
 | Lots de pièces | Quatre lots : 15 min, 45 min, 1 h 30 et 5 h de revenus de l'enclos du joueur au moment de l'achat (au moins le prix de sa prochaine paire de chaussures pour le plus petit) | 24, 59, 79, 199 |
 | Lots de puissance | Trois lots de sueur : 30 min, 1 h 30 et 4 h de squat avec la cage du joueur, au rythme d'un joueur qui touche les pastilles | 39, 99, 179 |

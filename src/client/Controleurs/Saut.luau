@@ -50,6 +50,7 @@ local ECRANS_DU_SAUT = {
 	EcranRevelation = true,
 	SautAuto = true,
 	Notifications = true,
+	SautChanceux = true, -- l'offre × 10 pendant la jauge (son badge se cache seul, voir SautChanceux)
 }
 local masques: { ScreenGui } = {}
 local interfaceRoblox: { [Enum.CoreGuiType]: boolean }? = nil

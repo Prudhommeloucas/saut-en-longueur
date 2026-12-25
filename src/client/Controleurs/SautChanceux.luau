@@ -34,6 +34,7 @@ local VERT = Color3.fromHex("2BD94A")
 local CONTOUR = Color3.fromHex("1B1B2F")
 local FOND = Color3.fromHex("2A2D3A")
 local GRIS_CLAIR = Color3.fromHex("B8BCCC")
+local JAUNE = Color3.fromHex("FFE14D")
 
 local LARGEUR_COLONNE = 210
 local ECART_COLONNES = 16
@@ -44,12 +45,14 @@ local SautChanceux = {}
 local offre: TextButton
 local titre: TextLabel
 local sousTitre: TextLabel
+local consigne: TextLabel -- ce que fait un appui sur l'offre
 local aide: TextButton
 local panneau: Frame
 local acheter: TextButton
 local lignes: { { liste: any?, i: number?, valeur: TextLabel } } = {}
 local badge: TextLabel
 local jauge: ScreenGui?
+local hudPrincipal: ScreenGui? -- masqué pendant le saut : le badge se cache avec lui
 local panneauOuvert = false
 local achatEnCours = false -- achat d'un saut lancé depuis le panneau : l'activer dès qu'il arrive
 
@@ -127,6 +130,10 @@ local function maj()
 	else
 		sousTitre.Text = string.format(Textes.BOUTIQUE_PRIX, Produits.LISTE.SautChanceux.prix)
 	end
+	consigne.Text = if actif
+		then Textes.SAUT_CHANCEUX_COUPER
+		elseif reserve() > 0 then Textes.SAUT_CHANCEUX_ACTIVER
+		else Textes.SAUT_CHANCEUX_VOIR
 	offre.BackgroundColor3 = if actif then VERT else VIOLET
 end
 
@@ -153,7 +160,8 @@ local function majBadge()
 	local m = Produits.chanceServeur()
 	carillon(m)
 	local fin = Workspace:GetAttribute("ChanceServeurFin")
-	badge.Visible = m > 1 and type(fin) == "number"
+	local enSaut = hudPrincipal ~= nil and not hudPrincipal.Enabled
+	badge.Visible = m > 1 and type(fin) == "number" and not enSaut
 	if badge.Visible then
 		badge.Text = string.format(Textes.CHANCE_SERVEUR, m)
 			.. "  "
@@ -216,7 +224,7 @@ local function construirePanneau(ecran: ScreenGui)
 	panneau = Instance.new("Frame")
 	panneau.Name = "Chances"
 	panneau.AnchorPoint = Vector2.new(1, 0)
-	panneau.Position = UDim2.new(1, -12, 0, 96)
+	panneau.Position = UDim2.new(1, -12, 0, 102)
 	panneau.Size = UDim2.fromOffset(0, 0)
 	panneau.AutomaticSize = Enum.AutomaticSize.XY
 	panneau.BackgroundColor3 = FOND
@@ -271,7 +279,7 @@ local function construire()
 	offre.Name = "Offre"
 	offre.AnchorPoint = Vector2.new(1, 0)
 	offre.Position = UDim2.new(1, -12, 0, 12)
-	offre.Size = UDim2.fromOffset(190, 70)
+	offre.Size = UDim2.fromOffset(190, 76)
 	offre.AutoButtonColor = false
 	offre.Text = ""
 	offre.Visible = false
@@ -283,10 +291,15 @@ local function construire()
 	degrade.Rotation = 90
 	degrade.Parent = offre
 	titre = texte(offre, 28)
-	titre.Size = UDim2.fromScale(1, 0.6)
+	titre.Size = UDim2.fromScale(1, 0.45)
 	sousTitre = texte(offre, 18)
-	sousTitre.Position = UDim2.fromScale(0, 0.55)
-	sousTitre.Size = UDim2.fromScale(1, 0.4)
+	sousTitre.Position = UDim2.fromScale(0, 0.42)
+	sousTitre.Size = UDim2.fromScale(1, 0.26)
+	consigne = texte(offre, 16)
+	consigne.Name = "Consigne"
+	consigne.Position = UDim2.fromScale(0, 0.68)
+	consigne.Size = UDim2.fromScale(1, 0.26)
+	consigne.TextColor3 = JAUNE
 
 	-- « ? » : chances, au coin gauche de l'offre
 	aide = Instance.new("TextButton")
@@ -317,7 +330,7 @@ local function construire()
 	badge.AnchorPoint = Vector2.new(0.5, 0)
 	badge.Position = UDim2.new(0.5, 0, 0, 8)
 	badge.Size = UDim2.fromOffset(320, 30)
-	badge.TextColor3 = Color3.fromHex("FFE14D")
+	badge.TextColor3 = JAUNE
 	badge.Visible = false
 	Interface.auBord(badge) -- sort de l'écran quand une fenêtre est ouverte (il couvrait le bandeau de la Boutique)
 end
@@ -334,6 +347,13 @@ function SautChanceux.demarrer()
 			maj()
 		end)
 		maj()
+	end)
+
+	task.spawn(function()
+		local hud = Interface.ecran("HudPrincipal")
+		hudPrincipal = hud
+		hud:GetPropertyChangedSignal("Enabled"):Connect(majBadge)
+		majBadge()
 	end)
 
 	offre.Activated:Connect(function()

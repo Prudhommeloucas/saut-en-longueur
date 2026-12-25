@@ -106,6 +106,9 @@ return {
 	SAUT_CHANCEUX = "× %d CHANCE",
 	SAUT_CHANCEUX_RESERVE = "%d en réserve",
 	SAUT_CHANCEUX_ACTIF = "ACTIVÉ",
+	SAUT_CHANCEUX_ACTIVER = "Appuie pour activer",
+	SAUT_CHANCEUX_COUPER = "Appuie pour couper",
+	SAUT_CHANCEUX_VOIR = "Voir les chances",
 	SAUT_CHANCEUX_ACHETER = "Acheter \u{E002} %d",
 	-- panneau des chances du saut chanceux (règle des tirages payants)
 	CHANCES_TITRE = "Chances",
