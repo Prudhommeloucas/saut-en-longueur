@@ -72,7 +72,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux. Déroulé
 
 ## 8. Sons
 
-- [ ] Musique, ambiance de chaque zone, sons du saut, de la capture et de la révélation audibles dans le jeu publié : tous les sons appartiennent au groupe OGC Studio ([[Sons et musique]], [[Registre des sons]]).
+- [ ] Musique, ambiance de chaque zone, sons du saut, de la capture et de la révélation audibles dans le jeu publié : tous les sons appartiennent au groupe OGC Studio ([[Sons et musique]], [[Registre des sons]]). (2026-12-26, P2, jeu publié, version 560) : Loucas entend tous les sons ; derniers sauts gardés tous en zone 20. Restent les ambiances des autres zones et la lave (`318794788`, Volcan et Enfers de lave), refusée par Roblox dans Studio : chaque fois une deuxième couche joue avec elle, son absence passe facilement inaperçue.
 - [x] Réglages : couper la musique et les sons marche, et le choix est gardé. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler.
 
 ## 9. Mesures ([[Lancement]])
