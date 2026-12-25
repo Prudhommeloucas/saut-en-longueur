@@ -30,7 +30,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `musique_spawn` | `1835450413` | 0,25 | Creator Store, Little Toys (APM Music, bibliothèque sous licence), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `ambiance_desert` | `5516579371` + `9112864013` | 0,25 + 0,15 | Creator Store, Howling Wind ; Rural Mexican Ambience 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_banquise` | `551546110` | 0,35 | Creator Store, Snowstorm (ZacAttackk), gratuit | en jeu (validé par Loucas) |
-| `ambiance_volcan` | `318794788` + `9112795571` | 0,35 + 0,3 | Creator Store, Lava Bubbling Boiling Loop (dearjournal) ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
+| `ambiance_volcan` | `9125410138` + `9112795571` | 0,7 + 0,3 | Creator Store, Bubbles Suds Slushy Variations Gurgly Water 2 (ProSoundEffects) ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu ; bulles choisies à l'écoute par Loucas parmi trois (H-039, 2026-12-26), à la place de `318794788`, supprimé par Roblox |
 | `ambiance_foret` | `9112806424` | 0,4 | Creator Store, Jungle Dawn 1, « woods ambience » (ProSoundEffects), gratuit | en jeu (validé par Loucas) |
 | `ambiance_savane` | `9112738331` | 0,35 | Creator Store, African Island Air 1 (ProSoundEffects), gratuit | en jeu (validé par Loucas) |
 | `ambiance_jungle` | `9112801967` | 0,4 | Creator Store, Jungle Ambience 2 (ProSoundEffects), gratuit | en jeu (validé par Loucas) |
@@ -43,7 +43,7 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `ambiance_orage` | `82247046952844` + `9120014718` | 0,4 + 0,2 | Creator Store, Light Thunder & Rain, pt. 14 (TooLostOfficial) ; Thunder Airy Whomps 7 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_foretenchantee` | `9114891426` + `9120750051` | 0,3 + 0,12 | Creator Store, Jungle Ambience 5 ; Wind Chimes 1 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_royaumegeants` | `9112832288` + `9112795571` | 0,35 + 0,12 | Creator Store, Mountain Birds 1 ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
-| `ambiance_enferslave` | `9112887827` + `318794788` | 0,3 + 0,3 | Creator Store, Toxic Fire 2 (ProSoundEffects) ; Lava Bubbling Boiling Loop, gratuits | en jeu (validé par Loucas) |
+| `ambiance_enferslave` | `9112887827` + `9125410138` | 0,3 + 0,6 | Creator Store, Toxic Fire 2 (ProSoundEffects) ; Bubbles Suds Slushy Variations Gurgly Water 2 (ProSoundEffects), gratuits | en jeu ; bulles remplacées (H-039, 2026-12-26), même raison que le Volcan |
 | `ambiance_lune` | `9112795400` | 0,3 | Creator Store, Hollow Rumble 3 (ProSoundEffects), gratuit | en jeu (validé par Loucas) |
 | `ambiance_planetes` | `9112863633` + `9125742262` | 0,2 + 0,15 | Creator Store, Rumble Throb 1 ; Plasma Trails (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_galaxie` | `9125742262` + `9120750072` | 0,2 + 0,12 | Creator Store, Plasma Trails ; Wind Chimes 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |

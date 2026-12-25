@@ -24,7 +24,7 @@ Ambiance.BIOMES = {
 		{ son = "rbxassetid://551546110", volume = 0.35 }, -- Snowstorm
 	},
 	Volcan = {
-		{ son = "rbxassetid://318794788", volume = 0.35 }, -- Lava Bubbling Boiling Loop
+		{ son = "rbxassetid://9125410138", volume = 0.7 }, -- Bubbles Suds Slushy 2, bulles de lave (ProSoundEffects)
 		{ son = "rbxassetid://9112795571", volume = 0.3 }, -- Hollow Rumble 2 (ProSoundEffects)
 	},
 	Foret = {
@@ -74,7 +74,7 @@ Ambiance.BIOMES = {
 	},
 	EnfersLave = {
 		{ son = "rbxassetid://9112887827", volume = 0.3 }, -- Toxic Fire 2, feu grondant (ProSoundEffects)
-		{ son = "rbxassetid://318794788", volume = 0.3 }, -- Lava Bubbling Boiling Loop
+		{ son = "rbxassetid://9125410138", volume = 0.6 }, -- Bubbles Suds Slushy 2, bulles de lave (ProSoundEffects)
 	},
 	Lune = {
 		{ son = "rbxassetid://9112795400", volume = 0.3 }, -- Hollow Rumble 3, bourdon grave (ProSoundEffects)
