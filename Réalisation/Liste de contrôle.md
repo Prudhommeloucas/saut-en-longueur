@@ -16,7 +16,7 @@
 Dans le **jeu publié**, pas dans Studio.
 
 - [x] Compte neuf : jouer 5 minutes, quitter, revenir : sueur, niveau, chaussures, animaux et enclos retrouvés. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; fait avec son compte habituel, à refaire avec un compte neuf. (2026-12-23, P2) : refait par Loucas avec un compte neuf, version 546, rien à signaler.
-- [ ] Quitter pendant un saut et pendant la révélation : rien de perdu, pas d'animal en double.
+- [x] Quitter pendant un saut et pendant la révélation : rien de perdu, pas d'animal en double. (2026-12-26, P2, jeu publié, version 558, Loucas) : quitté en vol puis pendant la révélation, sauvegarde comparée : 67 → 68 captures, 13 → 14 animaux, le nouvel animal une seule fois, sauts chanceux inchangés (109).
 - [ ] Changer de serveur tout de suite après avoir quitté : le verrou de session laisse entrer après l'attente, rien n'est écrasé.
 - [ ] Revenus hors ligne : partir 10 minutes, revenir, la somme correspond à 10 minutes de revenus. Avec Repos prolongé, le plafond passe de 2 h à 12 h. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler ; reste le plafond avec Repos prolongé.
 - [ ] `Donnees.MODE_STUDIO` : décider si Studio écrit encore dans le vrai magasin pendant la bêta. Les profils de test de l'équipe peuvent rester, rien d'autre ne les distingue.

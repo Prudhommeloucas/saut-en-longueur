@@ -236,3 +236,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — H-003 : version 558 publiée (offre du saut chanceux visible, badge de chance, icônes des passes). À essayer dans le vrai jeu.
 - 2026-12-26 — H-003 : saut chanceux vérifié dans le jeu publié (110 → 109).
 - 2026-12-26 — H-003 : passes à faire essayer par un autre compte (celui de Loucas les possède déjà) ; un achat de test de passe fausse les Robux dépensés, à corriger avant.
+- 2026-12-26 — T-804 : quitter en plein saut et pendant la révélation vérifié dans le jeu publié, rien de perdu.
