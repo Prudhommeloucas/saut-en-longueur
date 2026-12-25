@@ -173,9 +173,13 @@ function PostesSquat.demarrer()
 	for _, modele in CollectionService:GetTagged("PosteSquat") do
 		preparer(modele)
 	end
-	Players.PlayerAdded:Connect(function(joueur)
+	local function suivre(joueur: Player)
 		suivis[joueur] = joueur:GetAttributeChangedSignal("NiveauCage"):Connect(reposerTous)
-	end)
+	end
+	Players.PlayerAdded:Connect(suivre)
+	for _, joueur in Players:GetPlayers() do
+		suivre(joueur)
+	end
 	Players.PlayerRemoving:Connect(function(joueur)
 		if suivis[joueur] then
 			suivis[joueur]:Disconnect()

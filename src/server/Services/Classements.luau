@@ -30,6 +30,7 @@ local TYPES: { Type } = { "Record", "Revenu", "Temps", "Robux" }
 
 local magasins: { [string]: OrderedDataStore } = {}
 local ecrits: { [Player]: { [string]: number } } = {} -- dernière clé écrite par joueur et par classement
+local ecrituresEnCours = 0 -- l'arrêt du serveur attend qu'il n'y en ait plus
 local noms: { [number]: string } = {} -- nom affiché par UserId (cache)
 
 local function magasin(t: Type): OrderedDataStore?
@@ -97,8 +98,14 @@ local function ecrire(player: Player)
 	end
 	local deja = ecrits[player] or {}
 	ecrits[player] = deja
+	-- Toutes les clés avant la première attente : au départ du joueur, son profil n'est plus lisible ensuite
+	local cles = {}
 	for _, t in TYPES do
-		local c = cle(player, t)
+		cles[t] = cle(player, t)
+	end
+	ecrituresEnCours += 1
+	for _, t in TYPES do
+		local c = cles[t]
 		local m = magasin(t)
 		if m and c > 0 and c > (deja[t] or 0) then
 			local ok, err = pcall(function()
@@ -117,6 +124,7 @@ local function ecrire(player: Player)
 			end
 		end
 	end
+	ecrituresEnCours -= 1
 end
 
 -- Noms affichés des UserId qui manquent au cache (un seul appel pour la liste)
@@ -216,13 +224,16 @@ local function lire()
 end
 
 function Classements.demarrer()
-	Players.PlayerRemoving:Connect(function(player)
+	Donnees.auDepart(function(player)
 		ecrire(player)
 		ecrits[player] = nil
 	end)
 	game:BindToClose(function()
 		for _, player in Players:GetPlayers() do
 			task.spawn(ecrire, player)
+		end
+		while ecrituresEnCours > 0 do
+			task.wait()
 		end
 	end)
 	-- Écritures : premier passage peu après l'arrivée (profil chargé), puis toutes les ECRITURE secondes

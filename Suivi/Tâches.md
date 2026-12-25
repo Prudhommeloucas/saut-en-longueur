@@ -140,4 +140,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-034 Annonce de capture visible après le saut et la révélation, places du passe Grand enclos dans le message (2026-12-23, P2 ; publiée en version 552)
 - [x] H-035 Manette : B ferme chaque écran, un bouton sélectionné à l'ouverture (2026-12-23, P2 ; publiée en version 554)
 - [x] H-036 Flèches du guide des débutants : les chevrons au sol pointent vers la cible (2026-12-23, P2 ; publiée en version 554)
-- [ ] H-037 Tests automatiques du serveur : sauvegarde, mémoire, achats, enclos, et correction des défauts trouvés (assignée : P1 par P1, 2026-12-25)
+- [x] H-037 Tests automatiques du serveur : sauvegarde, mémoire, achats, enclos, et correction des défauts trouvés (2026-12-26, P1 ; pas essayés dans Studio : cadeau, départ en plein saut)

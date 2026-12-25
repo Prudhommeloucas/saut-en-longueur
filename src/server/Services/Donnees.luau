@@ -102,6 +102,7 @@ local lectureSeule: { [Player]: boolean } = {} -- profil plus récent que le cod
 local files: { [number]: { thread } } = {}
 local fermeture = false -- arrêt du serveur en cours : un chargement qui aboutit libère le verrou
 local auChargement = {} -- fonctions appelées quand un joueur est chargé
+local auDepart = {} -- fonctions appelées à la fin de sa session, profil encore lisible
 local horloges: { [Player]: number } = {} -- os.clock() du dernier ajout au temps de jeu (H-026)
 
 local function fictif(): boolean
@@ -129,6 +130,20 @@ local function completer(cible: any, modele: any)
 			completer(actuel, defaut)
 		end
 	end
+end
+
+-- Première clé du profil qui n'a pas le type attendu par le modèle, ou nil si tout est bon
+local function cleAbimee(profil: any, modele: any): string?
+	for nom, defaut in modele do
+		if type(profil[nom]) ~= type(defaut) then
+			return nom
+		end
+		local dedans = if type(defaut) == "table" then cleAbimee(profil[nom], defaut) else nil
+		if dedans then
+			return nom .. "." .. dedans
+		end
+	end
+	return nil
 end
 
 local function cle(userId: number): string
@@ -283,6 +298,12 @@ local function preparer(player: Player, brut: any): any
 		end
 	end
 	completer(data, DonneesConfig.MODELE)
+	-- Un type faux ferait planter les services en pleine partie : mieux vaut renvoyer le joueur, profil intact
+	local abimee = cleAbimee(data, DonneesConfig.MODELE)
+	if abimee then
+		warn(`[Donnees] {cle(player.UserId)} : profil abîmé, type inattendu pour « {abimee} »`)
+		return nil
+	end
 	return data
 end
 
@@ -446,6 +467,9 @@ local function sauvegarder(player: Player, finale: boolean): (boolean, boolean)
 	local seule = lectureSeule[player] == true
 	local session = sessions[player]
 	if finale then
+		for _, fn in auDepart do
+			task.spawn(fn, player)
+		end
 		-- Avant toute attente : plus aucune modification du profil ni seconde sauvegarde finale.
 		profils[player] = nil
 		horloges[player] = nil
@@ -578,6 +602,13 @@ function Donnees.auChargement(fn: (Player) -> ())
 	for player in profils do
 		task.spawn(fn, player)
 	end
+end
+
+-- Appelle fn(player) à la fin de la session de chaque joueur chargé (départ ou arrêt du serveur). Le profil n'est lisible
+-- que jusqu'à la première attente de fn. PlayerRemoving ne convient pas : le profil peut y être déjà fermé (ordre des
+-- connexions).
+function Donnees.auDepart(fn: (Player) -> ())
+	table.insert(auDepart, fn)
 end
 
 -- Sauvegarde tout de suite (après un achat en Robux, par exemple). Bloque jusqu'à la fin ; vrai si c'est écrit.

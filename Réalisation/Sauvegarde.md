@@ -12,13 +12,15 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 - Une sauvegarde n'écrit que si le verrou est encore celui de la session. Sinon (partie reprise sur un autre serveur) : rien n'est écrit et le joueur est renvoyé.
 - **File par joueur** : sur un serveur, chargement, sauvegardes et libération d'un même joueur passent une à une (un retour rapide sur le même serveur attend la sauvegarde finale).
 - On ne joue jamais sans ses données : profil illisible ou Roblox injoignable, le joueur est renvoyé avec `Textes.DONNEES_INDISPONIBLES`.
+- Profil abîmé (une clé du `MODELE` n'a pas le bon type) : joueur renvoyé, valeur laissée telle quelle, verrou rendu (H-037 ; avant, le chargement restait bloqué et l'arrêt du serveur aussi).
+- `absentDepuis` : début d'une absence pas encore payée, gardé si le joueur repart ou si le serveur plante avant le versement hors ligne (H-037).
 - Profil plus récent que le code (après un retour en arrière d'une mise à jour) : chargé en lecture seule, jamais réécrit.
 - `derniereSauvegarde` (os.time de la dernière sauvegarde réussie) sert aux revenus hors ligne de l'enclos (service `Revenus`, 2026-12-09) : absence = maintenant − cette valeur au chargement.
 
 ## Pour les autres services
 
 - `Donnees.donnees(player)` : la table du profil, à modifier directement ; `nil` tant que le joueur n'est pas chargé.
-- `Donnees.estCharge(player)`, `Donnees.auChargement(fn)`.
+- `Donnees.estCharge(player)`, `Donnees.auChargement(fn)`, `Donnees.auDepart(fn)` (fin de session, profil encore lisible jusqu'à la première attente ; H-037).
 - `Donnees.sauvegarderAsync(player)` : sauvegarde tout de suite et renvoie vrai si c'est écrit. À appeler après un achat en Robux, avant de le confirmer ([[Monétisation]]).
 - Pièces, record : passer par la leaderstat ou l'attribut, le service les recopie dans le profil.
 - Temps de jeu et Robux (H-026, 2026-12-22) : `tempsDeJeu` (secondes, toutes sessions) est compté par le service `Donnees` (depuis le chargement, à chaque recopie du profil) et lu par `Donnees.tempsDeJeu(player)` ; `robuxDepenses` est augmenté par `Achats` : `CurrencySpent` de chaque reçu livré (une seule fois, avec `recus`), prix Roblox d'un passe acheté en jeu, ou à l'arrivée pour un passe possédé que la copie `passes` du profil ne connaissait pas (acheté sur la page du jeu). Deux clés ajoutées au `MODELE` : pas de nouvelle version. Vérifié en partie de test : 232 s gardées d'une session à l'autre.

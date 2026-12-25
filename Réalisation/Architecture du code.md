@@ -88,6 +88,8 @@ Les achats en Robux ne sont confirmés qu'après une sauvegarde réussie (`Donne
 ## Tests
 
 - Selene et StyLua à chaque tâche de code.
+- **Tests du serveur** (H-037, 2026-12-26) : `lune run outils/tests/lancer`, depuis la racine, après tout changement dans `src/server` ou `src/shared` (1 min 20 ; un mot en plus filtre : `lune run outils/tests/lancer achats`). Le vrai code tourne dans un faux Roblox (`outils/tests/monde.luau`) : temps simulé, plusieurs serveurs, pannes du DataStore, suivi de la mémoire. Rien ne touche aux vraies sauvegardes. Un test par comportement dans `outils/tests/cas/` : sauvegarde, achats, enclos, progression, mémoire, parties au hasard. Pas couverts : écrans, animations, vraie map, réseau réel.
+- Dans la place, les signaux sont **différés** et la dernière connexion est appelée d'abord (mesuré le 2026-12-25). Un service qui lit le profil au départ d'un joueur passe par `Donnees.auDepart(fn)`, pas par `PlayerRemoving`.
 - Test en jeu par le MCP Roblox Studio : lancer une partie, lire la sortie.
 - Simulation d'équilibrage ([[Économie]]).
 - Avant publication : une partie complète avec un compte neuf, sur téléphone ([[Lancement]]).

@@ -73,22 +73,28 @@ end
 
 local function horsLigne(player: Player)
 	local data = Donnees.donnees(player)
-	local depart = data and data.derniereSauvegarde
+	-- absentDepuis : absence pas encore payée (joueur reparti, ou serveur planté, avant le versement)
+	local depart = data and (data.absentDepuis or data.derniereSauvegarde)
 	if type(depart) ~= "number" or depart <= 0 then
 		return -- profil neuf, ou jamais sauvegardé
 	end
 	local absence = os.time() - depart
 	if absence < EnclosConfig.HORS_LIGNE_MIN then
+		data.absentDepuis = nil
 		return
 	end
+	data.absentDepuis = depart
 	-- les passes sont vérifiés auprès de Roblox en même temps (service Achats) : on attend leur réponse
 	local debut = os.clock()
 	while
-		player:GetAttribute(Passes.attribut("Repos")) == nil
+		(player:GetAttribute(Passes.attribut("Repos")) == nil or player:GetAttribute(Passes.attribut("Pieces")) == nil)
 		and player.Parent
 		and os.clock() - debut < ATTENTE_PASSES
 	do
 		task.wait(0.2)
+	end
+	if Donnees.donnees(player) ~= data or not player.Parent then
+		return -- reparti : absentDepuis reste dans son profil
 	end
 	local plafond = Revenus.plafondHorsLigne(player)
 	local bonus = player:GetAttribute("BonusIndex")
@@ -99,6 +105,7 @@ local function horsLigne(player: Player)
 			* multiplicateur(player)
 	)
 	local pieces = argent(player)
+	data.absentDepuis = nil
 	if montant <= 0 or not pieces then
 		return
 	end

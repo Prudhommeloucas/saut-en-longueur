@@ -494,7 +494,10 @@ local function ranger(
 		a.x, a.z = nil, nil
 		if typeof(position) == "Vector3" then
 			local l = f.solCF:PointToObjectSpace(position)
-			a.x, a.z = surLeSol(f, l.X, l.Z)
+			local x, z = surLeSol(f, l.X, l.Z)
+			if x == x and z == z then -- position truquée (NaN, infini) : place au hasard
+				a.x, a.z = x, z
+			end
 		end
 	end
 	a.dansEnclos = dansEnclos

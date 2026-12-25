@@ -180,9 +180,9 @@ local function surLancer(player: Player)
 		end
 		if player.Parent then
 			player:SetAttribute("EnSaut", nil)
+			-- la surveillance du couloir laisse le joueur à son atterrissage pendant la révélation
+			apresSaut[player] = os.clock() + RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR + 1
 		end
-		-- la surveillance du couloir laisse le joueur à son atterrissage pendant la révélation
-		apresSaut[player] = os.clock() + RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR + 1
 		task.wait(RevelationConfig.dureeMax() + SautConfig.MARGE_SERVEUR)
 		local retour = Map.pointRetour()
 		local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?

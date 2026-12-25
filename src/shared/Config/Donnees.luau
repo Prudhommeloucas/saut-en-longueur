@@ -26,6 +26,7 @@ Donnees.MODELE = {
 	version = Donnees.VERSION,
 	creeLe = 0, -- os.time() de la création du profil
 	derniereSauvegarde = 0, -- os.time() de la dernière sauvegarde réussie (base des gains hors ligne)
+	-- absentDepuis (service Revenus) : début d'une absence pas encore payée ; absent du modèle, retiré au versement
 	pieces = 0,
 	record = 0, -- en mètres
 	index = {

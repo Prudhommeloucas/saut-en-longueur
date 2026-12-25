@@ -56,6 +56,13 @@ Les Postes 2 et 3 installent Rokit et l'extension Rojo à la tâche T-003, puisq
 | Éditeur d'animation de Studio | Animations des personnages ([[Animations]]) |
 | Skill `computer-use` (Claude Desktop) | Gestes manuels dans Studio ou Blender quand aucun MCP ne les couvre |
 
+### Tests
+
+| Outil | Rôle |
+| --- | --- |
+| Lune (`rokit.toml` ; une fois par poste : `rokit trust lune-org/lune`, puis `rokit install`) | Lance du Luau hors de Studio |
+| `outils/tests/lancer.luau` | Tests du serveur : sauvegarde, achats, enclos, progression, mémoire ([[Architecture du code]]) |
+
 ### Équilibrage
 
 | Outil | Rôle |

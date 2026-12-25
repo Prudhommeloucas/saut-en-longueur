@@ -33,6 +33,7 @@ local Achats = {}
 
 type Cadeau = { pour: number, cle: string, heure: number }
 local cadeaux: { [Player]: Cadeau } = {} -- destinataire choisi par chaque acheteur
+local aSauver: { [string]: Player } = {} -- [reçu] = destinataire d'un cadeau livré mais pas encore sauvé
 
 ---------------------------------------------------------------- Passes
 
@@ -206,6 +207,18 @@ local function destinataire(acheteur: Player, cle: string, p: Produits.Produit):
 	return nil
 end
 
+-- Reçu livré : confirmé à Roblox une fois le destinataire d'un cadeau, puis l'acheteur, sauvés
+local function confirmer(acheteur: Player, recu: string): Enum.ProductPurchaseDecision
+	local pour = aSauver[recu]
+	if pour and Donnees.estCharge(pour) and not Donnees.sauvegarderAsync(pour) then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	aSauver[recu] = nil
+	return if Donnees.sauvegarderAsync(acheteur)
+		then Enum.ProductPurchaseDecision.PurchaseGranted
+		else Enum.ProductPurchaseDecision.NotProcessedYet
+end
+
 local function traiterRecu(infos): Enum.ProductPurchaseDecision
 	local acheteur = Players:GetPlayerByUserId(infos.PlayerId)
 	local d = acheteur and Donnees.donnees(acheteur)
@@ -216,9 +229,7 @@ local function traiterRecu(infos): Enum.ProductPurchaseDecision
 	local recu = tostring(infos.PurchaseId)
 	if d.recus[recu] then
 		-- Déjà livré : il ne manque que la sauvegarde
-		return if Donnees.sauvegarderAsync(acheteur)
-			then Enum.ProductPurchaseDecision.PurchaseGranted
-			else Enum.ProductPurchaseDecision.NotProcessedYet
+		return confirmer(acheteur, recu)
 	end
 	local cle, p = Produits.de(infos.ProductId)
 	if not (cle and p) then
@@ -236,17 +247,13 @@ local function traiterRecu(infos): Enum.ProductPurchaseDecision
 		d.robuxDepenses = (d.robuxDepenses or 0) + infos.CurrencySpent
 	end
 	if pour ~= acheteur then
-		-- Le destinataire d'abord : si sa sauvegarde échoue, le reçu reste à confirmer et sera repris plus haut
-		task.spawn(Donnees.sauvegarderAsync, pour)
+		aSauver[recu] = pour
 		Remotes.Notif:FireClient(pour, string.format(Textes.CADEAU_RECU, acheteur.DisplayName, quoi))
 		Remotes.Notif:FireClient(acheteur, string.format(Textes.CADEAU_ENVOYE, pour.DisplayName, quoi))
 	elseif p.genre ~= "serveur" then
 		Remotes.Notif:FireClient(acheteur, string.format(Textes.ACHAT_PRODUIT, quoi))
 	end
-	if Donnees.sauvegarderAsync(acheteur) then
-		return Enum.ProductPurchaseDecision.PurchaseGranted
-	end
-	return Enum.ProductPurchaseDecision.NotProcessedYet
+	return confirmer(acheteur, recu)
 end
 
 ---------------------------------------------------------------- Cadeau
@@ -298,6 +305,11 @@ function Achats.demarrer()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		cadeaux[player] = nil
+		for recu, pour in aSauver do
+			if pour == player then
+				aSauver[recu] = nil
+			end
+		end
 	end)
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(surPasseAchete)
 	MarketplaceService.ProcessReceipt = traiterRecu
