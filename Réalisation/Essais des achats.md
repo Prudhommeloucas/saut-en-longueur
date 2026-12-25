@@ -52,10 +52,14 @@ Un achat par famille suffit pour la livraison, la chance du serveur demande la s
 
 Les effets ont été vérifiés le 2026-12-21 (T-701) sans passer par la fenêtre. Ici on vérifie l'achat.
 
-En Studio, Roblox répond que le propriétaire du jeu possède tous les passes : les cartes affichent alors « Acquis ». Pour les rouvrir, pendant la partie, passer en vue **Serveur** et coller dans la barre de commandes :
+**Pas avec le compte de Loucas** : il possède les six passes pour Roblox, la fenêtre répond « Vous possédez déjà cet objet » (essayé le 2026-12-26 sur Argent × 2). Il faut un équipier dont les cartes montrent un prix. Is_back02 n’en possède aucun d’après Roblox (lu le 2026-12-26), à confirmer dans son Studio.
+
+**Attention aux Robux dépensés** : `surPasseAchete` ajoute le vrai prix du passe au profil, même pour un achat de test (994 pour les six), et le classement « Robux » le reprend. À régler avant cet essai.
+
+Pour revoir les prix sur des cartes « Acquis » sans toucher au serveur ni au compteur, passer en vue **Client** et coller dans la barre de commandes (affichage seulement) :
 
 ```lua
-for _, p in game.Players:GetPlayers() do for _, c in { "Pieces", "Squats", "SautAuto", "Chance", "GrandEnclos", "Repos" } do p:SetAttribute("Passe" .. c, false) end end
+for _, c in { "Pieces", "Squats", "SautAuto", "Chance", "GrandEnclos", "Repos" } do game.Players.LocalPlayer:SetAttribute("Passe" .. c, false) end
 ```
 
 Si Roblox répond « déjà possédé », l'essai ne vaut rien : le faire faire par un équipier qui ne possède pas le passe.
