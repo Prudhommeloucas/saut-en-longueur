@@ -6,7 +6,9 @@ local Boutique = {}
 -- Images (Registre des images)
 Boutique.ICONES = {
 	Argent = "rbxassetid://136840655316678",
+	ArgentX2 = "rbxassetid://79164232715182",
 	Puissance = "rbxassetid://126766074706453",
+	SquatsX2 = "rbxassetid://78004064855262",
 	Chance = "rbxassetid://83981667286785",
 	SautAuto = "rbxassetid://101150828758335",
 	Enclos = "rbxassetid://89087075470633",
@@ -73,7 +75,7 @@ Boutique.PASSES = {
 		cle = "Pieces",
 		nom = "Argent × 2",
 		description = "Double les revenus de ton enclos",
-		icone = "Argent",
+		icone = "ArgentX2",
 		couleurs = { "00A8FF", "005EE0" },
 		prix = 99,
 	},
@@ -81,7 +83,7 @@ Boutique.PASSES = {
 		cle = "Squats",
 		nom = "Squats × 2",
 		description = "Double la sueur de chaque squat",
-		icone = "Puissance",
+		icone = "SquatsX2",
 		couleurs = { "944FFF", "4C00D6" },
 		prix = 149,
 	},

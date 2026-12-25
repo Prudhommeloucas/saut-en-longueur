@@ -62,7 +62,7 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 
 - [x] T-501 Style et maquettes (2026-12-15, P3 ; style Jackpot, D-57 : 13 écrans en téléphone, HUD, Vente et Chaussures en tablette, PC et console, planche Claude Design ; écrans à refaire à T-502)
 - [ ] T-502 Écrans dans Studio (HUD principal, barre du sac à dos, réglage de la puissance, écran des animaux, index, boutique et vente faits, P1, 2026-12-03)
-- [ ] T-503 Icônes (six icônes du HUD principal faites, P1, 2026-12-03)
+- [x] T-503 Icônes (six icônes du HUD principal faites, P1, 2026-12-03) (2026-12-25, P2 ; hud_fermer et hud_verrou en réserve : les écrans dessinent leur croix et leur cadenas)
 - [x] T-504 Classements (2026-12-10, P2)
 
 ## Phase 6 — Contenu

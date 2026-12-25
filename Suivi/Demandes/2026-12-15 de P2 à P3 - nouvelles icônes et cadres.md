@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-15
 tache: T-503
 ---
@@ -33,3 +33,5 @@ Ajoutées le soir même : vendre et portée. Le 2026-12-17 : les quatre dernièr
 T-503 (icônes) : je ne touche pas à `StarterGui` tant que tu le réserves pour T-502.
 
 ## Réponse
+
+2026-12-25 (P2) : les icônes utiles sont en jeu, T-503 est close. `hud_fermer` et `hud_verrou` restent disponibles si tu les veux dans tes écrans ; rien à faire sinon.
