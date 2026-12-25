@@ -229,3 +229,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-25 — H-003 : 3 sauts chanceux achetés en test, livrés et sauvegardés. Chance du serveur pas encore prouvée (aucun achat reçu par le serveur).
 - 2026-12-25 — H-003 : lots de 10, 35 et 60 sauts et chance du serveur × 2 achetés en test, tous livrés et sauvegardés. Défaut vu : le badge de la chance du serveur passe sur le bandeau de la Boutique (téléphone émulé).
 - 2026-12-25 — H-003 : chance du serveur × 4, × 8 et × 16 achetées en test, durées justes (57,9 min à la fin). Reste un × 2 pour vérifier le plafond de 60 min.
+- 2026-12-25 — H-003 : chance du serveur entièrement vérifiée (× 16 gardé, plafond 60 min). Badge de la chance corrigé : il ne couvre plus le bandeau de la Boutique, essayé dans une copie. Reste : synchroniser la place partagée, publier.

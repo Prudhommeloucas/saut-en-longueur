@@ -36,7 +36,7 @@ Un achat par famille suffit pour la livraison, la chance du serveur demande la s
 - [ ] **3 sauts chanceux** : message « Merci ! +3 sauts chanceux ». Pendant la jauge, l'offre « × 10 CHANCE » montre « 3 en réserve ». (2026-12-25, P2 : livré, message envoyé, 3 sauts et reçu sauvegardés ; reste « 3 en réserve » pendant la jauge.)
 - [ ] Activer l'offre, sauter une fois : 2 en réserve. La couper, sauter : toujours 2. Finir la réserve.
 - [ ] **Saut chanceux à l'unité** (réserve vide, pendant la jauge) : le saut acheté s'active tout seul (« ACTIVÉ »).
-- [ ] **Chance du serveur**, à la suite et sans attendre. À chaque achat : annonce « … offre la chance × … à tout le serveur ! » et badge en haut. (2026-12-25, P2 : premier × 2 bon, badge × 2, 15 min, annonce envoyée ; reste la suite × 4, × 2, × 8, × 16.)
+- [x] **Chance du serveur**, à la suite et sans attendre. À chaque achat : annonce « … offre la chance × … à tout le serveur ! » et badge en haut. (2026-12-25, P2 : faite dans l’ordre × 2, × 4, × 8, × 16, × 2 : 15, 28,2, 43,0, 57,9 puis 60,0 min, × 16 gardé après le dernier × 2 ; badge vu à l’écran pour × 2.)
 
 | Achat | Badge attendu | Temps restant attendu |
 | --- | --- | --- |

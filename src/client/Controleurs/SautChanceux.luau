@@ -319,6 +319,7 @@ local function construire()
 	badge.Size = UDim2.fromOffset(320, 30)
 	badge.TextColor3 = Color3.fromHex("FFE14D")
 	badge.Visible = false
+	Interface.auBord(badge) -- sort de l'écran quand une fenêtre est ouverte (il couvrait le bandeau de la Boutique)
 end
 
 function SautChanceux.demarrer()
