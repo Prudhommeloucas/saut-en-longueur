@@ -46,7 +46,7 @@ Un achat par famille suffit pour la livraison, la chance du serveur demande la s
 | × 8 | × 8 | environ 60 min |
 | × 16 | × 16 | 60 min, jamais plus |
 
-- [ ] Arrêter la partie, relancer : argent, puissance et sauts en réserve sont toujours là, une seule fois. La chance du serveur a disparu (normal). (2026-12-25, P2 : bon pour l’argent ; restent puissance et sauts.)
+- [ ] Arrêter la partie, relancer : argent, puissance et sauts en réserve sont toujours là, une seule fois. La chance du serveur a disparu (normal). (2026-12-25, P2 : bon pour l’argent et les sauts (108 gardés), chance du serveur disparue ; reste la puissance.)
 
 ## 3. Passes
 
