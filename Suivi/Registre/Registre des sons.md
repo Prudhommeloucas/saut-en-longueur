@@ -26,22 +26,22 @@ Un son par ligne, dès qu'il est choisi. Les identifiants texte viennent de [[So
 | `squat_rep` | `106984966606682` | 0,35 | Creator Store, Cartoon Pop (Daily Sounds, synthétisé), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `niveau` | `127199850989931` | 0,6 | Creator Store, sfx celeste Level Up (eldani2056), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `achat` | `120891770644830` | 0,55 | Creator Store, cash-register-sound-fx (hotmoldybanana), gratuit | en jeu pour la cage (choisi par Claude pour Loucas, T-406) |
-| `ambiance_plaine` | `9112832288` + `9112761455` | 1,05 + 0,36 | Creator Store, Mountain Birds 1 ; Convict Lake 1 (ProSoundEffects), gratuits | en jeu (choisi par Claude pour Loucas, T-406) ; volume monté (H-040, 2026-12-26), à réécouter |
+| `ambiance_plaine` | `9112832288` + `9112761455` | 1,05 + 0,36 | Creator Store, Mountain Birds 1 ; Convict Lake 1 (ProSoundEffects), gratuits | en jeu (choisi par Claude pour Loucas, T-406) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
 | `musique_spawn` | `1835450413` | 0,25 | Creator Store, Little Toys (APM Music, bibliothèque sous licence), gratuit | en jeu (choisi par Claude pour Loucas, T-406) |
 | `ambiance_desert` | `5516579371` + `9112864013` | 0,25 + 0,15 | Creator Store, Howling Wind ; Rural Mexican Ambience 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_banquise` | `551546110` | 0,35 | Creator Store, Snowstorm (ZacAttackk), gratuit | en jeu (validé par Loucas) |
 | `ambiance_volcan` | `9125410138` + `9112795571` | 0,7 + 0,3 | Creator Store, Bubbles Suds Slushy Variations Gurgly Water 2 (ProSoundEffects) ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu ; bulles choisies à l'écoute par Loucas parmi trois (H-039, 2026-12-26), à la place de `318794788`, supprimé par Roblox |
-| `ambiance_foret` | `9112806424` | 3,4 | Creator Store, Jungle Dawn 1, « woods ambience » (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
-| `ambiance_savane` | `9112738331` | 3,4 | Creator Store, African Island Air 1 (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
-| `ambiance_jungle` | `9112801967` | 2,6 | Creator Store, Jungle Ambience 2 (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
-| `ambiance_marais` | `9112809528` | 1,1 | Creator Store, Jungle Frogs 4 (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
+| `ambiance_foret` | `9112806424` | 3,4 | Creator Store, Jungle Dawn 1, « woods ambience » (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
+| `ambiance_savane` | `9112738331` | 3,4 | Creator Store, African Island Air 1 (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
+| `ambiance_jungle` | `9112801967` | 2,6 | Creator Store, Jungle Ambience 2 (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
+| `ambiance_marais` | `9112809528` | 1,1 | Creator Store, Jungle Frogs 4 (ProSoundEffects), gratuit | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
 | `ambiance_canyon` | `5516579371` + `9113954299` | 0,3 + 0,12 | Creator Store, Howling Wind ; Coyotes Distant Barking Echo 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
-| `ambiance_montagne` | `9112761455` + `551546110` | 0,6 + 0,18 | Creator Store, Convict Lake 1 (ProSoundEffects) ; Snowstorm, gratuits | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
-| `ambiance_nuages` | `9112761455` + `9120750072` | 0,8 + 0,65 | Creator Store, Convict Lake 1 ; Wind Chimes 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
+| `ambiance_montagne` | `9112761455` + `551546110` | 0,6 + 0,18 | Creator Store, Convict Lake 1 (ProSoundEffects) ; Snowstorm, gratuits | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
+| `ambiance_nuages` | `9112761455` + `9120750072` | 0,8 + 0,65 | Creator Store, Convict Lake 1 ; Wind Chimes 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
 | `ambiance_bonbons` | `9043209862` + `9112835056` | 0,15 + 0,15 | Creator Store, Music Box 1 (APM Music) ; Neighborhood Birds 1 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_cristaux` | `9120751110` + `9112795583` | 0,25 + 0,12 | Creator Store, Wind Chimes 3 ; Hollow Rumble 3 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_orage` | `82247046952844` + `9120014718` | 0,4 + 0,2 | Creator Store, Light Thunder & Rain, pt. 14 (TooLostOfficial) ; Thunder Airy Whomps 7 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
-| `ambiance_foretenchantee` | `9114891426` + `9120750051` | 2,4 + 1 | Creator Store, Jungle Ambience 5 ; Wind Chimes 1 (ProSoundEffects), gratuits | en jeu (validé par Loucas) ; volume monté (H-040, 2026-12-26), à réécouter |
+| `ambiance_foretenchantee` | `9114891426` + `9120750051` | 2,4 + 1 | Creator Store, Jungle Ambience 5 ; Wind Chimes 1 (ProSoundEffects), gratuits | en jeu (validé par Loucas) ; volume monté, validé par Loucas (H-040, 2026-12-26) |
 | `ambiance_royaumegeants` | `9112832288` + `9112795571` | 0,35 + 0,12 | Creator Store, Mountain Birds 1 ; Hollow Rumble 2 (ProSoundEffects), gratuits | en jeu (validé par Loucas) |
 | `ambiance_enferslave` | `9112887827` + `9125410138` | 0,3 + 0,6 | Creator Store, Toxic Fire 2 (ProSoundEffects) ; Bubbles Suds Slushy Variations Gurgly Water 2 (ProSoundEffects), gratuits | en jeu ; bulles remplacées (H-039, 2026-12-26), même raison que le Volcan |
 | `ambiance_lune` | `9112795400` | 0,3 | Creator Store, Hollow Rumble 3 (ProSoundEffects), gratuit | en jeu (validé par Loucas) |
