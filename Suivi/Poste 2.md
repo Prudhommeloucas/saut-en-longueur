@@ -239,3 +239,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — T-804 : quitter en plein saut et pendant la révélation vérifié dans le jeu publié, rien de perdu.
 - 2026-12-26 — T-804 : version 560 publiée (corrections H-037 et H-038 de KHALDI).
 - 2026-12-26 — T-804 : vente et amélioration de l'enclos vérifiées dans le jeu publié (560).
+- 2026-12-26 — H-039 terminée : son de lave `318794788` supprimé par Roblox (muet partout) remplacé par `9125410138` (ProSoundEffects), choisi à l'écoute par Loucas parmi trois ; volume 0,7 au Volcan, 0,6 aux Enfers de lave. Place partagée synchronisée par Rojo (89 scripts identiques), version 561 enregistrée. Deux sauts de contrôle faits par Claude : bulles jouées dans les deux zones. Les 158 sons du jeu se chargent. Version pas publiée.
