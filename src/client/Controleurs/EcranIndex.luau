@@ -145,7 +145,7 @@ local function majLignes()
 			case:SetAttribute("Espece", zone.especes[rang])
 		end
 	end
-	-- « Débloqué : 19/80 », chiffres en or
+	-- « Trouvés : 19/80 », chiffres en or
 	local modele = string.gsub(Textes.INDEX_DEBLOQUE, "%%d/%%d", '<font color="#FFC21A">%%d/%%d</font>')
 	cadre.Debloque.Texte.Text = string.format(modele, total, #IndexConfig.ZONES * CASES)
 	majDetail()

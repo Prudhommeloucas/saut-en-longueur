@@ -1,8 +1,8 @@
 -- Écran de vente, style de la maquette « 7 · Vente » de la planche Jackpot (T-502, 2026-12-16, P3 ; d'abord P1,
 -- 2026-12-03). Construit le ScreenGui EcranVente dans StarterGui ; remplace l'écran s'il existe.
 -- À lancer dans Studio par le MCP (execute_luau, mode Edit) : se sert du module Style du client.
--- Fenêtre bleu nuit de 500 × 356 au centre, bandeau rose « VENDRE DES ANIMAUX » et croix ; encadré sombre avec la
--- valeur de ce que « Vendre tout » vendrait et le gros bouton vert « VENDRE TOUT (n) » qui luit ; liste à défiler des
+-- Fenêtre bleu nuit de 500 × 356 au centre, bandeau rose « MARCHÉ AUX ANIMAUX » et croix ; encadré sombre avec la
+-- valeur de ce que « Tout vendre » vendrait et le gros bouton vert « TOUT VENDRE (n) » qui luit ; liste à défiler des
 -- animaux : ceux de l'enclos (TitreEnclos) puis ceux du sac (TitreSac). Cartes clonées par le contrôleur EcranVente
 -- depuis ModeleCarte : teinte de la rareté, vignette en dégradé avec halo et cadenas rond, mutation, nom, revenu ;
 -- prix vert et bouton rose « VENDRE » à droite. Le cadenas est construit ici (ne plus lancer cadenas_cartes.luau).
@@ -49,13 +49,13 @@ local voile = nouveau("Frame", {
 }, gui)
 voile.Active = false
 
-local f = Style.fenetre(gui, TAILLE, "rose", "Vendre des animaux")
+local f = Style.fenetre(gui, TAILLE, "rose", "Marché aux animaux")
 local cadre = f.fenetre
 nouveau("Folder", { Name = "Teinte" }, cadre)
 nouveau("Folder", { Name = "Bord" }, cadre)
 f.titre.Size = UDim2.new(1, -80, 1, -10)
 
--- Encadré : icône, « Valeur de tes animaux », montant vert ; « VENDRE TOUT (n) » à droite
+-- Encadré : icône, « Valeur de tes animaux », montant vert ; « TOUT VENDRE (n) » à droite
 local valeur = nouveau("Frame", {
 	Name = "Valeur",
 	Position = UDim2.fromOffset(14, HAUT),
@@ -96,7 +96,7 @@ local tout, _, libelleTout = Style.bouton("VendreTout", "vert", {
 	Size = UDim2.fromOffset(196, 40),
 	ZIndex = 3,
 }, 17, valeur)
-libelleTout.Text = "VENDRE TOUT (0)"
+libelleTout.Text = "TOUT VENDRE (0)"
 libelleTout.ZIndex = 5
 tout:FindFirstChildOfClass("UICorner").CornerRadius = UDim.new(0, 12)
 tout:FindFirstChildOfClass("UIStroke").Thickness = 3

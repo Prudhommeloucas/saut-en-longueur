@@ -2,10 +2,10 @@
 -- (assets/plans/ecran_vente.luau). S'ouvre en marchant sur l'anneau du stand (tag StandVente) et se ferme en le
 -- quittant, à la croix ou en mode saut. Cartes clonées depuis ModeleCarte, avec la vue du modèle.
 -- Style de la maquette « 7 · Vente » de la planche Jackpot (T-502) : cartes teintées de la rareté comme l'écran
--- Animaux, prix vert et bouton rose, « VENDRE TOUT » vert qui luit et que balaie un reflet ; « SÛR ? » en orange.
+-- Animaux, prix vert et bouton rose, « TOUT VENDRE » vert qui luit et que balaie un reflet ; « SÛR ? » en orange.
 -- Liste : les animaux du sac à dos (contrôleur SacADos, mise à jour à chaque envoi du serveur), du plus cher au moins
 -- cher. Ceux de l'enclos ne se vendent pas (H-028) : ils n'y sont pas, et le titre TitreEnclos du plan reste caché.
--- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente). « Vendre tout (n) » vend tout le sac à
+-- « VENDRE » et le cadenas : comme l'écran Animaux (EcranAnimaux.brancherVente). « Tout vendre (n) » vend tout le sac à
 -- dos, sauf les animaux gardés, après un deuxième clic « SÛR ? » ; la valeur affichée est celle de ce qu'il vendrait.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -32,7 +32,7 @@ local cadre: Frame
 local liste: ScrollingFrame
 local animaux: { EcranAnimaux.Animal } = {}
 local MARGES_VENDRE = { 10, 8, 10, 8 } -- zone de clic autour de « VENDRE » (Interface.auDoigt)
-local aVendre = 0 -- animaux que « Vendre tout » vendrait
+local aVendre = 0 -- animaux que « Tout vendre » vendrait
 
 local function prix(a: EcranAnimaux.Animal): number
 	return a.prix or a.revenu * AnimauxConfig.VENTE

@@ -72,7 +72,7 @@ return {
 	INDEX_INCONNU = "???",
 	INDEX_POURCENT = "(%d%%)",
 	INDEX_PROGRES = "%d/%d",
-	INDEX_DEBLOQUE = "Débloqué : %d/%d",
+	INDEX_DEBLOQUE = "Trouvés : %d/%d",
 	INDEX_RECOMPENSE = "Traînée %s",
 	INDEX_BONUS = "Coffre et +%d %% d'argent et de sueur",
 	INDEX_VERROUILLE = "VERROUILLÉ",
@@ -125,8 +125,8 @@ return {
 	BOUTIQUE_VALEUR_PUISSANCE = "+%s Puissance",
 	BOUTIQUE_VALEUR_SAUTS = "+%s sauts",
 	-- Écran de vente (EcranVente)
-	VENTE_TOUT = "Vendre tout (%d)",
-	VENTE_VALEUR = "VALEUR DU SAC À DOS", -- ce que « Vendre tout » rapporte (sans les animaux gardés)
+	VENTE_TOUT = "Tout vendre (%d)",
+	VENTE_VALEUR = "TON SAC VAUT", -- ce que « Tout vendre » rapporte (sans les animaux gardés)
 	-- Écran du retour (HorsLigne)
 	HORS_LIGNE_ABSENCE = "Tu étais absent %s", -- durée de l'absence
 	HORS_LIGNE_TITRE = "Tes animaux ont rapporté",

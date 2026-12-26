@@ -68,8 +68,8 @@ Fait (T-305, 2026-12-02) : attribution, niveaux, clôture et taille, panneaux. F
 En jeu depuis le 2026-12-09 (P1, T-305, choix de KHALDI pour le cadenas et la confirmation).
 
 - Au **stand de vente** (menu du marchand) ou depuis l'écran des animaux : on n'y vend que le **sac à dos** (D-66, H-028, 2026-12-22). Un animal posé dans l'enclos ne se vend pas : il faut d'abord le retirer. Le marchand ne liste que le sac à dos, l'écran Animaux cache « VENDRE » sur les animaux de l'enclos, et le serveur refuse la demande.
-- Fenêtre de vente : valeur du sac à dos (sans les animaux gardés), bouton « Vendre tout (n) », puis une ligne par animal (vue du modèle, mutation, nom, taille, revenu par seconde, prix, bouton « Vendre »).
+- Fenêtre de vente : valeur du sac à dos (sans les animaux gardés), bouton « Tout vendre (n) », puis une ligne par animal (vue du modèle, mutation, nom, taille, revenu par seconde, prix, bouton « Vendre »).
 - Prix de vente : `Animaux.VENTE` (20) fois le revenu par seconde de l'animal, arrondi à l'unité (au moins 1 $). Calculé par le serveur.
-- **Cadenas** en haut à gauche de la vignette de chaque carte : un clic le ferme (or) ou l'ouvre (gris). Un animal gardé ne se vend pas : son bouton devient « GARDÉ » (gris) et « Vendre tout » le saute. Sauvegardé avec l'animal.
-- **Deuxième clic « SÛR ? »** (2,5 s pour confirmer) avant de vendre un animal rare : secret ou muté ; et toujours avant « Vendre tout ». Les autres se vendent en un clic.
+- **Cadenas** en haut à gauche de la vignette de chaque carte : un clic le ferme (or) ou l'ouvre (gris). Un animal gardé ne se vend pas : son bouton devient « GARDÉ » (gris) et « Tout vendre » le saute. Sauvegardé avec l'animal.
+- **Deuxième clic « SÛR ? »** (2,5 s pour confirmer) avant de vendre un animal rare : secret ou muté ; et toujours avant « Tout vendre ». Les autres se vendent en un clic.
 - Après une vente : son de caisse (`AchatCage`) et « +$… » vert qui monte depuis l'argent du HUD. La carte reçoit un tampon « VENDU » puis sort de la liste. L'effet de l'animal qui se défait bloc par bloc dans l'enclos (`EffetsVente`, événement `AnimalVendu`) reste dans le code mais ne sert plus depuis H-028.

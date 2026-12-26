@@ -262,3 +262,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — H-046 : barre de puissance et chances du saut chanceux à la manette (copie, touches simulées) ; place à synchroniser après H-045, vraie manette à essayer.
 - 2026-12-26 — T-804 : mémoire mesurée en copie (pas de fuite, enclos pleins à surveiller sur téléphone), sons cochés.
 - 2026-12-26 — T-804 : manette, étiquette et saut H-045 vérifiés dans la place partagée ; publication retenue, H-045 encore en modification.
+- 2026-12-26 — H-047 terminée : cinq libellés identiques à la référence reformulés (français et anglais), vus dans une copie (vente, Index, puissance), 136 tests réussis. Quatre textes d'écran posés dans la place partagée ; code et traduction pas encore synchronisés, publication en attente (T-804). Anglais pas vu à l'écran, largeurs mesurées.

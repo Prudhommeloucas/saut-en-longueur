@@ -186,7 +186,7 @@ local debloque = nouveau("Frame", {
 texte("Texte", Style.GRIS_TEXTE, 12, {
 	Size = UDim2.fromScale(1, 1),
 	RichText = true,
-	Text = "Débloqué : 0/80",
+	Text = "Trouvés : 0/80",
 }, debloque).UIStroke.Enabled =
 	false
 

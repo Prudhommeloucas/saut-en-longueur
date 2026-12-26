@@ -3,7 +3,7 @@
 -- l'écran s'il existe. À lancer dans Studio par le MCP (execute_luau, mode Edit) : se sert du module Style du client.
 -- Fenêtre de 330 en bas à gauche, juste au-dessus des valeurs du HUD, bandeau rose « PUISSANCE DE SAUT » et croix ;
 -- valeur choisie en rose et maximum en blanc, bouton vert « MAX » ; barre épaisse au dégradé rouge → jaune → vert
--- avec son reflet et un curseur blanc lumineux ; encadré « Atterrissage dans : » et pastille de la sous-zone.
+-- avec son reflet et un curseur blanc lumineux ; encadré « Au sol dans : » et pastille de la sous-zone.
 -- S'ouvre par le bouton Regler du HUD. Contrôleur PanneauPuissance.
 local StarterGui = game:GetService("StarterGui")
 local StarterPlayer = game:GetService("StarterPlayer")
@@ -115,7 +115,7 @@ local lueur = nouveau("Frame", {
 coins(lueur, 13)
 nouveau("UIStroke", { Color = BLANC, Thickness = 5, Transparency = 0.55 }, lueur)
 
--- Encadré : « Atterrissage dans : » et pastille de la sous-zone
+-- Encadré : « Au sol dans : » et pastille de la sous-zone
 y += 30 + 14
 local arrivee = nouveau("Frame", {
 	Name = "Arrivee",
@@ -147,7 +147,7 @@ texte("Texte", Style.GRIS_TEXTE, 12, {
 	Size = UDim2.fromOffset(0, 22),
 	AutomaticSize = Enum.AutomaticSize.X,
 	FontFace = Style.POLICE_TEXTE,
-	Text = "Atterrissage dans :",
+	Text = "Au sol dans :",
 	ZIndex = 4,
 }, contenu).UIStroke.Enabled =
 	false
