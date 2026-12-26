@@ -150,3 +150,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-044 Flexion et décollage du saut refaits : nouvelle animation et effets plus travaillés (2026-12-26, P1 ; Pas essayé : vrai téléphone, vue d'un second joueur.)
 - [x] H-045 Animation du personnage en vol, au passage des anneaux et à l'atterrissage (2026-12-26, P1 ; Pas essayé : vrai téléphone, vue d'un second joueur)
 - [x] H-046 Manette : barre de puissance et panneau des chances du saut chanceux (2026-12-26, P2 ; touches simulees seulement, place partagee a synchroniser apres H-045)
+- [ ] H-047 Cinq libellés identiques à la référence reformulés (assignée : P2 par P2, 2026-12-26)
