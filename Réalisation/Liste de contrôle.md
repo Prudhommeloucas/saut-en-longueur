@@ -72,7 +72,7 @@ Avec le mode test des achats de Roblox, sans dépenser de vrais Robux. Déroulé
 
 ## 8. Sons
 
-- [ ] Musique, ambiance de chaque zone, sons du saut, de la capture et de la révélation audibles dans le jeu publié : tous les sons appartiennent au groupe OGC Studio ([[Sons et musique]], [[Registre des sons]]). (2026-12-26, P2, jeu publié, version 560) : Loucas entend tous les sons ; derniers sauts gardés tous en zone 20. Lave du Volcan et des Enfers de lave muette (`318794788` supprimé par Roblox), remplacée par `9125410138` (H-039), publiée en version 561. Dans Studio, les 158 sons du jeu se chargent. Lave dite entendue par Loucas (2026-12-26), à confirmer : aucune partie de son compte habituel enregistrée depuis la publication de la 561. Restent à écouter dans le jeu publié : la lave et les ambiances des autres zones.
+- [ ] Musique, ambiance de chaque zone, sons du saut, de la capture et de la révélation audibles dans le jeu publié : tous les sons appartiennent au groupe OGC Studio ([[Sons et musique]], [[Registre des sons]]). (2026-12-26, P2, jeu publié, version 560) : Loucas entend tous les sons ; derniers sauts gardés tous en zone 20. Lave du Volcan et des Enfers de lave muette (`318794788` supprimé par Roblox), remplacée par `9125410138` (H-039), publiée en version 561. Dans Studio, les 158 sons du jeu se chargent. Lave écoutée et confirmée par Loucas (2026-12-26, P2). Restent à écouter dans le jeu publié : les ambiances des autres zones.
 - [x] Réglages : couper la musique et les sons marche, et le choix est gardé. (2026-12-23, P2) : essai de Loucas sur téléphone, version 543, rien à signaler.
 
 ## 9. Mesures ([[Lancement]])
