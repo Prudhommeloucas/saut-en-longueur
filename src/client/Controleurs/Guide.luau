@@ -7,6 +7,7 @@
 --   - Chevrons jaunes animés des pieds du joueur jusqu'à la cible (bande à plat au sol), et grosse flèche qui rebondit au-dessus
 --     d'elle (BillboardGui). Rien pendant un saut.
 local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -36,6 +37,9 @@ local ecran: ScreenGui
 local bulle: Frame
 local texte: TextLabel
 local icone: ImageLabel
+local pastille: Frame -- fond doré du numéro d'étape
+local compteur: TextLabel -- « 3/9 » : étape en cours
+local tactile = false -- téléphone : bulle plus petite, collée en haut
 local trait: UIStroke -- liseré
 local habitActuel: string? = nil
 local hautActuel = Config.BULLE_HAUT
@@ -126,8 +130,18 @@ end
 
 ---------------------------------------------------------------- Construction
 
+-- Place de la bulle sans bandeau affiché : sur téléphone, dans la bande du haut de Roblox (l'écran commence dessous)
+local function hautBulle(): number
+	if tactile then
+		return Config.BULLE_HAUT_TACTILE - GuiService:GetGuiInset().Y
+	end
+	return Config.BULLE_HAUT
+end
+
 -- Bulle au style des écrans (Style, D-57) : fond en dégradé, contour sombre, liseré, reflet, icône et texte épais
 local function construireBulle()
+	tactile = Interface.tactile()
+	hautActuel = hautBulle()
 	ecran = Style.nouveau("ScreenGui", {
 		Name = "Guide",
 		ResetOnSpawn = false,
@@ -138,7 +152,7 @@ local function construireBulle()
 	bulle = Style.nouveau("Frame", {
 		Name = "Bulle",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, Config.BULLE_HAUT),
+		Position = UDim2.new(0.5, 0, 0, hautActuel),
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Visible = false,
 	}, ecran)
@@ -157,7 +171,7 @@ local function construireBulle()
 	trait = Style.nouveau("UIStroke", { Color = Style.OR, Thickness = 2 }, lisere)
 	Style.reflet(bulle, 0.35, 0.45)
 	local echelle = Style.nouveau("UIScale", { Name = "Echelle" }, bulle)
-	Interface.suivreEchelle(echelle)
+	Interface.suivreEchelle(echelle, if tactile then Config.BULLE_FACTEUR_TACTILE else 1)
 
 	local contenu = Style.nouveau("Frame", {
 		Name = "Contenu",
@@ -169,7 +183,7 @@ local function construireBulle()
 		PaddingTop = UDim.new(0, 6),
 		PaddingBottom = UDim.new(0, 6),
 		PaddingLeft = UDim.new(0, 10),
-		PaddingRight = UDim.new(0, 20),
+		PaddingRight = UDim.new(0, 12),
 	}, contenu)
 	Style.nouveau("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
@@ -190,6 +204,24 @@ local function construireBulle()
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Size = UDim2.fromOffset(0, Config.ICONE_TAILLE),
 	}, contenu)
+	pastille = Style.nouveau("Frame", {
+		Name = "Etape",
+		LayoutOrder = 3,
+		Size = UDim2.fromOffset(44, 26),
+		BackgroundColor3 = Style.OR,
+		ZIndex = 3,
+	}, contenu)
+	Style.coins(pastille, 13)
+	compteur = Style.nouveau("TextLabel", {
+		Name = "Numero",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		FontFace = Style.POLICE_TEXTE,
+		TextSize = 16,
+		TextColor3 = Style.ENCRE,
+		Text = "",
+		ZIndex = 4,
+	}, pastille)
 end
 
 local function construireFleches()
@@ -253,7 +285,8 @@ end
 
 ---------------------------------------------------------------- Affichage
 
-local function montrerTexte(t: string, habit: string, image: string?)
+-- etape : numéro montré à droite (consigne seulement)
+local function montrerTexte(t: string, habit: string, image: string?, etape: number?)
 	local nouveau = not bulle.Visible or texte.Text ~= t
 	texte.Text = t
 	if habit ~= habitActuel then
@@ -263,6 +296,8 @@ local function montrerTexte(t: string, habit: string, image: string?)
 	end
 	icone.Image = image or ""
 	icone.Visible = image ~= nil
+	compteur.Text = if etape then `{etape}/{#Config.ETAPES}` else ""
+	pastille.Visible = etape ~= nil
 	bulle.Visible = true
 	if nouveau then
 		Interface.rebond(bulle, 1.1)
@@ -289,7 +324,7 @@ end
 -- Haut de la bulle : sous le bandeau d'AnnonceCapture et sous les bandeaux de Notifications quand ils sont affichés,
 -- sinon à sa place ; elle y glisse
 local function placerBulle(dt: number)
-	local haut = Config.BULLE_HAUT
+	local haut = hautBulle()
 	local bas =
 		math.max(basDesBandeaux("AnnonceCapture", nil, "Bandeau"), basDesBandeaux("Notifications", "Liste", "Notif"))
 	if bas > 0 then
@@ -416,7 +451,7 @@ local function image(dt: number)
 	end
 	local t = consigne(etape :: number)
 	if t ~= "" and not Interface.menuOuvert() then
-		montrerTexte(t, "consigne", e.icone)
+		montrerTexte(t, "consigne", e.icone, etape :: number)
 	else
 		bulle.Visible = false
 	end

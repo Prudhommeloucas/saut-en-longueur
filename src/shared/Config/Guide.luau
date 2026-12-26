@@ -53,9 +53,15 @@ Guide.FLECHE_TAILLE = 3 -- studs (largeur de la pointe)
 Guide.FLECHE_REBOND = 1 -- studs d'amplitude
 Guide.FLECHE_PERIODE = 1.1 -- s par rebond
 
--- Bulle (en haut au centre, sous les boutons du haut), au style des écrans (Style, D-57) : bleu nuit pour une consigne,
--- vert pour une étape finie, or pour un rappel
+-- Consigne des anneaux pendant le vol (contrôleur Saut, H-042) : aux sauts faits jusqu'à cette étape comprise
+Guide.ANNEAUX_JUSQUA = 4
+
+-- Bulle (en haut au centre), au style des écrans (Style, D-57) : bleu nuit pour une consigne, vert pour une étape finie,
+-- or pour un rappel. Sur téléphone, plus petite et tout en haut, dans la bande de Roblox (vide au
+-- centre), pour laisser voir le jeu (H-042).
 Guide.BULLE_HAUT = 70 -- px depuis le haut de l'écran
+Guide.BULLE_HAUT_TACTILE = 8 -- px depuis le vrai haut de l'écran
+Guide.BULLE_FACTEUR_TACTILE = 0.8 -- × l'échelle des écrans
 Guide.BULLE_ECART_ANNONCE = 8 -- px sous le bandeau d'AnnonceCapture ou les bandeaux de Notifications : la bulle descend tant qu'ils sont affichés
 Guide.BULLE_GLISSE = 12 -- vitesse à laquelle la bulle descend ou remonte (plus grand : plus vite)
 Guide.ICONE_TAILLE = 40 -- px
