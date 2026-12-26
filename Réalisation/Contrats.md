@@ -93,12 +93,12 @@ Construits à T-402. Un dossier par rareté, nommé comme l'attribut `Rarete` (`
 
 ## Effets des mutations et des tailles (`Assets.Effets.Mutations`, `Assets.Effets.Tailles`)
 
-Construits à T-403 par `assets/plans/effets_mutations.luau`. Les noms des effets commencent par `Mut` ou `Taille` pour ne pas se mélanger à ceux de la rareté : un animal peut porter les trois.
+Mutations : `assets/plans/vfx_mutations.luau` (H-043, 2026-12-26). Tailles : `assets/plans/effets_tailles.luau` (T-403). Les noms des effets commencent par `Mut` ou `Taille` pour ne pas se mélanger à ceux de la rareté : un animal peut porter les trois.
 
 - **Mutation** : un dossier par mutation, nommé comme l'attribut `Mutation` (`Dore`, `Cristal`, `Emeraude`, `Flamme`, `Foudre`, `Diamant`, `Galaxie`).
-  1. Matière : pour chaque Part de l'animal **sauf les yeux et les reflets** (noms qui commencent par `Oeil` ou `Reflet`) : `Color = Color:Lerp(Couleur, Melange)`, `Material = Enum.Material[Materiau]` (les Parts en `Neon` le restent), `Reflectance` et `Transparency` = attributs `Reflectance` et `Transparence` du dossier.
-  2. Cloner chaque enfant direct du dossier (sauf `Parties`) dans la Part `Corps`, sans rien déplacer (`MutCentre` au centre du corps).
-  3. S'il y a un sous-dossier `Parties` : cloner ses enfants dans **chaque** Part d'au moins 1 stud³ (yeux et reflets exclus), pour que la tête brille comme le corps.
+  1. Couleurs, attributs `Color3` du dossier : `Bas`, `Corps`, `Haut` (dégradé du bas vers le haut, sur la couleur la plus fréquente de l'animal et ses nuances), `Crin` (parties sombres : crinière, rayures, sabots), `Accent` (le reste) ; `Couleur` sert aux écrans et à la révélation. Yeux et reflets (`Oeil…`, `Reflet…`) jamais repeints ; la matière et les studs ne changent pas.
+  2. Effets : les émetteurs du dossier se clonent dans `Corps`. Ils sont réglés pour un animal de `Config/Effets.MUTATION_HAUTEUR` studs de haut (14) : le modèle est mis à cette hauteur le temps de les poser, puis `ScaleTo` les agrandit avec lui.
+  3. `MutRuban` (Beam, Doré et Galaxie) : modèle du ruban qui tourne autour de l'animal. Le code en fait quatre copies entre les Attachments `MutPoint1` à `MutPoint4` ; attributs `Cote`, `Longueur`, `Hauteur`, `Pente`.
 - **Taille** : l'échelle suit le tableau de [[Animaux]] (`Model:ScaleTo`). Les dossiers `Geant`, `Colossal`, `Titan` (rien pour `Normale`, `Grand`, `Enorme`) : cloner chaque enfant dans `Corps`, placer `TailleSol` avant `ScaleTo` : `TailleSol.Position = corps.PivotOffset.Position + Vector3.new(0, 0.2, 0)`. `TailleSol.Ombre` tourne en permanence ; `Poussiere` et `Onde` ont `Rate = 0` et un attribut `Nombre` : le code fait `:Emit(Nombre)` quand l'animal retombe d'un bond (T-408).
 - Ordre : rareté, mutation, taille, puis `ScaleTo` en dernier. Le module `Util/HabillageAnimal` (T-404) fait tout cela : `HabillageAnimal.creer(espece, mutation, taille)` rend le clone habillé, à l'échelle de sa zone × sa taille.
 

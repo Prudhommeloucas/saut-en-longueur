@@ -75,6 +75,76 @@ function HabillageAnimal.echelle(modele: Model, tailleId: string?): number
 	return AnimauxConfig.echelle(if type(zone) == "number" then zone else 1) * HabillageAnimal.taille(tailleId).echelle
 end
 
+-- Couleurs d'une mutation (H-043). La couleur la plus fréquente de l'animal et ses nuances forment le corps, peint en
+-- dégradé du bas vers le haut ; les parties sombres (crin, rayures, sabots) et le reste prennent des couleurs franches.
+local function peindre(modele: Model, dossier: Instance)
+	local bas, milieu, haut = dossier:GetAttribute("Bas"), dossier:GetAttribute("Corps"), dossier:GetAttribute("Haut")
+	local crin, accent = dossier:GetAttribute("Crin"), dossier:GetAttribute("Accent")
+	local pieces: { BasePart } = {}
+	local compte: { [string]: number } = {}
+	local base: Color3? = nil
+	for _, p in modele:GetDescendants() do
+		if p:IsA("BasePart") and not estOeil(p) then
+			table.insert(pieces, p)
+			local c = p.Color:ToHex()
+			compte[c] = (compte[c] or 0) + 1
+			if not base or compte[c] > compte[base:ToHex()] then
+				base = p.Color
+			end
+		end
+	end
+	if not (base and milieu) then
+		return
+	end
+	local teinte, saturation = base:ToHSV()
+	local cadre, dimensions = modele:GetBoundingBox()
+	for _, p in pieces do
+		local h, s, v = p.Color:ToHSV()
+		local ecart = math.abs(h - teinte)
+		local memeTeinte = math.min(ecart, 1 - ecart) < 0.04 or math.max(s, saturation) < 0.15
+		if p.Color == base or (memeTeinte and math.abs(s - saturation) < 0.2 and v > 0.25) then
+			local t = math.clamp((p.Position.Y - cadre.Y) / dimensions.Y + 0.55, 0, 1)
+			p.Color = if t < 0.5 then bas:Lerp(milieu, t * 2) else milieu:Lerp(haut, t * 2 - 1)
+		else
+			p.Color = if v < 0.25 then crin else accent
+		end
+	end
+end
+
+-- Ruban de lumière autour de l'animal : quatre Beam en quart d'ellipse, copies du modèle MutRuban
+local function tracerRuban(modele: Model, corps: BasePart, ruban: Beam)
+	local cadre, dimensions = modele:GetBoundingBox()
+	local cote = dimensions.X / 2 + (ruban:GetAttribute("Cote") :: number)
+	local long = dimensions.Z * (ruban:GetAttribute("Longueur") :: number)
+	local hauteur = corps.Position.Y - cadre.Y + (ruban:GetAttribute("Hauteur") :: number)
+	local pente = ruban:GetAttribute("Pente") :: number
+	local points: { Attachment } = {}
+	local courbes: { number } = {}
+	for i = 1, 4 do
+		local a = i * math.pi / 2
+		local tangente = Vector3.new(-math.sin(a) * cote, math.cos(a) * pente, math.cos(a) * long)
+		local x = cadre:VectorToWorldSpace(tangente.Unit)
+		local z = x:Cross(Vector3.yAxis).Unit
+		local point = Instance.new("Attachment")
+		point.Name = "MutPoint" .. i
+		point.Parent = corps
+		point.WorldCFrame = CFrame.fromMatrix(
+			cadre * Vector3.new(math.cos(a) * cote, hauteur + math.sin(a) * pente, math.sin(a) * long),
+			x,
+			z:Cross(x)
+		)
+		points[i] = point
+		courbes[i] = tangente.Magnitude * 0.5523 -- quart d'ellipse en courbe de Bézier
+	end
+	for i = 1, 4 do
+		local suivant = i % 4 + 1
+		local arc = ruban:Clone()
+		arc.Attachment0, arc.Attachment1 = points[i], points[suivant]
+		arc.CurveSize0, arc.CurveSize1 = courbes[i], courbes[suivant]
+		arc.Parent = corps
+	end
+end
+
 -- Clone l'espèce et l'habille ; nil si l'espèce n'existe pas. Le modèle rendu n'a pas de parent et garde ses
 -- Parts ancrées, sans collision, à l'échelle finale.
 function HabillageAnimal.creer(espece: string, mutationId: string?, tailleId: string?): Model?
@@ -100,57 +170,18 @@ function HabillageAnimal.creer(espece: string, mutationId: string?, tailleId: st
 		end
 	end
 
-	-- Mutation : matière de toutes les Parts sauf les yeux, puis ses effets
+	-- Mutation : couleurs, puis effets, réglés pour un animal de MUTATION_HAUTEUR studs de haut
 	local dossierMut = mutationId and effets.Mutations:FindFirstChild(mutationId)
 	if dossierMut then
-		local couleur = dossierMut:GetAttribute("Couleur")
-		local melange = dossierMut:GetAttribute("Melange") or 0
-		local materiau = dossierMut:GetAttribute("Materiau")
-		local parties = dossierMut:FindFirstChild("Parties")
-		local porteurs: { BasePart } = {}
-		for _, p in modele:GetDescendants() do
-			if p:IsA("BasePart") and not estOeil(p) then
-				if typeof(couleur) == "Color3" then
-					p.Color = p.Color:Lerp(couleur, melange)
-				end
-				if type(materiau) == "string" and p.Material ~= Enum.Material.Neon then
-					p.Material = (Enum.Material :: any)[materiau]
-				end
-				p.Reflectance = dossierMut:GetAttribute("Reflectance") or p.Reflectance
-				p.Transparency = dossierMut:GetAttribute("Transparence") or p.Transparency
-				-- Pas sur les blocs d'arrondi (_X, _Z, _R, D-44) : ils doublent le bloc qui porte le nom
-				if
-					parties
-					and p ~= corps
-					and not string.match(p.Name, "_[XZR]$")
-					and p.Size.X * p.Size.Y * p.Size.Z >= 1
-				then
-					table.insert(porteurs, p)
-				end
-			end
+		peindre(modele, dossierMut)
+		local echelle = modele:GetScale()
+		modele:ScaleTo(echelle * EffetsConfig.MUTATION_HAUTEUR / modele:GetExtentsSize().Y)
+		clonerEnfants(dossierMut, corps, "MutRuban")
+		local ruban = dossierMut:FindFirstChild("MutRuban")
+		if ruban then
+			tracerRuban(modele, corps, ruban :: Beam)
 		end
-		-- Les particules des pièces ne vont que sur les plus grandes (H-023 : un émetteur par pièce en mettait
-		-- jusqu'à 60 par animal) ; leur débit grandit pour garder le même total, plafonné
-		if parties and #porteurs > 0 then
-			table.sort(porteurs, function(a, b)
-				return a.Size.X * a.Size.Y * a.Size.Z > b.Size.X * b.Size.Y * b.Size.Z
-			end)
-			local n = math.min(#porteurs, EffetsConfig.MUTATION_PIECES_MAX)
-			local facteur = math.min(#porteurs, EffetsConfig.MUTATION_DEBIT_MAX) / n
-			for i = 1, n do
-				for _, enfant in parties:GetChildren() do
-					local copie = enfant:Clone()
-					if copie:IsA("ParticleEmitter") then
-						copie.Rate *= facteur
-					end
-					copie.Parent = porteurs[i]
-				end
-			end
-		end
-		clonerEnfants(dossierMut, corps, "Parties")
-		if parties then
-			clonerEnfants(parties, corps)
-		end
+		modele:ScaleTo(echelle)
 	end
 
 	-- Taille

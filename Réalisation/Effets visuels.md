@@ -22,23 +22,19 @@ Piège de vérification : Studio n'anime les particules que dans le champ de sa 
 
 ## Mutations (sur l'animal, en permanence)
 
-Construits à T-403 (2026-12-02, P2) dans `ReplicatedStorage.Assets.Effets.Mutations`, par `assets/plans/effets_mutations.luau`. Chaque mutation change la matière de tout l'animal (sauf les yeux) et ajoute ses particules. Elle se cumule avec la rareté.
+Refaits à H-043 (2026-12-26, P1) dans `ReplicatedStorage.Assets.Effets.Mutations`, par `assets/plans/vfx_mutations.luau`. Chaque mutation repeint l'animal (corps en dégradé, crinière, rayures et sabots en couleurs franches, studs gardés) et ajoute des effets 2D animés : des planches de 16 images (`assets/images/mutations/vfx/`). Elle se cumule avec la rareté.
 
-| Mutation | Effet |
-| --- | --- |
-| Doré | Corps or (`Foil`), traits clairs qui glissent comme un reflet, étoiles dorées qui scintillent |
-| Cristal | Corps de verre bleu glace un peu transparent, éclats qui scintillent, poudre de cristal qui tombe, lueur froide |
-| Émeraude | Corps de pierre verte translucide, éclats verts, petits cubes d'émeraude qui montent en tournant, lueur verte |
-| Flamme | Corps rouge orangé, flammes et cubes de feu qui sortent du dos, braises qui tombent, lumière orange |
-| Foudre | Corps bleu électrique, éclats bleus très brefs partout sur le corps, petits carrés qui sautent, flash bleu qui fait clignoter l'animal |
-| Diamant | Corps blanc brillant, reflets aux couleurs de l'arc-en-ciel, grandes étoiles d'éclat, poudre colorée dans tous les sens |
-| Galaxie | Corps bleu nuit piqué de minuscules étoiles qui s'allument, poussière d'étoiles qui part dans tous les sens, nébuleuse violette et rose autour |
+| Mutation | Couleurs | Effet |
+| --- | --- | --- |
+| Doré | or, détails bruns | pièces qui tournent, scintillements, ruban d'or |
+| Cristal | turquoise, détails bleu glace | aiguilles de glace qui tournent, brume froide, scintillements |
+| Émeraude | vert, détails vert foncé | émeraudes taillées qui tournent, éclats verts |
+| Flamme | rouge et jaune | flammes sur le dos, braises |
+| Foudre | bleu et jaune | éclairs brefs sur le corps, étincelles jaunes |
+| Diamant | bleu clair, détails bleu vif | diamants taillés qui tournent, éclats blancs |
+| Galaxie | violet, rose et cyan | volutes de nébuleuse, étoiles, anneau de lumière |
 
-Allègement (H-023, 2026-12-22, P3) : les particules « des pièces » (dossier `Parties`) ne vont plus sur chaque pièce de l'animal (jusqu'à 60 émetteurs) mais sur ses 8 plus grandes, avec un débit multiplié pour garder le même total, plafonné à 16 fois celui d'une pièce (`Config/Effets`, `MUTATION_PIECES_MAX` et `MUTATION_DEBIT_MAX`, lus par `HabillageAnimal`). Les animaux habillés n'ont plus ni requête ni contact (`CanQuery`, `CanTouch`) : aucun code ne les vise.
-
-Émeraude et Diamant sont proposées par Loucas (`Idées/Loucas - Mutations Émeraude et Diamant.md`) : effets prêts, chances et valeurs à décider en équipe. Foudre n'a plus de traits blancs (jugés laids par Loucas).
-
-Réglé en plein jour : la texture de feu de Roblox est pâle au soleil, d'où les cubes de feu peu lumineux qui la doublent.
+Écartés par KHALDI : textures à motif (découpées par bloc, elles deviennent du bruit), particules plates immobiles, objets 3D (peur du lag). Pas de blanc pur sur l'animal : le Bloom du jeu le fait baver. Émetteurs sur la seule Part `Corps`, deux ou trois par animal (avant H-043 : jusqu'à huit pièces, `MUTATION_PIECES_MAX`, retiré). Les animaux habillés n'ont ni requête ni contact (`CanQuery`, `CanTouch`, H-023).
 
 ## Tailles
 
