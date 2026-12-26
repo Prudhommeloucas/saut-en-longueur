@@ -246,3 +246,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — T-804 : lave confirmée par Loucas ; lune installé, tests du serveur de KHALDI : 136 réussis, 0 raté.
 - 2026-12-26 — T-804 : 20 ambiances vérifiées dans Studio, toutes jouent ; quatre presque muettes (Forêt, Savane, Jungle, Forêt enchantée) et quatre très faibles, rien changé, à décider.
 - 2026-12-26 — H-040 terminée : volume des huit ambiances trop faibles monté au niveau de la Banquise (Plaine, Forêt, Savane, Jungle, Marais, Montagne, Nuages, Forêt enchantée). Place partagée synchronisée par Rojo, contrôlée en partie sans erreur de script. Écoutée et validée par Loucas (visite des huit zones), version 563 publiée.
+- 2026-12-26 — H-041 et H-042 : chute à l’atterrissage et guide des débutants corrigés, place partagée synchronisée par Rojo, version 564 publiée ; à confirmer sur téléphone avant de clore.
