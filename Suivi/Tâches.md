@@ -142,4 +142,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-036 Flèches du guide des débutants : les chevrons au sol pointent vers la cible (2026-12-23, P2 ; publiée en version 554)
 - [x] H-037 Tests automatiques du serveur : sauvegarde, mémoire, achats, enclos, et correction des défauts trouvés (2026-12-26, P1 ; pas essayés dans Studio : cadeau, départ en plein saut)
 - [x] H-038 Robux dépensés : ignorer les achats de test des passes (2026-12-26, P1 ; vrai achat de test à faire par H-003)
-- [x] H-039 Son de lave du Volcan et des Enfers de lave remplacé, refusé par Roblox (2026-12-26, P2 ; place partagée en version 561, pas publiée)
+- [x] H-039 Son de lave du Volcan et des Enfers de lave remplacé, refusé par Roblox (2026-12-26, P2 ; publiée en version 561)
