@@ -23,6 +23,7 @@ local GuiService = game:GetService("GuiService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
+local GuideConfig = require(Config:WaitForChild("Guide"))
 local SautConfig = require(Config:WaitForChild("Saut"))
 local CameraConfig = require(Config:WaitForChild("Camera"))
 local Index = require(Config:WaitForChild("Index"))
@@ -226,6 +227,13 @@ local function infoZone(zone: number): (string, Color3)
 	return tostring(zone), OR
 end
 
+-- Chute et pantin interdits du décollage au retour au spawn (H-041) : posé debout mais encore en rotation, le joueur
+-- tombait par terre à l'atterrissage
+local function chutes(hum: Humanoid, permises: boolean)
+	hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, permises)
+	hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, permises)
+end
+
 -- Remet tout comme avant le mode saut (aussi à la mort ou au changement de personnage)
 local function reinitialiser()
 	RunService:UnbindFromRenderStep("Saut")
@@ -245,6 +253,9 @@ local function reinitialiser()
 		if hrp then
 			hrp.Anchored = false
 		end
+	end
+	if hum then
+		chutes(hum, true)
 	end
 	local cam = workspace.CurrentCamera
 	cam.CameraType = Enum.CameraType.Custom
@@ -268,6 +279,7 @@ local function terminer()
 	if char and hum and hrp and retour then
 		local p = retour + HAUT * (hum.HipHeight + hrp.Size.Y / 2)
 		hrp.AssemblyLinearVelocity = Vector3.zero
+		hrp.AssemblyAngularVelocity = Vector3.zero
 		char:PivotTo(CFrame.lookAt(p, p + AVANT))
 	end
 	reinitialiser()
@@ -280,6 +292,7 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	local cam = workspace.CurrentCamera
 	hrp.CFrame = CFrame.lookAt(fin, fin + AVANT)
 	hrp.AssemblyLinearVelocity = Vector3.zero
+	hrp.AssemblyAngularVelocity = Vector3.zero -- la vrille du vol continuait après l'arrêt (H-041)
 	hum:ChangeState(Enum.HumanoidStateType.Landed)
 	-- Réception amortie posée par le code (PoseCharge) : genoux pliés à l'impact, puis le joueur se relève ; ensuite,
 	-- ses animations par défaut reprennent. (L'ancienne animation de réception faisait un petit saut.)
@@ -432,6 +445,7 @@ local function voler(
 	Cinema.couleurs(0.3, 0.12, 0, 0.3)
 	Cinema.courants(true)
 	hrp.Anchored = false -- état Physics : les touches ne déplacent plus le joueur
+	chutes(hum, false)
 	hum:ChangeState(Enum.HumanoidStateType.Physics)
 
 	local depart = hrp.Position
@@ -572,9 +586,16 @@ local function voler(
 	local chasse = CameraConfig.SAUT_CHASSE
 	local suivi = CameraConfig.SAUT_CHASSE_SUIVI
 	Cinema.compteur(Nombres.distance(0))
+	-- Premiers sauts (guide, H-042) : la consigne dit à quoi servent les anneaux et reste jusqu'au premier traversé
+	local etapeGuide = player:GetAttribute("EtapeGuide")
+	local debutant = type(etapeGuide) == "number" and etapeGuide <= GuideConfig.ANNEAUX_JUSQUA
 	if #anneaux > 0 then
 		local tactile = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
-		Cinema.consigne(if tactile then SautConfig.TEXTE_VISER_TACTILE else SautConfig.TEXTE_VISER)
+		if debutant then
+			Cinema.consigne(if tactile then Textes.GUIDE_ANNEAUX_TACTILE else Textes.GUIDE_ANNEAUX)
+		else
+			Cinema.consigne(if tactile then SautConfig.TEXTE_VISER_TACTILE else SautConfig.TEXTE_VISER)
+		end
 	end
 	UserInputService.MouseIconEnabled = false -- le viseur le remplace
 
@@ -659,7 +680,7 @@ local function voler(
 					else
 						rater(an)
 					end
-					if not consigneOtee then
+					if not consigneOtee and (not debutant or pris > 0) then
 						consigneOtee = true
 						Cinema.consigne(nil)
 					end
@@ -685,7 +706,7 @@ local function voler(
 		local vitesse = 1 + k * math.cos(2 * math.pi * u) -- vitesse relative du trajet (1 - k au sommet)
 		Cinema.vent(0.15 + 0.45 * vitesse / (1 + k) + 0.3 * boostF, 0.75 + 0.4 * vitesse + 0.3 * boostF)
 		Cinema.lignes(math.max(math.clamp((vitesse - 0.6) / (k + 0.4), 0, 1), boostF))
-		if not consigneOtee and t > 2 then
+		if not consigneOtee and not debutant and t > 2 then
 			consigneOtee = true
 			Cinema.consigne(nil)
 		end
@@ -717,6 +738,9 @@ local function voler(
 			return
 		end
 	until os.clock() - debut >= arc.t0 + arc.T
+	if not consigneOtee then
+		Cinema.consigne(nil)
+	end
 	Cinema.viseur(nil)
 	UserInputService.MouseIconEnabled = true
 	atterrir(char, hum, hrp, arriveeCourante, dCourante, arriveeCourante + hanches)
