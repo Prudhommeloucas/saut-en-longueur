@@ -251,4 +251,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — T-804 : icône, quatre miniatures (couloir, arc, avant/après, mystère) et descriptions FR et EN refaites d'après trois jeux du genre ; pas encore envoyées sur Roblox.
 - 2026-12-26 — T-804 : nouvelle icône, quatre miniatures et descriptions FR et EN en ligne sur le Creator Hub, images validées par Roblox.
 - 2026-12-26 — T-804 : trois anciennes miniatures retirées du Creator Hub, restent les quatre nouvelles.
-- 2026-12-26 — T-804 : quatre miniatures activées sur la page d'accueil Roblox ; statuts à relire quand le tableau du Creator Hub se chargera.
+- 2026-12-26 — T-804 : quatre miniatures activées sur la page d'accueil Roblox ; statut relu, les quatre sont actives.
