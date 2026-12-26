@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-10
 tache: T-701
 ---
@@ -22,3 +22,4 @@ C'est le dernier morceau de T-701 ; le service livre le passe dès la fin de l'a
 
 
 - P2 (Loucas), 2026-12-17 : le passe garde le nom de la boutique, **Argent × 2** (D-61) ; `Config/Passes` suivra au prochain envoi de code de P2.
+- P2, 2026-12-26 : boutons branchés par H-003, demande close.

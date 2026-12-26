@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P1
-etat: ouverte
+etat: fait
 date: 2026-12-14
 tache: T-702
 ---
@@ -24,3 +24,4 @@ T-702 a fait toute la partie serveur, l'offre « × 10 CHANCE » pendant la jaug
 
 ## Réponse
 
+2026-12-26, P2 : boutons et CADEAU ! branchés par H-003, demande close.

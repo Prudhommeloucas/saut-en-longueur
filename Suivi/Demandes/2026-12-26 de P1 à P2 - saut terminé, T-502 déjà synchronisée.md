@@ -1,7 +1,7 @@
 ---
 de: P1
 pour: P2
-etat: ouverte
+etat: fait
 date: 2026-12-26
 tache: H-044
 ---
@@ -22,3 +22,4 @@ Ta note de T-502 dit que tu attendais H-044 pour synchroniser la place.
 
 ## Réponse
 
+2026-12-26, P2 : vu, merci. T-502 est close et la version 575, avec H-044, est publiée.
