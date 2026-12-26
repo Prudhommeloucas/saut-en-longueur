@@ -146,7 +146,7 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-040 Volume des huit ambiances de zone trop faibles (2026-12-26, P2 ; Version 563 publiée, écoutée et validée par Loucas.)
 - [x] H-041 Chute du joueur à l'atterrissage (2026-12-26, P2 ; confirmé par Loucas sur téléphone, version 564)
 - [x] H-042 Guide des débutants refait pour le téléphone : bulle, textes, anneaux (2026-12-26, P2 ; confirmé par Loucas sur téléphone, version 564)
-- [ ] H-043 Textures travaillées pour les sept mutations des animaux (assignée : P1 par P1, 2026-12-26)
+- [x] H-043 Textures travaillées pour les sept mutations des animaux (2026-12-26, P1 ; Reste : essai sur un vrai telephone avec un enclos plein d'animaux a mutation (reduire les debits dans assets/plans/vfx_mutations.luau si ca saccade). Pas encore publie.)
 - [x] H-044 Flexion et décollage du saut refaits : nouvelle animation et effets plus travaillés (2026-12-26, P1 ; Pas essayé : vrai téléphone, vue d'un second joueur.)
 - [x] H-045 Animation du personnage en vol, au passage des anneaux et à l'atterrissage (2026-12-26, P1 ; Pas essayé : vrai téléphone, vue d'un second joueur)
 - [x] H-046 Manette : barre de puissance et panneau des chances du saut chanceux (2026-12-26, P2 ; touches simulees seulement, place partagee a synchroniser apres H-045)
