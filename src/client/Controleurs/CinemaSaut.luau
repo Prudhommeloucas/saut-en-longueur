@@ -386,9 +386,15 @@ function CinemaSaut.banniere(titre: string, teinte: Color3)
 	tween(banniere, 0.35, { Position = UDim2.fromOffset(422, 300), Rotation = -3 }, Enum.EasingStyle.Back)
 	task.delay(1.3, function()
 		if n == numeroBanniere then
-			tween(banniere, 0.3, { Position = UDim2.fromOffset(1150, 300), Rotation = 4 }, nil, Enum.EasingDirection.In)
+			CinemaSaut.sortirBanniere(0.3)
 		end
 	end)
+end
+
+-- Fait sortir la bannière par la droite ; à l'atterrissage, sans attendre : elle cachait la réception (H-045)
+function CinemaSaut.sortirBanniere(duree: number)
+	numeroBanniere += 1
+	tween(banniere, duree, { Position = UDim2.fromOffset(1150, 300), Rotation = 4 }, nil, Enum.EasingDirection.In)
 end
 
 -- Viseur à cette position de l'écran (pixels, inset compris), teinté du prochain anneau ; nil : le cacher

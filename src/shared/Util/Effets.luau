@@ -76,31 +76,4 @@ function Effets.attacher(nom: string, piece: BasePart): Attachment?
 	return a
 end
 
--- Traînée « nom » (Trail d'Assets.Effets) tendue entre deux attaches de la pièce, écartées de `hauteur`
--- studs à la verticale. Les attaches s'appellent « nom .. 'Haut' » et « nom .. 'Bas' ».
-function Effets.trainee(nom: string, piece: BasePart, hauteur: number, parent: Instance): Trail?
-	local m = modele(nom)
-	if not (m and m:IsA("Trail")) then
-		return nil
-	end
-	for _, ancien in { piece:FindFirstChild(nom .. "Haut"), piece:FindFirstChild(nom .. "Bas") } do
-		ancien:Destroy()
-	end
-	local a0 = Instance.new("Attachment")
-	a0.Name = nom .. "Haut"
-	a0.Position = Vector3.new(0, hauteur / 2, 0)
-	a0.Parent = piece
-	local a1 = Instance.new("Attachment")
-	a1.Name = nom .. "Bas"
-	a1.Position = Vector3.new(0, -hauteur / 2, 0)
-	a1.Parent = piece
-	local t = m:Clone()
-	t.Name = nom
-	t.Enabled = false
-	t.Attachment0 = a0
-	t.Attachment1 = a1
-	t.Parent = parent
-	return t
-end
-
 return Effets

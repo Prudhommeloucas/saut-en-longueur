@@ -317,6 +317,7 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	for _, cote in { Vector3.new(-5, 0, 0), Vector3.new(-3, 0, -5), Vector3.new(-3, 0, 5) } do -- pas devant le joueur
 		Cinema.poussiere(arrivee + cote, 9, 16, sol:Lerp(Color3.new(1, 1, 1), 0.5))
 	end
+	Cinema.sortirBanniere(0.15)
 	Cinema.flash(0.55, 0.35)
 	Cinema.flou(10, 0.3)
 	Cinema.secousse(1)

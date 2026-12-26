@@ -351,10 +351,10 @@ local function poserRubans(char: Model)
 			t.FaceCamera = true
 			t.Lifetime = 0.22
 			t.MinLength = 0.05
-			t.MaxLength = 7 -- moins que la distance de la caméra : devant elle, le filet faisait une large bande
+			t.MaxLength = 4 -- moins que la distance de la caméra : devant elle, le filet faisait une large bande
 			t.LightInfluence = 0
 			t.Color = ColorSequence.new(Color3.new(1, 1, 1))
-			t.Transparency = NumberSequence.new(0.25, 1)
+			t.Transparency = NumberSequence.new(0.55, 1)
 			t.WidthScale = NumberSequence.new(1, 0.1)
 			t.Enabled = false
 			a0.Parent, a1.Parent, t.Parent = main, main, main

@@ -6,7 +6,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local EffetsConfig = require(Config:WaitForChild("Effets"))
 local PersonnageConfig = require(Config:WaitForChild("Personnage"))
-local Effets = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Util"):WaitForChild("Effets"))
 local Donnees = require(script.Parent.Donnees)
 
 local dossierChaussures = ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Chaussures")
@@ -15,8 +14,9 @@ local Personnage = {}
 
 local allumees = {} -- [player] = dernier état connu, pour n'activer les traînées qu'au changement
 
--- Traînée lumineuse derrière une semelle (éteinte par défaut), de `largeur` studs
-local function ajouterTrainee(semelle: BasePart, largeur: number)
+-- Filet derrière une semelle pendant le vol (éteint par défaut), réglé dans Config/Effets
+local function ajouterTrainee(semelle: BasePart)
+	local largeur = EffetsConfig.SEMELLE_LARGEUR
 	local a0 = Instance.new("Attachment")
 	a0.Position = Vector3.new(-largeur / 2, 0, 0)
 	a0.Parent = semelle
@@ -28,10 +28,11 @@ local function ajouterTrainee(semelle: BasePart, largeur: number)
 	t.Enabled = false
 	t.Attachment0 = a0
 	t.Attachment1 = a1
-	t.Lifetime = 0.5
-	t.LightEmission = 1
+	t.Lifetime = 0.3
+	t.MaxLength = EffetsConfig.SEMELLE_LONGUEUR
+	t.LightEmission = 0.3
 	t.Color = ColorSequence.new(Color3.fromRGB(255, 190, 60), Color3.fromRGB(255, 90, 20))
-	t.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) })
+	t.Transparency = NumberSequence.new(EffetsConfig.SEMELLE_TRANSPARENCE, 1)
 	t.Parent = semelle
 end
 
@@ -106,15 +107,6 @@ function Personnage.equiperVisuels(player: Player)
 	dossier.Name = "ObjetsSaut"
 	dossier.Parent = char
 
-	-- Traînée du corps (T-111) : dans ObjetsSaut, elle s'allume et s'éteint avec les autres traînées
-	local hrp = char:FindFirstChild("HumanoidRootPart")
-	if hrp and hrp:IsA("BasePart") then
-		local trainee = Effets.trainee("Trainee", hrp, EffetsConfig.TRAINEE_HAUTEUR, dossier)
-		if trainee then
-			trainee.Color = EffetsConfig.TRAINEE_NORMALE
-		end
-	end
-
 	local chaussures = player:GetAttribute("Chaussures")
 	if chaussures then
 		for _, nom in { "LeftFoot", "RightFoot", "Left Leg", "Right Leg" } do
@@ -124,7 +116,7 @@ function Personnage.equiperVisuels(player: Player)
 				if m then
 					-- La Poignee est au centre du dessus de la semelle : sous le pied, pointe vers l'avant (-Z)
 					poser(m, pied, pied.CFrame * CFrame.new(0, -pied.Size.Y / 2, 0), dossier)
-					ajouterTrainee(m.PrimaryPart, 1.2)
+					ajouterTrainee(m.PrimaryPart)
 				end
 			end
 		end

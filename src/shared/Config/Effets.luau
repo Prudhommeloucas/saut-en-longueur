@@ -14,11 +14,11 @@ Effets.MUTATION_DEBIT_MAX = 16
 Effets.SABLE_ECHELLE_MIN = 0.6
 Effets.SABLE_ECHELLE_MAX = 2.5
 
--- Traînée du corps, de la tête aux hanches : écart entre ses deux attaches (studs)
-Effets.TRAINEE_HAUTEUR = 2.2
-
--- Couleur de la traînée du corps
-Effets.TRAINEE_NORMALE = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 160, 60))
+-- Filets derrière les semelles pendant le vol : fins, courts et transparents, car la caméra suit le joueur de derrière
+-- (H-045 ; plus larges ou plus longs, ils le cachent)
+Effets.SEMELLE_LARGEUR = 0.2 -- studs
+Effets.SEMELLE_LONGUEUR = 5 -- studs au plus
+Effets.SEMELLE_TRANSPARENCE = 0.6
 
 -- Vente d'un animal (contrôleur EffetsVente, T-305)
 -- Tampon « VENDU » sur la carte : angle (degrés), taille de départ (× sa taille finale), durée de la pose,
