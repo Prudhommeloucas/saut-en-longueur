@@ -1,11 +1,11 @@
 -- Guide (T-801) : premières minutes guidées, côté joueur. Voir Conception/Premières minutes.md et Config/Guide.
 --   - Lit EtapeGuide et GuidePret, posés par le service Guide. Rien n'est montré aux autres joueurs.
 --   - Bulle de consigne en haut au centre (écran « Guide », construit ici au style des écrans, Style) : icône de
---     l'étape et texte ; « Bien joué ! » en vert et son à chaque étape finie, « Bravo » à la fin. Elle glisse sous le
+--     l'étape dans une case bonbon qui déborde, texte, et une rangée de plots, un par étape, en or quand elle est faite ; « Bien joué ! » en vert et son à chaque étape finie, « Bravo » à la fin. Elle glisse sous le
 --     bandeau d'AnnonceCapture tant qu'il est affiché.
 --   - Rappels (RappelGuide, posé par le service) : bulle dorée à la place de la consigne, son de notification.
---   - Chevrons jaunes animés des pieds du joueur jusqu'à la cible (bande à plat au sol), et grosse flèche qui rebondit au-dessus
---     d'elle (BillboardGui). Rien pendant un saut.
+--   - Chevrons jaunes animés des pieds du joueur jusqu'à la cible (bande à plat au sol), et grosse flèche en cubes à plots qui tourne
+--     et rebondit au-dessus d'elle. Rien pendant un saut.
 local CollectionService = game:GetService("CollectionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -24,27 +24,26 @@ local player = Players.LocalPlayer
 
 local Guide = {}
 
-local POLICE = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
-
--- Habits de la bulle : dégradé du fond et couleur du liseré
+-- Habits de la bulle : dégradés du fond et de la case de l'icône, couleur du liseré
 local HABITS = {
-	consigne = { fond = { Style.NUIT_HAUT, Style.NUIT_BAS }, lisere = Style.OR },
-	validee = { fond = Style.COULEURS.vert, lisere = Style.BLANC },
-	rappel = { fond = Style.COULEURS.or_, lisere = Style.BLANC },
+	consigne = { fond = { Style.NUIT_HAUT, Style.NUIT_BAS }, lisere = Style.OR, case = Style.COULEURS.violet },
+	validee = { fond = Style.COULEURS.vert, lisere = Style.BLANC, case = Style.COULEURS.blanc },
+	rappel = { fond = Style.COULEURS.or_, lisere = Style.BLANC, case = Style.COULEURS.violet },
 }
 
 local ecran: ScreenGui
 local bulle: Frame
 local texte: TextLabel
 local icone: ImageLabel
-local pastille: Frame -- fond doré du numéro d'étape
-local compteur: TextLabel -- « 3/9 » : étape en cours
+local case: Frame -- case de l'icône
+local rangee: Frame -- plots de l'avancement
+local plots: { Frame } = {}
+local etapeMontree: number? = nil -- étape affichée par les plots
 local tactile = false -- téléphone : bulle plus petite, collée en haut
 local trait: UIStroke -- liseré
 local habitActuel: string? = nil
 local hautActuel = Config.BULLE_HAUT
-local repere: Part -- point invisible au sol de la cible : pied de la grosse flèche
-local fleche: BillboardGui
+local fleche: Model -- grosse flèche en cubes à plots, hors du monde quand elle est cachée
 local depart: Attachment? -- aux pieds du personnage
 local ruban: Part -- bande invisible à plat, du joueur à la cible ; porte les chevrons
 local chevrons: Texture
@@ -173,6 +172,31 @@ local function construireBulle()
 	local echelle = Style.nouveau("UIScale", { Name = "Echelle" }, bulle)
 	Interface.suivreEchelle(echelle, if tactile then Config.BULLE_FACTEUR_TACTILE else 1)
 
+	Style.balayer(bulle)
+
+	-- Case de l'icône, à cheval sur le bord gauche, un peu penchée comme un autocollant
+	case = Style.nouveau("Frame", {
+		Name = "Case",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0, 16, 0.5, 0),
+		Size = UDim2.fromOffset(Config.CASE_TAILLE, Config.CASE_TAILLE),
+		Rotation = -6,
+		ZIndex = 5,
+	}, bulle)
+	Style.coins(case, 13)
+	Style.contour(case, Style.ENCRE, 3)
+	Style.degrade(case, Style.COULEURS.violet)
+	Style.reflet(case, 0.5, 0.45)
+	icone = Style.nouveau("ImageLabel", {
+		Name = "Icone",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(0.86, 0.86),
+		BackgroundTransparency = 1,
+		ScaleType = Enum.ScaleType.Fit,
+		ZIndex = 6,
+	}, case)
+
 	local contenu = Style.nouveau("Frame", {
 		Name = "Contenu",
 		AutomaticSize = Enum.AutomaticSize.XY,
@@ -180,63 +204,74 @@ local function construireBulle()
 		ZIndex = 3,
 	}, bulle)
 	Style.nouveau("UIPadding", {
-		PaddingTop = UDim.new(0, 6),
-		PaddingBottom = UDim.new(0, 6),
-		PaddingLeft = UDim.new(0, 10),
-		PaddingRight = UDim.new(0, 12),
+		PaddingTop = UDim.new(0, 7),
+		PaddingBottom = UDim.new(0, 8),
+		PaddingLeft = UDim.new(0, 54),
+		PaddingRight = UDim.new(0, 20),
+	}, contenu)
+	Style.nouveau("UIListLayout", {
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		Padding = UDim.new(0, 5),
+		SortOrder = Enum.SortOrder.LayoutOrder,
+	}, contenu)
+	texte = Style.texte("Texte", Style.BLANC, 22, {
+		LayoutOrder = 1,
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 26),
+	}, contenu)
+	rangee = Style.nouveau("Frame", {
+		Name = "Plots",
+		LayoutOrder = 2,
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, Config.PLOT_TAILLE),
+		BackgroundTransparency = 1,
+		ZIndex = 3,
 	}, contenu)
 	Style.nouveau("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		Padding = UDim.new(0, 8),
+		Padding = UDim.new(0, 6),
 		SortOrder = Enum.SortOrder.LayoutOrder,
-	}, contenu)
-	icone = Style.nouveau("ImageLabel", {
-		Name = "Icone",
-		LayoutOrder = 1,
-		Size = UDim2.fromOffset(Config.ICONE_TAILLE, Config.ICONE_TAILLE),
-		BackgroundTransparency = 1,
-		ScaleType = Enum.ScaleType.Fit,
-		ZIndex = 3,
-	}, contenu)
-	texte = Style.texte("Texte", Style.BLANC, 24, {
-		LayoutOrder = 2,
-		AutomaticSize = Enum.AutomaticSize.XY,
-		Size = UDim2.fromOffset(0, Config.ICONE_TAILLE),
-	}, contenu)
-	pastille = Style.nouveau("Frame", {
-		Name = "Etape",
-		LayoutOrder = 3,
-		Size = UDim2.fromOffset(44, 26),
-		BackgroundColor3 = Style.OR,
-		ZIndex = 3,
-	}, contenu)
-	Style.coins(pastille, 13)
-	compteur = Style.nouveau("TextLabel", {
-		Name = "Numero",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundTransparency = 1,
-		FontFace = Style.POLICE_TEXTE,
-		TextSize = 16,
-		TextColor3 = Style.ENCRE,
-		Text = "",
-		ZIndex = 4,
-	}, pastille)
+	}, rangee)
+	for i = 1, #Config.ETAPES do
+		local p = Style.nouveau("Frame", {
+			Name = "Plot",
+			LayoutOrder = i,
+			Size = UDim2.fromOffset(Config.PLOT_TAILLE, Config.PLOT_TAILLE),
+			BackgroundColor3 = Style.ENCRE,
+			ZIndex = 3,
+		}, rangee)
+		Style.coins(p, Config.PLOT_TAILLE)
+		Style.contour(p, Style.ENCRE, 2)
+		plots[i] = p
+	end
+end
+
+-- Plots : en or pour les étapes faites, blanc pour celle en cours, sombres ensuite ; celui qui vient de s'allumer grossit
+local function montrerPlots(etape: number?)
+	if etape == etapeMontree then
+		return
+	end
+	local avant = etapeMontree
+	etapeMontree = etape
+	rangee.Visible = etape ~= nil
+	if not etape then
+		return
+	end
+	for i, p in plots do
+		p.BackgroundColor3 = if i < etape then Style.OR elseif i == etape then Style.BLANC else Style.NUIT_CLAIR
+		if avant and i >= avant and i < etape then
+			Interface.rebond(p, 2)
+		end
+	end
 end
 
 local function construireFleches()
-	repere = Instance.new("Part")
-	repere.Name = "GuideCible"
-	repere.Anchored = true
-	repere.CanCollide = false
-	repere.CanQuery = false
-	repere.CanTouch = false
-	repere.Transparency = 1
-	repere.Size = Vector3.one
-	repere.Parent = workspace
-
-	-- Texture et non Beam (H-036) : un Beam pose l'image en travers, et les chevrons pointaient sur le côté du chemin
-	ruban = repere:Clone()
+	ruban = Instance.new("Part")
+	ruban.Anchored = true
+	ruban.CanCollide = false
+	ruban.CanQuery = false
+	ruban.CanTouch = false
+	ruban.Transparency = 1
 	ruban.Name = "GuideChevrons"
 	ruban.CastShadow = false
 	chevrons = Instance.new("Texture")
@@ -250,24 +285,37 @@ local function construireFleches()
 	chevrons.Parent = ruban
 	ruban.Parent = workspace
 
-	fleche = Instance.new("BillboardGui")
-	fleche.Name = "Fleche"
-	fleche.Adornee = repere
-	fleche.Size = UDim2.fromScale(Config.FLECHE_TAILLE, Config.FLECHE_TAILLE)
-	fleche.LightInfluence = 0
-	fleche.MaxDistance = 400
-	fleche.Enabled = false
-	fleche.Parent = player:WaitForChild("PlayerGui")
-	local signe = Instance.new("TextLabel")
-	signe.BackgroundTransparency = 1
-	signe.Size = UDim2.fromScale(1, 1)
-	signe.FontFace = POLICE
-	signe.TextScaled = true
-	signe.Text = "▼"
-	signe.TextColor3 = Config.COULEUR
-	signe.TextStrokeTransparency = 0
-	signe.TextStrokeColor3 = Config.CONTOUR
-	signe.Parent = fleche
+	-- Flèche en cubes à plots, comme la map et les animaux : une tige et trois étages de plus en plus étroits
+	fleche = Instance.new("Model")
+	fleche.Name = "GuideFleche"
+	local t = Config.FLECHE_TAILLE
+	local function cube(largeur: number, hauteur: number, y: number)
+		local p = Instance.new("Part")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Color = Config.COULEUR
+		p.Material = Enum.Material.Plastic
+		for _, face in { "Top", "Bottom", "Left", "Right", "Front", "Back" } do
+			(p :: any)[face .. "Surface"] = Enum.SurfaceType.Studs
+		end
+		p.Size = Vector3.new(largeur, hauteur, largeur) * t
+		p.CFrame = CFrame.new(0, y * t, 0)
+		p.Parent = fleche
+	end
+	cube(0.4, 0.5, 0.45)
+	cube(1, 0.25, 0.075)
+	cube(0.65, 0.25, -0.175)
+	cube(0.3, 0.25, -0.425)
+	fleche.WorldPivot = CFrame.new()
+	local contour = Instance.new("Highlight")
+	contour.FillTransparency = 1
+	contour.OutlineColor = Config.CONTOUR
+	contour.OutlineTransparency = 0
+	contour.DepthMode = Enum.HighlightDepthMode.Occluded
+	contour.Parent = fleche
 end
 
 local function accrocherPersonnage(char: Model)
@@ -285,22 +333,22 @@ end
 
 ---------------------------------------------------------------- Affichage
 
--- etape : numéro montré à droite (consigne seulement)
+-- etape : étape en cours, pour les plots (nil : pas de plots)
 local function montrerTexte(t: string, habit: string, image: string?, etape: number?)
 	local nouveau = not bulle.Visible or texte.Text ~= t
 	texte.Text = t
 	if habit ~= habitActuel then
 		habitActuel = habit
 		Style.degrade(bulle, HABITS[habit].fond)
+		Style.degrade(case, HABITS[habit].case)
 		trait.Color = HABITS[habit].lisere
 	end
 	icone.Image = image or ""
-	icone.Visible = image ~= nil
-	compteur.Text = if etape then `{etape}/{#Config.ETAPES}` else ""
-	pastille.Visible = etape ~= nil
+	montrerPlots(etape)
 	bulle.Visible = true
 	if nouveau then
 		Interface.rebond(bulle, 1.1)
+		Interface.rebond(icone, 1.35) -- l'icône saute dans sa case
 	end
 end
 
@@ -336,7 +384,7 @@ end
 
 local function cacherFleches()
 	chevrons.Transparency = 1
-	fleche.Enabled = false
+	fleche.Parent = nil
 end
 
 -- Étend la bande du joueur à la cible : à plat, X vers le joueur (sur la face du dessus, l'image va
@@ -363,10 +411,12 @@ local function pointer(nom: string?, maintenant: number)
 		cacherFleches()
 		return
 	end
-	repere.Position = point
 	local rebond = math.abs(math.sin(maintenant * math.pi / Config.FLECHE_PERIODE)) * Config.FLECHE_REBOND
-	fleche.StudsOffsetWorldSpace = Vector3.new(0, haut + rebond, 0)
-	fleche.Enabled = true
+	fleche:PivotTo(
+		CFrame.new(point + Vector3.new(0, haut + rebond, 0))
+			* CFrame.Angles(0, maintenant * 2 * math.pi / Config.FLECHE_TOUR, 0)
+	)
+	fleche.Parent = workspace
 	local hrp = depart and depart.Parent :: BasePart?
 	local loin = hrp ~= nil
 		and (Vector3.new(hrp.Position.X, 0, hrp.Position.Z) - Vector3.new(point.X, 0, point.Z)).Magnitude
@@ -422,12 +472,12 @@ local function image(dt: number)
 	local enSaut = player:GetAttribute("EnSaut") == true
 	if maintenant < bravoJusqua then
 		cacherFleches()
-		montrerTexte(Textes.GUIDE_BRAVO, "validee", Config.ICONE_VALIDEE)
+		montrerTexte(Textes.GUIDE_BRAVO, "validee", Config.ICONE_VALIDEE, Config.FIN)
 		return
 	end
 	if maintenant < valideeJusqua then
 		cacherFleches()
-		montrerTexte(Textes.GUIDE_VALIDEE, "validee", Config.ICONE_VALIDEE)
+		montrerTexte(Textes.GUIDE_VALIDEE, "validee", Config.ICONE_VALIDEE, derniereEtape)
 		return
 	end
 	-- Un rappel passe avant la consigne de l'étape

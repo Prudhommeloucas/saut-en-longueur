@@ -49,7 +49,8 @@ Guide.CHEVRONS_LONGUEUR = 2.5 -- studs par motif
 Guide.CHEVRONS_VITESSE = 1.2 -- motifs par seconde
 Guide.CHEVRONS_PRES = 10 -- studs : plus de chevrons quand le joueur est aussi près de la cible
 Guide.FLECHE_HAUTEUR = 7 -- studs au-dessus de la cible
-Guide.FLECHE_TAILLE = 3 -- studs (largeur de la pointe)
+Guide.FLECHE_TAILLE = 3 -- studs (largeur de la pointe), cubes à plots comme la map
+Guide.FLECHE_TOUR = 4 -- s pour un tour sur elle-même
 Guide.FLECHE_REBOND = 1 -- studs d'amplitude
 Guide.FLECHE_PERIODE = 1.1 -- s par rebond
 
@@ -64,7 +65,8 @@ Guide.BULLE_HAUT_TACTILE = 8 -- px depuis le vrai haut de l'écran
 Guide.BULLE_FACTEUR_TACTILE = 0.8 -- × l'échelle des écrans
 Guide.BULLE_ECART_ANNONCE = 8 -- px sous le bandeau d'AnnonceCapture ou les bandeaux de Notifications : la bulle descend tant qu'ils sont affichés
 Guide.BULLE_GLISSE = 12 -- vitesse à laquelle la bulle descend ou remonte (plus grand : plus vite)
-Guide.ICONE_TAILLE = 40 -- px
+Guide.CASE_TAILLE = 54 -- px, case de l'icône, qui déborde à gauche de la bulle
+Guide.PLOT_TAILLE = 10 -- px, plots de l'avancement (un par étape, en or quand elle est faite)
 Guide.ICONE_VALIDEE = "rbxassetid://99765229470223" -- coche verte (hud_valider)
 Guide.VALIDEE_DUREE = 1.2 -- s du « Bien joué ! » avant la consigne suivante
 
