@@ -72,7 +72,7 @@ En jeu (T-406, 2026-12-14) : survol, clic, ouverture et fermeture sont les sons 
 | Identifiant | Usage |
 | --- | --- |
 | `musique_spawn` | Boucle joyeuse de 1 à 2 minutes. En jeu (T-406) : Little Toys, contrôleur `Musique`, jouée hors du couloir (spawn, enclos, stands) et mise en pause en fondu de 2 s au-dessus du couloir, où l'ambiance prend le relais ; reprend où elle s'était arrêtée. Groupe `Musique`, réglages dans `Config/Musique` |
-| `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger). Zones 2 à 20 en jeu, validées par Loucas le 2026-12-05 (11 à 20 en fantaisie, D-39) : contrôleur `Ambiance`, une ou deux couches par biome dans `Config/Ambiance`, fondu de 2,5 s d'une zone à l'autre, silence hors du couloir. Plaine en jeu depuis T-406 (2026-12-07) : oiseaux légers et lointains, avec une couche d'air léger |
+| `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger). Zones 2 à 20 en jeu, validées par Loucas le 2026-12-05 (11 à 20 en fantaisie, D-39) : contrôleur `Ambiance`, une ou deux couches par biome dans `Config/Ambiance`, fondu de 2,5 s d'une zone à l'autre, silence hors du couloir. Plaine en jeu depuis T-406 (2026-12-07) : oiseaux légers et lointains, avec une couche d'air léger. Volumes de Plaine, Forêt, Savane, Jungle, Marais, Montagne, Nuages et Forêt enchantée montés au niveau mesuré de la Banquise (environ 6 : `PlaybackLoudness` moyen × volume, H-040, 2026-12-26) : ces sons sont enregistrés très bas, un volume au-dessus de 1 y est normal |
 
 ## Règles
 

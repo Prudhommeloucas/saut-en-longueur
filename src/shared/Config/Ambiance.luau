@@ -13,8 +13,8 @@ Ambiance.VOLUME_GROUPE = 1
 -- et son volume.
 Ambiance.BIOMES = {
 	Plaine = {
-		{ son = "rbxassetid://9112832288", volume = 0.35 }, -- Mountain Birds 1, oiseaux légers et lointains (ProSoundEffects)
-		{ son = "rbxassetid://9112761455", volume = 0.12 }, -- Convict Lake 1, air et vent léger (ProSoundEffects)
+		{ son = "rbxassetid://9112832288", volume = 1.05 }, -- Mountain Birds 1, oiseaux légers et lointains (ProSoundEffects)
+		{ son = "rbxassetid://9112761455", volume = 0.36 }, -- Convict Lake 1, air et vent léger (ProSoundEffects)
 	},
 	Desert = {
 		{ son = "rbxassetid://5516579371", volume = 0.25 }, -- Howling Wind
@@ -28,29 +28,29 @@ Ambiance.BIOMES = {
 		{ son = "rbxassetid://9112795571", volume = 0.3 }, -- Hollow Rumble 2 (ProSoundEffects)
 	},
 	Foret = {
-		{ son = "rbxassetid://9112806424", volume = 0.4 }, -- Jungle Dawn 1, « woods ambience » (ProSoundEffects)
+		{ son = "rbxassetid://9112806424", volume = 3.4 }, -- Jungle Dawn 1, « woods ambience » (ProSoundEffects)
 	},
 	Savane = {
-		{ son = "rbxassetid://9112738331", volume = 0.35 }, -- African Island Air 1 (ProSoundEffects)
+		{ son = "rbxassetid://9112738331", volume = 3.4 }, -- African Island Air 1 (ProSoundEffects)
 	},
 	Jungle = {
-		{ son = "rbxassetid://9112801967", volume = 0.4 }, -- Jungle Ambience 2 (ProSoundEffects)
+		{ son = "rbxassetid://9112801967", volume = 2.6 }, -- Jungle Ambience 2 (ProSoundEffects)
 	},
 	Marais = {
-		{ son = "rbxassetid://9112809528", volume = 0.4 }, -- Jungle Frogs 4 (ProSoundEffects)
+		{ son = "rbxassetid://9112809528", volume = 1.1 }, -- Jungle Frogs 4 (ProSoundEffects)
 	},
 	Canyon = {
 		{ son = "rbxassetid://5516579371", volume = 0.3 }, -- Howling Wind
 		{ son = "rbxassetid://9113954299", volume = 0.12 }, -- Coyotes Distant Barking Echo 2 (ProSoundEffects)
 	},
 	Montagne = {
-		{ son = "rbxassetid://9112761455", volume = 0.4 }, -- Convict Lake 1, air d'hiver et oiseaux (ProSoundEffects)
-		{ son = "rbxassetid://551546110", volume = 0.12 }, -- Snowstorm, en fond
+		{ son = "rbxassetid://9112761455", volume = 0.6 }, -- Convict Lake 1, air d'hiver et oiseaux (ProSoundEffects)
+		{ son = "rbxassetid://551546110", volume = 0.18 }, -- Snowstorm, en fond
 	},
 	-- Zones 11 à 20 (D-39) : fantaisie, du ciel au cosmos
 	Nuages = {
-		{ son = "rbxassetid://9112761455", volume = 0.25 }, -- Convict Lake 1, air calme (ProSoundEffects)
-		{ son = "rbxassetid://9120750072", volume = 0.2 }, -- Wind Chimes 2, carillon délicat (ProSoundEffects)
+		{ son = "rbxassetid://9112761455", volume = 0.8 }, -- Convict Lake 1, air calme (ProSoundEffects)
+		{ son = "rbxassetid://9120750072", volume = 0.65 }, -- Wind Chimes 2, carillon délicat (ProSoundEffects)
 	},
 	Bonbons = {
 		{ son = "rbxassetid://9043209862", volume = 0.15 }, -- Music Box 1 (APM Music)
@@ -65,8 +65,8 @@ Ambiance.BIOMES = {
 		{ son = "rbxassetid://9120014718", volume = 0.2 }, -- Thunder Airy Whomps 7 (ProSoundEffects)
 	},
 	ForetEnchantee = {
-		{ son = "rbxassetid://9114891426", volume = 0.3 }, -- Jungle Ambience 5, nuit, grillons (ProSoundEffects)
-		{ son = "rbxassetid://9120750051", volume = 0.12 }, -- Wind Chimes 1 (ProSoundEffects)
+		{ son = "rbxassetid://9114891426", volume = 2.4 }, -- Jungle Ambience 5, nuit, grillons (ProSoundEffects)
+		{ son = "rbxassetid://9120750051", volume = 1 }, -- Wind Chimes 1 (ProSoundEffects)
 	},
 	RoyaumeGeants = {
 		{ son = "rbxassetid://9112832288", volume = 0.35 }, -- Mountain Birds 1 (ProSoundEffects)
