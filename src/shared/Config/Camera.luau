@@ -4,7 +4,24 @@ return {
 
 	-- Saut (T-303) : décalages depuis le joueur. Le couloir part vers +X : X = devant, Y = haut, Z = droite.
 	SAUT_ARRIERE = Vector3.new(-10, 3.5, 3), -- vue fixe pendant la jauge (le joueur à gauche de la jauge)
-	SAUT_AVANT = Vector3.new(7, -1.2, 0), -- fin de l'élan : devant, en bas, levée vers la tête
+	-- Charge et décollage (H-044), en un seul plan : elle part de derrière le joueur, descend au ras du sol en tournant,
+	-- s'approche en ouvrant le champ pendant la tension, monte avec lui, le regarde du dessus au ralenti avec le cratère
+	-- derrière, puis bascule dans son dos. Repère des pieds du joueur : X à droite, Y en haut, Z négatif devant.
+	-- { s depuis le clic, position X, Y, Z, point regardé X, Y, Z, part du déplacement du joueur suivie par la position,
+	--   par le regard, champ, roulis en degrés } ; après 1,9 s, temps d'un lancement de 0,8 s (EffetsSaut.rail)
+	SAUT_RAIL = {
+		{ 0, 3.5, 5.5, 10.5, 0, 4.5, -16, 0, 0, 70, 0 },
+		{ 0.5, 6.4, 1.5, 7.4, 0, 3, -3, 0, 0, 70, -3 },
+		{ 1.02, 9.4, 1.1, -0.6, 0, 3.9, -0.2, 0, 0, 68, -7 },
+		{ 1.24, 6.4, 1.7, -6, 0, 1.9, 0, 0, 0, 58, -9 },
+		{ 1.6, 4.2, 2.6, -8, 0, 0.9, 0, 0, 0, 50, -4 },
+		{ 1.9, 2.6, 2.3, -5.8, 0, 1, 0, 0, 0, 78, 3 },
+		{ 1.98, 3.4, 2.6, -8.4, 0, 2.6, 0, 0.1, 1, 100, 8 },
+		{ 2.24, 4, 8.4, -7.6, 0, -5.5, 3, 1, 1, 86, 16 },
+		{ 2.7, -1.6, 10.6, -7, 0, -4.6, 2, 1, 1, 78, -3 },
+		{ 3.15, -10, 6.5, 8, 0, 0, -8, 1, 1, 84, -9 },
+		{ 4, 0, 6, 19, 0, 1, -22, 1, 1, 80, 0 },
+	},
 	-- Vol (anneaux, D-40) : derrière l'arc, pour voir les anneaux arriver et viser ; suit un peu l'écart du joueur
 	SAUT_CHASSE = Vector3.new(-20, 6, 0), -- depuis le point de l'arc (sans l'écart du joueur)
 	SAUT_CHASSE_VISEE = 30, -- studs devant le point de l'arc où elle regarde
@@ -13,10 +30,7 @@ return {
 	SAUT_FOV_BOOST = 24, -- coup de champ au passage d'un anneau
 	SAUT_RECEPTION = Vector3.new(30, 3, 13), -- fin du vol : devant le joueur (au plus jusqu'au point d'arrivée), en bas
 	SAUT_ORBITE_FIN = Vector3.new(-5, 3.5, 11), -- au sol, la caméra tourne jusque-là autour du joueur
-	SAUT_FOV_CHARGE = 66, -- la caméra serre un peu pendant la charge
-	SAUT_FOV_RALENTI = 60, -- et un peu plus pendant le ralenti d'avant le décollage
-	SAUT_RAPPROCHE_RALENTI = 0.1, -- part de la distance que la caméra gagne vers le joueur pendant le ralenti
-	SAUT_FOV_IMPULSION = 105, -- coup de champ au décollage
+	SAUT_FOV_IMPULSION = 105, -- coup de champ à la sortie du lancement
 	SAUT_FOV_VOL = 88,
 	SAUT_FOV_SOMMET = 76, -- au ralenti
 	SAUT_FOV_ATTERRISSAGE = 62,

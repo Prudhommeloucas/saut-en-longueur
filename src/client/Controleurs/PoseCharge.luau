@@ -1,16 +1,12 @@
--- PoseCharge : le mouvement du joueur pendant la charge du saut et à la réception, posé par le code (moteur
--- Posture), avec une aura dorée (Highlight) qui pulse pendant la charge. Chaque joueur le pose chez lui : sur son
--- propre personnage (contrôleur Saut) et sur ceux des autres pendant leur charge (attribut EnSaut posé par le
--- serveur), donc la charge est vue de tous. Remplace l'animation « jauge » générée, dont les jambes rentraient dans
--- le buste.
+-- PoseCharge : le mouvement du joueur pendant la charge du saut, au décollage et à la réception, posé par le code
+-- (moteur Posture). Chaque joueur le pose chez lui : sur son propre personnage (contrôleur Saut) et, pour la charge, sur
+-- ceux des autres (attribut EnSaut posé par le serveur), donc la charge est vue de tous.
 --
--- Le mouvement est une suite de poses clés, comme un saut en longueur sans élan : les bras partent en avant sur la
--- pointe des pieds, le joueur plonge en flexion en jetant les bras loin derrière lui, relance les bras une fois, puis
--- s'enfonce au maximum (pendant le ralenti), tête levée vers le couloir.
+-- Charge (H-044), une suite de poses clés : un petit rebond pour prendre l'élan, un bond bras levés, puis le joueur
+-- s'écrase en flexion profonde (le sol casse, EffetsSaut), tient la tension bras tendus derrière lui, et part.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
 
 local Posture = require(script.Parent.Parent:WaitForChild("Posture"))
 
@@ -18,94 +14,208 @@ local SautConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild
 
 local player = Players.LocalPlayer
 
-local OR = Color3.fromRGB(255, 205, 80)
-
 type Pose = Posture.Pose
 type Cle = Posture.Cle
 
 local REPOS = Posture.REPOS
 
--- Charge : a de 0 (clic) à 1 (décollage) ; le ralenti commence à SautConfig.RALENTI_DEBUT (0,82)
+local TOTAL = SautConfig.dureeCharge()
+local FIN_LANCEMENT = 0.9 -- s (temps ralenti) couvertes par LANCEMENT
+local BOND_HAUTEUR = 1.9 -- studs
+
+-- Charge : a de 0 (clic) à 1 (décollage)
 local CHARGE: { Cle } = {
 	{ a = 0, pose = REPOS },
-	{ -- les bras partent en avant et en haut, le joueur se hausse sur la pointe des pieds
-		a = 0.16,
+	{ -- les bras montent, sur la pointe des pieds
+		a = 0.25 / TOTAL,
 		pose = {
 			bassin = 0,
 			buste = 6,
-			tete = 4,
+			tete = 6,
 			hanche = -4,
 			ecartJambe = 4,
 			genou = -4,
-			talon = -22,
-			epaule = 115,
-			ecartBras = 8,
+			talon = -20,
+			epaule = 120,
+			ecartBras = 12,
 			coude = 15,
 			poignet = 0,
+			ancre = 1,
 		},
 	},
-	{ -- il plonge en flexion et jette les bras loin derrière lui
-		a = 0.42,
+	{ -- premier rebond : il plie, bras derrière
+		a = 0.56 / TOTAL,
 		pose = {
-			bassin = -16,
+			bassin = -18,
 			buste = -10,
 			tete = 24,
-			hanche = 78,
-			ecartJambe = 8,
-			genou = -100,
+			hanche = 68,
+			ecartJambe = 9,
+			genou = -92,
 			talon = 0,
 			epaule = -62,
-			ecartBras = 10,
-			coude = 20,
-			poignet = -10,
-		},
-	},
-	{ -- il relance les bras une fois en remontant un peu
-		a = 0.6,
-		pose = {
-			bassin = -13,
-			buste = -8,
-			tete = 20,
-			hanche = 70,
-			ecartJambe = 8,
-			genou = -90,
-			talon = 0,
-			epaule = -18,
-			ecartBras = 8,
-			coude = 35,
-			poignet = 0,
-		},
-	},
-	{ -- il redescend, bras derrière, au début du ralenti
-		a = 0.82,
-		pose = {
-			bassin = -20,
-			buste = -12,
-			tete = 30,
-			hanche = 88,
-			ecartJambe = 9,
-			genou = -114,
-			talon = 0,
-			epaule = -80,
 			ecartBras = 14,
-			coude = 15,
-			poignet = -15,
+			coude = 18,
+			poignet = 0,
+			ancre = 1,
+		},
+	},
+	{ -- il se détend et quitte le sol
+		a = SautConfig.BOND / TOTAL,
+		pose = {
+			bassin = 2,
+			buste = 8,
+			tete = 10,
+			hanche = 4,
+			ecartJambe = 4,
+			genou = -10,
+			talon = -42,
+			epaule = 150,
+			ecartBras = 16,
+			coude = 12,
+			poignet = 0,
+			ancre = 1,
+		},
+	},
+	{ -- en l'air, bras levés, genoux ramenés
+		a = 1.06 / TOTAL,
+		pose = {
+			bassin = -6,
+			buste = -6,
+			tete = 14,
+			hanche = 72,
+			ecartJambe = 12,
+			genou = -92,
+			talon = -14,
+			epaule = 165,
+			ecartBras = 26,
+			coude = 20,
+			poignet = 0,
+			ancre = 1,
+		},
+	},
+	{ -- il retombe : le sol casse
+		a = SautConfig.ECRASEMENT / TOTAL,
+		pose = {
+			bassin = -14,
+			buste = -10,
+			tete = 24,
+			hanche = 62,
+			ecartJambe = 18,
+			genou = -82,
+			talon = 0,
+			epaule = 40,
+			ecartBras = 40,
+			coude = 20,
+			poignet = 0,
+			ancre = 1,
+		},
+	},
+	{ -- écrasé en flexion profonde
+		a = (SautConfig.ECRASEMENT + 0.13) / TOTAL,
+		pose = {
+			bassin = -30,
+			buste = -18,
+			tete = 44,
+			hanche = 108,
+			ecartJambe = 22,
+			genou = -142,
+			talon = 0,
+			epaule = -72,
+			ecartBras = 46,
+			coude = 14,
+			poignet = 0,
+			ancre = 1,
+		},
+	},
+	{ -- tension, bras tendus derrière
+		a = 1.6 / TOTAL,
+		pose = {
+			bassin = -28,
+			buste = -16,
+			tete = 42,
+			hanche = 106,
+			ecartJambe = 21,
+			genou = -138,
+			talon = 0,
+			epaule = -92,
+			ecartBras = 30,
+			coude = 10,
+			poignet = 0,
+			ancre = 1,
 		},
 	},
 	{ -- au bout du ressort, juste avant le décollage
 		a = 1,
 		pose = {
-			bassin = -22,
-			buste = -12,
-			tete = 34,
-			hanche = 94,
-			ecartJambe = 10,
-			genou = -124,
+			bassin = -32,
+			buste = -18,
+			tete = 48,
+			hanche = 112,
+			ecartJambe = 22,
+			genou = -146,
 			talon = 0,
-			epaule = -92,
-			ecartBras = 16,
+			epaule = -112,
+			ecartBras = 24,
+			coude = 4,
+			poignet = 0,
+			ancre = 1,
+		},
+	},
+}
+
+-- Décollage : a de 0 à 1, en part de FIN_LANCEMENT
+local LANCEMENT: { Cle } = {
+	{ a = 0, pose = CHARGE[#CHARGE].pose },
+	{ -- détendu d'un coup, bras vers le ciel
+		a = 0.07 / FIN_LANCEMENT,
+		pose = {
+			bassin = 4,
+			buste = 10,
+			tete = 16,
+			hanche = -8,
+			ecartJambe = 3,
+			genou = -4,
+			talon = -50,
+			epaule = 172,
+			ecartBras = 7,
+			coude = 4,
+			poignet = 0,
+			ancre = 0,
+		},
+	},
+	{ -- cambré, porté par l'élan
+		a = 0.3 / FIN_LANCEMENT,
+		pose = {
+			bassin = -4,
+			buste = 16,
+			tete = 18,
+			hanche = -2,
+			ecartJambe = 6,
+			genou = -34,
+			talon = -52,
+			epaule = 150,
+			ecartBras = 24,
 			coude = 10,
-			poignet = -20,
+			poignet = 0,
+			ancre = 0,
+		},
+	},
+	{ -- les bras s'ouvrent, jambes derrière
+		a = 1,
+		pose = {
+			bassin = -22,
+			buste = 12,
+			tete = 18,
+			hanche = -18,
+			ecartJambe = 9,
+			genou = -34,
+			talon = -50,
+			epaule = 115,
+			ecartBras = 50,
+			coude = 20,
+			poignet = 0,
+			ancre = 0,
 		},
 	},
 }
@@ -149,36 +259,24 @@ local RECEPTION: { Cle } = {
 
 local PoseCharge = {}
 
-local auras = setmetatable({}, { __mode = "k" }) -- [Model] = Highlight
 local lisse = Posture.lisse
 
--- Pose la charge au point a (0 à 1) ; tremblement en degrés, ajouté au bassin et au buste. À appeler à chaque image.
--- horloge : temps qui fait respirer le joueur et pulser l'aura (ralenti pendant le ralenti) ; os.clock() sinon.
-function PoseCharge.poser(char: Model, a: number, tremblement: number?, horloge: number?)
-	local h = horloge or os.clock()
-	local pose = Posture.interpoler(CHARGE, a)
-	pose.buste += math.sin(h * 3) * 1.5 * lisse(a / 0.42) -- respiration, une fois en flexion
-	Posture.poser(char, pose, tremblement)
+-- Pose la charge, t secondes après le clic ; sol : hauteur du sol sous les pieds, qui s'enfonce (chez le joueur qui
+-- saute). À appeler à chaque image.
+function PoseCharge.poser(char: Model, t: number, sol: number?)
+	local pose = Posture.interpoler(CHARGE, t / TOTAL)
+	local b = math.clamp((t - SautConfig.BOND) / (SautConfig.ECRASEMENT - SautConfig.BOND), 0, 1)
+	pose.haut = (sol or 0) + BOND_HAUTEUR * 4 * b * (1 - b)
+	local tension = lisse((t - SautConfig.ECRASEMENT - 0.1) / (TOTAL - SautConfig.ECRASEMENT - 0.1))
+	Posture.poser(char, pose, math.sin(t * 57) * 1.6 * tension)
+end
 
-	-- Aura dorée qui pulse de plus en plus vite et fort
-	local aura = auras[char]
-	if not (aura and aura.Parent) then
-		local hl = Instance.new("Highlight")
-		hl.Name = "AuraCharge"
-		hl.FillColor = OR
-		hl.OutlineColor = Color3.new(1, 1, 1)
-		hl.DepthMode = Enum.HighlightDepthMode.Occluded
-		hl.FillTransparency = 1
-		hl.OutlineTransparency = 1
-		hl.Parent = char
-		auras[char] = hl
-		aura = hl
-	end
-	local pulse = 0.5 + 0.5 * math.sin(h * (6 + 18 * a))
-	local force = lisse(a / 0.7)
-	-- remplissage léger (sinon, avec le flou lumineux, le personnage devient blanc), contour franc
-	aura.FillTransparency = 1 - force * (0.06 + 0.12 * pulse)
-	aura.OutlineTransparency = 1 - force * (0.55 + 0.45 * pulse)
+-- Pose le décollage, q secondes (temps ralenti) après le départ ; sol : hauteur des pieds au départ ; poids de 1 à 0
+-- pour laisser la place à l'animation de vol
+function PoseCharge.lancement(char: Model, q: number, sol: number, poids: number)
+	local pose = Posture.interpoler(LANCEMENT, q / FIN_LANCEMENT)
+	pose.haut = sol * math.exp(-9 * q)
+	Posture.poser(char, pose, 0, poids)
 end
 
 -- Pose la réception au point r (0 : impact, 1 : debout). À appeler à chaque image, puis remettre.
@@ -186,23 +284,9 @@ function PoseCharge.reception(char: Model, r: number)
 	Posture.poser(char, Posture.interpoler(RECEPTION, r))
 end
 
--- Remet les articulations ; avec eclat, l'aura jette un dernier éclair avant de s'éteindre (décollage)
-function PoseCharge.remettre(char: Model, eclat: boolean?)
+-- Remet les articulations à l'animation
+function PoseCharge.remettre(char: Model)
 	Posture.remettre(char)
-	local aura = auras[char]
-	auras[char] = nil
-	if aura then
-		if eclat then
-			aura.FillTransparency = 0.45
-			aura.OutlineTransparency = 0
-			TweenService:Create(aura, TweenInfo.new(0.5), { FillTransparency = 1, OutlineTransparency = 1 }):Play()
-			task.delay(0.55, function()
-				aura:Destroy()
-			end)
-		else
-			aura:Destroy()
-		end
-	end
 end
 
 -- La charge d'un autre joueur, vue chez soi : de son lancer (EnSaut) au décollage
@@ -213,19 +297,15 @@ local function suivre(autre: Player)
 			return
 		end
 		local debut = os.clock()
-		local horloge = 0
 		local connexion
-		connexion = RunService.RenderStepped:Connect(function(dt)
+		connexion = RunService.RenderStepped:Connect(function()
 			local t = os.clock() - debut
-			if t >= SautConfig.dureeCharge() or not char.Parent then
+			if t >= TOTAL or not char.Parent then
 				connexion:Disconnect()
-				PoseCharge.remettre(char, char.Parent ~= nil)
+				PoseCharge.remettre(char)
 				return
 			end
-			local a, vitesse = SautConfig.progresCharge(t)
-			horloge += dt * vitesse
-			local force = math.clamp((a - 0.3) / 0.7, 0, 1)
-			PoseCharge.poser(char, a, math.sin(horloge * 55) * 2.5 * force, horloge)
+			PoseCharge.poser(char, t)
 		end)
 	end)
 end

@@ -9,11 +9,16 @@ Saut.JAUGE_BONUS_MAX = 20
 Saut.JAUGE_PARFAIT = 0.92
 Saut.JAUGE_PERIODE = 1.5 -- s pour un aller-retour du curseur
 
-Saut.DUREE_ELAN = 1.4 -- s de charge à vitesse normale (pose de puissance, caméra qui passe devant)
--- Ralenti juste avant le décollage : à partir de RALENTI_DEBUT de la charge, la fin se joue au ralenti et dure
--- DUREE_RALENTI secondes de plus. La charge dure donc dureeCharge() en tout ; le serveur s'y cale.
-Saut.DUREE_RALENTI = 0.5
-Saut.RALENTI_DEBUT = 0.82
+-- Charge (H-044) : petit rebond, bond, écrasement qui brise le sol, tension, puis décollage. Le serveur s'y cale.
+Saut.DUREE_CHARGE = 1.9 -- s, du clic au décollage
+Saut.BOND = 0.86 -- s après le clic : le joueur quitte le sol, juste avant de s'écraser
+Saut.ECRASEMENT = 1.24 -- s après le clic : il retombe en flexion et le sol casse
+-- Lancement : début du vol, où le sol catapulte le joueur, vu du dessus au ralenti. Pris sur la durée du vol (le
+-- serveur n'en sait rien) : le reste du trajet se rattrape ensuite.
+Saut.LANCEMENT_DUREE = 0.8 -- s au plus
+Saut.LANCEMENT_PART = 0.25 -- et au plus cette part de la durée du vol (petits sauts)
+Saut.LANCEMENT_AVANCE = 10 -- studs parcourus vers l'avant pendant le lancement, au plus (et 15 % de la distance)
+Saut.LANCEMENT_REPRISE = 0.3 -- s pour reprendre la vitesse du vol
 Saut.VOL_DUREE_BASE = 2 -- s ; durée du vol = base + distance / VOL_VITESSE, au plus VOL_DUREE_MAX
 Saut.VOL_VITESSE = 300 -- studs/s
 Saut.VOL_DUREE_MAX = 5.5
@@ -55,7 +60,6 @@ Saut.TEXTE_COMBO = "BOOST x%d !"
 Saut.TEXTE_TOUS = "SANS FAUTE !"
 
 Saut.ARRET_IMPACT = 0.08 -- s où l'image se fige à l'impact (décollage et atterrissage)
-Saut.CUBES_CHARGE = 16 -- cubes qui lévitent autour du joueur pendant la charge, projetés au décollage
 Saut.CUBES_IMPACT = 22 -- cubes du sol projetés à l'atterrissage (au plus, selon la distance)
 Saut.FONDU = 0.4 -- s du fondu au noir, puis autant pour revenir
 Saut.ATTENTE_CAPTURE = 2 -- s au plus où le joueur attend en plus le tirage de l'animal, fait par le serveur à l'atterrissage
@@ -89,18 +93,25 @@ function Saut.puissanceUtilisee(choisie: unknown, max: number, min: number): num
 end
 
 function Saut.dureeCharge(): number
-	return Saut.DUREE_ELAN + Saut.DUREE_RALENTI
+	return Saut.DUREE_CHARGE
 end
 
--- Avancement de la charge (0 à 1) après t secondes réelles, et vitesse du temps à ce moment (1, ou moins au ralenti)
-function Saut.progresCharge(t: number): (number, number)
-	local debutRalenti = Saut.DUREE_ELAN * Saut.RALENTI_DEBUT
-	if t < debutRalenti then
-		return t / Saut.DUREE_ELAN, 1
+-- Durée du lancement (décollage au ralenti) d'un vol de cette durée
+function Saut.dureeLancement(dureeVol: number): number
+	return math.min(Saut.LANCEMENT_DUREE, dureeVol * Saut.LANCEMENT_PART)
+end
+
+-- Temps ralenti du lancement : s après le décollage → s vécues par le joueur et les débris. Vitesse normale le premier
+-- cinquième, puis 0,3, puis normale après le lancement. Renvoie aussi la vitesse du temps.
+function Saut.tempsLancement(t: number, duree: number): (number, number)
+	local x = t * Saut.LANCEMENT_DUREE / duree
+	local net = Saut.LANCEMENT_DUREE * 0.2
+	if x <= net then
+		return x, 1
+	elseif t < duree then
+		return net + (x - net) * 0.3, 0.3
 	end
-	local reste = Saut.DUREE_ELAN - debutRalenti -- secondes de charge restantes, jouées en reste + DUREE_RALENTI
-	local vitesse = reste / (reste + Saut.DUREE_RALENTI)
-	return math.min(Saut.RALENTI_DEBUT + (t - debutRalenti) * vitesse / Saut.DUREE_ELAN, 1), vitesse
+	return net + (Saut.LANCEMENT_DUREE - net) * 0.3 + (t - duree), 1
 end
 
 function Saut.dureeVol(distance: number): number

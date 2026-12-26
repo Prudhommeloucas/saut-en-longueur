@@ -2,7 +2,7 @@
 -- Écran : flash, lignes de vitesse, compteur de distance, bannière de zone, résultat. Pas de bandes noires : elles
 -- cachaient des boutons et s'arrêtaient avant les bords sur téléphone (H-028).
 -- Caméra : secousses (à multiplier au CFrame de la caméra), couleurs et flou passagers.
--- Monde : charge (anneau, étincelles, cubes qui lévitent), onde de choc, cubes projetés, poussière, courants d'air.
+-- Monde : onde de choc, cubes projetés, poussière, courants d'air. Le sol brisé de la charge : EffetsSaut.
 -- Sons : charge, impulsion, souffle, vent en boucle qui suit la vitesse.
 -- Tout ce qui est créé ici est local et retiré par CinemaSaut.toutArreter.
 -- Style de la maquette « 3 · Vol » de la planche Jackpot (T-502) : police et contours Jackpot, distance dorée qui bat
@@ -45,8 +45,6 @@ local BOOST_DEPART = UDim2.fromOffset(690, 170) -- « BOOST ! » à droite du jo
 local consigne: TextLabel
 
 local intensiteLignes = 0
-local vitesseTemps = 1 -- 1 normal, moins au ralenti (effets de la charge)
-local emetteursCharge: { ParticleEmitter } = {}
 local trauma = 0 -- secousse en cours, de 0 à 1 ; décroît seule
 local sons: { [string]: Sound } = {}
 local vent: Sound
@@ -54,11 +52,6 @@ local dossier: Folder? -- pièces locales de la cinématique
 local supportCourants: BasePart?
 local couleur: ColorCorrectionEffect?
 local flou: BlurEffect?
-
-local function lisse(a: number): number
-	a = math.clamp(a, 0, 1)
-	return a * a * (3 - 2 * a)
-end
 
 local function tween(objet: Instance, duree: number, props, style: Enum.EasingStyle?, sens: Enum.EasingDirection?)
 	local t = TweenService:Create(
@@ -296,19 +289,6 @@ end
 -- Allume l'écran de la cinématique (éteint par toutArreter)
 function CinemaSaut.montrer()
 	gui.Enabled = true
-end
-
--- Vitesse du temps des effets de la charge : 1 normal, moins au ralenti (particules, anneaux, éclairs)
-function CinemaSaut.vitesse(v: number)
-	vitesseTemps = math.max(v, 0.05)
-	for i = #emetteursCharge, 1, -1 do
-		local e = emetteursCharge[i]
-		if e.Parent then
-			e.TimeScale = vitesseTemps
-		else
-			table.remove(emetteursCharge, i)
-		end
-	end
 end
 
 function CinemaSaut.flash(force: number, duree: number?, teinte: Color3?)
@@ -617,20 +597,6 @@ function CinemaSaut.onde(position: Vector3, diametre: number, duree: number, tei
 	Debris:AddItem(o, duree + 0.1)
 end
 
--- Colonne d'air qui jaillit vers le haut au décollage
-function CinemaSaut.colonne(position: Vector3, hauteur: number)
-	local c = piece(Vector3.new(1, 3, 3), CFrame.new(position) * CFrame.Angles(0, 0, math.pi / 2), BLANC)
-	c.Shape = Enum.PartType.Cylinder
-	c.Transparency = 0.4
-	c.Parent = rangement()
-	tween(c, 0.45, {
-		Size = Vector3.new(hauteur, 0.6, 0.6),
-		CFrame = CFrame.new(position + HAUT * hauteur / 2) * CFrame.Angles(0, 0, math.pi / 2),
-		Transparency = 1,
-	}, Enum.EasingStyle.Quart)
-	Debris:AddItem(c, 0.6)
-end
-
 -- Bouffée de poussière
 function CinemaSaut.poussiere(position: Vector3, nombre: number, vitesse: number, teinte: Color3?)
 	local s = piece(Vector3.one, CFrame.new(position), BLANC)
@@ -682,194 +648,10 @@ function CinemaSaut.eclats(position: Vector3, nombre: number, force: number, tei
 	end
 end
 
--- Charge autour des pieds : anneau qui grossit, étincelles qui montent, cubes du sol qui lévitent.
--- Renvoie maj(a) (a de 0 à 1, à chaque image) et lacher() (projette tout au décollage).
-function CinemaSaut.charge(pieds: Vector3, nombreCubes: number, teinteSol: Color3)
-	local d = rangement()
-	local anneau =
-		piece(Vector3.new(0.15, 3, 3), CFrame.new(pieds + HAUT * 0.05) * CFrame.Angles(0, 0, math.pi / 2), OR)
-	anneau.Shape = Enum.PartType.Cylinder
-	anneau.Transparency = 0.7
-	anneau.Parent = d
-	local lumiere = Instance.new("PointLight")
-	lumiere.Color = OR
-	lumiere.Range = 14
-	lumiere.Brightness = 0
-	lumiere.Parent = anneau
-
-	local etincelles = Instance.new("ParticleEmitter")
-	etincelles.Color = ColorSequence.new(OR, BLANC)
-	etincelles.LightEmission = 1
-	etincelles.Size = NumberSequence.new(0.35, 0)
-	etincelles.Lifetime = NumberRange.new(0.4, 0.8)
-	etincelles.Speed = NumberRange.new(8, 18)
-	etincelles.SpreadAngle = Vector2.new(20, 20)
-	etincelles.EmissionDirection = Enum.NormalId.Right -- le cylindre est couché : sa droite est le haut
-	etincelles.Shape = Enum.ParticleEmitterShape.Cylinder
-	etincelles.Rate = 0
-	etincelles.TimeScale = vitesseTemps
-	etincelles.Parent = anneau
-	table.insert(emetteursCharge, etincelles)
-
-	local cubes = {}
-	for i = 1, nombreCubes do
-		-- sur les côtés et derrière : rien devant le joueur (+X), où la caméra finit la charge
-		local angle = math.rad(55) + (i / nombreCubes) * math.rad(250) + math.random() * 0.2
-		local rayon = 3 + math.random() * 3.5
-		local cote = 0.35 + math.random() * 0.8
-		local base = pieds + Vector3.new(math.cos(angle) * rayon, cote / 2, math.sin(angle) * rayon)
-		local c = piece(
-			Vector3.one * cote,
-			CFrame.new(base),
-			if i % 4 == 0 then OR else teinteSol,
-			if i % 4 == 0 then Enum.Material.Neon else Enum.Material.SmoothPlastic
-		)
-		c.Parent = d
-		table.insert(cubes, {
-			piece = c,
-			base = base,
-			montee = 1.5 + math.random() * 3,
-			phase = math.random() * 6,
-			tourne = Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 3,
-			depart = math.random() * 0.4, -- les cubes ne décollent pas tous en même temps
-		})
-	end
-
-	-- Fissures du sol, ouvertes au moment du cri
-	local fissures = {}
-	local fissuresOuvertes = false
-	local function ouvrirFissures()
-		fissuresOuvertes = true
-		local sombre = teinteSol:Lerp(Color3.new(0, 0, 0), 0.65)
-		for i = 1, 8 do
-			local angle = (i / 8) * 2 * math.pi + math.random() * 0.4
-			local dir = Vector3.new(math.cos(angle), 0, math.sin(angle))
-			local longueur = 3.5 + math.random() * 3.5
-			local f =
-				piece(Vector3.new(0.25, 0.08, 0.1), CFrame.lookAt(pieds, pieds + dir), sombre, Enum.Material.Slate)
-			f.Parent = d
-			local fin = CFrame.lookAt(pieds + dir * (1 + longueur / 2) + HAUT * 0.03, pieds + dir * 10 + HAUT * 0.03)
-			tween(f, 0.35, { Size = Vector3.new(0.18 + math.random() * 0.15, 0.08, longueur), CFrame = fin })
-			table.insert(fissures, f)
-		end
-	end
-
-	local dernierAnneau = 0
-	local horloge = 0 -- temps des effets de la charge, qui ralentit avec CinemaSaut.vitesse
-	local avant = os.clock()
-	local poignee = {}
-	-- a de 0 à 1 ; camera et cible : les cubes entre la caméra et le joueur s'effacent pour ne jamais le cacher
-	function poignee.maj(a: number, camera: Vector3?, cible: Vector3?)
-		local maintenant = os.clock()
-		horloge += (maintenant - avant) * vitesseTemps
-		avant = maintenant
-		local t = horloge
-		local pulse = 0.5 + 0.5 * math.sin(t * (8 + 14 * a))
-		local diam = 3 + 6 * a + pulse * a
-		anneau.Size = Vector3.new(0.15, diam, diam)
-		anneau.Transparency = 0.75 - 0.5 * a - 0.15 * pulse * a
-		lumiere.Brightness = 3 * a
-		etincelles.Rate = 10 + 110 * a
-
-		-- Anneaux d'énergie qui montent en tourbillon autour du joueur, de plus en plus serrés
-		if t - dernierAnneau > 0.32 - 0.22 * a then
-			dernierAnneau = t
-			local d0 = 5.5 - 1.5 * a
-			local r = piece(
-				Vector3.new(0.1, d0, d0),
-				CFrame.new(pieds + HAUT * 0.3) * CFrame.Angles(0, 0, math.pi / 2),
-				if math.random() < 0.5 then OR else BLANC
-			)
-			r.Shape = Enum.PartType.Cylinder
-			r.Transparency = 0.55 - 0.25 * a
-			r.Parent = d
-			tween(r, 0.6 / vitesseTemps, {
-				Size = Vector3.new(0.05, 1.5, 1.5),
-				CFrame = CFrame.new(pieds + HAUT * (5 + 3 * a)) * CFrame.Angles(0, 0, math.pi / 2),
-				Transparency = 1,
-			}, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
-			Debris:AddItem(r, 0.65 / vitesseTemps)
-		end
-
-		-- Petits éclairs autour du corps, à partir du milieu de la charge
-		if a > 0.45 and math.random() < 0.3 * a * vitesseTemps then
-			local angle = math.random() * 2 * math.pi
-			local centre = pieds
-				+ Vector3.new(
-					math.cos(angle) * (1.3 + math.random()),
-					0.8 + math.random() * 3,
-					math.sin(angle) * (1.3 + math.random())
-				)
-			local e = piece(
-				Vector3.new(0.12, 0.12, 0.8 + math.random() * 1.8),
-				CFrame.new(centre) * CFrame.Angles(math.random() * 6, math.random() * 6, 0),
-				if math.random() < 0.6 then BLANC else OR
-			)
-			e.Parent = d
-			Debris:AddItem(e, (0.05 + math.random() * 0.06) / vitesseTemps)
-		end
-
-		if a > 0.6 and not fissuresOuvertes then
-			ouvrirFissures()
-		end
-		for _, c in cubes do
-			local k = lisse((a - c.depart) / (1 - c.depart))
-			local y = c.montee * k + math.sin(t * 3 + c.phase) * 0.25 * k
-			local tremble = if a > 0.6 then (math.random() - 0.5) * 0.15 * a else 0
-			local pos = c.base + Vector3.new(tremble, y, tremble)
-			c.piece.CFrame = CFrame.new(pos) * CFrame.Angles(c.tourne.X * t * k, c.tourne.Y * t * k, c.tourne.Z * t * k)
-			local cache = 0
-			if camera and cible then
-				local axe = cible - camera
-				local long = axe.Magnitude
-				local le = (pos - camera):Dot(axe) / math.max(long, 0.01) -- position le long du regard
-				if le > 0 and le < long then
-					local ecart = ((pos - camera) - axe.Unit * le).Magnitude
-					cache = 1 - math.clamp((ecart - 1) / 2.5, 0, 1)
-				end
-			end
-			c.piece.Transparency = 0.9 * cache
-		end
-	end
-	function poignee.lacher()
-		for _, f in fissures do
-			task.delay(0.6, function()
-				if f.Parent then
-					tween(f, 0.8, { Transparency = 1 })
-				end
-			end)
-			Debris:AddItem(f, 1.5)
-		end
-		etincelles.Rate = 0
-		etincelles:Emit(60)
-		tween(anneau, 0.35, { Size = Vector3.new(0.1, 22, 22), Transparency = 1 })
-		tween(lumiere, 0.4, { Brightness = 0 })
-		Debris:AddItem(anneau, 1.2)
-		for _, c in cubes do
-			local p = c.piece
-			local dehors = (p.Position - pieds) * Vector3.new(1, 0, 1)
-			dehors = if dehors.Magnitude > 0.01 then dehors.Unit else -Vector3.xAxis
-			-- jamais vers l'avant (la caméra) : la composante +X est renvoyée vers l'arrière
-			dehors = Vector3.new(-math.abs(dehors.X), 0, dehors.Z)
-			p.Anchored = false
-			p.AssemblyLinearVelocity = dehors * (25 + math.random() * 20) + HAUT * (20 + math.random() * 25)
-			p.AssemblyAngularVelocity = c.tourne * 8
-			task.delay(0.9 + math.random() * 0.5, function()
-				if p.Parent then
-					tween(p, 0.5, { Transparency = 1, Size = Vector3.one * 0.05 })
-				end
-			end)
-			Debris:AddItem(p, 2)
-		end
-	end
-	return poignee
-end
-
 -- Fin ------------------------------------------------------------------------------------------------------------
 
 -- Retire tout : écran, effets, sons (aussi à la mort ou au changement de personnage)
 function CinemaSaut.toutArreter()
-	CinemaSaut.vitesse(1)
 	intensiteLignes = 0
 	trauma = 0
 	numeroBanniere += 1

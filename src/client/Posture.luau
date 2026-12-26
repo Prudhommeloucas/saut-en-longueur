@@ -14,7 +14,9 @@ local RunService = game:GetService("RunService")
 -- (bassin, buste, tête) ; « ecart » écarte un membre vers l'extérieur (même valeur des deux côtés).
 -- bassin : bascule de tout le corps (négatif : penché en avant) ; buste : taille ; tete : cou ;
 -- talon : négatif = sur la pointe des pieds ; torsionBras : rotation du bras sur lui-même, après l'écart, pour que le
--- coude plie le bras vers le haut (bras qui tiennent une barre sur les épaules) ; facultative, 0 par défaut.
+-- coude plie le bras vers le haut (bras qui tiennent une barre sur les épaules) ; facultative, 0 par défaut ;
+-- haut : studs dont tout le corps monte (bond, sol qui s'enfonce) ; ancre : 1 pour reculer le bassin de ce qu'il faut
+-- pour que les pieds ne glissent pas vers l'avant en flexion ; facultatives, 0 par défaut.
 export type Pose = {
 	bassin: number,
 	buste: number,
@@ -28,6 +30,8 @@ export type Pose = {
 	coude: number,
 	poignet: number,
 	torsionBras: number?,
+	haut: number?,
+	ancre: number?,
 }
 export type Cle = { a: number, pose: Pose }
 
@@ -46,11 +50,13 @@ Posture.REPOS = {
 	coude = 0,
 	poignet = 0,
 	torsionBras = 0,
+	haut = 0,
+	ancre = 0,
 } :: Pose
 
 local origines = setmetatable({}, { __mode = "k" }) -- [Motor6D] = C0 d'origine
 local posees = setmetatable({}, { __mode = "k" }) -- [AnimationConstraint] = true tant qu'on la pose
-local actifs: { [Model]: { pose: Pose, t: number } } = {} -- personnages posés, et leur pose de cette image
+local actifs: { [Model]: { pose: Pose, t: number, poids: number } } = {} -- personnages posés, et leur pose de cette image
 local jambes = setmetatable({}, { __mode = "k" }) -- [Model] = { cuisse, tibia, pied } en studs
 local boucle: RBXScriptConnection? = nil
 
@@ -104,7 +110,7 @@ local function mesurerJambes(char: Model)
 	return m
 end
 
-local function placer(char: Model, partie: string, nom: string, decalage: CFrame)
+local function placer(char: Model, partie: string, nom: string, decalage: CFrame, poids: number)
 	local p = char:FindFirstChild(partie)
 	local m = p and p:FindFirstChild(nom)
 	if not m then
@@ -112,10 +118,10 @@ local function placer(char: Model, partie: string, nom: string, decalage: CFrame
 	end
 	if m:IsA("AnimationConstraint") then
 		posees[m] = true
-		m.Transform = decalage
+		m.Transform = if poids < 1 then m.Transform:Lerp(decalage, poids) else decalage
 	elseif m:IsA("Motor6D") then
 		origines[m] = origines[m] or m.C0
-		m.C0 = origines[m] * decalage
+		m.C0 = origines[m] * (if poids < 1 then CFrame.new():Lerp(decalage, poids) else decalage)
 	end
 end
 
@@ -132,7 +138,14 @@ function Posture.descente(char: Model, pose: Pose): number
 	return (j.cuisse + j.tibia) - hauteur - j.pied * math.sin(math.rad(-pose.talon))
 end
 
-local function appliquer(char: Model, pose: Pose, t: number)
+-- Studs dont les pieds partent vers l'avant dans cette pose
+local function avancee(char: Model, pose: Pose): number
+	local j = mesurerJambes(char)
+	local cuisse = math.rad(pose.bassin + pose.hanche)
+	return j.cuisse * math.sin(cuisse) + j.tibia * math.sin(cuisse + math.rad(pose.genou))
+end
+
+local function appliquer(char: Model, pose: Pose, t: number, poids: number)
 	-- La cheville garde le pied à plat (moins le talon levé)
 	local cheville = -(pose.bassin + pose.hanche + pose.genou) + pose.talon
 	local torsion = pose.torsionBras or 0
@@ -140,36 +153,43 @@ local function appliquer(char: Model, pose: Pose, t: number)
 		char,
 		"LowerTorso",
 		"Root",
-		CFrame.new(0, -Posture.descente(char, pose), 0) * angles(pose.bassin + t, t * 0.4)
+		CFrame.new(0, (pose.haut or 0) - Posture.descente(char, pose), (pose.ancre or 0) * avancee(char, pose))
+			* angles(pose.bassin + t, t * 0.4),
+		poids
 	)
-	placer(char, "UpperTorso", "Waist", angles(pose.buste + t, t * 0.4))
-	placer(char, "Head", "Neck", angles(pose.tete, 0))
+	placer(char, "UpperTorso", "Waist", angles(pose.buste + t, t * 0.4), poids)
+	placer(char, "Head", "Neck", angles(pose.tete, 0), poids)
 	for _, cote in { "Left", "Right" } do
 		local s = if cote == "Left" then -1 else 1 -- Z positif vers la droite : l'écart change de signe à gauche
-		placer(char, cote .. "UpperLeg", cote .. "Hip", angles(pose.hanche, s * pose.ecartJambe))
-		placer(char, cote .. "LowerLeg", cote .. "Knee", angles(pose.genou, 0))
-		placer(char, cote .. "Foot", cote .. "Ankle", angles(cheville, -s * pose.ecartJambe))
+		placer(char, cote .. "UpperLeg", cote .. "Hip", angles(pose.hanche, s * pose.ecartJambe), poids)
+		placer(char, cote .. "LowerLeg", cote .. "Knee", angles(pose.genou, 0), poids)
+		placer(char, cote .. "Foot", cote .. "Ankle", angles(cheville, -s * pose.ecartJambe), poids)
 		placer(
 			char,
 			cote .. "UpperArm",
 			cote .. "Shoulder",
-			angles(pose.epaule, s * pose.ecartBras) * CFrame.Angles(0, math.rad(s * torsion), 0)
+			angles(pose.epaule, s * pose.ecartBras) * CFrame.Angles(0, math.rad(s * torsion), 0),
+			poids
 		)
-		placer(char, cote .. "LowerArm", cote .. "Elbow", angles(pose.coude, 0))
-		placer(char, cote .. "Hand", cote .. "Wrist", angles(pose.poignet, 0))
+		placer(char, cote .. "LowerArm", cote .. "Elbow", angles(pose.coude, 0), poids)
+		placer(char, cote .. "Hand", cote .. "Wrist", angles(pose.poignet, 0), poids)
 	end
 end
 
 -- Pose le personnage ; tremblement en degrés, ajouté au bassin et au buste. À appeler à chaque image tant que dure
 -- le mouvement : la pose est tenue (réappliquée après l'Animator) jusqu'à la suivante ou jusqu'à remettre.
-function Posture.poser(char: Model, pose: Pose, tremblement: number?)
-	actifs[char] = { pose = pose, t = tremblement or 0 }
-	appliquer(char, pose, tremblement or 0)
+-- poids (1 par défaut) : part de la pose dans le mélange avec l'animation en cours, pour passer de l'une à l'autre.
+function Posture.poser(char: Model, pose: Pose, tremblement: number?, poids: number?)
+	local p = poids or 1
+	actifs[char] = { pose = pose, t = tremblement or 0, poids = p }
+	if p >= 1 then -- sinon, attendre que l'Animator ait écrit sa pose de cette image
+		appliquer(char, pose, tremblement or 0, 1)
+	end
 	if not boucle then
 		boucle = RunService.PreSimulation:Connect(function()
 			for c, e in actifs do
 				if c.Parent then
-					appliquer(c, e.pose, e.t)
+					appliquer(c, e.pose, e.t, e.poids)
 				else
 					actifs[c] = nil
 				end
