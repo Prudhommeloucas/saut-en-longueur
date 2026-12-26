@@ -250,3 +250,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — H-041 et H-042 terminées : essai de Loucas sur téléphone (version 564), « tout va bien » (chute à l'atterrissage et guide) ; nombre de sauts et compte utilisé pas précisés. Si la chute revient : rotation forcée et états du personnage dans `Saut.luau`, cause jamais reproduite en entier.
 - 2026-12-26 — T-804 : icône, quatre miniatures (couloir, arc, avant/après, mystère) et descriptions FR et EN refaites d'après trois jeux du genre ; pas encore envoyées sur Roblox.
 - 2026-12-26 — T-804 : nouvelle icône, quatre miniatures et descriptions FR et EN en ligne sur le Creator Hub, images validées par Roblox.
+- 2026-12-26 — T-804 : trois anciennes miniatures retirées du Creator Hub, restent les quatre nouvelles.
