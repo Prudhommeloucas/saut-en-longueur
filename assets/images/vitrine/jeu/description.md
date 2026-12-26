@@ -16,7 +16,7 @@
 🦊 180 animaux à collectionner, du Commun au Secret
 💎 Mutations Doré, Cristal, Émeraude, Flamme, Foudre, Diamant et Galaxie
 📏 Des tailles Grand, Énorme, Géant, Colossal et Titan
-👟 Des chaussures pour attraper des animaux plus rares
+👟 Des chaussures pour attraper plus de mutations et de grandes tailles
 💰 Pose tes animaux dans ton enclos : ils rapportent de l'argent, même quand tu n'es pas là
 
 Complète ton index et deviens le plus grand sauteur du serveur !
@@ -37,7 +37,7 @@ Complète ton index et deviens le plus grand sauteur du serveur !
 🦊 180 animals to collect, from Common to Secret
 💎 Golden, Crystal, Emerald, Flame, Lightning, Diamond and Galaxy mutations
 📏 Big, Huge, Giant, Colossal and Titan sizes
-👟 Shoes that help you catch rarer animals
+👟 Shoes that help you catch more mutations and bigger sizes
 💰 Place your animals in your plot: they earn money, even while you're away
 
 Complete your index and become the best jumper on the server!
