@@ -75,20 +75,21 @@ function HabillageAnimal.echelle(modele: Model, tailleId: string?): number
 	return AnimauxConfig.echelle(if type(zone) == "number" then zone else 1) * HabillageAnimal.taille(tailleId).echelle
 end
 
--- Couleurs d'une mutation (H-043). La couleur la plus fréquente de l'animal et ses nuances forment le corps, peint en
+-- Couleurs d'une mutation (H-043). La couleur qui couvre le plus de surface et ses nuances forment le corps, peint en
 -- dégradé du bas vers le haut ; les parties sombres (crin, rayures, sabots) et le reste prennent des couleurs franches.
 local function peindre(modele: Model, dossier: Instance)
 	local bas, milieu, haut = dossier:GetAttribute("Bas"), dossier:GetAttribute("Corps"), dossier:GetAttribute("Haut")
 	local crin, accent = dossier:GetAttribute("Crin"), dossier:GetAttribute("Accent")
 	local pieces: { BasePart } = {}
-	local compte: { [string]: number } = {}
+	local surfaces: { [string]: number } = {}
 	local base: Color3? = nil
 	for _, p in modele:GetDescendants() do
 		if p:IsA("BasePart") and not estOeil(p) then
 			table.insert(pieces, p)
 			local c = p.Color:ToHex()
-			compte[c] = (compte[c] or 0) + 1
-			if not base or compte[c] > compte[base:ToHex()] then
+			local d = p.Size
+			surfaces[c] = (surfaces[c] or 0) + d.X * d.Y + d.Y * d.Z + d.X * d.Z
+			if not base or surfaces[c] > surfaces[base:ToHex()] then
 				base = p.Color
 			end
 		end
