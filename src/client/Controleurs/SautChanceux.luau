@@ -9,9 +9,13 @@
 -- Panneau des chances : chaque mutation et chaque taille, sans et avec le saut chanceux, pour ce joueur (chaussures
 -- portées, passe Chance × 2, chance du serveur : Produits.bonus), calculées comme le tirage (Produits.chances).
 -- Badge de la chance du serveur en haut au centre tant qu'elle dure : multiplicateur et temps restant.
+-- Manette (H-046) : Y fait comme un appui sur l'offre, X ouvre ou ferme les chances, B les ferme ; le bouton d'achat est
+-- sélectionné à l'ouverture (A achète au lieu de lancer le saut). Les touches s'affichent sur l'offre.
+local GuiService = game:GetService("GuiService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -47,6 +51,7 @@ local titre: TextLabel
 local sousTitre: TextLabel
 local consigne: TextLabel -- ce que fait un appui sur l'offre
 local aide: TextButton
+local toucheOffre: TextLabel -- « Y », visible à la manette
 local panneau: Frame
 local acheter: TextButton
 local lignes: { { liste: any?, i: number?, valeur: TextLabel } } = {}
@@ -120,6 +125,14 @@ local function maj()
 	panneau.Visible = offre.Visible and panneauOuvert
 	if panneau.Visible then
 		majChances()
+	end
+	local manette = Interface.manette()
+	aide.Text = if manette then "X" else "?"
+	toucheOffre.Visible = manette
+	if manette and panneau.Visible and acheter.Visible then
+		GuiService.SelectedObject = acheter
+	elseif GuiService.SelectedObject == acheter then
+		GuiService.SelectedObject = nil
 	end
 	local actif = player:GetAttribute("SautChanceuxActif") == true
 	titre.Text = string.format(Textes.SAUT_CHANCEUX, Produits.SAUT_CHANCEUX)
@@ -323,6 +336,19 @@ local function construire()
 	bord.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	bord.Parent = aide
 
+	toucheOffre = texte(offre, 18)
+	toucheOffre.Name = "Touche"
+	toucheOffre.AutoLocalize = false
+	toucheOffre.AnchorPoint = Vector2.new(0.5, 0.5)
+	toucheOffre.Position = UDim2.fromScale(0, 1)
+	toucheOffre.Size = UDim2.fromOffset(28, 28)
+	toucheOffre.BackgroundTransparency = 0
+	toucheOffre.BackgroundColor3 = FOND
+	toucheOffre.Text = "Y"
+	toucheOffre.ZIndex = 2
+	toucheOffre.Visible = false
+	arrondir(toucheOffre, 14)
+
 	construirePanneau(ecran)
 
 	badge = texte(ecran, 22)
@@ -356,7 +382,7 @@ function SautChanceux.demarrer()
 		majBadge()
 	end)
 
-	offre.Activated:Connect(function()
+	local function choisirOffre()
 		Interface.rebond(offre, 1.08)
 		if reserve() > 0 then
 			Remotes.ActiverSautChanceux:FireServer(player:GetAttribute("SautChanceuxActif") ~= true)
@@ -365,11 +391,25 @@ function SautChanceux.demarrer()
 			panneauOuvert = true
 			maj()
 		end
-	end)
-	aide.Activated:Connect(function()
+	end
+	local function voirChances()
 		panneauOuvert = not panneauOuvert
 		maj()
+	end
+	offre.Activated:Connect(choisirOffre)
+	aide.Activated:Connect(voirChances)
+	-- manette : le jeu ne donne aucune sélection pendant la jauge (A lance le saut), chaque action a sa touche
+	UserInputService.InputBegan:Connect(function(input, traite)
+		if not offre.Visible or traite then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.ButtonY then
+			choisirOffre()
+		elseif input.KeyCode == Enum.KeyCode.ButtonX or (input.KeyCode == Enum.KeyCode.ButtonB and panneauOuvert) then
+			voirChances()
+		end
 	end)
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(maj)
 	acheter.Activated:Connect(function()
 		if Produits.LISTE.SautChanceux.id ~= 0 then
 			Interface.rebond(acheter, 1.06)

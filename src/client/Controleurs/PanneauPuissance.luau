@@ -4,8 +4,11 @@
 -- la valeur part au serveur (ChoisirPuissance) au lâcher. C'est le seul réglage qui change la distance ([[Saut]]).
 -- Style de la maquette « 5 · Puissance » de la planche Jackpot (T-502) : valeur en rose et maximum en blanc, curseur
 -- blanc lumineux, pastille de la sous-zone d'atterrissage (« DÉSERT 2 »).
+-- Manette (H-046) : la barre est sélectionnée à l'ouverture ; croix directionnelle ou stick, à gauche et à droite.
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -22,6 +25,8 @@ local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
 local MIN = Squat.PUISSANCE_DEPART
+local VITESSE_MANETTE = 0.35 -- part de la barre parcourue par seconde, touche tenue
+local SEUIL_STICK = 0.5
 
 local Panneau = {}
 
@@ -30,6 +35,10 @@ local lblValeur: TextLabel, lblArrivee: TextLabel
 local barre: Frame, curseur: Frame
 local valeur = MIN
 local glisse = false
+local tenues = {} -- croix directionnelle : touches enfoncées
+local stick = 0 -- stick gauche, de -1 à 1
+local place = 1 -- place du curseur réglée à la manette, de 0 à 1
+local boucle: RBXScriptConnection? = nil -- tourne tant qu'une direction est tenue
 
 local function maximum(): number
 	local max = player:GetAttribute("PuissanceMax")
@@ -71,7 +80,51 @@ local function estAppui(input: InputObject): boolean
 	return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
 end
 
+-- Direction tenue à la manette quand la barre est sélectionnée : -1, 0 ou 1
+local function direction(): number
+	if not gui.Enabled or GuiService.SelectedObject ~= barre then
+		return 0
+	end
+	local x = if math.abs(stick) >= SEUIL_STICK then stick else 0
+	x += if tenues[Enum.KeyCode.DPadRight] then 1 else 0
+	x -= if tenues[Enum.KeyCode.DPadLeft] then 1 else 0
+	return math.sign(x)
+end
+
+local function arreterManette()
+	if boucle then
+		boucle:Disconnect()
+		boucle = nil
+		glisse = false
+		Remotes.ChoisirPuissance:FireServer(valeur)
+	end
+end
+
+local function reglerManette()
+	if boucle or glisse or direction() == 0 then
+		return
+	end
+	local max = maximum()
+	if max <= MIN then
+		return
+	end
+	glisse = true
+	-- un appui bref bouge toujours d'au moins une unité
+	afficher(math.clamp(valeur + direction(), MIN, max))
+	place = (valeur - MIN) / (max - MIN)
+	boucle = RunService.Heartbeat:Connect(function(dt)
+		local d = direction()
+		if d == 0 then
+			arreterManette()
+			return
+		end
+		place = math.clamp(place + d * VITESSE_MANETTE * dt, 0, 1)
+		afficher(math.floor(MIN + place * (max - MIN) + 0.5))
+	end)
+end
+
 local function fermer()
+	arreterManette()
 	glisse = false
 	Interface.fermer(gui)
 end
@@ -95,6 +148,9 @@ function Panneau.demarrer()
 	lblArrivee = cadre:WaitForChild("Arrivee"):WaitForChild("Contenu"):WaitForChild("Zone") :: TextLabel
 	barre = cadre:WaitForChild("Barre") :: Frame
 	curseur = barre:WaitForChild("Curseur") :: Frame
+	barre.Selectable = true
+	barre.NextSelectionLeft = barre -- gauche et droite règlent la puissance, haut et bas changent de bouton
+	barre.NextSelectionRight = barre
 
 	local hud = Interface.ecran("HudPrincipal")
 	local boutonRegler = hud:WaitForChild("Valeurs"):WaitForChild("Puissance"):WaitForChild("Regler") :: GuiButton
@@ -103,7 +159,7 @@ function Panneau.demarrer()
 			fermer()
 		else
 			majDepuisServeur()
-			Interface.ouvrir(gui, nil, boutonRegler)
+			Interface.ouvrir(gui, barre, boutonRegler)
 		end
 	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
@@ -124,7 +180,17 @@ function Panneau.demarrer()
 			regler(input.Position.X)
 		end
 	end)
+	UserInputService.InputBegan:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.DPadLeft or input.KeyCode == Enum.KeyCode.DPadRight then
+			tenues[input.KeyCode] = true
+			reglerManette()
+		end
+	end)
 	UserInputService.InputChanged:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.Thumbstick1 then
+			stick = input.Position.X
+			reglerManette()
+		end
 		if
 			glisse
 			and (
@@ -136,6 +202,10 @@ function Panneau.demarrer()
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(input)
+		tenues[input.KeyCode] = nil
+		if input.KeyCode == Enum.KeyCode.Thumbstick1 then
+			stick = 0
+		end
 		if glisse and estAppui(input) then
 			glisse = false
 			Remotes.ChoisirPuissance:FireServer(valeur)
