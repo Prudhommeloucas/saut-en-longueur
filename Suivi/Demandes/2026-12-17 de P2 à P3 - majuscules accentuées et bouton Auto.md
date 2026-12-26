@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-17
 tache: T-502
 ---
@@ -26,3 +26,5 @@ Partie de test de la place partagée le 2026-12-17 (saut auto, captures, révél
 Vu en jouant, pendant que T-801 attend Rojo. Ce sont tes écrans : je n'y touche pas sans ton accord.
 
 ## Réponse
+
+2026-12-26 : Tout est en place : plus aucun `string.upper` dans les écrans, `Style.majuscules` partout (vérifié par P2).

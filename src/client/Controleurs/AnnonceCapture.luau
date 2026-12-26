@@ -20,6 +20,7 @@ local Textes = require(Config:WaitForChild("Textes"))
 local Index = require(Config:WaitForChild("Index"))
 local RevConfig = require(Config:WaitForChild("Revelation"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
+local Traduction = require(Shared:WaitForChild("Util"):WaitForChild("Traduction"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
@@ -81,13 +82,11 @@ local function montrer(a: Annonce): boolean
 	local couleurs = couleursRarete(modeleEspece)
 	local mut = Habillage.mutation(a.mutation)
 	local tailleInfo = Habillage.taille(a.taille)
-	local mots = { Habillage.nom(modeleEspece) }
-	if mut then
-		table.insert(mots, mut.nom)
-	end
-	if tailleInfo.id ~= "Normale" then
-		table.insert(mots, tailleInfo.nom)
-	end
+	local nomComplet = Traduction.nomAnimal(
+		Habillage.nom(modeleEspece),
+		if mut then mut.nom else nil,
+		if tailleInfo.id ~= "Normale" then tailleInfo.nom else nil
+	)
 	local couleurNom = if mut then Habillage.couleurMutation(mut.id) else couleurs[#couleurs]
 
 	local bandeau = nouveau("Frame", {
@@ -214,7 +213,7 @@ local function montrer(a: Annonce): boolean
 			string.format(
 				'<font family="rbxasset://fonts/families/GothamSSm.json" weight="heavy" size="21" color="#%s"><i>%s</i></font>',
 				hex(couleurNom),
-				Style.majuscules(table.concat(mots, " "))
+				Style.majuscules(nomComplet)
 			)
 		),
 	}, colonne)

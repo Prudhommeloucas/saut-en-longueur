@@ -25,6 +25,7 @@ local Index = require(Config:WaitForChild("Index"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Habillage = require(Shared:WaitForChild("Util"):WaitForChild("HabillageAnimal"))
+local Traduction = require(Shared:WaitForChild("Util"):WaitForChild("Traduction"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local Cinema = require(script.Parent.CinemaSaut)
@@ -38,6 +39,11 @@ local HAUT = Vector3.yAxis
 local AVANT = Vector3.xAxis -- le couloir part vers +X : l'animal arrive de devant le joueur
 local BLANC = Color3.new(1, 1, 1)
 local NOIR = Color3.new(0, 0, 0)
+
+-- Bannière d'annonce (px), sur grand écran puis sur téléphone
+local BANDEAU_HAUT, BANDEAU_ECART = 56, 6
+local BANDEAU_TAILLE, BANDEAU_TEXTE = 46, 24
+local BANDEAU_TAILLE_TELEPHONE, BANDEAU_TEXTE_TELEPHONE = 28, 15
 
 -- Son de Config/Sons hors de ceux que CinemaSaut charge (pièces de la fin)
 local function jouerSon(nom: string, volume: number, vitesse: number?)
@@ -201,6 +207,18 @@ local function montrerTitre(label: TextLabel, texte: string, couleur: Color3)
 		tween(echelle, 0.4, { Scale = 1 }, Enum.EasingStyle.Back)
 	end
 	label.Visible = true
+end
+
+-- Bannière d'annonce : à BANDEAU_HAUT du bord, taille normale. Sur un téléphone le compteur commence trop haut pour
+-- elle : elle rapetisse et se pose juste au-dessus de lui.
+local function placerAnnonce()
+	local texte = annonce:WaitForChild("Texte") :: TextLabel
+	local hautTitre = gui.AbsoluteSize.Y * (titre.Position.Y.Scale - titre.Size.Y.Scale / 2) - BANDEAU_ECART
+	local serre = BANDEAU_HAUT + BANDEAU_TAILLE > hautTitre
+	local taille = if serre then BANDEAU_TAILLE_TELEPHONE else BANDEAU_TAILLE
+	annonce.Size = UDim2.fromOffset(0, taille)
+	annonce.Position = UDim2.new(0.5, 0, 0, if serre then math.max(4, hautTitre - taille) else BANDEAU_HAUT)
+	texte.TextSize = if serre then BANDEAU_TEXTE_TELEPHONE else BANDEAU_TEXTE
 end
 
 -- Remet l'écran à zéro
@@ -638,15 +656,13 @@ function Revelation.jouer(capture: Capture, char: Model)
 		Cinema.poussiere(place, 18, 10)
 		Cinema.son("SautImpulsion", 0.9, 1.2)
 		vignette(couleurMut, RevConfig.VIGNETTE * 0.6, 0.4)
-		-- nom sous le compteur : espèce, mutation, taille
-		local motsNom = { Habillage.nom(modele) }
-		if mut then
-			table.insert(motsNom, mut.nom)
-		end
-		if tailleInfo.id ~= "Normale" then
-			table.insert(motsNom, tailleInfo.nom)
-		end
-		montrerTitre(sousTitre, Style.majuscules(table.concat(motsNom, " ")), couleurMut)
+		-- nom sous le compteur : espèce, mutation, taille, dans la langue du joueur
+		local nomComplet = Traduction.nomAnimal(
+			Habillage.nom(modele),
+			if mut then mut.nom else nil,
+			if tailleInfo.id ~= "Normale" then tailleInfo.nom else nil
+		)
+		montrerTitre(sousTitre, Style.majuscules(nomComplet), couleurMut)
 		-- Sons de l'apparition : signature de la rareté, cri de l'animal, mutation, grande taille
 		jouerRev(SonsRev.rarete[rarete] or SonsRev.rarete.Commun)
 		task.delay(SonsRev.criDecalage, function()
@@ -667,7 +683,8 @@ function Revelation.jouer(capture: Capture, char: Model)
 		end
 		if grand then
 			local texteAnnonce = annonce:WaitForChild("Texte") :: TextLabel
-			texteAnnonce.Text = string.format(Textes.REVELATION_ANNONCE, player.DisplayName, table.concat(motsNom, " "))
+			texteAnnonce.Text = string.format(Textes.REVELATION_ANNONCE, player.DisplayName, nomComplet)
+			placerAnnonce()
 			annonce.Visible = true
 			Interface.rebond(annonce, 1.2)
 		end
@@ -794,6 +811,7 @@ function Revelation.arreter()
 end
 
 function Revelation.demarrer()
+	task.spawn(Traduction.langue) -- charge le traducteur d'avance : l'attendre couperait la première révélation
 	gui = Interface.ecran("EcranRevelation")
 	local groupe = gui:WaitForChild("Groupe") :: Frame
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale)

@@ -20,3 +20,4 @@ T-502 est encore affichée « en cours » : il faut savoir si l'ouverture (T-805
 
 ## Réponse
 
+2026-12-26 : point 1 réglé, T-502 est reprise par P2 avec l'accord de Mathieu. **Restent les points 2 et 3** (dates des essais).

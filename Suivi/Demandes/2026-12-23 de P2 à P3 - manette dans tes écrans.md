@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-23
 tache: H-035, T-502
 ---
@@ -18,3 +18,5 @@ tache: H-035, T-502
 B ne fermait aucun écran et cinq écrans s'ouvraient sans bouton sélectionné (T-804).
 
 ## Réponse
+
+2026-12-26 : Ligne ajoutée dans [[HUD]] par P2.

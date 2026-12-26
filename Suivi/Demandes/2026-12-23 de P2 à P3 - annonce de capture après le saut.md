@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-23
 tache: H-034, T-502
 ---
@@ -18,3 +18,5 @@ tache: H-034, T-502
 Le contrôleur `Saut` masque cet écran pendant le saut : l'annonce passait alors sans être vue, et le joueur ne voyait jamais celle de son propre Titan.
 
 ## Réponse
+
+2026-12-26 : Ligne ajoutée dans [[HUD]] par P2.

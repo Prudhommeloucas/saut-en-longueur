@@ -220,10 +220,17 @@ local function construire()
 	end
 end
 
+-- Éléments du panneau de droite, propres à l'onglet Zones
+local PANNEAU_ZONES = { "Panneau", "Detail", "Pointilles", "Recompense", "Recuperer" }
+
 -- Onglet actif : bleu cerclé d'or, texte blanc ; l'autre bleu nuit, texte gris clair
 local function montrerOnglet(zones: boolean)
 	cadre.PageZones.Visible = zones
 	cadre.PageLimites.Visible = not zones
+	-- le panneau de droite parle de l'animal choisi dans Zones : caché dans Limités, dont la page prend sa place
+	for _, nom in PANNEAU_ZONES do
+		cadre[nom].Visible = zones
+	end
 	for _, o in { { cadre.OngletZones, zones }, { cadre.OngletLimites, not zones } } do
 		local onglet, actif = o[1], o[2]
 		onglet.UIGradient.Color = if actif
@@ -244,6 +251,8 @@ function EcranIndex.demarrer()
 	Interface.suivreEchelle(groupe:WaitForChild("Echelle") :: UIScale, TAILLE_ECRAN)
 	cadre = groupe:WaitForChild("FenetreJackpot") :: Frame
 	cadre:WaitForChild("ModeleZone")
+	local limites = cadre:WaitForChild("PageLimites") :: Frame
+	limites.Size = UDim2.new(1, -2 * limites.Position.X.Offset, limites.Size.Y.Scale, limites.Size.Y.Offset)
 	for _, m in ReplicatedStorage:WaitForChild("Assets"):WaitForChild("Animaux"):GetChildren() do
 		local zone, rang = m:GetAttribute("Zone"), m:GetAttribute("Rang")
 		if type(zone) == "number" and type(rang) == "number" and rang >= 1 and rang <= CASES then

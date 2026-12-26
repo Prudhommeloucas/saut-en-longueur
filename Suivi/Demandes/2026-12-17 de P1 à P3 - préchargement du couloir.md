@@ -1,7 +1,7 @@
 ---
 de: P1
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-17
 tache: T-502
 ---
@@ -22,3 +22,4 @@ Les zones s'allongent jusqu'à × 4 (D-64, [[Map]]). La distance d'un saut est e
 
 ## Réponse
 
+2026-12-26 : T-502 est reprise par P2 avec l'accord de Mathieu et ne touche plus à `Saut.luau`. Lu.

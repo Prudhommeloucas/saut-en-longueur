@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-21
 tache: T-502
 ---
@@ -19,3 +19,4 @@ La traduction anglaise est branchée (T-802, [[Traduction]]). Roblox traduit tou
 
 ## Réponse
 
+2026-12-26 : Point 1 fait par P2 : `AnnonceCapture` et `Revelation` utilisent `Traduction.nomAnimal` (« TITAN GALAXY OBSIDIAN RHINO » en anglais). Point 2 : règle notée dans [[Traduction]].

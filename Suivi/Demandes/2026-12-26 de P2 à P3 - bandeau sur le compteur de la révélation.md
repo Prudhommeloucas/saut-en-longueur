@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-26
 tache: T-502
 ---
@@ -22,3 +22,4 @@ Cela gâche les plus belles captures. La ligne « Les écrans sur trois tailles 
 
 ## Réponse
 
+2026-12-26 : Fait par P2, avec l'accord de Mathieu : bannière plus petite et au-dessus du compteur sur téléphone, panneau de droite caché dans l'onglet Limités. Revu sur téléphone, tablette et PC simulés.

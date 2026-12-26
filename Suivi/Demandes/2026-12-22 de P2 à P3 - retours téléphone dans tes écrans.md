@@ -1,7 +1,7 @@
 ---
 de: P2
 pour: P3
-etat: ouverte
+etat: fait
 date: 2026-12-22
 tache: H-028, T-502
 ---
@@ -30,3 +30,5 @@ Je n'ai pas touché à [[HUD]], que tu as réservée. Tu peux y coller ceci :
 - **Écran tactile** (`Interface.tactile()` : tactile sans clavier) : Index et Boutique côte à côte en haut à gauche, en plus petit, puissance et argent juste dessous ; Animaux en haut à droite, « Auto » dessous. Le code déplace les objets (`HudPrincipal.rangerTactile`, `SautAuto`, `PanneauPuissance`) ; ton HUD dans Studio et la version PC ne changent pas. Si tu changes la place des boutons dans Studio, vérifie aussi le téléphone.
 - **Vente** : la fenêtre ne liste et ne vend que le sac à dos (D-66), `TitreEnclos` reste caché. Dans l'écran Animaux, « VENDRE » est caché pour un animal de l'enclos.
 - **Plein écran** : un ScreenGui avec `IgnoreGuiInset` s'arrête à la zone sûre d'un téléphone à encoche. Un voile ou un flash qui doit tout couvrir prend `ScreenInsets = None` (`CinemaPlein`, `FonduSaut`, `BordsRevelation`). `Revelation` sort `Assombri` d'`EcranRevelation` au démarrage pour cette raison.
+
+2026-12-26 : Reporté dans [[HUD]] par P2.
