@@ -38,7 +38,7 @@ Chargement et sauvegarde de la progression des joueurs, sans perte ni double. Se
 ## Studio
 
 - `MODE_STUDIO = "reel"` (par défaut) : Studio lit et écrit le vrai magasin, avec le profil de son compte. `"fictif"` : profil neuf à chaque Play, rien n'est écrit.
-- Lire une sauvegarde marche aussi en mode Édition, par `execute_luau` (vérifié le 2026-12-26). Open Cloud refuse le jeton du MCP.
+- Lire une sauvegarde marche aussi en mode Édition, par `execute_luau` (vérifié le 2026-12-26). Open Cloud refuse le jeton du MCP. Écrire demande en plus l'autorisation MCP `universe-datastores.objects:update` (Studio, Paramètres de l'assistant, Autorisations MCP), à couper après usage (2026-12-26).
 - Repartir de zéro à T-301 : les profils de test de l'ancien magasin ProfileStore (`SautEnLongueur_Profils`) ne sont pas repris.
 
 ## Classements (T-504, H-026)
