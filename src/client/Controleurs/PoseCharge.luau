@@ -1,5 +1,5 @@
--- PoseCharge : le mouvement du joueur pendant la charge du saut, au décollage et à la réception, posé par le code
--- (moteur Posture). Chaque joueur le pose chez lui : sur son propre personnage (contrôleur Saut) et, pour la charge, sur
+-- PoseCharge : le mouvement du joueur pendant la charge du saut et au décollage, posé par le code (moteur
+-- Posture) ; la suite, en vol et au sol, est dans PoseVol. Chaque joueur le pose chez lui : sur son propre personnage (contrôleur Saut) et, pour la charge, sur
 -- ceux des autres (attribut EnSaut posé par le serveur), donc la charge est vue de tous.
 --
 -- Charge (H-044), une suite de poses clés : un petit rebond pour prendre l'élan, un bond bras levés, puis le joueur
@@ -220,43 +220,6 @@ local LANCEMENT: { Cle } = {
 	},
 }
 
--- Réception : r de 0 (impact) à 1 (debout) ; genoux pliés qui amortissent, bras en avant pour l'équilibre
-local RECEPTION: { Cle } = {
-	{
-		a = 0,
-		pose = {
-			bassin = -18,
-			buste = -16,
-			tete = 28,
-			hanche = 96,
-			ecartJambe = 10,
-			genou = -128,
-			talon = 0,
-			epaule = 40,
-			ecartBras = 28,
-			coude = 25,
-			poignet = 0,
-		},
-	},
-	{
-		a = 0.3,
-		pose = {
-			bassin = -20,
-			buste = -18,
-			tete = 26,
-			hanche = 100,
-			ecartJambe = 10,
-			genou = -134,
-			talon = 0,
-			epaule = 30,
-			ecartBras = 30,
-			coude = 30,
-			poignet = 0,
-		},
-	},
-	{ a = 1, pose = REPOS },
-}
-
 local PoseCharge = {}
 
 local lisse = Posture.lisse
@@ -271,17 +234,11 @@ function PoseCharge.poser(char: Model, t: number, sol: number?)
 	Posture.poser(char, pose, math.sin(t * 57) * 1.6 * tension)
 end
 
--- Pose le décollage, q secondes (temps ralenti) après le départ ; sol : hauteur des pieds au départ ; poids de 1 à 0
--- pour laisser la place à l'animation de vol
-function PoseCharge.lancement(char: Model, q: number, sol: number, poids: number)
+-- Pose le décollage, q secondes (temps ralenti) après le départ ; sol : hauteur des pieds au départ
+function PoseCharge.lancement(char: Model, q: number, sol: number)
 	local pose = Posture.interpoler(LANCEMENT, q / FIN_LANCEMENT)
 	pose.haut = sol * math.exp(-9 * q)
-	Posture.poser(char, pose, 0, poids)
-end
-
--- Pose la réception au point r (0 : impact, 1 : debout). À appeler à chaque image, puis remettre.
-function PoseCharge.reception(char: Model, r: number)
-	Posture.poser(char, Posture.interpoler(RECEPTION, r))
+	Posture.poser(char, pose)
 end
 
 -- Remet les articulations à l'animation

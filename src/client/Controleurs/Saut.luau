@@ -40,6 +40,7 @@ local SautAuto = require(script.Parent.SautAuto)
 local Passes = require(Config:WaitForChild("Passes"))
 local AnneauxSaut = require(script.Parent.Parent:WaitForChild("AnneauxSaut"))
 local EffetsSaut = require(script.Parent.Parent:WaitForChild("EffetsSaut"))
+local PoseVol = require(script.Parent.Parent:WaitForChild("PoseVol"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
 local player = Players.LocalPlayer
@@ -237,6 +238,7 @@ end
 local function reinitialiser()
 	RunService:UnbindFromRenderStep("Saut")
 	Revelation.arreter()
+	PoseVol.arreter()
 	if player.Character then
 		PoseCharge.remettre(player.Character)
 	end
@@ -294,12 +296,14 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	hrp.AssemblyLinearVelocity = Vector3.zero
 	hrp.AssemblyAngularVelocity = Vector3.zero -- la vrille du vol continuait après l'arrêt (H-041)
 	hum:ChangeState(Enum.HumanoidStateType.Landed)
-	-- Réception amortie posée par le code (PoseCharge) : genoux pliés à l'impact, puis le joueur se relève ; ensuite,
-	-- ses animations par défaut reprennent. (L'ancienne animation de réception faisait un petit saut.)
+	-- Réception posée par le code (PoseVol) et tenue jusqu'au retour, par-dessus les animations par défaut, que les autres
+	-- voient. (L'ancienne animation de réception faisait un petit saut.)
 	if pistes.vol then
 		pistes.vol:Stop(0.05)
 	end
-	PoseCharge.reception(char, 0)
+	animationsParDefaut(char, true)
+	PoseVol.arreter()
+	PoseVol.atterrir(char, 0)
 
 	local liste = sousZones()
 	local sz = sousZoneEn(liste, arrivee.X)
@@ -310,7 +314,9 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	task.delay(0.07, function()
 		Cinema.onde(arrivee + HAUT * 0.3, 44 * echelle, 1, OR, 0.55)
 	end)
-	Cinema.poussiere(arrivee, 45, 30, sol:Lerp(Color3.new(1, 1, 1), 0.5))
+	for _, cote in { Vector3.new(-5, 0, 0), Vector3.new(-3, 0, -5), Vector3.new(-3, 0, 5) } do -- pas devant le joueur
+		Cinema.poussiere(arrivee + cote, 9, 16, sol:Lerp(Color3.new(1, 1, 1), 0.5))
+	end
 	Cinema.flash(0.55, 0.35)
 	Cinema.flou(10, 0.3)
 	Cinema.secousse(1)
@@ -333,7 +339,6 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	-- Image figée un instant, puis la caméra tourne lentement autour du joueur
 	local camImpact = cam.CFrame
 	local o0 = camImpact.Position - fin
-	local releve = false
 	local debut = os.clock()
 	lier(function()
 		local t = os.clock() - debut
@@ -341,16 +346,7 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 			cam.CFrame = camImpact * Cinema.secousseCF()
 			return
 		end
-		if releve == false then
-			local r = (t - SautConfig.ARRET_IMPACT) / SautConfig.DUREE_RECEPTION
-			if r < 1 then
-				PoseCharge.reception(char, r)
-			else
-				releve = true
-				PoseCharge.remettre(char)
-				animationsParDefaut(char, true)
-			end
-		end
+		PoseVol.atterrir(char, t - SautConfig.ARRET_IMPACT)
 		local a = lisse((t - SautConfig.ARRET_IMPACT) / SautConfig.ATTENTE_ATTERRISSAGE)
 		local o = orbite(o0, CameraConfig.SAUT_ORBITE_FIN, a)
 		cam.CFrame = CFrame.lookAt(fin + o, fin + HAUT * 0.8) * Cinema.secousseCF()
@@ -421,7 +417,7 @@ local function voler(
 	local appel = piste(hum, "appel", SautConfig.ANIM_APPEL, false)
 	local vol = piste(hum, "vol", SautConfig.ANIM_VOL, true)
 	if appel then
-		appel:Play(0.05) -- vue des autres ; chez le joueur, PoseCharge pose le décollage par-dessus
+		appel:Play(0.05) -- vue des autres ; chez le joueur, PoseCharge puis PoseVol posent le corps par-dessus
 	end
 
 	-- Décollage
@@ -517,14 +513,15 @@ local function voler(
 	local ecart = Vector2.zero -- écart du joueur autour de l'arc : X = de côté (Z du monde), Y = en hauteur
 	local pris, serie = 0, 0
 	local dCourante, arriveeCourante = distance, arrivee
-	local tBoost, tVrille = -math.huge, -math.huge
+	local tBoost = -math.huge
 	local pPrec: Vector3? = nil
 	local dirCorps = AVANT
+	local placeCorps: CFrame? = nil -- place du joueur à cette image
 	local passage = false
 	local consigneOtee = false
 	local repere = CFrame.lookAlong(pieds, AVANT)
 	local relais = 0.35 + 0.25 * math.clamp((dureeVol - 2) / 2, 0, 1) -- s pour passer du plan du décollage à la poursuite
-	local ralentiVu, sorti, poseRendue = false, false, false
+	local ralentiVu, sorti = false, false
 
 	local function remettreCouleurs()
 		task.delay(0.35, function()
@@ -561,7 +558,8 @@ local function voler(
 			h = bosse(ici.Y - cible.Y, gain),
 			reprise = 0,
 		}
-		tBoost, tVrille = t, t
+		tBoost = t
+		PoseVol.anneau(serie, pris == #anneaux)
 		local titre = if pris == #anneaux
 			then SautConfig.TEXTE_TOUS
 			elseif serie > 1 then string.format(SautConfig.TEXTE_COMBO, serie)
@@ -577,12 +575,13 @@ local function voler(
 		Cinema.son("VolPassage", 0.7, 1.2)
 		Cinema.son("SautImpulsion", 0.5, 1.3)
 		Cinema.battement()
-		AnneauxSaut.bouffee(hrp.Position, 24, 18, 2.5)
+		AnneauxSaut.bouffee(hrp.Position, 10, 18, 1.4)
 	end
 
 	local function rater(an: AnneauVol)
 		an.etat = "rate"
 		serie = 0
+		PoseVol.rater()
 		AnneauxSaut.rater(an.objet)
 		Cinema.son("VolPassage", 0.35, 0.7)
 	end
@@ -640,6 +639,7 @@ local function voler(
 		elseif not lance and not sorti then
 			sorti = true
 			EffetsSaut.vitesse(1)
+			PoseVol.commencer(char)
 			Cinema.son("VolPassage", 0.9, 1.1)
 			Cinema.son("SautSouffle", 0.8, 1.2)
 			Cinema.flou(10, 0.3)
@@ -652,14 +652,8 @@ local function voler(
 			end
 			montrerConsigne()
 		end
-		if not poseRendue then
-			local poids = 1 - lisse((t - dureeLancement - 0.05) / 0.3)
-			if poids > 0 then
-				PoseCharge.lancement(char, q, solDepart, poids)
-			else
-				poseRendue = true
-				PoseCharge.remettre(char)
-			end
+		if lance then
+			PoseCharge.lancement(char, q, solDepart)
 		end
 
 		-- Caméra : plan du décollage (A, Config/Camera.SAUT_RAIL) ; puis derrière l'arc, pour voir les
@@ -671,7 +665,7 @@ local function voler(
 		local recul = 1 + CameraConfig.SAUT_CHASSE_RECUL * math.exp(-depuisBoost * 3)
 		local decal = Vector3.new(0, ecart.Y, ecart.X)
 		local posChasse = base + decal * suivi + Vector3.new(chasse.X * recul, chasse.Y, chasse.Z)
-		local regardChasse = base + decal * (2 * suivi) + AVANT * CameraConfig.SAUT_CHASSE_VISEE + HAUT
+		local regardChasse = base + decal * (2 * suivi) + CameraConfig.SAUT_CHASSE_VISEE
 		local depuisSortie = t - dureeLancement
 		local wA = 1 - lisse(depuisSortie / relais)
 		local impulsion = if lance then 0 else math.exp(-depuisSortie * 5)
@@ -758,16 +752,32 @@ local function voler(
 			end
 		end
 
-		-- Corps : tourné dans le sens de la course, penché dans les virages, une vrille à chaque anneau
+		-- Corps : tourné dans le sens de la course, penché dans les virages, une figure à chaque anneau (PoseVol)
 		if t < finArc then
 			local vit = if pPrec then (p - pPrec) / math.max(dt, 1e-3) else AVANT
 			local avance = math.max(vit.X, 1)
-			local dir =
-				Vector3.new(1, math.clamp(vit.Y / avance, -0.8, 0.8) * 0.6, math.clamp(vit.Z / avance, -0.8, 0.8) * 0.6)
+			local restant = finArc - t
+			local pente = 0.6 * lisse(restant / SautConfig.RAMENE_DUREE) -- il se redresse avant de toucher le sol
+			local dir = Vector3.new(
+				1,
+				math.clamp(vit.Y / avance, -0.8, 0.8) * pente,
+				math.clamp(vit.Z / avance, -0.8, 0.8) * 0.6
+			)
 			dirCorps = if lance then AVANT else dirCorps:Lerp(dir.Unit, 1 - math.exp(-dt * 10))
 			local penche = math.clamp(-vitEcart.X * 0.03, -0.8, 0.8)
-			local vrille = -2 * math.pi * lisse((t - tVrille) / 0.5)
-			hrp.CFrame = CFrame.lookAt(p, p + dirCorps) * CFrame.Angles(0, 0, penche + vrille)
+			local figure = CFrame.identity
+			if not lance then
+				figure = PoseVol.maj(char, dt, {
+					vitesse = 1 + k * math.cos(2 * math.pi * u),
+					monte = vit.Y > 0,
+					virage = vitEcart.X,
+					restant = restant,
+					anneau = if devant and devant.etat == "devant" then (devant.x - p.X) / avance else math.huge,
+				})
+			end
+			local place = CFrame.lookAt(p, p + dirCorps) * CFrame.Angles(0, 0, penche) * figure
+			placeCorps = place
+			hrp.CFrame = place
 			hrp.AssemblyLinearVelocity = vit
 		end
 		pPrec = p
@@ -807,13 +817,23 @@ local function voler(
 		end
 	end)
 
+	-- La physique avance encore le joueur de vitesse x durée d'image, après la caméra : il s'affichait jusqu'à 10 studs
+	-- trop loin, et tremblait. Il est donc remis à sa place juste avant l'affichage (H-045).
+	local recale = RunService.Heartbeat:Connect(function()
+		if placeCorps and etat == "vol" then
+			hrp.CFrame = placeCorps
+		end
+	end)
+
 	-- Fin du vol : l'heure d'arrivée recule à chaque anneau
 	repeat
 		task.wait()
 		if etat ~= "vol" or player.Character ~= char then
+			recale:Disconnect()
 			return
 		end
 	until os.clock() - debut >= arc.t0 + arc.T
+	recale:Disconnect()
 	if not consigneOtee then
 		Cinema.consigne(nil)
 	end

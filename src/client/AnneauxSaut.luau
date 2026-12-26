@@ -253,7 +253,8 @@ local function souffler(a: Anneau, force: number, duree: number)
 	end
 end
 
--- Traversé : la rafale éclate (plus fort en série), onde d'air dans le plan de l'anneau, bouffée de poussière
+-- Traversé : la rafale éclate (plus fort en série), onde d'air dans le plan de l'anneau ; rien au centre, où l'on doit
+-- voir la figure du joueur (H-045)
 function AnneauxSaut.traverser(a: Anneau, serie: number)
 	if a.fini then
 		return
@@ -261,7 +262,7 @@ function AnneauxSaut.traverser(a: Anneau, serie: number)
 	a.fini = true
 	sonRafale(serie)
 	local force = 1 + 0.2 * math.min(serie - 1, 4)
-	souffler(a, a.rayon * 4 * force, 0.9)
+	souffler(a, a.rayon * 4 * force, 0.6)
 	-- Onde d'air : un cercle de bouts d'air qui s'élargit en s'effaçant
 	local nb = 18
 	for i = 1, nb do
@@ -276,7 +277,6 @@ function AnneauxSaut.traverser(a: Anneau, serie: number)
 		tween(p, 0.55, { CFrame = CFrame.lookAt(loin, loin + dir), Size = p.Size * 0.4, Transparency = 1 })
 		Debris:AddItem(p, 0.6)
 	end
-	AnneauxSaut.bouffee(a.centre, math.round(30 * force), a.rayon * 6, a.rayon * 0.5)
 end
 
 -- Raté : le vent tombe, l'anneau se défait doucement

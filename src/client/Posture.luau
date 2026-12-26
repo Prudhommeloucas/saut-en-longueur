@@ -1,5 +1,5 @@
 -- Posture : pose un personnage R15 par le code, d'après des poses clés (angles en degrés), pour les mouvements qui ne
--- sont pas des animations : charge et réception du saut (PoseCharge), squats (PoseSquat).
+-- sont pas des animations : charge du saut (PoseCharge), vol et réception (PoseVol), squats (PoseSquat).
 --
 -- Les articulations sont des AnimationConstraint (avatars actuels : on pose leur Transform) ou des Motor6D (anciens
 -- rigs : on décale leur C0). L'Animator réécrit les Transform à chaque image, juste avant la physique : la pose est
@@ -16,7 +16,10 @@ local RunService = game:GetService("RunService")
 -- talon : négatif = sur la pointe des pieds ; torsionBras : rotation du bras sur lui-même, après l'écart, pour que le
 -- coude plie le bras vers le haut (bras qui tiennent une barre sur les épaules) ; facultative, 0 par défaut ;
 -- haut : studs dont tout le corps monte (bond, sol qui s'enfonce) ; ancre : 1 pour reculer le bassin de ce qu'il faut
--- pour que les pieds ne glissent pas vers l'avant en flexion ; facultatives, 0 par défaut.
+-- pour que les pieds ne glissent pas vers l'avant en flexion ; facultatives, 0 par défaut ;
+-- libre : 1 quand le corps est en l'air (il ne descend plus pour poser les pieds, qui suivent les jambes) ;
+-- torsionBuste : rotation du buste (positif : épaule droite vers l'avant) ;
+-- biais… : ajouté au côté droit et retiré au côté gauche, pour une pose qui n'est pas symétrique ; facultatives, 0.
 export type Pose = {
 	bassin: number,
 	buste: number,
@@ -32,6 +35,14 @@ export type Pose = {
 	torsionBras: number?,
 	haut: number?,
 	ancre: number?,
+	libre: number?,
+	torsionBuste: number?,
+	biaisHanche: number?,
+	biaisGenou: number?,
+	biaisTalon: number?,
+	biaisEpaule: number?,
+	biaisEcartBras: number?,
+	biaisCoude: number?,
 }
 export type Cle = { a: number, pose: Pose }
 
@@ -52,11 +63,19 @@ Posture.REPOS = {
 	torsionBras = 0,
 	haut = 0,
 	ancre = 0,
+	libre = 0,
+	torsionBuste = 0,
+	biaisHanche = 0,
+	biaisGenou = 0,
+	biaisTalon = 0,
+	biaisEpaule = 0,
+	biaisEcartBras = 0,
+	biaisCoude = 0,
 } :: Pose
 
 local origines = setmetatable({}, { __mode = "k" }) -- [Motor6D] = C0 d'origine
 local posees = setmetatable({}, { __mode = "k" }) -- [AnimationConstraint] = true tant qu'on la pose
-local actifs: { [Model]: { pose: Pose, t: number, poids: number } } = {} -- personnages posés, et leur pose de cette image
+local actifs: { [Model]: { pose: Pose, t: number } } = {} -- personnages posés, et leur pose de cette image
 local jambes = setmetatable({}, { __mode = "k" }) -- [Model] = { cuisse, tibia, pied } en studs
 local boucle: RBXScriptConnection? = nil
 
@@ -110,7 +129,7 @@ local function mesurerJambes(char: Model)
 	return m
 end
 
-local function placer(char: Model, partie: string, nom: string, decalage: CFrame, poids: number)
+local function placer(char: Model, partie: string, nom: string, decalage: CFrame)
 	local p = char:FindFirstChild(partie)
 	local m = p and p:FindFirstChild(nom)
 	if not m then
@@ -118,10 +137,10 @@ local function placer(char: Model, partie: string, nom: string, decalage: CFrame
 	end
 	if m:IsA("AnimationConstraint") then
 		posees[m] = true
-		m.Transform = if poids < 1 then m.Transform:Lerp(decalage, poids) else decalage
+		m.Transform = decalage
 	elseif m:IsA("Motor6D") then
 		origines[m] = origines[m] or m.C0
-		m.C0 = origines[m] * (if poids < 1 then CFrame.new():Lerp(decalage, poids) else decalage)
+		m.C0 = origines[m] * decalage
 	end
 end
 
@@ -129,73 +148,101 @@ local function angles(x: number, z: number): CFrame
 	return CFrame.Angles(math.rad(x), 0, math.rad(z))
 end
 
--- Descente du bassin (studs) pour que les pieds restent au sol dans cette pose
+-- Hanche et genou d'un côté (1 : droite, -1 : gauche)
+local function jambe(pose: Pose, cote: number): (number, number, number)
+	return pose.hanche + cote * (pose.biaisHanche or 0),
+		pose.genou + cote * (pose.biaisGenou or 0),
+		pose.talon + cote * (pose.biaisTalon or 0)
+end
+
+-- Descente du bassin (studs) pour que l'appui le plus bas (pied, ou genou posé) touche le sol dans cette pose
 function Posture.descente(char: Model, pose: Pose): number
 	local j = mesurerJambes(char)
-	local cuisse = math.rad(pose.bassin + pose.hanche)
-	local tibia = math.rad(pose.bassin + pose.hanche + pose.genou)
-	local hauteur = (j.cuisse * math.cos(cuisse) + j.tibia * math.cos(tibia)) * math.cos(math.rad(pose.ecartJambe))
-	return (j.cuisse + j.tibia) - hauteur - j.pied * math.sin(math.rad(-pose.talon))
+	local bas = -math.huge
+	for _, cote in { -1, 1 } do
+		local hanche, genou, talon = jambe(pose, cote)
+		local cuisse = math.rad(pose.bassin + hanche)
+		local tibia = math.rad(pose.bassin + hanche + genou)
+		local auGenou = j.cuisse * math.cos(cuisse)
+		local auPied = auGenou + j.tibia * math.cos(tibia) + j.pied * math.sin(math.rad(-talon))
+		bas = math.max(bas, auGenou, auPied)
+	end
+	return (j.cuisse + j.tibia) - bas * math.cos(math.rad(pose.ecartJambe))
 end
 
--- Studs dont les pieds partent vers l'avant dans cette pose
+-- Studs dont les pieds partent vers l'avant dans cette pose (moyenne des deux)
 local function avancee(char: Model, pose: Pose): number
 	local j = mesurerJambes(char)
-	local cuisse = math.rad(pose.bassin + pose.hanche)
-	return j.cuisse * math.sin(cuisse) + j.tibia * math.sin(cuisse + math.rad(pose.genou))
+	local total = 0
+	for _, cote in { -1, 1 } do
+		local hanche, genou = jambe(pose, cote)
+		local cuisse = math.rad(pose.bassin + hanche)
+		total += j.cuisse * math.sin(cuisse) + j.tibia * math.sin(cuisse + math.rad(genou))
+	end
+	return total / 2
 end
 
-local function appliquer(char: Model, pose: Pose, t: number, poids: number)
-	-- La cheville garde le pied à plat (moins le talon levé)
-	local cheville = -(pose.bassin + pose.hanche + pose.genou) + pose.talon
+local function appliquer(char: Model, pose: Pose, t: number)
 	local torsion = pose.torsionBras or 0
+	local libre = pose.libre or 0
 	placer(
 		char,
 		"LowerTorso",
 		"Root",
-		CFrame.new(0, (pose.haut or 0) - Posture.descente(char, pose), (pose.ancre or 0) * avancee(char, pose))
-			* angles(pose.bassin + t, t * 0.4),
-		poids
+		CFrame.new(
+			0,
+			(pose.haut or 0) - (1 - libre) * Posture.descente(char, pose),
+			(pose.ancre or 0) * avancee(char, pose)
+		) * angles(pose.bassin + t, t * 0.4)
 	)
-	placer(char, "UpperTorso", "Waist", angles(pose.buste + t, t * 0.4), poids)
-	placer(char, "Head", "Neck", angles(pose.tete, 0), poids)
+	placer(
+		char,
+		"UpperTorso",
+		"Waist",
+		CFrame.Angles(0, math.rad(pose.torsionBuste or 0), 0) * angles(pose.buste + t, t * 0.4)
+	)
+	placer(char, "Head", "Neck", angles(pose.tete, 0))
 	for _, cote in { "Left", "Right" } do
 		local s = if cote == "Left" then -1 else 1 -- Z positif vers la droite : l'écart change de signe à gauche
-		placer(char, cote .. "UpperLeg", cote .. "Hip", angles(pose.hanche, s * pose.ecartJambe), poids)
-		placer(char, cote .. "LowerLeg", cote .. "Knee", angles(pose.genou, 0), poids)
-		placer(char, cote .. "Foot", cote .. "Ankle", angles(cheville, -s * pose.ecartJambe), poids)
+		local hanche, genou, talon = jambe(pose, s)
+		-- La cheville garde le pied à plat (moins le talon levé) ; en l'air, il suit la jambe
+		local cheville = -(pose.bassin + hanche + genou) * (1 - libre) + talon
+		placer(char, cote .. "UpperLeg", cote .. "Hip", angles(hanche, s * pose.ecartJambe))
+		placer(char, cote .. "LowerLeg", cote .. "Knee", angles(genou, 0))
+		placer(char, cote .. "Foot", cote .. "Ankle", angles(cheville, -s * pose.ecartJambe * (1 - libre)))
 		placer(
 			char,
 			cote .. "UpperArm",
 			cote .. "Shoulder",
-			angles(pose.epaule, s * pose.ecartBras) * CFrame.Angles(0, math.rad(s * torsion), 0),
-			poids
+			angles(pose.epaule + s * (pose.biaisEpaule or 0), s * (pose.ecartBras + s * (pose.biaisEcartBras or 0)))
+				* CFrame.Angles(0, math.rad(s * torsion), 0)
 		)
-		placer(char, cote .. "LowerArm", cote .. "Elbow", angles(pose.coude, 0), poids)
-		placer(char, cote .. "Hand", cote .. "Wrist", angles(pose.poignet, 0), poids)
+		placer(char, cote .. "LowerArm", cote .. "Elbow", angles(pose.coude + s * (pose.biaisCoude or 0), 0))
+		placer(char, cote .. "Hand", cote .. "Wrist", angles(pose.poignet, 0))
 	end
 end
 
 -- Pose le personnage ; tremblement en degrés, ajouté au bassin et au buste. À appeler à chaque image tant que dure
 -- le mouvement : la pose est tenue (réappliquée après l'Animator) jusqu'à la suivante ou jusqu'à remettre.
--- poids (1 par défaut) : part de la pose dans le mélange avec l'animation en cours, pour passer de l'une à l'autre.
-function Posture.poser(char: Model, pose: Pose, tremblement: number?, poids: number?)
-	local p = poids or 1
-	actifs[char] = { pose = pose, t = tremblement or 0, poids = p }
-	if p >= 1 then -- sinon, attendre que l'Animator ait écrit sa pose de cette image
-		appliquer(char, pose, tremblement or 0, 1)
-	end
+function Posture.poser(char: Model, pose: Pose, tremblement: number?)
+	actifs[char] = { pose = pose, t = tremblement or 0 }
+	appliquer(char, pose, tremblement or 0)
 	if not boucle then
 		boucle = RunService.PreSimulation:Connect(function()
 			for c, e in actifs do
 				if c.Parent then
-					appliquer(c, e.pose, e.t, e.poids)
+					appliquer(c, e.pose, e.t)
 				else
 					actifs[c] = nil
 				end
 			end
 		end)
 	end
+end
+
+-- Pose tenue en ce moment (nil si le personnage est à ses animations)
+function Posture.actuelle(char: Model): Pose?
+	return if actifs[char] then actifs[char].pose else nil
 end
 
 function Posture.pose(char: Model): boolean

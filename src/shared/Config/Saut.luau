@@ -28,8 +28,7 @@ Saut.VOL_HAUTEUR_MAX = 40
 -- Les sursauts des anneaux ne visent pas plus haut que VOL_PLAFOND studs au-dessus du sol (H-019). Le joueur peut le
 -- dépasser un peu ; les murs de la zone 1 font 90 studs.
 Saut.VOL_PLAFOND = 60
-Saut.DUREE_RECEPTION = 1.2 -- s pour se relever de la réception amortie (pose PoseCharge), pendant l'attente au sol
-Saut.ATTENTE_ATTERRISSAGE = 1.4 -- s au sol (réception et caméra qui tourne) avant la révélation de l'animal (T-404)
+Saut.ATTENTE_ATTERRISSAGE = 1.4 -- s au sol (réception PoseVol et caméra qui tourne) avant la révélation de l'animal (T-404)
 
 -- Cinématique (contrôleurs Saut et CinemaSaut). Le vol garde sa durée (le serveur s'y cale) mais son temps est
 -- déformé : rapide au décollage et à l'arrivée, ralenti au sommet. VOL_RALENTI de 0 (aucun) à 0,9 (presque figé).
@@ -51,6 +50,12 @@ Saut.ANNEAU_SURSAUT_MIN = 4
 Saut.ANNEAU_SURSAUT_MAX = 12 -- moins près du plafond (VOL_PLAFOND)
 -- Teinte de chaque anneau (tourbillon de vent), dans l'ordre : viseur, flash et « BOOST ! » la prennent
 Saut.ANNEAU_COULEURS = { "#eaf6ff", "#e4f5e0", "#f6efdd", "#e6eefc", "#eef8f0" }
+-- Mouvements du corps en vol (PoseVol, H-045)
+Saut.PLONGEON_AVANCE = 0.3 -- s avant un anneau où il tend les bras pour y plonger
+Saut.FIGURE_DUREE = 0.55 -- s de vrille ou de salto après un anneau (moins qu'ANNEAU_TEMPS : finie avant le sol)
+Saut.FIGURE_ETOILE = 0.12 -- s où il reste grand ouvert après la figure
+Saut.DESEQUILIBRE_DUREE = 0.5 -- s où il bat des bras après un anneau raté
+Saut.RAMENE_DUREE = 0.5 -- s avant le sol où il lance les jambes devant lui
 Saut.DIRECTION_SOUPLESSE = 7 -- vitesse (1/s) à laquelle le joueur rejoint le pointeur
 -- Textes du vol (ici tant que Config/Textes est réservé par une autre tâche)
 Saut.TEXTE_VISER = "Vise les anneaux !"

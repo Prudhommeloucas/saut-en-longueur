@@ -23,13 +23,13 @@ return {
 		{ 4, 0, 6, 19, 0, 1, -22, 1, 1, 80, 0 },
 	},
 	-- Vol (anneaux, D-40) : derrière l'arc, pour voir les anneaux arriver et viser ; suit un peu l'écart du joueur
-	SAUT_CHASSE = Vector3.new(-20, 6, 0), -- depuis le point de l'arc (sans l'écart du joueur)
-	SAUT_CHASSE_VISEE = 30, -- studs devant le point de l'arc où elle regarde
-	SAUT_CHASSE_SUIVI = 0.25, -- part de l'écart du joueur que la caméra suit (le regard en suit le double)
-	SAUT_CHASSE_RECUL = 0.6, -- recul de plus au passage d'un anneau (part de la distance de poursuite), qui retombe
-	SAUT_FOV_BOOST = 24, -- coup de champ au passage d'un anneau
+	SAUT_CHASSE = Vector3.new(-14, 3.2, 0), -- depuis le point de l'arc (sans l'écart du joueur) ; assez près pour voir les figures
+	SAUT_CHASSE_VISEE = Vector3.new(30, -2, 0), -- où elle regarde, depuis le point de l'arc (bas : le joueur reste au-dessus de la bannière)
+	SAUT_CHASSE_SUIVI = 0.45, -- part de l'écart du joueur que la caméra suit (le regard en suit le double)
+	SAUT_CHASSE_RECUL = 0.15, -- recul de plus au passage d'un anneau (part de la distance de poursuite), qui retombe
+	SAUT_FOV_BOOST = 10, -- coup de champ au passage d'un anneau
 	SAUT_RECEPTION = Vector3.new(30, 3, 13), -- fin du vol : devant le joueur (au plus jusqu'au point d'arrivée), en bas
-	SAUT_ORBITE_FIN = Vector3.new(-5, 3.5, 11), -- au sol, la caméra tourne jusque-là autour du joueur
+	SAUT_ORBITE_FIN = Vector3.new(9, 1.6, 6), -- au sol, la caméra s'approche jusque-là, face au joueur (poing levé)
 	SAUT_FOV_IMPULSION = 105, -- coup de champ à la sortie du lancement
 	SAUT_FOV_VOL = 88,
 	SAUT_FOV_SOMMET = 76, -- au ralenti
