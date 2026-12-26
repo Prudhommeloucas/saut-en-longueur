@@ -258,3 +258,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — T-502 terminée : code arrivé dans la place partagée par le Rojo de P1 avec H-044, 90 scripts comparés au dépôt (seul écart : `MODE_STUDIO` en « fictif » dans la place). Partie de test : un vrai saut complet, révélation, retour et annonce, aucune erreur de nos scripts. Pas essayé : vrai téléphone, version pas publiée.
 - 2026-12-26 — version 575 publiée à la demande de Loucas (H-044 et T-502), vérifiée par l'API. À essayer : nouveau saut sur téléphone et à deux joueurs.
 - 2026-12-26 — T-804 : achats et verrou de session vérifiés par les tests, prix lus chez Roblox, images comparées à la référence ; étiquette « Meilleur prix » fausse sur le lot de 60 sauts chanceux, à décider.
+- 2026-12-26 — H-003 : « Meilleur prix » sur le lot de 10 sauts chanceux au lieu du lot de 60 ; envoyé, pas encore dans la place partagée (H-045 en cours).
