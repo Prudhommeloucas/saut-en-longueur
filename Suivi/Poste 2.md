@@ -260,3 +260,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — T-804 : achats et verrou de session vérifiés par les tests, prix lus chez Roblox, images comparées à la référence ; étiquette « Meilleur prix » fausse sur le lot de 60 sauts chanceux, à décider.
 - 2026-12-26 — H-003 : « Meilleur prix » sur le lot de 10 sauts chanceux au lieu du lot de 60 ; envoyé, pas encore dans la place partagée (H-045 en cours).
 - 2026-12-26 — H-046 : barre de puissance et chances du saut chanceux à la manette (copie, touches simulées) ; place à synchroniser après H-045, vraie manette à essayer.
+- 2026-12-26 — T-804 : mémoire mesurée en copie (pas de fuite, enclos pleins à surveiller sur téléphone), sons cochés.
