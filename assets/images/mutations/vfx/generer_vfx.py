@@ -152,6 +152,56 @@ def gemme(t):
     return np.repeat(ton[..., None], 3, -1), la.astype(float)
 
 
+def cristal(t):
+    """Aiguille de glace à six pans qui tourne (un sixième de tour suffit pour boucler)."""
+    ns, ds = [], []
+    for k in range(6):
+        a = k * np.pi / 3
+        for elev, d in ((0, 0.31), (np.radians(45), 0.6), (np.radians(-35), 0.49)):
+            ns.append((np.cos(a) * np.cos(elev), np.sin(elev), np.sin(a) * np.cos(elev)))
+            ds.append(d)
+    n = tourner(np.array(ns, float), t * np.pi / 3, np.radians(14))
+    ne, nsor, la = solide(n, ds)
+    vue = np.array([0, 0, 1.0])
+    refl = 2 * (ne @ vue)[..., None] * ne - vue
+    ton = 0.52 + 0.34 * (ne @ np.array([-0.6, 0.55, 0.3])) + 0.4 * lumiere(refl) + 0.10 * (nsor @ np.array([0.6, 0.5, 0]))
+    dn = sum(np.abs(np.roll(ne, 2, ax) - ne).sum(-1) for ax in (0, 1))
+    ton = np.clip(ton + 0.35 * (dn > 0.05), 0, 1)
+    return rampe(ton, (0.1, (24, 150, 214)), (0.4, (64, 214, 244)), (0.65, (150, 244, 255)), (0.9, (255, 255, 255))), la.astype(float)
+
+
+def trait(points, epais):
+    """Distance signée à une ligne brisée qui s'affine : positive à l'intérieur."""
+    v = np.full((N, N), -9.0)
+    for i in range(len(points) - 1):
+        (x0, y0), (x1, y1) = points[i], points[i + 1]
+        dx, dy = x1 - x0, y1 - y0
+        u = np.clip(((X - x0) * dx + (Y - y0) * dy) / (dx * dx + dy * dy), 0, 1)
+        e = epais * (1 - (i + u) / (len(points) - 1) * 0.8)
+        v = np.maximum(v, e - np.hypot(X - x0 - u * dx, Y - y0 - u * dy))
+    return v
+
+
+def foudre(t):
+    """Éclair qui jaillit, change de tracé toutes les quatre images, puis s'amincit et se coupe."""
+    k = int(round(t * 16))
+    r = np.random.default_rng(20 + k // 4)
+    petit = np.random.default_rng(90 + k)
+    force = (1.0, 0.8, 0.55, 0.3)[k % 4]
+    n = 6
+    pts = [(0 if i in (0, n) else (0.24 if i % 2 else -0.24) * r.uniform(0.6, 1.3), 0.9 - 1.8 * i / n + (0 if i in (0, n) else r.uniform(-0.1, 0.1))) for i in range(n + 1)]
+    pts = [(x + petit.uniform(-0.02, 0.02), y) for x, y in pts]
+    v = trait(pts, 0.085 * force)
+    for depart in (2, 4):
+        x, y = pts[depart]
+        s = 1 if x > 0 else -1
+        br = [(x, y), (x + s * 0.2, y - 0.08), (x + s * 0.3, y - 0.28), (x + s * 0.52, y - 0.36)]
+        v = np.maximum(v, trait(br, 0.05 * force))
+    rgb = rampe(np.clip(v, 0, 0.05), (0, (255, 176, 0)), (0.012, (255, 214, 30)), (0.02, (255, 244, 130)), (0.03, (255, 255, 240)))
+    halo = 0.30 * force * np.exp(-((np.clip(-v, 0, None) / 0.07) ** 2))
+    return np.where((v < 0)[..., None], np.array([255, 200, 40]) / 255, rgb), np.maximum(doux(-0.004, 0.004, v), halo * (np.maximum(abs(X), abs(Y)) < 0.98))
+
+
 def piece(t):
     """Pièce d'or qui tourne, étoile en relief ; un demi-tour suffit pour boucler."""
     ns, ds = [(0, 0, 1), (0, 0, -1)], [0.11, 0.11]
@@ -209,7 +259,7 @@ def pierres():
     colorer("emeraude", (0.45, (0, 120, 62)), (0.65, (16, 184, 92)), (0.82, (82, 232, 144)), (1, (226, 255, 236)))
 
 
-PLANCHES = {"flamme": flamme, "brume": brume, "eclat": eclat, "gemme": gemme, "piece": piece}
+PLANCHES = {"flamme": flamme, "brume": brume, "eclat": eclat, "gemme": gemme, "piece": piece, "cristal": cristal, "foudre": foudre}
 
 
 def faire(nom):
@@ -222,9 +272,9 @@ if __name__ == "__main__":
     ruban()
     pierres()
     if len(sys.argv) > 1:
-        fond = Image.new("RGBA", (5 * 520 + 260, 520), (70, 84, 120, 255))
-        for i, nom in enumerate(("flamme", "brume", "eclat", "gemme", "piece")):
+        fond = Image.new("RGBA", (7 * 520 + 260, 520), (70, 84, 120, 255))
+        for i, nom in enumerate(("flamme", "brume", "eclat", "gemme", "piece", "cristal", "foudre")):
             im = Image.open(ICI / f"{nom}.png").resize((512, 512))
             fond.alpha_composite(im, (i * 520, 4))
-        fond.alpha_composite(Image.open(ICI / "ruban.png"), (5 * 520, 4))
+        fond.alpha_composite(Image.open(ICI / "ruban.png"), (7 * 520, 4))
         fond.convert("RGB").save(sys.argv[1])
