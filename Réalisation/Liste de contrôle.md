@@ -2,6 +2,8 @@
 
 À cocher avant la bêta fermée, puis avant l'ouverture publique (T-804, T-805). Chaque ligne dit **comment** vérifier. On coche avec la date et le poste : `- [x] … (2026-12-20, P2)`. Un point raté devient une tâche `H-…` et se recoche après correction. Voir [[Lancement]] pour l'ouverture en deux temps et les mesures.
 
+Les points qui demandent plusieurs personnes ont leur déroulé : [[Séance d'essais à cinq]].
+
 Écrite le 2026-12-17 (P2), avant la fin de T-410, T-502, T-701 et T-801 à T-803 : à relire quand elles seront finies.
 
 ## 0. Avant de commencer
