@@ -1,6 +1,8 @@
-# Page du jeu : titre et description (T-803)
+# Page du jeu : titre et description (T-803, refaite à T-804)
 
-À coller sur le Creator Hub (Configurer l'expérience → Informations de base ; anglais dans Localisation → Informations de l'expérience). Moins de 1 000 signes chacune. Pas de nom ni de texte d'un autre jeu ([[Référence]]).
+À coller sur le Creator Hub (Configurer l'expérience → Informations de base ; anglais dans Localisation → Informations de l'expérience). Moins de 1 000 signes chacune.
+
+Structure relevée le 2026-12-26 sur trois jeux du genre qui marchent (*Snipe For Animals*, *Throw Food For Animals*, *Throw An Egg Into Space*) : une ligne de bienvenue, « Comment jouer », cinq ou six lignes très courtes avec un emoji devant, rien d'autre. On reprend la structure, pas leurs phrases ([[Référence]]).
 
 ## Français
 
@@ -8,18 +10,15 @@
 
 **Description** :
 
-🏋️ Fais des squats pour gagner de la puissance.
-🚀 Charge ta jauge et saute le plus loin possible !
-🐾 Là où tu atterris, attrape un animal : plus tu vas loin, plus il est rare.
+🦘 Bienvenue dans Lance-toi !
 
-✨ 20 zones à traverser, du Désert à la Galaxie
-🦊 180 animaux à collectionner, du Commun au Secret
-💎 Mutations Doré, Cristal, Émeraude, Flamme, Foudre, Diamant et Galaxie
-📏 Des tailles Grand, Énorme, Géant, Colossal et Titan
-👟 Des chaussures pour attraper plus de mutations et de grandes tailles
-💰 Pose tes animaux dans ton enclos : ils rapportent de l'argent, même quand tu n'es pas là
-
-Complète ton index et deviens le plus grand sauteur du serveur !
+Comment jouer :
+🚀 Charge ta jauge et saute le plus loin possible
+🐾 Attrape un animal là où tu atterris
+💰 Pose-le dans ton enclos pour gagner de l'argent
+💪 Fais des squats pour sauter encore plus loin
+👟 Achète de meilleures chaussures : plus de mutations et d'animaux géants
+🌍 Traverse 20 zones, du désert à la galaxie, aux animaux toujours plus précieux
 
 👍 Mets un pouce et ajoute le jeu en favori pour les mises à jour !
 
@@ -29,22 +28,19 @@ Complète ton index et deviens le plus grand sauteur du serveur !
 
 **Description**:
 
-🏋️ Do squats to build up Power.
-🚀 Charge your jump and leap as far as you can!
-🐾 Catch an animal wherever you land: the farther you go, the rarer it gets.
+🦘 Welcome to Go For It!
 
-✨ 20 zones to cross, from the Desert to the Galaxy
-🦊 180 animals to collect, from Common to Secret
-💎 Golden, Crystal, Emerald, Flame, Lightning, Diamond and Galaxy mutations
-📏 Big, Huge, Giant, Colossal and Titan sizes
-👟 Shoes that help you catch more mutations and bigger sizes
-💰 Place your animals in your plot: they earn money, even while you're away
-
-Complete your index and become the best jumper on the server!
+How to Play:
+🚀 Charge your jump and leap as far as you can
+🐾 Catch an animal right where you land
+💰 Put it in your pen to earn money
+💪 Do squats to jump even farther
+👟 Buy better shoes for more mutations and giant animals
+🌍 Cross 20 zones, from the desert to the galaxy, with more and more valuable animals
 
 👍 Like and favorite the game for updates!
 
 ## À vérifier avant de coller
 
-- Les noms de zones « Désert » et « Galaxie » (zones 2 et 20) et les tailles suivent [[Traduction]] ; à relire si la liste change.
-- Genre : Simulation. Questionnaire de maturité : rempli par Loucas ([[Lancement]]).
+- Les chaussures donnent des mutations et des tailles, pas des espèces plus rares (D-41).
+- Genre : Simulation. Les trois jeux relevés sont en sous-genre Tycoon ; le nôtre est prévu en « Simulateur incrémental » (D-65).
