@@ -244,3 +244,4 @@ Une ligne par session : date, tâche, ce qui a été fait, ce qui reste.
 - 2026-12-26 — T-804 : son de lave (H-039) entendu par Loucas dans les deux zones du jeu publié.
 - 2026-12-26 — T-804 : départ en plein vol refait par Claude dans Studio avec le code de la 561, rien de perdu ; Repos prolongé vérifié (10 h 49 payées). Lave dans le jeu publié : à confirmer, la ligne d'avant était trop affirmative.
 - 2026-12-26 — T-804 : lave confirmée par Loucas ; lune installé, tests du serveur de KHALDI : 136 réussis, 0 raté.
+- 2026-12-26 — T-804 : 20 ambiances vérifiées dans Studio, toutes jouent ; quatre presque muettes (Forêt, Savane, Jungle, Forêt enchantée) et quatre très faibles, rien changé, à décider.
