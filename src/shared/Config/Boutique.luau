@@ -50,9 +50,9 @@ Boutique.LOTS = {
 		icone = "Chance",
 		lots = {
 			{ produit = "SautsChanceux3" },
-			{ produit = "SautsChanceux10", etiquette = "Populaire" },
+			{ produit = "SautsChanceux10", etiquette = "Meilleur prix" },
 			{ produit = "SautsChanceux35" },
-			{ produit = "SautsChanceux60", etiquette = "Meilleur prix" },
+			{ produit = "SautsChanceux60" },
 		},
 	},
 	{
