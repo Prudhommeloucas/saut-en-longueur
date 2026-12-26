@@ -16,18 +16,24 @@ local POLI, MAT = 80281071324299, 106825035871842
 local TEXTURES = {
 	Dore = { couleur = 78770714950141, relief = 132257761214391, rugosite = POLI },
 	Cristal = { couleur = 114439295507090, relief = 100404799003274, rugosite = POLI },
-	Emeraude = { couleur = 77752447344396, relief = 97466954335497, rugosite = POLI },
+	Emeraude = { couleur = 77752447344396, relief = 97466954335497, rugosite = POLI, motif = 1.5 },
 	Flamme = {
-		couleur = 98510435879467,
-		relief = 109920639782899,
+		couleur = 131949505668524,
+		relief = 82400412136318,
 		rugosite = MAT,
-		lueur = 107491430641889,
-		force = 2,
+		lueur = 139333719316079,
+		force = 1,
 		motif = 0.7,
 	},
-	Foudre = { couleur = 87740645980213, relief = 114362353862002, rugosite = MAT, lueur = 119793714326187, force = 2 },
-	Diamant = { couleur = 108515547535639, relief = 112852538141254, rugosite = POLI },
-	Galaxie = { couleur = 115661988464664, relief = 72983294008967, rugosite = MAT, lueur = 98767257607721, force = 1 },
+	Foudre = { couleur = 122214849311711, relief = 124013199939365, rugosite = MAT, lueur = 87522443178171, force = 1 },
+	Diamant = { couleur = 108515547535639, relief = 112852538141254, rugosite = POLI, motif = 1.8 },
+	Galaxie = {
+		couleur = 100692113661594,
+		relief = 140549763544010,
+		rugosite = MAT,
+		lueur = 118531685088159,
+		force = 1,
+	},
 }
 
 local function image(id)
