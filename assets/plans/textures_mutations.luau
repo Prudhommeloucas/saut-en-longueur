@@ -1,11 +1,11 @@
 --!nocheck
--- H-043 : apparence des sept mutations. Une texture calme (MaterialVariant) et un effet signature par mutation.
+-- H-043 : apparence des sept mutations. Une matière peinte (MaterialVariant) et un effet signature par mutation.
 -- À coller dans execute_luau du MCP Roblox Studio (contexte Edit). Relancer remplace tout.
 --   - MaterialService : trois variantes par mutation (Mut<Id>P, M, G), mêmes images, motif de plus en plus grand.
 --     HabillageAnimal choisit selon la taille de l'animal.
 --   - Effets : un dossier par mutation dans DESTINATION, réglé pour un animal de 6 studs de haut ; HabillageAnimal
 --     agrandit les effets avec l'animal. Enfants directs → « Corps » ; « Parties » → les plus grandes pièces.
--- Images : assets/images/mutations/ (generer.py et generer_particules.py).
+-- Images : assets/images/mutations/ (appretter.py et generer_particules.py).
 local MaterialService = game:GetService("MaterialService")
 -- Vitrine tant que KHALDI n'a pas validé ; ensuite ReplicatedStorage.Assets.Effets.Mutations
 local DESTINATION = workspace.VitrineMutations.Effets
@@ -14,13 +14,20 @@ local MOTIFS = { P = 4, M = 10, G = 26 } -- studs par répétition de l'image
 local POLI, MAT = 80281071324299, 106825035871842
 -- Pas de carte de métal pour Doré : un métal pur ne montre que le reflet du ciel et devient orange terne.
 local TEXTURES = {
-	Dore = { couleur = 104283449837641, relief = 99817066469366, rugosite = POLI },
-	Cristal = { couleur = 109447480712296, relief = 116087979094329, rugosite = POLI },
-	Emeraude = { couleur = 94596412413740, relief = 131449759631791, rugosite = POLI },
-	Flamme = { couleur = 90470929396146, relief = 112452930590951, rugosite = MAT, lueur = 118518340319734, force = 2 },
-	Foudre = { couleur = 76890260006934, relief = 107491974190875, rugosite = MAT, lueur = 85175667527069, force = 2 },
-	Diamant = { couleur = 118519851093666, relief = 133651326505460, rugosite = POLI },
-	Galaxie = { couleur = 111776063398830, relief = 110253908491755, rugosite = MAT, lueur = 85970583928393, force = 2 },
+	Dore = { couleur = 78770714950141, relief = 132257761214391, rugosite = POLI },
+	Cristal = { couleur = 114439295507090, relief = 100404799003274, rugosite = POLI },
+	Emeraude = { couleur = 77752447344396, relief = 97466954335497, rugosite = POLI },
+	Flamme = {
+		couleur = 98510435879467,
+		relief = 109920639782899,
+		rugosite = MAT,
+		lueur = 107491430641889,
+		force = 2,
+		motif = 0.7,
+	},
+	Foudre = { couleur = 87740645980213, relief = 114362353862002, rugosite = MAT, lueur = 119793714326187, force = 2 },
+	Diamant = { couleur = 108515547535639, relief = 112852538141254, rugosite = POLI },
+	Galaxie = { couleur = 115661988464664, relief = 72983294008967, rugosite = MAT, lueur = 98767257607721, force = 1 },
 }
 
 local function image(id)
@@ -37,7 +44,7 @@ for id, t in TEXTURES do
 		local v = Instance.new("MaterialVariant")
 		v.Name = nom
 		v.BaseMaterial = Enum.Material.Plastic
-		v.StudsPerTile = studs
+		v.StudsPerTile = studs * (t.motif or 1)
 		v.ColorMapContent = image(t.couleur)
 		v.NormalMapContent = image(t.relief)
 		v.RoughnessMapContent = image(t.rugosite)
@@ -122,7 +129,7 @@ function EFFETS.Dore(corps, _, parties)
 		LightEmission = 0.4,
 		Rate = 0.5,
 		Lifetime = NumberRange.new(0.8, 1.1),
-		Size = seq(0, 0, 0.5, 1.7, 1, 0),
+		Size = seq(0, 0, 0.5, 1.2, 1, 0),
 		LockedToPart = true,
 		ZOffset = 0.8,
 	})
@@ -145,7 +152,7 @@ function EFFETS.Cristal(corps)
 		Rate = 6,
 		Lifetime = NumberRange.new(2, 2.8),
 		Acceleration = Vector3.new(0, -1.1, 0),
-		Size = taille(0.65),
+		Size = taille(0.5),
 		Rotation = NumberRange.new(0, 60),
 		RotSpeed = NumberRange.new(-50, 50),
 	})
@@ -159,7 +166,7 @@ function EFFETS.Emeraude(corps)
 		Rate = 5,
 		Lifetime = NumberRange.new(1.8, 2.4),
 		Acceleration = Vector3.new(0, 1.3, 0),
-		Size = taille(0.65),
+		Size = taille(0.45),
 		Rotation = NumberRange.new(-25, 25),
 		RotSpeed = NumberRange.new(-40, 40),
 	})
@@ -226,10 +233,10 @@ end
 function EFFETS.Diamant(corps, _, parties)
 	autour(corps, "MutBrillants", {
 		Texture = BRILLANT,
-		Color = couleurs(rgb(255, 150, 205), rgb(255, 240, 150), rgb(140, 255, 205), rgb(130, 205, 255)),
+		Color = couleurs(rgb(255, 170, 220), rgb(255, 255, 255), rgb(130, 215, 255)),
 		Rate = 5,
 		Lifetime = NumberRange.new(1.8, 2.4),
-		Size = taille(0.65),
+		Size = taille(0.5),
 		Rotation = NumberRange.new(-20, 20),
 		RotSpeed = NumberRange.new(-30, 30),
 	})
@@ -239,7 +246,7 @@ function EFFETS.Diamant(corps, _, parties)
 		LightEmission = 0.6,
 		Rate = 0.35,
 		Lifetime = NumberRange.new(0.6, 0.8),
-		Size = seq(0, 0, 0.5, 2.6, 1, 0),
+		Size = seq(0, 0, 0.5, 1.9, 1, 0),
 		RotSpeed = NumberRange.new(40),
 		LockedToPart = true,
 		ZOffset = 0.8,
@@ -268,7 +275,7 @@ function EFFETS.Galaxie(corps, centre)
 		LightEmission = 0.4,
 		Rate = 6,
 		Lifetime = NumberRange.new(1.4, 2),
-		Size = taille(0.7),
+		Size = taille(0.5),
 	})
 end
 
