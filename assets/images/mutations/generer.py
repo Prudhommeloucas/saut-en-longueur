@@ -1,6 +1,6 @@
 # Textures des mutations (H-043) : sept motifs raccordables, dessinés par calcul.
 # Usage : python generer.py  (numpy et pillow). Écrit <Mutation>_couleur / _relief / _lueur .png à côté du script.
-# Motifs grands et peu nombreux : ils doivent se lire sur téléphone. Relief au format OpenGL (vert vers le haut).
+# Motifs grands et discrets : ils doivent se lire sur téléphone. Relief au format OpenGL (vert vers le haut).
 from pathlib import Path
 
 import numpy as np
@@ -75,90 +75,57 @@ def facettes(graine, n):
     return r.permutation(n * n)[num] / (n * n - 1), bord * n, pente, num
 
 
-# Doré : or martelé, creux ronds et bords polis
-_, bord, ex, ey = cellules(points(3, 6))
-creux = np.clip(np.hypot(ex, ey) * 6 / 0.75, 0, 1) ** 2
-ton = 0.55 * creux + 0.3 * bruit(4, 3) + 0.15 * (0.5 - (ex + ey) * 4)
-or_ = degrade(ton, (0, (240, 164, 20)), (0.45, (255, 206, 48)), (0.8, (255, 232, 110)), (1, (255, 250, 200)))
-enregistrer("Dore", or_, creux, 9)
+# Textures calmes (demande de KHALDI, 2026-12-26) : peu de contraste, traits fins et rares. Ce sont les particules qui
+# signent la mutation (generer_particules.py).
 
-# Cristal : grands éclats de glace, arêtes blanches
-ton, bord, pente, _ = facettes(11, 4)
-t = 0.62 * ton + 0.38 * (0.5 + pente * 0.6)
-glace = degrade(t, (0, (24, 112, 226)), (0.4, (66, 176, 255)), (0.75, (142, 224, 255)), (1, (226, 250, 255)))
-arete = 1 - doux(0.03, 0.09, bord)
-enregistrer("Cristal", melange(glace, (255, 255, 255), arete * 0.9), pente * 0.5, 14, arete * 0.6 + 0.08)
+# Doré : or satiné, larges ondes douces
+onde = 0.5 + 0.5 * np.sin(2 * np.pi * (xx + yy + 0.35 * (bruit(3, 2, 3) - 0.5)))
+or_ = degrade(onde, (0, (255, 194, 40)), (0.6, (255, 208, 62)), (1, (255, 226, 112)))
+enregistrer("Dore", or_, onde, 5)
 
-# Émeraude : pierres à pans coupés, taille à degrés, en quinconce
+# Cristal : grands pans de glace, arêtes fines
+ton, bord, pente, _ = facettes(11, 3)
+t = 0.5 * ton + 0.5 * (0.5 + pente * 0.5)
+glace = degrade(t, (0, (96, 188, 250)), (0.5, (134, 212, 255)), (1, (190, 236, 255)))
+arete = 1 - doux(0.0, 0.035, bord)
+enregistrer("Cristal", melange(glace, (240, 252, 255), arete * 0.7), pente * 0.5, 8)
 
+# Émeraude : larges pans verts en biais, sans trait
+ton, bord, pente, _ = facettes(61, 3)
+t = 0.55 * ton + 0.45 * (0.5 + pente * 0.8)
+enregistrer("Emeraude", degrade(t, (0, (10, 150, 74)), (0.5, (22, 182, 92)), (1, (74, 222, 134))), pente * 0.5, 10)
 
-u, v = (xx * 2) % 1 * 2 - 1, (yy * 2 + 0.5 * (np.floor(xx * 2) % 2)) % 1 * 2 - 1
-d = np.maximum(np.maximum(abs(u), abs(v)), (abs(u) + abs(v)) / 1.45)
-cote = np.floor((np.arctan2(v, u) / (2 * np.pi) * 8 + 0.5) % 8).astype(int)
-eclat = np.array([0.35, 0.05, 0.2, 0.55, 0.75, 1.0, 0.85, 0.6])[cote]
-degre = np.digitize(d, [0.42, 0.68, 0.93])
-t = np.choose(degre, [0.62 + 0.25 * (-u - v), 0.25 + 0.6 * eclat, 0.08 + 0.62 * eclat, 0 * d])
-vert = degrade(t, (0, (0, 128, 62)), (0.35, (0, 178, 82)), (0.7, (40, 232, 118)), (1, (190, 255, 212)))
-arete = sum(np.exp(-(((d - r) / 0.014) ** 2)) for r in (0.42, 0.68, 0.91))
-h = np.interp(d, [0, 0.42, 0.68, 0.93, 1], [1, 1, 0.72, 0.2, 0])
-enregistrer("Emeraude", melange(vert, (190, 255, 214), np.clip(arete, 0, 1) * 0.55), h, 12)
+# Flamme : braise unie, quelques fissures fines qui brillent
+dx, dy = (bruit(21, 4, 2.6) - 0.5) * 0.12, (bruit(22, 4, 2.6) - 0.5) * 0.12
+_, bord, _, _ = cellules(points(23, 2), dx, dy)
+lave = 1 - doux(0.0, 0.07, bord * 2)
+braise = degrade(bruit(24, 2, 3), (0, (176, 40, 18)), (1, (222, 74, 22)))
+enregistrer("Flamme", melange(braise, (255, 196, 64), lave), 1 - lave, 3, lave)
 
-# Flamme : plaques de roche brûlée, lave dans les fissures
-dx, dy = (bruit(21, 5) - 0.5) * 0.09, (bruit(22, 5) - 0.5) * 0.09
-num, bord, _, _ = cellules(points(23, 4), dx, dy)
-bord *= 4
-lave = 1 - doux(0.02, 0.2, bord)
-roche = degrade(bruit(24, 9), (0, (58, 16, 14)), (0.6, (112, 30, 18)), (1, (168, 48, 20)))
-feu = degrade(lave, (0, (190, 40, 10)), (0.5, (255, 104, 10)), (1, (255, 226, 84)))
-enregistrer("Flamme", melange(roche, feu, doux(0, 0.45, lave)), doux(0.08, 0.4, bord), 7, lave**1.3)
+# Foudre : bleu électrique uni, un réseau d'arcs fins
+dx, dy = (bruit(31, 7, 3.6) - 0.5) * 0.2, (bruit(32, 7, 3.6) - 0.5) * 0.2
+arc = cellules(points(33, 2), dx, dy)[1] * 2
+coeur, halo = np.exp(-((arc / 0.022) ** 2)), np.exp(-arc / 0.12)
+bleu = degrade(bruit(34, 2, 3), (0, (22, 62, 196)), (1, (34, 92, 236)))
+enregistrer("Foudre", melange(melange(bleu, (40, 140, 255), halo * 0.6), (130, 236, 255), coeur), coeur, 2, coeur)
 
-# Foudre : arcs électriques en réseau, cyan sur un orage bleu (pas de traits blancs)
-def arcs(graine, n, secousse):
-    dx, dy = (bruit(graine, 7, 2.7) - 0.5) * secousse, (bruit(graine + 1, 7, 2.7) - 0.5) * secousse
-    return cellules(points(graine + 2, n), dx, dy)[1] * n
+# Diamant : grands pans blancs et bleu très clair, un soupçon d'irisé
+ton, bord, pente, num = facettes(71, 3)
+t = 0.5 * ton + 0.5 * (0.5 + pente * 0.7)
+blanc = degrade(t, (0, (190, 220, 248)), (0.5, (226, 242, 255)), (1, (255, 255, 255)))
+irise = np.array([(255, 206, 232), (255, 244, 204), (206, 255, 232)], float)[num % 3]
+enregistrer("Diamant", blanc + (irise - blanc) * ((num % 9 < 3) * 0.55)[..., None], pente * 0.5, 9)
 
-
-gros, fins = arcs(31, 3, 0.22), arcs(36, 5, 0.14)
-coeur = np.clip(np.exp(-((gros / 0.05) ** 2)) + 0.45 * np.exp(-((fins / 0.04) ** 2)), 0, 1)
-halo = np.clip(np.exp(-gros / 0.16) + 0.3 * np.exp(-fins / 0.12), 0, 1)
-orage = degrade(bruit(33, 4), (0, (6, 14, 84)), (0.6, (14, 44, 172)), (1, (28, 84, 226)))
-plasma = melange(melange(orage, (24, 132, 255), halo * 0.85), (120, 240, 255), coeur)
-enregistrer("Foudre", plasma, coeur, 3, np.clip(coeur + 0.35 * halo, 0, 1))
-
-# Diamant : grands triangles taillés, blancs et bleu glace, quelques éclats de couleur franche
-k = 4
-i, j = np.floor(xx * k).astype(int), np.floor(yy * k).astype(int)
-u, v = (xx * k) % 1, (yy * k) % 1
-u = np.where((i + j) % 2 == 1, 1 - u, u)  # diagonales alternées : les triangles forment des étoiles
-tri = (i * k + j) * 2 + (u > v)
-rng = np.random.default_rng(56)
-lum = rng.permutation(np.linspace(0, 1, 2 * k * k))[tri]
-angle = rng.uniform(0, 2 * np.pi, 2 * k * k)[tri]
-pente = (u - 0.5) * np.cos(angle) + (v - 0.5) * np.sin(angle)
-brillant = degrade(lum * 0.8 + 0.1 + pente * 0.35, (0, (96, 158, 226)), (0.45, (196, 228, 252)), (0.8, (255, 255, 255)))
-arc = np.array([(255, 92, 164), (255, 206, 64), (64, 232, 168), (70, 168, 255), (164, 104, 255)], float)
-teinte = np.where(rng.permutation(2 * k * k) < 9, np.arange(2 * k * k) % 5, -1)[tri]
-brillant = brillant + (arc[teinte] - brillant) * ((teinte >= 0) * (0.5 + pente * 0.5))[..., None]
-bord = np.minimum(np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)), abs(u - v) / 1.414)
-arete = 1 - doux(0.012, 0.04, bord)
-enregistrer("Diamant", melange(brillant, (255, 255, 255), arete), pente, 14, arete * 0.5 + 0.05)
-
-# Galaxie : nébuleuse violette, rose et bleue, étoiles à quatre branches
-n1, n2 = bruit(41, 2.2, 2.6), bruit(42, 2.4, 2.6)
-nuit = degrade(n1, (0, (12, 8, 48)), (0.45, (52, 22, 128)), (0.75, (150, 40, 196)), (1, (255, 112, 214)))
-nuit = melange(nuit, (38, 128, 255), doux(0.62, 1, n2) * 0.75)
+# Galaxie : dégradé violet et bleu nuit, quelques étoiles
+n1 = bruit(41, 1.6, 3.2)
+nuit = degrade(n1, (0, (34, 20, 104)), (0.5, (74, 34, 158)), (1, (142, 58, 206)))
 etoiles = np.zeros((N, N))
 rng = np.random.default_rng(43)
-for i in range(70):
-    x, y, grande = rng.uniform(), rng.uniform(), i < 9
+for i in range(16):
+    x, y = rng.uniform(), rng.uniform()
     ex, ey = abs((xx - x + 0.5) % 1 - 0.5) * N, abs((yy - y + 0.5) % 1 - 0.5) * N
-    if grande:
-        t = rng.uniform(16, 28)
-        forme = np.clip(1 - (np.sqrt(ex / t) + np.sqrt(ey / t)), 0, 1) * 3
-    else:
-        forme = np.exp(-((np.hypot(ex, ey) / rng.uniform(1.4, 2.8)) ** 2))
-    etoiles = np.maximum(etoiles, np.clip(forme, 0, 1))
-enregistrer("Galaxie", melange(nuit, (255, 250, 255), etoiles), n1, 2, np.clip(etoiles + 0.3 * doux(0.55, 1, n1), 0, 1))
+    etoiles = np.maximum(etoiles, np.exp(-((np.hypot(ex, ey) / rng.uniform(2, 4)) ** 2)))
+enregistrer("Galaxie", melange(nuit, (255, 240, 255), etoiles), n1, 1, etoiles)
 
 # Cartes unies partagées : poli (rugosité basse) et mat
 for nom, g in (("poli", 46), ("mat", 190)):

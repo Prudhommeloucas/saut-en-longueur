@@ -1,41 +1,26 @@
 --!nocheck
--- H-043 : textures des mutations, en MaterialVariant dans MaterialService.
--- À coller dans execute_luau du MCP Roblox Studio (contexte Edit). Relancer remplace les variantes.
--- Trois variantes par mutation, mêmes images, motif de plus en plus grand (Mut<Id>P, M, G) : HabillageAnimal choisit
--- selon la taille de l'animal, pour que le motif se lise autant sur un lapin que sur un Titan.
--- Images dessinées par assets/images/mutations/generer.py (identifiants aussi dans le Registre des images).
+-- H-043 : apparence des sept mutations. Une texture calme (MaterialVariant) et un effet signature par mutation.
+-- À coller dans execute_luau du MCP Roblox Studio (contexte Edit). Relancer remplace tout.
+--   - MaterialService : trois variantes par mutation (Mut<Id>P, M, G), mêmes images, motif de plus en plus grand.
+--     HabillageAnimal choisit selon la taille de l'animal.
+--   - Effets : un dossier par mutation dans DESTINATION, réglé pour un animal de 6 studs de haut ; HabillageAnimal
+--     agrandit les effets avec l'animal. Enfants directs → « Corps » ; « Parties » → les plus grandes pièces.
+-- Images : assets/images/mutations/ (generer.py et generer_particules.py).
 local MaterialService = game:GetService("MaterialService")
+-- Vitrine tant que KHALDI n'a pas validé ; ensuite ReplicatedStorage.Assets.Effets.Mutations
+local DESTINATION = workspace.VitrineMutations.Effets
 
 local MOTIFS = { P = 4, M = 10, G = 26 } -- studs par répétition de l'image
-
 local POLI, MAT = 80281071324299, 106825035871842
 -- Pas de carte de métal pour Doré : un métal pur ne montre que le reflet du ciel et devient orange terne.
 local TEXTURES = {
-	Dore = { couleur = 122391365970646, relief = 127620609442979, rugosite = POLI },
-	Cristal = {
-		couleur = 118144702738424,
-		relief = 126570468054861,
-		rugosite = POLI,
-		lueur = 112433221490411,
-		force = 0.6,
-	},
-	Emeraude = { couleur = 116953123851454, relief = 90126625030998, rugosite = POLI },
-	Flamme = { couleur = 134530713157615, relief = 115281485308175, rugosite = MAT, lueur = 77355504168389, force = 3 },
-	Foudre = { couleur = 87732615667352, relief = 74305206710792, rugosite = MAT, lueur = 123715502359587, force = 2.5 },
-	Diamant = {
-		couleur = 127651950406556,
-		relief = 116764014399730,
-		rugosite = POLI,
-		lueur = 135060248905297,
-		force = 0.4,
-	},
-	Galaxie = {
-		couleur = 99211741744796,
-		relief = 84290591800347,
-		rugosite = MAT,
-		lueur = 116724604321385,
-		force = 2.5,
-	},
+	Dore = { couleur = 104283449837641, relief = 99817066469366, rugosite = POLI },
+	Cristal = { couleur = 109447480712296, relief = 116087979094329, rugosite = POLI },
+	Emeraude = { couleur = 94596412413740, relief = 131449759631791, rugosite = POLI },
+	Flamme = { couleur = 90470929396146, relief = 112452930590951, rugosite = MAT, lueur = 118518340319734, force = 2 },
+	Foudre = { couleur = 76890260006934, relief = 107491974190875, rugosite = MAT, lueur = 85175667527069, force = 2 },
+	Diamant = { couleur = 118519851093666, relief = 133651326505460, rugosite = POLI },
+	Galaxie = { couleur = 111776063398830, relief = 110253908491755, rugosite = MAT, lueur = 85970583928393, force = 2 },
 }
 
 local function image(id)
@@ -60,4 +45,250 @@ for id, t in TEXTURES do
 		v.EmissiveStrength = t.force or 0
 		v.Parent = MaterialService
 	end
+end
+
+local CARRE = "rbxasset://textures/particles/SquareParticle.png"
+local ETOILE = "rbxassetid://71528672731786"
+local FLOCON = "rbxassetid://107083313341372"
+local GEMME = "rbxassetid://104890447297290"
+local BRILLANT = "rbxassetid://134253428139418"
+local FLAMME = "rbxassetid://129337270831993"
+local ECLAIRS = "rbxassetid://131910946466503" -- planche 2 × 2
+local DISQUE = "rbxassetid://139068408748631"
+
+local rgb = Color3.fromRGB
+local function seq(...)
+	local t, k = { ... }, {}
+	for i = 1, #t, 2 do
+		table.insert(k, NumberSequenceKeypoint.new(t[i], t[i + 1]))
+	end
+	return NumberSequence.new(k)
+end
+local function couleurs(...)
+	local t, k = { ... }, {}
+	if #t == 1 then
+		return ColorSequence.new(t[1])
+	end
+	for i, c in t do
+		table.insert(k, ColorSequenceKeypoint.new((i - 1) / (#t - 1), c))
+	end
+	return ColorSequence.new(k)
+end
+-- Naît à la surface de la pièce et part vers l'extérieur ; « opts » remplace les réglages voulus
+local function emetteur(parent, nom, opts)
+	local p = Instance.new("ParticleEmitter")
+	p.Name = nom
+	p.LightInfluence = 0
+	p.Speed = NumberRange.new(0)
+	p.Shape = Enum.ParticleEmitterShape.Box
+	p.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface
+	p.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+	for k, v in opts do
+		p[k] = v
+	end
+	p.Parent = parent
+end
+local POP = seq(0, 0, 0.2, 1, 0.75, 1, 1, 0)
+local function taille(t)
+	local k = {}
+	for _, p in POP.Keypoints do
+		table.insert(k, NumberSequenceKeypoint.new(p.Time, p.Value * t))
+	end
+	return NumberSequence.new(k)
+end
+local function lumiere(parent, couleur)
+	local l = Instance.new("PointLight")
+	l.Color, l.Range, l.Brightness, l.Shadows = couleur, 8, 1, false
+	l.Parent = parent
+end
+
+-- Autour de l'animal : naît dans le corps, sort de tous les côtés et ralentit (une émission « Surface » ne part que
+-- de la face du dessus et s'entasse sur le dos)
+local function autour(parent, nom, opts)
+	opts.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	opts.SpreadAngle = Vector2.new(180, 180)
+	opts.Speed = opts.Speed or NumberRange.new(2.5, 4.5)
+	opts.Drag = opts.Drag or 1.5
+	emetteur(parent, nom, opts)
+end
+
+local EFFETS = {}
+
+-- Doré : étoiles d'or qui brillent sur place, poussière d'or qui tombe
+function EFFETS.Dore(corps, _, parties)
+	emetteur(parties, "MutEtoiles", {
+		Texture = ETOILE,
+		Color = couleurs(rgb(255, 246, 190)),
+		LightEmission = 0.4,
+		Rate = 0.5,
+		Lifetime = NumberRange.new(0.8, 1.1),
+		Size = seq(0, 0, 0.5, 1.7, 1, 0),
+		LockedToPart = true,
+		ZOffset = 0.8,
+	})
+	autour(corps, "MutPoussiere", {
+		Texture = CARRE,
+		Color = couleurs(rgb(255, 220, 90), rgb(255, 176, 20)),
+		Rate = 9,
+		Lifetime = NumberRange.new(1, 1.5),
+		Acceleration = Vector3.new(0, -3, 0),
+		Size = seq(0, 0.2, 1, 0),
+		Rotation = NumberRange.new(0, 90),
+	})
+end
+
+-- Cristal : flocons qui tombent doucement autour de l'animal
+function EFFETS.Cristal(corps)
+	autour(corps, "MutFlocons", {
+		Texture = FLOCON,
+		Color = couleurs(rgb(255, 255, 255), rgb(190, 234, 255)),
+		Rate = 6,
+		Lifetime = NumberRange.new(2, 2.8),
+		Acceleration = Vector3.new(0, -1.1, 0),
+		Size = taille(0.65),
+		Rotation = NumberRange.new(0, 60),
+		RotSpeed = NumberRange.new(-50, 50),
+	})
+end
+
+-- Émeraude : pierres taillées qui montent en flottant
+function EFFETS.Emeraude(corps)
+	autour(corps, "MutGemmes", {
+		Texture = GEMME,
+		Color = couleurs(rgb(190, 255, 215), rgb(110, 255, 170)),
+		Rate = 5,
+		Lifetime = NumberRange.new(1.8, 2.4),
+		Acceleration = Vector3.new(0, 1.3, 0),
+		Size = taille(0.65),
+		Rotation = NumberRange.new(-25, 25),
+		RotSpeed = NumberRange.new(-40, 40),
+	})
+end
+
+-- Flamme : flammes sur le dos, braises qui montent
+function EFFETS.Flamme(corps, centre)
+	lumiere(centre, rgb(255, 140, 50))
+	emetteur(corps, "MutFlammes", {
+		Texture = FLAMME,
+		Color = couleurs(rgb(255, 214, 70), rgb(255, 130, 24), rgb(226, 44, 16)),
+		LightEmission = 0.15,
+		Rate = 20,
+		Lifetime = NumberRange.new(0.6, 0.9),
+		Speed = NumberRange.new(2.5, 4),
+		EmissionDirection = Enum.NormalId.Top,
+		Size = seq(0, 0.8, 0.25, 1.7, 1, 0.3),
+		Transparency = seq(0, 0.1, 0.7, 0.15, 1, 1),
+		Rotation = NumberRange.new(-10, 10),
+	})
+	emetteur(corps, "MutBraises", {
+		Texture = CARRE,
+		Color = couleurs(rgb(255, 210, 80), rgb(240, 70, 20)),
+		LightEmission = 0.3,
+		Rate = 7,
+		Lifetime = NumberRange.new(1, 1.6),
+		Speed = NumberRange.new(1, 2),
+		Acceleration = Vector3.new(0, 3, 0),
+		Size = seq(0, 0.2, 1, 0),
+	})
+end
+
+-- Foudre : éclairs cyan très brefs sur tout le corps, étincelles qui sautent
+function EFFETS.Foudre(corps, centre, parties)
+	lumiere(centre, rgb(90, 190, 255))
+	emetteur(parties, "MutEclairs", {
+		Texture = ECLAIRS,
+		FlipbookLayout = Enum.ParticleFlipbookLayout.Grid2x2,
+		FlipbookFramerate = NumberRange.new(0),
+		FlipbookStartRandom = true,
+		Color = couleurs(rgb(130, 236, 255)),
+		LightEmission = 0.5,
+		Rate = 0.9,
+		Lifetime = NumberRange.new(0.14, 0.24),
+		Size = seq(0, 1.8, 1, 2.1),
+		Transparency = seq(0, 0, 0.6, 0, 1, 1),
+		Rotation = NumberRange.new(-50, 50),
+		LockedToPart = true,
+		ZOffset = 0.8,
+	})
+	autour(corps, "MutEtincelles", {
+		Texture = CARRE,
+		Color = couleurs(rgb(170, 240, 255), rgb(60, 140, 255)),
+		LightEmission = 0.4,
+		Rate = 9,
+		Lifetime = NumberRange.new(0.3, 0.5),
+		Speed = NumberRange.new(5, 8),
+		Drag = 4,
+		Size = seq(0, 0.2, 1, 0),
+	})
+end
+
+-- Diamant : brillants irisés qui flottent, grands éclats blancs
+function EFFETS.Diamant(corps, _, parties)
+	autour(corps, "MutBrillants", {
+		Texture = BRILLANT,
+		Color = couleurs(rgb(255, 150, 205), rgb(255, 240, 150), rgb(140, 255, 205), rgb(130, 205, 255)),
+		Rate = 5,
+		Lifetime = NumberRange.new(1.8, 2.4),
+		Size = taille(0.65),
+		Rotation = NumberRange.new(-20, 20),
+		RotSpeed = NumberRange.new(-30, 30),
+	})
+	emetteur(parties, "MutEclats", {
+		Texture = ETOILE,
+		Color = couleurs(rgb(255, 255, 255)),
+		LightEmission = 0.6,
+		Rate = 0.35,
+		Lifetime = NumberRange.new(0.6, 0.8),
+		Size = seq(0, 0, 0.5, 2.6, 1, 0),
+		RotSpeed = NumberRange.new(40),
+		LockedToPart = true,
+		ZOffset = 0.8,
+	})
+end
+
+-- Galaxie : disque d'étoiles qui tourne à plat autour du corps, étoiles colorées qui s'éloignent
+function EFFETS.Galaxie(corps, centre)
+	emetteur(centre, "MutDisque", {
+		Texture = DISQUE,
+		Color = couleurs(rgb(200, 70, 255), rgb(90, 90, 255), rgb(200, 70, 255)),
+		LightEmission = 0.1,
+		Rate = 0.5,
+		Lifetime = NumberRange.new(6),
+		Speed = NumberRange.new(0.01),
+		Orientation = Enum.ParticleOrientation.VelocityPerpendicular,
+		EmissionDirection = Enum.NormalId.Top,
+		Size = seq(0, 5.5, 1, 5.5),
+		Transparency = seq(0, 1, 0.3, 0.25, 0.7, 0.25, 1, 1),
+		RotSpeed = NumberRange.new(45),
+		LockedToPart = true,
+	})
+	autour(corps, "MutAstres", {
+		Texture = ETOILE,
+		Color = couleurs(rgb(255, 255, 255), rgb(255, 150, 240), rgb(130, 170, 255)),
+		LightEmission = 0.4,
+		Rate = 6,
+		Lifetime = NumberRange.new(1.4, 2),
+		Size = taille(0.7),
+	})
+end
+
+for id, faire in EFFETS do
+	local ancien = DESTINATION:FindFirstChild(id)
+	local couleur = ancien and ancien:GetAttribute("Couleur") -- couleur du nom dans les écrans : inchangée
+	if ancien then
+		ancien:Destroy()
+	end
+	local d = Instance.new("Folder")
+	d.Name = id
+	d:SetAttribute("Couleur", couleur)
+	local centre = Instance.new("Attachment")
+	centre.Name = "MutCentre"
+	centre.Parent = d
+	local parties = Instance.new("Folder")
+	parties.Name = "Parties"
+	faire(d, centre, parties)
+	if #parties:GetChildren() > 0 then
+		parties.Parent = d
+	end
+	d.Parent = DESTINATION
 end
