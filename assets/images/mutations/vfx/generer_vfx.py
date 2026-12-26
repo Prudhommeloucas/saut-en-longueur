@@ -81,7 +81,7 @@ def brume(t):
     n = bruit(11, u * 1.8 + 6, v * 1.8 + 6 + t * 0.7)
     n = bruit(12, u * 2.2 + 5 + n * 2, v * 2.2 + 5 + n * 1.6, 5)
     a = doux(0.36 + 0.24 * t, 0.86, n + 0.32 * (1 - r)) * (1 - doux(0.45, 0.96, r))
-    return blanc(a * 0.95)
+    return blanc(a * 0.92)
 
 
 def eclat(t):
@@ -92,7 +92,7 @@ def eclat(t):
     a = rayon(X, Y, 0.96 * f + 1e-3, 0.028) + rayon(Y, X, 0.72 * f + 1e-3, 0.028)
     a = a + 0.55 * (rayon(d1, d2, 0.34 * f + 1e-3, 0.022) + rayon(d2, d1, 0.34 * f + 1e-3, 0.022))
     r = np.hypot(X, Y)
-    return blanc(a + np.exp(-((r / (0.085 * f + 1e-3)) ** 2)) * 1.2 + 0.28 * f * np.exp(-((r / 0.24) ** 2)))
+    return blanc(a + np.exp(-((r / (0.085 * f + 1e-3)) ** 2)) * 1.2 + 0.32 * f * np.exp(-((r / 0.24) ** 2)))
 
 
 def lumiere(d):

@@ -5,8 +5,8 @@
 local VITRINE = workspace.VitrineStyles
 
 local FLAMME = "rbxassetid://131581988576555"
-local BRUME = "rbxassetid://74052251670010"
-local ECLAT = "rbxassetid://95833655749190"
+local BRUME = "rbxassetid://99897620649023"
+local ECLAT = "rbxassetid://112056458826120"
 local PIECE = "rbxassetid://117966958422394"
 local RUBAN = "rbxassetid://134883456919237"
 local DIAMANT = "rbxassetid://78194450380142" -- émeraude, même planche : 138483070365132
@@ -157,10 +157,11 @@ function EFFETS.Flamme(corps)
 		LightEmission = 0.25,
 		Rate = 13,
 		Lifetime = plage(0.8, 1.15),
-		Speed = plage(1.5, 3),
+		Speed = plage(5, 7),
+		Drag = 2,
 		Rotation = plage(-8, 8),
-		Size = seq(0, 4.2, 0.6, 0.4, 5.6, 0.9, 1, 5, 0.6),
-		ZOffset = 0.4,
+		Size = seq(0, 1.6, 0.4, 0.3, 4.8, 0.8, 1, 5.2, 0.7),
+		ZOffset = 0.2,
 	})
 	emetteur(corps, "Braises", {
 		Texture = ECLAT,
