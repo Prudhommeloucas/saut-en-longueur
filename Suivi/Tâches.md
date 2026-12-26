@@ -144,5 +144,5 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-038 Robux dépensés : ignorer les achats de test des passes (2026-12-26, P1 ; vrai achat de test à faire par H-003)
 - [x] H-039 Son de lave du Volcan et des Enfers de lave remplacé, refusé par Roblox (2026-12-26, P2 ; publiée en version 561)
 - [x] H-040 Volume des huit ambiances de zone trop faibles (2026-12-26, P2 ; Version 563 publiée, écoutée et validée par Loucas.)
-- [ ] H-041 Chute du joueur à l'atterrissage (assignée : P2 par P2, 2026-12-26)
-- [ ] H-042 Guide des débutants refait pour le téléphone : bulle, textes, anneaux (assignée : P2 par P2, 2026-12-26)
+- [x] H-041 Chute du joueur à l'atterrissage (2026-12-26, P2 ; confirmé par Loucas sur téléphone, version 564)
+- [x] H-042 Guide des débutants refait pour le téléphone : bulle, textes, anneaux (2026-12-26, P2 ; confirmé par Loucas sur téléphone, version 564)
