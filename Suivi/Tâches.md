@@ -161,3 +161,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-055 Lueur de la Boutique restée seule à l'écran quand un menu s'ouvre (2026-12-28, P3 ; Rayons et étincelle suivent la Boutique (HudPrincipal) ; essayé : Index ouvert puis fermé)
 - [x] H-056 Console activée dans les appareils du jeu (essai de Mathieu) (2026-12-28, P3 ; Console activée (consoleEnabled vrai) ; jeu toujours privé ; code manette H-049/H-051 pas encore publié)
 - [x] H-057 Atterrissage selon le biome et sons du décor (2026-12-28, P2)
+- [ ] H-058 Trois monstres légendaires en vol (1 chance sur 100 000 000) : ver des sables, titan de lave, serpent céleste (assignée : P3 par P3, 2026-12-28)
