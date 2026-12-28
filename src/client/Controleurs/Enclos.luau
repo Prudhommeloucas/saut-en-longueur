@@ -13,6 +13,7 @@ local Config = require(Shared:WaitForChild("Config"):WaitForChild("Enclos"))
 local Passes = require(Shared:WaitForChild("Config"):WaitForChild("Passes"))
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Audio = require(script.Parent:WaitForChild("Audio"))
+local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
@@ -26,6 +27,8 @@ local VERT_FONCE = Color3.fromHex("#17721A")
 local GRIS = Color3.fromHex("#9AA0A6")
 local GRIS_FONCE = Color3.fromHex("#4A4F55")
 local BRUN = Color3.fromHex("#4A2C10")
+
+local PORTEE_MANETTE = 16 -- studs où la touche Y agit sur le panneau
 
 local Controleur = {}
 
@@ -145,12 +148,28 @@ local function panneau(modele: Instance)
 		afficher()
 	end
 
-	bouton.Activated:Connect(function()
+	local function ameliorer()
 		local suivant = Config.NIVEAUX[(modele:GetAttribute("Niveau") or 0) + 1]
 		if suivant and modele:GetAttribute("Proprietaire") == joueur.UserId then
 			Remotes.AmeliorerEnclos:FireServer()
 		end
-	end)
+	end
+	bouton.Activated:Connect(ameliorer)
+	-- Manette : Y achète, à côté du panneau (H-049)
+	Interface.raccourci(
+		bouton,
+		Enum.KeyCode.ButtonY,
+		ameliorer,
+		UDim2.fromScale(0, 0.5),
+		UDim2.fromScale(0.3, 1.2),
+		function(): number?
+			if modele:GetAttribute("Proprietaire") ~= joueur.UserId then
+				return nil
+			end
+			local d = joueur:DistanceFromCharacter(planche.Position)
+			return if d > 0 and d <= PORTEE_MANETTE then d else nil
+		end
+	)
 	modele:GetAttributeChangedSignal("Proprietaire"):Connect(suivreProprietaire)
 	modele:GetAttributeChangedSignal("Niveau"):Connect(afficher)
 	Players.PlayerAdded:Connect(suivreProprietaire) -- propriétaire arrivé après l'attribut

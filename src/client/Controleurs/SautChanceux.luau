@@ -127,7 +127,8 @@ local function maj()
 		majChances()
 	end
 	local manette = Interface.manette()
-	aide.Text = if manette then "X" else "?"
+	aide.Text = if manette then Interface.nomTouche(Enum.KeyCode.ButtonX) else "?"
+	toucheOffre.Text = Interface.nomTouche(Enum.KeyCode.ButtonY)
 	toucheOffre.Visible = manette
 	if manette and panneau.Visible and acheter.Visible then
 		GuiService.SelectedObject = acheter

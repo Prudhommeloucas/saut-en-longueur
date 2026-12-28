@@ -14,6 +14,7 @@ local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Nombres = require(Shared:WaitForChild("Util"):WaitForChild("Nombres"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
+local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 
 local player = Players.LocalPlayer
 
@@ -21,6 +22,8 @@ local POLICE = Enum.Font.FredokaOne
 local VERT = Color3.fromHex("#3DD63D")
 local GRIS = Color3.fromHex("#9AA0A6")
 local BLEU = Color3.fromHex("#7FD3FF")
+
+local PORTEE_MANETTE = 16 -- studs où la touche Y agit sur le panneau
 
 local CageSquat = {}
 
@@ -111,11 +114,28 @@ function CageSquat.demarrer()
 		bord.Color = bouton.BackgroundColor3:Lerp(Color3.new(0, 0, 0), 0.6)
 	end
 
-	bouton.Activated:Connect(function()
+	local function ameliorer()
 		if player:GetAttribute("SurMachine") ~= true then
 			Remotes.AmeliorerCage:FireServer()
 		end
-	end)
+	end
+	bouton.Activated:Connect(ameliorer)
+	-- Manette : Y achète, à côté du panneau (H-049)
+	Interface.raccourci(
+		bouton,
+		Enum.KeyCode.ButtonY,
+		ameliorer,
+		UDim2.fromScale(0, 0.5),
+		UDim2.fromScale(0.35, 1),
+		function(): number?
+			local emprise = gui.Adornee
+			if not (gui.Enabled and emprise and emprise:IsA("BasePart")) then
+				return nil
+			end
+			local d = player:DistanceFromCharacter(emprise.Position)
+			return if d > 0 and d <= PORTEE_MANETTE then d else nil
+		end
+	)
 	player:GetAttributeChangedSignal("SurMachine"):Connect(afficher)
 	player:GetAttributeChangedSignal("NiveauCage"):Connect(afficher)
 	player:GetAttributeChangedSignal("Enclos"):Connect(afficher)

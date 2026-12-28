@@ -152,4 +152,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-046 Manette : barre de puissance et panneau des chances du saut chanceux (2026-12-26, P2 ; touches simulees seulement, place partagee a synchroniser apres H-045)
 - [x] H-047 Cinq libellés identiques à la référence reformulés (2026-12-26, P2 ; place partagée à synchroniser par Rojo avant la publication, en attente de KHALDI)
 - [ ] H-048 Cabanes de vente et de chaussures refaites à notre façon (assignée : P2 par P2, 2026-12-27)
-- [ ] H-049 Manette : poser un animal, ouvrir les menus, consignes adaptées (assignée : P2 par P2, 2026-12-28)
+- [x] H-049 Manette : poser un animal, ouvrir les menus, consignes adaptées (2026-12-28, P2 ; touches simulées seulement, vraie manette à essayer ; place partagée pas synchronisée, console toujours désactivée)

@@ -9,6 +9,8 @@
 --   - Clic sur une case (ou touche 1 à 0) : l'animal est pris et tenu dans la main du personnage (« TenirAnimal ») ;
 --     un cercle de sa largeur suit la souris sur le sol de son enclos (rouge si l'enclos est plein) ; un clic sur ce
 --     sol l'y pose (« RangerAnimal »). Recliquer la case, Échap ou une réapparition le relâche.
+--   - Manette (H-049) : LB et RB passent d'un animal du sac à l'autre, le cercle se place devant le personnage, RT
+--     pose l'animal dans l'enclos, B le relâche.
 --   - Vente et cadenas (T-305) : SacADos.vendre, SacADos.vendreTout, SacADos.garder ; à chaque vente faite
 --     (« VenteFaite ») : son de caisse et « +$… » qui monte depuis l'argent du HUD.
 local Players = game:GetService("Players")
@@ -50,6 +52,7 @@ local POLICE = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWei
 local JAUNE = Color3.fromHex("#FFC21A") -- or du style Jackpot
 local ARGENT = Color3.fromHex("#5EF08E")
 local ENCRE = Color3.fromHex("#07122B")
+local DEVANT = 3 -- studs entre le personnage et le bord de l'animal posé à la manette
 local CASE = Vector2.new(46, 50) -- taille d'une case ; celle de l'animal tenu fait 56 de haut
 local ROUGE = Color3.fromHex("#FF5A5A")
 local TOUCHES = {
@@ -92,6 +95,7 @@ local function nombreDansEnclos(liste: { Animal }): number
 	return n
 end
 local pris: Animal? = nil
+local rayonPris = 0 -- demi-largeur au sol de l'animal pris
 local cercle: CylinderHandleAdornment -- anneau sous la souris : où l'animal pris sera posé
 local aide: TextLabel
 
@@ -142,6 +146,28 @@ local function pointSurSol(doigt: Vector3?): Vector3?
 	return r and r.Position
 end
 
+-- Manette : point du sol de son enclos devant le personnage, assez loin pour que l'animal ne le touche pas
+local function pointDevant(): Vector3?
+	local sol = monSol()
+	local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not (sol and hrp) then
+		return nil
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { sol }
+	local regard = Vector3.new(hrp.CFrame.LookVector.X, 0, hrp.CFrame.LookVector.Z)
+	-- près du bord opposé, le point tombe hors du sol : on le ramène vers le joueur
+	for _, part in { 1, 0.5, 0 } do
+		local depart = hrp.Position + regard * (rayonPris + DEVANT) * part + Vector3.new(0, 10, 0)
+		local r = workspace:Raycast(depart, Vector3.new(0, -40, 0), params)
+		if r then
+			return r.Position
+		end
+	end
+	return nil
+end
+
 local function plein(): boolean
 	local n, places = player:GetAttribute("AnimauxEnclos"), player:GetAttribute("PlacesEnclos")
 	return type(n) == "number" and type(places) == "number" and n >= places
@@ -184,12 +210,44 @@ local function prendre(i: number)
 		m:Destroy()
 	end
 	local rayon = math.max(e.X, e.Z) / 2
+	rayonPris = rayon
 	cercle.Radius = rayon
 	cercle.InnerRadius = math.max(rayon - 0.5, rayon * 0.85)
 	cercle.Color3 = if plein() then ROUGE else Color3.new(1, 1, 1)
-	aide.Text = if plein() then Textes.ENCLOS_PLEIN else string.format(Textes.SAC_POSER, nom)
+	aide.Text = if plein()
+		then Textes.ENCLOS_PLEIN
+		elseif Interface.manette() then string.format(
+			Textes.SAC_POSER_MANETTE,
+			Interface.nomTouche(Enum.KeyCode.ButtonR2),
+			nom
+		)
+		else string.format(Textes.SAC_POSER, nom)
 	aide.TextColor3 = if plein() then ROUGE else Color3.new(1, 1, 1)
 	aide.Visible = true
+end
+
+-- Manette : prend l'animal suivant (sens 1) ou précédent (-1) du sac à dos
+local function changerAnimal(sens: number)
+	local n, actuel = 0, nil :: number?
+	for i in cases do
+		local a = dansCase[i]
+		if a then
+			n = i
+			if pris and pris.n == a.n then
+				actuel = i
+			end
+		end
+	end
+	if n > 0 then
+		prendre(if actuel then (actuel - 1 + sens) % n + 1 elseif sens > 0 then 1 else n)
+	end
+end
+
+local function poserPris(point: Vector3?)
+	if pris and point and not plein() then
+		SacADos.ranger(pris, true, point)
+		relacher()
+	end
 end
 
 -- Couleur de la rareté d'une espèce (attributs Zone et Rang de son modèle, comme l'écran Animaux)
@@ -341,6 +399,23 @@ function SacADos.demarrer()
 	echelle.Name = "Echelle"
 	echelle.Parent = cadreAide
 	Interface.suivreEchelle(echelle)
+	-- manette : LB et RB de chaque côté de la barre, à la place des chiffres du clavier
+	Interface.auBord(cadreAide)
+	Interface.imageTouche(cadreAide, Enum.KeyCode.ButtonL1, UDim2.new(0, -18, 0.5, 0), UDim2.fromOffset(30, 30))
+	Interface.imageTouche(cadreAide, Enum.KeyCode.ButtonR1, UDim2.new(1, 18, 0.5, 0), UDim2.fromOffset(30, 30))
+	local function majTouches()
+		for _, c in cases do
+			local touche = c.bouton:FindFirstChild("Touche")
+			if touche and touche:IsA("GuiObject") then
+				touche.Visible = not Interface.manette()
+			end
+		end
+	end
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
+		majTouches()
+		relacher() -- la consigne affichée était celle de l'autre appareil
+	end)
+	majTouches()
 	aide = etiquette(cadreAide, "Aide", -0.75, 0.6, Color3.new(1, 1, 1))
 	aide.Visible = false
 	cercle = Instance.new("CylinderHandleAdornment")
@@ -392,7 +467,16 @@ function SacADos.demarrer()
 				return
 			end
 		end
-		if input.KeyCode == Enum.KeyCode.Escape then
+		if ecran.Enabled and not Interface.menuOuvert() then
+			if input.KeyCode == Enum.KeyCode.ButtonR1 then
+				changerAnimal(1)
+			elseif input.KeyCode == Enum.KeyCode.ButtonL1 then
+				changerAnimal(-1)
+			elseif input.KeyCode == Enum.KeyCode.ButtonR2 then
+				poserPris(pointDevant())
+			end
+		end
+		if input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB then
 			relacher()
 		elseif
 			pris
@@ -401,17 +485,13 @@ function SacADos.demarrer()
 				or input.UserInputType == Enum.UserInputType.Touch
 			)
 		then
-			local point = pointSurSol(if input.UserInputType == Enum.UserInputType.Touch then input.Position else nil)
-			if point and not plein() then
-				SacADos.ranger(pris, true, point)
-				relacher()
-			end
+			poserPris(pointSurSol(if input.UserInputType == Enum.UserInputType.Touch then input.Position else nil))
 		end
 	end)
 
 	-- Le cercle suit la souris, seulement au-dessus du sol de son enclos (couché : sa hauteur est sur l'axe Z)
 	RunService.RenderStepped:Connect(function()
-		local point = pris and pointSurSol()
+		local point = pris and (if Interface.manette() then pointDevant() else pointSurSol())
 		cercle.Visible = point ~= nil
 		if point then
 			cercle.CFrame = CFrame.new(point + Vector3.new(0, 0.1, 0)) * CFrame.Angles(math.pi / 2, 0, 0)

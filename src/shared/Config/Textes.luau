@@ -16,6 +16,7 @@ return {
 	ENCLOS_AUCUN = "Plus d'enclos libre sur ce serveur.",
 	ENCLOS_PLEIN = "Ton enclos est plein : améliore-le ou retires-en un.",
 	SAC_POSER = "Clique dans ton enclos pour poser %s",
+	SAC_POSER_MANETTE = "Va dans ton enclos, puis %s pour poser %s", -- touche, animal (H-049)
 	CAGE_TITRE = "Cage : %s", -- charge du niveau suivant
 	CAGE_SUEUR = "%s 💧 par squat",
 	CAGE_PRIX = "$%s",
@@ -32,6 +33,7 @@ return {
 	PASTILLE_SERIE = "Série %d",
 	PASTILLE_FEU = "EN FEU !",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
+	REVELATION_CONTINUER_MANETTE = "Appuie sur %s pour continuer",
 	CAPTURE_RATEE = "Rien à attraper ici !", -- atterrissage hors des sous-zones (T-304 ; plus de lien avec les chaussures, D-41)
 	ANNONCE_CAPTURE = "%s a attrapé %s !", -- bandeau de l'annonce au serveur : joueur, animal (contrôleur AnnonceCapture)
 	CHAUSSURES_TITRE = "Chaussures", -- écran du stand de chaussures (T-306)
@@ -48,6 +50,7 @@ return {
 	CHAUSSURES_LOIN = "Va sur l'anneau de ton stand de chaussures pour acheter.",
 	SAUT_CONSIGNE = "Clique pour sauter !", -- jauge du saut (T-303)
 	SAUT_CONSIGNE_TACTILE = "Touche l'écran pour sauter !",
+	SAUT_CONSIGNE_MANETTE = "Appuie sur %s pour sauter !",
 	SAUT_BONUS = "+%d",
 	SAUT_PARFAIT = "Parfait !",
 	SAUT_ZONE = "ZONE %d · %s", -- bannière quand le vol entre dans une zone
@@ -144,11 +147,14 @@ return {
 	GUIDE_SAUT = "",
 	GUIDE_ANNEAUX = "Vise les anneaux : chacun t'emmène plus loin !", -- pendant le vol, aux premiers sauts
 	GUIDE_ANNEAUX_TACTILE = "Glisse le doigt vers les anneaux pour aller plus loin !",
+	GUIDE_ANNEAUX_MANETTE = "Vise les anneaux avec le stick gauche pour aller plus loin !",
 	GUIDE_POSER = "Clique sur ton animal en bas, puis dans ton enclos !",
 	GUIDE_POSER_TACTILE = "Touche ton animal en bas, puis ton enclos !",
+	GUIDE_POSER_MANETTE = "%s : prends ton animal. %s : pose-le dans ton enclos !",
 	GUIDE_RESSAUTER = "Ressaute : attrape un autre animal !",
 	GUIDE_MACHINE = "Fais des squats pour sauter plus loin !",
 	GUIDE_PASTILLE = "Touche le cercle bleu : squats x2 !",
+	GUIDE_PASTILLE_MANETTE = "Appuie sur %s au cercle bleu : squats x2 !",
 	GUIDE_CAGE = "Améliore ta cage : sueur x2 !",
 	GUIDE_CHAUSSURES = "Achète des chaussures : plus de mutations !",
 	GUIDE_ENCLOS = "Agrandis ton enclos : plus d'animaux !",

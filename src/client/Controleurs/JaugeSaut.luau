@@ -15,6 +15,7 @@ local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local SautConfig = require(Config:WaitForChild("Saut"))
 local Sons = require(Config:WaitForChild("Sons"))
 local Textes = require(Config:WaitForChild("Textes"))
+local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 local nouveau = Style.nouveau
 
@@ -208,7 +209,10 @@ end
 -- Montre la jauge, curseur en mouvement
 function Jauge.afficher()
 	lblConsigne.Text = Style.majuscules(
-		if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		if Interface.manette()
+			then string.format(Textes.SAUT_CONSIGNE_MANETTE, Interface.nomTouche(Enum.KeyCode.ButtonA))
+			elseif
+				UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 			then Textes.SAUT_CONSIGNE_TACTILE
 			else Textes.SAUT_CONSIGNE
 	)

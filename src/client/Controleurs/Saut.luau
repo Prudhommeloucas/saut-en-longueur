@@ -609,7 +609,12 @@ local function voler(
 		if #anneaux > 0 then
 			local tactile = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
 			if debutant then
-				Cinema.consigne(if tactile then Textes.GUIDE_ANNEAUX_TACTILE else Textes.GUIDE_ANNEAUX)
+				Cinema.consigne(
+					if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
+						then Textes.GUIDE_ANNEAUX_MANETTE
+						elseif tactile then Textes.GUIDE_ANNEAUX_TACTILE
+						else Textes.GUIDE_ANNEAUX
+				)
 			else
 				Cinema.consigne(if tactile then SautConfig.TEXTE_VISER_TACTILE else SautConfig.TEXTE_VISER)
 			end

@@ -30,6 +30,26 @@ local OUT, IN = Enum.EasingDirection.Out, Enum.EasingDirection.In
 local ZONE_TACTILE = "ZoneTactile" -- zone de clic invisible autour d'un petit bouton
 local BACK, QUAD = Enum.EasingStyle.Back, Enum.EasingStyle.Quad
 
+-- Noms des touches de manette (Interface.nomTouche)
+local NOMS_XBOX = {
+	[Enum.KeyCode.ButtonA] = "A",
+	[Enum.KeyCode.ButtonB] = "B",
+	[Enum.KeyCode.ButtonX] = "X",
+	[Enum.KeyCode.ButtonY] = "Y",
+	[Enum.KeyCode.ButtonL1] = "LB",
+	[Enum.KeyCode.ButtonR1] = "RB",
+	[Enum.KeyCode.ButtonR2] = "RT",
+}
+local NOMS_PLAYSTATION = {
+	[Enum.KeyCode.ButtonA] = "✕",
+	[Enum.KeyCode.ButtonB] = "○",
+	[Enum.KeyCode.ButtonX] = "□",
+	[Enum.KeyCode.ButtonY] = "△",
+	[Enum.KeyCode.ButtonL1] = "L1",
+	[Enum.KeyCode.ButtonR1] = "R1",
+	[Enum.KeyCode.ButtonR2] = "R2",
+}
+
 -- Taille de conception des écrans : téléphone en paysage
 local LARGEUR, HAUTEUR = 844, 390
 local ECHELLE_MAX = 1.5
@@ -284,6 +304,108 @@ function Interface.manette(): boolean
 	return UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
 end
 
+-- Nom court d'une touche de la manette branchée, pour les consignes : « A » et « RT », ou « ✕ » et « R2 » (H-049)
+function Interface.nomTouche(touche: Enum.KeyCode): string
+	local playstation = UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonA) == "ButtonCross"
+	return (if playstation then NOMS_PLAYSTATION else NOMS_XBOX)[touche] or touche.Name
+end
+
+-- Image d'une touche de la manette, visible seulement quand le joueur s'en sert (visible : autre condition)
+function Interface.imageTouche(
+	parent: Instance,
+	touche: Enum.KeyCode,
+	place: UDim2,
+	taille: UDim2,
+	visible: (() -> boolean)?
+)
+	local image = Instance.new("ImageLabel")
+	image.Name = "ToucheManette"
+	image.BackgroundTransparency = 1
+	image.AnchorPoint = Vector2.new(0.5, 0.5)
+	image.Position = place
+	image.Size = taille
+	image.ScaleType = Enum.ScaleType.Fit
+	image.ZIndex = 10
+	image.Parent = parent
+	local function maj()
+		local oui = Interface.manette() and (visible == nil or visible())
+		if oui then
+			image.Image = UserInputService:GetImageForKeyCode(touche)
+		end
+		image.Visible = oui
+	end
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(maj)
+	maj()
+	return maj
+end
+
+-- Raccourci de manette (H-049) : la touche fait comme un appui sur le bouton, hors des menus et du mode saut, et son
+-- image s'affiche dessus. distance : pour un bouton posé dans le décor, sa distance au joueur (nil : hors de portée) ;
+-- la touche ne sert alors que pour le plus proche.
+type Raccourci = { touche: Enum.KeyCode, action: () -> (), distance: (() -> number?)?, maj: () -> () }
+local raccourcis: { Raccourci } = {}
+
+local function choisi(touche: Enum.KeyCode): Raccourci?
+	local meilleur, score = nil :: Raccourci?, math.huge
+	for _, r in raccourcis do
+		if r.touche == touche then
+			local d = if r.distance then r.distance() else 0
+			if d and d < score then
+				meilleur, score = r, d
+			end
+		end
+	end
+	return meilleur
+end
+
+function Interface.raccourci(
+	bouton: GuiButton,
+	touche: Enum.KeyCode,
+	action: () -> (),
+	place: UDim2,
+	taille: UDim2,
+	distance: (() -> number?)?
+)
+	local r = { touche = touche, action = action, distance = distance } :: any
+	r.maj = Interface.imageTouche(bouton, touche, place, taille, distance and function()
+		return choisi(touche) == r
+	end)
+	table.insert(raccourcis, r)
+	bouton.Destroying:Connect(function()
+		local i = table.find(raccourcis, r)
+		if i then
+			table.remove(raccourcis, i)
+		end
+	end)
+end
+
+local function demarrerRaccourcis()
+	local hud = Interface.ecran("HudPrincipal")
+	UserInputService.InputBegan:Connect(function(input, traite)
+		-- la croix directionnelle sert à la sélection dès qu'un bouton est sélectionné
+		if traite or ouvert or not hud.Enabled or GuiService.SelectedObject then
+			return
+		end
+		local r = choisi(input.KeyCode)
+		if r then
+			r.action()
+		end
+	end)
+	-- boutons du décor : l'image suit le plus proche
+	task.spawn(function()
+		while true do
+			task.wait(0.2)
+			if Interface.manette() then
+				for _, r in raccourcis do
+					if r.distance then
+						r.maj()
+					end
+				end
+			end
+		end
+	end)
+end
+
 -- Manette : ce que fait B sur cet écran, s'il faut plus que le refermer (Interface.fermer)
 function Interface.surRetour(ecran: ScreenGui, fermer: () -> ())
 	retours[ecran] = fermer
@@ -411,6 +533,7 @@ function Interface.demarrer()
 			animerBouton(d)
 		end
 	end)
+	task.spawn(demarrerRaccourcis)
 end
 
 return Interface

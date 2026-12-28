@@ -764,7 +764,10 @@ function Revelation.jouer(capture: Capture, char: Model)
 			boite.Y + largeur * 0.2,
 			Color3.fromRGB(120, 255, 120)
 		)
-		etiquette("ContinuerRevelation", Textes.REVELATION_CONTINUER, largeur * 0.13, -largeur * 0.12, BLANC)
+		local continuer = if Interface.manette()
+			then string.format(Textes.REVELATION_CONTINUER_MANETTE, Interface.nomTouche(Enum.KeyCode.ButtonA))
+			else Textes.REVELATION_CONTINUER
+		etiquette("ContinuerRevelation", continuer, largeur * 0.13, -largeur * 0.12, BLANC)
 		jouerSon("Pieces", 0.6)
 		Cinema.eclats(place + HAUT * boite.Y, 10, 10, Color3.fromRGB(120, 255, 120), Enum.Material.Neon)
 

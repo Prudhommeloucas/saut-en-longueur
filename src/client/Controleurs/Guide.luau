@@ -433,6 +433,17 @@ local function consigne(etape: number): string
 	if not e then
 		return ""
 	end
+	if Interface.manette() then
+		if e.cle == "POSER" then
+			return string.format(
+				Textes.GUIDE_POSER_MANETTE,
+				Interface.nomTouche(Enum.KeyCode.ButtonR1),
+				Interface.nomTouche(Enum.KeyCode.ButtonR2)
+			)
+		elseif e.cle == "PASTILLE" then
+			return string.format(Textes.GUIDE_PASTILLE_MANETTE, Interface.nomTouche(Enum.KeyCode.ButtonX))
+		end
+	end
 	if e.cle == "POSER" and UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
 		return Textes.GUIDE_POSER_TACTILE
 	end

@@ -154,14 +154,22 @@ function Panneau.demarrer()
 
 	local hud = Interface.ecran("HudPrincipal")
 	local boutonRegler = hud:WaitForChild("Valeurs"):WaitForChild("Puissance"):WaitForChild("Regler") :: GuiButton
-	Interface.auDoigt(boutonRegler, { 10, 10, 14, 10 }, function()
+	local function basculer()
 		if gui.Enabled then
 			fermer()
 		else
 			majDepuisServeur()
 			Interface.ouvrir(gui, barre, boutonRegler)
 		end
-	end)
+	end
+	Interface.auDoigt(boutonRegler, { 10, 10, 14, 10 }, basculer)
+	Interface.raccourci(
+		boutonRegler,
+		Enum.KeyCode.DPadDown,
+		basculer,
+		UDim2.new(1, 16, 0.5, 0),
+		UDim2.fromOffset(24, 24)
+	)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then
 			fermer()
