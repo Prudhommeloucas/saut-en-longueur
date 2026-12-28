@@ -28,7 +28,7 @@ local GRIS = Color3.fromHex("#9AA0A6")
 local GRIS_FONCE = Color3.fromHex("#4A4F55")
 local BRUN = Color3.fromHex("#4A2C10")
 
-local PORTEE_MANETTE = 16 -- studs où la touche Y agit sur le panneau
+local PORTEE_MANETTE = 16 -- studs où le pavé tactile sélectionne ce bouton d'abord
 
 local Controleur = {}
 
@@ -155,21 +155,14 @@ local function panneau(modele: Instance)
 		end
 	end
 	bouton.Activated:Connect(ameliorer)
-	-- Manette : Y achète, à côté du panneau (H-049)
-	Interface.raccourci(
-		bouton,
-		Enum.KeyCode.ButtonY,
-		ameliorer,
-		UDim2.fromScale(0, 0.5),
-		UDim2.fromScale(0.3, 1.2),
-		function(): number?
-			if modele:GetAttribute("Proprietaire") ~= joueur.UserId then
-				return nil
-			end
-			local d = joueur:DistanceFromCharacter(planche.Position)
-			return if d > 0 and d <= PORTEE_MANETTE then d else nil
+	-- Manette : à côté du panneau, le pavé tactile sélectionne ce bouton (H-051)
+	Interface.boutonDecor(bouton, UDim2.fromScale(0, 0.5), UDim2.fromScale(0.3, 1.2), function(): number?
+		if modele:GetAttribute("Proprietaire") ~= joueur.UserId then
+			return nil
 		end
-	)
+		local d = joueur:DistanceFromCharacter(planche.Position)
+		return if d > 0 and d <= PORTEE_MANETTE then d else nil
+	end)
 	modele:GetAttributeChangedSignal("Proprietaire"):Connect(suivreProprietaire)
 	modele:GetAttributeChangedSignal("Niveau"):Connect(afficher)
 	Players.PlayerAdded:Connect(suivreProprietaire) -- propriétaire arrivé après l'attribut

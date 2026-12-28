@@ -150,7 +150,7 @@ return {
 	GUIDE_ANNEAUX_MANETTE = "Vise les anneaux avec le stick gauche pour aller plus loin !",
 	GUIDE_POSER = "Clique sur ton animal en bas, puis dans ton enclos !",
 	GUIDE_POSER_TACTILE = "Touche ton animal en bas, puis ton enclos !",
-	GUIDE_POSER_MANETTE = "%s : prends ton animal. %s : pose-le dans ton enclos !",
+	GUIDE_POSER_MANETTE = "%s : choisis ton animal. %s : pose-le dans ton enclos !",
 	GUIDE_RESSAUTER = "Ressaute : attrape un autre animal !",
 	GUIDE_MACHINE = "Fais des squats pour sauter plus loin !",
 	GUIDE_PASTILLE = "Touche le cercle bleu : squats x2 !",

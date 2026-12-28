@@ -10,6 +10,7 @@
 -- vignette en dégradé avec halo, « POSER » et le gros bouton qui luisent, reflet qui balaie le gros bouton.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Textes = require(Shared:WaitForChild("Config"):WaitForChild("Textes"))
@@ -492,7 +493,13 @@ function EcranAnimaux.demarrer()
 		end
 	end
 	bouton.Activated:Connect(basculer)
-	Interface.raccourci(bouton, Enum.KeyCode.DPadRight, basculer, UDim2.fromScale(1, 0), UDim2.fromOffset(28, 28))
+	-- Seul raccourci de la manette (H-051) : triangle (Y) ouvre et ferme cet écran, hors du mode saut
+	Interface.imageTouche(bouton, Enum.KeyCode.ButtonY, UDim2.fromScale(1, 0), UDim2.fromOffset(28, 28))
+	UserInputService.InputBegan:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.ButtonY and hud.Enabled and (gui.Enabled or not Interface.menuOuvert()) then
+			basculer()
+		end
+	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then
 			fermer()

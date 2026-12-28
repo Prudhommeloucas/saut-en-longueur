@@ -36,18 +36,14 @@ local NOMS_XBOX = {
 	[Enum.KeyCode.ButtonB] = "B",
 	[Enum.KeyCode.ButtonX] = "X",
 	[Enum.KeyCode.ButtonY] = "Y",
-	[Enum.KeyCode.ButtonL1] = "LB",
-	[Enum.KeyCode.ButtonR1] = "RB",
-	[Enum.KeyCode.ButtonR2] = "RT",
+	[Enum.KeyCode.ButtonSelect] = "Vue",
 }
 local NOMS_PLAYSTATION = {
 	[Enum.KeyCode.ButtonA] = "✕",
 	[Enum.KeyCode.ButtonB] = "○",
 	[Enum.KeyCode.ButtonX] = "□",
 	[Enum.KeyCode.ButtonY] = "△",
-	[Enum.KeyCode.ButtonL1] = "L1",
-	[Enum.KeyCode.ButtonR1] = "R1",
-	[Enum.KeyCode.ButtonR2] = "R2",
+	[Enum.KeyCode.ButtonSelect] = "Pavé tactile",
 }
 
 -- Taille de conception des écrans : téléphone en paysage
@@ -304,7 +300,7 @@ function Interface.manette(): boolean
 	return UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
 end
 
--- Nom court d'une touche de la manette branchée, pour les consignes : « A » et « RT », ou « ✕ » et « R2 » (H-049)
+-- Nom court d'une touche de la manette branchée, pour les consignes : « A » et « Vue », ou « ✕ » et « Pavé tactile »
 function Interface.nomTouche(touche: Enum.KeyCode): string
 	local playstation = UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonA) == "ButtonCross"
 	return (if playstation then NOMS_PLAYSTATION else NOMS_XBOX)[touche] or touche.Name
@@ -339,67 +335,85 @@ function Interface.imageTouche(
 	return maj
 end
 
--- Raccourci de manette (H-049) : la touche fait comme un appui sur le bouton, hors des menus et du mode saut, et son
--- image s'affiche dessus. distance : pour un bouton posé dans le décor, sa distance au joueur (nil : hors de portée) ;
--- la touche ne sert alors que pour le plus proche.
-type Raccourci = { touche: Enum.KeyCode, action: () -> (), distance: (() -> number?)?, maj: () -> () }
-local raccourcis: { Raccourci } = {}
+-- Navigation à la manette (H-051) : le pavé tactile (bouton Vue sur Xbox) sélectionne un bouton du jeu, les flèches ou
+-- le stick passent de l'un à l'autre, croix (A) appuie dessus, rond (B) ou le pavé tactile rend la main au personnage.
+-- Roblox fait les déplacements et l'appui ; ici, on choisit seulement le premier bouton et on sort de la navigation.
+-- Boutons posés dans le décor (cage, enclos) : le plus proche du joueur est le premier sélectionné, son image du pavé
+-- tactile le montre.
+type BoutonDecor = { bouton: GuiButton, distance: () -> number?, maj: () -> () }
+local decor: { BoutonDecor } = {}
 
-local function choisi(touche: Enum.KeyCode): Raccourci?
-	local meilleur, score = nil :: Raccourci?, math.huge
-	for _, r in raccourcis do
-		if r.touche == touche then
-			local d = if r.distance then r.distance() else 0
-			if d and d < score then
-				meilleur, score = r, d
-			end
+local function decorProche(): GuiButton?
+	local meilleur, score = nil :: GuiButton?, math.huge
+	for _, b in decor do
+		local d = b.distance()
+		if d and d < score then
+			meilleur, score = b.bouton, d
 		end
 	end
 	return meilleur
 end
 
-function Interface.raccourci(
-	bouton: GuiButton,
-	touche: Enum.KeyCode,
-	action: () -> (),
-	place: UDim2,
-	taille: UDim2,
-	distance: (() -> number?)?
-)
-	local r = { touche = touche, action = action, distance = distance } :: any
-	r.maj = Interface.imageTouche(bouton, touche, place, taille, distance and function()
-		return choisi(touche) == r
+-- distance : du joueur au bouton (nil : hors de portée)
+function Interface.boutonDecor(bouton: GuiButton, place: UDim2, taille: UDim2, distance: () -> number?)
+	local maj = Interface.imageTouche(bouton, Enum.KeyCode.ButtonSelect, place, taille, function()
+		return decorProche() == bouton
 	end)
-	table.insert(raccourcis, r)
+	table.insert(decor, { bouton = bouton, distance = distance, maj = maj })
+	-- les flèches ne trouvent pas seules le chemin du décor vers l'écran
+	local index = Interface.ecran("HudPrincipal"):WaitForChild("Gauche"):WaitForChild("Index") :: GuiObject
+	bouton.NextSelectionLeft = index
+	bouton.NextSelectionRight = index
+	bouton.NextSelectionUp = index
+	bouton.NextSelectionDown = index
 	bouton.Destroying:Connect(function()
-		local i = table.find(raccourcis, r)
-		if i then
-			table.remove(raccourcis, i)
+		for i, b in decor do
+			if b.bouton == bouton then
+				table.remove(decor, i)
+				break
+			end
 		end
 	end)
 end
 
-local function demarrerRaccourcis()
+local function demarrerNavigation()
+	GuiService.AutoSelectGuiEnabled = false -- sinon Roblox choisit lui-même le premier bouton
 	local hud = Interface.ecran("HudPrincipal")
-	UserInputService.InputBegan:Connect(function(input, traite)
-		-- la croix directionnelle sert à la sélection dès qu'un bouton est sélectionné
-		if traite or ouvert or not hud.Enabled or GuiService.SelectedObject then
-			return
-		end
-		local r = choisi(input.KeyCode)
-		if r then
-			r.action()
+	local index = hud:WaitForChild("Gauche"):WaitForChild("Index") :: GuiObject
+	-- vers le bas : Index, Boutique, puissance, sac à dos (les flèches ne trouvent pas seules le réglage de la puissance)
+	local boutique = hud:WaitForChild("Gauche"):WaitForChild("Boutique") :: GuiObject
+	local regler = hud:WaitForChild("Valeurs"):WaitForChild("Puissance"):WaitForChild("Regler") :: GuiObject
+	local case1 = Interface.ecran("BarreSacADos"):WaitForChild("Barre"):WaitForChild("Case1") :: GuiObject
+	boutique.NextSelectionDown = regler
+	regler.NextSelectionUp = boutique
+	regler.NextSelectionDown = case1
+	UserInputService.InputBegan:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.ButtonSelect then
+			if ouvert then
+				if not GuiService.SelectedObject then
+					GuiService.SelectedObject = ouvert:FindFirstChild("Fermer", true) :: GuiObject?
+				end
+			elseif GuiService.SelectedObject then
+				GuiService.SelectedObject = nil
+			elseif hud.Enabled then
+				GuiService.SelectedObject = decorProche() or index
+			end
+		elseif input.KeyCode == Enum.KeyCode.ButtonB and not ouvert and hud.Enabled then
+			GuiService.SelectedObject = nil
 		end
 	end)
-	-- boutons du décor : l'image suit le plus proche
+	-- mode saut : le HUD se cache, la sélection ne doit pas rester sur lui
+	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if not hud.Enabled and not ouvert then
+			GuiService.SelectedObject = nil
+		end
+	end)
 	task.spawn(function()
 		while true do
 			task.wait(0.2)
 			if Interface.manette() then
-				for _, r in raccourcis do
-					if r.distance then
-						r.maj()
-					end
+				for _, b in decor do
+					b.maj()
 				end
 			end
 		end
@@ -533,7 +547,7 @@ function Interface.demarrer()
 			animerBouton(d)
 		end
 	end)
-	task.spawn(demarrerRaccourcis)
+	task.spawn(demarrerNavigation)
 end
 
 return Interface

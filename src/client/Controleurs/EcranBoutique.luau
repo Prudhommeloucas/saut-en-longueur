@@ -464,7 +464,7 @@ function EcranBoutique.demarrer()
 
 	local hud = Interface.ecran("HudPrincipal")
 	local bouton = hud:WaitForChild("Gauche"):WaitForChild("Boutique") :: GuiButton
-	local function basculer()
+	bouton.Activated:Connect(function()
 		if gui.Enabled then
 			fermer()
 		else
@@ -473,9 +473,7 @@ function EcranBoutique.demarrer()
 			lirePrix()
 			Interface.ouvrir(gui, nil, bouton)
 		end
-	end
-	bouton.Activated:Connect(basculer)
-	Interface.raccourci(bouton, Enum.KeyCode.DPadUp, basculer, UDim2.fromScale(1, 0), UDim2.fromOffset(28, 28))
+	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then
 			fermer()

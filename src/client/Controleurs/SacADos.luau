@@ -9,10 +9,12 @@
 --   - Clic sur une case (ou touche 1 à 0) : l'animal est pris et tenu dans la main du personnage (« TenirAnimal ») ;
 --     un cercle de sa largeur suit la souris sur le sol de son enclos (rouge si l'enclos est plein) ; un clic sur ce
 --     sol l'y pose (« RangerAnimal »). Recliquer la case, Échap ou une réapparition le relâche.
---   - Manette (H-049) : LB et RB passent d'un animal du sac à l'autre, le cercle se place devant le personnage, RT
---     pose l'animal dans l'enclos, B le relâche.
+--   - Manette (H-051) : case choisie en navigation (pavé tactile, flèches, croix) ; le cercle se place devant le
+--     personnage, croix (A) pose l'animal si ce point est dans l'enclos (sinon elle fait sauter), rond (B) le relâche.
 --   - Vente et cadenas (T-305) : SacADos.vendre, SacADos.vendreTout, SacADos.garder ; à chaque vente faite
 --     (« VenteFaite ») : son de caisse et « +$… » qui monte depuis l'argent du HUD.
+local ContextActionService = game:GetService("ContextActionService")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -52,6 +54,7 @@ local POLICE = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWei
 local JAUNE = Color3.fromHex("#FFC21A") -- or du style Jackpot
 local ARGENT = Color3.fromHex("#5EF08E")
 local ENCRE = Color3.fromHex("#07122B")
+local ACTION_POSER = "PoserAnimal" -- croix (A) de la manette, liée seulement avec un animal en main
 local DEVANT = 3 -- studs entre le personnage et le bord de l'animal posé à la manette
 local CASE = Vector2.new(46, 50) -- taille d'une case ; celle de l'animal tenu fait 56 de haut
 local ROUGE = Color3.fromHex("#FF5A5A")
@@ -174,6 +177,7 @@ local function plein(): boolean
 end
 
 local function relacher()
+	ContextActionService:UnbindAction(ACTION_POSER)
 	if pris then
 		Remotes.TenirAnimal:FireServer()
 	end
@@ -186,6 +190,23 @@ local function relacher()
 		end
 		c.bouton.Size = UDim2.fromOffset(CASE.X, CASE.Y)
 	end
+end
+
+local function poserPris(point: Vector3?)
+	if pris and point and not plein() then
+		SacADos.ranger(pris, true, point)
+		relacher()
+	end
+end
+
+-- Croix (A) avec un animal en main : le pose devant le personnage ; hors de l'enclos, elle garde son rôle (sauter)
+local function poserManette(_nom: string, etat: Enum.UserInputState, _entree: InputObject): Enum.ContextActionResult
+	local point = pointDevant()
+	if etat ~= Enum.UserInputState.Begin or GuiService.SelectedObject or not point or plein() then
+		return Enum.ContextActionResult.Pass
+	end
+	poserPris(point)
+	return Enum.ContextActionResult.Sink
 end
 
 local function prendre(i: number)
@@ -202,6 +223,16 @@ local function prendre(i: number)
 	end
 	cases[i].bouton.Size = UDim2.fromOffset(CASE.X, CASE.Y + 6)
 	Remotes.TenirAnimal:FireServer(a.n, a.espece, a.mutation, a.taille)
+	if Interface.manette() then
+		GuiService.SelectedObject = nil -- la main revient au personnage, pour aller dans l'enclos
+		ContextActionService:BindActionAtPriority(
+			ACTION_POSER,
+			poserManette,
+			false,
+			Enum.ContextActionPriority.High.Value,
+			Enum.KeyCode.ButtonA
+		)
+	end
 	-- Le modèle ne sert qu'à mesurer la place que l'animal prendra au sol, et à lire son nom
 	local m = Habillage.creer(a.espece, a.mutation, a.taille)
 	local e = if m then m:GetExtentsSize() else Vector3.new(4, 0, 4)
@@ -218,36 +249,12 @@ local function prendre(i: number)
 		then Textes.ENCLOS_PLEIN
 		elseif Interface.manette() then string.format(
 			Textes.SAC_POSER_MANETTE,
-			Interface.nomTouche(Enum.KeyCode.ButtonR2),
+			Interface.nomTouche(Enum.KeyCode.ButtonA),
 			nom
 		)
 		else string.format(Textes.SAC_POSER, nom)
 	aide.TextColor3 = if plein() then ROUGE else Color3.new(1, 1, 1)
 	aide.Visible = true
-end
-
--- Manette : prend l'animal suivant (sens 1) ou précédent (-1) du sac à dos
-local function changerAnimal(sens: number)
-	local n, actuel = 0, nil :: number?
-	for i in cases do
-		local a = dansCase[i]
-		if a then
-			n = i
-			if pris and pris.n == a.n then
-				actuel = i
-			end
-		end
-	end
-	if n > 0 then
-		prendre(if actuel then (actuel - 1 + sens) % n + 1 elseif sens > 0 then 1 else n)
-	end
-end
-
-local function poserPris(point: Vector3?)
-	if pris and point and not plein() then
-		SacADos.ranger(pris, true, point)
-		relacher()
-	end
 end
 
 -- Couleur de la rareté d'une espèce (attributs Zone et Rang de son modèle, comme l'écran Animaux)
@@ -272,6 +279,7 @@ local function remplirCases()
 	for i, c in cases do
 		local a = sac[i]
 		dansCase[i] = a
+		c.bouton.Selectable = a ~= nil -- manette : les flèches sautent les cases vides
 		local cle = a and (a.espece .. "|" .. (a.mutation or "") .. "|" .. (a.taille or "")) or nil
 		if cle ~= c.cle then
 			c.cle = cle
@@ -399,10 +407,9 @@ function SacADos.demarrer()
 	echelle.Name = "Echelle"
 	echelle.Parent = cadreAide
 	Interface.suivreEchelle(echelle)
-	-- manette : LB et RB de chaque côté de la barre, à la place des chiffres du clavier
+	-- manette : le pavé tactile à gauche de la barre, à la place des chiffres du clavier
 	Interface.auBord(cadreAide)
-	Interface.imageTouche(cadreAide, Enum.KeyCode.ButtonL1, UDim2.new(0, -18, 0.5, 0), UDim2.fromOffset(30, 30))
-	Interface.imageTouche(cadreAide, Enum.KeyCode.ButtonR1, UDim2.new(1, 18, 0.5, 0), UDim2.fromOffset(30, 30))
+	Interface.imageTouche(cadreAide, Enum.KeyCode.ButtonSelect, UDim2.new(0, -18, 0.5, 0), UDim2.fromOffset(30, 30))
 	local function majTouches()
 		for _, c in cases do
 			local touche = c.bouton:FindFirstChild("Touche")
@@ -465,15 +472,6 @@ function SacADos.demarrer()
 			if input.KeyCode == k then
 				prendre(i)
 				return
-			end
-		end
-		if ecran.Enabled and not Interface.menuOuvert() then
-			if input.KeyCode == Enum.KeyCode.ButtonR1 then
-				changerAnimal(1)
-			elseif input.KeyCode == Enum.KeyCode.ButtonL1 then
-				changerAnimal(-1)
-			elseif input.KeyCode == Enum.KeyCode.ButtonR2 then
-				poserPris(pointDevant())
 			end
 		end
 		if input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonB then

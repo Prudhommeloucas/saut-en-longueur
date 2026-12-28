@@ -274,7 +274,7 @@ function EcranIndex.demarrer()
 
 	local hud = Interface.ecran("HudPrincipal")
 	local bouton = hud:WaitForChild("Gauche"):WaitForChild("Index") :: GuiButton
-	local function basculer()
+	bouton.Activated:Connect(function()
 		if gui.Enabled then
 			fermer()
 		else
@@ -282,9 +282,7 @@ function EcranIndex.demarrer()
 			Interface.ouvrir(gui, nil, bouton)
 			task.defer(vuesVisibles) -- après la mise en page de la fenêtre ouverte
 		end
-	end
-	bouton.Activated:Connect(basculer)
-	Interface.raccourci(bouton, Enum.KeyCode.DPadLeft, basculer, UDim2.fromScale(1, 0), UDim2.fromOffset(28, 28))
+	end)
 	hud:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not hud.Enabled then
 			fermer()

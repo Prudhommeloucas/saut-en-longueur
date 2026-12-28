@@ -437,8 +437,8 @@ local function consigne(etape: number): string
 		if e.cle == "POSER" then
 			return string.format(
 				Textes.GUIDE_POSER_MANETTE,
-				Interface.nomTouche(Enum.KeyCode.ButtonR1),
-				Interface.nomTouche(Enum.KeyCode.ButtonR2)
+				Interface.nomTouche(Enum.KeyCode.ButtonSelect),
+				Interface.nomTouche(Enum.KeyCode.ButtonA)
 			)
 		elseif e.cle == "PASTILLE" then
 			return string.format(Textes.GUIDE_PASTILLE_MANETTE, Interface.nomTouche(Enum.KeyCode.ButtonX))

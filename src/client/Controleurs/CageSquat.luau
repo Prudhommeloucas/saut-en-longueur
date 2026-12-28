@@ -23,7 +23,7 @@ local VERT = Color3.fromHex("#3DD63D")
 local GRIS = Color3.fromHex("#9AA0A6")
 local BLEU = Color3.fromHex("#7FD3FF")
 
-local PORTEE_MANETTE = 16 -- studs où la touche Y agit sur le panneau
+local PORTEE_MANETTE = 16 -- studs où le pavé tactile sélectionne ce bouton d'abord
 
 local CageSquat = {}
 
@@ -120,22 +120,15 @@ function CageSquat.demarrer()
 		end
 	end
 	bouton.Activated:Connect(ameliorer)
-	-- Manette : Y achète, à côté du panneau (H-049)
-	Interface.raccourci(
-		bouton,
-		Enum.KeyCode.ButtonY,
-		ameliorer,
-		UDim2.fromScale(0, 0.5),
-		UDim2.fromScale(0.35, 1),
-		function(): number?
-			local emprise = gui.Adornee
-			if not (gui.Enabled and emprise and emprise:IsA("BasePart")) then
-				return nil
-			end
-			local d = player:DistanceFromCharacter(emprise.Position)
-			return if d > 0 and d <= PORTEE_MANETTE then d else nil
+	-- Manette : à côté du panneau, le pavé tactile sélectionne ce bouton (H-051)
+	Interface.boutonDecor(bouton, UDim2.fromScale(0, 0.5), UDim2.fromScale(0.35, 1), function(): number?
+		local emprise = gui.Adornee
+		if not (gui.Enabled and emprise and emprise:IsA("BasePart")) then
+			return nil
 		end
-	)
+		local d = player:DistanceFromCharacter(emprise.Position)
+		return if d > 0 and d <= PORTEE_MANETTE then d else nil
+	end)
 	player:GetAttributeChangedSignal("SurMachine"):Connect(afficher)
 	player:GetAttributeChangedSignal("NiveauCage"):Connect(afficher)
 	player:GetAttributeChangedSignal("Enclos"):Connect(afficher)
