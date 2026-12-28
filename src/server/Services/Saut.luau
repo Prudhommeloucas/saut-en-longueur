@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
+local Atterrissage = require(Config:WaitForChild("Atterrissage"))
 local SautConfig = require(Config:WaitForChild("Saut"))
 local RevelationConfig = require(Config:WaitForChild("Revelation"))
 local Squat = require(Config:WaitForChild("Squat"))
@@ -49,10 +50,11 @@ function Saut.distanceDe(player: Player): number
 	)
 end
 
-local function jouerSon(support: BasePart, id: string, volume: number)
+local function jouerSon(support: BasePart, id: string, volume: number, vitesse: number?)
 	local son = Instance.new("Sound")
 	son.SoundId = id
 	son.Volume = volume
+	son.PlaybackSpeed = vitesse or 1
 	son.RollOffMaxDistance = 200
 	son.Parent = support
 	son:Play()
@@ -152,7 +154,15 @@ local function surLancer(player: Player)
 			Personnage.majTrainees(player, char, false)
 		end
 		local echelle = math.clamp(finale / 200, EffetsConfig.SABLE_ECHELLE_MIN, EffetsConfig.SABLE_ECHELLE_MAX)
-		jouerSon(Effets.jouer("Sable", point or arrivee, echelle), Sons.Atterrissage, 1.5)
+		-- Gerbe et son de la matière du biome, pour tous les joueurs proches (H-057) ; sable si le biome est inconnu
+		local zone = sousZoneFinale and sousZoneFinale:FindFirstAncestor("Zone" .. sousZoneFinale:GetAttribute("Zone"))
+		local matiere = Atterrissage.BIOMES[zone and zone:GetAttribute("Biome")]
+		jouerSon(
+			Effets.jouer("Sable", point or arrivee, echelle, matiere and matiere.couleurs[1]),
+			if matiere then Sons.IMPACTS[matiere.son] else Sons.Atterrissage,
+			if matiere then matiere.volume * Atterrissage.VOLUME else 1.5,
+			matiere and matiere.vitesse
+		)
 		if player.Parent then
 			-- Record en mètres, comme l'affiche le client (Nombres.distance(distance) sans conversion)
 			if finale > (player:GetAttribute("Record") or 0) then

@@ -32,6 +32,7 @@ local ORDRE = {
 	"CageSquat", -- panneau au-dessus de sa machine à squat : achat du niveau de cage suivant
 	"Effets", -- effets du saut annoncés par le serveur : sable, confettis, appel parfait
 	"DecorAnime", -- décor qui tourne, flotte, se balance ou pulse
+	"SonsDecor", -- eau, lave, feu, vent et surprises du décor, entendus de près (après DecorAnime)
 	"PromenadeAnimaux", -- animaux de l'enclos qui se promènent (bonds, pauses, joie), côté joueur
 	"Enclos", -- panneau d'amélioration : invite du seul propriétaire, son de l'amélioration
 	"Chaussures", -- stand de chaussures : visible du seul propriétaire, écran d'achat sur l'anneau

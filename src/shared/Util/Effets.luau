@@ -34,8 +34,8 @@ local function support(nom: string, position: Vector3): BasePart
 end
 
 -- Côté joueur : joue l'effet « nom » (une Attachment d'Assets.Effets) à cette position ; chaque ParticleEmitter
--- émet son attribut Emission × echelle.
-function Effets.jouerIci(nom: string, position: Vector3, echelle: number?): BasePart
+-- émet son attribut Emission × echelle. teinte (facultatif) : couleur à la place de celle de l'effet.
+function Effets.jouerIci(nom: string, position: Vector3, echelle: number?, teinte: Color3?): BasePart
 	local s = support(nom, position)
 	local m = modele(nom)
 	if not (m and m:IsA("Attachment")) then
@@ -46,6 +46,9 @@ function Effets.jouerIci(nom: string, position: Vector3, echelle: number?): Base
 	for _, d in a:GetDescendants() do
 		local n = d:GetAttribute("Emission")
 		if d:IsA("ParticleEmitter") and type(n) == "number" then
+			if teinte then
+				d.Color = ColorSequence.new(teinte)
+			end
 			d:Emit(math.max(1, math.round(n * (echelle or 1))))
 		end
 	end
@@ -54,13 +57,13 @@ end
 
 -- Côté serveur : fait jouer l'effet chez tous les joueurs ; renvoie un support invisible au même endroit
 -- (retiré après Config.DUREE secondes) où accrocher les sons
-function Effets.jouer(nom: string, position: Vector3, echelle: number?): BasePart
+function Effets.jouer(nom: string, position: Vector3, echelle: number?, teinte: Color3?): BasePart
 	if RunService:IsServer() then
 		local Remotes = require(Shared:WaitForChild("Remotes"))
-		Remotes.Effet:FireAllClients(nom, position, echelle)
+		Remotes.Effet:FireAllClients(nom, position, echelle, teinte)
 		return support(nom, position)
 	end
-	return Effets.jouerIci(nom, position, echelle)
+	return Effets.jouerIci(nom, position, echelle, teinte)
 end
 
 -- Attache l'effet continu « nom » (Attachment d'Assets.Effets) à une pièce ; le détruire pour l'arrêter.

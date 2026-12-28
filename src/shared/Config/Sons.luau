@@ -10,6 +10,20 @@ return {
 	SautSouffle = "rbxassetid://9119466852", -- Spirit Pass Bys Fast Overlapping Whooshes 2 (ProSoundEffects)
 	VolVent = "rbxassetid://5113213873", -- wind_loop_02 (WOOFER137), en boucle
 	VolPassage = "rbxassetid://127183292018512", -- whoosh! (LEV10_LEV20), à la descente
+	-- Impact de l'atterrissage selon le biome (H-057, Config/Atterrissage), par-dessus SautImpulsion : Creator Store,
+	-- gratuits, à valider à l'écoute
+	IMPACTS = {
+		Sable = "rbxassetid://9118767941", -- Sand Impacts 3 (ProSoundEffects)
+		Neige = "rbxassetid://9125965109", -- Snow Impact Big Hits 2 (ProSoundEffects)
+		Eclaboussure = "rbxassetid://9125703162", -- Mud Puddle Splash 19 (ProSoundEffects)
+		Feuillage = "rbxassetid://9114519078", -- Foliage Rustle 1 (ProSoundEffects)
+		Roche = "rbxassetid://9125869504", -- Rock Cracks Impact Debris 6 (ProSoundEffects)
+		Doux = "rbxassetid://9116146300", -- Kelp Impact Small, chocs mous (ProSoundEffects)
+		Feu = "rbxassetid://127373861091178", -- fireblast_mushroom_03, comme la mutation Flamme
+		Cristal = "rbxassetid://97831431233822", -- Crystal bell chime, comme la mutation Cristal
+		Etincelles = "rbxassetid://117011707307950", -- Glitter Sparkle Magic Sound
+		Carillon = "rbxassetid://9116394545", -- Magic Glows Chiming Hits 1 (ProSoundEffects)
+	},
 	Jetpack = "rbxasset://sounds/action_falling.ogg",
 	-- Interface (HUD.md) : sons Roblox gratuits du Creator Store, gardés par Loucas le 2026-12-14
 	UiSurvol = "rbxassetid://10066931761", -- RBLX UI Hover 01

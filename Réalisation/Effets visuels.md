@@ -74,6 +74,10 @@ Sans `LightEmission` fort : au soleil sur l'herbe, l'effet devient blanc.
 
 Déjà dans la place, faits pour l'ancien jeu : sable soulevé, confettis, éclat d'appel parfait, aura et traînée du corps (cette traînée ne sert plus depuis H-045 : elle cachait le joueur en vol) (`ReplicatedStorage.Assets.Effets`, joués par le contrôleur `Effets` ; script de construction `outils/studio/effets_t111.luau`). Ils servent de point de départ pour l'atterrissage, la jauge parfaite et la révélation ([[Ancien jeu]]).
 
+## Atterrissage selon le biome
+
+**Fait** (H-057, 2026-12-28, P2, réglages dans `Config/Atterrissage`). La gerbe de l'atterrissage prend la matière du biome : cubes aux couleurs du sol, particules carrées et son d'impact ([[Sons et musique]]). Neige qui retombe à la Banquise, lave lumineuse au Volcan et aux Enfers, boue au Marais, guimauve et bonbons, cristaux en verre, poussière lente sur la Lune, étoiles qui montent dans la Galaxie. Cubes et particules vus du seul joueur qui saute (`Saut`, `CinemaSaut.gerbe`) ; la gerbe du serveur, jaune sable partout jusque-là, prend la couleur du biome pour tous. Sans effet sur la distance ni les animaux.
+
 ## Météo des biomes
 
 **Fait** (H-052, 2026-12-28, P3, contrôleur client `Meteo`, réglages dans `Config/Meteo`). Au-dessus d'une zone du couloir (biome lu par `Ambiance`), des particules tombent ou flottent autour de la caméra, à pied comme en vol ; rien au spawn. Particules carrées, comme les cubes de la map : neige (Banquise, Montagne), sable soufflé (Désert, Canyon), braises qui montent et cendres (Volcan), étincelles de lave qui jaillissent et retombent en arc (Enfers de lave), feuilles qui culbutent (Forêt, Jungle, Royaume des géants), pluie (Orage, Jungle), lucioles (Marais, Forêt enchantée), pollen (Plaine, Savane), plumes (Nuages), confettis (Bonbons), étincelles (Cristaux, Planètes, Galaxie), poussière (Lune, Planètes) et étoiles filantes (Galaxie). Débit × 0,6 sur téléphone. Un biome se règle dans `Config/Meteo.BIOMES` (genre, couleur, débit) ; ajouter un genre dans `GENRES`. Idée liée : [[Mathieu - Événements météo]].

@@ -306,6 +306,17 @@ function Methodes:GetDescendants()
 	return liste
 end
 
+function Methodes:FindFirstAncestor(nom)
+	local p = self.Parent
+	while p do
+		if p.Name == nom then
+			return p
+		end
+		p = p.Parent
+	end
+	return nil
+end
+
 function Methodes:IsDescendantOf(ancetre)
 	local p = self.Parent
 	while p do
@@ -586,10 +597,17 @@ local function construireMap(s)
 			m:SetAttribute("Zone", zone)
 			m:SetAttribute("Rang", r)
 		end
+		-- zones paires sans biome : le service Saut doit s'en passer
+		local dossier = instance("Folder", "Zone" .. zone, w)
+		if zone % 2 == 1 then
+			dossier:SetAttribute("Biome", "Banquise")
+		end
 		for sous = 1, 3 do
 			local k = 3 * (zone - 1) + sous - 1
-			local sz =
-				etiqueter(piece("SousZone", w, Vector3.new(40 + 60 * k, 0, 0), Vector3.new(60, 1, 80)), "SousZone")
+			local sz = etiqueter(
+				piece("SousZone", dossier, Vector3.new(40 + 60 * k, 0, 0), Vector3.new(60, 1, 80)),
+				"SousZone"
+			)
 			sz:SetAttribute("Zone", zone)
 			sz:SetAttribute("SousZone", sous)
 		end

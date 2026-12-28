@@ -17,6 +17,7 @@ local Debris = game:GetService("Debris")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local Sons = require(Config:WaitForChild("Sons"))
+local Atterrissage = require(Config:WaitForChild("Atterrissage"))
 local Interface = require(script.Parent.Parent:WaitForChild("Interface"))
 local Style = require(script.Parent.Parent:WaitForChild("Style"))
 
@@ -624,8 +625,49 @@ function CinemaSaut.poussiere(position: Vector3, nombre: number, vitesse: number
 	Debris:AddItem(s, 1.6)
 end
 
--- Cubes projetés en gerbe depuis un point (physique locale), puis effacés
-function CinemaSaut.eclats(position: Vector3, nombre: number, force: number, teinte: Color3, matiere: Enum.Material?)
+-- Gerbe de particules carrées de l'atterrissage (réglages par biome : Config/Atterrissage). force : 0 à 1
+function CinemaSaut.gerbe(position: Vector3, reglage: Atterrissage.Particules, couleurs: { Color3 }, force: number)
+	local s = piece(Vector3.new(4, 1, 4), CFrame.new(position), BLANC)
+	s.Transparency = 1
+	s.Parent = rangement()
+	local teintes = reglage.couleurs or couleurs
+	for _, c in teintes do
+		local e = Instance.new("ParticleEmitter")
+		e.Texture = "rbxasset://textures/particles/SquareParticle.png"
+		e.Color = ColorSequence.new(c)
+		e.LightEmission = reglage.lumiere
+		e.LightInfluence = 1 - reglage.lumiere
+		e.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, reglage.taille, reglage.taille * 0.4),
+			NumberSequenceKeypoint.new(0.7, reglage.taille, reglage.taille * 0.4),
+			NumberSequenceKeypoint.new(1, 0),
+		})
+		e.Lifetime = NumberRange.new(reglage.duree * 0.6, reglage.duree)
+		e.Speed = NumberRange.new(reglage.vitesse * 0.4, reglage.vitesse)
+		e.SpreadAngle = Vector2.new(65, 65)
+		e.EmissionDirection = Enum.NormalId.Top
+		e.Acceleration = Vector3.new(0, -reglage.gravite, 0)
+		e.Drag = 1
+		e.Rotation = NumberRange.new(0, 360)
+		e.RotSpeed = NumberRange.new(-180, 180)
+		e.Rate = 0
+		e.Parent = s
+		e:Emit(math.ceil(reglage.nombre * force / #teintes))
+	end
+	Debris:AddItem(s, reglage.duree + 0.2)
+end
+
+-- Cubes projetés en gerbe depuis un point (physique locale), puis effacés. teinte : une couleur, ou plusieurs tirées au
+-- hasard ; brillants : part de cubes dorés et de cubes lumineux (0,25)
+function CinemaSaut.eclats(
+	position: Vector3,
+	nombre: number,
+	force: number,
+	teinte: Color3 | { Color3 },
+	matiere: Enum.Material?,
+	brillants: number?
+)
+	local part = brillants or 0.25
 	local d = rangement()
 	for _ = 1, nombre do
 		local cote = 0.4 + math.random() * 0.9
@@ -636,8 +678,11 @@ function CinemaSaut.eclats(position: Vector3, nombre: number, force: number, tei
 			Vector3.one * cote,
 			CFrame.new(position + horizontal * (2.5 + math.random() * 1.5) + HAUT * 0.6) -- hors des pieds du joueur
 				* CFrame.Angles(math.random() * 6, math.random() * 6, math.random() * 6),
-			if math.random() < 0.25 then OR else teinte,
-			if math.random() < 0.25 then Enum.Material.Neon else matiere or Enum.Material.SmoothPlastic
+			if math.random() < part
+				then OR
+				elseif typeof(teinte) == "table" then teinte[math.random(#teinte)]
+				else teinte,
+			if math.random() < part then Enum.Material.Neon else matiere or Enum.Material.SmoothPlastic
 		)
 		c.Anchored = false
 		c.CanCollide = true
@@ -704,6 +749,12 @@ function CinemaSaut.demarrer()
 		s.Name = "Son" .. nom
 		s.SoundId = Sons[nom]
 		sons[nom] = s
+		table.insert(aCharger, s)
+	end
+	-- Impacts de l'atterrissage, joués par le service Saut : seulement chargés d'avance
+	for _, id in Sons.IMPACTS do
+		local s = Instance.new("Sound")
+		s.SoundId = id
 		table.insert(aCharger, s)
 	end
 	vent = Instance.new("Sound")

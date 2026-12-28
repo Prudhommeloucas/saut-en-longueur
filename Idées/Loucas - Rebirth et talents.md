@@ -26,4 +26,4 @@ Détail complet de l'ancienne conception : `git show "ancien-jeu:Conception/Rebi
 
 ## Décision de l'équipe
 
-`plus tard`, 2026-12-01 : gardée à la fusion avec le nouveau jeu, à reprendre après la sortie (phase 9) sans changer le cœur du jeu.
+2026-12-28 : Loucas propose une partie plus longue à la place ([[Loucas - Partie de 22 heures]]), à décider. Avant : `plus tard`, 2026-12-01 : gardée à la fusion avec le nouveau jeu, à reprendre après la sortie (phase 9) sans changer le cœur du jeu.

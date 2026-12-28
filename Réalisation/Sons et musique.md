@@ -44,7 +44,7 @@ Quatre groupes dans `SoundService` : `Musique`, `Ambiance`, `Effets`, `Interface
 | `saut_appel` | Impulsion sèche (candidats en jeu : `Sons.SautImpulsion` et `Sons.SautSouffle`) |
 | `vol_vent` | Vent en boucle, plus fort avec la vitesse (candidat en jeu : `Sons.VolVent`) ; `vol_passage`, souffle à la descente (`Sons.VolPassage`) |
 | `anneau_passe` | Anneau de vent traversé (D-40) : rafale, de plus en plus aiguë dans une série. En jeu (T-406) : `Sons.AnneauRafale` (wind_gust), jouée par `AnneauxSaut.traverser`, hauteur 1 puis +0,08 par anneau de la série, au plus 1,4 (`RAFALE_VITESSE*` de `Config/Sons`). `Saut` joue encore par-dessus les anciennes couches provisoires (`SautSouffle`, `VolPassage`, `SautImpulsion`) ; anneau raté : `Sons.VolPassage` grave |
-| `atterrissage` | Impact, plus lourd avec la distance (en jeu : sable du serveur + `Sons.SautImpulsion` grave chez le joueur) |
+| `atterrissage` | Impact, plus lourd avec la distance (en jeu : `Sons.SautImpulsion` grave chez le joueur, et depuis H-057 un impact par biome joué par le serveur à la place du sable : `Sons.IMPACTS`, choisi par `Config/Atterrissage`) |
 | `retour_spawn` | Petit souffle de téléportation. En jeu (T-406) : `Sons.RetourSpawn`, joué par `Audio` quand le personnage saute de plus de `RETOUR_SEUIL` studs d'une image à l'autre et arrive à moins de `RETOUR_RAYON` du point `RetourSpawn` (sans toucher au code du saut) |
 
 ## Progression
@@ -73,6 +73,10 @@ En jeu (T-406, 2026-12-14) : survol, clic, ouverture et fermeture sont les sons 
 | --- | --- |
 | `musique_spawn` | Boucle joyeuse de 1 à 2 minutes. En jeu (T-406) : Little Toys, contrôleur `Musique`, jouée hors du couloir (spawn, enclos, stands) et mise en pause en fondu de 2 s au-dessus du couloir, où l'ambiance prend le relais ; reprend où elle s'était arrêtée. Groupe `Musique`, réglages dans `Config/Musique` |
 | `ambiance_<biome>` | Une ambiance par biome, entendue pendant le vol et à l'atterrissage (plaine : oiseaux, vent léger). Zones 2 à 20 en jeu, validées par Loucas le 2026-12-05 (11 à 20 en fantaisie, D-39) : contrôleur `Ambiance`, une ou deux couches par biome dans `Config/Ambiance`, fondu de 2,5 s d'une zone à l'autre, silence hors du couloir. Plaine en jeu depuis T-406 (2026-12-07) : oiseaux légers et lointains, avec une couche d'air léger. Volumes de Plaine, Forêt, Savane, Jungle, Marais, Montagne, Nuages et Forêt enchantée montés au niveau mesuré de la Banquise (environ 6 : `PlaybackLoudness` moyen × volume, H-040, 2026-12-26) : ces sons sont enregistrés très bas, un volume au-dessus de 1 y est normal ; validés par Loucas |
+
+## Sons du décor
+
+**Fait** (H-057, 2026-12-28, P2, contrôleur client `SonsDecor`, réglages dans `Config/SonsDecor`) : à valider à l'écoute. Le contrôleur reconnaît les modèles de la map à leur nom, sans rien poser dans Studio. Boucles entendues de près, les cinq plus proches seulement : eau (fontaine, cascades), lave, feu (braseros, arbres de feu), vent (cairns, montgolfières). Sons de départ : fusée au décollage, baleine, poissons. Donner un son à un nouveau décor : ajouter son nom dans `BOUCLES` ou `DEPARTS`.
 
 ## Règles
 

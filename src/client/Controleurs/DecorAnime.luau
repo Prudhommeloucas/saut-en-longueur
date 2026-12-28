@@ -24,9 +24,16 @@ type Anime = {
 	periode: number,
 	duree: number,
 	hauteur: number,
+	avant: number?, -- avancement à l'image précédente (types Saut et Decollage)
 }
 
 local animes: { [Instance]: Anime } = {}
+local departs: { (Instance) -> () } = {}
+
+-- Prévient quand un objet Saut ou Decollage quitte son point de départ (SonsDecor)
+function DecorAnime.auDepart(rappel: (Instance) -> ())
+	table.insert(departs, rappel)
+end
 
 local function attribut(objet: Instance, nom: string, defaut: any): any
 	local v = objet:GetAttribute(nom)
@@ -85,6 +92,18 @@ local function avancement(a: Anime, t: number): number?
 	return if u < 1 then u else nil
 end
 
+-- Comme avancement, et prévient au départ. Un objet qui arrive à portée en plein mouvement ne prévient pas.
+local function trajet(a: Anime, t: number): number?
+	local u = avancement(a, t)
+	if u and u < 0.15 and (a.avant == nil or a.avant > u) then
+		for _, rappel in departs do
+			task.spawn(rappel, a.objet)
+		end
+	end
+	a.avant = u
+	return u
+end
+
 local BATTEMENT = math.pi * 2 * 5 -- cinq battements d'ailes par seconde
 local function voleter(a: Anime, t: number)
 	local objet = a.objet
@@ -122,7 +141,7 @@ local function animer(a: Anime, t: number)
 		local avance = (t * a.vitesse + a.phase / (math.pi * 2)) % 1
 		placer(a, a.base * CFrame.new(a.axe * (a.amplitude * (avance * 2 - 1))))
 	elseif a.type == "Saut" then
-		local u = avancement(a, t)
+		local u = trajet(a, t)
 		if u then
 			-- le nez suit la trajectoire (un poisson plonge tête la première)
 			local pente = if a.amplitude == 0 then 0 else math.atan2(a.hauteur * 4 * (1 - 2 * u), a.amplitude)
@@ -132,7 +151,7 @@ local function animer(a: Anime, t: number)
 			placer(a, a.base)
 		end
 	elseif a.type == "Decollage" then
-		local u = avancement(a, t) or 0
+		local u = trajet(a, t) or 0
 		placer(a, a.base + Vector3.yAxis * (a.hauteur * u * u))
 	elseif a.type == "Clignement" then
 		local objet = a.objet

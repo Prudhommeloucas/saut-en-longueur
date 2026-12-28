@@ -27,6 +27,7 @@ local Config = Shared:WaitForChild("Config")
 local GuideConfig = require(Config:WaitForChild("Guide"))
 local SautConfig = require(Config:WaitForChild("Saut"))
 local CameraConfig = require(Config:WaitForChild("Camera"))
+local Atterrissage = require(Config:WaitForChild("Atterrissage"))
 local Index = require(Config:WaitForChild("Index"))
 local Textes = require(Config:WaitForChild("Textes"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
@@ -101,7 +102,7 @@ local ENTREE_CAMERA = 0.5 -- s pour que la caméra glisse derrière le joueur en
 
 local Saut = {}
 
-type SousZone = { debut: number, fin: number, zone: number, sous: number, couleur: Color3 }
+type SousZone = { debut: number, fin: number, zone: number, sous: number, couleur: Color3, biome: string? }
 
 local etat: string? = nil -- nil, "jauge", "elan", "vol", "retour"
 local prochainAuto = 0 -- saut automatique : heure (os.clock) où remettre le joueur sur l'aire
@@ -195,12 +196,14 @@ local function sousZones(): { SousZone }
 	for _, sz in Map.tous("SousZone") do
 		local zone, sous = sz:GetAttribute("Zone"), sz:GetAttribute("SousZone")
 		if sz:IsA("BasePart") and type(zone) == "number" and type(sous) == "number" then
+			local dossier = sz:FindFirstAncestor("Zone" .. zone)
 			table.insert(liste, {
 				debut = sz.Position.X - sz.Size.X / 2,
 				fin = sz.Position.X + sz.Size.X / 2,
 				zone = zone,
 				sous = sous,
 				couleur = sz.Color,
+				biome = if dossier then dossier:GetAttribute("Biome") :: string? else nil,
 			})
 		end
 	end
@@ -309,7 +312,17 @@ local function atterrir(char: Model, hum: Humanoid, hrp: BasePart, arrivee: Vect
 	local sz = sousZoneEn(liste, arrivee.X)
 	local sol = if sz then sz.couleur else Color3.fromRGB(120, 200, 90)
 	local echelle = math.clamp(0.8 + distance / 400, 0.8, 2.2)
-	Cinema.eclats(arrivee, math.round(SautConfig.CUBES_IMPACT * math.min(1, echelle / 1.6)), 20 * echelle, sol)
+	-- Matière et particules du biome (H-057 ; le son vient du service Saut) ; sans biome connu, cubes de la couleur de la sous-zone
+	local puissance = math.min(1, echelle / 1.6)
+	local cubes = math.round(SautConfig.CUBES_IMPACT * puissance)
+	local biome = if sz then sz.biome else nil
+	local matiere = if biome then Atterrissage.BIOMES[biome] else nil
+	if matiere then
+		Cinema.eclats(arrivee, cubes, 20 * echelle, matiere.couleurs, matiere.matiere, Atterrissage.BRILLANTS)
+		Cinema.gerbe(arrivee + HAUT * 0.5, matiere.particules, matiere.couleurs, puissance)
+	else
+		Cinema.eclats(arrivee, cubes, 20 * echelle, sol)
+	end
 	Cinema.onde(arrivee + HAUT * 0.2, 26 * echelle, 0.7)
 	task.delay(0.07, function()
 		Cinema.onde(arrivee + HAUT * 0.3, 44 * echelle, 1, OR, 0.55)

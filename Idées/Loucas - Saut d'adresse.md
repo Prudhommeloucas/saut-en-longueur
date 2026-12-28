@@ -1,6 +1,6 @@
 ---
 auteur: Loucas
-etat: plus tard
+etat: proposee
 date: 2026-12-01
 ---
 
@@ -24,6 +24,15 @@ Le joueur présent fait un peu mieux que le joueur qui laisse le saut automatiqu
 
 Détail complet de l'ancienne conception : `git show "ancien-jeu:Conception/Saut.md"`.
 
+## Proposition du 2026-12-28 (à décider)
+
+- Un cercle se resserre sur le joueur juste avant le sol. Appuyer dans les 0,25 s autour du contact : « Réception parfaite ! ».
+- Bonus : chances de mutation et de taille × 1,1 sur cet animal, + 0,05 par réception réussie d'affilée, au plus × 1,3 à la cinquième. Raté ou pas essayé : × 1, jamais de perte.
+- Pas de bonus sur un Saut chanceux : les chances affichées avant l'achat restent exactes.
+- Le serveur vérifie le moment de l'appui. Marge un peu plus large au tactile et à la manette.
+
 ## Décision de l'équipe
+
+À décider (change les chances). Avant :
 
 `plus tard`, 2026-12-01 : gardée à la fusion avec le nouveau jeu, à reprendre après la sortie (phase 9) sans changer le cœur du jeu.

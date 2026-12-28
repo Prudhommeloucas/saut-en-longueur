@@ -1,6 +1,6 @@
 ---
 auteur: Mathieu
-etat: proposee
+etat: faite
 date: 2026-12-28
 ---
 
@@ -24,4 +24,4 @@ Le couloir et le spawn paraissent vivants ; les sons sont la priorité de finiti
 
 ## Décision de l'équipe
 
-À décider.
+Faite le 2026-12-28 (H-057, P2, demande de Loucas) : [[Sons et musique]]. Oiseaux laissés de côté : l'ambiance en joue déjà.
