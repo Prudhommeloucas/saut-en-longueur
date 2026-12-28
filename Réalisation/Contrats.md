@@ -50,6 +50,7 @@ Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel
 - `ServerStorage.Decor.<Biome>` : une variante de chaque modèle, avec l'attribut `Type` (`Arbre`, `Decor`, `Petit`, `Mur`).
 - Toutes les Parts sont ancrées, sans collision ni requête (`CanCollide`, `CanTouch`, `CanQuery` à faux). Le pivot de chaque modèle est au sol, au centre du pied.
 - Un dossier `DecorMurs` dans chaque `Map.Couloir.ZoneN` (H-050, plan `assets/plans/decor/97_murs.luau`, remplacé à chaque lancement) : décor des faces des murs, Models `Cascade`, `Liane`, `Grotte`, `Incrustation` et `Oiseaux`. Ce qui bouge porte le tag `DecorAnime` : filets d'eau (`Navette`, `AxeRotation` = (0, -1, 0)), yeux des grottes, flammes et lumières (`Pulsation`), lucioles (`Flottement`), vol d'oiseaux (`Rotation`, pivot au centre du cercle). Aucun code ne lit ce dossier.
+- Météo (H-052) : deux Parts locales invisibles `MeteoDessus` et `MeteoDessous` dans `Workspace`, créées par le contrôleur `Meteo` chez chaque joueur ; elles suivent la caméra et portent les ParticleEmitter du biome (nommés `<Biome><n>`). Rien côté serveur.
 
 ## Clôtures des enclos (`Clotures`)
 

@@ -74,6 +74,10 @@ Sans `LightEmission` fort : au soleil sur l'herbe, l'effet devient blanc.
 
 Déjà dans la place, faits pour l'ancien jeu : sable soulevé, confettis, éclat d'appel parfait, aura et traînée du corps (cette traînée ne sert plus depuis H-045 : elle cachait le joueur en vol) (`ReplicatedStorage.Assets.Effets`, joués par le contrôleur `Effets` ; script de construction `outils/studio/effets_t111.luau`). Ils servent de point de départ pour l'atterrissage, la jauge parfaite et la révélation ([[Ancien jeu]]).
 
+## Météo des biomes
+
+**Fait** (H-052, 2026-12-28, P3, contrôleur client `Meteo`, réglages dans `Config/Meteo`). Au-dessus d'une zone du couloir (biome lu par `Ambiance`), des particules tombent ou flottent autour de la caméra, à pied comme en vol ; rien au spawn. Particules carrées, comme les cubes de la map : neige (Banquise, Montagne), sable soufflé (Désert, Canyon), braises qui montent et cendres (Volcan), étincelles de lave qui jaillissent et retombent en arc (Enfers de lave), feuilles qui culbutent (Forêt, Jungle, Royaume des géants), pluie (Orage, Jungle), lucioles (Marais, Forêt enchantée), pollen (Plaine, Savane), plumes (Nuages), confettis (Bonbons), étincelles (Cristaux, Planètes, Galaxie), poussière (Lune, Planètes) et étoiles filantes (Galaxie). Débit × 0,6 sur téléphone. Un biome se règle dans `Config/Meteo.BIOMES` (genre, couleur, débit) ; ajouter un genre dans `GENRES`. Idée liée : [[Mathieu - Événements météo]].
+
 ## Règles
 
 - Un effet ne cache jamais le joueur ni l'animal.
