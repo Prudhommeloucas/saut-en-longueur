@@ -1,6 +1,6 @@
 ---
 auteur: Mathieu
-etat: proposee
+etat: retenue
 date: 2026-12-28
 ---
 
@@ -24,4 +24,4 @@ C'est le premier endroit que voit le joueur, et celui où il revient après chaq
 
 ## Décision de l'équipe
 
-À décider.
+Réalisée par Loucas (P2) le 2026-12-28 (H-053), sans les sons. Essayée dans une copie, pas encore posée dans la place partagée.

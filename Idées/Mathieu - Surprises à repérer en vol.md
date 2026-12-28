@@ -1,6 +1,6 @@
 ---
 auteur: Mathieu
-etat: proposee
+etat: retenue
 date: 2026-12-28
 ---
 
@@ -24,4 +24,4 @@ Les joueurs aiment trouver ce genre de détails et en parler ; ça donne envie d
 
 ## Décision de l'équipe
 
-À décider.
+Réalisée par Loucas (P2) le 2026-12-28 (H-054), sans les sons. Essayée dans une copie, pas encore posée dans la place partagée.

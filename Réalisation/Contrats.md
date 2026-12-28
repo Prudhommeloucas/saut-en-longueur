@@ -9,11 +9,12 @@ Ajouter un nom est libre : l'écrire ici pendant la tâche qui en a besoin. Reno
 ```
 Workspace
   Map
-    Spawn            sol, murs, Decor (déco de la plaine, H-022)
+    Spawn            sol, murs, Decor (déco de la plaine, H-022), DecorVivant (fontaine, papillons…, H-053)
     Enclos           Enclos1 à Enclos5, chacun avec son PosteSquat
     Stands           StandVente (les StandChaussures sont dans chaque enclos)
     Couloir
-      Zone1          SousZone1, SousZone2, SousZone3, Sol, Murs, Decor (décor du biome), DecorMurs (faces des murs, H-050)
+      Zone1          SousZone1, SousZone2, SousZone3, Sol, Murs, Decor (décor du biome), DecorMurs (faces des murs, H-050),
+                     Surprises (détail à repérer en vol, H-054)
       Zone2 …
   Classements        ClassementRecord, ClassementRevenu, ClassementTemps, ClassementRobux : panneaux des classements au
                      spawn, contre le mur est (assets/plans/classements.luau)
@@ -50,6 +51,8 @@ Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel
 - `ServerStorage.Decor.<Biome>` : une variante de chaque modèle, avec l'attribut `Type` (`Arbre`, `Decor`, `Petit`, `Mur`).
 - Toutes les Parts sont ancrées, sans collision ni requête (`CanCollide`, `CanTouch`, `CanQuery` à faux). Le pivot de chaque modèle est au sol, au centre du pied.
 - Un dossier `DecorMurs` dans chaque `Map.Couloir.ZoneN` (H-050, plan `assets/plans/decor/97_murs.luau`, remplacé à chaque lancement) : décor des faces des murs, Models `Cascade`, `Liane`, `Grotte`, `Incrustation` et `Oiseaux`. Ce qui bouge porte le tag `DecorAnime` : filets d'eau (`Navette`, `AxeRotation` = (0, -1, 0)), yeux des grottes, flammes et lumières (`Pulsation`), lucioles (`Flottement`), vol d'oiseaux (`Rotation`, pivot au centre du cercle). Aucun code ne lit ce dossier.
+- `Map.Spawn.DecorVivant` (H-053, plan `assets/plans/decor/98_spawn_vivant.luau`) : Models `Fontaine` (avec la Part invisible `Collision`, seule pièce solide), `Lanterne`, `Herbe`, `Papillon`, `Nuage`. `Map.Couloir.ZoneN.Surprises` (H-054, plan `99_surprises.luau`) : un Model `Surprise` par zone. Remplacés à chaque lancement de leur plan, lus par aucun code.
+- Types de `DecorAnime` ajoutés par H-053 (valeurs par défaut dans `Config/Decor`) : `Saut` (bond de `Hauteur` studs, avance de `Amplitude` vers l'avant), `Decollage` (monte de `Hauteur`, puis revient), `Clignement` (une Part s'aplatit et se rouvre), `Papillon` (Model `Corps`, `AileG`, `AileD`). `Periode` : secondes entre deux départs ; `Duree` : secondes du mouvement ; `Phase` (0 à 1, facultatif, tous les types) : même valeur pour bouger ensemble. Un Model animé est en `ModelStreamingMode` `Atomic`.
 - Météo (H-052) : deux Parts locales invisibles `MeteoDessus` et `MeteoDessous` dans `Workspace`, créées par le contrôleur `Meteo` chez chaque joueur ; elles suivent la caméra et portent les ParticleEmitter du biome (nommés `<Biome><n>`). Rien côté serveur.
 
 ## Clôtures des enclos (`Clotures`)
@@ -119,7 +122,7 @@ Mutations : `assets/plans/vfx_mutations.luau` (H-043, 2026-12-26). Tailles : `as
 | `BarriereCouloir` | Deux Parts invisibles avec collision dans `Map.Spawn.Murs`, au bord +X du sol du spawn de chaque côté de l'aire de saut (z 1066 à 1110 et 1190 à 1234) : on ne descend pas dans le couloir à pied | — | Studio (2026-12-10, P2) |
 | `Classement` | Model d'un panneau de classement (`Workspace.Classements`, T-504, H-026), contre un mur est du spawn, tourné vers -X | `Type` = `Record`, `Revenu`, `Temps` (temps de jeu) ou `Robux` (Robux dépensés) ; une Part `Ecran` (PrimaryPart) dont le SurfaceGui `Tableau` a dix Frames `Ligne1` … `Ligne10` (TextLabel `Rang`, ImageLabel `Avatar`, TextLabels `Nom` et `Valeur`) et un TextLabel `Vide` ; le service `Classements` remplit les lignes | lu par le code (T-504) |
 
-Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Stand` (stands de l'ancienne boutique), `Incubateur` (œufs), `DecorAnime` (gardé, lu par le contrôleur `DecorAnime` : décor des murs du couloir, H-050). Les tags `Anneau` et `Magasin` ne sont plus lus depuis T-300.
+Tags encore lus par le code hérité, jusqu'à sa réécriture en phase 3 : `Stand` (stands de l'ancienne boutique), `Incubateur` (œufs), `DecorAnime` (gardé, lu par le contrôleur `DecorAnime` : décor des murs du couloir, H-050, spawn, H-053, surprises, H-054). Les tags `Anneau` et `Magasin` ne sont plus lus depuis T-300.
 
 ## Écrans
 
