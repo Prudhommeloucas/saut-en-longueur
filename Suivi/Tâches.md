@@ -158,4 +158,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-052 Météo par biome : flocons, braises, feuilles, sable, pluie, étoiles filantes autour du joueur (2026-12-28, P3 ; Contrôleur client Meteo et Config/Meteo ; 20 biomes réglés ; essayé dans une partie de test (neige, braises, pluie, galaxie))
 - [ ] H-053 Spawn plus vivant : fontaine, papillons, lanternes, herbe et nuages (assignée : P2 par P2, 2026-12-28)
 - [ ] H-054 Surprises à repérer en vol dans le couloir (assignée : P2 par P2, 2026-12-28)
-- [ ] H-055 Lueur de la Boutique restée seule à l'écran quand un menu s'ouvre (assignée : P3 par P3, 2026-12-28)
+- [x] H-055 Lueur de la Boutique restée seule à l'écran quand un menu s'ouvre (2026-12-28, P3 ; Rayons et étincelle suivent la Boutique (HudPrincipal) ; essayé : Index ouvert puis fermé)

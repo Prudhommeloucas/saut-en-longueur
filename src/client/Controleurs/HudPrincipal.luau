@@ -72,10 +72,18 @@ local function balayer(fond: GuiObject)
 	end)
 end
 
--- Rayons qui tournent (un tour en 9 s) et étincelle qui scintille (1,6 s)
-local function rayonsEtEtincelle(gauche: Instance)
+-- Rayons qui tournent (un tour en 9 s) et étincelle qui scintille (1,6 s). Ils suivent la Boutique quand elle glisse
+-- au bord à l'ouverture d'un menu (H-055 : sinon la lueur restait seule à l'écran, sans le bouton)
+local function rayonsEtEtincelle(gauche: Instance, boutique: GuiObject)
 	local rayons = gauche:FindFirstChild("Rayons")
 	local etincelle = gauche:FindFirstChild("Etincelle")
+	local reference = boutique.Position
+	local suiveurs = {}
+	for _, o in { rayons, etincelle } do
+		if o and o:IsA("GuiObject") then
+			table.insert(suiveurs, { objet = o, place = o.Position })
+		end
+	end
 	local barres = {}
 	if rayons then
 		for _, r in rayons:GetChildren() do
@@ -94,6 +102,10 @@ local function rayonsEtEtincelle(gauche: Instance)
 		end
 	end
 	RunService.RenderStepped:Connect(function()
+		local ecart = boutique.Position - reference
+		for _, s in suiveurs do
+			s.objet.Position = s.place + ecart
+		end
 		local t = os.clock()
 		for _, b in barres do
 			b.objet.Rotation = b.angle + t * 40
@@ -266,7 +278,7 @@ function HudPrincipal.demarrer()
 	local boutique = gauche:WaitForChild("Boutique") :: GuiObject
 	local animaux = hud:WaitForChild("Droite"):WaitForChild("Animaux") :: GuiObject
 	balayer(boutique:WaitForChild("Fond") :: GuiObject)
-	rayonsEtEtincelle(gauche)
+	rayonsEtEtincelle(gauche, boutique)
 	local majPastille = pastille(animaux)
 
 	-- Animaux nouveaux depuis la dernière ouverture de l'écran Animaux
