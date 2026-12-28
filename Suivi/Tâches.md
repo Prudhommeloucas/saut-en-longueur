@@ -156,6 +156,6 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-050 Décor des murs du couloir : cascades, lianes, grottes, incrustations et oiseaux (2026-12-28, P3 ; pas d'arche entre les zones (choix de Mathieu) ; allègement H-023 non relancé : rien à retirer sur ces pièces)
 - [x] H-051 Navigation à la manette par le pavé tactile, un seul raccourci (triangle) (2026-12-28, P2 ; vraie manette à essayer (flèches et croix pas simulables) ; place partagée pas synchronisée, console désactivée)
 - [x] H-052 Météo par biome : flocons, braises, feuilles, sable, pluie, étoiles filantes autour du joueur (2026-12-28, P3 ; Contrôleur client Meteo et Config/Meteo ; 20 biomes réglés ; essayé dans une partie de test (neige, braises, pluie, galaxie))
-- [ ] H-053 Spawn plus vivant : fontaine, papillons, lanternes, herbe et nuages (assignée : P2 par P2, 2026-12-28)
-- [ ] H-054 Surprises à repérer en vol dans le couloir (assignée : P2 par P2, 2026-12-28)
+- [x] H-053 Spawn plus vivant : fontaine, papillons, lanternes, herbe et nuages (2026-12-28, P2 ; posé dans la place partagée ; sons et vrai téléphone à faire, pas publié)
+- [x] H-054 Surprises à repérer en vol dans le couloir (2026-12-28, P2 ; posé dans la place partagée ; sons et vrai téléphone à faire, pas publié)
 - [x] H-055 Lueur de la Boutique restée seule à l'écran quand un menu s'ouvre (2026-12-28, P3 ; Rayons et étincelle suivent la Boutique (HudPrincipal) ; essayé : Index ouvert puis fermé)
