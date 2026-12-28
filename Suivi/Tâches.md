@@ -153,5 +153,5 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-047 Cinq libellés identiques à la référence reformulés (2026-12-26, P2 ; place partagée à synchroniser par Rojo avant la publication, en attente de KHALDI)
 - [ ] H-048 Cabanes de vente et de chaussures refaites à notre façon (assignée : P2 par P2, 2026-12-27)
 - [x] H-049 Manette : poser un animal, ouvrir les menus, consignes adaptées (2026-12-28, P2 ; touches simulées seulement, vraie manette à essayer ; place partagée pas synchronisée, console toujours désactivée)
-- [ ] H-050 Décor des murs du couloir : cascades, lianes, grottes, incrustations et oiseaux (assignée : P3 par P3, 2026-12-28)
+- [x] H-050 Décor des murs du couloir : cascades, lianes, grottes, incrustations et oiseaux (2026-12-28, P3 ; pas d'arche entre les zones (choix de Mathieu) ; allègement H-023 non relancé : rien à retirer sur ces pièces)
 - [x] H-051 Navigation à la manette par le pavé tactile, un seul raccourci (triangle) (2026-12-28, P2 ; vraie manette à essayer (flèches et croix pas simulables) ; place partagée pas synchronisée, console désactivée)
