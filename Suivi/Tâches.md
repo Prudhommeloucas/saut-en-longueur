@@ -162,4 +162,4 @@ Claude coche, assigne et ajoute (`outils/equipe/equipe.ps1`) : `- [x] T-101 Biom
 - [x] H-056 Console activée dans les appareils du jeu (essai de Mathieu) (2026-12-28, P3 ; Console activée (consoleEnabled vrai) ; jeu toujours privé ; code manette H-049/H-051 pas encore publié)
 - [x] H-057 Atterrissage selon le biome et sons du décor (2026-12-28, P2)
 - [ ] H-058 Trois monstres légendaires en vol (1 chance sur 100 000 000) : ver des sables, titan de lave, serpent céleste (assignée : P3 par P3, 2026-12-28)
-- [ ] H-059 Décor du ciel et des bords du couloir : nuages de zone, arcs-en-ciel, montgolfières, rayons, cascades du ciel, ponts, bannières, moulins (assignée : P3 par P3, 2026-12-28)
+- [ ] H-059 Décor du ciel et des bords du couloir : nuages de zone, arcs-en-ciel, montgolfières, rayons, cascades du ciel, ponts, bannières, moulins, planètes géantes, aurores boréales (assignée : P3 par P3, 2026-12-28)
