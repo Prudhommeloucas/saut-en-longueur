@@ -6,8 +6,9 @@ local RunService = game:GetService("RunService")
 local EVENEMENTS = {
 	-- joueur → serveur : () clic sur la jauge du saut (T-303)
 	"LancerSaut",
-	-- serveur → joueur : (arrivee: Vector3?, distance: number?, anneaux: { {f, cote, haut} }?) point au sol où le saut
-	-- atterrit sans anneau, distance de base et anneaux du vol (D-40) ; arrivee nil : lancer refusé
+	-- serveur → joueur : (arrivee: Vector3?, distance: number?, anneaux: { {f, cote, haut} }?, arrivees: { Vector3 }?,
+	-- monstre: string?) point au sol où le saut atterrit sans anneau, distance de base et anneaux du vol (D-40),
+	-- arrivées après 0, 1, 2… anneaux, monstre légendaire du vol (H-058, Config/MonstresRares) ; arrivee nil : refusé
 	"SautDepart",
 	-- joueur → serveur : (n: number) le joueur vient de traverser l'anneau n de son vol (D-40)
 	"AnneauSaut",

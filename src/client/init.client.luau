@@ -26,6 +26,7 @@ local ORDRE = {
 	"SautAuto", -- bouton Auto du passe « Saut automatique » (lu par Saut)
 	"SautChanceux", -- offre « × 10 chance » pendant la jauge, badge de la chance du serveur (T-702)
 	"Saut", -- mode saut : jauge, élan, vol, retour au spawn
+	"MonstresRares", -- monstre légendaire du vol, 1 saut sur 100 000 000 (après Saut et CinemaSaut)
 	"PoseSquat", -- mouvement du joueur à la machine à squat, barre sur les épaules (aussi chez les autres)
 	"HudSquat", -- barre de progression du squat (niveau, sueur), à la place du sac à dos pendant les squats
 	"PastilleSquat", -- pastille du squat (réflexe) : la toucher accélère les répétitions, badge du boost

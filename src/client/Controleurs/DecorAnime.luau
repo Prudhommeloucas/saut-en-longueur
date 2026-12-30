@@ -24,6 +24,7 @@ type Anime = {
 	periode: number,
 	duree: number,
 	hauteur: number,
+	portee2: number, -- carré de la distance d'animation (Config.DISTANCE ou attribut Distance)
 	avant: number?, -- avancement à l'image précédente (types Saut et Decollage)
 }
 
@@ -75,6 +76,8 @@ local function brancher(objet: Instance)
 		periode = math.max(attribut(objet, "Periode", defauts.Periode or 1), 0.1),
 		duree = math.max(attribut(objet, "Duree", defauts.Duree or 1), 0.05),
 		hauteur = attribut(objet, "Hauteur", defauts.Hauteur or 0),
+		-- Distance (facultatif) : portée propre à l'objet, pour un très grand décor lointain (anneaux de planète)
+		portee2 = attribut(objet, "Distance", Config.DISTANCE) ^ 2,
 	}
 end
 
@@ -183,7 +186,6 @@ function DecorAnime.demarrer()
 		brancher(objet)
 	end
 
-	local distance2 = Config.DISTANCE * Config.DISTANCE
 	RunService.RenderStepped:Connect(function()
 		local camera = workspace.CurrentCamera
 		if not camera then
@@ -193,7 +195,7 @@ function DecorAnime.demarrer()
 		local t = os.clock()
 		for _, a in animes do
 			local d = a.base.Position - oeil
-			if d:Dot(d) <= distance2 then
+			if d:Dot(d) <= a.portee2 then
 				animer(a, t)
 			end
 		end

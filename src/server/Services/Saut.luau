@@ -4,8 +4,10 @@
 -- saut. À l'atterrissage, le serveur tire l'animal sur la sous-zone finale (T-304). Il allume les traînées pendant le
 -- vol, joue la gerbe et le son de l'atterrissage, et ramène au spawn un joueur qui n'y est pas revenu de lui-même.
 -- Tient aussi les attributs PuissanceMax (d'après NiveauSquat) et PuissanceChoisie (panneau de puissance).
+-- Tire enfin, une fois sur MonstresRares.CHANCE, un monstre légendaire à voir pendant le vol (H-058).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
@@ -16,6 +18,7 @@ local Squat = require(Config:WaitForChild("Squat"))
 local Sons = require(Config:WaitForChild("Sons"))
 local Textes = require(Config:WaitForChild("Textes"))
 local EffetsConfig = require(Config:WaitForChild("Effets"))
+local MonstresRares = require(Config:WaitForChild("MonstresRares"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Map = require(Shared:WaitForChild("Util"):WaitForChild("Map"))
 local Effets = require(Shared:WaitForChild("Util"):WaitForChild("Effets"))
@@ -135,7 +138,16 @@ local function surLancer(player: Player)
 	for n = 0, #anneaux do
 		table.insert(arrivees, Map.atterrissage(SautConfig.distanceAvecAnneaux(distance, n)) or arrivee)
 	end
-	Remotes.SautDepart:FireClient(player, arrivee, distance, anneaux, arrivees)
+	-- Monstre légendaire (H-058) : rien à gagner, seulement à voir. En Studio, l'attribut MonstreForce (nom du monstre)
+	-- le force pour l'essayer
+	local monstre: string? = nil
+	local force = RunService:IsStudio() and player:GetAttribute("MonstreForce")
+	if type(force) == "string" and MonstresRares.MONSTRES[force] then
+		monstre = force
+	elseif Random.new():NextInteger(1, MonstresRares.CHANCE) == 1 then
+		monstre = MonstresRares.LISTE[math.random(#MonstresRares.LISTE)]
+	end
+	Remotes.SautDepart:FireClient(player, arrivee, distance, anneaux, arrivees, monstre)
 	chargerDevant(player, char, e, aire.Position, arrivees, distance)
 
 	task.spawn(function()
@@ -178,6 +190,11 @@ local function surLancer(player: Player)
 				Enclos.ajouter(player, capture)
 			end
 			Remotes.SautCapture:FireClient(player, capture, finale)
+			if monstre then
+				local texte =
+					string.format(Textes.MONSTRE_ANNONCE, player.DisplayName, MonstresRares.MONSTRES[monstre].nom)
+				Remotes.Notif:FireAllClients(texte)
+			end
 			if not capture then
 				Remotes.Notif:FireClient(player, Textes.CAPTURE_RATEE, "erreur")
 			end

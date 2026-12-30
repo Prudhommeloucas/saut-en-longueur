@@ -34,6 +34,7 @@ return {
 	PASTILLE_FEU = "EN FEU !",
 	REVELATION_CONTINUER = "Clique pour continuer", -- sous le revenu de l'animal, au dernier plan (T-404)
 	REVELATION_CONTINUER_MANETTE = "Appuie sur %s pour continuer",
+	MONSTRE_ANNONCE = "%s a vu le %s ! 1 chance sur 100 000 000", -- monstre légendaire du vol, à tout le serveur (H-058)
 	CAPTURE_RATEE = "Rien à attraper ici !", -- atterrissage hors des sous-zones (T-304 ; plus de lien avec les chaussures, D-41)
 	ANNONCE_CAPTURE = "%s a attrapé %s !", -- bandeau de l'annonce au serveur : joueur, animal (contrôleur AnnonceCapture)
 	CHAUSSURES_TITRE = "Chaussures", -- écran du stand de chaussures (T-306)

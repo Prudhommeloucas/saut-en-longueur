@@ -14,7 +14,7 @@ Workspace
     Stands           StandVente (les StandChaussures sont dans chaque enclos)
     Couloir
       Zone1          SousZone1, SousZone2, SousZone3, Sol, Murs, Decor (décor du biome), DecorMurs (faces des murs, H-050),
-                     Surprises (détail à repérer en vol, H-054)
+                     Surprises (détail à repérer en vol, H-054), DecorCiel (ciel et bords du couloir, H-059)
       Zone2 …
   Classements        ClassementRecord, ClassementRevenu, ClassementTemps, ClassementRobux : panneaux des classements au
                      spawn, contre le mur est (assets/plans/classements.luau)
@@ -52,6 +52,9 @@ Construit par les scripts de `assets/plans/decor/` (2026-12-02). Purement visuel
 - Toutes les Parts sont ancrées, sans collision ni requête (`CanCollide`, `CanTouch`, `CanQuery` à faux). Le pivot de chaque modèle est au sol, au centre du pied.
 - Un dossier `DecorMurs` dans chaque `Map.Couloir.ZoneN` (H-050, plan `assets/plans/decor/97_murs.luau`, remplacé à chaque lancement) : décor des faces des murs, Models `Cascade`, `Liane`, `Grotte`, `Incrustation` et `Oiseaux`. Ce qui bouge porte le tag `DecorAnime` : filets d'eau (`Navette`, `AxeRotation` = (0, -1, 0)), yeux des grottes, flammes et lumières (`Pulsation`), lucioles (`Flottement`), vol d'oiseaux (`Rotation`, pivot au centre du cercle). Aucun code ne lit ce dossier.
 - `Map.Spawn.DecorVivant` (H-053, plan `assets/plans/decor/98_spawn_vivant.luau`) : Models `Fontaine` (avec la Part invisible `Collision`, seule pièce solide), `Lanterne`, `Herbe`, `Papillon`, `Nuage`. `Map.Couloir.ZoneN.Surprises` (H-054, plan `99_surprises.luau`) : un Model `Surprise` par zone. Remplacés à chaque lancement de leur plan, lus par aucun code.
+- Un dossier `DecorCiel` dans chaque `Map.Couloir.ZoneN` (H-059, plan `assets/plans/decor/96_ciel.luau`, remplacé à chaque lancement) : Models `Nuage` ou `Asteroide`, `ArcEnCiel`, `Montgolfiere`, `Dirigeable`, `CascadeCiel`, `Pont`, `Mat` et `Fanion`, `Moulin` ou `Eolienne` et `Pales`, `Planete` et `Anneau`. Aucun code ne lit ce dossier ; ce qui bouge porte le tag `DecorAnime`.
+- Attribut `Distance` (nombre, studs, facultatif, tous les types de `DecorAnime`, H-059) : portée d'animation propre à l'objet, à la place de `Config/Decor.DISTANCE` (300). Pour le grand décor vu de loin : planètes 2 500, nuages, ballons, bannières et moulins 700.
+- `Sol`, `Murs` et `Decor` de chaque `Map.Couloir.ZoneN` sont des **Models** (plus des Folders) en `LevelOfDetail = SLIM` depuis H-059 (2026-12-29, plan `assets/plans/decor/95_lointain.luau`), pour voir le couloir de loin. Les lire par leur nom, jamais par `IsA("Folder")`. Rien d'animé, de non ancré ni d'ajouté en jeu dedans. Les `Pont` et `ArcEnCiel` de `DecorCiel` sont en SLIM, les `Planete` et `Anneau` en `ModelStreamingMode = Persistent`.
 - Types de `DecorAnime` ajoutés par H-053 (valeurs par défaut dans `Config/Decor`) : `Saut` (bond de `Hauteur` studs, avance de `Amplitude` vers l'avant), `Decollage` (monte de `Hauteur`, puis revient), `Clignement` (une Part s'aplatit et se rouvre), `Papillon` (Model `Corps`, `AileG`, `AileD`). `Periode` : secondes entre deux départs ; `Duree` : secondes du mouvement ; `Phase` (0 à 1, facultatif, tous les types) : même valeur pour bouger ensemble. Un Model animé est en `ModelStreamingMode` `Atomic`.
 - Météo (H-052) : deux Parts locales invisibles `MeteoDessus` et `MeteoDessous` dans `Workspace`, créées par le contrôleur `Meteo` chez chaque joueur ; elles suivent la caméra et portent les ParticleEmitter du biome (nommés `<Biome><n>`). Rien côté serveur.
 
