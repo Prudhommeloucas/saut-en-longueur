@@ -20,3 +20,4 @@ Demande de Mathieu : au loin, le couloir ne se charge pas (le streaming s'arrêt
 
 ## Réponse
 
+2026-12-29 : fait dans la place partagée (60 Models SLIM, 24 ponts et arcs-en-ciel en SLIM, 9 planètes et anneaux toujours chargés). Essayé en Play : couloir visible jusqu'à la zone 20, aucune erreur.
